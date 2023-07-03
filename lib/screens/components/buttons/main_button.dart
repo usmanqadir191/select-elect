@@ -42,7 +42,7 @@ class MainButton extends StatelessWidget {
         child: Center(
           child: Text(
             title,
-            style: titleStyle ?? AppTextStyle.bodyNormalBold as TextStyle,
+            style: titleStyle ?? AppTextStyle.bodyNormalBold,
           ),
         ),
       );
@@ -60,7 +60,7 @@ class MainButton extends StatelessWidget {
         child: Center(
           child: Text(
             title,
-            style: titleStyle ?? AppTextStyle.bodyNormalBold as TextStyle,
+            style: titleStyle ?? AppTextStyle.bodyNormalBold,
           ),
         ),
       );

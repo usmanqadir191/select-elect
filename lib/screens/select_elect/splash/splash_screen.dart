@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/configs/size_config.dart';
 import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -15,6 +17,12 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+
+  @override
+  void initState() {
+    onBoardingNavigation();
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     SizeConfig.init(context);
@@ -41,5 +49,16 @@ class _SplashScreenState extends State<SplashScreen> {
         ),
       ),
     );
+  }
+
+
+  ///navigate to on boarding
+  ///
+  onBoardingNavigation() {
+
+    Future.delayed(const Duration(seconds: 3),(){
+      Get.offAllNamed(routeOnBoarding);
+    });
+
   }
 }

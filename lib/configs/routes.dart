@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/screens/select_elect/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/select_elect/splash/splash_screen.dart';
 import 'package:select_elect/utils/keyboard_dismiss.dart';
 
 const routeSplash = '/Splash';
+const routeOnBoarding = '/onBoarding';
 
 
 class Routes {
@@ -11,6 +13,10 @@ class Routes {
     GetPage(
       name: routeSplash,
       page: () => const TKDismiss(SplashScreen()),
+    ),
+    GetPage(
+      name: routeOnBoarding,
+      page: () => const TKDismiss(OnBoarding()),
     ),
   ];
 }
