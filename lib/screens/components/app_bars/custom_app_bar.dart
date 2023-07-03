@@ -54,7 +54,7 @@ class CustomAppBar extends StatelessWidget {
               if (title != null)
                 Text(
                   title!,
-                  style: AppTextStyle.headingsH6.copyWith(fontSize: 17.sp),
+                  style: AppTextStyle.headingH6.copyWith(fontSize: 17.sp),
                 )
             ],
           ),
