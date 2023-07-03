@@ -3,7 +3,12 @@ import 'package:select_elect/constants/constants.dart';
 class AssetNames {
   static const logo = "${assetsIcon}logo.svg";
   static const name = "${assetsImage}name.png";
-  static const email = "${assetsImage}email_icon.svg";
-  static const phone = "${assetsImage}phone_icon.svg";
-  static const person = "${assetsImage}user_icon.svg";
+  static const email = "${assetsIcon}email_icon.svg";
+  static const phone = "${assetsIcon}phone_icon.svg";
+  static const person = "${assetsIcon}user_icon.svg";
+  static const arrowBack = "${assetsIcon}arrow_back.svg";
+  static const search = "${assetsIcon}search.svg";
+  static const warning = "${assetsIcon}triangle-warning.svg";
+  static const info = "${assetsIcon}info.svg";
+  static const cross = "${assetsIcon}cross.svg";
 }

@@ -3,6 +3,12 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 
 class AppTextStyle {
+  static const TextStyle headingH6 = TextStyle(
+    fontWeight: FontWeight.w700,
+    fontFamily: kRoboto,
+    color: AppColors.generalPrimary,
+  );
+
   static const TextStyle bodyNormalBold = TextStyle(
     fontWeight: FontWeight.w700,
     fontFamily: kRoboto,
@@ -14,4 +20,9 @@ class AppTextStyle {
     fontFamily: kRoboto,
   );
 
+  static const TextStyle bodySmallMedium = TextStyle(
+    fontWeight: FontWeight.w500,
+    color: AppColors.generalPrimary,
+    fontFamily: kRoboto,
+  );
 }

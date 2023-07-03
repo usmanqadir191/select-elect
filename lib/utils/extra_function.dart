@@ -1,0 +1,69 @@
+// ignore_for_file: use_build_context_synchronously
+
+import 'dart:developer';
+
+import 'package:flutter/material.dart';
+import 'package:select_elect/helpers/app_text.dart';
+
+String? emailValidator(String? value, String? validationError) {
+  value = value.toString().trim();
+
+  if (value == 'null' || value.isEmpty) {
+    return validationError ?? AppTexts.emptyField;
+  } else if (!value.contains("@") || !value.contains(".")) {
+    return AppTexts.invalidEmail;
+  } else if (value.contains(" ")) {
+    return AppTexts.emailContainWhiteSpaces;
+  }
+  return null;
+}
+
+String? emailValidatorEmpty(String? value, String? validationError) {
+  value = value.toString();
+  if (value == "") {
+  } else if (!value.contains("@") || !value.contains(".")) {
+    return AppTexts.invalidEmail;
+  } else if (value.contains(" ")) {
+    return AppTexts.emailContainWhiteSpaces;
+  }
+  return null;
+}
+
+String? passwordValidator(String? value, String? validationError) {
+  value = value.toString().trim();
+  if (value == 'null' || value.isEmpty) {
+    return validationError ?? AppTexts.emptyField;
+  } else if (value.length < 6) {
+    return AppTexts.passwordLength;
+  }
+  return null;
+}
+
+String? phoneValidator(String? value, String? validationError) {
+  value = value.toString().trim();
+  if (value == 'null' || value.isEmpty) {
+    return validationError ?? AppTexts.emptyField;
+  } else {
+    return null;
+  }
+}
+
+String? simpleValidator(String? value, String? validationMsg) {
+  value = value.toString().trim();
+  if (value == 'null' || value.isEmpty) {
+    return validationMsg ?? AppTexts.emptyField;
+  }
+  return null;
+}
+
+const List<Tab> tabs = [
+  Tab(
+    child: Text(AppTexts.findYourBallot),
+  ),
+  Tab(
+    child: Text(AppTexts.newsfeed),
+  ),
+  Tab(
+    child: Text(AppTexts.campaign),
+  ),
+];

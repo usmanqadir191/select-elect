@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/screens/select_elect/home/home.dart';
 import 'package:select_elect/screens/select_elect/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/select_elect/splash/splash_screen.dart';
 import 'package:select_elect/utils/keyboard_dismiss.dart';
 
 const routeSplash = '/Splash';
 const routeOnBoarding = '/onBoarding';
-
+const routeHome = '/routeHome';
 
 class Routes {
   static final routes = [
@@ -17,6 +18,10 @@ class Routes {
     GetPage(
       name: routeOnBoarding,
       page: () => const TKDismiss(OnBoarding()),
+    ),
+    GetPage(
+      name: routeHome,
+      page: () => const TKDismiss(HomeScreen()),
     ),
   ];
 }

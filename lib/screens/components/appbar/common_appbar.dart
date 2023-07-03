@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/asset_names.dart';
+
+PreferredSizeWidget customAppBar({
+  String? title,
+  bool showBackButton = true,
+  VoidCallback? onLeadingTap,
+  List<Widget>? actions,
+  bool? centerTitle = true,
+  Widget? leadingWidget,
+  double? titleSpacing,
+  EdgeInsetsGeometry? showButtonPadding,
+  TextStyle? textStyle,
+  PreferredSizeWidget? bottom,
+}) {
+  return AppBar(
+    //toolbarHeight: 56.h,
+    elevation: 0,
+    centerTitle: centerTitle,
+    backgroundColor: AppColors.background,
+    titleSpacing: titleSpacing ?? 0,
+    title: (title != null)
+        ? Text(
+            title,
+            style: textStyle ??
+                AppTextStyle.headingH6.copyWith(
+                  fontSize: 20.sp,
+                ),
+          )
+        : null,
+    automaticallyImplyLeading: false,
+    leading: showBackButton
+        ? Padding(
+            padding: showButtonPadding ??
+                EdgeInsets.only(
+                  left: 0.w,
+                ),
+            child: IconButton(
+              onPressed: onLeadingTap ??
+                  () {
+                    Get.back();
+                  },
+              splashRadius: 24.h,
+              icon: SvgPicture.asset(
+                AssetNames.arrowBack,
+                height: 32.h,
+                width: 32.h,
+              ),
+            ),
+          )
+        : leadingWidget,
+    actions: actions,
+    bottom: bottom,
+  );
+}
