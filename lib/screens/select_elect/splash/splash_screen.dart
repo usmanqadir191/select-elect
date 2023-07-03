@@ -17,12 +17,12 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   @override
   void initState() {
     onBoardingNavigation();
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig.init(context);
@@ -37,11 +37,14 @@ class _SplashScreenState extends State<SplashScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-               SvgDisplayComponent(iconPath: AssetNames.logo,height: 45.sp,width: 45.sp,),
+              SvgDisplayComponent(
+                iconPath: AssetNames.logo,
+                height: 45.sp,
+                width: 45.sp,
+              ),
               sizeW7sp,
               ImageDisplayComponent(
                 imagePath: AssetNames.name,
-
                 width: 250.sp,
               ),
             ],
@@ -51,14 +54,13 @@ class _SplashScreenState extends State<SplashScreen> {
     );
   }
 
-
   ///navigate to on boarding
   ///
   onBoardingNavigation() {
-
-    Future.delayed(const Duration(seconds: 3),(){
-      Get.offAllNamed(routeOnBoarding);
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
+      Future.delayed(const Duration(seconds: 3), () {
+        Get.offAllNamed(routeHome);
+      });
     });
-
   }
 }

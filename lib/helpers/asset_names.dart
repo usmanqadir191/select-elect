@@ -14,4 +14,9 @@ class AssetNames {
   ///auth part assets
   ///
   static const backArrow = "${assetsIcon}arrow_back_icon.svg";
+  static const arrowBack = "${assetsIcon}arrow_back.svg";
+  static const search = "${assetsIcon}search.svg";
+  static const warning = "${assetsIcon}triangle-warning.svg";
+  static const info = "${assetsIcon}info.svg";
+  static const cross = "${assetsIcon}cross.svg";
 }

@@ -40,4 +40,13 @@ class AppTexts {
   static const lastName = "Last Name";
   static const ageConfirmation = "I am at least 18 years old";
   static const createMyAccount = "Create my account";
+  static const String home = "Home";
+  static const String findYourBallot = "Find your Ballot";
+  static const String newsfeed = "Newsfeed";
+  static const String campaign = "Campaigns";
+  static const String emptyField = "This field cannot be empty";
+  static const String invalidEmail = "This email is invalid";
+  static const String emailContainWhiteSpaces =
+      "Email should not contain white space";
+  static const String passwordLength = "Password must be at least 6 characters";
 }
