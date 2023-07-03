@@ -20,9 +20,9 @@ class SvgDisplayComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (type?.toLowerCase() == "svg_network") {
-      return SvgPicture.network(iconPath,width: width,height: height,);
+      return SvgPicture.network(iconPath,width: width,height: height,color: color,);
     } else {
-      return SvgPicture.asset(iconPath,height: height,width: width,);
+      return SvgPicture.asset(iconPath,height: height,width: width,color: color,);
     }
   }
 }

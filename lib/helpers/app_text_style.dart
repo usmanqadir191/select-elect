@@ -14,4 +14,15 @@ class AppTextStyle {
     fontFamily: kRoboto,
   );
 
+  static const TextStyle headingsH4 = TextStyle(
+    fontWeight: FontWeight.w700,
+    fontFamily: kRoboto,
+    color: AppColors.generalPrimary,
+  );
+
+  static const TextStyle headingsH6 = TextStyle(
+    fontWeight: FontWeight.w700,
+    fontFamily: kRoboto,
+    color: AppColors.generalPrimary,
+  );
 }

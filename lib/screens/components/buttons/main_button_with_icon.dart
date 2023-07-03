@@ -18,6 +18,7 @@ class MainButtonWithIcon extends StatelessWidget {
   final double? borderRadius;
   final bool? isOutlined;
   final Color? borderColor;
+  final Color? iconColor;
 
   const MainButtonWithIcon(
       {Key? key,
@@ -31,12 +32,12 @@ class MainButtonWithIcon extends StatelessWidget {
       this.titleStyle,
       this.textColor,
       required this.iconPath,
-      this.isBefore})
+      this.isBefore, this.iconColor})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    if (isOutlined ?? false) {
+    if (isOutlined != true) {
       return Container(
         height: height ?? 40.sp,
         width: width ?? SizeConfig.screenWidth,
@@ -44,29 +45,34 @@ class MainButtonWithIcon extends StatelessWidget {
             color: color ?? AppColors.primary,
             borderRadius:
                 BorderRadius.circular(borderRadius ?? kBorderRadius8)),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            if (isBefore ?? false)
-              SvgDisplayComponent(
-                iconPath: iconPath,
-              )
-            else
-              const SizedBox(),
-            Text(
-              title,
-              style: titleStyle ??
-                  AppTextStyle.bodyNormalBold
-                      .copyWith(color: textColor ?? AppColors.generalPrimary),
-            ),
-            if (!(isBefore ?? false))
-              SvgDisplayComponent(
-                iconPath: iconPath,
-              )
-            else
-              const SizedBox(),
-          ],
+        child: Padding(
+          padding:  EdgeInsets.symmetric(horizontal: 15.sp),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              if (isBefore ?? false)
+                SvgDisplayComponent(
+                  iconPath: iconPath,
+                  color: iconColor,
+                )
+              else
+                const SizedBox(),
+              Text(
+                title,
+                style: titleStyle ??
+                    AppTextStyle.bodyNormalBold
+                        .copyWith(color: textColor ?? AppColors.generalPrimary),
+              ),
+              if (!(isBefore ?? false))
+                SvgDisplayComponent(
+                  iconPath: iconPath,
+                  color: iconColor,
+                )
+              else
+                const SizedBox(),
+            ],
+          ),
         ),
       );
     } else {
@@ -80,29 +86,32 @@ class MainButtonWithIcon extends StatelessWidget {
             ),
             borderRadius:
                 BorderRadius.circular(borderRadius ?? kBorderRadius8)),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            if (isBefore ?? false)
-              SvgDisplayComponent(
-                iconPath: iconPath,
-              )
-            else
-              const SizedBox(),
-            Text(
-              title,
-              style: titleStyle ??
-                  AppTextStyle.bodyNormalBold
-                      .copyWith(color: textColor ?? AppColors.generalPrimary),
-            ),
-            if (!(isBefore ?? false))
-              SvgDisplayComponent(
-                iconPath: iconPath,
-              )
-            else
-              const SizedBox(),
-          ],
+        child: Padding(
+          padding:  EdgeInsets.symmetric(horizontal: 15.sp),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              if (isBefore ?? false)
+                SvgDisplayComponent(
+                  iconPath: iconPath,
+                )
+              else
+                const SizedBox(),
+              Text(
+                title,
+                style: titleStyle ??
+                    AppTextStyle.bodyNormalBold
+                        .copyWith(color: textColor ?? AppColors.generalPrimary),
+              ),
+              if (!(isBefore ?? false))
+                SvgDisplayComponent(
+                  iconPath: iconPath,
+                )
+              else
+                const SizedBox(),
+            ],
+          ),
         ),
       );
     }

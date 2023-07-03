@@ -1,9 +1,43 @@
 class AppTexts {
+  ///splash and on boarding app texts
+  ///
   static const String welcomeTo = "Welcome to";
-  static const String purpose = "Where voters can find  authentic candidates’ data sourced from local, state and national authorities";
+  static const String purpose =
+      "Where voters can find  authentic candidates’ data sourced from local, state and national authorities";
   static const String signUpWithPhone = "Signup with Phone Number";
   static const String signUpWithEmail = "Signup with Email";
   static const String continueAsGuest = "Continue as a Guest";
   static const String alreadyHaveAnAccount = "Already have an account?";
   static const String login = "Login";
+
+  ///auth section app texts
+  ///
+  static const String email = "Email";
+  static const String phoneNumber = "Phone Number";
+  static const String emailHintText = "e.g. johndoe@gmail.com";
+  static const String password = "Password";
+  static const String forgotPassword = "Forgot Password?";
+  static const String notHaveAnAccount = "Don't have an account?";
+  static const String signUp = "Sign up";
+  static const String verifying = "Verifying";
+  static const String accountNotFound =
+      "We couldn't find an account matching the email and password. Please try again";
+  static const resetPassword = "Reset Password";
+  static const resetPasswordLinkSent =
+      "We have sent you a password reset link on the entered email";
+  static const changePassword = "Change Password";
+  static const newPassword = "New Password";
+  static const confirmPassword = "Confirm Password";
+  static const passwordResetSuccessfully =
+      "Your password has reset successfully";
+  static const continueText = "Continue";
+  static const searchByCountryName = "Search By Country Name";
+  static const confirmPhoneNumber = "Confirm Phone Number";
+  static const confirmationCodeSent = "We have sent a confirmation code on";
+  static const didNotGetTheCode = "Didn't get the code? Resend";
+  static const codeResent = "The code was resent. Please enter the latest code";
+  static const firstName = "First Name";
+  static const lastName = "Last Name";
+  static const ageConfirmation = "I am at least 18 years old";
+  static const createMyAccount = "Create my account";
 }
