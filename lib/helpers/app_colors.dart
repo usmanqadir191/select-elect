@@ -7,9 +7,12 @@ class AppColors {
   static const Color generalTertiary = Color(0xffC7D1D9);
   static const Color Secondary = Color(0xffC70C0C);
   static const Color background = Color(0xffFFFFFF);
+  static const Color white = Color(0xffFFFFFF);
   static const Color secondary500 = Color(0xffC70C0C);
   static const Color primary700 = Color(0xff132841);
   static const Color primary100 = Color(0xffE9F1FD);
   static const Color stateWarning100 = Color(0xffFDF8EF);
   static const Color stateWarning500 = Color(0xffEBAC42);
+  static const Color generalOnDisabled = Color(0xff8C9198);
+  static const Color generalDisabled = Color(0xffE8E8E8);
 }

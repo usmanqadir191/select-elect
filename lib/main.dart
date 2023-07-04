@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: ScreenUtilInit(
-          designSize: const Size(360, 690),
+          designSize: const Size(390, 900),
           minTextAdapt: true,
           splitScreenMode: true,
           builder: (context, child) {

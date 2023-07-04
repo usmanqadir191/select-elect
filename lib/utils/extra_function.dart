@@ -3,6 +3,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:select_elect/helpers/app_text.dart';
 
 String? emailValidator(String? value, String? validationError) {
@@ -54,6 +55,17 @@ String? simpleValidator(String? value, String? validationMsg) {
     return validationMsg ?? AppTexts.emptyField;
   }
   return null;
+}
+
+///phone input formatters
+///
+List<TextInputFormatter> phoneInputFormatters() {
+  return [
+    LengthLimitingTextInputFormatter(10),
+    FilteringTextInputFormatter.allow(
+      RegExp("[0-9]"),
+    ),
+  ];
 }
 
 const List<Tab> tabs = [

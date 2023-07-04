@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/screens/select_elect/auth/login_screen.dart';
+import 'package:select_elect/screens/select_elect/auth/otp_screen.dart';
+import 'package:select_elect/screens/select_elect/auth/sign_up.dart';
 import 'package:select_elect/screens/select_elect/home/home.dart';
 import 'package:select_elect/screens/select_elect/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/select_elect/splash/splash_screen.dart';
@@ -10,6 +12,8 @@ const routeSplash = '/Splash';
 const routeOnBoarding = '/onBoarding';
 const routeLogin = '/login';
 const routeHome = '/routeHome';
+const routeOTP = '/routeOTP';
+const routeSignUp = '/routeSignUp';
 
 class Routes {
   static final routes = [
@@ -24,12 +28,18 @@ class Routes {
     GetPage(
       name: routeLogin,
       page: () => const TKDismiss(LoginScreen()),
-    
     ),
-     GetPage(
+    GetPage(
       name: routeHome,
       page: () => const TKDismiss(HomeScreen()),
-    
+    ),
+    GetPage(
+      name: routeOTP,
+      page: () => const TKDismiss(EnterOTPScreen()),
+    ),
+    GetPage(
+      name: routeSignUp,
+      page: () => const TKDismiss(SignUpScreen()),
     ),
   ];
 }

@@ -154,7 +154,7 @@ class _CommonTextFieldNewWithLabelState
                 ? null
                 : OutlineInputBorder(
                     borderSide: const BorderSide(
-                      color: AppColors.generalTertiary,
+                      color: AppColors.primary,
                       width: 1,
                     ),
                     borderRadius: BorderRadius.circular(
@@ -211,36 +211,37 @@ class _CommonTextFieldNewWithLabelState
             labelText: widget.labelText,
             hintText: widget.hintText,
 
-            prefixIcon: widget.prefixSvg != null
-                ? Padding(
-                    padding: widget.prefixPadding ??
-                        EdgeInsets.only(
-                          top: 0.h,
-                          bottom: 0.h,
-                          left: 0.w,
+            prefixIcon: widget.prefixWidget ??
+                (widget.prefixSvg != null
+                    ? Padding(
+                        padding: widget.prefixPadding ??
+                            EdgeInsets.only(
+                              top: 0.h,
+                              bottom: 0.h,
+                              left: 0.w,
+                            ),
+                        child: IconButton(
+                          onPressed: widget.prefixOnTap,
+                          splashRadius: 20.h,
+                          icon: SvgPicture.asset(
+                            widget.prefixSvg!,
+                            height: widget.prefixHeight != null
+                                ? widget.prefixHeight!.h
+                                : 24.h,
+                            width: widget.prefixWidth != null
+                                ? widget.prefixWidth!.h
+                                : 24.h,
+                            color: widget.prefixIconColor ??
+                                AppColors.generalSecondary,
+                            //   color: widget.focusNode != null
+                            //       ? widget.focusNode!.hasFocus
+                            //           ? AppColors.mainPrimary90
+                            //           :AppColors.mainBlack60
+                            //       : widget.prefixIconColor??AppColors.mainBlack60,
+                          ),
                         ),
-                    child: IconButton(
-                      onPressed: widget.prefixOnTap,
-                      splashRadius: 20.h,
-                      icon: SvgPicture.asset(
-                        widget.prefixSvg!,
-                        height: widget.prefixHeight != null
-                            ? widget.prefixHeight!.h
-                            : 24.h,
-                        width: widget.prefixWidth != null
-                            ? widget.prefixWidth!.h
-                            : 24.h,
-                        color: widget.prefixIconColor ??
-                            AppColors.generalSecondary,
-                        //   color: widget.focusNode != null
-                        //       ? widget.focusNode!.hasFocus
-                        //           ? AppColors.mainPrimary90
-                        //           :AppColors.mainBlack60
-                        //       : widget.prefixIconColor??AppColors.mainBlack60,
-                      ),
-                    ),
-                  )
-                : null,
+                      )
+                    : null),
             suffixIconConstraints:
                 BoxConstraints(minHeight: 20.h, minWidth: 20.w),
             suffixIcon: widget.obscure ?? false

@@ -31,4 +31,16 @@ class AppTextStyle {
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
   );
+
+  static const TextStyle bodySmallBold = TextStyle(
+    fontWeight: FontWeight.w700,
+    color: AppColors.generalPrimary,
+    fontFamily: kRoboto,
+  );
+
+  static const bodySmallRegular = TextStyle(
+    fontWeight: FontWeight.w400,
+    color: AppColors.generalPrimary,
+    fontFamily: kRoboto,
+  );
 }

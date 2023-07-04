@@ -11,6 +11,7 @@ class MainButtonWithIcon extends StatelessWidget {
   final TextStyle? titleStyle;
   final String iconPath;
   final bool? isBefore;
+  final bool? isActive;
   final Color? color;
   final Color? textColor;
   final double? height;
@@ -19,6 +20,7 @@ class MainButtonWithIcon extends StatelessWidget {
   final bool? isOutlined;
   final Color? borderColor;
   final Color? iconColor;
+  final Function()? onTap;
 
   const MainButtonWithIcon(
       {Key? key,
@@ -32,85 +34,94 @@ class MainButtonWithIcon extends StatelessWidget {
       this.titleStyle,
       this.textColor,
       required this.iconPath,
-      this.isBefore, this.iconColor})
+      this.isBefore,
+      this.iconColor,
+      this.onTap,
+      this.isActive})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     if (isOutlined != true) {
-      return Container(
-        height: height ?? 40.sp,
-        width: width ?? SizeConfig.screenWidth,
-        decoration: BoxDecoration(
-            color: color ?? AppColors.primary,
-            borderRadius:
-                BorderRadius.circular(borderRadius ?? kBorderRadius8)),
-        child: Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 15.sp),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              if (isBefore ?? false)
-                SvgDisplayComponent(
-                  iconPath: iconPath,
-                  color: iconColor,
-                )
-              else
-                const SizedBox(),
-              Text(
-                title,
-                style: titleStyle ??
-                    AppTextStyle.bodyNormalBold
-                        .copyWith(color: textColor ?? AppColors.generalPrimary),
-              ),
-              if (!(isBefore ?? false))
-                SvgDisplayComponent(
-                  iconPath: iconPath,
-                  color: iconColor,
-                )
-              else
-                const SizedBox(),
-            ],
+      return InkWell(
+        onTap: isActive == true ? onTap : null,
+        child: Container(
+          height: height ?? 48.sp,
+          width: width ?? SizeConfig.screenWidth,
+          decoration: BoxDecoration(
+              color: color ?? AppColors.primary,
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8)),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.sp),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                if (isBefore ?? false)
+                  SvgDisplayComponent(
+                    iconPath: iconPath,
+                    color: iconColor,
+                  )
+                else
+                  const SizedBox(),
+                Text(
+                  title,
+                  style: titleStyle ??
+                      AppTextStyle.bodyNormalBold.copyWith(
+                          color: textColor ?? AppColors.generalPrimary),
+                ),
+                if (!(isBefore ?? false))
+                  SvgDisplayComponent(
+                    iconPath: iconPath,
+                    color: iconColor,
+                  )
+                else
+                  const SizedBox(),
+              ],
+            ),
           ),
         ),
       );
     } else {
-      return Container(
-        height: height ?? 40.sp,
-        width: width ?? SizeConfig.screenWidth,
-        decoration: BoxDecoration(
-            color: Colors.transparent,
-            border: Border.all(
-              color: AppColors.generalTertiary,
-            ),
-            borderRadius:
-                BorderRadius.circular(borderRadius ?? kBorderRadius8)),
-        child: Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 15.sp),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              if (isBefore ?? false)
-                SvgDisplayComponent(
-                  iconPath: iconPath,
-                )
-              else
-                const SizedBox(),
-              Text(
-                title,
-                style: titleStyle ??
-                    AppTextStyle.bodyNormalBold
-                        .copyWith(color: textColor ?? AppColors.generalPrimary),
+      return InkWell(
+        onTap: isActive == true ? onTap : null,
+        child: Container(
+          height: height ?? 48.sp,
+          width: width ?? SizeConfig.screenWidth,
+          decoration: BoxDecoration(
+              color: Colors.transparent,
+              border: Border.all(
+                color: AppColors.generalTertiary,
               ),
-              if (!(isBefore ?? false))
-                SvgDisplayComponent(
-                  iconPath: iconPath,
-                )
-              else
-                const SizedBox(),
-            ],
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8)),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.sp),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                if (isBefore ?? false)
+                  SvgDisplayComponent(
+                    iconPath: iconPath,
+                  )
+                else
+                  const SizedBox(),
+                Text(
+                  title,
+                  style: titleStyle ??
+                      AppTextStyle.bodyNormalBold.copyWith(
+                          color: textColor ?? AppColors.generalPrimary),
+                ),
+                if (!(isBefore ?? false))
+                  SvgDisplayComponent(
+                    iconPath: iconPath,
+                  )
+                else
+                  const SizedBox(),
+              ],
+            ),
           ),
         ),
       );

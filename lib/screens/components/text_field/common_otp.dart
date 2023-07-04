@@ -1,0 +1,146 @@
+// ignore_for_file: use_build_context_synchronously
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pinput/pinput.dart';
+import 'package:select_elect/constants/space_constants.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
+
+class CommonOTP extends StatefulWidget {
+  final String phoneNumber;
+
+  const CommonOTP({
+    Key? key,
+    required this.phoneNumber,
+  }) : super(key: key);
+
+  @override
+  State<CommonOTP> createState() => _CommonOTPState();
+}
+
+class _CommonOTPState extends State<CommonOTP> {
+  final focusNode = FocusNode();
+  Timer? _timer;
+  int _start = 60;
+
+  void startTimer() {
+    const oneSec = Duration(seconds: 1);
+    _timer = Timer.periodic(
+      oneSec,
+      (Timer timer) {
+        if (_start == 0) {
+          setState(() {
+            timer.cancel();
+          });
+        } else {
+          setState(() {
+            _start--;
+          });
+        }
+      },
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    startTimer();
+  }
+
+  @override
+  void dispose() {
+    _timer!.cancel();
+    // TODO: implement dispose
+    super.dispose();
+  }
+
+  bool showError = false;
+  final _pinPutController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            RichText(
+              textAlign: TextAlign.start,
+              text: TextSpan(
+                text: '${AppTexts.confirmationCodeSent} \n',
+                style: AppTextStyle.bodySmallMedium.copyWith(
+                  color: AppColors.generalSecondary,
+                ),
+                children: <TextSpan>[
+                  TextSpan(
+                      text: '${widget.phoneNumber} ',
+                      style: AppTextStyle.bodySmallBold.copyWith(
+                        color: AppColors.generalSecondary,
+                      )),
+                ],
+              ),
+            ),
+          ],
+        ),
+        size20sp,
+        Pinput(
+          controller: _pinPutController,
+          length: 4,
+          obscureText: true,
+          obscuringWidget: Container(
+            height: 12.sp,
+            width: 12.sp,
+            decoration: const BoxDecoration(
+                color: AppColors.generalPrimary, shape: BoxShape.circle),
+          ),
+          pinContentAlignment: Alignment.center,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          focusNode: focusNode,
+          defaultPinTheme: defaultPinTheme,
+          onCompleted: (pin) async {
+            ///TODO of on completed
+          },
+          focusedPinTheme: defaultPinTheme.copyWith(
+              height: 85.h,
+              width: 85.h,
+              // padding: EdgeInsets.only(right: 12.w),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(8),
+              )),
+          errorPinTheme: defaultPinTheme.copyWith(
+            height: 85.h,
+            width: 85.h,
+            decoration: BoxDecoration(
+              color: AppColors.generalTertiary,
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+        ),
+        size25sp,
+        MainButton(
+          isActive: true,
+          height: 55.sp,
+          title: AppTexts.didNotGetTheCode,
+          textColor: AppColors.white,
+        ),
+      ],
+    );
+  }
+
+  final defaultPinTheme = PinTheme(
+    width: 85.h,
+    height: 85.h,
+    margin: EdgeInsets.symmetric(horizontal: 8.sp),
+    textStyle: AppTextStyle.headingsH4,
+    decoration: BoxDecoration(
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: AppColors.generalTertiary),
+    ),
+  );
+}

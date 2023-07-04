@@ -85,7 +85,7 @@ class HomeWarningMSG extends StatelessWidget {
                     ),
                   ],
                 )
-              : SizedBox(),
+              : const SizedBox(),
         ],
       ),
     );

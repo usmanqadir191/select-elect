@@ -6,6 +6,7 @@ class AssetNames {
   static const email = "${assetsIcon}email_icon.svg";
   static const phone = "${assetsIcon}phone_icon.svg";
   static const person = "${assetsIcon}user_icon.svg";
+  static const whiteHouseLogo = "${assetsImage}white_house.png";
 
   ///social login assets
   static const appleLogo = "${assetsImage}apple_logo.png";

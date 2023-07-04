@@ -52,7 +52,6 @@ Widget size14sp = SizedBox(
   height: 14.sp,
 );
 
-
 Widget size15sp = SizedBox(
   height: 15.sp,
 );

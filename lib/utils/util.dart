@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl_phone_field/country_picker_dialog.dart';
+import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 
 class Util {
@@ -277,4 +281,136 @@ class Util {
   //     ),
   //   );
   // }
+
+  ///loading dialog
+  ///
+  static void verificationDialog({String? title}) {
+    Get.dialog(
+        AlertDialog(
+          contentPadding:
+              EdgeInsets.symmetric(horizontal: 14.sp, vertical: 14.sp),
+          backgroundColor: AppColors.generalPrimary.withOpacity(0.05),
+          alignment: Alignment.center,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(
+              Radius.circular(8.r),
+            ),
+          ),
+          content: Center(
+            child: Container(
+              width: 110.sp,
+              height: 110.sp,
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(kBorderRadius8),
+              ),
+              child: Center(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Center(
+                        child: CircularProgressIndicator(
+                      color: AppColors.primary,
+                    )),
+                    size12sp,
+                    Text(
+                      title ?? AppTexts.verifying,
+                      style: AppTextStyle.bodySmallRegular
+                          .copyWith(fontSize: 12.sp),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        barrierColor: AppColors.generalPrimary.withOpacity(0.05),
+        barrierDismissible: true);
+  }
+
+  ///phone field decoration
+  ///
+  static InputDecoration phoneFieldInputDecoration(
+      {double? borderRadius, bool? disableBorder}) {
+    return InputDecoration(
+      contentPadding: EdgeInsets.symmetric(vertical: 5.sp),
+      enabledBorder: disableBorder == true
+          ? null
+          : OutlineInputBorder(
+              borderSide: const BorderSide(
+                color: AppColors.generalTertiary,
+                width: 1,
+              ),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+            ),
+      border: disableBorder == true
+          ? null
+          : OutlineInputBorder(
+              borderSide: const BorderSide(
+                color: AppColors.generalTertiary,
+                width: 1,
+              ),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+            ),
+      errorBorder: disableBorder == true
+          ? null
+          : OutlineInputBorder(
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderSide: const BorderSide(
+                color: AppColors.Secondary,
+                width: 1,
+              ),
+            ),
+      focusedBorder: disableBorder == true
+          ? null
+          : OutlineInputBorder(
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderSide: const BorderSide(
+                color: AppColors.primary,
+                width: 1,
+              ),
+            ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderSide: const BorderSide(
+          color: AppColors.primary,
+          width: 1,
+        ),
+        borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+      ),
+    );
+  }
+
+  ///phone field label
+  ///
+  static Widget phoneFieldLabel({String? labelText, isRequired = false}) {
+    return Row(
+      children: [
+        Text(
+          labelText ?? AppTexts.phoneNumber,
+          style: AppTextStyle.bodySmallMedium,
+        ),
+        isRequired == true
+            ? Text(
+                "*",
+                style: AppTextStyle.bodySmallMedium.copyWith(
+                  color: AppColors.Secondary,
+                ),
+              )
+            : const SizedBox(),
+      ],
+    );
+  }
+
+  ///phoneField picker dialog style
+  ///
+  static PickerDialogStyle phoneFieldPickerDialogStyle() {
+    return PickerDialogStyle(
+      backgroundColor: AppColors.background,
+    );
+  }
 }
