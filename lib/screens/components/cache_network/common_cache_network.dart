@@ -29,7 +29,6 @@ class CustomCachedNetworkImage extends StatelessWidget {
     return imgUrl.isNotEmpty
         ? CachedNetworkImage(
             imageUrl: imgUrl,
-
             progressIndicatorBuilder: (context, url, downloadProgress) =>
                 const Center(child: CircularProgressIndicator.adaptive()),
             errorWidget: (context, url, error) => ClipRRect(

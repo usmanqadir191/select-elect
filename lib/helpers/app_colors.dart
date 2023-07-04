@@ -12,4 +12,6 @@ class AppColors {
   static const Color primary100 = Color(0xffE9F1FD);
   static const Color stateWarning100 = Color(0xffFDF8EF);
   static const Color stateWarning500 = Color(0xffEBAC42);
+  static const Color generalDisabled = Color(0xffE8E8E8);
+  static const Color generalOnDisabled = Color(0xff8C9198);
 }

@@ -49,4 +49,12 @@ class AppTexts {
   static const String emailContainWhiteSpaces =
       "Email should not contain white space";
   static const String passwordLength = "Password must be at least 6 characters";
+  static const String completeProfile = "Complete Profile";
+  static const String addYourDetails = "Add your details";
+  static const String goToProfile = "Go to Profile";
+  static const String pleaseOpenLinkFromEmail =
+      "Please open the link from your email app and verify your account";
+  static const String verifyEmailAddress = "Verify Email Address";
+  static const String state = "State";
+  static const String yearOfElection = "Year of Election";
 }

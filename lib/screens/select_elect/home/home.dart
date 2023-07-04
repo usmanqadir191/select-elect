@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -6,6 +8,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/asset_names.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/select_elect/home/home_find_ballot/home_find_ballot.dart';
 import 'package:select_elect/screens/select_elect/home/component/home_warning_msg.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -18,18 +21,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   late TabController _tabController;
-  // final List<Tab> _tabs = const[
-  //   Tab(
-  //     child: Text("Fine you Ballot"),
-  //   ),
-  //   Tab(
-  //     child: Text("Newsfeed"),
-  //   ),
-  //   Tab(
-  //     child: Text("Campaigns"),
-  //   ),
-  // ];
-
+  bool closeMsg = false;
   @override
   void initState() {
     _tabController = TabController(
@@ -76,25 +68,26 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
               tabs: tabs,
             ),
-            HomeWarningMSG(
-              imageName: AssetNames.warning,
-              heading: "Verify Email Address",
-              subText:
-                  "Please open the link from your email app and verify your account",
-              showSecondaryText: true,
-              bgColor: AppColors.stateWarning100,
-              textColor: AppColors.stateWarning500,
-              onTap: () {},
-              crossOnTap: () {},
-            ),
+            closeMsg == false
+                ? HomeWarningMSG(
+                    showSecondaryText: true,
+                    closeOnTap: () {
+                      setState(() {
+                        log("close");
+                        closeMsg = true;
+                        log(closeMsg.toString());
+                      });
+                    },
+                  )
+                : const SizedBox(),
             Expanded(
               child: Container(
                 color: AppColors.background,
-                padding: EdgeInsets.only(top: 20.h),
+                padding: EdgeInsets.only(top: 16.h),
                 child: TabBarView(
                   controller: _tabController,
                   children: [
-                    Container(),
+                    HomeFindBallot(),
                     Container(),
                     Container(),
                   ],

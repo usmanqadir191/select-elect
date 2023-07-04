@@ -1,0 +1,94 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/constants/space_constants.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/asset_names.dart';
+
+class CommonDropdownFormField extends StatefulWidget {
+  final Widget? hintText;
+  final String label;
+  final List<DropdownMenuItem> items;
+  final String? Function(dynamic)? validator;
+  final String? Function(dynamic)? onChanged;
+  final String? Function(dynamic)? onSaved;
+  dynamic value;
+  CommonDropdownFormField({
+    Key? key,
+    this.hintText,
+    required this.items,
+    required this.label,
+    this.validator,
+    this.onChanged,
+    this.onSaved,
+    this.value,
+  }) : super(key: key);
+
+  @override
+  State<CommonDropdownFormField> createState() =>
+      _CommonDropdownFormFieldState();
+}
+
+class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          widget.label,
+          style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+        ),
+        size8sp,
+        DropdownButtonFormField2(
+          decoration: InputDecoration(
+            focusedBorder: OutlineInputBorder(
+              borderSide: const BorderSide(
+                color: AppColors.generalTertiary,
+              ),
+              borderRadius: BorderRadius.circular(kBorderRadius8),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderSide: const BorderSide(
+                color: AppColors.generalTertiary,
+              ),
+              borderRadius: BorderRadius.circular(kBorderRadius8),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(kBorderRadius8),
+              borderSide: const BorderSide(
+                color: AppColors.generalTertiary,
+              ),
+            ),
+            isDense: true,
+            fillColor: AppColors.background,
+            filled: true,
+            contentPadding:
+                EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(15),
+            ),
+          ),
+          isExpanded: true,
+          hint: widget.hintText,
+          icon: SvgPicture.asset(AssetNames.caretDown),
+          iconEnabledColor: AppColors.generalPrimary,
+          //iconSize: 3,
+          // buttonHeight: 60,
+          // buttonPadding: EdgeInsets.only(left: 20.w, right: 10.w),
+          dropdownDecoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+          ),
+          items: widget.items,
+          validator: widget.validator,
+          onChanged: widget.onChanged,
+          onSaved: widget.onSaved,
+          value: widget.value,
+        ),
+      ],
+    );
+  }
+}
