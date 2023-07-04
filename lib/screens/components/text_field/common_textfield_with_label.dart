@@ -42,7 +42,7 @@ class CommonTextFieldNewWithLabel extends StatefulWidget {
     this.disableBorder,
     this.fillColor,
     this.hintStyle,
-    required this.filled,
+    this.filled,
     this.textStyle,
     this.cursorColor,
     this.autoFocused,
@@ -71,7 +71,7 @@ class CommonTextFieldNewWithLabel extends StatefulWidget {
   TextDirection? hintDirection;
   final TextStyle? textStyle, hintStyle;
   final List<TextInputFormatter>? inputFormatters;
-  bool filled;
+  bool? filled;
   EdgeInsetsGeometry? contentPadding;
   bool? readOnly,
       obscure,
@@ -149,7 +149,7 @@ class _CommonTextFieldNewWithLabelState
           decoration: InputDecoration(
             isDense: widget.isDense ?? true,
             fillColor: widget.fillColor ?? AppColors.background,
-            filled: widget.filled,
+            filled: widget.filled ?? true,
             focusedBorder: widget.disableBorder == true
                 ? null
                 : OutlineInputBorder(
@@ -166,7 +166,8 @@ class _CommonTextFieldNewWithLabelState
                     // height: 1.7,
                     fontSize: 14),
             hintTextDirection: widget.hintDirection,
-            contentPadding: widget.contentPadding ?? EdgeInsets.zero,
+            contentPadding: widget.contentPadding ??
+                EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
             enabledBorder: widget.disableBorder == true
                 ? null
                 : OutlineInputBorder(
@@ -282,8 +283,8 @@ class _CommonTextFieldNewWithLabelState
                             width: widget.suffixWidth != null
                                 ? widget.suffixWidth!.h
                                 : 20.w,
-                            color:
-                                widget.suffixIconColor ?? AppColors.background,
+                            color: widget.suffixIconColor ??
+                                AppColors.generalPrimary,
                           ),
                           color: AppColors.background,
                         ),

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/screens/select_elect/auth/login_screen.dart';
 import 'package:select_elect/screens/select_elect/auth/otp_screen.dart';
 import 'package:select_elect/screens/select_elect/auth/sign_up.dart';
+import 'package:select_elect/screens/select_elect/botton_bar/bottom_bar.dart';
 import 'package:select_elect/screens/select_elect/home/home.dart';
 import 'package:select_elect/screens/select_elect/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/select_elect/splash/splash_screen.dart';
@@ -14,6 +16,7 @@ const routeLogin = '/login';
 const routeHome = '/routeHome';
 const routeOTP = '/routeOTP';
 const routeSignUp = '/routeSignUp';
+const routeDashboard = '/routeDashboard';
 
 class Routes {
   static final routes = [
@@ -28,6 +31,7 @@ class Routes {
     GetPage(
       name: routeLogin,
       page: () => const TKDismiss(LoginScreen()),
+    
     ),
     GetPage(
       name: routeHome,
@@ -41,6 +45,12 @@ class Routes {
       name: routeSignUp,
       page: () => const TKDismiss(SignUpScreen()),
     ),
+    GetPage(
+        name: routeDashboard,
+        page: () => const TKDismiss(BottomNavBar()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<DashboardController>(() => DashboardController());
+        })),
   ];
 }
 

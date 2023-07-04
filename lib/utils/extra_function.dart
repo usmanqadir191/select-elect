@@ -79,3 +79,12 @@ const List<Tab> tabs = [
     child: Text(AppTexts.campaign),
   ),
 ];
+
+final List<String> items = [
+  '2000',
+  '2004',
+  '2008',
+  '2012',
+  '2016',
+  '2020',
+];

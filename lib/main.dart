@@ -5,7 +5,10 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 
-void main() {
+import 'helpers/get_di.dart';
+
+Future<void> main() async {
+  await init();
   runApp(const MyApp());
 }
 

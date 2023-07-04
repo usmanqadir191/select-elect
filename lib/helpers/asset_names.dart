@@ -22,4 +22,18 @@ class AssetNames {
   static const cross = "${assetsIcon}cross.svg";
   static const eye = "${assetsIcon}eye.svg";
   static const eyeCross = "${assetsIcon}eye_crossed.svg";
+  static const marker = "${assetsIcon}marker.svg";
+  static const caretDown = "${assetsIcon}caret_down.svg";
+
+  ///bottomNav
+  static const homeFilled = "${assetsIcon}homeFilled.svg";
+  static const homeBorder = "${assetsIcon}home_Border.svg";
+  static const exploreFilled = "${assetsIcon}explore_Filled.svg";
+  static const exploreBorder = "${assetsIcon}explore_border.svg";
+  static const bellFilled = "${assetsIcon}bell_filled.svg";
+  static const bellBorder = "${assetsIcon}bell_border.svg";
+  static const addBorder = "${assetsIcon}add_border.svg";
+  static const addFilled = "${assetsIcon}add_filled.svg";
+  static const profileFilled = "${assetsIcon}profile_filled.svg";
+  static const profileBorder = "${assetsIcon}profile_border.svg";
 }
