@@ -19,4 +19,6 @@ class AssetNames {
   static const warning = "${assetsIcon}triangle-warning.svg";
   static const info = "${assetsIcon}info.svg";
   static const cross = "${assetsIcon}cross.svg";
+  static const eye = "${assetsIcon}eye.svg";
+  static const eyeCross = "${assetsIcon}eye_crossed.svg";
 }
