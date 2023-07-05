@@ -8,11 +8,11 @@ import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
-import '../../components/appbar/common_appbar.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({Key? key}) : super(key: key);
@@ -99,7 +99,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
             isActive: true,
             onTap: () {
               Util.verificationDialog();
-
             },
             title: AppTexts.createMyAccount,
             textColor: AppColors.white,

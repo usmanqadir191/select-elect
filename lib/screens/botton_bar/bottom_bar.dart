@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/asset_names.dart';
-import 'package:select_elect/screens/select_elect/home/home.dart';
+import 'package:select_elect/screens/home/home.dart';
 
 class BottomNavBar extends StatefulWidget {
   const BottomNavBar({Key? key}) : super(key: key);
