@@ -8,6 +8,7 @@ import 'package:select_elect/screens/auth/sign_up.dart';
 import 'package:select_elect/screens/botton_bar/bottom_bar.dart';
 import 'package:select_elect/screens/home/home.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_ballot_result.dart';
+import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/splash/splash_screen.dart';
 
@@ -21,6 +22,7 @@ const routeOTP = '/routeOTP';
 const routeSignUp = '/routeSignUp';
 const routeDashboard = '/routeDashboard';
 const routeHomeBallotResult = '/routeHomeBallotResult';
+const routeHomePoliticianProfile = '/routeHomePoliticianProfile';
 
 class Routes {
   static final routes = [
@@ -51,6 +53,10 @@ class Routes {
     GetPage(
       name: routeHomeBallotResult,
       page: () => const TKDismiss(HomeBallotResult()),
+    ),
+    GetPage(
+      name: routeHomePoliticianProfile,
+      page: () => const TKDismiss(PoliticianProfile()),
     ),
     GetPage(
         name: routeDashboard,

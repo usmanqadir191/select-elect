@@ -31,6 +31,7 @@ class AssetNames {
   static const angleDown = "${assetsIcon}angle_down.svg";
   static const unchecked = "${assetsIcon}uncheck_radio.svg";
   static const checkedRadio = "${assetsIcon}checked_radio.svg";
+  static const menu = "${assetsIcon}menu.svg";
 
   ///bottomNav
   static const homeFilled = "${assetsIcon}homeFilled.svg";

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -148,8 +149,13 @@ class HomeBallotResult extends StatelessWidget {
                                     itemBuilder: (context, cindex) {
                                       return Stack(
                                         children: [
-                                          CommonCandidateImage(
-                                              image: resultList[index].image[0]),
+                                          GestureDetector(
+                                            onTap: () {
+                                              Get.toNamed(routeHomePoliticianProfile);
+                                            },
+                                            child: CommonCandidateImage(
+                                                image: resultList[index].image[0]),
+                                          ),
                                           if (homeController.showCompare.isTrue)
                                             Positioned(
                                                 right: 30.w,
@@ -198,8 +204,13 @@ class HomeBallotResult extends StatelessWidget {
                                       itemBuilder: (context, dindex) {
                                         return Stack(
                                           children: [
-                                            CommonCandidateImage(
-                                                image: resultList[index].image[dindex]),
+                                            GestureDetector(
+                                              onTap: () {
+                                                Get.toNamed(routeHomePoliticianProfile);
+                                              },
+                                              child: CommonCandidateImage(
+                                                  image: resultList[index].image[dindex]),
+                                            ),
                                             if (homeController.showCompare.isTrue)
                                               Positioned(
                                                   right: 30.w,
