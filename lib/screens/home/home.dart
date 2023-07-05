@@ -9,8 +9,8 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/asset_names.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/select_elect/home/home_find_ballot/home_find_ballot.dart';
-import 'package:select_elect/screens/select_elect/home/component/home_warning_msg.dart';
+import 'package:select_elect/screens/home/component/home_warning_msg.dart';
+import 'package:select_elect/screens/home/home_find_ballot/home_find_ballot.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class HomeScreen extends StatefulWidget {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
+<<<<<<< HEAD
 import 'package:select_elect/screens/select_elect/auth/login_screen.dart';
 import 'package:select_elect/screens/select_elect/auth/otp_screen.dart';
 import 'package:select_elect/screens/select_elect/auth/sign_up.dart';
@@ -9,6 +10,15 @@ import 'package:select_elect/screens/select_elect/home/home.dart';
 import 'package:select_elect/screens/select_elect/home/home_find_ballot/home_ballot_result.dart';
 import 'package:select_elect/screens/select_elect/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/select_elect/splash/splash_screen.dart';
+=======
+import 'package:select_elect/screens/auth/login_screen.dart';
+import 'package:select_elect/screens/auth/otp_screen.dart';
+import 'package:select_elect/screens/auth/sign_up.dart';
+import 'package:select_elect/screens/botton_bar/bottom_bar.dart';
+import 'package:select_elect/screens/home/home.dart';
+import 'package:select_elect/screens/on_boarding/on_boarding.dart';
+import 'package:select_elect/screens/splash/splash_screen.dart';
+>>>>>>> pre_live
 import 'package:select_elect/utils/keyboard_dismiss.dart';
 
 const routeSplash = '/Splash';

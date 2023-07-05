@@ -92,8 +92,8 @@ class _CommonOTPState extends State<CommonOTP> {
           length: 4,
           obscureText: true,
           obscuringWidget: Container(
-            height: 12.sp,
-            width: 12.sp,
+            height: 12.h,
+            width: 12.h,
             decoration: const BoxDecoration(
                 color: AppColors.generalPrimary, shape: BoxShape.circle),
           ),
@@ -124,7 +124,7 @@ class _CommonOTPState extends State<CommonOTP> {
         size25sp,
         MainButton(
           isActive: true,
-          height: 55.sp,
+          height: 55.h,
           title: AppTexts.didNotGetTheCode,
           textColor: AppColors.white,
         ),
@@ -135,7 +135,7 @@ class _CommonOTPState extends State<CommonOTP> {
   final defaultPinTheme = PinTheme(
     width: 85.h,
     height: 85.h,
-    margin: EdgeInsets.symmetric(horizontal: 8.sp),
+    margin: EdgeInsets.symmetric(horizontal: 8.w),
     textStyle: AppTextStyle.headingsH4,
     decoration: BoxDecoration(
       color: AppColors.white,
