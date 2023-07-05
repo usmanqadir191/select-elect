@@ -58,4 +58,6 @@ class AppTexts {
   static const String verifyEmailAddress = "Verify Email Address";
   static const String state = "State";
   static const String yearOfElection = "Year of Election";
+  static const String incumbents = "Incumbents";
+  static const String candidates = "Candidates";
 }

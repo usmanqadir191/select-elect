@@ -5,6 +5,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/asset_names.dart';
 
 String? emailValidator(String? value, String? validationError) {
   value = value.toString().trim();
@@ -87,4 +88,16 @@ final List<String> items = [
   '2012',
   '2016',
   '2020',
+];
+
+final List<String> resultImage = [
+  AssetNames.candidate,
+  AssetNames.candidate,
+  AssetNames.candidate,
+];
+
+final List<String> heading = [
+  "President of the United States",
+  "Vice President of the United States",
+  "U.S. Senator"
 ];

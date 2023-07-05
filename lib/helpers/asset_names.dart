@@ -24,6 +24,9 @@ class AssetNames {
   static const eyeCross = "${assetsIcon}eye_crossed.svg";
   static const marker = "${assetsIcon}marker.svg";
   static const caretDown = "${assetsIcon}caret_down.svg";
+  static const compare = "${assetsIcon}compare.svg";
+  static const angleUp = "${assetsIcon}angle_up.svg";
+  static const angleDown = "${assetsIcon}angle_down.svg";
 
   ///bottomNav
   static const homeFilled = "${assetsIcon}homeFilled.svg";
@@ -36,4 +39,7 @@ class AssetNames {
   static const addFilled = "${assetsIcon}add_filled.svg";
   static const profileFilled = "${assetsIcon}profile_filled.svg";
   static const profileBorder = "${assetsIcon}profile_border.svg";
+
+  ///images
+  static const candidate = "${assetsImage}candidate.png";
 }

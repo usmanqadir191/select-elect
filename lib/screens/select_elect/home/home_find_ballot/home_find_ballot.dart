@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -53,6 +55,9 @@ class HomeFindBallot extends StatelessWidget {
             isActive: true,
             titleStyle: AppTextStyle.bodyNormalBold
                 .copyWith(fontSize: 16.sp, color: AppColors.background),
+            onTap: () {
+              Get.toNamed(routeHomeBallotResult);
+            },
           ),
         ],
       ),

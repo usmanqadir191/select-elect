@@ -59,7 +59,7 @@ class _SplashScreenState extends State<SplashScreen> {
   onBoardingNavigation() {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
       Future.delayed(const Duration(seconds: 3), () {
-        Get.offAllNamed(routeOnBoarding);
+        Get.offAllNamed(routeDashboard);
       });
     });
   }

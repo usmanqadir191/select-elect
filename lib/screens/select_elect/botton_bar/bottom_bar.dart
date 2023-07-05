@@ -75,7 +75,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     SizedBox(
-                      width: 71.sp,
+                      width: 78.w,
                       child: SvgPicture.asset(
                         index == dashboardController.currentIndex.value
                             ? listOfIconsFilled[index]
