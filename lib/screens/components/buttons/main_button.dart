@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:select_elect/configs/size_config.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -34,35 +35,51 @@ class MainButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-        onPressed: isActive == true ? onTap : null,
-        clipBehavior: Clip.none,
-        style: ElevatedButton.styleFrom(
-            elevation: 0,
-            minimumSize: Size(
-                width ?? MediaQuery.of(context).size.width, height ?? 48.h),
-            backgroundColor: isOutlined == true
-                ? AppColors.background
-                : color ?? AppColors.primary,
-            foregroundColor: isOutlined == true
-                ? AppColors.generalDisabled
-                : color ?? AppColors.primary,
-            disabledForegroundColor: AppColors.generalDisabled,
-            side: isOutlined == true
-                ? BorderSide(
-                    color: borderColor ?? AppColors.generalTertiary, width: 1.w)
-                : BorderSide.none,
-            shape: RoundedRectangleBorder(
+    if (isOutlined != true) {
+      return InkWell(
+        onTap: onTap,
+        child: Container(
+          height: height ?? 48.sp,
+          width: width ?? SizeConfig.screenWidth,
+          decoration: BoxDecoration(
+              color: isActive != true
+                  ? AppColors.generalDisabled
+                  : color ?? AppColors.primary,
               borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
-            )),
-        child: Text(
-          title,
-          style: titleStyle ??
-              AppTextStyle.bodyNormalBold.copyWith(
-                  color: isActive != true
-                      ? AppColors.generalOnDisabled
-                      : textColor ?? AppColors.primary),
-        ));
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8)),
+          child: Center(
+            child: Text(
+              title,
+              style: titleStyle ??
+                  AppTextStyle.bodyNormalBold.copyWith(
+                      color: isActive != true
+                          ? AppColors.generalOnDisabled
+                          : textColor ?? AppColors.primary),
+            ),
+          ),
+        ),
+      );
+    } else {
+      return InkWell(
+        onTap: onTap,
+        child: Container(
+          height: height ?? 40.sp,
+          width: width ?? SizeConfig.screenWidth,
+          decoration: BoxDecoration(
+              color: Colors.transparent,
+              border: Border.all(
+                color: AppColors.generalTertiary,
+              ),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8)),
+          child: Center(
+            child: Text(
+              title,
+              style: titleStyle ?? AppTextStyle.bodyNormalBold,
+            ),
+          ),
+        ),
+      );
+    }
   }
 }
