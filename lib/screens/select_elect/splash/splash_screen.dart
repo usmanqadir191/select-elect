@@ -3,11 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/configs/size_config.dart';
+import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/asset_names.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
-import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -32,24 +32,23 @@ class _SplashScreenState extends State<SplashScreen> {
         height: SizeConfig.screenHeight,
         width: SizeConfig.screenWidth,
         color: AppColors.background,
-        alignment: Alignment.center,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SvgDisplayComponent(
-              iconPath: AssetNames.logo,
-              height: 48.w,
-              width: 42.h,
-            ),
-            WidgetSpacer(
-              width: 12.w,
-            ),
-            ImageDisplayComponent(
-              imagePath: AssetNames.name,
-              width: 250.w,
-            ),
-          ],
+        child: Center(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SvgDisplayComponent(
+                iconPath: AssetNames.logo,
+                height: 45.sp,
+                width: 45.sp,
+              ),
+              sizeW7sp,
+              ImageDisplayComponent(
+                imagePath: AssetNames.name,
+                width: 250.sp,
+              ),
+            ],
+          ),
         ),
       ),
     );
