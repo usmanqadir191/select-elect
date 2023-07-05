@@ -1,10 +1,12 @@
 import 'package:get/get.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import '../controller/dashboard_controller.dart';
 
 Future<void> init() async {
   // Controller
 
   Get.lazyPut(() => DashboardController());
+  Get.lazyPut(() => HomeController());
 
   //
   // await Hive.initFlutter();

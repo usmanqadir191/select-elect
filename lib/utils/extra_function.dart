@@ -94,10 +94,12 @@ final List<String> resultImage = [
   AssetNames.candidate,
   AssetNames.candidate,
   AssetNames.candidate,
+  AssetNames.candidate,
 ];
 
 final List<String> heading = [
   "President of the United States",
   "Vice President of the United States",
+  "U.S. Senator",
   "U.S. Senator"
 ];

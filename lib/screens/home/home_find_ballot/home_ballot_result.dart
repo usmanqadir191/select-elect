@@ -1,75 +1,299 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:select_elect/constants/space_constants.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/select_elect/home/component/ballot_result_expandable.dart';
-import 'package:select_elect/screens/select_elect/home/component/ballow_result_text.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/divider/common_divider.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/home/component/ballow_result_text.dart';
+import 'package:select_elect/screens/home/component/common_candidate_image.dart';
+import 'package:select_elect/utils/util.dart';
 
-class HomeBallotResult extends StatefulWidget {
+class HomeBallotResult extends StatelessWidget {
   const HomeBallotResult({super.key});
 
   @override
-  State<HomeBallotResult> createState() => _HomeBallotResultState();
-}
-
-class _HomeBallotResultState extends State<HomeBallotResult> {
-  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: customAppBar(
-        showBackButton: true,
-        title: 'Arizona, 2020',
-        centerTitle: false,
-        actions: [
-          SvgPicture.asset(
-            AssetNames.compare,
-          ),
-          sizeW16sp
-        ],
-        // bottom:
-      ),
-      body: Column(
-        children: [
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            decoration: BoxDecoration(color: AppColors.background, boxShadow: [
-              BoxShadow(
-                color: AppColors.primary700.withOpacity(0.04),
-                blurRadius: 4,
-                spreadRadius: 0,
-                offset: const Offset(0, 4),
-              )
-            ]),
-            child: const IntrinsicHeight(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  BallotResultText(text: AppTexts.incumbents),
-                  VerticalDivider(
-                    color: AppColors.generalTertiary,
-                    thickness: 1,
-                  ),
-                  BallotResultText(text: AppTexts.candidates),
-                ],
+    return GetBuilder<HomeController>(builder: (homeController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: customAppBar(
+          showBackButton: true,
+          onLeadingTap: () {
+            if (homeController.showCompare.isTrue) {
+              homeController.compareList.clear();
+              homeController.updateShowCompare(false);
+            } else {
+              Get.back();
+            }
+          },
+          title: homeController.showCompare.isFalse ? 'Arizona, 2020' : "Compare",
+          centerTitle: false,
+          actions: [
+            homeController.showCompare.isFalse
+                ? GestureDetector(
+                    onTap: () {
+                      homeController.updateShowCompare(true);
+                      Util.showErrorSnackBar("Select 2 Candidates to compare");
+                    },
+                    child: SvgPicture.asset(
+                      AssetNames.compare,
+                    ),
+                  )
+                : const SizedBox(),
+            WidgetSpacer(
+              width: 16.w,
+            ),
+          ],
+        ),
+        body: Column(
+          children: [
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              decoration: BoxDecoration(color: AppColors.background, boxShadow: [
+                BoxShadow(
+                  color: AppColors.primary700.withOpacity(0.04),
+                  blurRadius: 4,
+                  spreadRadius: 0,
+                  offset: const Offset(0, 4),
+                )
+              ]),
+              child: const IntrinsicHeight(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    BallotResultText(text: AppTexts.incumbents),
+                    VerticalDivider(
+                      color: AppColors.generalTertiary,
+                      thickness: 1,
+                    ),
+                    BallotResultText(text: AppTexts.candidates),
+                  ],
+                ),
               ),
             ),
-          ),
-          Expanded(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                Expansiontile(),
-              ],
-            ),
-          )
-        ],
-      ),
-    );
+            Expanded(
+              child: ListView(
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                children: [
+                  ListView.builder(
+                    itemCount: resultList.length,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding: EdgeInsets.zero,
+                    itemBuilder: (context1, index) {
+                      return Column(
+                        children: [
+                          if (index != 0) const CommonDivider(),
+                          GestureDetector(
+                            onTap: () {
+                              homeController.updateBallotResultSelectedIndex(index);
+
+                              if (index == homeController.ballotResultSelectIndex.value &&
+                                  resultList[index].isOpen == false) {
+                                homeController.updateIsOpen(true, index);
+                              } else if (index ==
+                                      homeController.ballotResultSelectIndex.value &&
+                                  resultList[index].isOpen == true) {
+                                homeController.updateIsOpen(false, index);
+                              }
+                            },
+                            child: Container(
+                              color: AppColors.generalBG,
+                              padding:
+                                  EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    resultList[index].heading,
+                                    style: AppTextStyle.bodyNormalBold
+                                        .copyWith(fontSize: 16.sp),
+                                  ),
+                                  SvgPicture.asset(resultList[index].isOpen == true &&
+                                          homeController.ballotResultSelectIndex.value ==
+                                              index
+                                      ? AssetNames.angleUp
+                                      : AssetNames.angleDown)
+                                ],
+                              ),
+                            ),
+                          ),
+                          const CommonDivider(),
+                          if (resultList[index].isOpen == true)
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: ListView.builder(
+                                    itemCount: resultList[index].image.length > 1
+                                        ? 1
+                                        : resultList[index].image.length,
+                                    shrinkWrap: true,
+                                    padding: EdgeInsets.zero,
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    itemBuilder: (context, cindex) {
+                                      return Stack(
+                                        children: [
+                                          CommonCandidateImage(
+                                              image: resultList[index].image[0]),
+                                          if (homeController.showCompare.isTrue)
+                                            Positioned(
+                                                right: 30.w,
+                                                top: 23.h,
+                                                child: GestureDetector(
+                                                  onTap: () {
+                                                    homeController
+                                                        .updateBallotCompareIndexOne(
+                                                            cindex);
+
+                                                    if (homeController
+                                                            .compareList.length <
+                                                        2) {
+                                                      homeController.compareList.insert(
+                                                          0, resultList[index].heading);
+                                                    } else {
+                                                      homeController.compareList
+                                                          .removeAt(0);
+                                                      homeController.compareList.insert(
+                                                          0, resultList[index].heading);
+                                                    }
+                                                  },
+                                                  child: SvgPicture.asset(cindex ==
+                                                          homeController
+                                                              .ballotResultCompareIndexOne
+                                                              .value
+                                                      ? AssetNames.checkedRadio
+                                                      : AssetNames.unchecked),
+                                                )),
+                                        ],
+                                      );
+                                    },
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Container(
+                                    decoration: const BoxDecoration(
+                                        border: Border(
+                                            left: BorderSide(
+                                                color: AppColors.generalTertiary))),
+                                    child: ListView.builder(
+                                      itemCount: resultList[index].image.length,
+                                      shrinkWrap: true,
+                                      padding: EdgeInsets.zero,
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      itemBuilder: (context, dindex) {
+                                        return Stack(
+                                          children: [
+                                            CommonCandidateImage(
+                                                image: resultList[index].image[dindex]),
+                                            if (homeController.showCompare.isTrue)
+                                              Positioned(
+                                                  right: 30.w,
+                                                  top: 23.h,
+                                                  child: GestureDetector(
+                                                    onTap: () {
+                                                      homeController
+                                                          .updateBallotCompareIndexTwo(
+                                                              dindex);
+                                                      if (homeController
+                                                              .compareList.length <
+                                                          2) {
+                                                        homeController.compareList.insert(
+                                                            1, resultList[index].heading);
+                                                      } else {
+                                                        homeController.compareList
+                                                            .removeAt(1);
+                                                        homeController.compareList.insert(
+                                                            1, resultList[index].heading);
+                                                      }
+                                                    },
+                                                    child: SvgPicture.asset(dindex ==
+                                                            homeController
+                                                                .ballotResultCompareIndexTwo
+                                                                .value
+                                                        ? AssetNames.checkedRadio
+                                                        : AssetNames.unchecked),
+                                                  ))
+                                          ],
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                ],
+              ),
+            )
+          ],
+        ),
+        bottomNavigationBar: homeController.compareList.isNotEmpty
+            ? Container(
+                height: 124.h,
+                color: AppColors.background,
+                padding: EdgeInsets.symmetric(
+                  horizontal: 20.w,
+                ),
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          const Text(
+                            "Joseph R. Biden",
+                            style: AppTextStyle.bodySmallRegular,
+                          ),
+                          SizedBox(
+                            width: 24.w,
+                            child: const Text(
+                              "Vs",
+                              style: AppTextStyle.bodySmallRegular,
+                            ),
+                          ),
+                          const Text(
+                            "Donald J. Trump",
+                            style: AppTextStyle.bodySmallRegular,
+                          )
+                        ],
+                      ),
+                    ),
+                    MainButton(
+                      title: homeController.compareList.length == 1
+                          ? "Select one More person"
+                          : homeController.compareList.length == 2
+                              ? "Compare"
+                              : "",
+                      isActive: homeController.compareList.length == 2 ? true : false,
+                      onTap: () {},
+                      textColor: homeController.compareList.length == 2
+                          ? AppColors.white
+                          : AppColors.generalOnDisabled,
+                    )
+                  ],
+                ),
+              )
+            : const SizedBox(),
+      );
+    });
   }
 }

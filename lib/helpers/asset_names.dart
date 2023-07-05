@@ -24,9 +24,13 @@ class AssetNames {
   static const eyeCross = "${assetsIcon}eye_crossed.svg";
   static const marker = "${assetsIcon}marker.svg";
   static const caretDown = "${assetsIcon}caret_down.svg";
+
+  ///find a ballot
   static const compare = "${assetsIcon}compare.svg";
   static const angleUp = "${assetsIcon}angle_up.svg";
   static const angleDown = "${assetsIcon}angle_down.svg";
+  static const unchecked = "${assetsIcon}uncheck_radio.svg";
+  static const checkedRadio = "${assetsIcon}checked_radio.svg";
 
   ///bottomNav
   static const homeFilled = "${assetsIcon}homeFilled.svg";
@@ -41,5 +45,5 @@ class AssetNames {
   static const profileBorder = "${assetsIcon}profile_border.svg";
 
   ///images
-  static const candidate = "${assetsImage}candidate.png";
+  static const candidate = "${assetsImage}candidate.jpg";
 }
