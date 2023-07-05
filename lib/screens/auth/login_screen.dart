@@ -7,13 +7,13 @@ import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/auth/widgets/email_phone_swapping.dart';
+import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
-import 'package:select_elect/screens/select_elect/auth/widgets/email_phone_swapping.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
-
-import '../../components/appbar/common_appbar.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -113,12 +113,14 @@ class _LoginScreenState extends State<LoginScreen> {
             Get.offNamed(Get.previousRoute);
           }),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 19.sp),
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            size8sp,
+            WidgetSpacer(
+              height: 16.h,
+            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -128,7 +130,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ],
             ),
-            size25sp,
+            WidgetSpacer(
+              height: 24.h,
+            ),
             EmailPhoneSwapping(
               isEmailSelected: isEmailSelected,
               onEmailTap: () {
