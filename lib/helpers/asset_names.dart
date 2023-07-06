@@ -32,6 +32,14 @@ class AssetNames {
   static const unchecked = "${assetsIcon}uncheck_radio.svg";
   static const checkedRadio = "${assetsIcon}checked_radio.svg";
   static const menu = "${assetsIcon}menu.svg";
+  static const linkSvg = "${assetsIcon}like.svg";
+  static const angleRight = "${assetsIcon}angle_right.svg";
+  static const globe = "${assetsIcon}globe.svg";
+  static const envelope = "${assetsIcon}envelope.svg";
+  static const phoneSvg = "${assetsIcon}phone.svg";
+  static const personSvg = "${assetsIcon}person.svg";
+  static const shareSVG = "${assetsIcon}share.svg";
+  static const dividerSvg = "${assetsIcon}divider.svg";
 
   ///bottomNav
   static const homeFilled = "${assetsIcon}homeFilled.svg";
@@ -47,4 +55,5 @@ class AssetNames {
 
   ///images
   static const candidate = "${assetsImage}candidate.jpg";
+  static const coverImage = "${assetsImage}cover.jpg";
 }

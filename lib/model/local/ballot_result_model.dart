@@ -24,8 +24,5 @@ List<BallotResultModel> resultList = [
       isOpen: false,
       compare: false),
   BallotResultModel(
-      heading: "U.S Senator ",
-      image: resultImage,
-      isOpen: false,
-      compare: false),
+      heading: "U.S Senator ", image: resultImage, isOpen: false, compare: false),
 ];

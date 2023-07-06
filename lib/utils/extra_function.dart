@@ -80,6 +80,29 @@ const List<Tab> tabs = [
     child: Text(AppTexts.campaign),
   ),
 ];
+const List<Tab> homePoliticianProfile = [
+  Tab(
+    child: Text(AppTexts.details),
+  ),
+  Tab(
+    child: Text(AppTexts.timeline),
+  ),
+];
+
+const List<Tab> homePoliticianStatsTab = [
+  Tab(
+    child: Text(AppTexts.follower),
+  ),
+  Tab(
+    child: Text(AppTexts.endorsements),
+  ),
+  Tab(
+    child: Text(AppTexts.likes),
+  ),
+  Tab(
+    child: Text(AppTexts.volunteers),
+  ),
+];
 
 final List<String> items = [
   '2000',
