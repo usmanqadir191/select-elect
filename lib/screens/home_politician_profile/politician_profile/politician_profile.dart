@@ -1,47 +1,160 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/asset_names.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/home_politician_profile/component/politician_details.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
+import 'package:select_elect/screens/home_politician_profile/component/politician_stats.dart';
+import 'dart:math' as math;
+
+import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class PoliticianProfile extends StatelessWidget {
   const PoliticianProfile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: customAppBar(
-        showBackButton: true,
-        actions: [
-          SvgPicture.asset(
-            AssetNames.compare,
-          ),
-          SvgPicture.asset(
-            AssetNames.search,
-          ),
-          SvgPicture.asset(
-            AssetNames.menu,
-          ),
-          WidgetSpacer(
-            width: 16.w,
-          ),
-        ],
-        // bottom:
-      ),
-      body: const SingleChildScrollView(
-        child: Column(
-          children: [
-            PoliticianProfileImage(
-              coverImage: AssetNames.candidate,
-              profile: AssetNames.candidate,
+    return GetBuilder<HomeController>(builder: (homeController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: customAppBar(
+          showBackButton: true,
+          actions: [
+            SvgPicture.asset(
+              AssetNames.compare,
+            ),
+            SvgPicture.asset(
+              AssetNames.search,
+            ),
+            SvgPicture.asset(
+              AssetNames.menu,
+            ),
+            WidgetSpacer(
+              width: 16.w,
             ),
           ],
         ),
-      ),
-    );
+        body: DefaultTabController(
+          length: 2,
+          child: NestedScrollView(
+            controller: homeController.scrollController,
+            floatHeaderSlivers: true,
+            headerSliverBuilder: (context, innerBoxIsScrolled) {
+              return [
+                const SliverToBoxAdapter(
+                  child: PoliticianProfileImage(
+                    coverImage: AssetNames.coverImage,
+                    profile: AssetNames.candidate,
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: WidgetSpacer(
+                    height: 8.h,
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: PoliticianStats(
+                      partyName: "DEMOCRATS",
+                      politicianName: "Joseph R. Biden",
+                      position: "President of the United States",
+                      positionDate: "(Jan 20, 2021 – Present)",
+                      followers: "235k",
+                      endorsements: "56",
+                      likes: "1.5M",
+                      volunteers: "1.2k",
+                      followOnTap: () {
+                        Util().createAccountToContinue();
+                      },
+                      endorseOnTap: () {},
+                      likeOnTap: () {},
+                      becomeVolunteerOnTap: () {
+                        Get.toNamed(routeBecomeVolunteer);
+                      }),
+                ),
+                SliverPersistentHeader(
+                  pinned: true,
+                  floating: false,
+                  delegate: _SliverAppBarDelegate(
+                    maxHeight: 52.h,
+                    minHeight: 52.h,
+                    child: Container(
+                      padding: EdgeInsets.only(top: 18.h),
+                      decoration: BoxDecoration(color: AppColors.white, boxShadow: [
+                        BoxShadow(
+                            color: AppColors.primary700.withOpacity(0.04),
+                            offset: const Offset(0, 4),
+                            blurRadius: 4,
+                            spreadRadius: 0)
+                      ]),
+                      child: TabBar(
+                        indicatorWeight: 1,
+                        isScrollable: false,
+                        indicatorColor: AppColors.secondary500,
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        labelColor: AppColors.primary,
+                        unselectedLabelColor: AppColors.generalSecondary,
+                        labelPadding: EdgeInsets.symmetric(horizontal: 9.w),
+                        labelStyle: AppTextStyle.bodySmallMedium
+                            .copyWith(color: AppColors.primary, fontSize: 14.sp),
+                        unselectedLabelStyle: AppTextStyle.bodyNormalRegular
+                            .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
+                        tabs: homePoliticianProfile,
+                      ),
+                    ),
+                  ),
+                ),
+              ];
+            },
+            body: Container(
+              color: AppColors.background,
+              child: TabBarView(
+                // controller: _tabController,
+                children: [
+                  PoliticianDetails(),
+                  Container(),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    });
+  }
+}
+
+class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
+  _SliverAppBarDelegate({
+    required this.minHeight,
+    required this.maxHeight,
+    required this.child,
+  });
+  final double minHeight;
+  final double maxHeight;
+  final Widget child;
+
+  @override
+  double get minExtent => minHeight;
+
+  @override
+  double get maxExtent => math.max(maxHeight, minHeight);
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return SizedBox.expand(child: child);
+  }
+
+  @override
+  bool shouldRebuild(_SliverAppBarDelegate oldDelegate) {
+    return maxHeight != oldDelegate.maxHeight ||
+        minHeight != oldDelegate.minHeight ||
+        child != oldDelegate.child;
   }
 }

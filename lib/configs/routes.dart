@@ -7,10 +7,13 @@ import 'package:select_elect/screens/auth/otp_screen.dart';
 import 'package:select_elect/screens/auth/sign_up.dart';
 import 'package:select_elect/screens/botton_bar/bottom_bar.dart';
 import 'package:select_elect/screens/home/home.dart';
+import 'package:select_elect/screens/home/home_find_ballot/home_ballot_compare_result.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_ballot_result.dart';
+import 'package:select_elect/screens/home_politician_profile/become_volunteer/politician_volunteer.dart';
 import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
 import 'package:select_elect/screens/home/home_newsfeed/post_info_screen.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile.dart';
+import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile_states_user.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/splash/splash_screen.dart';
 
@@ -25,6 +28,9 @@ const routeSignUp = '/routeSignUp';
 const routeDashboard = '/routeDashboard';
 const routeHomeBallotResult = '/routeHomeBallotResult';
 const routeHomePoliticianProfile = '/routeHomePoliticianProfile';
+const routePoliticianProfileStats = '/routePoliticianProfileStateUser';
+const routeHomeBallotCompareResult = '/routeHomeBallotCompareResult';
+const routeBecomeVolunteer = '/routeBecomeVolunteer';
 const routePostInfo = '/routePostInfo';
 const routeCreatePost = '/routeCreatePost';
 
@@ -61,6 +67,18 @@ class Routes {
     GetPage(
       name: routeHomePoliticianProfile,
       page: () => const TKDismiss(PoliticianProfile()),
+    ),
+    GetPage(
+      name: routePoliticianProfileStats,
+      page: () => const TKDismiss(PoliticianProfileStatesUser()),
+    ),
+    GetPage(
+      name: routeHomeBallotCompareResult,
+      page: () => const TKDismiss(HomeBallotCompareResult()),
+    ),
+    GetPage(
+      name: routeBecomeVolunteer,
+      page: () => const TKDismiss(PoliticianVolunteer()),
     ),
     GetPage(
         name: routeDashboard,

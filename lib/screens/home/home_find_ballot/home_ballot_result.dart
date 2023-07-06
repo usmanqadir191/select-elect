@@ -1,11 +1,8 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -181,7 +178,6 @@ class HomeBallotResult extends StatelessWidget {
                                                   child: SvgPicture.asset(cindex ==
                                                           homeController
                                                               .ballotResultCompareIndexOne
-                                                              .value
                                                       ? AssetNames.checkedRadio
                                                       : AssetNames.unchecked),
                                                 )),
@@ -235,7 +231,6 @@ class HomeBallotResult extends StatelessWidget {
                                                     child: SvgPicture.asset(dindex ==
                                                             homeController
                                                                 .ballotResultCompareIndexTwo
-                                                                .value
                                                         ? AssetNames.checkedRadio
                                                         : AssetNames.unchecked),
                                                   ))
@@ -295,7 +290,9 @@ class HomeBallotResult extends StatelessWidget {
                               ? "Compare"
                               : "",
                       isActive: homeController.compareList.length == 2 ? true : false,
-                      onTap: () {},
+                      onTap: () {
+                        Get.toNamed(routeHomeBallotCompareResult);
+                      },
                       textColor: homeController.compareList.length == 2
                           ? AppColors.white
                           : AppColors.generalOnDisabled,

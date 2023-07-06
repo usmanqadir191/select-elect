@@ -1,14 +1,23 @@
 // ignore_for_file: no_leading_underscores_for_local_identifiers, unused_local_variable
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl_phone_field/country_picker_dialog.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
+import 'package:select_elect/screens/components/circle_border_box.dart';
+import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/helpers/asset_names.dart';
 import 'package:select_elect/screens/components/buttons/text_icon_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -47,13 +56,12 @@ class Util {
       snackPosition: SnackPosition.BOTTOM,
       titleText: Text(
         message,
-        style: AppTextStyle.bodyNormalRegular
-            .copyWith(color: AppColors.background),
+        style: AppTextStyle.bodyNormalRegular.copyWith(color: AppColors.background),
       ),
       messageText: const SizedBox(),
       padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
       margin: EdgeInsets.only(bottom: 70.h, left: 16.w, right: 16.w),
-      backgroundColor: AppColors.primary,
+      backgroundColor: AppColors.generalPrimary,
     );
   }
 
@@ -72,6 +80,143 @@ class Util {
 
   static void dismiss() {
     EasyLoading.dismiss();
+  }
+
+  void createAccountToContinue() {
+    Get.bottomSheet(
+      ignoreSafeArea: false,
+      isDismissible: true,
+      isScrollControlled: true,
+      enterBottomSheetDuration: const Duration(milliseconds: 200),
+      exitBottomSheetDuration: const Duration(milliseconds: 200),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      backgroundColor: AppColors.white,
+      enableDrag: false,
+      StatefulBuilder(builder: (context, StateSetter setState) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                AppTexts.createAccountToContinue,
+                style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              MainButtonWithIcon(
+                onTap: () {
+                  Get.toNamed(routeSignUp, arguments: [true]);
+                },
+                isActive: true,
+                title: AppTexts.signUpWithEmail,
+                color: AppColors.primary,
+                isOutlined: false,
+                isBefore: true,
+                textColor: AppColors.background,
+                iconPath: AssetNames.email,
+                iconColor: AppColors.background,
+              ),
+              WidgetSpacer(
+                height: 8.h,
+              ),
+
+              ///continue with phone button widget
+              ///
+              MainButtonWithIcon(
+                onTap: () {
+                  Get.toNamed(routeSignUp, arguments: [false]);
+                },
+                isActive: true,
+                title: AppTexts.continueWithPhone,
+                isBefore: true,
+                isOutlined: true,
+                textColor: AppColors.generalPrimary,
+                iconPath: AssetNames.phone,
+                iconColor: AppColors.generalPrimary,
+              ),
+
+              //spacer
+              WidgetSpacer(
+                height: 8.h,
+              ),
+
+              ///continue as guest button widget
+              const MainButtonWithIcon(
+                title: AppTexts.continueAsGuest,
+                isBefore: true,
+                isOutlined: true,
+                textColor: AppColors.generalPrimary,
+                iconPath: AssetNames.person,
+                iconColor: AppColors.generalPrimary,
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  ///sign in with google button
+                  CircleBorderedBox(
+                      child: ImageDisplayComponent(
+                    imagePath: AssetNames.googleLogo,
+                    height: 24.h,
+                    width: 24.w,
+                  )),
+
+                  //spacer
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
+
+                  //sign in with apple button widget
+                  CircleBorderedBox(
+                      child: Center(
+                    child: ImageDisplayComponent(
+                      imagePath: AssetNames.appleLogo,
+                      height: 24.h,
+                      width: 24.w,
+                    ),
+                  ))
+                ],
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Text(
+                    AppTexts.alreadyHaveAnAccount,
+                    style: AppTextStyle.bodyNormalRegular,
+                  ),
+                  WidgetSpacer(
+                    width: 2.w,
+                  ),
+                  InkWell(
+                    onTap: () {
+                      Get.toNamed(routeLogin);
+                    },
+                    child: Text(
+                      AppTexts.login,
+                      style: AppTextStyle.headingsH4.copyWith(color: AppColors.Secondary),
+                    ),
+                  )
+                ],
+              ),
+
+              WidgetSpacer(
+                height: Platform.isIOS ? 40.h : 16.h,
+              ),
+            ],
+          ),
+        );
+      }),
+    );
   }
 
   // static String getTime(dynamic time) {
