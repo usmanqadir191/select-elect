@@ -10,7 +10,9 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/screens/components/text_field/phone_field_widgets.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -39,7 +41,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          size15sp,
+          WidgetSpacer(
+            height: 24.h,
+          ),
           //first name field
           CommonTextFieldNewWithLabel(
               outerLabelText: AppTexts.firstName,
@@ -53,7 +57,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 validateField(value!);
               },
               filled: false),
-          size15sp,
+          WidgetSpacer(
+            height: 16.h,
+          ),
           //first name field
           CommonTextFieldNewWithLabel(
               outerLabelText: AppTexts.lastName,
@@ -67,7 +73,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 validateField(value!);
               },
               filled: false),
-          size15sp,
+          WidgetSpacer(
+            height: 16.h,
+          ),
           CommonTextFieldNewWithLabel(
               outerLabelText: AppTexts.email,
               hintText: AppTexts.emailHintText,
@@ -81,7 +89,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 emailValidator(value, "Email is required");
               },
               filled: false),
-          size15sp,
+          WidgetSpacer(
+            height: 16.h,
+          ),
           CommonTextFieldNewWithLabel(
               outerLabelText: AppTexts.password,
               isRequired: true,
@@ -94,7 +104,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 passwordValidator(value, "");
               },
               filled: false),
-          size15sp,
+          WidgetSpacer(
+            height: 16.h,
+          ),
           MainButton(
             isActive: true,
             onTap: () {
@@ -126,8 +138,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 validateField(value!);
               },
               filled: false),
-          size15sp,
-
+          WidgetSpacer(
+            height: 16.h,
+          ),
           //last name field
           CommonTextFieldNewWithLabel(
               outerLabelText: AppTexts.lastName,
@@ -145,15 +158,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
           ///phone field
           ///
-          Util.phoneFieldLabel(
+          PhoneFieldWidgets.phoneFieldLabel(
               labelText: AppTexts.phoneNumber, isRequired: true),
           size6sp,
           IntlPhoneField(
             disableLengthCheck: true,
-            pickerDialogStyle: Util.phoneFieldPickerDialogStyle(),
+            pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
             keyboardType: TextInputType.number,
             inputFormatters: phoneInputFormatters(),
-            decoration: Util.phoneFieldInputDecoration(),
+            decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
           ),
 
           size25sp,

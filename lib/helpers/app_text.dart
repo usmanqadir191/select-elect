@@ -60,4 +60,30 @@ class AppTexts {
   static const String yearOfElection = "Year of Election";
   static const String incumbents = "Incumbents";
   static const String candidates = "Candidates";
+  static const String createAnAccountToContinue =
+      "Create an account to continue";
+  static const String join = "Join";
+  static const String follow = "Follow";
+  static const String whatOnYourMind = "What’s on your mind?";
+  static const String comment = "Comment";
+  static const String copyText = "Copy Text";
+  static const String downloadPhotos = "Download Photos";
+  static const String reportPost = "Report post";
+  static const String postInfo = "Post Info";
+  static const String likes = "Likes";
+  static const String shares = "Shares";
+  static const String createPost = "Create Post";
+  static const String post = "Post";
+  static const String whatIsOnYourMind = "What’s on your mind?";
+  static const String createPage = "Create Page";
+  static const String createCampaign = "Create Campaign";
+  static const String postHintText = "Write here...";
+  static const String public = "Public";
+  static const String private = "Private";
+  static const String anyoneCanViewPost = "Anyone can view the post";
+  static const String onlyYouCanViewPost = "Only you can view the post";
+  static const String privacy = "Privacy";
+  static const String media = "Media";
+  static const String mediaGuidelineText =
+      "You can upload max 4 images or videos with a post.\nMax file size is 500MB ";
 }

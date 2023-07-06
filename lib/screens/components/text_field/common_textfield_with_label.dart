@@ -111,23 +111,24 @@ class _CommonTextFieldNewWithLabelState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Text(
-              widget.outerLabelText,
-              style: AppTextStyle.bodySmallMedium,
-            ),
-            widget.isRequired == true
-                ? Text(
-                    "*",
-                    style: AppTextStyle.bodySmallMedium.copyWith(
-                      color: AppColors.Secondary,
-                    ),
-                  )
-                : const SizedBox(),
-          ],
-        ),
-        size8sp,
+        if (widget.outerLabelText != "")
+          Row(
+            children: [
+              Text(
+                widget.outerLabelText,
+                style: AppTextStyle.bodySmallMedium,
+              ),
+              widget.isRequired == true
+                  ? Text(
+                      "*",
+                      style: AppTextStyle.bodySmallMedium.copyWith(
+                        color: AppColors.Secondary,
+                      ),
+                    )
+                  : const SizedBox(),
+            ],
+          ),
+        if (widget.outerLabelText != "") size8sp,
         TextFormField(
           textDirection: widget.textDirection,
           maxLines: widget.obscure ?? false ? 1 : widget.maxLines ?? 1,

@@ -43,4 +43,22 @@ class AppTextStyle {
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
   );
+
+  static const captionRegular = TextStyle(
+    fontWeight: FontWeight.w400,
+    color: AppColors.generalPrimary,
+    fontFamily: kRoboto,
+  );
+
+  static const captionMedium = TextStyle(
+    fontWeight: FontWeight.w500,
+    color: AppColors.generalPrimary,
+    fontFamily: kRoboto,
+  );
+
+  static const captionBold = TextStyle(
+    fontWeight: FontWeight.w700,
+    color: AppColors.generalPrimary,
+    fontFamily: kRoboto,
+  );
 }

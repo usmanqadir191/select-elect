@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/component/home_warning_msg.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_find_ballot.dart';
+import 'package:select_elect/screens/home/home_newsfeed/home_news_feed.dart';
 
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -43,7 +44,7 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             children: [
               TabBar(
-                //controller: homeController.tabController,
+                // controller: homeController.tabController,
                 indicatorWeight: 1,
                 isScrollable: false,
                 indicatorColor: AppColors.secondary500,
@@ -57,14 +58,6 @@ class HomeScreen extends StatelessWidget {
                     color: AppColors.generalSecondary, fontSize: 14.sp),
                 tabs: tabs,
               ),
-              homeController.isClose.isFalse
-                  ? HomeWarningMSG(
-                      showSecondaryText: true,
-                      closeOnTap: () {
-                        homeController.closeMsg(true);
-                      },
-                    )
-                  : const SizedBox(),
               Expanded(
                 child: Container(
                   color: AppColors.background,
@@ -73,7 +66,7 @@ class HomeScreen extends StatelessWidget {
                     // controller: homeController.tabController,
                     children: [
                       const HomeFindBallot(),
-                      Container(),
+                      const HomeNewsFeed(),
                       Container(),
                     ],
                   ),

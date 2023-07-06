@@ -47,4 +47,17 @@ class AssetNames {
 
   ///images
   static const candidate = "${assetsImage}candidate.jpg";
+  static const postImage = "${assetsImage}post_image.png";
+
+  ///news feed icons
+  static const like = "${assetsIcon}like.svg";
+  static const comment = "${assetsIcon}comment.svg";
+  static const share = "${assetsIcon}share.svg";
+  static const lock = "${assetsIcon}lock.svg";
+  static const global = "${assetsIcon}globe.svg";
+  static const download = "${assetsIcon}download.svg";
+  static const copy = "${assetsIcon}copy.svg";
+  static const createPost = "${assetsIcon}create_post.svg";
+  static const createCampaign = "${assetsIcon}campaign.svg";
+  static const camera = "${assetsIcon}camera.svg";
 }

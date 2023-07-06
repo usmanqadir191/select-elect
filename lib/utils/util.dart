@@ -3,12 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl_phone_field/country_picker_dialog.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/screens/components/buttons/text_icon_button.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class Util {
   static String stripHtmlIfNeeded(String? text) {
@@ -329,88 +332,147 @@ class Util {
         barrierDismissible: true);
   }
 
-  ///phone field decoration
-  ///
-  static InputDecoration phoneFieldInputDecoration(
-      {double? borderRadius, bool? disableBorder}) {
-    return InputDecoration(
-      contentPadding: EdgeInsets.symmetric(vertical: 5.sp),
-      enabledBorder: disableBorder == true
-          ? null
-          : OutlineInputBorder(
-              borderSide: const BorderSide(
-                color: AppColors.generalTertiary,
-                width: 1,
-              ),
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
-            ),
-      border: disableBorder == true
-          ? null
-          : OutlineInputBorder(
-              borderSide: const BorderSide(
-                color: AppColors.generalTertiary,
-                width: 1,
-              ),
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
-            ),
-      errorBorder: disableBorder == true
-          ? null
-          : OutlineInputBorder(
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
-              borderSide: const BorderSide(
-                color: AppColors.Secondary,
-                width: 1,
-              ),
-            ),
-      focusedBorder: disableBorder == true
-          ? null
-          : OutlineInputBorder(
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
-              borderSide: const BorderSide(
-                color: AppColors.primary,
-                width: 1,
-              ),
-            ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderSide: const BorderSide(
-          color: AppColors.primary,
-          width: 1,
-        ),
-        borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
-      ),
-    );
-  }
-
-  ///phone field label
-  ///
-  static Widget phoneFieldLabel({String? labelText, isRequired = false}) {
-    return Row(
-      children: [
-        Text(
-          labelText ?? AppTexts.phoneNumber,
-          style: AppTextStyle.bodySmallMedium,
-        ),
-        isRequired == true
-            ? Text(
-                "*",
-                style: AppTextStyle.bodySmallMedium.copyWith(
-                  color: AppColors.Secondary,
+  ///feed post reaction bottom sheet
+  static feedPostActionButtonSheet(BuildContext context) {
+    return Get.bottomSheet(
+      Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+        child: Row(
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextIconButton(
+                  onPressed: () {},
+                  iconPath: AssetNames.comment,
+                  label: AppTexts.comment,
+                  height: 24.h,
+                  width: 24.w,
+                  color: AppColors.generalPrimary,
+                  textStyle:
+                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                 ),
-              )
-            : const SizedBox(),
-      ],
+                WidgetSpacer(
+                  height: 4.h,
+                ),
+                TextIconButton(
+                  onPressed: () {},
+                  iconPath: AssetNames.copy,
+                  label: AppTexts.copyText,
+                  height: 24.h,
+                  width: 24.w,
+                  textStyle:
+                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                ),
+                WidgetSpacer(
+                  height: 4.h,
+                ),
+                TextIconButton(
+                  onPressed: () {},
+                  iconPath: AssetNames.download,
+                  label: AppTexts.downloadPhotos,
+                  height: 24.h,
+                  width: 24.w,
+                  color: AppColors.generalPrimary,
+                  textStyle:
+                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                ),
+                WidgetSpacer(
+                  height: 4.h,
+                ),
+                TextIconButton(
+                  onPressed: () {},
+                  iconPath: AssetNames.warning,
+                  label: AppTexts.reportPost,
+                  height: 24.h,
+                  width: 24.w,
+                  color: AppColors.generalPrimary,
+                  textStyle:
+                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                ),
+                WidgetSpacer(
+                  height: MediaQuery.of(context).padding.bottom + 10.h,
+                )
+              ],
+            ),
+          ],
+        ),
+      ),
+      backgroundColor: AppColors.background,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
+      elevation: 0,
+      enableDrag: true,
     );
   }
 
-  ///phoneField picker dialog style
-  ///
-  static PickerDialogStyle phoneFieldPickerDialogStyle() {
-    return PickerDialogStyle(
+  ///feed post reaction bottom sheet
+  static createPostCampaignOrPageBottomSheet(BuildContext context) {
+    return Get.bottomSheet(
+      Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
+        child: Row(
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextIconButton(
+                  onPressed: () {
+                    Get.toNamed(routeCreatePost);
+                  },
+                  iconPath: AssetNames.createPost,
+                  label: AppTexts.createPost,
+                  height: 24.h,
+                  width: 24.w,
+                  color: AppColors.generalPrimary,
+                  textStyle:
+                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                ),
+                WidgetSpacer(
+                  height: 4.h,
+                ),
+                TextIconButton(
+                  onPressed: () {},
+                  iconPath: AssetNames.createCampaign,
+                  label: AppTexts.createCampaign,
+                  height: 24.h,
+                  width: 24.w,
+                  color: AppColors.generalPrimary,
+                  textStyle:
+                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                ),
+                WidgetSpacer(
+                  height: 4.h,
+                ),
+                TextIconButton(
+                  onPressed: () {},
+                  iconPath: AssetNames.comment,
+                  label: AppTexts.createPage,
+                  height: 24.h,
+                  width: 24.w,
+                  color: AppColors.generalPrimary,
+                  textStyle:
+                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                ),
+                WidgetSpacer(
+                  height: MediaQuery.of(context).padding.bottom + 15.h,
+                )
+              ],
+            ),
+          ],
+        ),
+      ),
       backgroundColor: AppColors.background,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
+      elevation: 0,
+      enableDrag: true,
     );
   }
 }

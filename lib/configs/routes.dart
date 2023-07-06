@@ -8,6 +8,8 @@ import 'package:select_elect/screens/auth/sign_up.dart';
 import 'package:select_elect/screens/botton_bar/bottom_bar.dart';
 import 'package:select_elect/screens/home/home.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_ballot_result.dart';
+import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
+import 'package:select_elect/screens/home/home_newsfeed/post_info_screen.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/splash/splash_screen.dart';
@@ -23,6 +25,8 @@ const routeSignUp = '/routeSignUp';
 const routeDashboard = '/routeDashboard';
 const routeHomeBallotResult = '/routeHomeBallotResult';
 const routeHomePoliticianProfile = '/routeHomePoliticianProfile';
+const routePostInfo = '/routePostInfo';
+const routeCreatePost = '/routeCreatePost';
 
 class Routes {
   static final routes = [
@@ -65,6 +69,14 @@ class Routes {
           Get.lazyPut<DashboardController>(() => DashboardController());
           Get.lazyPut<HomeController>(() => HomeController());
         })),
+    GetPage(
+      name: routePostInfo,
+      page: () => const TKDismiss((PostInfoScreen())),
+    ),
+    GetPage(
+      name: routeCreatePost,
+      page: () => const TKDismiss((CreatePostScreen())),
+    ),
   ];
 }
 

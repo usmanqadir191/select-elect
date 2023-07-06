@@ -16,4 +16,5 @@ class AppColors {
   static const Color generalOnDisabled = Color(0xff8C9198);
   static const Color generalDisabled = Color(0xffE8E8E8);
   static const Color generalBG = Color(0xffFAFAFA);
+  static const Color generalBG1 = Color(0xffF4F4F4);
 }
