@@ -55,7 +55,7 @@ class HomeScreen extends StatelessWidget {
                 labelStyle: AppTextStyle.bodySmallMedium
                     .copyWith(color: AppColors.primary, fontSize: 14.sp),
                 unselectedLabelStyle: AppTextStyle.bodyNormalRegular.copyWith(
-                    color: AppColors.generalSecondary, fontSize: 14.sp),
+                    color: AppColors.generalSecondary, fontSize: 15.sp),
                 tabs: tabs,
               ),
               Expanded(
