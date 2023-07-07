@@ -8,8 +8,14 @@ class CommonCandidateImage extends StatelessWidget {
   final String image;
   final double? width, height;
   final bool? showName;
+  final int? index;
   const CommonCandidateImage(
-      {super.key, required this.image, this.height, this.width, this.showName = true});
+      {super.key,
+      required this.image,
+      this.height,
+      this.width,
+      this.showName = true,
+      this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -18,11 +24,12 @@ class CommonCandidateImage extends StatelessWidget {
         Container(
           height: height ?? 220.h,
           width: width ?? 167.w,
-          margin: EdgeInsets.only(left: 15.w, right: 12.w, top: 12.h, bottom: 12.h),
+          margin: EdgeInsets.only(left: 15.w, right: 12.w, top: 8.h),
           padding: const EdgeInsets.all(2),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(kBorderRadius8),
-            border: Border.all(color: AppColors.primary700, width: 2),
+            border: Border.all(
+                color: index == 1 ? AppColors.Secondary : AppColors.primary700, width: 2),
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(kBorderRadius8),
@@ -35,21 +42,23 @@ class CommonCandidateImage extends StatelessWidget {
           ),
         ),
         showName == true
-            ? Center(
+            ? Positioned(
+                left: 18.w,
+                //  bottom: 12.h,
                 child: Container(
-                  height: 210.h,
-                  margin: EdgeInsets.symmetric(horizontal: 19.w, vertical: 18.h),
+                  height: 224.h,
+                  width: 148.w,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(kBorderRadius8),
                     gradient: LinearGradient(
                         begin: Alignment.center,
                         end: Alignment.bottomCenter,
                         stops: const [
-                          0.3,
+                          0.1,
                           0.8,
                         ],
                         colors: [
-                          Colors.black.withOpacity(0.1),
+                          Colors.black.withOpacity(0),
                           Colors.black.withOpacity(0.8),
                         ]),
                   ),
@@ -58,7 +67,7 @@ class CommonCandidateImage extends StatelessWidget {
             : SizedBox(),
         showName == true
             ? Positioned(
-                bottom: 25.h,
+                bottom: 15.h,
                 left: 25.w,
                 child: Text(
                   "Joseph R. Biden",

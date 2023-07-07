@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
@@ -9,6 +10,7 @@ class HomeController extends GetxController {
   late TabController postInfoTabController;
   ScrollController? scrollController = ScrollController();
   RxBool isClose = false.obs;
+  RxBool isProfileScroll = false.obs;
   RxInt ballotResultSelectIndex = 0.obs;
   int? ballotResultCompareIndexOne;
   int? ballotResultCompareIndexTwo;
@@ -26,12 +28,23 @@ class HomeController extends GetxController {
   RxBool isInfoOPen = false.obs;
   RxBool isPersonalInfoOpen = false.obs;
   RxBool isSocialOpen = false.obs;
-  RxBool isUserEngageOpen = false.obs;
-  RxBool isPositionOPen = false.obs;
-
+  RxBool isUserEngageOpen = true.obs;
+  RxBool isPositionOPen = true.obs;
+  RxString selectType = "".obs;
   @override
   Future<void> onInit() async {
     super.onInit();
+    scrollController = ScrollController();
+    scrollController!.addListener(() {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
+        isProfileScroll.value = false;
+        update();
+      }
+      if (scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
+        isProfileScroll.value = true;
+        update();
+      }
+    });
   }
 
   closeMsg(bool value) {
@@ -102,5 +115,14 @@ class HomeController extends GetxController {
     pageController.dispose();
     postInfoTabController.dispose();
     super.dispose();
+  }
+  updateProfileScroll(bool va) {
+    isProfileScroll.value = va;
+    update();
+  }
+
+  updateSelectedType(String value) {
+    selectType.value = value;
+    update();
   }
 }
