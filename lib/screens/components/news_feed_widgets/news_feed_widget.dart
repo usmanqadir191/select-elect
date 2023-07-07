@@ -141,7 +141,7 @@ class NewsFeedWidget extends StatelessWidget {
                   countWithUnit: "200k",
                   color: AppColors.generalSecondary,
                   textOnTap: () {
-                    Get.toNamed(routePostInfo);
+                    // Get.toNamed(routePostInfo);
                   },
                 ),
                 WidgetSpacer(
@@ -149,7 +149,7 @@ class NewsFeedWidget extends StatelessWidget {
                 ),
                 IconButtonWithCount(
                   textOnTap: () {
-                    Get.toNamed(routeCommentsScreen);
+                    // Get.toNamed(routeCommentsScreen);
                   },
                   iconWidth: 20.w,
                   iconHeight: 17.04.h,
@@ -162,7 +162,7 @@ class NewsFeedWidget extends StatelessWidget {
                 ),
                 IconButtonWithCount(
                   textOnTap: () {
-                    Get.toNamed(routePostInfo);
+                    // Get.toNamed(routePostInfo);
                   },
                   iconWidth: 30.w,
                   iconHeight: 30.h,

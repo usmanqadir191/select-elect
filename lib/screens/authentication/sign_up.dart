@@ -94,6 +94,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.email,
                 hintText: AppTexts.emailHintText,
+                capitalization: TextCapitalization.none,
                 isRequired: true,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
@@ -115,6 +116,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.password,
                 isRequired: true,
+                capitalization: TextCapitalization.none,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
                 onSaved: (value) {

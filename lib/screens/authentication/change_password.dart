@@ -24,8 +24,8 @@ class ChangePassword extends StatelessWidget {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
-            showBackButton: true,
-            ),
+          showBackButton: true,
+        ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 19.sp),
           child: SingleChildScrollView(

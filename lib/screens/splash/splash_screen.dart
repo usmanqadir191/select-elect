@@ -16,11 +16,32 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends State<SplashScreen>
+    with TickerProviderStateMixin {
+  AnimationController? _controller;
+  Animation<double>? _animation;
+
   @override
   void initState() {
-    onBoardingNavigation();
     super.initState();
+    _controller = AnimationController(
+      duration: const Duration(
+        seconds: 3,
+      ),
+      vsync: this,
+      value: 0.4,
+    )..repeat(reverse: false);
+    _animation = CurvedAnimation(
+      parent: _controller!.view,
+      curve: Curves.easeIn,
+    );
+    onBoardingNavigation();
+  }
+
+  @override
+  dispose() {
+    _controller?.dispose();
+    super.dispose();
   }
 
   @override
@@ -33,23 +54,27 @@ class _SplashScreenState extends State<SplashScreen> {
         width: SizeConfig.screenWidth,
         color: AppColors.background,
         alignment: Alignment.center,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SvgDisplayComponent(
-              iconPath: AssetNames.logo,
-              height: 48.w,
-              width: 42.h,
-            ),
-            WidgetSpacer(
-              width: 12.w,
-            ),
-            ImageDisplayComponent(
-              imagePath: AssetNames.name,
-              width: 250.w,
-            ),
-          ],
+        child: ScaleTransition(
+          scale: _animation!,
+          alignment: Alignment.center,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SvgDisplayComponent(
+                iconPath: AssetNames.logo,
+                height: 48.w,
+                width: 42.h,
+              ),
+              WidgetSpacer(
+                width: 12.w,
+              ),
+              ImageDisplayComponent(
+                imagePath: AssetNames.name,
+                width: 250.w,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -59,8 +84,8 @@ class _SplashScreenState extends State<SplashScreen> {
   ///
   onBoardingNavigation() {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
-      Future.delayed(const Duration(seconds: 3), () {
-        Get.offAllNamed(routeDashboard);
+      Future.delayed(const Duration(seconds: 2), () {
+        Get.offAllNamed(routeOnBoarding);
       });
     });
   }

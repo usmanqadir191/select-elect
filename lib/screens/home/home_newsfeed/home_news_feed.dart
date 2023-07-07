@@ -27,58 +27,64 @@ class HomeNewsFeed extends StatelessWidget {
               homeController.closeMsg(true);
             },
           ),
-          WidgetSpacer(
-            height: 12.h,
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                UserAvatar(
-                  radius: 20.h,
-                ),
-                WidgetSpacer(
-                  width: 12.w,
-                ),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {
-                      Get.toNamed(routeCreatePost);
-                    },
-                    child: CommonTextFieldNewWithLabel(
-                      showLabel: false,
-                      borderRadius: 80.r,
-                      enabled: false,
-                      hintText: AppTexts.whatIsOnYourMind,
-                      onSaved: (value) {
-                        ///TODO of search on saved
-                      },
-                      validator: (value) {
-                        ///TODO of search field validator
-                      },
-                      outerLabelText: '',
-                    ),
-                  ),
-                )
-              ],
-            ),
-          ),
-          WidgetSpacer(
-            height: 12.h,
-          ),
           Expanded(
               child: Container(
             color: AppColors.generalBG1,
-            child: ListView.builder(
-                itemCount: 10,
-                padding: EdgeInsets.symmetric(vertical: 4.h),
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 4.h),
-                    child: const NewsFeedWidget(),
-                  );
-                }),
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Container(
+                    color: AppColors.background,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 12.h),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          UserAvatar(
+                            radius: 20.h,
+                          ),
+                          WidgetSpacer(
+                            width: 12.w,
+                          ),
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () {
+                                // Get.toNamed(routeCreatePost);
+                              },
+                              child: CommonTextFieldNewWithLabel(
+                                showLabel: false,
+                                borderRadius: 80.r,
+                                enabled: false,
+                                hintText: AppTexts.whatIsOnYourMind,
+                                onSaved: (value) {
+                                  ///TODO of search on saved
+                                },
+                                validator: (value) {
+                                  ///TODO of search field validator
+                                },
+                                outerLabelText: '',
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                  ListView.builder(
+                      itemCount: 10,
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      padding: EdgeInsets.symmetric(vertical: 4.h),
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 4.h),
+                          child: const NewsFeedWidget(),
+                        );
+                      }),
+                ],
+              ),
+            ),
           ))
         ],
       );
