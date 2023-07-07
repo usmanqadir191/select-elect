@@ -118,17 +118,17 @@ class PoliticianVolunteer extends StatelessWidget {
                     WidgetSpacer(
                       height: 16.h,
                     ),
-                    Util.phoneFieldLabel(
+                    PhoneFieldWidgets.phoneFieldLabel(
                         labelText: AppTexts.phoneNumber, isRequired: true),
                     WidgetSpacer(
                       height: 8.h,
                     ),
                     IntlPhoneField(
                       disableLengthCheck: true,
-                      pickerDialogStyle: Util.phoneFieldPickerDialogStyle(),
+                      pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                       keyboardType: TextInputType.number,
                       inputFormatters: phoneInputFormatters(),
-                      decoration: Util.phoneFieldInputDecoration(),
+                      decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
                     ),
                     WidgetSpacer(
                       height: 16.h,
