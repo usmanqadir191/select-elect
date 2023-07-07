@@ -114,8 +114,12 @@ class _OnBoardingState extends State<OnBoarding> {
                         ),
 
                         ///continue as guest button widget
-                        const MainButtonWithIcon(
+                        MainButtonWithIcon(
+                          onTap: () {
+                            Get.toNamed(routeDashboard);
+                          },
                           title: AppTexts.continueAsGuest,
+                          isActive: true,
                           isBefore: true,
                           isOutlined: true,
                           textColor: AppColors.generalPrimary,

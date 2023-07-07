@@ -14,7 +14,6 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/text_field/phone_field_widgets.dart';
 import 'package:select_elect/utils/extra_function.dart';
-import 'package:select_elect/utils/util.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({Key? key}) : super(key: key);
@@ -110,7 +109,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           MainButton(
             isActive: true,
             onTap: () {
-              Util.verificationDialog();
+              Get.toNamed(routeDashboard);
             },
             title: AppTexts.createMyAccount,
             textColor: AppColors.white,

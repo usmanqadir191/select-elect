@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class EmailPhoneSwapping extends StatelessWidget {
   final Function()? onEmailTap;
@@ -40,18 +41,15 @@ class EmailPhoneSwapping extends StatelessWidget {
               )),
           Expanded(
               flex: 5,
-              child: InkWell(
+              child: MainButton(
                 onTap: onPhoneTap,
-                child: MainButton(
-                  isActive: true,
-                  title: AppTexts.phoneNumber,
-                  borderRadius: 800.sp,
-                  color: !isEmailSelected
-                      ? AppColors.primary
-                      : AppColors.primary100,
-                  textColor:
-                      !isEmailSelected ? AppColors.white : AppColors.primary,
-                ),
+                isActive: true,
+                title: AppTexts.phoneNumber,
+                borderRadius: 800.sp,
+                color:
+                    isEmailSelected ? AppColors.primary100 : AppColors.primary,
+                textColor:
+                    isEmailSelected ? AppColors.primary : AppColors.white,
               )),
         ],
       ),

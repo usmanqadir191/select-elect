@@ -9,6 +9,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/screens/components/text_field/phone_field_widgets.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_content.dart';
 import 'package:select_elect/screens/home_politician_profile/component/volunteer_type.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -22,7 +23,9 @@ class PoliticianVolunteer extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: customAppBar(
-          showBackButton: true, centerTitle: false, title: AppTexts.becomeAVolunteer),
+          showBackButton: true,
+          centerTitle: false,
+          title: AppTexts.becomeAVolunteer),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -89,16 +92,18 @@ class PoliticianVolunteer extends StatelessWidget {
               WidgetSpacer(
                 height: 16.h,
               ),
-              Util.phoneFieldLabel(labelText: AppTexts.phoneNumber, isRequired: true),
+              PhoneFieldWidgets.phoneFieldLabel(
+                  labelText: AppTexts.phoneNumber, isRequired: true),
               WidgetSpacer(
                 height: 8.h,
               ),
               IntlPhoneField(
                 disableLengthCheck: true,
-                pickerDialogStyle: Util.phoneFieldPickerDialogStyle(),
+                pickerDialogStyle:
+                    PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                 keyboardType: TextInputType.number,
                 inputFormatters: phoneInputFormatters(),
-                decoration: Util.phoneFieldInputDecoration(),
+                decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
               ),
               WidgetSpacer(
                 height: 16.h,

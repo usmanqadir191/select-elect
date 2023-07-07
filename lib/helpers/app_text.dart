@@ -78,14 +78,12 @@ class AppTexts {
   static const String createAnAccountToContinue =
       "Create an account to continue";
   static const String join = "Join";
-  static const String follow = "Follow";
   static const String whatOnYourMind = "What’s on your mind?";
   static const String comment = "Comment";
   static const String copyText = "Copy Text";
   static const String downloadPhotos = "Download Photos";
   static const String reportPost = "Report post";
   static const String postInfo = "Post Info";
-  static const String likes = "Likes";
   static const String shares = "Shares";
   static const String createPost = "Create Post";
   static const String post = "Post";

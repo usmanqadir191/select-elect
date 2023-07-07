@@ -42,18 +42,23 @@ class HomeNewsFeed extends StatelessWidget {
                 ),
                 Expanded(
                   child: CommonTextFieldNewWithLabel(
-                      outerLabelText: "",
-                      borderRadius: 80.r,
-                      hintText: AppTexts.whatIsOnYourMind,
-                      onSaved: (value) {
-                        ///TODO of search on saved
-                      },
-                      onFieldSubmit: (value) {
-                        Util.createPostCampaignOrPageBottomSheet(context);
-                      },
-                      validator: (value) {
-                        ///TODO of search field validator
-                      }),
+                    showLabel: false,
+                    borderRadius: 80.r,
+                    hintText: AppTexts.whatIsOnYourMind,
+                    onSaved: (value) {
+                      ///TODO of search on saved
+                    },
+                    onFieldSubmit: (value) {
+                      Util.createPostCampaignOrPageBottomSheet(context);
+                    },
+                    validator: (value) {
+                      ///TODO of search field validator
+                    },
+                    onTap: () {
+                      Util.createPostCampaignOrPageBottomSheet(context);
+                    },
+                    outerLabelText: '',
+                  ),
                 )
               ],
             ),

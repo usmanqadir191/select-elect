@@ -2,7 +2,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -123,6 +125,9 @@ class _CommonOTPState extends State<CommonOTP> {
         ),
         size25sp,
         MainButton(
+          onTap: () {
+            Get.toNamed(routeDashboard);
+          },
           isActive: true,
           height: 55.h,
           title: AppTexts.didNotGetTheCode,
