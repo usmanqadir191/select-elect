@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/asset_names.dart';
-import 'package:select_elect/screens/components/buttons/text_icon_button.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
+import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/post_caption_widget.dart';
-import 'package:select_elect/screens/components/news_feed_widgets/post_like_share_comment.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/post_media_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
@@ -67,8 +69,9 @@ class NewsFeedWidget extends StatelessWidget {
                             ),
                             Text(
                               AppTexts.follow,
-                              style: AppTextStyle.bodySmallBold
-                                  .copyWith(color: AppColors.secondary500),
+                              style: AppTextStyle.captionRegular.copyWith(
+                                  color: AppColors.generalSecondary,
+                                  fontSize: 12.sp),
                             )
                           ],
                         ),
@@ -106,13 +109,13 @@ class NewsFeedWidget extends StatelessWidget {
                     ),
                   ],
                 ),
-                TextIconButton(
-                  onPressed: () {
+                CommonIconButton(
+                  onTap: () {
                     Util.feedPostActionButtonSheet(context);
                   },
-                  iconPath: AssetNames.menu,
-                  height: 32.h,
-                  width: 32.w,
+                  svg: AssetNames.menu,
+                  showBorder: false,
+                  splashRadius: 0.1,
                 )
               ],
             ),
@@ -127,7 +130,48 @@ class NewsFeedWidget extends StatelessWidget {
             WidgetSpacer(
               height: 5.h,
             ),
-            const PostLikeCommentShareWidgets()
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                IconButtonWithCount(
+                  iconWidth: 22.w,
+                  iconHeight: 19.04.h,
+                  iconPath: AssetNames.like,
+                  countWithUnit: "200k",
+                  color: AppColors.generalSecondary,
+                  textOnTap: () {
+                    Get.toNamed(routePostInfo);
+                  },
+                ),
+                WidgetSpacer(
+                  width: 30.w,
+                ),
+                IconButtonWithCount(
+                  textOnTap: () {
+                    Get.toNamed(routeCommentsScreen);
+                  },
+                  iconWidth: 20.w,
+                  iconHeight: 17.04.h,
+                  iconPath: AssetNames.comment,
+                  countWithUnit: "200k",
+                  color: AppColors.generalSecondary,
+                ),
+                WidgetSpacer(
+                  width: 30.w,
+                ),
+                IconButtonWithCount(
+                  textOnTap: () {
+                    Get.toNamed(routePostInfo);
+                  },
+                  iconWidth: 30.w,
+                  iconHeight: 30.h,
+                  iconPath: AssetNames.share,
+                  countWithUnit: "200k",
+                  color: AppColors.generalSecondary,
+                ),
+              ],
+            )
           ],
         ),
       ),

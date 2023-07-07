@@ -29,7 +29,8 @@ class AppTexts {
   static const changePassword = "Change Password";
   static const newPassword = "New Password";
   static const confirmPassword = "Confirm Password";
-  static const passwordResetSuccessfully = "Your password has reset successfully";
+  static const passwordResetSuccessfully =
+      "Your password has reset successfully";
   static const continueText = "Continue";
   static const searchByCountryName = "Search By Country Name";
   static const confirmPhoneNumber = "Confirm Phone Number";
@@ -46,7 +47,8 @@ class AppTexts {
   static const String campaign = "Campaigns";
   static const String emptyField = "This field cannot be empty";
   static const String invalidEmail = "This email is invalid";
-  static const String emailContainWhiteSpaces = "Email should not contain white space";
+  static const String emailContainWhiteSpaces =
+      "Email should not contain white space";
   static const String passwordLength = "Password must be at least 6 characters";
   static const String completeProfile = "Complete Profile";
   static const String addYourDetails = "Add your details";
@@ -89,7 +91,6 @@ class AppTexts {
   static const String post = "Post";
   static const String whatIsOnYourMind = "What’s on your mind?";
   static const String createPage = "Create Page";
-  static const String createCampaign = "Create Campaign";
   static const String postHintText = "Write here...";
   static const String public = "Public";
   static const String private = "Private";
@@ -99,4 +100,10 @@ class AppTexts {
   static const String media = "Media";
   static const String mediaGuidelineText =
       "You can upload max 4 images or videos with a post.\nMax file size is 500MB ";
+  static const String create = "Create";
+  static const String comments = "Comments";
+  static const String reply = "Reply";
+  static const String viewMoreReplies = "View 5 more replies...";
+  static const String commentAs = "Comment as";
+  static const String notMatched = "Password and confirm password does't match";
 }

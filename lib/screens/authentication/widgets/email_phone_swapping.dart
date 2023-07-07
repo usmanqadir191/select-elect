@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class EmailPhoneSwapping extends StatelessWidget {
   final Function()? onEmailTap;
@@ -20,7 +19,7 @@ class EmailPhoneSwapping extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(12.sp),
+      padding: EdgeInsets.all(8.h),
       decoration: BoxDecoration(
           color: AppColors.primary100,
           borderRadius: BorderRadius.circular(800.sp)),

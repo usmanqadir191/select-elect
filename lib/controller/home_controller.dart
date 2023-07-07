@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
+import 'package:select_elect/model/local/user_model.dart';
 
 class HomeController extends GetxController {
   late TabController tabController;
@@ -16,6 +17,7 @@ class HomeController extends GetxController {
   RxInt currentPage = 0.obs;
   RxInt postInfoCurrentTab = 0.obs;
   Rx<CreatePostModel> createPostModel = CreatePostModel().obs;
+  Rx<UserModel> userLocaleModel = UserModel().obs;
   final pageController = PageController(
     initialPage: 0,
   );
@@ -85,6 +87,13 @@ class HomeController extends GetxController {
   ///
   changePostPrivacyFunction(bool value) {
     createPostModel.value.isPublic = value;
+    update();
+  }
+
+  ///update user locale model
+  ///
+  updateUserLocaleModel(UserModel userModel) {
+    userLocaleModel.value = userModel;
     update();
   }
 

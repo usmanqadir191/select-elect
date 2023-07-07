@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -41,23 +42,23 @@ class HomeNewsFeed extends StatelessWidget {
                   width: 12.w,
                 ),
                 Expanded(
-                  child: CommonTextFieldNewWithLabel(
-                    showLabel: false,
-                    borderRadius: 80.r,
-                    hintText: AppTexts.whatIsOnYourMind,
-                    onSaved: (value) {
-                      ///TODO of search on saved
-                    },
-                    onFieldSubmit: (value) {
-                      Util.createPostCampaignOrPageBottomSheet(context);
-                    },
-                    validator: (value) {
-                      ///TODO of search field validator
-                    },
+                  child: GestureDetector(
                     onTap: () {
-                      Util.createPostCampaignOrPageBottomSheet(context);
+                      Get.toNamed(routeCreatePost);
                     },
-                    outerLabelText: '',
+                    child: CommonTextFieldNewWithLabel(
+                      showLabel: false,
+                      borderRadius: 80.r,
+                      enabled: false,
+                      hintText: AppTexts.whatIsOnYourMind,
+                      onSaved: (value) {
+                        ///TODO of search on saved
+                      },
+                      validator: (value) {
+                        ///TODO of search field validator
+                      },
+                      outerLabelText: '',
+                    ),
                   ),
                 )
               ],
@@ -71,6 +72,7 @@ class HomeNewsFeed extends StatelessWidget {
             color: AppColors.generalBG1,
             child: ListView.builder(
                 itemCount: 10,
+                padding: EdgeInsets.symmetric(vertical: 4.h),
                 itemBuilder: (context, index) {
                   return Padding(
                     padding: EdgeInsets.symmetric(vertical: 4.h),

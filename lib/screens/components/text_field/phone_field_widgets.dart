@@ -5,6 +5,8 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 
 class PhoneFieldWidgets {
   ///phone field decoration
@@ -12,7 +14,7 @@ class PhoneFieldWidgets {
   static InputDecoration phoneFieldInputDecoration(
       {double? borderRadius, bool? disableBorder}) {
     return InputDecoration(
-      contentPadding: EdgeInsets.symmetric(vertical: 5.sp),
+      contentPadding: EdgeInsets.symmetric(vertical: 8.h),
       enabledBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
@@ -88,7 +90,21 @@ class PhoneFieldWidgets {
   ///
   static PickerDialogStyle phoneFieldPickerDialogStyle() {
     return PickerDialogStyle(
-      backgroundColor: AppColors.background,
+        backgroundColor: AppColors.background,
+        searchFieldInputDecoration: InputDecoration(
+            hintText: AppTexts.searchByCountryName,
+            prefixIcon: SvgDisplayComponent(
+              iconPath: AssetNames.search,
+              height: 20.02.h,
+              width: 20.02.w,
+            )));
+  }
+
+  ///phone field picker dialog box decoration
+  ///
+  static BoxDecoration phoneFieldBoxDecoration() {
+    return BoxDecoration(
+      borderRadius: BorderRadius.circular(kBorderRadius8),
     );
   }
 }

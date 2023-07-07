@@ -31,19 +31,13 @@ class CreatePostScreen extends StatelessWidget {
               actions: [
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: SizedBox(
-                    height: 32.h,
-                    width: 75.w,
-                    child: Center(
-                      child: MainButton(
-                          onTap: () {},
-                          height: 32.h,
-                          width: 53.w,
-                          textColor: AppColors.white,
-                          isActive: true,
-                          title: AppTexts.post),
-                    ),
-                  ),
+                  child: MainButton(
+                      onTap: () {},
+                      height: 32.h,
+                      width: 55.w,
+                      textColor: AppColors.white,
+                      isActive: true,
+                      title: AppTexts.post),
                 )
               ]),
           body: SafeArea(
@@ -132,6 +126,7 @@ class CreatePostPrivacyWidget extends StatelessWidget {
               onTap: () {
                 homeController.changePostPrivacyFunction(true);
               },
+              splashColor: Colors.transparent,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
@@ -177,6 +172,7 @@ class CreatePostPrivacyWidget extends StatelessWidget {
               onTap: () {
                 homeController.changePostPrivacyFunction(false);
               },
+              splashColor: Colors.transparent,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [

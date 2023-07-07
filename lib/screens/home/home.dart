@@ -61,7 +61,6 @@ class HomeScreen extends StatelessWidget {
               Expanded(
                 child: Container(
                   color: AppColors.background,
-                  padding: EdgeInsets.only(top: 16.h),
                   child: TabBarView(
                     // controller: homeController.tabController,
                     children: [

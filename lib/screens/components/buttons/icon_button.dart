@@ -6,7 +6,15 @@ import 'package:select_elect/helpers/app_colors.dart';
 class CommonIconButton extends StatelessWidget {
   final String svg;
   final Function() onTap;
-  const CommonIconButton({super.key, required this.svg, required this.onTap});
+  final bool? showBorder;
+  final double? splashRadius;
+
+  const CommonIconButton(
+      {super.key,
+      required this.svg,
+      required this.onTap,
+      this.showBorder = true,
+      this.splashRadius});
 
   @override
   Widget build(BuildContext context) {
@@ -14,12 +22,15 @@ class CommonIconButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-            border: Border.all(color: AppColors.generalTertiary),
+            border: showBorder!
+                ? Border.all(color: AppColors.generalTertiary)
+                : null,
             borderRadius: BorderRadius.circular(kBorderRadius8)),
         child: IconButton(
           onPressed: onTap,
           icon: SvgPicture.asset(svg),
-          padding: const EdgeInsets.all(10),
+          splashRadius: splashRadius,
+          padding: EdgeInsets.all(showBorder! ? 10 : 0),
         ),
       ),
     );

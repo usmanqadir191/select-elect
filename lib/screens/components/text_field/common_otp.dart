@@ -25,6 +25,7 @@ class CommonOTP extends StatefulWidget {
 
 class _CommonOTPState extends State<CommonOTP> {
   final focusNode = FocusNode();
+  bool isActive = false;
   Timer? _timer;
   int _start = 60;
 
@@ -104,16 +105,21 @@ class _CommonOTPState extends State<CommonOTP> {
           focusNode: focusNode,
           defaultPinTheme: defaultPinTheme,
           onCompleted: (pin) async {
-            ///TODO of on completed
+            isActive = true;
+            setState(() {});
+          },
+          onChanged: (c) {
+            isActive = false;
+            setState(() {});
           },
           focusedPinTheme: defaultPinTheme.copyWith(
               height: 85.h,
               width: 85.h,
               // padding: EdgeInsets.only(right: 12.w),
               decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(8),
-              )),
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: AppColors.primary))),
           errorPinTheme: defaultPinTheme.copyWith(
             height: 85.h,
             width: 85.h,
@@ -128,9 +134,11 @@ class _CommonOTPState extends State<CommonOTP> {
           onTap: () {
             Get.toNamed(routeDashboard);
           },
-          isActive: true,
+          isActive: isActive,
           height: 55.h,
-          title: AppTexts.didNotGetTheCode,
+          title: isActive
+              ? AppTexts.didNotGetTheCode
+              : "${AppTexts.didNotGetTheCode}(${_start.toString()})",
           textColor: AppColors.white,
         ),
       ],

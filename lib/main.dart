@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_colors.dart';
-
 import 'helpers/get_di.dart';
 
 Future<void> main() async {

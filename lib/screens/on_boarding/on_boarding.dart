@@ -51,8 +51,8 @@ class _OnBoardingState extends State<OnBoarding> {
                     size15sp,
                     Text(
                       AppTexts.purpose,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 13.sp),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 13.sp, color: AppColors.generalSecondary),
                       textAlign: TextAlign.center,
                     ),
                   ],

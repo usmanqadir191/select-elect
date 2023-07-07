@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/screens/authentication/change_password.dart';
+import 'package:select_elect/screens/authentication/forgot_password.dart';
 import 'package:select_elect/screens/authentication/login_screen.dart';
 import 'package:select_elect/screens/authentication/otp_screen.dart';
 import 'package:select_elect/screens/authentication/sign_up.dart';
@@ -9,6 +12,7 @@ import 'package:select_elect/screens/botton_bar/bottom_bar.dart';
 import 'package:select_elect/screens/home/home.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_ballot_compare_result.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_ballot_result.dart';
+import 'package:select_elect/screens/home/home_newsfeed/comments_screen.dart';
 import 'package:select_elect/screens/home_politician_profile/become_volunteer/politician_volunteer.dart';
 import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
 import 'package:select_elect/screens/home/home_newsfeed/post_info_screen.dart';
@@ -33,6 +37,9 @@ const routeHomeBallotCompareResult = '/routeHomeBallotCompareResult';
 const routeBecomeVolunteer = '/routeBecomeVolunteer';
 const routePostInfo = '/routePostInfo';
 const routeCreatePost = '/routeCreatePost';
+const routeCommentsScreen = '/routeCommentsScreen';
+const routeForgotPassword = '/routeForgotPassword';
+const routeChangePassword = '/ChangePassword';
 
 class Routes {
   static final routes = [
@@ -45,21 +52,30 @@ class Routes {
       page: () => const TKDismiss(OnBoarding()),
     ),
     GetPage(
-      name: routeLogin,
-      page: () => const TKDismiss(LoginScreen()),
-    ),
+        name: routeLogin,
+        page: () => const TKDismiss(LoginScreen()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
+        })),
     GetPage(
       name: routeHome,
       page: () => const TKDismiss(HomeScreen()),
     ),
     GetPage(
-      name: routeOTP,
-      page: () => const TKDismiss(EnterOTPScreen()),
-    ),
+        name: routeOTP,
+        page: () => const TKDismiss(EnterOTPScreen()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
+        })),
     GetPage(
-      name: routeSignUp,
-      page: () => const TKDismiss(SignUpScreen()),
-    ),
+        name: routeSignUp,
+        page: () => const TKDismiss(SignUpScreen()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
+        })),
     GetPage(
       name: routeHomeBallotResult,
       page: () => const TKDismiss(HomeBallotResult()),
@@ -95,6 +111,24 @@ class Routes {
       name: routeCreatePost,
       page: () => const TKDismiss((CreatePostScreen())),
     ),
+    GetPage(
+      name: routeCommentsScreen,
+      page: () => const TKDismiss((CommentsScreen())),
+    ),
+    GetPage(
+        name: routeForgotPassword,
+        page: () => TKDismiss(ForgotPassword()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
+        })),
+    GetPage(
+        name: routeChangePassword,
+        page: () => TKDismiss(ChangePassword()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
+        })),
   ];
 }
 

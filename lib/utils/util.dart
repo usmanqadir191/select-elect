@@ -5,8 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl_phone_field/country_picker_dialog.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/constants/space_constants.dart';
@@ -17,9 +15,7 @@ import 'package:select_elect/helpers/asset_names.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
-import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/helpers/asset_names.dart';
-import 'package:select_elect/screens/components/buttons/text_icon_button.dart';
+import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class Util {
@@ -56,7 +52,8 @@ class Util {
       snackPosition: SnackPosition.BOTTOM,
       titleText: Text(
         message,
-        style: AppTextStyle.bodyNormalRegular.copyWith(color: AppColors.background),
+        style: AppTextStyle.bodyNormalRegular
+            .copyWith(color: AppColors.background),
       ),
       messageText: const SizedBox(),
       padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
@@ -203,7 +200,8 @@ class Util {
                     },
                     child: Text(
                       AppTexts.login,
-                      style: AppTextStyle.headingsH4.copyWith(color: AppColors.Secondary),
+                      style: AppTextStyle.headingsH4
+                          .copyWith(color: AppColors.Secondary),
                     ),
                   )
                 ],
@@ -479,69 +477,47 @@ class Util {
 
   ///feed post reaction bottom sheet
   static feedPostActionButtonSheet(BuildContext context) {
+    Widget listTileItemWidget(String iconPath, String title) {
+      return ListTile(
+        onTap: () {},
+        dense: true,
+        leading: SvgDisplayComponent(
+          iconPath: iconPath,
+          height: 24.h,
+          width: 24.w,
+          color: AppColors.generalPrimary,
+        ),
+        title: Text(
+          title,
+          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+        ),
+      );
+    }
+
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-        child: Row(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextIconButton(
-                  onPressed: () {},
-                  iconPath: AssetNames.comment,
-                  label: AppTexts.comment,
-                  height: 24.h,
-                  width: 24.w,
-                  color: AppColors.generalPrimary,
-                  textStyle:
-                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                ),
-                WidgetSpacer(
-                  height: 4.h,
-                ),
-                TextIconButton(
-                  onPressed: () {},
-                  iconPath: AssetNames.copy,
-                  label: AppTexts.copyText,
-                  height: 24.h,
-                  width: 24.w,
-                  textStyle:
-                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                ),
-                WidgetSpacer(
-                  height: 4.h,
-                ),
-                TextIconButton(
-                  onPressed: () {},
-                  iconPath: AssetNames.download,
-                  label: AppTexts.downloadPhotos,
-                  height: 24.h,
-                  width: 24.w,
-                  color: AppColors.generalPrimary,
-                  textStyle:
-                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                ),
-                WidgetSpacer(
-                  height: 4.h,
-                ),
-                TextIconButton(
-                  onPressed: () {},
-                  iconPath: AssetNames.warning,
-                  label: AppTexts.reportPost,
-                  height: 24.h,
-                  width: 24.w,
-                  color: AppColors.generalPrimary,
-                  textStyle:
-                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                ),
-                WidgetSpacer(
-                  height: MediaQuery.of(context).padding.bottom + 10.h,
-                )
-              ],
+            listTileItemWidget(AssetNames.comment, AppTexts.comment),
+            WidgetSpacer(
+              height: 4.h,
             ),
+            listTileItemWidget(AssetNames.copy, AppTexts.copyText),
+            WidgetSpacer(
+              height: 4.h,
+            ),
+            listTileItemWidget(AssetNames.download, AppTexts.downloadPhotos),
+            WidgetSpacer(
+              height: 4.h,
+            ),
+            listTileItemWidget(AssetNames.warning, AppTexts.reportPost),
+            WidgetSpacer(
+              height: MediaQuery.of(context).padding.bottom + 10.h,
+            )
           ],
         ),
       ),
@@ -556,59 +532,55 @@ class Util {
 
   ///feed post reaction bottom sheet
   static createPostCampaignOrPageBottomSheet(BuildContext context) {
+    Widget listTileItemWidget(String iconPath, String title, onTap) {
+      return ListTile(
+        onTap: onTap,
+        dense: true,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 0),
+        leading: SvgDisplayComponent(
+          iconPath: iconPath,
+          height: 24.h,
+          width: 24.w,
+          color: AppColors.generalPrimary,
+        ),
+        title: Text(
+          title,
+          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+        ),
+      );
+    }
+
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
-        child: Row(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Column(
+            Row(
               mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
               children: [
-                TextIconButton(
-                  onPressed: () {
-                    Get.toNamed(routeCreatePost);
-                  },
-                  iconPath: AssetNames.createPost,
-                  label: AppTexts.createPost,
-                  height: 24.h,
-                  width: 24.w,
-                  color: AppColors.generalPrimary,
-                  textStyle:
-                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                Text(
+                  AppTexts.create,
+                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                 ),
-                WidgetSpacer(
-                  height: 4.h,
-                ),
-                TextIconButton(
-                  onPressed: () {},
-                  iconPath: AssetNames.createCampaign,
-                  label: AppTexts.createCampaign,
-                  height: 24.h,
-                  width: 24.w,
-                  color: AppColors.generalPrimary,
-                  textStyle:
-                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                ),
-                WidgetSpacer(
-                  height: 4.h,
-                ),
-                TextIconButton(
-                  onPressed: () {},
-                  iconPath: AssetNames.comment,
-                  label: AppTexts.createPage,
-                  height: 24.h,
-                  width: 24.w,
-                  color: AppColors.generalPrimary,
-                  textStyle:
-                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                ),
-                WidgetSpacer(
-                  height: MediaQuery.of(context).padding.bottom + 15.h,
-                )
               ],
             ),
+            WidgetSpacer(
+              height: 4.h,
+            ),
+            listTileItemWidget(AssetNames.createPost, AppTexts.post, () {
+              Get.toNamed(routeCreatePost);
+            }),
+            WidgetSpacer(
+              height: 4.h,
+            ),
+            listTileItemWidget(
+                AssetNames.createCampaign, AppTexts.campaign, () {}),
+            WidgetSpacer(
+              height: MediaQuery.of(context).padding.bottom + 15.h,
+            )
           ],
         ),
       ),
