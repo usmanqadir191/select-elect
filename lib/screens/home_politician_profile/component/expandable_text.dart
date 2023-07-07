@@ -6,28 +6,17 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 
-// class ExpandableText extends StatefulWidget {
-//   final String? text;
-//   final double max;
-//   const ExpandableText({Key? key, this.text, required this.max}) : super(key: key);
-//
-//   @override
-//   _ExpandableTextState createState() => _ExpandableTextState();
-// }
-//
-// class _ExpandableTextState extends State<ExpandableText> {
-//   bool isOpen = false;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return
-//   }
-// }
-
 class ExpandableText extends StatelessWidget {
   final String? text;
   final double max;
-  const ExpandableText({super.key, this.text, required this.max});
+  final String? expandTextName;
+  final String? collapseTextName;
+  const ExpandableText(
+      {super.key,
+      this.text,
+      required this.max,
+      this.expandTextName,
+      this.collapseTextName});
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +37,7 @@ class ExpandableText extends StatelessWidget {
                             ..onTap = () {
                               homeController.updatePoliticianAboutSeeMore();
                             },
-                          text: " See less",
+                          text: collapseTextName ?? " See less",
                           style: AppTextStyle.bodySmallBold
                               .copyWith(color: AppColors.secondary500, fontSize: 14.sp),
                         ),
@@ -83,7 +72,7 @@ class ExpandableText extends StatelessWidget {
                           ..onTap = () {
                             homeController.updatePoliticianAboutSeeMore();
                           },
-                        text: "See more",
+                        text: expandTextName ?? "See more",
                         style: AppTextStyle.bodySmallBold
                             .copyWith(color: AppColors.secondary500, fontSize: 14.sp),
                       ),

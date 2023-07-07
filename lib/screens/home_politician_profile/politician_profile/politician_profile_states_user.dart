@@ -23,20 +23,30 @@ class PoliticianProfileStatesUser extends StatelessWidget {
         initialIndex: 0,
         child: Column(
           children: [
-            TabBar(
-              //controller: homeController.tabController,
-              indicatorWeight: 1,
-              isScrollable: false,
-              indicatorColor: AppColors.secondary500,
-              indicatorSize: TabBarIndicatorSize.tab,
-              labelColor: AppColors.primary,
-              unselectedLabelColor: AppColors.generalSecondary,
-              labelPadding: EdgeInsets.symmetric(horizontal: 1.w),
-              labelStyle: AppTextStyle.bodySmallMedium
-                  .copyWith(color: AppColors.primary, fontSize: 14.sp),
-              unselectedLabelStyle: AppTextStyle.bodyNormalRegular
-                  .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
-              tabs: homePoliticianStatsTab,
+            Container(
+              margin: EdgeInsets.only(bottom: 4.h),
+              decoration: BoxDecoration(color: AppColors.white, boxShadow: [
+                BoxShadow(
+                    color: AppColors.primary700.withOpacity(0.04),
+                    offset: const Offset(0, 4),
+                    blurRadius: 4,
+                    spreadRadius: 0)
+              ]),
+              child: TabBar(
+                //controller: homeController.tabController,
+                indicatorWeight: 1,
+                isScrollable: false,
+                indicatorColor: AppColors.secondary500,
+                indicatorSize: TabBarIndicatorSize.tab,
+                labelColor: AppColors.primary,
+                unselectedLabelColor: AppColors.generalSecondary,
+                labelPadding: EdgeInsets.symmetric(horizontal: 1.w),
+                labelStyle: AppTextStyle.bodySmallMedium
+                    .copyWith(color: AppColors.primary, fontSize: 14.sp),
+                unselectedLabelStyle: AppTextStyle.bodySmallRegular
+                    .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
+                tabs: homePoliticianStatsTab,
+              ),
             ),
             Expanded(
               child: Container(

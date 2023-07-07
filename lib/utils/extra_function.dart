@@ -123,7 +123,7 @@ final List<String> items = [
 
 final List<String> resultImage = [
   AssetNames.candidate,
-  AssetNames.candidate,
+  AssetNames.candidate1,
   AssetNames.candidate,
   AssetNames.candidate,
 ];
@@ -133,4 +133,12 @@ final List<String> heading = [
   "Vice President of the United States",
   "U.S. Senator",
   "U.S. Senator"
+];
+final List<String> volunteerTypeList = [
+  "Formal",
+  "Governance",
+  "Non-Formal",
+  "Social Action",
+  "Project",
+  "Other",
 ];

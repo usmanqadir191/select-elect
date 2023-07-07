@@ -28,7 +28,7 @@ class EndorsementTile extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
           decoration: BoxDecoration(
-              color: AppColors.generalBG,
+              color: AppColors.generalBGG,
               borderRadius: BorderRadius.circular(kBorderRadius8)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,7 +65,7 @@ class EndorsementTile extends StatelessWidget {
                 child: Text(
                   "Joseph R. Biden is a good politician and he really helped us in many ways",
                   style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp,
+                    fontSize: 16.sp,
                   ),
                 ),
               ),

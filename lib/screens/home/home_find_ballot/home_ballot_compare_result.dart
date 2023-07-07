@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/common_expandable/common_expanda
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
 import 'package:select_elect/screens/home/component/table_row.dart';
+import 'package:select_elect/screens/home_politician_profile/component/expandable_text.dart';
 
 class HomeBallotCompareResult extends StatelessWidget {
   const HomeBallotCompareResult({super.key});
@@ -37,152 +38,166 @@ class HomeBallotCompareResult extends StatelessWidget {
             ),
           ],
         ),
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              Center(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Column(
-                        children: [
-                          CommonCandidateImage(
-                            image: AssetNames.candidate,
-                            width: 100.h,
-                            height: 120.h,
-                            showName: false,
-                          ),
-                          Text(
-                            "Joseph R. Biden",
-                            style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
-                          )
-                        ],
-                      ),
-                      SvgPicture.asset(AssetNames.dividerSvg),
-                      Column(
-                        children: [
-                          CommonCandidateImage(
-                            image: AssetNames.candidate,
-                            width: 100.h,
-                            height: 120.h,
-                            showName: false,
-                          ),
-                          Text(
-                            "Joseph R. Biden",
-                            style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
-                          )
-                        ],
-                      ),
-                    ],
-                  ),
+        body: Column(
+          children: [
+            Center(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Column(
+                      children: [
+                        CommonCandidateImage(
+                          image: AssetNames.candidate,
+                          width: 100.h,
+                          height: 120.h,
+                          showName: false,
+                        ),
+                        Text(
+                          "Joseph R. Biden",
+                          style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
+                        )
+                      ],
+                    ),
+                    SvgPicture.asset(AssetNames.dividerSvg),
+                    Column(
+                      children: [
+                        CommonCandidateImage(
+                          image: AssetNames.candidate1,
+                          width: 100.h,
+                          height: 120.h,
+                          showName: false,
+                        ),
+                        Text(
+                          "Donald J.Trump",
+                          style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
+                        )
+                      ],
+                    ),
+                  ],
                 ),
               ),
-              CommonExpandable(
-                  onExpand: () {
-                    homeController.isUserEngageOpen.value =
-                        !homeController.isUserEngageOpen.value;
-                    homeController.update();
-                  },
-                  showBorder: homeController.isUserEngageOpen.isTrue ? false : true,
-                  heading: AppTexts.userEngagement,
-                  svgImg: homeController.isUserEngageOpen.isTrue
-                      ? AssetNames.angleUp
-                      : AssetNames.angleDown,
-                  expandData: homeController.isUserEngageOpen.isTrue
-                      ? Table(
-                          border: TableBorder.all(
-                              color: AppColors.generalTertiary, width: 1.5),
-                          children: const [
-                            TableRow(children: [
-                              TableRowTile(value: "145k", heading: AppTexts.follower),
-                              TableRowTile(value: "145k", heading: AppTexts.follower),
-                            ]),
-                            TableRow(children: [
-                              TableRowTile(value: "15k", heading: AppTexts.endorsements),
-                              TableRowTile(value: "12k", heading: AppTexts.endorsements),
-                            ]),
-                            TableRow(children: [
-                              TableRowTile(value: "152k", heading: AppTexts.likes),
-                              TableRowTile(value: "122k", heading: AppTexts.likes),
-                            ]),
-                            TableRow(children: [
-                              TableRowTile(value: "152k", heading: AppTexts.volunteers),
-                              TableRowTile(value: "122k", heading: AppTexts.volunteers),
-                            ]),
-                          ],
-                        )
-                      : const SizedBox()),
-              CommonExpandable(
-                  showBorder: homeController.isPositionOPen.isTrue ? false : true,
-                  onExpand: () {
-                    homeController.isPositionOPen.value =
-                        !homeController.isPositionOPen.value;
-                    homeController.update();
-                  },
-                  heading: AppTexts.positionOnIssues,
-                  svgImg: homeController.isPositionOPen.isTrue
-                      ? AssetNames.angleUp
-                      : AssetNames.angleDown,
-                  expandData: homeController.isPositionOPen.isTrue
-                      ? Table(
-                          border: TableBorder.all(
-                              color: AppColors.generalTertiary, width: 1.5),
-                          children: [
-                            TableRow(children: [
-                              TableRowTile(
-                                  value:
-                                      "lorem ipsum sit amet dolor and is a dummy text masma",
-                                  heading: "Economy",
-                                  style: AppTextStyle.bodyNormalRegular.copyWith(
-                                    fontSize: 14.sp,
-                                  )),
-                              TableRowTile(
-                                value:
-                                    "lorem ipsum sit amet dolor and is a dummy text masma",
-                                heading: "Economy",
-                                style: AppTextStyle.bodyNormalRegular.copyWith(
-                                  fontSize: 14.sp,
-                                ),
-                              ),
-                            ]),
-                            TableRow(children: [
-                              TableRowTile(
-                                  value: "N/A",
-                                  heading: "Gun Regulation",
-                                  style: AppTextStyle.bodyNormalRegular.copyWith(
-                                    fontSize: 14.sp,
-                                  )),
-                              TableRowTile(
-                                  value: "N/A",
-                                  heading: "Gun Regulation",
-                                  style: AppTextStyle.bodyNormalRegular.copyWith(
-                                    fontSize: 14.sp,
-                                  )),
-                            ]),
-                            TableRow(children: [
-                              TableRowTile(
-                                  value: "N/A",
-                                  heading: "Healthcare",
-                                  style: AppTextStyle.bodyNormalRegular.copyWith(
-                                    fontSize: 14.sp,
-                                  )),
-                              TableRowTile(
-                                  value: "N/A",
-                                  heading: "Healthcare",
-                                  style: AppTextStyle.bodyNormalRegular.copyWith(
-                                    fontSize: 14.sp,
-                                  )),
-                            ]),
-                          ],
-                        )
-                      : const SizedBox()),
-              WidgetSpacer(
-                height: 50.h,
+            ),
+            Expanded(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  CommonExpandable(
+                      onExpand: () {
+                        homeController.isUserEngageOpen.value =
+                            !homeController.isUserEngageOpen.value;
+                        homeController.update();
+                      },
+                      showBorder: homeController.isUserEngageOpen.isTrue ? false : true,
+                      heading: AppTexts.userEngagement,
+                      svgImg: homeController.isUserEngageOpen.isTrue
+                          ? AssetNames.angleUp
+                          : AssetNames.angleDown,
+                      expandData: homeController.isUserEngageOpen.isTrue
+                          ? Table(
+                              border: TableBorder.all(
+                                  color: AppColors.generalTertiary, width: 1.5),
+                              children: const [
+                                TableRow(children: [
+                                  TableRowTile(value: "145k", heading: AppTexts.follower),
+                                  TableRowTile(value: "145k", heading: AppTexts.follower),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                      value: "15k", heading: AppTexts.endorsements),
+                                  TableRowTile(
+                                      value: "12k", heading: AppTexts.endorsements),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(value: "152k", heading: AppTexts.likes),
+                                  TableRowTile(value: "122k", heading: AppTexts.likes),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                      value: "152k", heading: AppTexts.volunteers),
+                                  TableRowTile(
+                                      value: "122k", heading: AppTexts.volunteers),
+                                ]),
+                              ],
+                            )
+                          : const SizedBox()),
+                  CommonExpandable(
+                      showBorder: homeController.isPositionOPen.isTrue ? false : true,
+                      onExpand: () {
+                        homeController.isPositionOPen.value =
+                            !homeController.isPositionOPen.value;
+                        homeController.update();
+                      },
+                      heading: AppTexts.positionOnIssues,
+                      svgImg: homeController.isPositionOPen.isTrue
+                          ? AssetNames.angleUp
+                          : AssetNames.angleDown,
+                      expandData: homeController.isPositionOPen.isTrue
+                          ? Table(
+                              border: TableBorder.all(
+                                  color: AppColors.generalTertiary, width: 1.5),
+                              children: [
+                                TableRow(children: [
+                                  TableRowTile(
+                                      value:
+                                          "lorem ipsum sit amet dolor and is a dummy text masma",
+                                      heading: "Economy",
+                                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                                        fontSize: 14.sp,
+                                      )),
+                                  TableRowTile(
+                                    valueWidget: const ExpandableText(
+                                      max: 0.5,
+                                      text:
+                                          "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
+                                      collapseTextName: " read less",
+                                      expandTextName: " read more",
+                                    ),
+                                    heading: "Economy",
+                                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                                      fontSize: 14.sp,
+                                    ),
+                                  ),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                      value: "N/A",
+                                      heading: "Gun Regulation",
+                                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                                        fontSize: 14.sp,
+                                      )),
+                                  TableRowTile(
+                                      value: "N/A",
+                                      heading: "Gun Regulation",
+                                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                                        fontSize: 14.sp,
+                                      )),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                      value: "N/A",
+                                      heading: "Healthcare",
+                                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                                        fontSize: 14.sp,
+                                      )),
+                                  TableRowTile(
+                                      value: "N/A",
+                                      heading: "Healthcare",
+                                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                                        fontSize: 14.sp,
+                                      )),
+                                ]),
+                              ],
+                            )
+                          : const SizedBox()),
+                  WidgetSpacer(
+                    height: 50.h,
+                  ),
+                ],
               ),
-            ],
-          ),
+            )
+          ],
         ),
       );
     });

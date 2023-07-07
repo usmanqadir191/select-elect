@@ -40,14 +40,13 @@ class FollowerTile extends StatelessWidget {
               ],
             ),
           ),
-          Expanded(
-            child: MainButton(
-              height: 32.h,
-              title: AppTexts.follow,
-              isActive: true,
-              textColor: AppColors.background,
-              onTap: () {},
-            ),
+          MainButton(
+            height: 32.h,
+            width: 66.w,
+            title: AppTexts.follow,
+            isActive: true,
+            textColor: AppColors.background,
+            onTap: () {},
           )
         ],
       ),

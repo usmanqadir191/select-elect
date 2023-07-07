@@ -16,13 +16,13 @@ List<BallotResultModel> resultList = [
   BallotResultModel(
       heading: "President of the United States",
       image: resultImage,
-      isOpen: false,
+      isOpen: true,
       compare: false),
   BallotResultModel(
       heading: "Vice President of the United States",
       image: resultImage,
-      isOpen: false,
+      isOpen: true,
       compare: false),
   BallotResultModel(
-      heading: "U.S Senator ", image: resultImage, isOpen: false, compare: false),
+      heading: "U.S Senator ", image: resultImage, isOpen: true, compare: false),
 ];

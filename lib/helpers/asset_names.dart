@@ -55,6 +55,7 @@ class AssetNames {
 
   ///images
   static const candidate = "${assetsImage}candidate.jpg";
+  static const candidate1 = "${assetsImage}candidate1.jpeg";
   static const coverImage = "${assetsImage}cover.jpg";
   static const postImage = "${assetsImage}post_image.png";
 

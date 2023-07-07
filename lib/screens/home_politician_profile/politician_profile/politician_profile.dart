@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -27,6 +29,8 @@ class PoliticianProfile extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: customAppBar(
           showBackButton: true,
+          title: homeController.isProfileScroll.isTrue ? "Joseph R.Biden" : "",
+          centerTitle: false,
           actions: [
             SvgPicture.asset(
               AssetNames.compare,
@@ -83,10 +87,12 @@ class PoliticianProfile extends StatelessWidget {
                   pinned: true,
                   floating: false,
                   delegate: _SliverAppBarDelegate(
-                    maxHeight: 52.h,
-                    minHeight: 52.h,
+                    maxHeight: 54.h,
+                    minHeight: 54.h,
                     child: Container(
-                      padding: EdgeInsets.only(top: 18.h),
+                      // padding: EdgeInsets.only(
+                      //   top: 18.h,
+                      // ),
                       decoration: BoxDecoration(color: AppColors.white, boxShadow: [
                         BoxShadow(
                             color: AppColors.primary700.withOpacity(0.04),
@@ -104,7 +110,7 @@ class PoliticianProfile extends StatelessWidget {
                         labelPadding: EdgeInsets.symmetric(horizontal: 9.w),
                         labelStyle: AppTextStyle.bodySmallMedium
                             .copyWith(color: AppColors.primary, fontSize: 14.sp),
-                        unselectedLabelStyle: AppTextStyle.bodyNormalRegular
+                        unselectedLabelStyle: AppTextStyle.bodySmallRegular
                             .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
                         tabs: homePoliticianProfile,
                       ),

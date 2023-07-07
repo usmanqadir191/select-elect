@@ -4,12 +4,15 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 
 class TableRowTile extends StatelessWidget {
-  final String heading, value;
+  final String heading;
+  final String? value;
+  final Widget? valueWidget;
   final TextStyle? style;
   const TableRowTile({
     super.key,
-    required this.value,
+    this.value,
     required this.heading,
+    this.valueWidget,
     this.style,
   });
 
@@ -25,13 +28,15 @@ class TableRowTile extends StatelessWidget {
             style: AppTextStyle.bodyNormalRegular
                 .copyWith(fontSize: 16.sp, color: AppColors.generalSecondary),
           ),
-          Text(
-            value,
-            style: style ??
-                AppTextStyle.bodySmallBold.copyWith(
-                  fontSize: 14.sp,
-                ),
-          ),
+          value != null
+              ? Text(
+                  value ?? "",
+                  style: style ??
+                      AppTextStyle.bodySmallBold.copyWith(
+                        fontSize: 14.sp,
+                      ),
+                )
+              : valueWidget ?? SizedBox(),
         ],
       ),
     );
