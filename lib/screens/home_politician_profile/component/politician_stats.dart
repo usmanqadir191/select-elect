@@ -142,6 +142,7 @@ class PoliticianStats extends StatelessWidget {
                 child: MainButton(
                     title: AppTexts.follow,
                     isActive: true,
+                    height: 40.h,
                     titleStyle: AppTextStyle.bodyNormalBold
                         .copyWith(fontSize: 16.sp, color: AppColors.background),
                     onTap: followOnTap),
@@ -153,6 +154,7 @@ class PoliticianStats extends StatelessWidget {
                 child: MainButton(
                     title: AppTexts.endorse,
                     isActive: true,
+                    height: 40.h,
                     isOutlined: true,
                     titleStyle: AppTextStyle.bodyNormalBold
                         .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
@@ -173,6 +175,7 @@ class PoliticianStats extends StatelessWidget {
           child: MainButton(
               title: AppTexts.becomeAVolunteer,
               isActive: true,
+              height: 40.h,
               isOutlined: true,
               titleStyle: AppTextStyle.bodyNormalBold
                   .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
