@@ -70,7 +70,7 @@ class HomeBallotResult extends StatelessWidget {
               ]),
               child: const IntrinsicHeight(
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     BallotResultText(text: AppTexts.incumbents),
                     VerticalDivider(

@@ -29,8 +29,10 @@ class ExpandableText extends StatelessWidget {
                   textAlign: TextAlign.start,
                   text: TextSpan(
                       text: text,
-                      style: AppTextStyle.bodySmallRegular
-                          .copyWith(color: AppColors.generalPrimary, fontSize: 14.sp),
+                      style: AppTextStyle.bodySmallRegular.copyWith(
+                        color: AppColors.generalPrimary,
+                        fontSize: 14.sp,
+                      ),
                       children: [
                         TextSpan(
                           recognizer: TapGestureRecognizer()
@@ -38,8 +40,10 @@ class ExpandableText extends StatelessWidget {
                               homeController.updatePoliticianAboutSeeMore();
                             },
                           text: collapseTextName ?? " See less",
-                          style: AppTextStyle.bodySmallBold
-                              .copyWith(color: AppColors.secondary500, fontSize: 14.sp),
+                          style: AppTextStyle.bodySmallBold.copyWith(
+                            color: AppColors.secondary500,
+                            fontSize: 14.sp,
+                          ),
                         ),
                         // WidgetSpan(
                         //   child: InkWell(
@@ -64,8 +68,10 @@ class ExpandableText extends StatelessWidget {
                 text: TextSpan(
                     text:
                         "${text!.substring(0, int.parse("${(text!.length * max).toInt()}"))}  ",
-                    style: AppTextStyle.bodySmallRegular
-                        .copyWith(color: AppColors.generalPrimary, fontSize: 14.sp),
+                    style: AppTextStyle.bodySmallRegular.copyWith(
+                      color: AppColors.generalPrimary,
+                      fontSize: 14.sp,
+                    ),
                     children: [
                       TextSpan(
                         recognizer: TapGestureRecognizer()

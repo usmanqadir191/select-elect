@@ -42,6 +42,7 @@ class AppTextStyle {
     fontWeight: FontWeight.w400,
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
+    height: 1.4,
   );
 
   static const captionRegular = TextStyle(

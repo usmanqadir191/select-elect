@@ -38,8 +38,12 @@ class PoliticianProfile extends StatelessWidget {
             SvgPicture.asset(
               AssetNames.search,
             ),
-            SvgPicture.asset(
-              AssetNames.menu,
+            Container(
+              width: 32.w,
+              height: 32.w,
+              child: SvgPicture.asset(
+                AssetNames.menu,
+              ),
             ),
             WidgetSpacer(
               width: 16.w,
