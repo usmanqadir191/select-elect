@@ -5,7 +5,7 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 
 class PhoneFieldWidgets {
@@ -22,8 +22,7 @@ class PhoneFieldWidgets {
                 color: AppColors.generalTertiary,
                 width: 1,
               ),
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
             ),
       border: disableBorder == true
           ? null
@@ -32,24 +31,21 @@ class PhoneFieldWidgets {
                 color: AppColors.generalTertiary,
                 width: 1,
               ),
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
             ),
       errorBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
               borderSide: const BorderSide(
-                color: AppColors.Secondary,
+                color: AppColors.secondary,
                 width: 1,
               ),
             ),
       focusedBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
               borderSide: const BorderSide(
                 color: AppColors.primary,
                 width: 1,
@@ -78,7 +74,7 @@ class PhoneFieldWidgets {
             ? Text(
                 "*",
                 style: AppTextStyle.bodySmallMedium.copyWith(
-                  color: AppColors.Secondary,
+                  color: AppColors.secondary,
                 ),
               )
             : const SizedBox(),
@@ -94,7 +90,7 @@ class PhoneFieldWidgets {
         searchFieldInputDecoration: InputDecoration(
             hintText: AppTexts.searchByCountryName,
             prefixIcon: SvgDisplayComponent(
-              iconPath: AssetNames.search,
+              iconPath: AppAssets.search,
               height: 20.02.h,
               width: 20.02.w,
             )));

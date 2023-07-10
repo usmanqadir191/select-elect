@@ -5,7 +5,8 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:share_plus/share_plus.dart';
 
 String? emailValidator(String? value, String? validationError) {
   value = value.toString().trim();
@@ -69,6 +70,10 @@ List<TextInputFormatter> phoneInputFormatters() {
   ];
 }
 
+Future shareIndent(String? subject, String text) async {
+  await Share.share(text, subject: subject);
+}
+
 const List<Tab> tabs = [
   Tab(
     child: Text(AppTexts.findYourBallot),
@@ -122,10 +127,13 @@ final List<String> items = [
 ];
 
 final List<String> resultImage = [
-  AssetNames.candidate,
-  AssetNames.candidate1,
-  AssetNames.candidate,
-  AssetNames.candidate,
+  AppAssets.candidate,
+  AppAssets.candidate1,
+  AppAssets.candidate,
+  AppAssets.candidate,
+  AppAssets.candidate,
+  AppAssets.candidate,
+  AppAssets.candidate,
 ];
 
 final List<String> heading = [
@@ -141,4 +149,13 @@ final List<String> volunteerTypeList = [
   "Social Action",
   "Project",
   "Other",
+];
+final List<String> whoIsEndorsing = [
+  "Me",
+  "My Page",
+];
+final List<String> whoIsEndorsingGroups = [
+  "Mike Campaign",
+  "Stacy Campaign",
+  "Kevin Campaign",
 ];

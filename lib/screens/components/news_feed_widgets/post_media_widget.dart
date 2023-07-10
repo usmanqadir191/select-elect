@@ -5,7 +5,7 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 
 class PostMediaWidget extends StatelessWidget {
@@ -27,25 +27,25 @@ class PostMediaWidget extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 children: [
                   ImageDisplayComponent(
-                    imagePath: AssetNames.postImage,
+                    imagePath: AppAssets.postImage,
                     height: 160.h,
                     width: 358.w,
                     fit: BoxFit.cover,
                   ),
                   ImageDisplayComponent(
-                    imagePath: AssetNames.postImage,
+                    imagePath: AppAssets.postImage,
                     height: 160.h,
                     width: 358.w,
                     fit: BoxFit.cover,
                   ),
                   ImageDisplayComponent(
-                    imagePath: AssetNames.postImage,
+                    imagePath: AppAssets.postImage,
                     height: 160.h,
                     width: 358.w,
                     fit: BoxFit.cover,
                   ),
                   ImageDisplayComponent(
-                    imagePath: AssetNames.postImage,
+                    imagePath: AppAssets.postImage,
                     height: 160.h,
                     width: 358.w,
                     fit: BoxFit.cover,

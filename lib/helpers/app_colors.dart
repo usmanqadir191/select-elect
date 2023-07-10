@@ -5,7 +5,7 @@ class AppColors {
   static const Color primary = Color(0xff275183);
   static const Color generalPrimary = Color(0xff021229);
   static const Color generalTertiary = Color(0xffC7D1D9);
-  static const Color Secondary = Color(0xffC70C0C);
+  static const Color secondary = Color(0xffC70C0C);
   static const Color background = Color(0xffFFFFFF);
   static const Color white = Color(0xffFFFFFF);
   static const Color secondary500 = Color(0xffC70C0C);
@@ -18,4 +18,5 @@ class AppColors {
   static const Color generalBG = Color(0xffFAFAFA);
   static const Color generalBG1 = Color(0xffF4F4F4);
   static const Color generalBGG = Color(0xffF4F4F4);
+  static const Color generalPlaceHolder = Color(0xffA4B4BC);
 }

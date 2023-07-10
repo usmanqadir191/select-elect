@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
@@ -53,8 +52,7 @@ class IconButtonWithCount extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 1.w, vertical: 5.h),
               child: Text(
                 countWithUnit!,
-                style: AppTextStyle.captionMedium
-                    .copyWith(fontSize: 12.sp, color: color),
+                style: AppTextStyle.captionMedium.copyWith(fontSize: 12.sp, color: color),
               ),
             ),
           )

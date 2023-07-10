@@ -7,7 +7,7 @@ import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
@@ -45,14 +45,14 @@ class _OnBoardingState extends State<OnBoarding> {
                     ),
                     size8sp,
                     ImageDisplayComponent(
-                      imagePath: AssetNames.name,
+                      imagePath: AppAssets.name,
                       width: 160.w,
                     ),
                     size15sp,
                     Text(
                       AppTexts.purpose,
-                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                          fontSize: 13.sp, color: AppColors.generalSecondary),
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 13.sp, color: AppColors.generalSecondary),
                       textAlign: TextAlign.center,
                     ),
                   ],
@@ -63,7 +63,7 @@ class _OnBoardingState extends State<OnBoarding> {
                   decoration: const BoxDecoration(
                       image: DecorationImage(
                           image: AssetImage(
-                            AssetNames.whiteHouseLogo,
+                            AppAssets.whiteHouseLogo,
                           ),
                           fit: BoxFit.cover)),
                   child: Padding(
@@ -84,7 +84,7 @@ class _OnBoardingState extends State<OnBoarding> {
                           isOutlined: false,
                           isBefore: true,
                           textColor: AppColors.background,
-                          iconPath: AssetNames.email,
+                          iconPath: AppAssets.email,
                           iconColor: AppColors.background,
                         ),
 
@@ -104,7 +104,7 @@ class _OnBoardingState extends State<OnBoarding> {
                           isBefore: true,
                           isOutlined: true,
                           textColor: AppColors.generalPrimary,
-                          iconPath: AssetNames.phone,
+                          iconPath: AppAssets.phone,
                           iconColor: AppColors.generalPrimary,
                         ),
 
@@ -123,7 +123,7 @@ class _OnBoardingState extends State<OnBoarding> {
                           isBefore: true,
                           isOutlined: true,
                           textColor: AppColors.generalPrimary,
-                          iconPath: AssetNames.person,
+                          iconPath: AppAssets.person,
                           iconColor: AppColors.generalPrimary,
                         ),
                         size12sp,
@@ -146,7 +146,7 @@ class _OnBoardingState extends State<OnBoarding> {
                         ///sign in with google button
                         CircleBorderedBox(
                             child: ImageDisplayComponent(
-                          imagePath: AssetNames.googleLogo,
+                          imagePath: AppAssets.googleLogo,
                           height: 24.h,
                           width: 24.w,
                         )),
@@ -160,7 +160,7 @@ class _OnBoardingState extends State<OnBoarding> {
                         CircleBorderedBox(
                             child: Center(
                           child: ImageDisplayComponent(
-                            imagePath: AssetNames.appleLogo,
+                            imagePath: AppAssets.appleLogo,
                             height: 24.h,
                             width: 24.w,
                           ),
@@ -192,7 +192,7 @@ class _OnBoardingState extends State<OnBoarding> {
                           child: Text(
                             AppTexts.login,
                             style: AppTextStyle.headingsH4
-                                .copyWith(color: AppColors.Secondary),
+                                .copyWith(color: AppColors.secondary),
                           ),
                         )
                       ],

@@ -24,7 +24,7 @@ class HomeNewsFeed extends StatelessWidget {
           HomeWarningMSG(
             showSecondaryText: false,
             closeOnTap: () {
-              homeController.closeMsg(true);
+              homeController.closeHomePopUp(true);
             },
           ),
           Expanded(
@@ -36,8 +36,7 @@ class HomeNewsFeed extends StatelessWidget {
                   Container(
                     color: AppColors.background,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 12.h),
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [

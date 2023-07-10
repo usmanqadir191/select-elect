@@ -7,7 +7,7 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -20,67 +20,76 @@ class HomeFindBallot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<HomeController>(builder: (homeController) {
-      return Column(
-        children: [
-          homeController.isClose.isFalse
-              ? HomeWarningMSG(
+    return GetBuilder<HomeController>(
+        id: "close_home_pop",
+        builder: (
+          homeController,
+        ) {
+          return Column(
+            children: [
+              if (homeController.isClose.isFalse)
+                HomeWarningMSG(
                   showSecondaryText: true,
                   closeOnTap: () {
-                    homeController.closeMsg(true);
-                  },
-                )
-              : const SizedBox(),
-          WidgetSpacer(
-            height: 12.h,
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  AppTexts.findYourBallot,
-                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
-                ),
-                size24sp,
-                CommonTextFieldNewWithLabel(
-                  outerLabelText: AppTexts.state,
-                  onSaved: (value) {},
-                  validator: (value) {},
-                  suffixSvg: AssetNames.marker,
-                ),
-                size16sp,
-                CommonDropdownFormField(
-                  label: AppTexts.yearOfElection,
-                  items: items
-                      .map((String item) => DropdownMenuItem<String>(
-                            value: item,
-                            child: Text(
-                              item,
-                              style: AppTextStyle.bodyNormalRegular
-                                  .copyWith(fontSize: 16.sp),
-                              // overflow: TextOverflow.ellipsis,
-                            ),
-                          ))
-                      .toList(),
-                  onChanged: (var value) {},
-                ),
-                size24sp,
-                MainButton(
-                  title: "Search",
-                  isActive: true,
-                  titleStyle: AppTextStyle.bodyNormalBold
-                      .copyWith(fontSize: 16.sp, color: AppColors.background),
-                  onTap: () {
-                    Get.toNamed(routeHomeBallotResult);
+                    homeController.closeHomePopUp(true);
                   },
                 ),
-              ],
-            ),
-          ),
-        ],
-      );
-    });
+              WidgetSpacer(
+                height: 12.h,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppTexts.findYourBallot,
+                      style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+                    ),
+                    WidgetSpacer(
+                      height: 24.h,
+                    ),
+                    CommonTextFieldNewWithLabel(
+                      outerLabelText: AppTexts.state,
+                      onSaved: (value) {},
+                      validator: (value) {},
+                      suffixSvg: AppAssets.marker,
+                    ),
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    CommonDropdownFormField(
+                      label: AppTexts.yearOfElection,
+                      items: items
+                          .map((String item) => DropdownMenuItem<String>(
+                                value: item,
+                                child: Text(
+                                  item,
+                                  style: AppTextStyle.bodyNormalRegular
+                                      .copyWith(fontSize: 16.sp),
+                                  // overflow: TextOverflow.ellipsis,
+                                ),
+                              ))
+                          .toList(),
+                      onChanged: (var value) {},
+                    ),
+                    WidgetSpacer(
+                      height: 24.h,
+                    ),
+                    MainButton(
+                      title: "Search",
+                      isActive: true,
+                      titleStyle: AppTextStyle.bodyNormalBold
+                          .copyWith(fontSize: 16.sp, color: AppColors.background),
+                      onTap: () {
+                        Get.toNamed(routeHomeBallotResult);
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        });
   }
 }

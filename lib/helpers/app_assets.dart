@@ -1,6 +1,6 @@
 import 'package:select_elect/constants/constants.dart';
 
-class AssetNames {
+class AppAssets {
   static const logo = "${assetsIcon}logo.svg";
   static const name = "${assetsImage}name.png";
   static const email = "${assetsIcon}email_icon.svg";
@@ -31,6 +31,7 @@ class AssetNames {
   static const angleDown = "${assetsIcon}angle_down.svg";
   static const unchecked = "${assetsIcon}uncheck_radio.svg";
   static const checkedRadio = "${assetsIcon}checked_radio.svg";
+  static const checkedRadio1 = "${assetsIcon}check_radio_icon.svg";
   static const menu = "${assetsIcon}menu.svg";
   static const linkSvg = "${assetsIcon}like.svg";
   static const angleRight = "${assetsIcon}angle_right.svg";
@@ -40,6 +41,12 @@ class AssetNames {
   static const personSvg = "${assetsIcon}person.svg";
   static const shareSVG = "${assetsIcon}share.svg";
   static const dividerSvg = "${assetsIcon}divider.svg";
+  static const editSvg = "${assetsIcon}edit.svg";
+  static const cancelSvg = "${assetsIcon}cancel.svg";
+  static const shareWhiteSvg = "${assetsIcon}share_white.svg";
+  static const reportWhiteSvg = "${assetsIcon}report.svg";
+  static const copyLinkWhite = "${assetsIcon}copy_link.svg";
+  static const filterSvg = "${assetsIcon}filter.svg";
 
   ///bottomNav
   static const homeFilled = "${assetsIcon}homeFilled.svg";

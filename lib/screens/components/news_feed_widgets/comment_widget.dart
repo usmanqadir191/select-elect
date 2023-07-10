@@ -4,7 +4,7 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
@@ -51,8 +51,7 @@ class CommentWidget extends StatelessWidget {
                         children: [
                           Text(
                             "Cory Skinner",
-                            style: AppTextStyle.bodySmallBold
-                                .copyWith(fontSize: 14.sp),
+                            style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
                           ),
                           WidgetSpacer(
                             width: 5.w,
@@ -79,8 +78,7 @@ class CommentWidget extends StatelessWidget {
                       ),
                       Text(
                         "Congratulations, Let’s have some fun together, jfgf",
-                        style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 16.sp),
+                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                       )
                     ],
                   ),
@@ -95,7 +93,7 @@ class CommentWidget extends StatelessWidget {
                     IconButtonWithCount(
                       iconWidth: 20.w,
                       iconHeight: 19.04.h,
-                      iconPath: AssetNames.like,
+                      iconPath: AppAssets.like,
                       countWithUnit: "200k",
                       color: AppColors.generalSecondary,
                     ),
@@ -105,7 +103,7 @@ class CommentWidget extends StatelessWidget {
                     IconButtonWithCount(
                       iconWidth: 20.w,
                       iconHeight: 17.04.h,
-                      iconPath: AssetNames.comment,
+                      iconPath: AppAssets.comment,
                       countWithUnit: "200k",
                       color: AppColors.generalSecondary,
                     ),

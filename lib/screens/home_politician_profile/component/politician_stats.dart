@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,7 +5,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -37,26 +35,41 @@ class PoliticianStats extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(
-          partyName,
-          style: AppTextStyle.bodySmallBold
-              .copyWith(fontSize: 12.sp, color: AppColors.primary),
-        ),
-        Text(
-          politicianName,
-          style: AppTextStyle.headingH6.copyWith(
-            fontSize: 20.sp,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Column(
+            children: [
+              Text(
+                partyName,
+                style: AppTextStyle.bodySmallBold
+                    .copyWith(fontSize: 12.sp, color: AppColors.primary),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              Text(
+                politicianName,
+                style: AppTextStyle.headingH6.copyWith(
+                  fontSize: 20.sp,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              Text(
+                position,
+                style: AppTextStyle.bodySmallRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              Text(
+                positionDate,
+                style: AppTextStyle.bodySmallRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
           ),
-        ),
-        Text(
-          position,
-          style: AppTextStyle.bodySmallRegular
-              .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
-        ),
-        Text(
-          positionDate,
-          style: AppTextStyle.bodySmallRegular
-              .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
         ),
         WidgetSpacer(
           height: 16.h,
@@ -68,7 +81,6 @@ class PoliticianStats extends StatelessWidget {
             children: [
               GestureDetector(
                 onTap: () {
-                  log("message");
                   Get.toNamed(routePoliticianProfileStats);
                 },
                 child: Column(
@@ -163,7 +175,7 @@ class PoliticianStats extends StatelessWidget {
               WidgetSpacer(
                 width: 8.w,
               ),
-              CommonIconButton(svg: AssetNames.linkSvg, onTap: likeOnTap),
+              CommonIconButton(svg: AppAssets.linkSvg, onTap: likeOnTap),
             ],
           ),
         ),

@@ -16,6 +16,8 @@ import 'package:select_elect/screens/home/home_newsfeed/comments_screen.dart';
 import 'package:select_elect/screens/home_politician_profile/become_volunteer/politician_volunteer.dart';
 import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
 import 'package:select_elect/screens/home/home_newsfeed/post_info_screen.dart';
+import 'package:select_elect/screens/home_politician_profile/endorse/politician_endorse.dart';
+import 'package:select_elect/screens/home_politician_profile/politician_compare/politician_profile_compare.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile_states_user.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
@@ -40,6 +42,8 @@ const routeCreatePost = '/routeCreatePost';
 const routeCommentsScreen = '/routeCommentsScreen';
 const routeForgotPassword = '/routeForgotPassword';
 const routeChangePassword = '/ChangePassword';
+const routeEndorse = '/routeEndorse';
+const routeProfileCompare = '/routeProfileCompare';
 
 class Routes {
   static final routes = [
@@ -55,8 +59,7 @@ class Routes {
         name: routeLogin,
         page: () => const TKDismiss(LoginScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHome,
@@ -66,15 +69,13 @@ class Routes {
         name: routeOTP,
         page: () => const TKDismiss(EnterOTPScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeSignUp,
         page: () => const TKDismiss(SignUpScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHomeBallotResult,
@@ -119,16 +120,22 @@ class Routes {
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeChangePassword,
         page: () => TKDismiss(ChangePassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
+    GetPage(
+      name: routeEndorse,
+      page: () => const TKDismiss(PoliticianEndorse()),
+    ),
+    GetPage(
+      name: routeProfileCompare,
+      page: () => TKDismiss(HomePoliticianProfileCompare()),
+    ),
   ];
 }
 

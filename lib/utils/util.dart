@@ -11,9 +11,10 @@ import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
+import 'package:select_elect/screens/components/common_list_tile/common_list_tile.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -52,8 +53,7 @@ class Util {
       snackPosition: SnackPosition.BOTTOM,
       titleText: Text(
         message,
-        style: AppTextStyle.bodyNormalRegular
-            .copyWith(color: AppColors.background),
+        style: AppTextStyle.bodyNormalRegular.copyWith(color: AppColors.background),
       ),
       messageText: const SizedBox(),
       padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
@@ -113,7 +113,7 @@ class Util {
                 isOutlined: false,
                 isBefore: true,
                 textColor: AppColors.background,
-                iconPath: AssetNames.email,
+                iconPath: AppAssets.email,
                 iconColor: AppColors.background,
               ),
               WidgetSpacer(
@@ -131,7 +131,7 @@ class Util {
                 isBefore: true,
                 isOutlined: true,
                 textColor: AppColors.generalPrimary,
-                iconPath: AssetNames.phone,
+                iconPath: AppAssets.phone,
                 iconColor: AppColors.generalPrimary,
               ),
 
@@ -146,7 +146,7 @@ class Util {
                 isBefore: true,
                 isOutlined: true,
                 textColor: AppColors.generalPrimary,
-                iconPath: AssetNames.person,
+                iconPath: AppAssets.person,
                 iconColor: AppColors.generalPrimary,
               ),
               WidgetSpacer(
@@ -159,7 +159,7 @@ class Util {
                   ///sign in with google button
                   CircleBorderedBox(
                       child: ImageDisplayComponent(
-                    imagePath: AssetNames.googleLogo,
+                    imagePath: AppAssets.googleLogo,
                     height: 24.h,
                     width: 24.w,
                   )),
@@ -173,7 +173,7 @@ class Util {
                   CircleBorderedBox(
                       child: Center(
                     child: ImageDisplayComponent(
-                      imagePath: AssetNames.appleLogo,
+                      imagePath: AppAssets.appleLogo,
                       height: 24.h,
                       width: 24.w,
                     ),
@@ -200,15 +200,48 @@ class Util {
                     },
                     child: Text(
                       AppTexts.login,
-                      style: AppTextStyle.headingsH4
-                          .copyWith(color: AppColors.Secondary),
+                      style: AppTextStyle.headingsH4.copyWith(color: AppColors.secondary),
                     ),
                   )
                 ],
               ),
 
               WidgetSpacer(
-                height: Platform.isIOS ? 40.h : 16.h,
+                height: Platform.isIOS ? 28.h : 16.h,
+              ),
+            ],
+          ),
+        );
+      }),
+    );
+  }
+
+  void volunteeringDialog() {
+    Get.bottomSheet(
+      ignoreSafeArea: false,
+      isDismissible: true,
+      isScrollControlled: true,
+      enterBottomSheetDuration: const Duration(milliseconds: 200),
+      exitBottomSheetDuration: const Duration(milliseconds: 200),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      backgroundColor: AppColors.white,
+      enableDrag: false,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
+      StatefulBuilder(builder: (context, StateSetter setState) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const CommonListTile(
+                  icon: AppAssets.editSvg, title: AppTexts.editVolunteerDetails),
+              const CommonListTile(
+                  icon: AppAssets.cancelSvg, title: AppTexts.ceaseVolunteering),
+              WidgetSpacer(
+                height: Platform.isIOS ? 28.h : 16.h,
               ),
             ],
           ),
@@ -433,8 +466,7 @@ class Util {
   static void verificationDialog({String? title}) {
     Get.dialog(
         AlertDialog(
-          contentPadding:
-              EdgeInsets.symmetric(horizontal: 14.sp, vertical: 14.sp),
+          contentPadding: EdgeInsets.symmetric(horizontal: 14.sp, vertical: 14.sp),
           backgroundColor: AppColors.generalPrimary.withOpacity(0.05),
           alignment: Alignment.center,
           shape: RoundedRectangleBorder(
@@ -462,8 +494,7 @@ class Util {
                     size12sp,
                     Text(
                       title ?? AppTexts.verifying,
-                      style: AppTextStyle.bodySmallRegular
-                          .copyWith(fontSize: 12.sp),
+                      style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 12.sp),
                     ),
                   ],
                 ),
@@ -496,27 +527,27 @@ class Util {
 
     return Get.bottomSheet(
       Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+        padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 10.h),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            listTileItemWidget(AssetNames.comment, AppTexts.comment),
+            listTileItemWidget(AppAssets.comment, AppTexts.comment),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AssetNames.copy, AppTexts.copyText),
+            listTileItemWidget(AppAssets.copy, AppTexts.copyText),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AssetNames.download, AppTexts.downloadPhotos),
+            listTileItemWidget(AppAssets.download, AppTexts.downloadPhotos),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AssetNames.warning, AppTexts.reportPost),
+            listTileItemWidget(AppAssets.warning, AppTexts.reportPost),
             WidgetSpacer(
-              height: MediaQuery.of(context).padding.bottom + 10.h,
+              height: MediaQuery.of(context).padding.bottom + 32.h,
             )
           ],
         ),
@@ -570,14 +601,13 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AssetNames.createPost, AppTexts.post, () {
+            listTileItemWidget(AppAssets.createPost, AppTexts.post, () {
               Get.toNamed(routeCreatePost);
             }),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(
-                AssetNames.createCampaign, AppTexts.campaign, () {}),
+            listTileItemWidget(AppAssets.createCampaign, AppTexts.campaign, () {}),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,
             )

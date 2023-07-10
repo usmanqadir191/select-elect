@@ -5,7 +5,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
@@ -47,7 +47,7 @@ class NotLoggedIn extends StatelessWidget {
             isOutlined: false,
             isBefore: true,
             textColor: AppColors.background,
-            iconPath: AssetNames.email,
+            iconPath: AppAssets.email,
             iconColor: AppColors.background,
           ),
 
@@ -67,7 +67,7 @@ class NotLoggedIn extends StatelessWidget {
             isBefore: true,
             isOutlined: true,
             textColor: AppColors.generalPrimary,
-            iconPath: AssetNames.phone,
+            iconPath: AppAssets.phone,
             iconColor: AppColors.generalPrimary,
           ),
 
@@ -82,7 +82,7 @@ class NotLoggedIn extends StatelessWidget {
             isBefore: true,
             isOutlined: true,
             textColor: AppColors.generalPrimary,
-            iconPath: AssetNames.person,
+            iconPath: AppAssets.person,
             iconColor: AppColors.generalPrimary,
           ),
           WidgetSpacer(
@@ -95,7 +95,7 @@ class NotLoggedIn extends StatelessWidget {
               ///sign in with google button
               CircleBorderedBox(
                   child: ImageDisplayComponent(
-                imagePath: AssetNames.googleLogo,
+                imagePath: AppAssets.googleLogo,
                 height: 24.h,
                 width: 24.w,
               )),
@@ -109,7 +109,7 @@ class NotLoggedIn extends StatelessWidget {
               CircleBorderedBox(
                   child: Center(
                 child: ImageDisplayComponent(
-                  imagePath: AssetNames.appleLogo,
+                  imagePath: AppAssets.appleLogo,
                   height: 24.h,
                   width: 24.w,
                 ),
@@ -140,8 +140,7 @@ class NotLoggedIn extends StatelessWidget {
                 },
                 child: Text(
                   AppTexts.login,
-                  style: AppTextStyle.headingsH4
-                      .copyWith(color: AppColors.Secondary),
+                  style: AppTextStyle.headingsH4.copyWith(color: AppColors.secondary),
                 ),
               )
             ],
