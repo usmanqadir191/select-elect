@@ -1,6 +1,9 @@
+import 'package:comment_tree/comment_tree.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -8,114 +11,157 @@ import 'package:select_elect/helpers/asset_names.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
+import 'package:select_elect/utils/util.dart';
 
 class CommentWidget extends StatelessWidget {
-  const CommentWidget({Key? key}) : super(key: key);
+  final bool? hasChild;
+
+  const CommentWidget({Key? key, this.hasChild}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 4.h),
-      child: Row(
+    return CommentTreeWidget(const [
+      1,
+    ], hasChild == true ? const [1, 2, 3] : [],
+        treeThemeData: TreeThemeData(
+            lineColor: hasChild == true
+                ? AppColors.generalTertiary
+                : Colors.transparent,
+            lineWidth: 1),
+        avatarRoot: (context, data) => PreferredSize(
+              preferredSize: Size(40.w, 40.h),
+              child: UserAvatar(
+                radius: 20.h,
+              ),
+            ),
+        avatarChild: (context, data) => PreferredSize(
+              preferredSize: Size(40.w, 40.h),
+              child: UserAvatar(
+                radius: 20.h,
+              ),
+            ),
+        contentChild: (context, data) {
+          return CommentContent(
+            id: DateTime.now().microsecondsSinceEpoch.toString(),
+          );
+        },
+        contentRoot: (context, data) {
+          return CommentContent(
+              id: DateTime.now().microsecondsSinceEpoch.toString());
+        });
+  }
+}
+
+class CommentContent extends StatelessWidget {
+  final String? id;
+
+  const CommentContent({Key? key, this.id}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<CommentsController>(builder: (commentsCon) {
+      return Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            flex: 1,
-            child: UserAvatar(
-              radius: 20.h,
+          GestureDetector(
+            onTap: () {},
+            onLongPress: () {
+              commentsCon.commentLocaleModel.value.isLongPress = true;
+              commentsCon.commentLocaleModel.value.isReply = false;
+              commentsCon.commentLocaleModel.value.id = id;
+              commentsCon.update();
+              Util.selectedCommentOptionBottomSheet(context);
+            },
+            child: Container(
+              padding: EdgeInsets.all(8.h),
+              decoration: BoxDecoration(
+                  color: commentsCon.commentLocaleModel.value.id == id
+                      ? AppColors.primary100
+                      : AppColors.generalBG1,
+                  borderRadius: BorderRadius.circular(kBorderRadius8)),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Cory Skinner",
+                        style: AppTextStyle.bodySmallBold
+                            .copyWith(fontSize: 14.sp),
+                      ),
+                      WidgetSpacer(
+                        width: 5.w,
+                      ),
+                      Container(
+                        height: 2,
+                        width: 2,
+                        decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.generalSecondary),
+                      ),
+                      WidgetSpacer(
+                        width: 5.w,
+                      ),
+                      Text(
+                        "23m",
+                        style: AppTextStyle.captionRegular
+                            .copyWith(color: AppColors.generalSecondary),
+                      ),
+                    ],
+                  ),
+                  WidgetSpacer(
+                    height: 2.h,
+                  ),
+                  Text(
+                    "Congratulations, Let’s have some fun together, jfgf",
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 16.sp),
+                  )
+                ],
+              ),
             ),
           ),
           WidgetSpacer(
-            width: 8.w,
+            height: 3.5.h,
           ),
-          Expanded(
-            flex: 9,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: EdgeInsets.all(8.h),
-                  decoration: BoxDecoration(
-                      color: AppColors.generalBG1,
-                      borderRadius: BorderRadius.circular(kBorderRadius8)),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Text(
-                            "Cory Skinner",
-                            style: AppTextStyle.bodySmallBold
-                                .copyWith(fontSize: 14.sp),
-                          ),
-                          WidgetSpacer(
-                            width: 5.w,
-                          ),
-                          Container(
-                            height: 2,
-                            width: 2,
-                            decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: AppColors.generalSecondary),
-                          ),
-                          WidgetSpacer(
-                            width: 5.w,
-                          ),
-                          Text(
-                            "23m",
-                            style: AppTextStyle.captionRegular
-                                .copyWith(color: AppColors.generalSecondary),
-                          ),
-                        ],
-                      ),
-                      WidgetSpacer(
-                        height: 2.h,
-                      ),
-                      Text(
-                        "Congratulations, Let’s have some fun together, jfgf",
-                        style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 16.sp),
-                      )
-                    ],
-                  ),
-                ),
-                WidgetSpacer(
-                  height: 3.5.h,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    IconButtonWithCount(
-                      iconWidth: 20.w,
-                      iconHeight: 19.04.h,
-                      iconPath: AssetNames.like,
-                      countWithUnit: "200k",
-                      color: AppColors.generalSecondary,
-                    ),
-                    WidgetSpacer(
-                      width: 20.w,
-                    ),
-                    IconButtonWithCount(
-                      iconWidth: 20.w,
-                      iconHeight: 17.04.h,
-                      iconPath: AssetNames.comment,
-                      countWithUnit: "200k",
-                      color: AppColors.generalSecondary,
-                    ),
-                  ],
-                )
-              ],
-            ),
-          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              IconButtonWithCount(
+                iconWidth: 20.w,
+                iconHeight: 19.04.h,
+                iconPath: AssetNames.like,
+                countWithUnit: "200k",
+                color: AppColors.generalSecondary,
+              ),
+              WidgetSpacer(
+                width: 20.w,
+              ),
+              IconButtonWithCount(
+                textOnTap: () {
+                  commentsCon.commentLocaleModel.value.isLongPress = false;
+                  commentsCon.commentLocaleModel.value.isReply = true;
+                  commentsCon.commentLocaleModel.value.id = id;
+                  commentsCon.commentLocaleModel.value.replyingTo =
+                      "Emma Watson";
+                  commentsCon.update();
+                },
+                iconWidth: 20.w,
+                iconHeight: 17.04.h,
+                iconPath: AssetNames.comment,
+                countWithUnit: AppTexts.reply,
+                color: AppColors.generalSecondary,
+              ),
+            ],
+          )
         ],
-      ),
-    );
+      );
+    });
   }
 }

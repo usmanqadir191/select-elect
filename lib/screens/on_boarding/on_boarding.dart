@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/configs/size_config.dart';
-import 'package:select_elect/constants/space_constants.dart';
+import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -13,61 +13,63 @@ import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
-class OnBoarding extends StatefulWidget {
-  const OnBoarding({Key? key}) : super(key: key);
+class OnBoarding extends StatelessWidget {
+  const OnBoarding({super.key});
 
-  @override
-  State<OnBoarding> createState() => _OnBoardingState();
-}
-
-class _OnBoardingState extends State<OnBoarding> {
   @override
   Widget build(BuildContext context) {
     SizeConfig.init(context);
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 40.h),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      AppTexts.welcomeTo,
-                      style: AppTextStyle.headingsH4.copyWith(fontSize: 29.sp),
-                    ),
-                    size8sp,
-                    ImageDisplayComponent(
-                      imagePath: AssetNames.name,
-                      width: 160.w,
-                    ),
-                    size15sp,
-                    Text(
-                      AppTexts.purpose,
-                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                          fontSize: 13.sp, color: AppColors.generalSecondary),
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
+    return GetBuilder<AuthenticationController>(builder: (authController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 40.h),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        AppTexts.welcomeTo,
+                        style:
+                            AppTextStyle.headingsH4.copyWith(fontSize: 29.sp),
+                      ),
+                      WidgetSpacer(
+                        height: 8.h,
+                      ),
+                      ImageDisplayComponent(
+                        imagePath: AssetNames.name,
+                        width: 160.w,
+                      ),
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                      Text(
+                        AppTexts.purpose,
+                        style: AppTextStyle.bodyNormalRegular.copyWith(
+                            fontSize: 13.sp, color: AppColors.generalSecondary),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              Expanded(
-                child: Container(
-                  decoration: const BoxDecoration(
-                      image: DecorationImage(
-                          image: AssetImage(
-                            AssetNames.whiteHouseLogo,
-                          ),
-                          fit: BoxFit.cover)),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20.w),
+                Expanded(
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 20.w,
+                    ),
+                    decoration: const BoxDecoration(
+                        image: DecorationImage(
+                            image: AssetImage(
+                              AssetNames.whiteHouseLogo,
+                            ),
+                            fit: BoxFit.cover)),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.end,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -76,7 +78,8 @@ class _OnBoardingState extends State<OnBoarding> {
                         ///
                         MainButtonWithIcon(
                           onTap: () {
-                            Get.toNamed(routeSignUp, arguments: [true]);
+                            authController.isEmailSelected.value = true;
+                            Get.toNamed(routeSignUp);
                           },
                           isActive: true,
                           title: AppTexts.signUpWithEmail,
@@ -97,7 +100,8 @@ class _OnBoardingState extends State<OnBoarding> {
                         ///
                         MainButtonWithIcon(
                           onTap: () {
-                            Get.toNamed(routeSignUp, arguments: [false]);
+                            authController.isEmailSelected.value = false;
+                            Get.toNamed(routeSignUp);
                           },
                           isActive: true,
                           title: AppTexts.continueWithPhone,
@@ -105,6 +109,7 @@ class _OnBoardingState extends State<OnBoarding> {
                           isOutlined: true,
                           textColor: AppColors.generalPrimary,
                           iconPath: AssetNames.phone,
+                          color: Colors.transparent,
                           iconColor: AppColors.generalPrimary,
                         ),
 
@@ -124,86 +129,89 @@ class _OnBoardingState extends State<OnBoarding> {
                           isOutlined: true,
                           textColor: AppColors.generalPrimary,
                           iconPath: AssetNames.person,
+                          color: Colors.transparent,
                           iconColor: AppColors.generalPrimary,
                         ),
-                        size12sp,
                       ],
                     ),
                   ),
                 ),
-              ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
 
-              ///social login and already have an account widget
-              ///
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        ///sign in with google button
-                        CircleBorderedBox(
-                            child: ImageDisplayComponent(
-                          imagePath: AssetNames.googleLogo,
-                          height: 24.h,
-                          width: 24.w,
-                        )),
-
-                        //spacer
-                        WidgetSpacer(
-                          width: 16.w,
-                        ),
-
-                        //sign in with apple button widget
-                        CircleBorderedBox(
-                            child: Center(
-                          child: ImageDisplayComponent(
-                            imagePath: AssetNames.appleLogo,
+                ///social login and already have an account widget
+                ///
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          ///sign in with google button
+                          CircleBorderedBox(
+                              child: ImageDisplayComponent(
+                            imagePath: AssetNames.googleLogo,
                             height: 24.h,
                             width: 24.w,
-                          ),
-                        ))
-                      ],
-                    ),
-                    //spacer
-                    WidgetSpacer(
-                      height: 16.h,
-                    ),
+                          )),
 
-                    ///already have an account widget
-                    ///
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const Text(
-                          AppTexts.alreadyHaveAnAccount,
-                          style: AppTextStyle.bodyNormalRegular,
-                        ),
-                        WidgetSpacer(
-                          width: 2.w,
-                        ),
-                        InkWell(
-                          onTap: () {
-                            Get.toNamed(routeLogin);
-                          },
-                          child: Text(
-                            AppTexts.login,
-                            style: AppTextStyle.headingsH4
-                                .copyWith(color: AppColors.Secondary),
+                          //spacer
+                          WidgetSpacer(
+                            width: 16.w,
                           ),
-                        )
-                      ],
-                    )
-                  ],
+
+                          //sign in with apple button widget
+                          CircleBorderedBox(
+                              child: Center(
+                            child: ImageDisplayComponent(
+                              imagePath: AssetNames.appleLogo,
+                              height: 24.h,
+                              width: 24.w,
+                            ),
+                          ))
+                        ],
+                      ),
+                      //spacer
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+
+                      ///already have an account widget
+                      ///
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const Text(
+                            AppTexts.alreadyHaveAnAccount,
+                            style: AppTextStyle.bodyNormalRegular,
+                          ),
+                          WidgetSpacer(
+                            width: 2.w,
+                          ),
+                          InkWell(
+                            onTap: () {
+                              Get.toNamed(routeLogin);
+                            },
+                            child: Text(
+                              AppTexts.login,
+                              style: AppTextStyle.headingsH4
+                                  .copyWith(color: AppColors.Secondary),
+                            ),
+                          )
+                        ],
+                      )
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

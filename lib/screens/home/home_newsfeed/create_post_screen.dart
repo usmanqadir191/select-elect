@@ -15,6 +15,8 @@ import 'package:select_elect/screens/components/icon_image_component/svg_compone
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 
+import '../../../utils/extra_function.dart';
+
 class CreatePostScreen extends StatelessWidget {
   const CreatePostScreen({super.key});
 
@@ -61,7 +63,9 @@ class CreatePostScreen extends StatelessWidget {
                         hintText: AppTexts.postHintText,
                         maxLines: 5,
                         onSaved: (value) {},
-                        validator: (value) {},
+                        validator: (value) {
+                          return simpleValidator(value, "");
+                        },
                       ),
                       WidgetSpacer(
                         height: 16.h,
@@ -223,6 +227,9 @@ class CreatePostMediaWidget extends StatelessWidget {
     return Column(
       children: [
         AddMediaPlaceholder(
+          onPressed: (){
+
+          },
           height: 160.h,
           width: 358.w,
           title: AppTexts.mediaGuidelineText,

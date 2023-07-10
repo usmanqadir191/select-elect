@@ -9,13 +9,19 @@ class CommonIconButton extends StatelessWidget {
   final Function() onTap;
   final bool? showBorder;
   final double? splashRadius;
+  final Color? fillColor;
+  final Color? iconColor;
+  final double? borderRadius;
 
   const CommonIconButton(
       {super.key,
       required this.svg,
       required this.onTap,
       this.showBorder = true,
-      this.splashRadius});
+      this.splashRadius,
+      this.iconColor,
+      this.fillColor,
+      this.borderRadius});
 
   @override
   Widget build(BuildContext context) {
@@ -26,13 +32,18 @@ class CommonIconButton extends StatelessWidget {
           width: 40.w,
           //padding: EdgeInsets.only(top: 12.h, bottom: 11.h, left: 10.w, right: 10.w),
           decoration: BoxDecoration(
-              border: showBorder! ? Border.all(color: AppColors.generalTertiary) : null,
-              borderRadius: BorderRadius.circular(kBorderRadius8)),
+              color: fillColor,
+              border: showBorder!
+                  ? Border.all(color: AppColors.generalTertiary)
+                  : null,
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8)),
           child: SvgPicture.asset(
             svg,
             height: 20.h,
             width: 20.w,
             fit: BoxFit.scaleDown,
+            color: iconColor,
           )),
     );
   }

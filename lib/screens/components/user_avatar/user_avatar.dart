@@ -20,6 +20,6 @@ class UserAvatar extends StatelessWidget {
         : CircleAvatar(
             radius: radius,
             backgroundColor: AppColors.primary,
-            backgroundImage: const AssetImage(AssetNames.googleLogo));
+            backgroundImage: const AssetImage(AssetNames.candidate));
   }
 }

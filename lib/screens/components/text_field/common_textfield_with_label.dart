@@ -5,10 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonTextFieldNewWithLabel extends StatefulWidget {
   CommonTextFieldNewWithLabel(
@@ -59,7 +59,9 @@ class CommonTextFieldNewWithLabel extends StatefulWidget {
       this.prefixIconColor,
       this.suffixIconColor,
       this.borderRadius,
-      this.showLabel = true})
+      this.showLabel = true,
+      this.minLines,
+      this.lineHeight})
       : super(key: key);
   final String? labelText;
   final String outerLabelText;
@@ -69,6 +71,7 @@ class CommonTextFieldNewWithLabel extends StatefulWidget {
   final String? hintText;
   final String? prefixText;
   final int? maxLines;
+  final int? minLines;
   final bool? showLabel;
   TextDirection? hintDirection;
   final TextStyle? textStyle, hintStyle;
@@ -98,6 +101,7 @@ class CommonTextFieldNewWithLabel extends StatefulWidget {
   final TextInputType? inputType;
   final Color? prefixIconColor, suffixIconColor;
   final double? borderRadius;
+  final double? lineHeight;
 
   @override
   State<CommonTextFieldNewWithLabel> createState() =>
@@ -130,16 +134,21 @@ class _CommonTextFieldNewWithLabelState
                       : const SizedBox(),
                 ],
               )
-            : SizedBox(),
-        if (widget.showLabel == true) size8sp,
+            : const SizedBox(),
+        if (widget.showLabel == true)
+          WidgetSpacer(
+            height: 8.h,
+          ),
         TextFormField(
           textDirection: widget.textDirection,
           maxLines: widget.obscure ?? false ? 1 : widget.maxLines ?? 1,
           enabled: widget.enabled,
+          minLines: widget.obscure ?? false ? 1 : widget.minLines ?? 1,
           initialValue: widget.initialText,
           controller: widget.controller,
           // textDirection: TextDirection.rtl,
-          style: widget.textStyle ?? AppTextStyle.bodyNormalRegular,
+          style: widget.textStyle ??
+              AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
           obscureText: (widget.obscure ?? false) ? hidePassword : false,
           onChanged: widget.onChanged,
           cursorColor: widget.cursorColor ?? AppColors.primary,
@@ -213,7 +222,6 @@ class _CommonTextFieldNewWithLabelState
             alignLabelWithHint: true,
             labelText: widget.labelText,
             hintText: widget.hintText,
-
             prefixIcon: widget.prefixWidget ??
                 (widget.prefixSvg != null
                     ? Padding(

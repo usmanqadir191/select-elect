@@ -26,114 +26,111 @@ class ChangePassword extends StatelessWidget {
         appBar: customAppBar(
           showBackButton: true,
         ),
-        body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 19.sp),
-          child: SingleChildScrollView(
-            child: Form(
-              key: formKey,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text(
-                        AppTexts.forgotPassword,
-                        style:
-                            AppTextStyle.headingsH4.copyWith(fontSize: 30.sp),
-                      ),
-                    ],
-                  ),
-                  WidgetSpacer(
-                    height: 24.h,
-                  ),
-                  CommonTextFieldNewWithLabel(
-                      outerLabelText: AppTexts.email,
-                      isRequired: true,
-                      capitalization: TextCapitalization.none,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.sp, vertical: 12.sp),
-                      onSaved: (value) {
-                        authenticationController.updateUserLocaleModel(
-                            value, UserDataEnums.email);
-                      },
-                      validator: (value) {
-                        return emailValidator(value, "");
-                      },
-                      onChanged: (value) {
-                        authenticationController.updateUserLocaleModel(
-                            value, UserDataEnums.email);
-                      },
-                      filled: false),
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
-                  CommonTextFieldNewWithLabel(
-                      outerLabelText: AppTexts.password,
-                      isRequired: true,
-                      capitalization: TextCapitalization.none,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.sp, vertical: 12.sp),
-                      onSaved: (value) {
-                        authenticationController.updateUserLocaleModel(
-                            value, UserDataEnums.password);
-                      },
-                      validator: (value) {
+        body: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          child: Form(
+            key: formKey,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppTexts.forgotPassword,
+                      style: AppTextStyle.headingsH4.copyWith(fontSize: 30.sp),
+                    ),
+                  ],
+                ),
+                WidgetSpacer(
+                  height: 24.h,
+                ),
+                CommonTextFieldNewWithLabel(
+                    outerLabelText: AppTexts.email,
+                    isRequired: true,
+                    capitalization: TextCapitalization.none,
+                    contentPadding: EdgeInsets.symmetric(
+                        horizontal: 12.sp, vertical: 12.sp),
+                    onSaved: (value) {
+                      authenticationController.updateUserLocaleModel(
+                          value, UserDataEnums.email);
+                    },
+                    validator: (value) {
+                      return emailValidator(value, "");
+                    },
+                    onChanged: (value) {
+                      authenticationController.updateUserLocaleModel(
+                          value, UserDataEnums.email);
+                    },
+                    filled: false),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonTextFieldNewWithLabel(
+                    outerLabelText: AppTexts.password,
+                    isRequired: true,
+                    capitalization: TextCapitalization.none,
+                    contentPadding: EdgeInsets.symmetric(
+                        horizontal: 12.sp, vertical: 12.sp),
+                    onSaved: (value) {
+                      authenticationController.updateUserLocaleModel(
+                          value, UserDataEnums.password);
+                    },
+                    validator: (value) {
+                      return passwordValidator(value, "");
+                    },
+                    onChanged: (value) {
+                      authenticationController.updateUserLocaleModel(
+                          value, UserDataEnums.password);
+                    },
+                    filled: false),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonTextFieldNewWithLabel(
+                    outerLabelText: AppTexts.confirmPassword,
+                    isRequired: true,
+                    capitalization: TextCapitalization.none,
+                    contentPadding: EdgeInsets.symmetric(
+                        horizontal: 12.sp, vertical: 12.sp),
+                    onSaved: (value) {
+                      authenticationController.updateUserLocaleModel(
+                          value, UserDataEnums.confirmPassword);
+                    },
+                    validator: (value) {
+                      if (authenticationController
+                              .userLocaleModel.value.password !=
+                          authenticationController
+                              .userLocaleModel.value.confirmPassword) {
+                        return AppTexts.notMatched;
+                      } else {
                         return passwordValidator(value, "");
-                      },
-                      onChanged: (value) {
-                        authenticationController.updateUserLocaleModel(
-                            value, UserDataEnums.password);
-                      },
-                      filled: false),
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
-                  CommonTextFieldNewWithLabel(
-                      outerLabelText: AppTexts.confirmPassword,
-                      isRequired: true,
-                      capitalization: TextCapitalization.none,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.sp, vertical: 12.sp),
-                      onSaved: (value) {
-                        authenticationController.updateUserLocaleModel(
-                            value, UserDataEnums.confirmPassword);
-                      },
-                      validator: (value) {
-                        if (authenticationController
-                                .userLocaleModel.value.password !=
-                            authenticationController
-                                .userLocaleModel.value.confirmPassword) {
-                          return AppTexts.notMatched;
-                        } else {
-                          return passwordValidator(value, "");
-                        }
-                      },
-                      onChanged: (value) {
-                        authenticationController.updateUserLocaleModel(
-                            value, UserDataEnums.confirmPassword);
-                      },
-                      filled: false),
-                  WidgetSpacer(
-                    height: 24.h,
-                  ),
-                  MainButton(
-                    onTap: () {
-                      if (formKey!.currentState!.validate()) {
-                        formKey!.currentState?.save();
                       }
                     },
-                    isActive:
-                        authenticationController.isChangePasswordButtonActive(),
-                    title: AppTexts.resetPassword,
-                    textColor: AppColors.white,
-                  ),
-                ],
-              ),
+                    onChanged: (value) {
+                      authenticationController.updateUserLocaleModel(
+                          value, UserDataEnums.confirmPassword);
+                    },
+                    filled: false),
+                WidgetSpacer(
+                  height: 24.h,
+                ),
+                MainButton(
+                  onTap: () {
+                    if (formKey!.currentState!.validate()) {
+                      formKey!.currentState?.save();
+                    }
+                  },
+                  isActive:
+                      authenticationController.isChangePasswordButtonActive(),
+                  title: AppTexts.resetPassword,
+                  textColor: AppColors.white,
+                ),
+              ],
             ),
           ),
         ),

@@ -5,11 +5,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonOTP extends StatefulWidget {
   final String phoneNumber;
@@ -89,7 +89,9 @@ class _CommonOTPState extends State<CommonOTP> {
             ),
           ],
         ),
-        size20sp,
+        WidgetSpacer(
+          height: 20.h,
+        ),
         Pinput(
           controller: _pinPutController,
           length: 4,
@@ -129,7 +131,9 @@ class _CommonOTPState extends State<CommonOTP> {
             ),
           ),
         ),
-        size25sp,
+        WidgetSpacer(
+          height: 24.h,
+        ),
         MainButton(
           onTap: () {
             Get.toNamed(routeDashboard);

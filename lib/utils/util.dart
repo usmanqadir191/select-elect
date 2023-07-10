@@ -1,6 +1,5 @@
 // ignore_for_file: no_leading_underscores_for_local_identifiers, unused_local_variable
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -477,23 +476,6 @@ class Util {
 
   ///feed post reaction bottom sheet
   static feedPostActionButtonSheet(BuildContext context) {
-    Widget listTileItemWidget(String iconPath, String title) {
-      return ListTile(
-        onTap: () {},
-        dense: true,
-        leading: SvgDisplayComponent(
-          iconPath: iconPath,
-          height: 24.h,
-          width: 24.w,
-          color: AppColors.generalPrimary,
-        ),
-        title: Text(
-          title,
-          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-        ),
-      );
-    }
-
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -532,24 +514,6 @@ class Util {
 
   ///feed post reaction bottom sheet
   static createPostCampaignOrPageBottomSheet(BuildContext context) {
-    Widget listTileItemWidget(String iconPath, String title, onTap) {
-      return ListTile(
-        onTap: onTap,
-        dense: true,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 0),
-        leading: SvgDisplayComponent(
-          iconPath: iconPath,
-          height: 24.h,
-          width: 24.w,
-          color: AppColors.generalPrimary,
-        ),
-        title: Text(
-          title,
-          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-        ),
-      );
-    }
-
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
@@ -570,14 +534,14 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AssetNames.createPost, AppTexts.post, () {
+            listTileItemWidget(AssetNames.createPost, AppTexts.post, onTap: () {
               Get.toNamed(routeCreatePost);
             }),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(
-                AssetNames.createCampaign, AppTexts.campaign, () {}),
+            listTileItemWidget(AssetNames.createCampaign, AppTexts.campaign,
+                onTap: () {}),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,
             )
@@ -590,6 +554,67 @@ class Util {
               topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
       elevation: 0,
       enableDrag: true,
+    );
+  }
+
+  ///feed post reaction bottom sheet
+  static selectedCommentOptionBottomSheet(BuildContext context) {
+    return Get.bottomSheet(
+      Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            listTileItemWidget(AssetNames.comment, AppTexts.reply, onTap: () {
+              ///TODO of comment reply
+            }),
+            WidgetSpacer(
+              height: 4.h,
+            ),
+            listTileItemWidget(AssetNames.copy, AppTexts.copyText, onTap: () {
+              ///TODO fo comment copy text
+            }),
+            WidgetSpacer(
+              height: 4.h,
+            ),
+            listTileItemWidget(AssetNames.warning, AppTexts.reportComment,
+                onTap: () {
+              ///TODO of report comment
+            }),
+            WidgetSpacer(
+              height: MediaQuery.of(context).padding.bottom + 15.h,
+            )
+          ],
+        ),
+      ),
+      backgroundColor: AppColors.background,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
+      elevation: 0,
+      enableDrag: true,
+    );
+  }
+
+  static Widget listTileItemWidget(String iconPath, String title,
+      {Function()? onTap}) {
+    return ListTile(
+      onTap: () {},
+      dense: true,
+      contentPadding: EdgeInsets.zero,
+      horizontalTitleGap: 12.w,
+      leading: SvgDisplayComponent(
+        iconPath: iconPath,
+        height: 24.h,
+        width: 24.w,
+        color: AppColors.generalPrimary,
+      ),
+      title: Text(
+        title,
+        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+      ),
     );
   }
 }

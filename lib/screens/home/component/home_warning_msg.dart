@@ -11,6 +11,7 @@ class HomeWarningMSG extends StatelessWidget {
   final String? secondaryText;
   final bool showSecondaryText;
   final Function()? closeOnTap;
+
   const HomeWarningMSG({
     super.key,
     this.secondaryText,

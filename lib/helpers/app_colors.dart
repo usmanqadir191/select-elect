@@ -18,4 +18,6 @@ class AppColors {
   static const Color generalBG = Color(0xffFAFAFA);
   static const Color generalBG1 = Color(0xffF4F4F4);
   static const Color generalBGG = Color(0xffF4F4F4);
+  static const Color statesError500 = Color(0xffED1C1C);
+  static const Color statesError100 = Color(0xffFDECEC);
 }

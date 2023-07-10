@@ -70,4 +70,6 @@ class AssetNames {
   static const createPost = "${assetsIcon}create_post.svg";
   static const createCampaign = "${assetsIcon}campaign.svg";
   static const camera = "${assetsIcon}camera.svg";
+  static const send = "${assetsIcon}send.svg";
+  static const delete = "${assetsIcon}delete.svg";
 }

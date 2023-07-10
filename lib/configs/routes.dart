@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/auth_controller.dart';
+import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/screens/authentication/change_password.dart';
@@ -48,12 +49,15 @@ class Routes {
       page: () => const TKDismiss(SplashScreen()),
     ),
     GetPage(
-      name: routeOnBoarding,
-      page: () => const TKDismiss(OnBoarding()),
-    ),
+        name: routeOnBoarding,
+        page: () => const TKDismiss(OnBoarding()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
+        })),
     GetPage(
         name: routeLogin,
-        page: () => const TKDismiss(LoginScreen()),
+        page: () => TKDismiss(LoginScreen()),
         binding: BindingsBuilder(() {
           Get.lazyPut<AuthenticationController>(
               () => AuthenticationController());
@@ -71,7 +75,7 @@ class Routes {
         })),
     GetPage(
         name: routeSignUp,
-        page: () => const TKDismiss(SignUpScreen()),
+        page: () => TKDismiss(SignUpScreen()),
         binding: BindingsBuilder(() {
           Get.lazyPut<AuthenticationController>(
               () => AuthenticationController());
@@ -112,10 +116,6 @@ class Routes {
       page: () => const TKDismiss((CreatePostScreen())),
     ),
     GetPage(
-      name: routeCommentsScreen,
-      page: () => const TKDismiss((CommentsScreen())),
-    ),
-    GetPage(
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
         binding: BindingsBuilder(() {
@@ -128,6 +128,12 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut<AuthenticationController>(
               () => AuthenticationController());
+        })),
+    GetPage(
+        name: routeCommentsScreen,
+        page: () => const TKDismiss(CommentsScreen()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<CommentsController>(() => CommentsController());
         })),
   ];
 }

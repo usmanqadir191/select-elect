@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/asset_names.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
+import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/comment_widget.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 
 class CommentsScreen extends StatelessWidget {
   const CommentsScreen({Key? key}) : super(key: key);
@@ -35,14 +41,128 @@ class CommentsScreen extends StatelessWidget {
           children: [
             Expanded(
                 child: ListView.builder(
-                    itemCount: 10,
+                    itemCount: 4,
                     padding:
                         EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                     itemBuilder: (context, index) {
-                      return const CommentWidget();
+                      return CommentWidget(
+                        hasChild: index % 2 == 0 ? true : false,
+                      );
                     }))
           ],
         ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: GetBuilder<CommentsController>(builder: (commentsCon) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                decoration: const BoxDecoration(
+                    color: AppColors.background,
+                    boxShadow: [
+                      BoxShadow(
+                          spreadRadius: 0,
+                          blurRadius: 24,
+                          offset: Offset(0, -8),
+                          color: AppColors.generalBGG)
+                    ]),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (commentsCon.commentLocaleModel.value.replyingTo != null)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            AppTexts.replyingTo,
+                            style: AppTextStyle.bodySmallRegular
+                                .copyWith(fontSize: 14.sp),
+                          ),
+                          Text(
+                            " ${commentsCon.commentLocaleModel.value.replyingTo ?? ""}",
+                            style: AppTextStyle.bodySmallBold
+                                .copyWith(fontSize: 14.sp),
+                          ),
+                          Container(
+                            height: 2,
+                            width: 2,
+                            margin: EdgeInsets.symmetric(horizontal: 4.w),
+                            decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: AppColors.generalSecondary),
+                          ),
+                          TextButtonWidget(
+                            onTap: () {
+                              commentsCon.commentLocaleModel.value.isLongPress =
+                                  false;
+                              commentsCon.commentLocaleModel.value.isReply =
+                                  false;
+                              commentsCon.commentLocaleModel.value.id = null;
+                              commentsCon.commentLocaleModel.value.replyingTo =
+                                  null;
+                              commentsCon.update();
+                            },
+                            label: AppTexts.cancel,
+                            textStyle: AppTextStyle.bodySmallBold.copyWith(
+                                fontSize: 12.sp,
+                                color: AppColors.statesError500),
+                          )
+                        ],
+                      ),
+                    if (commentsCon.commentLocaleModel.value.replyingTo != null)
+                      WidgetSpacer(
+                        height: 8.h,
+                      ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: CommonTextFieldNewWithLabel(
+                            outerLabelText: "",
+                            onSaved: (v) {},
+                            validator: (v) {
+                              return null;
+                            },
+                            maxLines: 4,
+                            minLines: 1,
+                            hintText: "${AppTexts.commentAs} Cory Skinner",
+                            contentPadding: EdgeInsets.symmetric(
+                                vertical: 8.5.h, horizontal: 16.w),
+                            showLabel: false,
+                            onChanged: (value) {
+                              commentsCon.commentLocaleModel.value.text = value;
+                              commentsCon.update();
+                            },
+                          ),
+                        ),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        CommonIconButton(
+                          svg: AssetNames.send,
+                          onTap: () {},
+                          fillColor: (commentsCon.commentLocaleModel.value.text
+                                      ?.isNotEmpty ??
+                                  false)
+                              ? AppColors.primary
+                              : AppColors.generalDisabled,
+                          iconColor: (commentsCon.commentLocaleModel.value.text
+                                      ?.isNotEmpty ??
+                                  false)
+                              ? AppColors.white
+                              : AppColors.generalOnDisabled,
+                        )
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            ],
+          );
+        }),
       ),
     );
   }

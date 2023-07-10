@@ -5,6 +5,7 @@ import '../helpers/enums.dart';
 
 class AuthenticationController extends GetxController {
   Rx<UserModel> userLocaleModel = UserModel().obs;
+  RxBool isEmailSelected = true.obs;
 
   @override
   Future<void> onInit() async {
@@ -40,7 +41,7 @@ class AuthenticationController extends GetxController {
     }
   }
 
-  ///check login with email button state button state
+  ///check login with email button state
   isEmailLoginButtonActive() {
     if ((userLocaleModel.value.email?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.password?.trim().isNotEmpty ?? false)) {
@@ -50,7 +51,7 @@ class AuthenticationController extends GetxController {
     }
   }
 
-  ///check login with email button state button state
+  ///check login with email button state
   isEmailSignUpButtonActive() {
     if ((userLocaleModel.value.firstName?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.lastName?.trim().isNotEmpty ?? false) &&
@@ -62,7 +63,7 @@ class AuthenticationController extends GetxController {
     }
   }
 
-  ///check login with email button state button state
+  ///check login with email button state
   isPhoneSignUpButtonActive() {
     if ((userLocaleModel.value.firstName?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.lastName?.trim().isNotEmpty ?? false) &&
@@ -73,17 +74,12 @@ class AuthenticationController extends GetxController {
     }
   }
 
-  ///check login with phone button state button state
+  ///check login with phone button state
   isPhoneLoginButtonActive() {
     if ((userLocaleModel.value.phone?.trim().isNotEmpty ?? false)) {
       return true;
     } else {
       false;
     }
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
   }
 }
