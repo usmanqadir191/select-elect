@@ -10,10 +10,7 @@ class EmailPhoneSwapping extends StatelessWidget {
   final bool isEmailSelected;
 
   const EmailPhoneSwapping(
-      {Key? key,
-      required this.isEmailSelected,
-      this.onEmailTap,
-      this.onPhoneTap})
+      {Key? key, required this.isEmailSelected, this.onEmailTap, this.onPhoneTap})
       : super(key: key);
 
   @override
@@ -21,8 +18,7 @@ class EmailPhoneSwapping extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(8.h),
       decoration: BoxDecoration(
-          color: AppColors.primary100,
-          borderRadius: BorderRadius.circular(800.sp)),
+          color: AppColors.primary100, borderRadius: BorderRadius.circular(100.r)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -33,10 +29,8 @@ class EmailPhoneSwapping extends StatelessWidget {
                 onTap: onEmailTap,
                 borderRadius: 800.sp,
                 title: AppTexts.email,
-                color:
-                    isEmailSelected ? AppColors.primary : AppColors.primary100,
-                textColor:
-                    isEmailSelected ? AppColors.white : AppColors.primary,
+                color: isEmailSelected ? AppColors.primary : AppColors.primary100,
+                textColor: isEmailSelected ? AppColors.white : AppColors.primary,
               )),
           Expanded(
               flex: 5,
@@ -45,10 +39,8 @@ class EmailPhoneSwapping extends StatelessWidget {
                 isActive: true,
                 title: AppTexts.phoneNumber,
                 borderRadius: 800.sp,
-                color:
-                    isEmailSelected ? AppColors.primary100 : AppColors.primary,
-                textColor:
-                    isEmailSelected ? AppColors.primary : AppColors.white,
+                color: isEmailSelected ? AppColors.primary100 : AppColors.primary,
+                textColor: isEmailSelected ? AppColors.primary : AppColors.white,
               )),
         ],
       ),

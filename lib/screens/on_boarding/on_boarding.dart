@@ -7,7 +7,7 @@ import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
@@ -87,7 +87,7 @@ class OnBoarding extends StatelessWidget {
                           isOutlined: false,
                           isBefore: true,
                           textColor: AppColors.background,
-                          iconPath: AssetNames.email,
+                          iconPath: AppAssets.email,
                           iconColor: AppColors.background,
                         ),
 
@@ -108,8 +108,7 @@ class OnBoarding extends StatelessWidget {
                           isBefore: true,
                           isOutlined: true,
                           textColor: AppColors.generalPrimary,
-                          iconPath: AssetNames.phone,
-                          color: Colors.transparent,
+                          iconPath: AppAssets.phone,
                           iconColor: AppColors.generalPrimary,
                         ),
 
@@ -128,8 +127,7 @@ class OnBoarding extends StatelessWidget {
                           isBefore: true,
                           isOutlined: true,
                           textColor: AppColors.generalPrimary,
-                          iconPath: AssetNames.person,
-                          color: Colors.transparent,
+                          iconPath: AppAssets.person,
                           iconColor: AppColors.generalPrimary,
                         ),
                       ],
@@ -140,78 +138,77 @@ class OnBoarding extends StatelessWidget {
                   height: 16.h,
                 ),
 
-                ///social login and already have an account widget
-                ///
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          ///sign in with google button
-                          CircleBorderedBox(
-                              child: ImageDisplayComponent(
-                            imagePath: AssetNames.googleLogo,
-                            height: 24.h,
-                            width: 24.w,
-                          )),
+              ///social login and already have an account widget
+              ///
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        ///sign in with google button
+                        CircleBorderedBox(
+                            child: ImageDisplayComponent(
+                          imagePath: AppAssets.googleLogo,
+                          height: 24.h,
+                          width: 24.w,
+                        )),
 
                           //spacer
                           WidgetSpacer(
                             width: 16.w,
                           ),
 
-                          //sign in with apple button widget
-                          CircleBorderedBox(
-                              child: Center(
-                            child: ImageDisplayComponent(
-                              imagePath: AssetNames.appleLogo,
-                              height: 24.h,
-                              width: 24.w,
-                            ),
-                          ))
-                        ],
-                      ),
-                      //spacer
-                      WidgetSpacer(
-                        height: 16.h,
-                      ),
+                        //sign in with apple button widget
+                        CircleBorderedBox(
+                            child: Center(
+                          child: ImageDisplayComponent(
+                            imagePath: AppAssets.appleLogo,
+                            height: 24.h,
+                            width: 24.w,
+                          ),
+                        ))
+                      ],
+                    ),
+                    //spacer
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
 
-                      ///already have an account widget
-                      ///
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          const Text(
-                            AppTexts.alreadyHaveAnAccount,
-                            style: AppTextStyle.bodyNormalRegular,
+                    ///already have an account widget
+                    ///
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const Text(
+                          AppTexts.alreadyHaveAnAccount,
+                          style: AppTextStyle.bodyNormalRegular,
+                        ),
+                        WidgetSpacer(
+                          width: 2.w,
+                        ),
+                        InkWell(
+                          onTap: () {
+                            Get.toNamed(routeLogin);
+                          },
+                          child: Text(
+                            AppTexts.login,
+                            style: AppTextStyle.headingsH4
+                                .copyWith(color: AppColors.secondary),
                           ),
-                          WidgetSpacer(
-                            width: 2.w,
-                          ),
-                          InkWell(
-                            onTap: () {
-                              Get.toNamed(routeLogin);
-                            },
-                            child: Text(
-                              AppTexts.login,
-                              style: AppTextStyle.headingsH4
-                                  .copyWith(color: AppColors.Secondary),
-                            ),
-                          )
-                        ],
-                      )
-                    ],
-                  ),
+                        )
+                      ],
+                    )
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-      );
-    });
+      ),
+    );
   }
 }

@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 
 PreferredSizeWidget customAppBar({
   String? title,
@@ -14,6 +14,7 @@ PreferredSizeWidget customAppBar({
   bool? centerTitle = true,
   Widget? leadingWidget,
   double? titleSpacing,
+  scrollUnderElevation,
   EdgeInsetsGeometry? showButtonPadding,
   TextStyle? textStyle,
   PreferredSizeWidget? bottom,
@@ -22,6 +23,8 @@ PreferredSizeWidget customAppBar({
     //toolbarHeight: 56.h,
     elevation: 0,
     centerTitle: centerTitle,
+    shadowColor: AppColors.primary.withOpacity(0.04),
+    scrolledUnderElevation: scrollUnderElevation ?? 0.0,
     backgroundColor: AppColors.background,
     titleSpacing: titleSpacing ?? 0,
     title: (title != null)
@@ -47,7 +50,7 @@ PreferredSizeWidget customAppBar({
                   },
               splashRadius: 24.h,
               icon: SvgPicture.asset(
-                AssetNames.arrowBack,
+                AppAssets.arrowBack,
                 height: 32.h,
                 width: 32.h,
               ),

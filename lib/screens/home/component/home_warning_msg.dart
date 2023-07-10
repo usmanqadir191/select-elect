@@ -5,7 +5,7 @@ import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 
 class HomeWarningMSG extends StatelessWidget {
   final String? secondaryText;
@@ -22,18 +22,16 @@ class HomeWarningMSG extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: showSecondaryText == false
-          ? AppColors.stateWarning100
-          : AppColors.primary100,
+      color:
+          showSecondaryText == false ? AppColors.stateWarning100 : AppColors.primary100,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
             children: [
-              SvgPicture.asset(showSecondaryText == false
-                  ? AssetNames.warning
-                  : AssetNames.info),
+              SvgPicture.asset(
+                  showSecondaryText == false ? AppAssets.warning : AppAssets.info),
               sizeW12sp,
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,8 +52,8 @@ class HomeWarningMSG extends StatelessWidget {
                       showSecondaryText == false
                           ? AppTexts.pleaseOpenLinkFromEmail
                           : AppTexts.addYourDetails,
-                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                          fontSize: 14.sp, color: AppColors.generalPrimary),
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 14.sp, color: AppColors.generalPrimary),
                     ),
                   )
                 ],
@@ -78,7 +76,7 @@ class HomeWarningMSG extends StatelessWidget {
                       child: Container(
                         margin: EdgeInsets.only(left: 12.w),
                         child: SvgPicture.asset(
-                          AssetNames.cross,
+                          AppAssets.cross,
                         ),
                       ),
                     ),

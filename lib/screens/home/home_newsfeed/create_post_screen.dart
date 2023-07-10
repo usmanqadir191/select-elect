@@ -6,7 +6,7 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/ad_media_placeholder.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
@@ -141,7 +141,7 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                     width: 16.w,
                   ),
                   SvgDisplayComponent(
-                    iconPath: AssetNames.global,
+                    iconPath: AppAssets.global,
                     height: 24.h,
                     width: 24.h,
                     color: AppColors.generalPrimary,
@@ -154,13 +154,12 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                     children: [
                       Text(
                         AppTexts.public,
-                        style: AppTextStyle.bodySmallRegular
-                            .copyWith(fontSize: 14.sp),
+                        style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
                       ),
                       Text(
                         AppTexts.anyoneCanViewPost,
-                        style: AppTextStyle.bodySmallRegular.copyWith(
-                            fontSize: 14.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodySmallRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   )
@@ -187,7 +186,7 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                     width: 16.w,
                   ),
                   SvgDisplayComponent(
-                    iconPath: AssetNames.lock,
+                    iconPath: AppAssets.lock,
                     height: 24.h,
                     width: 24.h,
                   ),
@@ -199,13 +198,12 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                     children: [
                       Text(
                         AppTexts.private,
-                        style: AppTextStyle.bodySmallRegular
-                            .copyWith(fontSize: 14.sp),
+                        style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
                       ),
                       Text(
                         AppTexts.onlyYouCanViewPost,
-                        style: AppTextStyle.bodySmallRegular.copyWith(
-                            fontSize: 14.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodySmallRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   )

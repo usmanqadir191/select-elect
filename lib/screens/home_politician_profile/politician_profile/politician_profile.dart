@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -8,12 +6,15 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
+import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_details.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_stats.dart';
+import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
 import 'dart:math' as math;
 
 import 'package:select_elect/utils/extra_function.dart';
@@ -32,19 +33,21 @@ class PoliticianProfile extends StatelessWidget {
           title: homeController.isProfileScroll.isTrue ? "Joseph R.Biden" : "",
           centerTitle: false,
           actions: [
-            SvgPicture.asset(
-              AssetNames.compare,
+            AppBarActionButton(
+                onTap: () {
+                  Get.toNamed(routeProfileCompare);
+                  homeController.compareList.insert(0, "joe Biden");
+                  homeController.updateBallotCompareIndexOne(0);
+                  homeController.update();
+                },
+                svg: AppAssets.compare),
+            WidgetSpacer(
+              width: 4.w,
             ),
             SvgPicture.asset(
-              AssetNames.search,
+              AppAssets.search,
             ),
-            Container(
-              width: 32.w,
-              height: 32.w,
-              child: SvgPicture.asset(
-                AssetNames.menu,
-              ),
-            ),
+            const CommonPopUpMenuButton(),
             WidgetSpacer(
               width: 16.w,
             ),
@@ -59,8 +62,8 @@ class PoliticianProfile extends StatelessWidget {
               return [
                 const SliverToBoxAdapter(
                   child: PoliticianProfileImage(
-                    coverImage: AssetNames.coverImage,
-                    profile: AssetNames.candidate,
+                    coverImage: AppAssets.coverImage,
+                    profile: AppAssets.candidate,
                   ),
                 ),
                 SliverToBoxAdapter(
@@ -81,9 +84,12 @@ class PoliticianProfile extends StatelessWidget {
                       followOnTap: () {
                         Util().createAccountToContinue();
                       },
-                      endorseOnTap: () {},
+                      endorseOnTap: () {
+                        Get.toNamed(routeEndorse);
+                      },
                       likeOnTap: () {},
                       becomeVolunteerOnTap: () {
+                        //  Util().volunteeringDialog();
                         Get.toNamed(routeBecomeVolunteer);
                       }),
                 ),
@@ -125,11 +131,11 @@ class PoliticianProfile extends StatelessWidget {
             },
             body: Container(
               color: AppColors.background,
-              child: TabBarView(
+              child: const TabBarView(
                 // controller: _tabController,
                 children: [
                   PoliticianDetails(),
-                  Container(),
+                  PoliticianTimeLine(),
                 ],
               ),
             ),

@@ -10,9 +10,10 @@ import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
+import 'package:select_elect/screens/components/common_list_tile/common_list_tile.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -112,7 +113,7 @@ class Util {
                 isOutlined: false,
                 isBefore: true,
                 textColor: AppColors.background,
-                iconPath: AssetNames.email,
+                iconPath: AppAssets.email,
                 iconColor: AppColors.background,
               ),
               WidgetSpacer(
@@ -130,7 +131,7 @@ class Util {
                 isBefore: true,
                 isOutlined: true,
                 textColor: AppColors.generalPrimary,
-                iconPath: AssetNames.phone,
+                iconPath: AppAssets.phone,
                 iconColor: AppColors.generalPrimary,
               ),
 
@@ -145,7 +146,7 @@ class Util {
                 isBefore: true,
                 isOutlined: true,
                 textColor: AppColors.generalPrimary,
-                iconPath: AssetNames.person,
+                iconPath: AppAssets.person,
                 iconColor: AppColors.generalPrimary,
               ),
               WidgetSpacer(
@@ -158,7 +159,7 @@ class Util {
                   ///sign in with google button
                   CircleBorderedBox(
                       child: ImageDisplayComponent(
-                    imagePath: AssetNames.googleLogo,
+                    imagePath: AppAssets.googleLogo,
                     height: 24.h,
                     width: 24.w,
                   )),
@@ -172,7 +173,7 @@ class Util {
                   CircleBorderedBox(
                       child: Center(
                     child: ImageDisplayComponent(
-                      imagePath: AssetNames.appleLogo,
+                      imagePath: AppAssets.appleLogo,
                       height: 24.h,
                       width: 24.w,
                     ),
@@ -484,21 +485,21 @@ class Util {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            listTileItemWidget(AssetNames.comment, AppTexts.comment),
+            listTileItemWidget(AppAssets.comment, AppTexts.comment),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AssetNames.copy, AppTexts.copyText),
+            listTileItemWidget(AppAssets.copy, AppTexts.copyText),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AssetNames.download, AppTexts.downloadPhotos),
+            listTileItemWidget(AppAssets.download, AppTexts.downloadPhotos),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AssetNames.warning, AppTexts.reportPost),
+            listTileItemWidget(AppAssets.warning, AppTexts.reportPost),
             WidgetSpacer(
-              height: MediaQuery.of(context).padding.bottom + 10.h,
+              height: MediaQuery.of(context).padding.bottom + 32.h,
             )
           ],
         ),
@@ -534,14 +535,13 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AssetNames.createPost, AppTexts.post, onTap: () {
+            listTileItemWidget(AppAssets.createPost, AppTexts.post, () {
               Get.toNamed(routeCreatePost);
             }),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AssetNames.createCampaign, AppTexts.campaign,
-                onTap: () {}),
+            listTileItemWidget(AppAssets.createCampaign, AppTexts.campaign, () {}),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,
             )

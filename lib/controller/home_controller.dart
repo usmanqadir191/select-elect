@@ -9,6 +9,8 @@ class HomeController extends GetxController {
   late TabController tabController;
   late TabController postInfoTabController;
   ScrollController? scrollController = ScrollController();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
   RxBool isClose = false.obs;
   RxBool isProfileScroll = false.obs;
   RxInt ballotResultSelectIndex = 0.obs;
@@ -31,6 +33,9 @@ class HomeController extends GetxController {
   RxBool isUserEngageOpen = true.obs;
   RxBool isPositionOPen = true.obs;
   RxString selectType = "".obs;
+  RxString selectedEndorseType = "".obs;
+  RxString selectedEndorseGroup = "".obs;
+
   @override
   Future<void> onInit() async {
     super.onInit();
@@ -47,9 +52,9 @@ class HomeController extends GetxController {
     });
   }
 
-  closeMsg(bool value) {
+  closeHomePopUp(bool value) {
     isClose.value = value;
-    update();
+    update(["close_home_pop"]);
   }
 
   updateBallotResultSelectedIndex(int value) {
@@ -116,6 +121,7 @@ class HomeController extends GetxController {
     postInfoTabController.dispose();
     super.dispose();
   }
+
   updateProfileScroll(bool va) {
     isProfileScroll.value = va;
     update();
@@ -123,6 +129,16 @@ class HomeController extends GetxController {
 
   updateSelectedType(String value) {
     selectType.value = value;
+    update();
+  }
+
+  updateSelectEndorsingType(String value) {
+    selectedEndorseType.value = value;
+    update();
+  }
+
+  updateSelectEndorsingTypeGroup(String value) {
+    selectedEndorseGroup.value = value;
     update();
   }
 }

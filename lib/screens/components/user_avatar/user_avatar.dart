@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:select_elect/helpers/app_colors.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 
 class UserAvatar extends StatelessWidget {
   final double? radius;
@@ -20,6 +20,6 @@ class UserAvatar extends StatelessWidget {
         : CircleAvatar(
             radius: radius,
             backgroundColor: AppColors.primary,
-            backgroundImage: const AssetImage(AssetNames.candidate));
+            backgroundImage: const AssetImage(AppAssets.candidate));
   }
 }

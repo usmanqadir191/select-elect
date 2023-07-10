@@ -7,7 +7,7 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/component/home_warning_msg.dart';
@@ -31,7 +31,7 @@ class HomeScreen extends StatelessWidget {
           centerTitle: false,
           actions: [
             SvgPicture.asset(
-              AssetNames.search,
+              AppAssets.search,
             ),
             WidgetSpacer(
               width: 16.w,
@@ -54,8 +54,8 @@ class HomeScreen extends StatelessWidget {
                 labelPadding: EdgeInsets.symmetric(horizontal: 9.w),
                 labelStyle: AppTextStyle.bodySmallMedium
                     .copyWith(color: AppColors.primary, fontSize: 14.sp),
-                unselectedLabelStyle: AppTextStyle.bodyNormalRegular.copyWith(
-                    color: AppColors.generalSecondary, fontSize: 15.sp),
+                unselectedLabelStyle: AppTextStyle.bodyNormalRegular
+                    .copyWith(color: AppColors.generalSecondary, fontSize: 15.sp),
                 tabs: tabs,
               ),
               Expanded(

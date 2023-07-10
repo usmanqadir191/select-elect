@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/asset_names.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
@@ -28,7 +29,7 @@ class CommentsScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.w),
               child: CommonIconButton(
-                svg: AssetNames.menu,
+                svg: AppAssets.menu,
                 onTap: () {},
                 showBorder: false,
                 splashRadius: 10,

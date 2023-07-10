@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
@@ -50,7 +50,7 @@ class AddMediaPlaceholder extends StatelessWidget {
                     decoration: const BoxDecoration(
                         shape: BoxShape.circle, color: AppColors.primary100),
                     child: SvgDisplayComponent(
-                      iconPath: AssetNames.camera,
+                      iconPath: AppAssets.camera,
                       height: 24.h,
                       width: 24.h,
                     ),
@@ -63,10 +63,10 @@ class AddMediaPlaceholder extends StatelessWidget {
                   Text(
                     title!,
                     style: isAddMore == true
-                        ? AppTextStyle.captionBold.copyWith(
-                            fontSize: 12.sp, color: AppColors.generalSecondary)
-                        : AppTextStyle.captionRegular.copyWith(
-                            fontSize: 12.sp, color: AppColors.generalSecondary),
+                        ? AppTextStyle.captionBold
+                            .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary)
+                        : AppTextStyle.captionRegular
+                            .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                     textAlign: TextAlign.center,
                   )
               ],

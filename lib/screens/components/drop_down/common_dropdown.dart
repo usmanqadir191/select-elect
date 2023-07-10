@@ -6,11 +6,12 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 
 class CommonDropdownFormField extends StatefulWidget {
   final Widget? hintText;
   final String label;
+  final Widget? dropdownIcon;
   final List<DropdownMenuItem> items;
   final String? Function(dynamic)? validator;
   final String? Function(dynamic)? onChanged;
@@ -21,6 +22,7 @@ class CommonDropdownFormField extends StatefulWidget {
     this.hintText,
     required this.items,
     required this.label,
+    this.dropdownIcon,
     this.validator,
     this.onChanged,
     this.onSaved,
@@ -72,7 +74,7 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
           ),
           isExpanded: true,
           hint: widget.hintText,
-          icon: SvgPicture.asset(AssetNames.caretDown),
+          icon: widget.dropdownIcon ?? SvgPicture.asset(AppAssets.caretDown),
           iconEnabledColor: AppColors.generalPrimary,
           //iconSize: 3,
           // buttonHeight: 60,

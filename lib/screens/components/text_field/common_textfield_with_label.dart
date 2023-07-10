@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/asset_names.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
@@ -122,13 +123,13 @@ class _CommonTextFieldNewWithLabelState
                 children: [
                   Text(
                     widget.outerLabelText,
-                    style: AppTextStyle.bodySmallMedium,
+                    style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
                   ),
                   widget.isRequired == true
                       ? Text(
                           "*",
                           style: AppTextStyle.bodySmallMedium.copyWith(
-                            color: AppColors.Secondary,
+                            color: AppColors.secondary,
                           ),
                         )
                       : const SizedBox(),
@@ -206,7 +207,7 @@ class _CommonTextFieldNewWithLabelState
                     borderRadius: BorderRadius.circular(
                         widget.borderRadius ?? kBorderRadius8),
                     borderSide: const BorderSide(
-                      color: AppColors.Secondary,
+                      color: AppColors.secondary,
                       width: 1,
                     ),
                   ),
@@ -239,11 +240,9 @@ class _CommonTextFieldNewWithLabelState
                             height: widget.prefixHeight != null
                                 ? widget.prefixHeight!.h
                                 : 24.h,
-                            width: widget.prefixWidth != null
-                                ? widget.prefixWidth!.h
-                                : 24.h,
-                            color: widget.prefixIconColor ??
-                                AppColors.generalSecondary,
+                            width:
+                                widget.prefixWidth != null ? widget.prefixWidth!.h : 24.h,
+                            color: widget.prefixIconColor ?? AppColors.generalSecondary,
                             //   color: widget.focusNode != null
                             //       ? widget.focusNode!.hasFocus
                             //           ? AppColors.mainPrimary90
@@ -253,8 +252,7 @@ class _CommonTextFieldNewWithLabelState
                         ),
                       )
                     : null),
-            suffixIconConstraints:
-                BoxConstraints(minHeight: 20.h, minWidth: 20.w),
+            suffixIconConstraints: BoxConstraints(minHeight: 20.h, minWidth: 20.w),
             suffixIcon: widget.obscure ?? false
                 ? Padding(
                     padding: EdgeInsets.only(right: 4.w),
@@ -270,7 +268,7 @@ class _CommonTextFieldNewWithLabelState
                       },
                       //splashRadius: 20.h,
                       icon: SvgPicture.asset(
-                        hidePassword ? AssetNames.eyeCross : AssetNames.eye,
+                        hidePassword ? AppAssets.eyeCross : AppAssets.eye,
                         height: 20.h,
                         width: 20.h,
                         // color: AppColors.secondary,

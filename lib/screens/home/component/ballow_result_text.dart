@@ -19,6 +19,7 @@ class BallotResultText extends StatelessWidget {
         text,
         style: AppTextStyle.bodySmallMedium
             .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
+        maxLines: 1,
       ),
     );
   }

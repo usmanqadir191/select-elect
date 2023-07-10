@@ -29,7 +29,7 @@ class CommonCandidateImage extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(kBorderRadius8),
             border: Border.all(
-                color: index == 1 ? AppColors.Secondary : AppColors.primary700, width: 2),
+                color: index == 1 ? AppColors.secondary : AppColors.primary700, width: 2),
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(kBorderRadius8),

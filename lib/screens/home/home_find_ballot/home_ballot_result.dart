@@ -7,7 +7,7 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
@@ -37,17 +37,17 @@ class HomeBallotResult extends StatelessWidget {
               Get.back();
             }
           },
-          title: homeController.showCompare.isFalse ? 'Arizona, 2020' : "Compare",
+          title: homeController.showCompare.isFalse ? 'Arizona, 2020' : AppTexts.compare,
           centerTitle: false,
           actions: [
             homeController.showCompare.isFalse
                 ? GestureDetector(
                     onTap: () {
                       homeController.updateShowCompare(true);
-                      Util.showErrorSnackBar("Select 2 Candidates to compare");
+                      Util.showErrorSnackBar(AppTexts.selectTwoCandidate);
                     },
                     child: SvgPicture.asset(
-                      AssetNames.compare,
+                      AppAssets.compare,
                     ),
                   )
                 : const SizedBox(),
@@ -59,7 +59,6 @@ class HomeBallotResult extends StatelessWidget {
         body: Column(
           children: [
             Container(
-              // padding: EdgeInsets.symmetric(horizontal: 12.w),
               decoration: BoxDecoration(color: AppColors.background, boxShadow: [
                 BoxShadow(
                   color: AppColors.primary700.withOpacity(0.04),
@@ -116,16 +115,20 @@ class HomeBallotResult extends StatelessWidget {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    resultList[index].heading,
-                                    style: AppTextStyle.bodyNormalBold
-                                        .copyWith(fontSize: 16.sp),
+                                  Expanded(
+                                    child: Text(
+                                      resultList[index].heading,
+                                      style: AppTextStyle.bodyNormalBold
+                                          .copyWith(fontSize: 16.sp),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
                                   SvgPicture.asset(resultList[index].isOpen == true &&
                                           homeController.ballotResultSelectIndex.value ==
                                               index
-                                      ? AssetNames.angleUp
-                                      : AssetNames.angleDown)
+                                      ? AppAssets.angleUp
+                                      : AppAssets.angleDown)
                                 ],
                               ),
                             ),
@@ -182,8 +185,8 @@ class HomeBallotResult extends StatelessWidget {
                                                     child: SvgPicture.asset(cindex ==
                                                             homeController
                                                                 .ballotResultCompareIndexOne
-                                                        ? AssetNames.checkedRadio
-                                                        : AssetNames.unchecked),
+                                                        ? AppAssets.checkedRadio
+                                                        : AppAssets.unchecked),
                                                   )),
                                           ],
                                         );
@@ -245,8 +248,8 @@ class HomeBallotResult extends StatelessWidget {
                                                     child: SvgPicture.asset(dindex ==
                                                             homeController
                                                                 .ballotResultCompareIndexTwo
-                                                        ? AssetNames.checkedRadio
-                                                        : AssetNames.unchecked),
+                                                        ? AppAssets.checkedRadio
+                                                        : AppAssets.unchecked),
                                                   ))
                                           ],
                                         );
@@ -286,7 +289,7 @@ class HomeBallotResult extends StatelessWidget {
                           SizedBox(
                             width: 24.w,
                             child: const Text(
-                              "Vs",
+                              AppTexts.vs,
                               style: AppTextStyle.bodySmallRegular,
                             ),
                           ),
@@ -299,9 +302,9 @@ class HomeBallotResult extends StatelessWidget {
                     ),
                     MainButton(
                       title: homeController.compareList.length == 1
-                          ? "Select one More person"
+                          ? AppTexts.selectOneMorePerson
                           : homeController.compareList.length == 2
-                              ? "Compare"
+                              ? AppTexts.compare
                               : "",
                       isActive: homeController.compareList.length == 2 ? true : false,
                       onTap: () {

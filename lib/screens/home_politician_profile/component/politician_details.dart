@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
 import 'package:select_elect/screens/components/common_info/common_info_tile.dart';
@@ -26,8 +26,8 @@ class PoliticianDetails extends StatelessWidget {
               },
               heading: AppTexts.about,
               svgImg: homeController.isAboutOpen.isTrue
-                  ? AssetNames.angleUp
-                  : AssetNames.angleDown,
+                  ? AppAssets.angleUp
+                  : AppAssets.angleDown,
               expandData: homeController.isAboutOpen.isTrue
                   ? Container(
                       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
@@ -46,26 +46,26 @@ class PoliticianDetails extends StatelessWidget {
               },
               heading: "Official Info",
               svgImg: homeController.isInfoOPen.isTrue
-                  ? AssetNames.angleUp
-                  : AssetNames.angleDown,
+                  ? AppAssets.angleUp
+                  : AppAssets.angleDown,
               expandData: homeController.isInfoOPen.isTrue
                   ? Container(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: const Column(
                         children: [
                           CommonInfoTile(
-                              svg: AssetNames.globe, data: "www.whitehouse.gov"),
+                              svg: AppAssets.globe, data: "www.whitehouse.gov"),
                           CommonDivider(),
                           CommonInfoTile(
-                              svg: AssetNames.marker,
+                              svg: AppAssets.marker,
                               data:
                                   "1600 Pennsylvania Avenue, Northwest, Washington, 20500"),
                           CommonDivider(),
                           CommonInfoTile(
-                              svg: AssetNames.envelope,
+                              svg: AppAssets.envelope,
                               data: "joseph-r-biden@selectnelect.com"),
                           CommonDivider(),
-                          CommonInfoTile(svg: AssetNames.phoneSvg, data: "+123456789"),
+                          CommonInfoTile(svg: AppAssets.phoneSvg, data: "+123456789"),
                         ],
                       ))
                   : SizedBox(),
@@ -78,23 +78,23 @@ class PoliticianDetails extends StatelessWidget {
               },
               heading: "Persona Info",
               svgImg: homeController.isPersonalInfoOpen.isTrue
-                  ? AssetNames.angleUp
-                  : AssetNames.angleDown,
+                  ? AppAssets.angleUp
+                  : AppAssets.angleDown,
               expandData: homeController.isPersonalInfoOpen.isTrue
                   ? Container(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: const Column(
                         children: [
                           CommonInfoTile(
-                              svg: AssetNames.envelope,
+                              svg: AppAssets.envelope,
                               data: "joseph-r-biden@selectnelect.com"),
                           CommonDivider(),
-                          CommonInfoTile(svg: AssetNames.personSvg, data: "Male"),
+                          CommonInfoTile(svg: AppAssets.personSvg, data: "Male"),
                           CommonDivider(),
-                          CommonInfoTile(svg: AssetNames.phoneSvg, data: "+123456789"),
+                          CommonInfoTile(svg: AppAssets.phoneSvg, data: "+123456789"),
                           CommonDivider(),
                           CommonInfoTile(
-                              svg: AssetNames.marker,
+                              svg: AppAssets.marker,
                               data:
                                   "1600 Pennsylvania Avenue, Northwest, Washington, 20500"),
                         ],
@@ -108,8 +108,8 @@ class PoliticianDetails extends StatelessWidget {
               },
               heading: "Social Media Accounts",
               svgImg: homeController.isSocialOpen.isTrue
-                  ? AssetNames.angleUp
-                  : AssetNames.angleDown,
+                  ? AppAssets.angleUp
+                  : AppAssets.angleDown,
               expandData: SizedBox(),
             ),
           ],

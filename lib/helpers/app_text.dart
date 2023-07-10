@@ -105,6 +105,25 @@ class AppTexts {
   static const String reply = "Reply";
   static const String viewMoreReplies = "View 5 more replies...";
   static const String commentAs = "Comment as";
+  static const String notMatched = "Password and confirm password does't match";
+  static const String endorseMessage = "Endorse Message";
+  static const String whoIsEndorsing = "Who is endorsing?";
+  static const String editVolunteerDetails = "Edit Volunteer Details";
+  static const String ceaseVolunteering = "Cease Volunteering";
+  static const String filter = "Filters";
+  static const String apply = "Apply";
+  static const String position = "Position";
+  static const String name = "Name";
+  static const String party = "Party";
+  static const String year = "year";
+  static const String vs = "Vs";
+  static const String selectOneMorePerson = "Select one More person";
+  static const String compare = "Compare";
+  static const String selectTwoCandidate = "Select 2 Candidates to compare";
+  static const String egArizona = "e.g. Arizona";
+  static const String egDemocrats = "e.g. Democrats";
+  static const String egPresident = "e.g. President";
+  static const String eg2024 = "e.g. 2024";
   static const String notMatched =
       "Password and confirm password doesn't match";
   static const String replyingTo = "Replying to";

@@ -34,9 +34,13 @@ class CommonExpandable extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  heading,
-                  style: AppTextStyle.bodyNormalBold.copyWith(fontSize: 16.sp),
+                Expanded(
+                  child: Text(
+                    heading,
+                    style: AppTextStyle.bodyNormalBold.copyWith(fontSize: 16.sp),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 SvgPicture.asset(
                   svgImg,

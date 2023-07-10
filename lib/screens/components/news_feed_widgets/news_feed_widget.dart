@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
@@ -51,8 +49,7 @@ class NewsFeedWidget extends StatelessWidget {
                           children: [
                             Text(
                               "Cory Skinner",
-                              style: AppTextStyle.bodySmallBold
-                                  .copyWith(fontSize: 14.sp),
+                              style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
                             ),
                             WidgetSpacer(
                               width: 5.w,
@@ -70,8 +67,7 @@ class NewsFeedWidget extends StatelessWidget {
                             Text(
                               AppTexts.follow,
                               style: AppTextStyle.captionRegular.copyWith(
-                                  color: AppColors.generalSecondary,
-                                  fontSize: 12.sp),
+                                  color: AppColors.generalSecondary, fontSize: 12.sp),
                             )
                           ],
                         ),
@@ -82,8 +78,7 @@ class NewsFeedWidget extends StatelessWidget {
                             Text(
                               "23m",
                               style: AppTextStyle.captionRegular.copyWith(
-                                  fontSize: 12.sp,
-                                  color: AppColors.generalSecondary),
+                                  fontSize: 12.sp, color: AppColors.generalSecondary),
                             ),
                             WidgetSpacer(
                               width: 4.w,
@@ -99,7 +94,7 @@ class NewsFeedWidget extends StatelessWidget {
                               width: 4.w,
                             ),
                             SvgDisplayComponent(
-                              iconPath: AssetNames.lock,
+                              iconPath: AppAssets.lock,
                               height: 12.h,
                               width: 12.w,
                             )
@@ -113,7 +108,7 @@ class NewsFeedWidget extends StatelessWidget {
                   onTap: () {
                     Util.feedPostActionButtonSheet(context);
                   },
-                  svg: AssetNames.menu,
+                  svg: AppAssets.menu,
                   showBorder: false,
                   splashRadius: 0.1,
                 )
@@ -137,7 +132,7 @@ class NewsFeedWidget extends StatelessWidget {
                 IconButtonWithCount(
                   iconWidth: 22.w,
                   iconHeight: 19.04.h,
-                  iconPath: AssetNames.like,
+                  iconPath: AppAssets.like,
                   countWithUnit: "200k",
                   color: AppColors.generalSecondary,
                   textOnTap: () {
@@ -153,7 +148,7 @@ class NewsFeedWidget extends StatelessWidget {
                   },
                   iconWidth: 20.w,
                   iconHeight: 17.04.h,
-                  iconPath: AssetNames.comment,
+                  iconPath: AppAssets.comment,
                   countWithUnit: "200k",
                   color: AppColors.generalSecondary,
                 ),
@@ -166,7 +161,7 @@ class NewsFeedWidget extends StatelessWidget {
                   },
                   iconWidth: 30.w,
                   iconHeight: 30.h,
-                  iconPath: AssetNames.share,
+                  iconPath: AppAssets.share,
                   countWithUnit: "200k",
                   color: AppColors.generalSecondary,
                 ),

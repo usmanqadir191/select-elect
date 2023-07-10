@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class EndorsementTile extends StatelessWidget {
@@ -16,7 +16,7 @@ class EndorsementTile extends StatelessWidget {
       children: [
         ClipOval(
           child: Image.asset(
-            AssetNames.candidate,
+            AppAssets.candidate,
             width: 40.h,
             height: 40.h,
             fit: BoxFit.cover,

@@ -19,7 +19,7 @@ class PoliticianProfileContents extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 16.h),
+      padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
       width: double.infinity,
       decoration: BoxDecoration(
           color: AppColors.primary100,
@@ -45,22 +45,30 @@ class PoliticianProfileContents extends StatelessWidget {
             partyName,
             style: AppTextStyle.bodySmallBold
                 .copyWith(fontSize: 12.sp, color: AppColors.primary),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           Text(
             politicianName,
             style: AppTextStyle.headingH6.copyWith(
               fontSize: 20.sp,
             ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           Text(
             position,
             style: AppTextStyle.bodySmallRegular
                 .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           Text(
             positionDate,
             style: AppTextStyle.bodySmallRegular
                 .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),

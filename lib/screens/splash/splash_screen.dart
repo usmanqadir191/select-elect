@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/configs/size_config.dart';
 import 'package:select_elect/helpers/app_colors.dart';
-import 'package:select_elect/helpers/asset_names.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -16,8 +16,7 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
-    with TickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
   AnimationController? _controller;
   Animation<double>? _animation;
 
@@ -61,7 +60,7 @@ class _SplashScreenState extends State<SplashScreen>
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               SvgDisplayComponent(
-                iconPath: AssetNames.logo,
+                iconPath: AppAssets.logo,
                 height: 48.w,
                 width: 42.h,
               ),
@@ -69,7 +68,7 @@ class _SplashScreenState extends State<SplashScreen>
                 width: 12.w,
               ),
               ImageDisplayComponent(
-                imagePath: AssetNames.name,
+                imagePath: AppAssets.name,
                 width: 250.w,
               ),
             ],
