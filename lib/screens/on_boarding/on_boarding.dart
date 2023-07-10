@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/configs/size_config.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -18,7 +17,6 @@ class OnBoarding extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SizeConfig.init(context);
     return GetBuilder<AuthenticationController>(builder: (authController) {
       return Scaffold(
         backgroundColor: AppColors.background,
@@ -44,7 +42,7 @@ class OnBoarding extends StatelessWidget {
                         height: 8.h,
                       ),
                       ImageDisplayComponent(
-                        imagePath: AssetNames.name,
+                        imagePath: AppAssets.name,
                         width: 160.w,
                       ),
                       WidgetSpacer(
@@ -67,7 +65,7 @@ class OnBoarding extends StatelessWidget {
                     decoration: const BoxDecoration(
                         image: DecorationImage(
                             image: AssetImage(
-                              AssetNames.whiteHouseLogo,
+                              AppAssets.whiteHouseLogo,
                             ),
                             fit: BoxFit.cover)),
                     child: Column(
@@ -138,77 +136,78 @@ class OnBoarding extends StatelessWidget {
                   height: 16.h,
                 ),
 
-              ///social login and already have an account widget
-              ///
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        ///sign in with google button
-                        CircleBorderedBox(
-                            child: ImageDisplayComponent(
-                          imagePath: AppAssets.googleLogo,
-                          height: 24.h,
-                          width: 24.w,
-                        )),
+                ///social login and already have an account widget
+                ///
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          ///sign in with google button
+                          CircleBorderedBox(
+                              child: ImageDisplayComponent(
+                            imagePath: AppAssets.googleLogo,
+                            height: 24.h,
+                            width: 24.w,
+                          )),
 
                           //spacer
                           WidgetSpacer(
                             width: 16.w,
                           ),
 
-                        //sign in with apple button widget
-                        CircleBorderedBox(
-                            child: Center(
-                          child: ImageDisplayComponent(
-                            imagePath: AppAssets.appleLogo,
-                            height: 24.h,
-                            width: 24.w,
-                          ),
-                        ))
-                      ],
-                    ),
-                    //spacer
-                    WidgetSpacer(
-                      height: 16.h,
-                    ),
+                          //sign in with apple button widget
+                          CircleBorderedBox(
+                              child: Center(
+                            child: ImageDisplayComponent(
+                              imagePath: AppAssets.appleLogo,
+                              height: 24.h,
+                              width: 24.w,
+                            ),
+                          ))
+                        ],
+                      ),
+                      //spacer
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
 
-                    ///already have an account widget
-                    ///
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const Text(
-                          AppTexts.alreadyHaveAnAccount,
-                          style: AppTextStyle.bodyNormalRegular,
-                        ),
-                        WidgetSpacer(
-                          width: 2.w,
-                        ),
-                        InkWell(
-                          onTap: () {
-                            Get.toNamed(routeLogin);
-                          },
-                          child: Text(
-                            AppTexts.login,
-                            style: AppTextStyle.headingsH4
-                                .copyWith(color: AppColors.secondary),
+                      ///already have an account widget
+                      ///
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const Text(
+                            AppTexts.alreadyHaveAnAccount,
+                            style: AppTextStyle.bodyNormalRegular,
                           ),
-                        )
-                      ],
-                    )
-                  ],
+                          WidgetSpacer(
+                            width: 2.w,
+                          ),
+                          InkWell(
+                            onTap: () {
+                              Get.toNamed(routeLogin);
+                            },
+                            child: Text(
+                              AppTexts.login,
+                              style: AppTextStyle.headingsH4
+                                  .copyWith(color: AppColors.secondary),
+                            ),
+                          )
+                        ],
+                      )
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

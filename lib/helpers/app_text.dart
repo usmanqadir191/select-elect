@@ -105,7 +105,6 @@ class AppTexts {
   static const String reply = "Reply";
   static const String viewMoreReplies = "View 5 more replies...";
   static const String commentAs = "Comment as";
-  static const String notMatched = "Password and confirm password does't match";
   static const String endorseMessage = "Endorse Message";
   static const String whoIsEndorsing = "Who is endorsing?";
   static const String editVolunteerDetails = "Edit Volunteer Details";

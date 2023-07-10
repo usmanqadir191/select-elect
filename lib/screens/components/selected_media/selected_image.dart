@@ -2,8 +2,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
-import 'package:select_elect/helpers/asset_names.dart';
 
 import '../buttons/icon_button.dart';
 
@@ -30,7 +30,7 @@ class ImageSelectedWidget extends StatelessWidget {
           ),
         ),
         CommonIconButton(
-          svg: AssetNames.delete,
+          svg: AppAssets.delete,
           borderRadius: kBorderRadius80,
           fillColor: AppColors.statesError100,
           onTap: onTap ??

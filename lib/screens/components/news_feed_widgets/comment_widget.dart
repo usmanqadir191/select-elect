@@ -136,7 +136,7 @@ class CommentContent extends StatelessWidget {
               IconButtonWithCount(
                 iconWidth: 20.w,
                 iconHeight: 19.04.h,
-                iconPath: AssetNames.like,
+                iconPath: AppAssets.like,
                 countWithUnit: "200k",
                 color: AppColors.generalSecondary,
               ),
@@ -154,7 +154,7 @@ class CommentContent extends StatelessWidget {
                 },
                 iconWidth: 20.w,
                 iconHeight: 17.04.h,
-                iconPath: AssetNames.comment,
+                iconPath: AppAssets.comment,
                 countWithUnit: AppTexts.reply,
                 color: AppColors.generalSecondary,
               ),
