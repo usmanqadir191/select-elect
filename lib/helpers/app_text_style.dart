@@ -21,7 +21,6 @@ class AppTextStyle {
     height: 1.4,
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
-    height: 1.4,
   );
 
   static const TextStyle headingsH4 = TextStyle(
