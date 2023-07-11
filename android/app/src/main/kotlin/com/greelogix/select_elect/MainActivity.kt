@@ -1,4 +1,4 @@
-package com.greelogix.select_elect
+package com.greelogix.selectelectstagging
 
 import io.flutter.embedding.android.FlutterActivity
 
