@@ -22,48 +22,50 @@ class CommonRadioTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Row(
-          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            InkWell(
-              onTap: onPressed,
-              child: SvgPicture.asset(
-                selectedValue == radioButtonValue
-                    ? AppAssets.checkedRadio1
-                    : AppAssets.unchecked,
-                height: 24.h,
-              ),
-            ),
-            WidgetSpacer(width: 12.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onPressed,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  selectedValue == radioButtonValue
+                      ? AppAssets.checkedRadio1
+                      : AppAssets.unchecked,
+                  height: 24.h,
+                ),
+                WidgetSpacer(width: 12.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (isImageRequired == true)
-                        ClipOval(
-                            child: Image.asset(
-                          AppAssets.candidate1,
-                          width: 40.w,
-                          height: 40.w,
-                          fit: BoxFit.cover,
-                        )),
-                      if (isImageRequired == true)
-                        WidgetSpacer(
-                          width: 16.w,
-                        ),
-                      Text(
-                        radioButtonValue,
-                        style: AppTextStyle.bodyNormalRegular,
-                      ),
+                      Row(
+                        children: [
+                          if (isImageRequired == true)
+                            ClipOval(
+                                child: Image.asset(
+                              AppAssets.candidate1,
+                              width: 40.w,
+                              height: 40.w,
+                              fit: BoxFit.cover,
+                            )),
+                          if (isImageRequired == true)
+                            WidgetSpacer(
+                              width: 16.w,
+                            ),
+                          Text(
+                            radioButtonValue,
+                            style: AppTextStyle.bodyNormalRegular,
+                          ),
+                        ],
+                      )
                     ],
-                  )
-                ],
-              ),
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ],
     );

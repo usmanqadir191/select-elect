@@ -146,17 +146,28 @@ class PoliticianVolunteer extends StatelessWidget {
 
                         return GestureDetector(
                             onTap: () {
-                              homeController.updateSelectedType(e);
+                              if (homeController.selectType1.isEmpty) {
+                                homeController.updateSelectedType1(e);
+                                homeController.selectedVolunteerType
+                                    .insert(0, homeController.selectType1.value);
+                              } else if (homeController.selectType2.isEmpty) {
+                                homeController.updateSelectedType2(e);
+                                homeController.selectedVolunteerType
+                                    .insert(1, homeController.selectType2.value);
+                              } else if (homeController.selectType1.isNotEmpty) {}
                             },
                             child: VolunteerTypes(
                               type: e,
-                              bgColor: e == homeController.selectType.value
+                              bgColor: e == homeController.selectType1.value ||
+                                      e == homeController.selectType2.value
                                   ? AppColors.primary
                                   : AppColors.white,
-                              textColor: e == homeController.selectType.value
+                              textColor: e == homeController.selectType1.value ||
+                                      e == homeController.selectType2.value
                                   ? AppColors.white
                                   : AppColors.generalPrimary,
-                              borderColor: e == homeController.selectType.value
+                              borderColor: e == homeController.selectType1.value ||
+                                      e == homeController.selectType2.value
                                   ? AppColors.primary
                                   : AppColors.generalTertiary,
                             ));
@@ -193,6 +204,7 @@ class PoliticianVolunteer extends StatelessWidget {
                           return simpleValidator(value, null);
                         },
                         maxLines: 4,
+                        minLines: 4,
                         filled: false),
                     WidgetSpacer(
                       height: 40.h,

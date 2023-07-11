@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PoliticianProfileContents extends StatelessWidget {
   final String profileImage;
@@ -29,9 +30,6 @@ class PoliticianProfileContents extends StatelessWidget {
           Container(
             height: 100.h,
             width: 100.h,
-            decoration: BoxDecoration(
-                border: Border.all(color: AppColors.background, width: 2),
-                shape: BoxShape.circle),
             child: ClipOval(
               child: Image.asset(
                 profileImage,
@@ -40,6 +38,9 @@ class PoliticianProfileContents extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
             ),
+          ),
+          WidgetSpacer(
+            height: 8.h,
           ),
           Text(
             partyName,

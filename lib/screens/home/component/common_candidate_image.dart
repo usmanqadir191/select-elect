@@ -9,11 +9,13 @@ class CommonCandidateImage extends StatelessWidget {
   final double? width, height;
   final bool? showName;
   final int? index;
+  final BoxBorder? border;
   const CommonCandidateImage(
       {super.key,
       required this.image,
       this.height,
       this.width,
+      this.border,
       this.showName = true,
       this.index});
 
@@ -25,19 +27,26 @@ class CommonCandidateImage extends StatelessWidget {
           height: height ?? 220.h,
           width: width ?? 167.w,
           margin: EdgeInsets.only(left: 15.w, right: 12.w, top: 8.h),
-          padding: const EdgeInsets.all(2),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(kBorderRadius8),
-            border: Border.all(
-                color: index == 1 ? AppColors.secondary : AppColors.primary700, width: 2),
+            border: border ??
+                Border.all(
+                    color: index == 1 ? AppColors.secondary : AppColors.primary700,
+                    width: 2.w),
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(kBorderRadius8),
-            child: Image.asset(
-              image,
-              height: height ?? 220.h,
-              width: width ?? 167.w,
-              fit: BoxFit.cover,
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(kBorderRadius8),
+              border: Border.all(color: AppColors.background, width: 2.w),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(kBorderRadius8),
+              child: Image.asset(
+                image,
+                height: height ?? 220.h,
+                width: width ?? 167.w,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ),

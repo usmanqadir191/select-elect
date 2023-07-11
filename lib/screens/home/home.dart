@@ -45,7 +45,7 @@ class HomeScreen extends StatelessWidget {
             children: [
               TabBar(
                 // controller: homeController.tabController,
-                indicatorWeight: 1,
+                indicatorWeight: 2,
                 isScrollable: false,
                 indicatorColor: AppColors.secondary500,
                 indicatorSize: TabBarIndicatorSize.tab,

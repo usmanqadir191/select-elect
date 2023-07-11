@@ -111,7 +111,7 @@ class PoliticianProfile extends StatelessWidget {
                             spreadRadius: 0)
                       ]),
                       child: TabBar(
-                        indicatorWeight: 1,
+                        indicatorWeight: 2,
                         isScrollable: false,
                         indicatorColor: AppColors.secondary500,
                         indicatorSize: TabBarIndicatorSize.tab,
@@ -131,11 +131,11 @@ class PoliticianProfile extends StatelessWidget {
             },
             body: Container(
               color: AppColors.background,
-              child: const TabBarView(
+              child: TabBarView(
                 // controller: _tabController,
                 children: [
                   PoliticianDetails(),
-                  PoliticianTimeLine(),
+                  Container(color: AppColors.generalBG1, child: PoliticianTimeLine()),
                 ],
               ),
             ),

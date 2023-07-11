@@ -75,6 +75,7 @@ class PoliticianEndorse extends StatelessWidget {
                       return simpleValidator(value, null);
                     },
                     maxLines: 6,
+                    minLines: 4,
                     filled: false),
                 WidgetSpacer(
                   height: 16.h,

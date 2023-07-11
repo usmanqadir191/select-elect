@@ -19,7 +19,7 @@ class VolunteerTypes extends StatelessWidget {
     return FittedBox(
       child: Container(
         margin: EdgeInsets.only(right: 8.w, bottom: 8.h),
-        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
         decoration: BoxDecoration(
             color: bgColor ?? AppColors.white,
             border: Border.all(

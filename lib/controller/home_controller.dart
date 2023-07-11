@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/model/local/user_model.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class HomeController extends GetxController {
   late TabController tabController;
@@ -26,15 +27,21 @@ class HomeController extends GetxController {
     initialPage: 0,
   );
   RxBool isSeeMore = false.obs;
-  RxBool isAboutOpen = false.obs;
-  RxBool isInfoOPen = false.obs;
-  RxBool isPersonalInfoOpen = false.obs;
-  RxBool isSocialOpen = false.obs;
+  RxBool isAboutOpen = true.obs;
+  RxBool isInfoOPen = true.obs;
+  RxBool isPersonalInfoOpen = true.obs;
+  RxBool isSocialOpen = true.obs;
   RxBool isUserEngageOpen = true.obs;
+  RxBool isPoliticalOpen = true.obs;
+  RxBool isEducationOpen = true.obs;
+  RxBool isVolunteerOpen = true.obs;
   RxBool isPositionOPen = true.obs;
-  RxString selectType = "".obs;
-  RxString selectedEndorseType = "".obs;
+  RxString selectType1 = "".obs;
+  RxString selectType2 = "".obs;
+  RxString selectedEndorseType = "Me".obs;
   RxString selectedEndorseGroup = "".obs;
+  RxList<String> selectedVolunteerType = <String>[].obs;
+  RxString filterState = "".obs;
 
   @override
   Future<void> onInit() async {
@@ -127,8 +134,13 @@ class HomeController extends GetxController {
     update();
   }
 
-  updateSelectedType(String value) {
-    selectType.value = value;
+  updateSelectedType1(String value) {
+    selectType1.value = value;
+    update();
+  }
+
+  updateSelectedType2(String value) {
+    selectType2.value = value;
     update();
   }
 
