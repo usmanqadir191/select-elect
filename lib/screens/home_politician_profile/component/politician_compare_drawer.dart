@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -15,131 +17,139 @@ class PoliticianCompareDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          WidgetSpacer(
-            height: 60.h,
-          ),
-          Text(
-            AppTexts.filter,
-            style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
-          ),
-          WidgetSpacer(
-            height: 24.h,
-          ),
-          CommonDropdownFormField(
-            dropdownIcon: const SizedBox(),
-            label: AppTexts.state,
-            hintText: Text(
-              AppTexts.egArizona,
-              style: AppTextStyle.bodyNormalRegular
-                  .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+    return GetBuilder<HomeController>(builder: (homeController) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            WidgetSpacer(
+              height: 60.h,
             ),
-            items: items
-                .map((String item) => DropdownMenuItem<String>(
-                      value: item,
-                      child: Text(
-                        item,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                        // overflow: TextOverflow.ellipsis,
-                      ),
-                    ))
-                .toList(),
-            onChanged: (dynamic value) {},
-          ),
-          WidgetSpacer(
-            height: 16.h,
-          ),
-          CommonDropdownFormField(
-            dropdownIcon: const SizedBox(),
-            label: AppTexts.position,
-            hintText: Text(
-              AppTexts.egPresident,
-              style: AppTextStyle.bodyNormalRegular
-                  .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+            Text(
+              AppTexts.filter,
+              style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
             ),
-            items: items
-                .map((String item) => DropdownMenuItem<String>(
-                      value: item,
-                      child: Text(
-                        item,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                        // overflow: TextOverflow.ellipsis,
-                      ),
-                    ))
-                .toList(),
-            onChanged: (dynamic value) {},
-          ),
-          WidgetSpacer(
-            height: 16.h,
-          ),
-          CommonTextFieldNewWithLabel(
-            outerLabelText: AppTexts.name,
-            hintText: "",
-            onSaved: (value) {},
-            validator: (value) {},
-          ),
-          WidgetSpacer(
-            height: 16.h,
-          ),
-          CommonDropdownFormField(
-            dropdownIcon: const SizedBox(),
-            label: AppTexts.party,
-            hintText: Text(
-              AppTexts.egDemocrats,
-              style: AppTextStyle.bodyNormalRegular
-                  .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+            WidgetSpacer(
+              height: 24.h,
             ),
-            items: items
-                .map((String item) => DropdownMenuItem<String>(
-                      value: item,
-                      child: Text(
-                        item,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                        // overflow: TextOverflow.ellipsis,
-                      ),
-                    ))
-                .toList(),
-            onChanged: (dynamic value) {},
-          ),
-          WidgetSpacer(
-            height: 16.h,
-          ),
-          CommonDropdownFormField(
-            dropdownIcon: const SizedBox(),
-            label: AppTexts.year,
-            hintText: Text(
-              AppTexts.eg2024,
-              style: AppTextStyle.bodyNormalRegular
-                  .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+            CommonDropdownFormField(
+              dropdownIcon: const SizedBox(),
+              label: AppTexts.state,
+              hintText: Text(
+                AppTexts.egArizona,
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+              ),
+              items: stats
+                  .map((String item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(
+                          item,
+                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                          // overflow: TextOverflow.ellipsis,
+                        ),
+                      ))
+                  .toList(),
+              onChanged: (dynamic value) {
+                homeController.filterState.value = value;
+                homeController.update();
+              },
             ),
-            items: items
-                .map((String item) => DropdownMenuItem<String>(
-                      value: item,
-                      child: Text(
-                        item,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                        // overflow: TextOverflow.ellipsis,
-                      ),
-                    ))
-                .toList(),
-            onChanged: (dynamic value) {},
-          ),
-          WidgetSpacer(
-            height: 24.h,
-          ),
-          MainButton(
-            title: AppTexts.apply,
-            isActive: false,
-            onTap: () {
-              //Get.toNamed(routeHomeBallotResult);
-            },
-          ),
-        ],
-      ),
-    );
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            CommonDropdownFormField(
+              dropdownIcon: const SizedBox(),
+              label: AppTexts.position,
+              hintText: Text(
+                AppTexts.egPresident,
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+              ),
+              items: positions
+                  .map((String item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(
+                          item,
+                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                          // overflow: TextOverflow.ellipsis,
+                        ),
+                      ))
+                  .toList(),
+              onChanged: (dynamic value) {},
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            CommonTextFieldNewWithLabel(
+              outerLabelText: AppTexts.name,
+              hintText: "",
+              onSaved: (value) {},
+              validator: (value) {},
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            CommonDropdownFormField(
+              dropdownIcon: const SizedBox(),
+              label: AppTexts.party,
+              hintText: Text(
+                AppTexts.egDemocrats,
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+              ),
+              items: party
+                  .map((String item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(
+                          item,
+                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                          // overflow: TextOverflow.ellipsis,
+                        ),
+                      ))
+                  .toList(),
+              onChanged: (dynamic value) {},
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            CommonDropdownFormField(
+              dropdownIcon: const SizedBox(),
+              label: AppTexts.year,
+              hintText: Text(
+                AppTexts.eg2024,
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+              ),
+              items: years
+                  .map((String item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(
+                          item,
+                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                          // overflow: TextOverflow.ellipsis,
+                        ),
+                      ))
+                  .toList(),
+              onChanged: (dynamic value) {},
+            ),
+            WidgetSpacer(
+              height: 24.h,
+            ),
+            MainButton(
+              title: AppTexts.apply,
+              isActive: homeController.filterState.isNotEmpty ? true : false,
+              textColor: homeController.filterState.isNotEmpty
+                  ? AppColors.white
+                  : AppColors.generalOnDisabled,
+              onTap: () {
+                //Get.toNamed(routeHomeBallotResult);
+              },
+            ),
+          ],
+        ),
+      );
+    });
   }
 }

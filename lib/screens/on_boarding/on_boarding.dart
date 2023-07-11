@@ -35,8 +35,7 @@ class OnBoarding extends StatelessWidget {
                     children: [
                       Text(
                         AppTexts.welcomeTo,
-                        style:
-                            AppTextStyle.headingsH4.copyWith(fontSize: 29.sp),
+                        style: AppTextStyle.headingsH4.copyWith(fontSize: 29.sp),
                       ),
                       WidgetSpacer(
                         height: 8.h,
@@ -50,8 +49,8 @@ class OnBoarding extends StatelessWidget {
                       ),
                       Text(
                         AppTexts.purpose,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 13.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 13.sp, color: AppColors.generalSecondary),
                         textAlign: TextAlign.center,
                       ),
                     ],

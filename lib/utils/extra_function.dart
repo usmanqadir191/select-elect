@@ -126,6 +126,49 @@ final List<String> items = [
   '2020',
 ];
 
+final List<String> stats = [
+  'Arizona',
+  'California',
+  'Colorado',
+  'Florida',
+  'Georgia',
+  'Idaho',
+];
+final List<String> positions = [
+  'President',
+  'Vice President',
+  'Governor of a state',
+  'Chief Justice',
+  'Speaker',
+];
+final List<String> years = [
+  '2024',
+  '2020',
+  '2016',
+  '2012',
+  '2008',
+];
+final List<String> party = [
+  'Democratic Party',
+  'Republican Party',
+  'The Green Party',
+  'Peace and Freedom Party',
+];
+final List<String> accordionHeading = [
+  'Economy',
+  'Education',
+  'Healthcare',
+  'Immigration',
+  "Criminal Justice",
+  "Energy and environmental issues",
+  "Foreign policy",
+  "Family Values",
+  "Faith & Religious Freedom",
+  'Professional Experience',
+  'Political Experience',
+  'Volunteer Work',
+];
+
 final List<String> resultImage = [
   AppAssets.candidate,
   AppAssets.candidate1,

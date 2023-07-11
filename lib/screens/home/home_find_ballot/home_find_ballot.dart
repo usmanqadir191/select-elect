@@ -50,6 +50,7 @@ class HomeFindBallot extends StatelessWidget {
                       height: 24.h,
                     ),
                     CommonTextFieldNewWithLabel(
+                      initialText: "Arizona,USA",
                       outerLabelText: AppTexts.state,
                       onSaved: (value) {},
                       validator: (value) {},
@@ -71,7 +72,8 @@ class HomeFindBallot extends StatelessWidget {
                                 ),
                               ))
                           .toList(),
-                      onChanged: (var value) {},
+                      value: "2020",
+                      onChanged: (dynamic value) {},
                     ),
                     WidgetSpacer(
                       height: 24.h,

@@ -52,7 +52,7 @@ class HomeBallotCompareResult extends StatelessWidget {
               ]),
               child: Center(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w),
+                  padding: EdgeInsets.only(left: 8.w, right: 8.w, bottom: 8.h),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -63,6 +63,10 @@ class HomeBallotCompareResult extends StatelessWidget {
                             width: 100.h,
                             height: 120.h,
                             showName: false,
+                            border: Border.all(color: AppColors.primary, width: 2),
+                          ),
+                          WidgetSpacer(
+                            height: 8.h,
                           ),
                           Text(
                             "Joseph R. Biden",
@@ -78,6 +82,10 @@ class HomeBallotCompareResult extends StatelessWidget {
                             width: 100.h,
                             height: 120.h,
                             showName: false,
+                            border: Border.all(color: AppColors.secondary, width: 2),
+                          ),
+                          WidgetSpacer(
+                            height: 8.h,
                           ),
                           Text(
                             "Donald J.Trump",

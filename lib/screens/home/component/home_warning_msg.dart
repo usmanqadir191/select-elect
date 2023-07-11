@@ -6,6 +6,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class HomeWarningMSG extends StatelessWidget {
   final String? secondaryText;
@@ -26,63 +27,73 @@ class HomeWarningMSG extends StatelessWidget {
           showSecondaryText == false ? AppColors.stateWarning100 : AppColors.primary100,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        // mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              SvgPicture.asset(
-                  showSecondaryText == false ? AppAssets.warning : AppAssets.info),
-              sizeW12sp,
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    showSecondaryText == false
-                        ? AppTexts.verifyEmailAddress
-                        : AppTexts.completeProfile,
-                    style: AppTextStyle.bodyNormalBold.copyWith(
-                        fontSize: 16.sp,
-                        color: showSecondaryText == false
-                            ? AppColors.stateWarning500
-                            : AppColors.primary),
-                  ),
-                  SizedBox(
-                    width: showSecondaryText == false ? 280.w : null,
-                    child: Text(
-                      showSecondaryText == false
-                          ? AppTexts.pleaseOpenLinkFromEmail
-                          : AppTexts.addYourDetails,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 14.sp, color: AppColors.generalPrimary),
-                    ),
-                  )
-                ],
-              ),
-            ],
+          SvgPicture.asset(
+              showSecondaryText == false ? AppAssets.warning : AppAssets.info),
+          WidgetSpacer(
+            width: 12.w,
           ),
-          showSecondaryText == true
-              ? Row(
+          SizedBox(
+            width: 315.w,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    GestureDetector(
-                      onTap: () {},
+                    Text(
+                      showSecondaryText == false
+                          ? AppTexts.verifyEmailAddress
+                          : AppTexts.completeProfile,
+                      style: AppTextStyle.bodyNormalBold.copyWith(
+                          fontSize: 16.sp,
+                          color: showSecondaryText == false
+                              ? AppColors.stateWarning500
+                              : AppColors.primary),
+                    ),
+                    WidgetSpacer(
+                      height: 1.h,
+                    ),
+                    SizedBox(
+                      width: showSecondaryText == false ? 280.w : null,
                       child: Text(
-                        AppTexts.goToProfile,
-                        style: AppTextStyle.bodyNormalBold
-                            .copyWith(color: AppColors.primary700),
+                        showSecondaryText == false
+                            ? AppTexts.pleaseOpenLinkFromEmail
+                            : AppTexts.addYourDetails,
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalPrimary),
                       ),
-                    ),
-                    GestureDetector(
-                      onTap: closeOnTap,
-                      child: Container(
-                        margin: EdgeInsets.only(left: 12.w),
-                        child: SvgPicture.asset(
-                          AppAssets.cross,
-                        ),
-                      ),
-                    ),
+                    )
                   ],
-                )
-              : const SizedBox(),
+                ),
+                showSecondaryText == true
+                    ? Row(
+                        children: [
+                          GestureDetector(
+                            onTap: () {},
+                            child: Text(
+                              AppTexts.goToProfile,
+                              style: AppTextStyle.bodyNormalBold
+                                  .copyWith(color: AppColors.primary700),
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: closeOnTap,
+                            child: Container(
+                              margin: EdgeInsets.only(left: 12.w),
+                              child: SvgPicture.asset(
+                                AppAssets.cross,
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    : const SizedBox(),
+              ],
+            ),
+          ),
         ],
       ),
     );

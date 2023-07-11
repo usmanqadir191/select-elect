@@ -48,7 +48,7 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
               borderSide: const BorderSide(
-                color: AppColors.generalTertiary,
+                color: AppColors.primary,
               ),
               borderRadius: BorderRadius.circular(kBorderRadius8),
             ),

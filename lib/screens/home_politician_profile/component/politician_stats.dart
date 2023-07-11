@@ -146,8 +146,9 @@ class PoliticianStats extends StatelessWidget {
         WidgetSpacer(
           height: 16.h,
         ),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
+        Container(
+          height: 40.h,
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0),
           child: Row(
             children: [
               Expanded(
@@ -180,7 +181,7 @@ class PoliticianStats extends StatelessWidget {
           ),
         ),
         WidgetSpacer(
-          height: 8.h,
+          height: 5.h,
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),

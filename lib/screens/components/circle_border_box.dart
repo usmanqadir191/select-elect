@@ -16,7 +16,7 @@ class CircleBorderedBox extends StatelessWidget {
           shape: BoxShape.circle,
           border: Border.all(color: borderColor ?? AppColors.generalTertiary)),
       child: Padding(
-        padding: EdgeInsets.all(10.h),
+        padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
         child: child,
       ),
     );
