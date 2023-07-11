@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/endorsement_tile.dart';
-import 'package:select_elect/screens/home_politician_profile/component/follower_tile.dart';
 
 class ProfileStateEndorsement extends StatelessWidget {
   const ProfileStateEndorsement({super.key});

@@ -16,6 +16,7 @@ import 'package:select_elect/screens/components/buttons/main_button_with_icon.da
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
+import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class Util {
@@ -528,7 +529,11 @@ class Util {
             if (fromProfile == true)
               Column(
                 children: [
-                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy),
+                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy,
+                      onTap: () {
+                    Get.back();
+                    editPostPrivacyBottomSheet(context);
+                  }),
                   WidgetSpacer(
                     height: 4.h,
                   ),
@@ -666,6 +671,47 @@ class Util {
         title,
         style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
       ),
+    );
+  }
+
+  ///feed post reaction bottom sheet
+  static editPostPrivacyBottomSheet(BuildContext context) {
+    return Get.bottomSheet(
+      Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  AppTexts.editPrivacy,
+                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+                ),
+              ],
+            ),
+            WidgetSpacer(
+              height: 6.h,
+            ),
+            const CreatePostPrivacyWidget(
+              borderColor: Colors.transparent,
+              horizontalPadding: 0,
+            ),
+            WidgetSpacer(
+              height: MediaQuery.of(context).padding.bottom + 15.h,
+            )
+          ],
+        ),
+      ),
+      backgroundColor: AppColors.background,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
+      elevation: 0,
+      enableDrag: true,
     );
   }
 }

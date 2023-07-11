@@ -8,15 +8,17 @@ class UserMedia extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-            mainAxisSpacing: 2.h,
-            crossAxisSpacing: 2.w,
-            maxCrossAxisExtent: 128.w,
-            mainAxisExtent: 128.h),
-        itemBuilder: (context, index) {
-          return const ProfileMediaWidget();
-        });
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+          mainAxisSpacing: 2.h,
+          crossAxisSpacing: 2.w,
+          maxCrossAxisExtent: 128.w,
+          mainAxisExtent: 128.h),
+      itemBuilder: (context, index) {
+        return const ProfileMediaWidget();
+      },
+      itemCount: 7,
+    );
   }
 }

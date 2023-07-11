@@ -126,6 +126,18 @@ const List<Tab> postInfoTabs = [
     child: Text(AppTexts.shares),
   )
 ];
+
+const List<Tab> myInfoTabs = [
+  Tab(
+    child: Text(AppTexts.following),
+  ),
+  Tab(
+    child: Text(AppTexts.endorsed),
+  ),
+  Tab(
+    child: Text(AppTexts.volunteered),
+  )
+];
 final List<String> items = [
   '2000',
   '2004',

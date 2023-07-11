@@ -141,4 +141,5 @@ class AppTexts {
   static const String editPost = "Edit post";
   static const String deletePost = "Delete post";
   static const String turnOffComments = "Turn off comments";
+  static const String myInfo = "My Info";
 }

@@ -29,7 +29,7 @@ class PostInfoScreen extends StatelessWidget {
           child: Column(
             children: [
               TabBar(
-                indicatorWeight: 1,
+                indicatorWeight: 2,
                 isScrollable: false,
                 indicatorColor: AppColors.secondary500,
                 indicatorSize: TabBarIndicatorSize.tab,
@@ -118,9 +118,6 @@ class PostSharersListing extends StatelessWidget {
       ),
       child: Column(
         children: [
-          WidgetSpacer(
-            height: 16.h,
-          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [

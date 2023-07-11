@@ -25,6 +25,7 @@ import 'package:select_elect/screens/home_politician_profile/politician_profile/
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile_states_user.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/splash/splash_screen.dart';
+import 'package:select_elect/screens/user_profile/components/my_info.dart';
 import 'package:select_elect/screens/user_profile/user_profile.dart';
 
 import 'package:select_elect/utils/keyboard_dismiss.dart';
@@ -52,6 +53,7 @@ const routeEndorse = '/routeEndorse';
 const routeProfileCompare = '/routeProfileCompare';
 const routeImagePreview = '/routeImagePreview';
 const routesUserProfile = '/routesUserProfile';
+const routeMyInfo = '/routeMyInfo';
 
 class Routes {
   static final routes = [
@@ -169,6 +171,10 @@ class Routes {
     GetPage(
       name: routeImagePreview,
       page: () => const TKDismiss(ImagePreviewScreen()),
+    ),
+    GetPage(
+      name: routeMyInfo,
+      page: () => const TKDismiss(MyInfoScreen()),
     ),
   ];
 }

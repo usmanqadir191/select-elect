@@ -33,13 +33,14 @@ class PoliticianProfileImage extends StatelessWidget {
           ),
         ),
         Positioned(
-          bottom: 0,
+          bottom: 12.sp,
           left: 145.w,
           child: Stack(
             children: [
               Container(
                 height: 100.h,
                 width: 100.h,
+                margin: fromUserProfile == true ? EdgeInsets.all(4.h) : null,
                 decoration: BoxDecoration(
                     border: Border.all(color: AppColors.background, width: 1),
                     shape: BoxShape.circle),
@@ -64,6 +65,7 @@ class PoliticianProfileImage extends StatelessWidget {
                       svg: AppAssets.camera,
                       boxShape: BoxShape.circle,
                       showBorder: false,
+                      iconSize: 10.h,
                       fillColor: AppColors.primary,
                       iconColor: AppColors.white,
                     ))

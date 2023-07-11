@@ -117,6 +117,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
                       svg: AppAssets.add,
                       height: 60.h,
                       width: 60.h,
+                      showBorder: false,
                       boxShape: BoxShape.circle,
                       fillColor: AppColors.primary,
                       iconColor: AppColors.white,

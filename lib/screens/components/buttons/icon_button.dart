@@ -14,6 +14,7 @@ class CommonIconButton extends StatelessWidget {
   final double? borderRadius;
   final double? height;
   final double? width;
+  final double? iconSize;
   final BoxShape? boxShape;
 
   const CommonIconButton(
@@ -27,7 +28,8 @@ class CommonIconButton extends StatelessWidget {
       this.borderRadius,
       this.boxShape,
       this.height,
-      this.width});
+      this.width,
+      this.iconSize});
 
   @override
   Widget build(BuildContext context) {
@@ -48,8 +50,8 @@ class CommonIconButton extends StatelessWidget {
                   : BorderRadius.circular(borderRadius ?? kBorderRadius8)),
           child: SvgPicture.asset(
             svg,
-            height: 20.h,
-            width: 20.w,
+            height: iconSize ?? 20.h,
+            width: iconSize ?? 20.w,
             fit: BoxFit.scaleDown,
             color: iconColor,
           )),

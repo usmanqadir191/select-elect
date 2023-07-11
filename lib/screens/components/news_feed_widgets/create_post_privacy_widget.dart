@@ -13,16 +13,23 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import '../../../helpers/app_text_style.dart';
 
 class CreatePostPrivacyWidget extends StatelessWidget {
-  const CreatePostPrivacyWidget({Key? key}) : super(key: key);
+  final Color? borderColor;
+  final double? horizontalPadding;
+
+  const CreatePostPrivacyWidget(
+      {Key? key, this.borderColor, this.horizontalPadding})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
       return Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        padding: EdgeInsets.symmetric(
+            horizontal: horizontalPadding ?? 16.w, vertical: 12.h),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(kBorderRadius8),
-            border: Border.all(color: AppColors.generalTertiary)),
+            border:
+                Border.all(color: borderColor ?? AppColors.generalTertiary)),
         child: Column(
           children: [
             InkWell(
