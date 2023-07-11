@@ -52,7 +52,7 @@ class MainButtonWithIcon extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         decoration: BoxDecoration(
             color: color ??
-                (isOutlined == true ? AppColors.background : AppColors.primary),
+                (isOutlined == true ? Colors.transparent : AppColors.primary),
             borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
             border: isOutlined == true
                 ? Border.all(color: AppColors.generalPrimary, width: 0.25)
