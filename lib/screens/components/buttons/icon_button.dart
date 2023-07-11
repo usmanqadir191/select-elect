@@ -12,6 +12,9 @@ class CommonIconButton extends StatelessWidget {
   final Color? fillColor;
   final Color? iconColor;
   final double? borderRadius;
+  final double? height;
+  final double? width;
+  final BoxShape? boxShape;
 
   const CommonIconButton(
       {super.key,
@@ -21,23 +24,28 @@ class CommonIconButton extends StatelessWidget {
       this.splashRadius,
       this.iconColor,
       this.fillColor,
-      this.borderRadius});
+      this.borderRadius,
+      this.boxShape,
+      this.height,
+      this.width});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-          height: 40.h,
-          width: 40.w,
+          height: height ?? 40.h,
+          width: width ?? 40.w,
           //padding: EdgeInsets.only(top: 12.h, bottom: 11.h, left: 10.w, right: 10.w),
           decoration: BoxDecoration(
               color: fillColor,
               border: showBorder!
                   ? Border.all(color: AppColors.generalTertiary)
                   : null,
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8)),
+              shape: boxShape ?? BoxShape.rectangle,
+              borderRadius: boxShape == BoxShape.circle
+                  ? null
+                  : BorderRadius.circular(borderRadius ?? kBorderRadius8)),
           child: SvgPicture.asset(
             svg,
             height: 20.h,

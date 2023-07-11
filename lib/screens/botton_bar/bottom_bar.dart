@@ -6,7 +6,10 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/home/home.dart';
+import 'package:select_elect/screens/user_profile/user_profile.dart';
+import 'package:select_elect/utils/util.dart';
 
 class BottomNavBar extends StatefulWidget {
   const BottomNavBar({Key? key}) : super(key: key);
@@ -21,7 +24,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
     Container(),
     Container(),
     Container(),
-    Container(),
+    const UserProfile(),
   ];
   List<String> listOfIconsFilled = [
     AppAssets.homeFilled,
@@ -38,6 +41,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
     AppAssets.exploreBorder,
     AppAssets.profileBorder,
   ];
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<DashboardController>(builder: (dashboardController) {
@@ -102,6 +106,24 @@ class _BottomNavBarState extends State<BottomNavBar> {
               ),
             ),
           ),
+          floatingActionButton: dashboardController.currentIndex.value == 4
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    CommonIconButton(
+                      onTap: () {
+                        Util.createPostCampaignOrPageBottomSheet(context);
+                      },
+                      svg: AppAssets.add,
+                      height: 60.h,
+                      width: 60.h,
+                      boxShape: BoxShape.circle,
+                      fillColor: AppColors.primary,
+                      iconColor: AppColors.white,
+                    ),
+                  ],
+                )
+              : null,
         ),
       );
     });

@@ -21,6 +21,7 @@ class MainButtonWithIcon extends StatelessWidget {
   final Color? borderColor;
   final Color? iconColor;
   final Function()? onTap;
+  final MainAxisAlignment? mainAxisAlignment;
 
   const MainButtonWithIcon(
       {Key? key,
@@ -37,7 +38,8 @@ class MainButtonWithIcon extends StatelessWidget {
       this.isBefore,
       this.iconColor,
       this.onTap,
-      this.isActive})
+      this.isActive,
+      this.mainAxisAlignment})
       : super(key: key);
 
   @override
@@ -56,7 +58,8 @@ class MainButtonWithIcon extends StatelessWidget {
                 ? Border.all(color: AppColors.generalPrimary, width: 0.25)
                 : null),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment:
+              mainAxisAlignment ?? MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             if (isBefore ?? false)

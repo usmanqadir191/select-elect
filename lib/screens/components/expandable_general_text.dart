@@ -1,0 +1,73 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+
+class GeneralExpandableText extends StatelessWidget {
+  final String? text;
+  final double max;
+  final bool? isExpanded;
+  final Function()? onTap;
+  final String? expandTextName;
+  final String? collapseTextName;
+
+  const GeneralExpandableText(
+      {super.key,
+      this.text,
+      required this.max,
+      this.expandTextName,
+      this.collapseTextName,
+      this.isExpanded,
+      this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return isExpanded == true
+        ? SizedBox(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: RichText(
+                textAlign: TextAlign.start,
+                text: TextSpan(
+                    text: text,
+                    style: AppTextStyle.bodySmallRegular.copyWith(
+                      color: AppColors.generalPrimary,
+                      fontSize: 14.sp,
+                    ),
+                    children: [
+                      TextSpan(
+                        recognizer: TapGestureRecognizer()..onTap = onTap,
+                        text: collapseTextName ?? " See less",
+                        style: AppTextStyle.bodySmallBold.copyWith(
+                          color: AppColors.secondary500,
+                          fontSize: 14.sp,
+                        ),
+                      ),
+                    ]),
+              ),
+            ),
+          )
+        : Align(
+            alignment: Alignment.topRight,
+            child: RichText(
+              textAlign: TextAlign.start,
+              text: TextSpan(
+                  text:
+                      "${text!.substring(0, int.parse("${(text!.length * max).toInt()}"))}  ",
+                  style: AppTextStyle.bodySmallRegular.copyWith(
+                    color: AppColors.generalPrimary,
+                    fontSize: 14.sp,
+                  ),
+                  children: [
+                    TextSpan(
+                      recognizer: TapGestureRecognizer()..onTap = onTap,
+                      text: expandTextName ?? "See more",
+                      style: AppTextStyle.bodySmallBold.copyWith(
+                          color: AppColors.secondary500, fontSize: 14.sp),
+                    ),
+                  ]),
+            ),
+          );
+  }
+}

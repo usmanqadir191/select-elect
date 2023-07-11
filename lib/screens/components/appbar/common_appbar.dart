@@ -17,6 +17,8 @@ PreferredSizeWidget customAppBar({
   scrollUnderElevation,
   EdgeInsetsGeometry? showButtonPadding,
   TextStyle? textStyle,
+  Color? backgroundColor,
+  Color? backIconColor,
   PreferredSizeWidget? bottom,
 }) {
   return AppBar(
@@ -25,7 +27,7 @@ PreferredSizeWidget customAppBar({
     centerTitle: centerTitle,
     shadowColor: AppColors.primary.withOpacity(0.04),
     scrolledUnderElevation: scrollUnderElevation ?? 0.0,
-    backgroundColor: AppColors.background,
+    backgroundColor: backgroundColor ?? AppColors.background,
     titleSpacing: titleSpacing ?? 0,
     title: (title != null)
         ? Text(
@@ -53,6 +55,7 @@ PreferredSizeWidget customAppBar({
                 AppAssets.arrowBack,
                 height: 32.h,
                 width: 32.h,
+                color: backIconColor,
               ),
             ),
           )

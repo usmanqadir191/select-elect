@@ -16,7 +16,9 @@ import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
 import 'package:select_elect/utils/util.dart';
 
 class NewsFeedWidget extends StatelessWidget {
-  const NewsFeedWidget({Key? key}) : super(key: key);
+  final bool? fromProfile;
+
+  const NewsFeedWidget({Key? key, this.fromProfile}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -51,26 +53,33 @@ class NewsFeedWidget extends StatelessWidget {
                           children: [
                             Text(
                               "Cory Skinner",
-                              style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
+                              style: AppTextStyle.bodySmallBold
+                                  .copyWith(fontSize: 14.sp),
                             ),
-                            WidgetSpacer(
-                              width: 5.w,
-                            ),
-                            Container(
-                              height: 3,
-                              width: 3,
-                              decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: AppColors.generalSecondary),
-                            ),
-                            WidgetSpacer(
-                              width: 5.w,
-                            ),
-                            Text(
-                              AppTexts.follow,
-                              style: AppTextStyle.captionRegular.copyWith(
-                                  color: AppColors.generalSecondary, fontSize: 12.sp),
-                            )
+                            if (fromProfile != true)
+                              Row(
+                                children: [
+                                  WidgetSpacer(
+                                    width: 5.w,
+                                  ),
+                                  Container(
+                                    height: 3,
+                                    width: 3,
+                                    decoration: const BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: AppColors.generalSecondary),
+                                  ),
+                                  WidgetSpacer(
+                                    width: 5.w,
+                                  ),
+                                  Text(
+                                    AppTexts.follow,
+                                    style: AppTextStyle.captionRegular.copyWith(
+                                        color: AppColors.secondary500,
+                                        fontSize: 12.sp),
+                                  )
+                                ],
+                              ),
                           ],
                         ),
                         Row(
@@ -80,7 +89,8 @@ class NewsFeedWidget extends StatelessWidget {
                             Text(
                               "23m",
                               style: AppTextStyle.captionRegular.copyWith(
-                                  fontSize: 12.sp, color: AppColors.generalSecondary),
+                                  fontSize: 12.sp,
+                                  color: AppColors.generalSecondary),
                             ),
                             WidgetSpacer(
                               width: 4.w,
@@ -108,7 +118,8 @@ class NewsFeedWidget extends StatelessWidget {
                 ),
                 CommonIconButton(
                   onTap: () {
-                    Util.feedPostActionButtonSheet(context);
+                    Util.feedPostActionButtonSheet(context,
+                        fromProfile: fromProfile);
                   },
                   svg: AppAssets.menu,
                   showBorder: false,

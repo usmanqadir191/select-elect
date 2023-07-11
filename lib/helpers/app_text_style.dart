@@ -16,6 +16,7 @@ class AppTextStyle {
   );
   static const TextStyle bodyNormalRegular = TextStyle(
     fontWeight: FontWeight.w400,
+    height: 1.4,
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
   );

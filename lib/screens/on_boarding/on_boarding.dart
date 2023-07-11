@@ -33,25 +33,38 @@ class OnBoarding extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text(
-                        AppTexts.welcomeTo,
-                        style:
-                            AppTextStyle.headingsH4.copyWith(fontSize: 29.sp),
+                      RichText(
+                        text: TextSpan(
+                            text: "${AppTexts.welcomeTo}\n",
+                            style: AppTextStyle.headingsH4.copyWith(
+                              fontSize: 32.sp,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: AppTexts.select,
+                                style: AppTextStyle.headingsH4.copyWith(
+                                    fontSize: 32.sp, color: AppColors.primary),
+                              ),
+                              TextSpan(
+                                  text: AppTexts.n,
+                                  style: AppTextStyle.headingsH4.copyWith(
+                                      fontSize: 32.sp, color: AppColors.accent),
+                                  children: const [TextSpan()]),
+                              TextSpan(
+                                  text: AppTexts.elect,
+                                  style: AppTextStyle.headingsH4.copyWith(
+                                      fontSize: 32.sp,
+                                      color: AppColors.secondary500),
+                                  children: const [TextSpan()]),
+                            ]),
                       ),
                       WidgetSpacer(
-                        height: 8.h,
-                      ),
-                      ImageDisplayComponent(
-                        imagePath: AppAssets.name,
-                        width: 160.w,
-                      ),
-                      WidgetSpacer(
-                        height: 16.h,
+                        height: 12.h,
                       ),
                       Text(
                         AppTexts.purpose,
                         style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 13.sp, color: AppColors.generalSecondary),
+                            fontSize: 16.sp, color: AppColors.generalSecondary),
                         textAlign: TextAlign.center,
                       ),
                     ],

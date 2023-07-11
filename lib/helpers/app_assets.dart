@@ -79,4 +79,5 @@ class AppAssets {
   static const camera = "${assetsIcon}camera.svg";
   static const send = "${assetsIcon}send.svg";
   static const delete = "${assetsIcon}delete.svg";
+  static const add = "${assetsIcon}add.svg";
 }

@@ -19,7 +19,7 @@ import 'package:select_elect/screens/components/icon_image_component/svg_compone
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class Util {
-  ImagePicker imagePicker = ImagePicker();
+  static ImagePicker imagePicker = ImagePicker();
 
   static String stripHtmlIfNeeded(String? text) {
     return text!.replaceAll(RegExp(r'<[^>]*>|&[^;]+;'), '');
@@ -48,7 +48,7 @@ class Util {
 
   ///image picker from camera and gallery
   ///
-  Future<List<XFile>?> pickImage(
+  static Future<List<XFile>?> pickImage(
       {ImageSource? source, bool? getMultiImages}) async {
     List<XFile>? pickedImages;
     if (source == ImageSource.gallery) {
@@ -504,7 +504,7 @@ class Util {
   }
 
   ///feed post reaction bottom sheet
-  static feedPostActionButtonSheet(BuildContext context) {
+  static feedPostActionButtonSheet(BuildContext context, {bool? fromProfile}) {
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -525,7 +525,29 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AppAssets.warning, AppTexts.reportPost),
+            if (fromProfile == true)
+              Column(
+                children: [
+                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy),
+                  WidgetSpacer(
+                    height: 4.h,
+                  ),
+                  listTileItemWidget(AppAssets.editSvg, AppTexts.editPost),
+                  WidgetSpacer(
+                    height: 4.h,
+                  ),
+                  listTileItemWidget(AppAssets.delete, AppTexts.deletePost),
+                  WidgetSpacer(
+                    height: 4.h,
+                  ),
+                  listTileItemWidget(AppAssets.cross, AppTexts.turnOffComments),
+                  WidgetSpacer(
+                    height: 4.h,
+                  ),
+                ],
+              ),
+            if (fromProfile == false)
+              listTileItemWidget(AppAssets.warning, AppTexts.reportPost),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 32.h,
             )
@@ -630,7 +652,7 @@ class Util {
   static Widget listTileItemWidget(String iconPath, String title,
       {Function()? onTap}) {
     return ListTile(
-      onTap: () {},
+      onTap: onTap,
       dense: true,
       contentPadding: EdgeInsets.zero,
       horizontalTitleGap: 12.w,

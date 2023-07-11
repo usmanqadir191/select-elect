@@ -7,6 +7,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PopUpMenuItemRow extends StatelessWidget {
   final String svg, title;
+
   const PopUpMenuItemRow({super.key, required this.svg, required this.title});
 
   @override

@@ -4,6 +4,8 @@ import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/media_preview_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/screens/authentication/change_password.dart';
 import 'package:select_elect/screens/authentication/forgot_password.dart';
 import 'package:select_elect/screens/authentication/login_screen.dart';
@@ -23,8 +25,11 @@ import 'package:select_elect/screens/home_politician_profile/politician_profile/
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile_states_user.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/splash/splash_screen.dart';
+import 'package:select_elect/screens/user_profile/user_profile.dart';
 
 import 'package:select_elect/utils/keyboard_dismiss.dart';
+
+import '../screens/components/media_preview/image_preview.dart';
 
 const routeSplash = '/Splash';
 const routeOnBoarding = '/onBoarding';
@@ -45,6 +50,8 @@ const routeForgotPassword = '/routeForgotPassword';
 const routeChangePassword = '/ChangePassword';
 const routeEndorse = '/routeEndorse';
 const routeProfileCompare = '/routeProfileCompare';
+const routeImagePreview = '/routeImagePreview';
+const routesUserProfile = '/routesUserProfile';
 
 class Routes {
   static final routes = [
@@ -109,16 +116,19 @@ class Routes {
         page: () => const TKDismiss(BottomNavBar()),
         binding: BindingsBuilder(() {
           Get.lazyPut<DashboardController>(() => DashboardController());
-          Get.lazyPut<HomeController>(() => HomeController());
+          Get.lazyPut<CommentsController>(() => CommentsController());
+          Get.lazyPut<UserController>(() => UserController());
         })),
     GetPage(
       name: routePostInfo,
       page: () => const TKDismiss((PostInfoScreen())),
     ),
     GetPage(
-      name: routeCreatePost,
-      page: () => const TKDismiss((CreatePostScreen())),
-    ),
+        name: routeCreatePost,
+        page: () => const TKDismiss(CreatePostScreen()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
+        })),
     GetPage(
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
@@ -147,6 +157,19 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut<CommentsController>(() => CommentsController());
         })),
+    GetPage(
+        name: routesUserProfile,
+        page: () => const TKDismiss(UserProfile()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<UserController>(() => UserController());
+          Get.lazyPut<HomeController>(() => HomeController());
+          Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
+          Get.lazyPut<CommentsController>(() => CommentsController());
+        })),
+    GetPage(
+      name: routeImagePreview,
+      page: () => const TKDismiss(ImagePreviewScreen()),
+    ),
   ];
 }
 

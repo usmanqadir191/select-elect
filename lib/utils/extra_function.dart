@@ -94,6 +94,15 @@ const List<Tab> homePoliticianProfile = [
   ),
 ];
 
+const List<Tab> userProfileTabs = [
+  Tab(
+    child: Text(AppTexts.timeline),
+  ),
+  Tab(
+    child: Text(AppTexts.media),
+  ),
+];
+
 const List<Tab> homePoliticianStatsTab = [
   Tab(
     child: Text(AppTexts.follower),

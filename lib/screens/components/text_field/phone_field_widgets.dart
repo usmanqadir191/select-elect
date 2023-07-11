@@ -22,7 +22,8 @@ class PhoneFieldWidgets {
                 color: AppColors.generalTertiary,
                 width: 1,
               ),
-              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
             ),
       border: disableBorder == true
           ? null
@@ -31,12 +32,14 @@ class PhoneFieldWidgets {
                 color: AppColors.generalTertiary,
                 width: 1,
               ),
-              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
             ),
       errorBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
-              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
               borderSide: const BorderSide(
                 color: AppColors.secondary,
                 width: 1,
@@ -45,7 +48,8 @@ class PhoneFieldWidgets {
       focusedBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
-              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
               borderSide: const BorderSide(
                 color: AppColors.primary,
                 width: 1,
@@ -86,14 +90,18 @@ class PhoneFieldWidgets {
   ///
   static PickerDialogStyle phoneFieldPickerDialogStyle() {
     return PickerDialogStyle(
-        backgroundColor: AppColors.background,
-        searchFieldInputDecoration: InputDecoration(
-            hintText: AppTexts.searchByCountryName,
-            prefixIcon: SvgDisplayComponent(
-              iconPath: AppAssets.search,
-              height: 20.02.h,
-              width: 20.02.w,
-            )));
+      backgroundColor: AppColors.background,
+      searchFieldInputDecoration: InputDecoration(
+          hintText: AppTexts.searchByCountryName,
+          prefixIcon: SvgDisplayComponent(
+            iconPath: AppAssets.search,
+            height: 20.02.h,
+            width: 20.02.w,
+          ),
+          focusColor: AppColors.primary,
+          focusedBorder: const UnderlineInputBorder(
+              borderSide: BorderSide(color: AppColors.primary))),
+    );
   }
 
   ///phone field picker dialog box decoration

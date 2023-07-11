@@ -2,6 +2,9 @@ class AppTexts {
   ///splash and on boarding app texts
   ///
   static const String welcomeTo = "Welcome to";
+  static const String select = "Select";
+  static const String n = "n";
+  static const String elect = "Elect";
   static const String purpose =
       "Where voters can find  authentic candidates’ data\nsourced from local, state and national authorities";
   static const String continueWithPhone = "Signup with Phone Number";
@@ -128,4 +131,14 @@ class AppTexts {
   static const String replyingTo = "Replying to";
   static const String cancel = "Cancel";
   static const String reportComment = "Report comment";
+  static const String upload = "Upload";
+  static const String following = "Followings";
+  static const String endorsed = "Endorsed";
+  static const String volunteered = "Volunteered";
+  static const String editProfile = "Edit Profile";
+  static const String myProfile = "My Profile";
+  static const String editPrivacy = "Edit privacy";
+  static const String editPost = "Edit post";
+  static const String deletePost = "Delete post";
+  static const String turnOffComments = "Turn off comments";
 }

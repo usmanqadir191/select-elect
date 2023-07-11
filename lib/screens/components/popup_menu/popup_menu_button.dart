@@ -10,7 +10,9 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class CommonPopUpMenuButton extends StatelessWidget {
-  const CommonPopUpMenuButton({super.key});
+  final List<dynamic>? items;
+
+  const CommonPopUpMenuButton({super.key, this.items});
 
   @override
   Widget build(BuildContext context) {
@@ -18,33 +20,43 @@ class CommonPopUpMenuButton extends StatelessWidget {
         color: Colors.black,
         padding: EdgeInsets.zero,
         icon: SvgPicture.asset(AppAssets.menu),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
-        itemBuilder: (context) {
-          return [
-            PopupMenuItem<int>(
-                value: 0,
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: const PopUpMenuItemRow(
-                  svg: AppAssets.shareWhiteSvg,
-                  title: "Share",
-                )),
-            PopupMenuItem<int>(
-                value: 1,
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: const PopUpMenuItemRow(
-                  svg: AppAssets.copyLinkWhite,
-                  title: "Copy Link",
-                )),
-            PopupMenuItem<int>(
-                value: 2,
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: const PopUpMenuItemRow(
-                  svg: AppAssets.reportWhiteSvg,
-                  title: "Report",
-                )),
-          ];
-        },
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(kBorderRadius8)),
+        itemBuilder: items != null
+            ? (context) => List.generate(
+                items!.length,
+                (index) => PopupMenuItem<int>(
+                    value: index,
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: PopUpMenuItemRow(
+                      svg: items![index][1],
+                      title: items![index][0],
+                    ))).toList()
+            : (context) {
+                return [
+                  PopupMenuItem<int>(
+                      value: 0,
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const PopUpMenuItemRow(
+                        svg: AppAssets.shareWhiteSvg,
+                        title: "Share",
+                      )),
+                  PopupMenuItem<int>(
+                      value: 1,
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const PopUpMenuItemRow(
+                        svg: AppAssets.copyLinkWhite,
+                        title: "Copy Link",
+                      )),
+                  PopupMenuItem<int>(
+                      value: 2,
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const PopUpMenuItemRow(
+                        svg: AppAssets.reportWhiteSvg,
+                        title: "Report",
+                      )),
+                ];
+              },
         onSelected: (value) async {
           if (value == 0) {
             await shareIndent("Joseph R.Biden", "text");

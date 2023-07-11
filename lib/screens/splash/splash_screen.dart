@@ -5,6 +5,8 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/configs/size_config.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -16,7 +18,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with TickerProviderStateMixin {
   AnimationController? _controller;
   Animation<double>? _animation;
 
@@ -67,9 +70,23 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
               WidgetSpacer(
                 width: 12.w,
               ),
-              ImageDisplayComponent(
-                imagePath: AppAssets.name,
-                width: 250.w,
+              RichText(
+                text: TextSpan(
+                    text: AppTexts.select,
+                    style: AppTextStyle.headingsH4
+                        .copyWith(fontSize: 32.sp, color: AppColors.primary),
+                    children: [
+                      TextSpan(
+                          text: AppTexts.n,
+                          style: AppTextStyle.headingsH4.copyWith(
+                              fontSize: 32.sp, color: AppColors.accent),
+                          children: const [TextSpan()]),
+                      TextSpan(
+                          text: AppTexts.elect,
+                          style: AppTextStyle.headingsH4.copyWith(
+                              fontSize: 32.sp, color: AppColors.secondary500),
+                          children: const [TextSpan()]),
+                    ]),
               ),
             ],
           ),

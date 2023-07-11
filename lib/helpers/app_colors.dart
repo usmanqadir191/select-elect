@@ -21,4 +21,5 @@ class AppColors {
   static const Color generalPlaceHolder = Color(0xffA4B4BC);
   static const Color statesError500 = Color(0xffED1C1C);
   static const Color statesError100 = Color(0xffFDECEC);
+  static const Color accent = Color(0xffD5D5D5);
 }

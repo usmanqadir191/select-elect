@@ -46,8 +46,11 @@ class CommentWidget extends StatelessWidget {
           );
         },
         contentRoot: (context, data) {
-          return CommentContent(
-              id: DateTime.now().microsecondsSinceEpoch.toString());
+          return Padding(
+            padding: EdgeInsets.only(bottom: 8.0.h),
+            child: CommentContent(
+                id: DateTime.now().microsecondsSinceEpoch.toString()),
+          );
         });
   }
 }
@@ -61,6 +64,7 @@ class CommentContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<CommentsController>(builder: (commentsCon) {
       return Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
