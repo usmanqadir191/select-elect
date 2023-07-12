@@ -1,9 +1,9 @@
 import 'package:clipboard/clipboard.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_row.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -65,7 +65,9 @@ class CommonPopUpMenuButton extends StatelessWidget {
               Util.showToast("Copied");
             });
           } else if (value == 2) {
-            print("Logout menu is selected.");
+            if (kDebugMode) {
+              print("Logout menu is selected.");
+            }
           }
         });
   }

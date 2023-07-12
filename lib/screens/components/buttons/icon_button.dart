@@ -16,6 +16,7 @@ class CommonIconButton extends StatelessWidget {
   final double? width;
   final double? iconSize;
   final BoxShape? boxShape;
+  final bool? isCenterAligned;
 
   const CommonIconButton(
       {super.key,
@@ -29,32 +30,44 @@ class CommonIconButton extends StatelessWidget {
       this.boxShape,
       this.height,
       this.width,
-      this.iconSize});
+      this.iconSize,
+      this.isCenterAligned});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-          height: height ?? 40.h,
-          width: width ?? 40.w,
-          //padding: EdgeInsets.only(top: 12.h, bottom: 11.h, left: 10.w, right: 10.w),
-          decoration: BoxDecoration(
-              color: fillColor,
-              border: showBorder!
-                  ? Border.all(color: AppColors.generalTertiary)
-                  : null,
-              shape: boxShape ?? BoxShape.rectangle,
-              borderRadius: boxShape == BoxShape.circle
-                  ? null
-                  : BorderRadius.circular(borderRadius ?? kBorderRadius8)),
-          child: SvgPicture.asset(
-            svg,
-            height: iconSize ?? 20.h,
-            width: iconSize ?? 20.w,
-            fit: BoxFit.scaleDown,
-            color: iconColor,
-          )),
+        height: height ?? 40.h,
+        width: width ?? 40.w,
+        //padding: EdgeInsets.only(top: 12.h, bottom: 11.h, left: 10.w, right: 10.w),
+        decoration: BoxDecoration(
+            color: fillColor,
+            border: showBorder!
+                ? Border.all(color: AppColors.generalTertiary)
+                : null,
+            shape: boxShape ?? BoxShape.rectangle,
+            borderRadius: boxShape == BoxShape.circle
+                ? null
+                : BorderRadius.circular(borderRadius ?? kBorderRadius8)),
+        child: isCenterAligned == true
+            ? Center(
+                child: SvgPicture.asset(
+                  svg,
+                  height: iconSize ?? 20.h,
+                  width: iconSize ?? 20.w,
+                  fit: BoxFit.scaleDown,
+                  color: iconColor,
+                ),
+              )
+            : SvgPicture.asset(
+                svg,
+                height: iconSize ?? 20.h,
+                width: iconSize ?? 20.w,
+                fit: BoxFit.scaleDown,
+                color: iconColor,
+              ),
+      ),
     );
   }
 }

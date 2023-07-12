@@ -8,6 +8,8 @@ class GeneralExpandableText extends StatelessWidget {
   final String? text;
   final double max;
   final bool? isExpanded;
+  final Color? expandableTextColor;
+  final Color? actionTextColor;
   final Function()? onTap;
   final String? expandTextName;
   final String? collapseTextName;
@@ -19,7 +21,9 @@ class GeneralExpandableText extends StatelessWidget {
       this.expandTextName,
       this.collapseTextName,
       this.isExpanded,
-      this.onTap});
+      this.onTap,
+      this.expandableTextColor,
+      this.actionTextColor});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +36,7 @@ class GeneralExpandableText extends StatelessWidget {
                 text: TextSpan(
                     text: text,
                     style: AppTextStyle.bodySmallRegular.copyWith(
-                      color: AppColors.generalPrimary,
+                      color: expandableTextColor ?? AppColors.generalPrimary,
                       fontSize: 14.sp,
                     ),
                     children: [
@@ -40,7 +44,7 @@ class GeneralExpandableText extends StatelessWidget {
                         recognizer: TapGestureRecognizer()..onTap = onTap,
                         text: collapseTextName ?? " See less",
                         style: AppTextStyle.bodySmallBold.copyWith(
-                          color: AppColors.secondary500,
+                          color: actionTextColor ?? AppColors.secondary500,
                           fontSize: 14.sp,
                         ),
                       ),
@@ -56,7 +60,7 @@ class GeneralExpandableText extends StatelessWidget {
                   text:
                       "${text!.substring(0, int.parse("${(text!.length * max).toInt()}"))}  ",
                   style: AppTextStyle.bodySmallRegular.copyWith(
-                    color: AppColors.generalPrimary,
+                    color: expandableTextColor ?? AppColors.generalPrimary,
                     fontSize: 14.sp,
                   ),
                   children: [
@@ -64,7 +68,8 @@ class GeneralExpandableText extends StatelessWidget {
                       recognizer: TapGestureRecognizer()..onTap = onTap,
                       text: expandTextName ?? "See more",
                       style: AppTextStyle.bodySmallBold.copyWith(
-                          color: AppColors.secondary500, fontSize: 14.sp),
+                          color: actionTextColor ?? AppColors.secondary500,
+                          fontSize: 14.sp),
                     ),
                   ]),
             ),

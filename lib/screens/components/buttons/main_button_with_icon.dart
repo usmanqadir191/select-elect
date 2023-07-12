@@ -5,6 +5,7 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class MainButtonWithIcon extends StatelessWidget {
   final String title;
@@ -21,6 +22,8 @@ class MainButtonWithIcon extends StatelessWidget {
   final Color? borderColor;
   final Color? iconColor;
   final Function()? onTap;
+  final double? iconHeight;
+  final double? iconWidth;
   final MainAxisAlignment? mainAxisAlignment;
 
   const MainButtonWithIcon(
@@ -39,7 +42,9 @@ class MainButtonWithIcon extends StatelessWidget {
       this.iconColor,
       this.onTap,
       this.isActive,
-      this.mainAxisAlignment})
+      this.mainAxisAlignment,
+      this.iconHeight,
+      this.iconWidth})
       : super(key: key);
 
   @override
@@ -69,22 +74,34 @@ class MainButtonWithIcon extends StatelessWidget {
                     (isOutlined == true
                         ? AppColors.generalPrimary
                         : AppColors.white),
+                height: iconHeight,
+                width: iconWidth,
               )
             else
               const SizedBox(),
+            if (isBefore ?? false)
+              WidgetSpacer(
+                width: 8.w,
+              ),
             Text(
               title,
               style: titleStyle ??
                   AppTextStyle.bodyNormalBold
                       .copyWith(color: textColor ?? AppColors.generalPrimary),
             ),
-            if (!(isBefore ?? false))
+            if (isBefore == false)
+              WidgetSpacer(
+                width: 8.w,
+              ),
+            if (isBefore == false)
               SvgDisplayComponent(
                 iconPath: iconPath,
                 color: iconColor ??
                     (isOutlined == true
                         ? AppColors.generalPrimary
                         : AppColors.white),
+                height: iconHeight,
+                width: iconWidth,
               )
             else
               const SizedBox(),

@@ -505,7 +505,8 @@ class Util {
   }
 
   ///feed post reaction bottom sheet
-  static feedPostActionButtonSheet(BuildContext context, {bool? fromProfile}) {
+  static feedPostActionButtonSheet(BuildContext context,
+      {bool? fromProfile = false}) {
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -591,6 +592,7 @@ class Util {
               height: 4.h,
             ),
             listTileItemWidget(AppAssets.createPost, AppTexts.post, onTap: () {
+              Get.back();
               Get.toNamed(routeCreatePost);
             }),
             WidgetSpacer(

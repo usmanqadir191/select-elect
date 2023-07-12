@@ -67,6 +67,7 @@ class AppAssets {
   static const candidate1 = "${assetsImage}candidate1.jpeg";
   static const coverImage = "${assetsImage}cover.jpg";
   static const postImage = "${assetsImage}post_image.png";
+  static const postImage1 = "${assetsImage}post_image1.jpg";
 
   ///news feed icons
   static const like = "${assetsIcon}like.svg";
@@ -82,4 +83,7 @@ class AppAssets {
   static const send = "${assetsIcon}send.svg";
   static const delete = "${assetsIcon}delete.svg";
   static const add = "${assetsIcon}add.svg";
+  static const check = "${assetsIcon}check.svg";
+  static const share1 = "${assetsIcon}share1.svg";
+  static const play = "${assetsIcon}play.svg";
 }

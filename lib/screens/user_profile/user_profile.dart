@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/buttons/app_barr_action_button.d
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
+import 'package:select_elect/screens/user_profile/components/user_profile_image.dart';
 import 'package:select_elect/screens/user_profile/components/user_states.dart';
 import 'package:select_elect/screens/user_profile/components/user_timeline.dart';
 import 'dart:math' as math;
@@ -43,7 +44,7 @@ class UserProfile extends StatelessWidget {
             ),
             const CommonPopUpMenuButton(
               items: [
-                [AppTexts.shares, AppAssets.share],
+                [AppTexts.shares, AppAssets.share1],
                 [AppTexts.copyText, AppAssets.copy]
               ],
             ),
@@ -60,10 +61,9 @@ class UserProfile extends StatelessWidget {
             headerSliverBuilder: (context, innerBoxIsScrolled) {
               return [
                 const SliverToBoxAdapter(
-                  child: PoliticianProfileImage(
+                  child: UserProfileImage(
                     coverImage: AppAssets.coverImage,
                     profile: AppAssets.candidate,
-                    fromUserProfile: true,
                   ),
                 ),
                 SliverToBoxAdapter(

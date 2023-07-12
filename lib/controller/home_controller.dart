@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/model/local/user_model.dart';
@@ -48,11 +49,13 @@ class HomeController extends GetxController {
     super.onInit();
     scrollController = ScrollController();
     scrollController!.addListener(() {
-      if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
+      if (scrollController!.position.userScrollDirection ==
+          ScrollDirection.forward) {
         isProfileScroll.value = false;
         update();
       }
-      if (scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
+      if (scrollController!.position.userScrollDirection ==
+          ScrollDirection.reverse) {
         isProfileScroll.value = true;
         update();
       }
@@ -119,6 +122,12 @@ class HomeController extends GetxController {
   ///
   updateUserLocaleModel(UserModel userModel) {
     userLocaleModel.value = userModel;
+    update();
+  }
+
+  addedSelectedImagesToPostModel(List<XFile> files) {
+    createPostModel.value.postMedia ??= [];
+    createPostModel.value.postMedia!.addAll(files);
     update();
   }
 

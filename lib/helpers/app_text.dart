@@ -142,4 +142,5 @@ class AppTexts {
   static const String deletePost = "Delete post";
   static const String turnOffComments = "Turn off comments";
   static const String myInfo = "My Info";
+  static const String iAm18Years = "I am at least 18 years old";
 }

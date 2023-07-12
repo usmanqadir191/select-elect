@@ -3,9 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/auth_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
@@ -114,6 +117,32 @@ class EmailSignUpWidget extends StatelessWidget {
                 filled: false),
             WidgetSpacer(
               height: 16.h,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                CommonIconButton(
+                  onTap: () {},
+                  svg: AppAssets.check,
+                  showBorder: false,
+                  fillColor: AppColors.primary,
+                  boxShape: BoxShape.circle,
+                  height: 24.h,
+                  width: 24.w,
+                  iconSize: 12,
+                ),
+                WidgetSpacer(
+                  width: 8.w,
+                ),
+                Text(
+                  AppTexts.iAm18Years,
+                  style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                ),
+              ],
+            ),
+            WidgetSpacer(
+              height: 24.h,
             ),
             MainButton(
               isActive: authenticationController.isEmailSignUpButtonActive(),

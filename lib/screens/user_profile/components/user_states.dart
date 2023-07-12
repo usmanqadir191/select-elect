@@ -128,7 +128,7 @@ class UserStates extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             child: MainButtonWithIcon(
               onTap: () {
                 ///TODO fo edit profile button of profile page
@@ -138,21 +138,37 @@ class UserStates extends StatelessWidget {
               isOutlined: true,
               isActive: true,
               isBefore: true,
+              iconHeight: 15.94.h,
+              iconWidth: 15.94.w,
               mainAxisAlignment: MainAxisAlignment.center,
             ),
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: GetBuilder<UserController>(builder: (userController) {
-              return GeneralExpandableText(
-                onTap: () {
-                  userController.updateUserAboutSeeMore();
-                },
-                max: 0.5,
-                isExpanded: userController.isSeeMoreAbout.value,
-                text:
-                    "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president"
-                    " from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009 Joseph Robinette Biden Jr. (/ˈbaɪdən/ (listen) BY-dən; born November 20, 1942) is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009.",
+              return Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppTexts.about,
+                        style: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp),
+                      )
+                    ],
+                  ),
+                  GeneralExpandableText(
+                    onTap: () {
+                      userController.updateUserAboutSeeMore();
+                    },
+                    max: 0.205,
+                    isExpanded: userController.isSeeMoreAbout.value,
+                    text:
+                        "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president"
+                        " from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009 Joseph Robinette Biden Jr. (/ˈbaɪdən/ (listen) BY-dən; born November 20, 1942) is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009.",
+                  ),
+                ],
               );
             }),
           )

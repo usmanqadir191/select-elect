@@ -79,7 +79,9 @@ class HomeNewsFeed extends StatelessWidget {
                       itemBuilder: (context, index) {
                         return Padding(
                           padding: EdgeInsets.symmetric(vertical: 4.h),
-                          child: const NewsFeedWidget(),
+                          child: const NewsFeedWidget(
+                            fromProfile: false,
+                          ),
                         );
                       }),
                 ],

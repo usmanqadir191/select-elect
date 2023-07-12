@@ -15,8 +15,6 @@ class ImagePreviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
-      print(mediaPreviewCon.file);
-      print("mediaPreviewCon.file!.value.path");
       return Scaffold(
         appBar: customAppBar(
             showBackButton: true,

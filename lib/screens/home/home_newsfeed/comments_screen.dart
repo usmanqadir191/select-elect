@@ -124,7 +124,7 @@ class CommentsScreen extends StatelessWidget {
                           height: 8.h,
                         ),
                       Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Expanded(
                             child: CommonTextFieldNewWithLabel(
@@ -135,6 +135,11 @@ class CommentsScreen extends StatelessWidget {
                               },
                               maxLines: 4,
                               minLines: 1,
+                              autoFocused: commentsCon
+                                          .commentLocaleModel.value.isReply ==
+                                      true
+                                  ? true
+                                  : false,
                               hintText: "${AppTexts.commentAs} Cory Skinner",
                               contentPadding: EdgeInsets.symmetric(
                                   vertical: 8.5.h, horizontal: 16.w),
@@ -152,7 +157,7 @@ class CommentsScreen extends StatelessWidget {
                           CommonIconButton(
                             svg: AppAssets.send,
                             onTap: () {},
-                            height: 44.h,
+                            height: 42.h,
                             width: 40.w,
                             showBorder: false,
                             fillColor: (commentsCon.commentLocaleModel.value

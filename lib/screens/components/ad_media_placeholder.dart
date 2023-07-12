@@ -23,7 +23,7 @@ class AddMediaPlaceholder extends StatelessWidget {
       this.width,
       this.iconPath,
       this.title,
-      this.isAddMore,
+      this.isAddMore = false,
       this.onPressed})
       : super(key: key);
 
@@ -32,22 +32,21 @@ class AddMediaPlaceholder extends StatelessWidget {
     return SizedBox(
       height: height ?? 160.h,
       width: width ?? 358.w,
-      child: DottedBorder(
-          borderType: BorderType.RRect,
-          radius: Radius.circular(kBorderRadius8),
-          dashPattern: const [14, 10],
-          padding: EdgeInsets.all(16.h),
-          color: AppColors.generalTertiary,
-          child: Center(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                InkWell(
-                  onTap: onPressed,
-                  hoverColor: AppColors.generalSecondary,
-                  child: Container(
-                    padding: EdgeInsets.all(26.h),
+      child: InkWell(
+        onTap: onPressed,
+        child: DottedBorder(
+            borderType: BorderType.RRect,
+            radius: Radius.circular(kBorderRadius8),
+            dashPattern: const [14, 10],
+            padding: EdgeInsets.all(16.h),
+            color: AppColors.generalTertiary,
+            child: Center(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(20.h),
                     decoration: const BoxDecoration(
                         shape: BoxShape.circle, color: AppColors.primary100),
                     child: SvgDisplayComponent(
@@ -56,23 +55,25 @@ class AddMediaPlaceholder extends StatelessWidget {
                       width: 24.h,
                     ),
                   ),
-                ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                if (title != null)
-                  Text(
-                    isAddMore == true ? AppTexts.upload : title!,
-                    style: isAddMore == true
-                        ? AppTextStyle.captionBold.copyWith(
-                            fontSize: 12.sp, color: AppColors.generalSecondary)
-                        : AppTextStyle.captionRegular.copyWith(
-                            fontSize: 12.sp, color: AppColors.generalSecondary),
-                    textAlign: TextAlign.center,
-                  )
-              ],
-            ),
-          )),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  if (title != null)
+                    Text(
+                      isAddMore == true ? AppTexts.upload : title!,
+                      style: isAddMore == true
+                          ? AppTextStyle.captionBold.copyWith(
+                              fontSize: 12.sp,
+                              color: AppColors.generalSecondary)
+                          : AppTextStyle.captionRegular.copyWith(
+                              fontSize: 12.sp,
+                              color: AppColors.generalSecondary),
+                      textAlign: TextAlign.center,
+                    )
+                ],
+              ),
+            )),
+      ),
     );
   }
 }

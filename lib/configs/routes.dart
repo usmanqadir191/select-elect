@@ -25,11 +25,11 @@ import 'package:select_elect/screens/home_politician_profile/politician_profile/
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile_states_user.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/splash/splash_screen.dart';
+import 'package:select_elect/screens/user_profile/components/image_post_preview.dart';
 import 'package:select_elect/screens/user_profile/components/my_info.dart';
+import 'package:select_elect/screens/user_profile/components/video_post_preview.dart';
 import 'package:select_elect/screens/user_profile/user_profile.dart';
-
 import 'package:select_elect/utils/keyboard_dismiss.dart';
-
 import '../screens/components/media_preview/image_preview.dart';
 
 const routeSplash = '/Splash';
@@ -54,6 +54,8 @@ const routeProfileCompare = '/routeProfileCompare';
 const routeImagePreview = '/routeImagePreview';
 const routesUserProfile = '/routesUserProfile';
 const routeMyInfo = '/routeMyInfo';
+const routeImagePostPreview = '/routeImagePostPreview';
+const routeVideoPostPreview = '/routeVideoPostPreview';
 
 class Routes {
   static final routes = [
@@ -120,6 +122,7 @@ class Routes {
           Get.lazyPut<DashboardController>(() => DashboardController());
           Get.lazyPut<CommentsController>(() => CommentsController());
           Get.lazyPut<UserController>(() => UserController());
+          Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
         })),
     GetPage(
       name: routePostInfo,
@@ -130,6 +133,7 @@ class Routes {
         page: () => const TKDismiss(CreatePostScreen()),
         binding: BindingsBuilder(() {
           Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
+          Get.lazyPut<HomeController>(() => HomeController());
         })),
     GetPage(
         name: routeForgotPassword,
@@ -176,10 +180,21 @@ class Routes {
       name: routeMyInfo,
       page: () => const TKDismiss(MyInfoScreen()),
     ),
+    GetPage(
+        name: routeImagePostPreview,
+        page: () => const TKDismiss(ImagePostPreviewScreen()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
+        })),
+    GetPage(
+      name: routeVideoPostPreview,
+      page: () => const TKDismiss(VideoPostPreviewScreen()),
+    ),
   ];
 }
 
-// Tap Keyboard dismiss
+/// Tap Keyboard dismiss
+///
 class TKDismiss extends StatelessWidget {
   const TKDismiss(this.child, {Key? key}) : super(key: key);
   final Widget child;

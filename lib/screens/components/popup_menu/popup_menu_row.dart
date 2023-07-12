@@ -17,6 +17,8 @@ class PopUpMenuItemRow extends StatelessWidget {
         SvgPicture.asset(
           svg,
           color: AppColors.white,
+          height: 24.h,
+          width: 24.w,
         ),
         WidgetSpacer(
           width: 16.w,

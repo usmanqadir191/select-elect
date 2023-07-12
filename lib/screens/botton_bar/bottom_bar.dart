@@ -115,9 +115,11 @@ class _BottomNavBarState extends State<BottomNavBar> {
                         Util.createPostCampaignOrPageBottomSheet(context);
                       },
                       svg: AppAssets.add,
-                      height: 60.h,
-                      width: 60.h,
+                      height: 56.h,
+                      width: 56.w,
                       showBorder: false,
+                      iconSize: 20.h,
+                      isCenterAligned: true,
                       boxShape: BoxShape.circle,
                       fillColor: AppColors.primary,
                       iconColor: AppColors.white,
