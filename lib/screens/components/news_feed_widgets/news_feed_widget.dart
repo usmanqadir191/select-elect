@@ -53,8 +53,7 @@ class NewsFeedWidget extends StatelessWidget {
                           children: [
                             Text(
                               "Cory Skinner",
-                              style: AppTextStyle.bodySmallBold
-                                  .copyWith(fontSize: 14.sp),
+                              style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
                             ),
                             if (fromProfile != true)
                               Row(
@@ -74,9 +73,8 @@ class NewsFeedWidget extends StatelessWidget {
                                   ),
                                   Text(
                                     AppTexts.follow,
-                                    style: AppTextStyle.captionRegular.copyWith(
-                                        color: AppColors.secondary500,
-                                        fontSize: 12.sp),
+                                    style: AppTextStyle.bodySmallBold.copyWith(
+                                        color: AppColors.secondary500, fontSize: 14.sp),
                                   )
                                 ],
                               ),
@@ -89,8 +87,7 @@ class NewsFeedWidget extends StatelessWidget {
                             Text(
                               "23m",
                               style: AppTextStyle.captionRegular.copyWith(
-                                  fontSize: 12.sp,
-                                  color: AppColors.generalSecondary),
+                                  fontSize: 12.sp, color: AppColors.generalSecondary),
                             ),
                             WidgetSpacer(
                               width: 4.w,
@@ -118,8 +115,7 @@ class NewsFeedWidget extends StatelessWidget {
                 ),
                 CommonIconButton(
                   onTap: () {
-                    Util.feedPostActionButtonSheet(context,
-                        fromProfile: fromProfile);
+                    Util.feedPostActionButtonSheet(context, fromProfile: fromProfile);
                   },
                   svg: AppAssets.menu,
                   showBorder: false,
