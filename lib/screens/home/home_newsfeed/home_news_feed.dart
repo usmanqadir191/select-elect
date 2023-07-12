@@ -36,8 +36,7 @@ class HomeNewsFeed extends StatelessWidget {
                   Container(
                     color: AppColors.background,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 12.h),
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
@@ -79,7 +78,9 @@ class HomeNewsFeed extends StatelessWidget {
                       itemBuilder: (context, index) {
                         return Padding(
                           padding: EdgeInsets.symmetric(vertical: 4.h),
-                          child: const NewsFeedWidget(),
+                          child: const NewsFeedWidget(
+                            fromProfile: false,
+                          ),
                         );
                       }),
                 ],

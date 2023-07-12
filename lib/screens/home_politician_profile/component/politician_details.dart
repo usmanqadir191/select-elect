@@ -118,107 +118,151 @@ class PoliticianDetails extends StatelessWidget {
             svgImg: homeController.isSocialOpen.isTrue
                 ? AppAssets.angleUp
                 : AppAssets.angleDown,
-            expandData: Container(
-                margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-                child: const SocialMediaAccordion()),
+            expandData: homeController.isSocialOpen.isTrue
+                ? Container(
+                    margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    child: const SocialMediaAccordion())
+                : SizedBox(),
           ),
           CommonExpandable(
-              onExpand: () {
-                homeController.isSocialOpen.value = homeController.isSocialOpen.value;
-                homeController.update();
-              },
-              heading: "Position on Issues",
-              svgImg: homeController.isSocialOpen.isTrue
-                  ? AppAssets.angleUp
-                  : AppAssets.angleDown,
-              expandData: HeadingTextAccordion()),
-          ListView.builder(
-            itemCount: accordionHeading.length,
-            shrinkWrap: true,
-            physics: ClampingScrollPhysics(),
-            itemBuilder: (context, index) {
-              return CommonExpandable(
-                onExpand: () {
-                  homeController.isSocialOpen.value = homeController.isSocialOpen.value;
-                  homeController.update();
-                },
-                heading: accordionHeading[index],
-                svgImg: homeController.isSocialOpen.isTrue
-                    ? AppAssets.angleUp
-                    : AppAssets.angleDown,
-                expandData: accordionHeading[index] == "Education"
-                    ? Container(
-                        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-                        child: const EducationAccordion())
-                    : accordionHeading[index] == "Professional Experience" ||
-                            accordionHeading[index] == "Political Experience" ||
-                            accordionHeading[index] == "Volunteer Work"
-                        ? Container(
-                            margin:
-                                EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                ExperienceAccordion(),
-                                WidgetSpacer(
-                                  height: 12.h,
-                                ),
-                                CommonDivider(),
-                                WidgetSpacer(
-                                  height: 12.h,
-                                ),
-                                ExperienceAccordion(),
-                              ],
-                            ))
-                        : SizedBox(),
-              );
+            onExpand: () {
+              homeController.isPositionOPen.value = !homeController.isPositionOPen.value;
+              homeController.update();
             },
+            heading: "Position on Issues",
+            svgImg: homeController.isPositionOPen.isTrue
+                ? AppAssets.angleUp
+                : AppAssets.angleDown,
+            expandData: homeController.isPositionOPen.isTrue
+                ? ListView.builder(
+                    itemCount: accordionHeading.length,
+                    shrinkWrap: true,
+                    physics: ClampingScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return CommonExpandable(
+                        isBgRequired: false,
+                        onExpand: () {
+                          homeController.isSocialOpen.value =
+                              homeController.isSocialOpen.value;
+                          homeController.update();
+                        },
+                        heading: accordionHeading[index],
+                        svgImg: homeController.isSocialOpen.isTrue
+                            ? AppAssets.angleUp
+                            : AppAssets.angleDown,
+                        expandData: accordionHeading[index] == "Education"
+                            ? Container(
+                                margin: EdgeInsets.symmetric(
+                                    horizontal: 16.w, vertical: 16.h),
+                                child: const EducationAccordion())
+                            : SizedBox(),
+                      );
+                    },
+                  )
+                : SizedBox(),
           ),
-          // CommonExpandable(
-          //   onExpand: () {
-          //     homeController.isSocialOpen.value = !homeController.isSocialOpen.value;
-          //     homeController.update();
-          //   },
-          //   heading: "Education",
-          //   svgImg: homeController.isSocialOpen.isTrue
-          //       ? AppAssets.angleUp
-          //       : AppAssets.angleDown,
-          //   expandData: Container(
-          //       margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-          //       child: const EducationAccordion()),
-          // ),
-          // ListView.builder(
-          //   itemCount: accordionHeading1.length,
-          //   shrinkWrap: true,
-          //   itemBuilder: (context, index) {
-          //     return CommonExpandable(
-          //       onExpand: () {
-          //         homeController.isSocialOpen.value = !homeController.isSocialOpen.value;
-          //         homeController.update();
-          //       },
-          //       heading: accordionHeading1[index],
-          //       svgImg: homeController.isSocialOpen.isTrue
-          //           ? AppAssets.angleUp
-          //           : AppAssets.angleDown,
-          //       expandData: Container(
-          //           margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-          //           child: Column(
-          //             crossAxisAlignment: CrossAxisAlignment.start,
-          //             children: [
-          //               ExperienceAccordion(),
-          //               WidgetSpacer(
-          //                 height: 12.h,
-          //               ),
-          //               CommonDivider(),
-          //               WidgetSpacer(
-          //                 height: 12.h,
-          //               ),
-          //               ExperienceAccordion(),
-          //             ],
-          //           )),
-          //     );
-          //   },
-          // ),
+          CommonExpandable(
+            onExpand: () {
+              homeController.isSocialOpen.value = !homeController.isSocialOpen.value;
+              homeController.update();
+            },
+            heading: "Education",
+            svgImg: homeController.isSocialOpen.isTrue
+                ? AppAssets.angleUp
+                : AppAssets.angleDown,
+            expandData: homeController.isSocialOpen.value
+                ? Container(
+                    margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    child: const EducationAccordion())
+                : SizedBox(),
+          ),
+          CommonExpandable(
+            onExpand: () {
+              homeController.isPersonalExOpen.value =
+                  !homeController.isPersonalExOpen.value;
+              homeController.update();
+            },
+            heading: "Personal Experience",
+            svgImg: homeController.isPersonalExOpen.isTrue
+                ? AppAssets.angleUp
+                : AppAssets.angleDown,
+            expandData: homeController.isPersonalExOpen.isTrue
+                ? Container(
+                    margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ExperienceAccordion(),
+                        WidgetSpacer(
+                          height: 12.h,
+                        ),
+                        CommonDivider(),
+                        WidgetSpacer(
+                          height: 12.h,
+                        ),
+                        ExperienceAccordion(),
+                      ],
+                    ))
+                : SizedBox(),
+          ),
+          CommonExpandable(
+            onExpand: () {
+              homeController.isPoliticalExOpen.value =
+                  !homeController.isPoliticalExOpen.value;
+              homeController.update();
+            },
+            heading: "Political Experience",
+            svgImg: homeController.isPoliticalExOpen.isTrue
+                ? AppAssets.angleUp
+                : AppAssets.angleDown,
+            expandData: homeController.isPoliticalExOpen.isTrue
+                ? Container(
+                    margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ExperienceAccordion(),
+                        WidgetSpacer(
+                          height: 12.h,
+                        ),
+                        CommonDivider(),
+                        WidgetSpacer(
+                          height: 12.h,
+                        ),
+                        ExperienceAccordion(),
+                      ],
+                    ))
+                : SizedBox(),
+          ),
+          CommonExpandable(
+            onExpand: () {
+              homeController.isVolunteerOpen.value =
+                  !homeController.isVolunteerOpen.value;
+              homeController.update();
+            },
+            heading: "Volunteer Work",
+            svgImg: homeController.isVolunteerOpen.isTrue
+                ? AppAssets.angleUp
+                : AppAssets.angleDown,
+            expandData: homeController.isVolunteerOpen.isTrue
+                ? Container(
+                    margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ExperienceAccordion(),
+                        WidgetSpacer(
+                          height: 12.h,
+                        ),
+                        CommonDivider(),
+                        WidgetSpacer(
+                          height: 12.h,
+                        ),
+                        ExperienceAccordion(),
+                      ],
+                    ))
+                : SizedBox(),
+          ),
           WidgetSpacer(
             height: 28.h,
           )

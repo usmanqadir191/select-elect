@@ -53,7 +53,7 @@ class AppAssets {
   ///bottomNav
   static const homeFilled = "${assetsIcon}homeFilled.svg";
   static const homeBorder = "${assetsIcon}home_Border.svg";
-  static const exploreFilled = "${assetsIcon}explore_Filled.svg";
+  static const exploreFilled = "${assetsIcon}explore_filled.svg";
   static const exploreBorder = "${assetsIcon}explore_border.svg";
   static const bellFilled = "${assetsIcon}bell_filled.svg";
   static const bellBorder = "${assetsIcon}bell_border.svg";
@@ -67,6 +67,7 @@ class AppAssets {
   static const candidate1 = "${assetsImage}candidate1.jpeg";
   static const coverImage = "${assetsImage}cover.jpg";
   static const postImage = "${assetsImage}post_image.png";
+  static const userImage = "${assetsImage}user.jpg";
 
   ///news feed icons
   static const like = "${assetsIcon}like.svg";
@@ -82,4 +83,14 @@ class AppAssets {
   static const send = "${assetsIcon}send.svg";
   static const delete = "${assetsIcon}delete.svg";
   static const add = "${assetsIcon}add.svg";
+
+  ///profile
+  static const campaignSvg = "${assetsIcon}campaign_filled.svg";
+  static const candidateSvg = "${assetsIcon}candidate.svg";
+  static const organizationSvg = "${assetsIcon}organization.svg";
+  static const partiesSvg = "${assetsIcon}parties.svg";
+  static const vendorSvg = "${assetsIcon}vendor.svg";
+  static const issuesSvg = "${assetsIcon}issues.svg";
+  static const settingsSvg = "${assetsIcon}settings.svg";
+  static const logoutSvg = "${assetsIcon}logout.svg";
 }

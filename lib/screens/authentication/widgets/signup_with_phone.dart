@@ -16,13 +16,11 @@ import 'package:select_elect/utils/extra_function.dart';
 class PhoneSignUpWidget extends StatelessWidget {
   final GlobalKey<FormState> phoneFormKey;
 
-  const PhoneSignUpWidget({Key? key, required this.phoneFormKey})
-      : super(key: key);
+  const PhoneSignUpWidget({Key? key, required this.phoneFormKey}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(
-        builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
       return Form(
         key: phoneFormKey,
         child: Column(
@@ -33,8 +31,7 @@ class PhoneSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.firstName,
                 isRequired: true,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.fName);
@@ -54,8 +51,7 @@ class PhoneSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.lastName,
                 isRequired: true,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.lName);
@@ -81,8 +77,7 @@ class PhoneSignUpWidget extends StatelessWidget {
             ),
             IntlPhoneField(
               disableLengthCheck: true,
-              pickerDialogStyle:
-                  PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+              pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
               keyboardType: TextInputType.number,
               inputFormatters: phoneInputFormatters(),
               decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
@@ -103,16 +98,19 @@ class PhoneSignUpWidget extends StatelessWidget {
             ),
 
             ///
-            MainButton(
-              isActive: authenticationController.isPhoneSignUpButtonActive(),
-              onTap: () {
-                if (phoneFormKey.currentState!.validate()) {
-                  phoneFormKey.currentState!.save();
-                  Get.toNamed(routeOTP);
-                }
-              },
-              title: AppTexts.continueText,
-              textColor: AppColors.white,
+            SizedBox(
+              width: double.infinity,
+              child: MainButton(
+                isActive: authenticationController.isPhoneSignUpButtonActive(),
+                onTap: () {
+                  if (phoneFormKey.currentState!.validate()) {
+                    phoneFormKey.currentState!.save();
+                    Get.toNamed(routeOTP);
+                  }
+                },
+                title: AppTexts.continueText,
+                textColor: AppColors.white,
+              ),
             ),
           ],
         ),

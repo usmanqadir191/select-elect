@@ -65,15 +65,13 @@ class Routes {
         name: routeOnBoarding,
         page: () => const TKDismiss(OnBoarding()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeLogin,
         page: () => TKDismiss(LoginScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHome,
@@ -83,15 +81,13 @@ class Routes {
         name: routeOTP,
         page: () => const TKDismiss(EnterOTPScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeSignUp,
         page: () => TKDismiss(SignUpScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHomeBallotResult,
@@ -120,6 +116,7 @@ class Routes {
           Get.lazyPut<DashboardController>(() => DashboardController());
           Get.lazyPut<CommentsController>(() => CommentsController());
           Get.lazyPut<UserController>(() => UserController());
+          Get.lazyPut<HomeController>(() => HomeController());
         })),
     GetPage(
       name: routePostInfo,
@@ -135,15 +132,13 @@ class Routes {
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeChangePassword,
         page: () => TKDismiss(ChangePassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeEndorse,

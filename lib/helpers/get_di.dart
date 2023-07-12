@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import '../controller/dashboard_controller.dart';
 
@@ -7,6 +8,7 @@ Future<void> init() async {
 
   Get.lazyPut(() => DashboardController());
   Get.lazyPut(() => HomeController());
+  Get.lazyPut(() => AuthApiController());
 
   //
   // await Hive.initFlutter();

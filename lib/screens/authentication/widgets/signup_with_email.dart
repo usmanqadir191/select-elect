@@ -14,13 +14,11 @@ import 'package:select_elect/utils/extra_function.dart';
 class EmailSignUpWidget extends StatelessWidget {
   final GlobalKey<FormState> emailFormKey;
 
-  const EmailSignUpWidget({Key? key, required this.emailFormKey})
-      : super(key: key);
+  const EmailSignUpWidget({Key? key, required this.emailFormKey}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(
-        builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
       return Form(
         key: emailFormKey,
         child: Column(
@@ -34,8 +32,7 @@ class EmailSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.firstName,
                 isRequired: true,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.fName);
@@ -55,8 +52,7 @@ class EmailSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.lastName,
                 isRequired: true,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.lName);
@@ -77,8 +73,7 @@ class EmailSignUpWidget extends StatelessWidget {
                 hintText: AppTexts.emailHintText,
                 capitalization: TextCapitalization.none,
                 isRequired: true,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.email);
@@ -98,8 +93,7 @@ class EmailSignUpWidget extends StatelessWidget {
                 outerLabelText: AppTexts.password,
                 isRequired: true,
                 capitalization: TextCapitalization.none,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.password);
@@ -115,16 +109,19 @@ class EmailSignUpWidget extends StatelessWidget {
             WidgetSpacer(
               height: 16.h,
             ),
-            MainButton(
-              isActive: authenticationController.isEmailSignUpButtonActive(),
-              onTap: () {
-                if (emailFormKey.currentState!.validate()) {
-                  emailFormKey.currentState!.save();
-                  Get.toNamed(routeDashboard);
-                }
-              },
-              title: AppTexts.createMyAccount,
-              textColor: AppColors.white,
+            SizedBox(
+              width: double.infinity,
+              child: MainButton(
+                isActive: authenticationController.isEmailSignUpButtonActive(),
+                onTap: () {
+                  if (emailFormKey.currentState!.validate()) {
+                    emailFormKey.currentState!.save();
+                    Get.toNamed(routeDashboard);
+                  }
+                },
+                title: AppTexts.createMyAccount,
+                textColor: AppColors.white,
+              ),
             ),
           ],
         ),

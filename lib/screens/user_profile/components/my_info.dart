@@ -21,7 +21,7 @@ class MyInfoScreen extends StatelessWidget {
         appBar: customAppBar(
           showBackButton: true,
           title: AppTexts.myInfo,
-          titleSpacing: 16.w,
+          // titleSpacing: 16.w,
           centerTitle: false,
         ),
         body: DefaultTabController(
@@ -39,8 +39,8 @@ class MyInfoScreen extends StatelessWidget {
                 labelPadding: EdgeInsets.symmetric(horizontal: 9.w),
                 labelStyle: AppTextStyle.bodySmallMedium
                     .copyWith(color: AppColors.primary, fontSize: 14.sp),
-                unselectedLabelStyle: AppTextStyle.bodyNormalRegular.copyWith(
-                    color: AppColors.generalSecondary, fontSize: 14.sp),
+                unselectedLabelStyle: AppTextStyle.bodyNormalRegular
+                    .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
                 tabs: myInfoTabs,
               ),
               Expanded(

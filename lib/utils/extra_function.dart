@@ -4,6 +4,9 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:share_plus/share_plus.dart';
@@ -185,11 +188,23 @@ final List<String> accordionHeading = [
   "Foreign policy",
   "Family Values",
   "Faith & Religious Freedom",
-  'Professional Experience',
-  'Political Experience',
-  'Volunteer Work',
 ];
 
+final List<String> accordionHeading1 = [
+  'Economy',
+  'Education',
+  'Healthcare',
+  'Immigration',
+  "Criminal Justice",
+  "Energy and environmental issues",
+  "Foreign policy",
+  "Family Values",
+  "Faith & Religious Freedom",
+];
+
+// 'Professional Experience',
+// 'Political Experience',
+// 'Volunteer Work',
 final List<String> resultImage = [
   AppAssets.candidate,
   AppAssets.candidate1,

@@ -21,53 +21,54 @@ class PhoneLoginWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(
-        builder: (authenticationController) {
-          return Form(
-            key: phoneFormKey,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                WidgetSpacer(
-                  height: 24.h,
-                ),
-                IntlPhoneField(
-                  disableLengthCheck: true,
-                  decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
-                  pickerDialogStyle:
-                  PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
-                  inputFormatters: phoneInputFormatters(),
-                  dropdownDecoration: PhoneFieldWidgets.phoneFieldBoxDecoration(),
-                  validator: (value) {
-                    return phoneValidator(value?.number, "");
-                  },
-                  onChanged: (value) {
-                    authenticationController.updateUserLocaleModel(
-                        value.number, UserDataEnums.phone);
-                  },
-                  onSaved: (value) {
-                    authenticationController.updateUserLocaleModel(
-                        value?.number, UserDataEnums.phone);
-                  },
-                ),
-                WidgetSpacer(
-                  height: 24.h,
-                ),
-                MainButton(
-                  isActive: authenticationController.isPhoneLoginButtonActive(),
-                  onTap: () {
-                    if (phoneFormKey.currentState!.validate()) {
-                      phoneFormKey.currentState!.save();
-                      Get.toNamed(routeOTP);
-                    }
-                  },
-                  title: AppTexts.continueText,
-                  textColor: AppColors.white,
-                ),
-              ],
+    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
+      return Form(
+        key: phoneFormKey,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            WidgetSpacer(
+              height: 24.h,
             ),
-          );
-        });
+            IntlPhoneField(
+              disableLengthCheck: true,
+              decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
+              pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+              inputFormatters: phoneInputFormatters(),
+              dropdownDecoration: PhoneFieldWidgets.phoneFieldBoxDecoration(),
+              validator: (value) {
+                return phoneValidator(value?.number, "");
+              },
+              onChanged: (value) {
+                authenticationController.updateUserLocaleModel(
+                    value.number, UserDataEnums.phone);
+              },
+              onSaved: (value) {
+                authenticationController.updateUserLocaleModel(
+                    value?.number, UserDataEnums.phone);
+              },
+            ),
+            WidgetSpacer(
+              height: 24.h,
+            ),
+            SizedBox(
+              width: double.infinity,
+              child: MainButton(
+                isActive: authenticationController.isPhoneLoginButtonActive(),
+                onTap: () {
+                  if (phoneFormKey.currentState!.validate()) {
+                    phoneFormKey.currentState!.save();
+                    Get.toNamed(routeOTP);
+                  }
+                },
+                title: AppTexts.continueText,
+                textColor: AppColors.white,
+              ),
+            ),
+          ],
+        ),
+      );
+    });
   }
 }

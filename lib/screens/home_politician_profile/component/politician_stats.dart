@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -81,6 +82,7 @@ class PoliticianStats extends StatelessWidget {
             children: [
               GestureDetector(
                 onTap: () {
+                  Get.find<HomeController>().updateStatInfoTab(0);
                   Get.toNamed(routePoliticianProfileStats);
                 },
                 child: Column(
@@ -98,47 +100,65 @@ class PoliticianStats extends StatelessWidget {
                   ],
                 ),
               ),
-              Column(
-                children: [
-                  Text(
-                    endorsements,
-                    style: AppTextStyle.bodyNormalBold
-                        .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
-                  ),
-                  Text(
-                    AppTexts.endorsements,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
-                  ),
-                ],
+              GestureDetector(
+                onTap: () {
+                  Get.find<HomeController>().updateStatInfoTab(1);
+                  Get.toNamed(routePoliticianProfileStats);
+                },
+                child: Column(
+                  children: [
+                    Text(
+                      endorsements,
+                      style: AppTextStyle.bodyNormalBold
+                          .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                    ),
+                    Text(
+                      AppTexts.endorsements,
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
+                    ),
+                  ],
+                ),
               ),
-              Column(
-                children: [
-                  Text(
-                    likes,
-                    style: AppTextStyle.bodyNormalBold
-                        .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
-                  ),
-                  Text(
-                    AppTexts.likes,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
-                  ),
-                ],
+              GestureDetector(
+                onTap: () {
+                  Get.find<HomeController>().updateStatInfoTab(2);
+                  Get.toNamed(routePoliticianProfileStats);
+                },
+                child: Column(
+                  children: [
+                    Text(
+                      likes,
+                      style: AppTextStyle.bodyNormalBold
+                          .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                    ),
+                    Text(
+                      AppTexts.likes,
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
+                    ),
+                  ],
+                ),
               ),
-              Column(
-                children: [
-                  Text(
-                    volunteers,
-                    style: AppTextStyle.bodyNormalBold
-                        .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
-                  ),
-                  Text(
-                    AppTexts.volunteers,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
-                  ),
-                ],
+              GestureDetector(
+                onTap: () {
+                  Get.find<HomeController>().updateStatInfoTab(3);
+                  Get.toNamed(routePoliticianProfileStats);
+                },
+                child: Column(
+                  children: [
+                    Text(
+                      volunteers,
+                      style: AppTextStyle.bodyNormalBold
+                          .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                    ),
+                    Text(
+                      AppTexts.volunteers,
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
+                    ),
+                  ],
+                ),
               )
             ],
           ),

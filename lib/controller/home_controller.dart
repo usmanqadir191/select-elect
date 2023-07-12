@@ -6,7 +6,7 @@ import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/model/local/user_model.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
-class HomeController extends GetxController {
+class HomeController extends GetxController with GetSingleTickerProviderStateMixin {
   late TabController tabController;
   late TabController postInfoTabController;
   ScrollController? scrollController = ScrollController();
@@ -35,6 +35,8 @@ class HomeController extends GetxController {
   RxBool isPoliticalOpen = true.obs;
   RxBool isEducationOpen = true.obs;
   RxBool isVolunteerOpen = true.obs;
+  RxBool isPoliticalExOpen = true.obs;
+  RxBool isPersonalExOpen = true.obs;
   RxBool isPositionOPen = true.obs;
   RxString selectType1 = "".obs;
   RxString selectType2 = "".obs;
@@ -46,7 +48,7 @@ class HomeController extends GetxController {
   @override
   Future<void> onInit() async {
     super.onInit();
-    scrollController = ScrollController();
+    tabController = TabController(length: 4, vsync: this);
     scrollController!.addListener(() {
       if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
         isProfileScroll.value = false;
@@ -151,6 +153,11 @@ class HomeController extends GetxController {
 
   updateSelectEndorsingTypeGroup(String value) {
     selectedEndorseGroup.value = value;
+    update();
+  }
+
+  updateStatInfoTab(int index) {
+    tabController.index = index;
     update();
   }
 }
