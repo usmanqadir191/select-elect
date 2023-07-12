@@ -60,7 +60,7 @@ class PoliticianProfile extends StatelessWidget {
             floatHeaderSlivers: true,
             headerSliverBuilder: (context, innerBoxIsScrolled) {
               return [
-                SliverToBoxAdapter(
+                const SliverToBoxAdapter(
                   child: PoliticianProfileImage(
                     coverImage: AppAssets.coverImage,
                     profile: AppAssets.candidate,
@@ -68,7 +68,7 @@ class PoliticianProfile extends StatelessWidget {
                 ),
                 SliverToBoxAdapter(
                   child: WidgetSpacer(
-                    height: 8.h,
+                    height: 7.h,
                   ),
                 ),
                 SliverToBoxAdapter(

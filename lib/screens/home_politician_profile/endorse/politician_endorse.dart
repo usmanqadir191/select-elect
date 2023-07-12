@@ -32,10 +32,11 @@ class PoliticianEndorse extends StatelessWidget {
           actions: [
             UnconstrainedBox(
               child: MainButton(
-                height: 32.h,
-                width: 60.w,
+                // height: 32.h,
+                // width: 60.w,
                 title: AppTexts.submit,
                 isActive: true,
+                padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                 textColor: AppColors.background,
                 onTap: () {},
               ),
