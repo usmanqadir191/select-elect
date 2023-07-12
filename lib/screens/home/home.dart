@@ -53,9 +53,9 @@ class HomeScreen extends StatelessWidget {
                 unselectedLabelColor: AppColors.generalSecondary,
                 labelPadding: EdgeInsets.symmetric(horizontal: 9.w),
                 labelStyle: AppTextStyle.bodySmallMedium
-                    .copyWith(color: AppColors.primary, fontSize: 14.sp),
-                unselectedLabelStyle: AppTextStyle.bodyNormalRegular.copyWith(
-                    color: AppColors.generalSecondary, fontSize: 15.sp),
+                    .copyWith(color: AppColors.primary, fontSize: 15.sp),
+                unselectedLabelStyle: AppTextStyle.bodySmallRegular
+                    .copyWith(color: AppColors.generalSecondary, fontSize: 15.sp),
                 tabs: tabs,
               ),
               Expanded(

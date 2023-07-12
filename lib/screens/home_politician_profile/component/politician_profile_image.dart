@@ -24,7 +24,7 @@ class PoliticianProfileImage extends StatelessWidget {
         Container(
           width: double.infinity,
           height: 160.h,
-          margin: EdgeInsets.only(bottom: 50.h),
+          margin: EdgeInsets.only(bottom: 29.h),
           child: Image.asset(
             coverImage,
             height: 160.h,
@@ -33,7 +33,7 @@ class PoliticianProfileImage extends StatelessWidget {
           ),
         ),
         Positioned(
-          bottom: 12.sp,
+          bottom: 0.sp,
           left: 145.w,
           child: Stack(
             children: [
@@ -78,8 +78,7 @@ class PoliticianProfileImage extends StatelessWidget {
               right: 16.w,
               child: CommonIconButton(
                 onTap: () async {
-                  List<XFile>? images =
-                      await Util.pickImage(source: ImageSource.camera);
+                  List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
                 },
                 svg: AppAssets.camera,
                 boxShape: BoxShape.circle,

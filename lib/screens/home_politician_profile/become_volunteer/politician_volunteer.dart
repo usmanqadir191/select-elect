@@ -34,8 +34,7 @@ class PoliticianVolunteer extends StatelessWidget {
             actions: [
               UnconstrainedBox(
                 child: MainButton(
-                  height: 32.h,
-                  width: 60.w,
+                  padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
                   title: AppTexts.submit,
                   isActive: true,
                   textColor: AppColors.background,

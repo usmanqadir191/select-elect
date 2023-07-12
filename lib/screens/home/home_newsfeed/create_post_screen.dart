@@ -36,8 +36,9 @@ class CreatePostScreen extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: MainButton(
                         onTap: () {},
-                        height: 34.h,
-                        width: 55.w,
+                        // height: 34.h,
+                        // width: 55.w,
+                        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
                         textColor: AppColors.white,
                         isActive: true,
                         title: AppTexts.post),
@@ -88,13 +89,11 @@ class CreatePostScreen extends StatelessWidget {
                         WidgetSpacer(
                           height: 8.h,
                         ),
-                        if (homeController
-                                .createPostModel.value.postMedia?.isEmpty ??
+                        if (homeController.createPostModel.value.postMedia?.isEmpty ??
                             true)
                           AddMediaPlaceholder(
                             onPressed: () async {
-                              homeController.createPostModel.value.postMedia ??=
-                                  [];
+                              homeController.createPostModel.value.postMedia ??= [];
                               List<XFile>? images = await Util.pickImage();
                               homeController.createPostModel.value.postMedia!
                                   .addAll(images ?? []);
@@ -108,54 +107,49 @@ class CreatePostScreen extends StatelessWidget {
                           GridView.builder(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    mainAxisExtent: 140.h,
-                                    crossAxisSpacing: 8.h,
-                                    mainAxisSpacing: 8.h),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                mainAxisExtent: 140.h,
+                                crossAxisSpacing: 8.h,
+                                mainAxisSpacing: 8.h),
                             itemBuilder: (BuildContext context, int index) {
                               if ((index ==
-                                      homeController.createPostModel.value
-                                          .postMedia!.length) &&
-                                  homeController.createPostModel.value
-                                          .postMedia!.length <
+                                      homeController
+                                          .createPostModel.value.postMedia!.length) &&
+                                  homeController.createPostModel.value.postMedia!.length <
                                       4) {
                                 return AddMediaPlaceholder(
                                   onPressed: () async {
-                                    homeController
-                                        .createPostModel.value.postMedia ??= [];
-                                    List<XFile>? images =
-                                        await Util.pickImage();
-                                    homeController
-                                        .createPostModel.value.postMedia!
+                                    homeController.createPostModel.value.postMedia ??= [];
+                                    List<XFile>? images = await Util.pickImage();
+                                    homeController.createPostModel.value.postMedia!
                                         .addAll(images ?? []);
                                     homeController.update();
                                   },
                                   height: 160.h,
                                   width: 358.w,
-                                  isAddMore: (homeController.createPostModel
-                                          .value.postMedia?.isNotEmpty ??
+                                  isAddMore: (homeController
+                                          .createPostModel.value.postMedia?.isNotEmpty ??
                                       false),
                                   title: AppTexts.mediaGuidelineText,
                                 );
                               } else {
                                 return ImageSelectedWidget(
-                                    image: homeController.createPostModel.value
-                                        .postMedia![index]);
+                                    image: homeController
+                                        .createPostModel.value.postMedia![index]);
                               }
                             },
-                            itemCount: (homeController.createPostModel.value
-                                            .postMedia?.length ??
-                                        0) <
-                                    4
-                                ? ((homeController.createPostModel.value
-                                            .postMedia?.length ??
-                                        0) +
-                                    1)
-                                : homeController.createPostModel.value.postMedia
-                                        ?.length ??
-                                    0,
+                            itemCount:
+                                (homeController.createPostModel.value.postMedia?.length ??
+                                            0) <
+                                        4
+                                    ? ((homeController.createPostModel.value.postMedia
+                                                ?.length ??
+                                            0) +
+                                        1)
+                                    : homeController
+                                            .createPostModel.value.postMedia?.length ??
+                                        0,
                           ),
                         WidgetSpacer(
                           height: 16.h,

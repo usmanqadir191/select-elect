@@ -43,10 +43,9 @@ class FollowerTile extends StatelessWidget {
             ),
           ),
           MainButton(
-            height: 32.h,
-            width: 66.w,
             title: AppTexts.follow,
             isActive: true,
+            padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
             textColor: AppColors.background,
             onTap: () {},
           )

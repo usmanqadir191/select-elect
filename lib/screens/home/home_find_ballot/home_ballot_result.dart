@@ -155,6 +155,21 @@ class HomeBallotResult extends StatelessWidget {
                                               onTap: () {
                                                 if (homeController.showCompare.isFalse) {
                                                   Get.toNamed(routeHomePoliticianProfile);
+                                                } else {
+                                                  homeController
+                                                      .updateBallotCompareIndexOne(
+                                                          cindex);
+
+                                                  if (homeController.compareList.length <
+                                                      2) {
+                                                    homeController.compareList.insert(
+                                                        0, resultList[index].heading);
+                                                  } else {
+                                                    homeController.compareList
+                                                        .removeAt(0);
+                                                    homeController.compareList.insert(
+                                                        0, resultList[index].heading);
+                                                  }
                                                 }
                                               },
                                               child: CommonCandidateImage(
@@ -217,6 +232,20 @@ class HomeBallotResult extends StatelessWidget {
                                               onTap: () {
                                                 if (homeController.showCompare.isFalse) {
                                                   Get.toNamed(routeHomePoliticianProfile);
+                                                } else {
+                                                  homeController
+                                                      .updateBallotCompareIndexTwo(
+                                                          dindex);
+                                                  if (homeController.compareList.length <
+                                                      2) {
+                                                    homeController.compareList.insert(
+                                                        1, resultList[index].heading);
+                                                  } else {
+                                                    homeController.compareList
+                                                        .removeAt(1);
+                                                    homeController.compareList.insert(
+                                                        1, resultList[index].heading);
+                                                  }
                                                 }
                                               },
                                               child: CommonCandidateImage(
@@ -300,19 +329,22 @@ class HomeBallotResult extends StatelessWidget {
                         ],
                       ),
                     ),
-                    MainButton(
-                      title: homeController.compareList.length == 1
-                          ? AppTexts.selectOneMorePerson
-                          : homeController.compareList.length == 2
-                              ? AppTexts.compare
-                              : "",
-                      isActive: homeController.compareList.length == 2 ? true : false,
-                      onTap: () {
-                        Get.toNamed(routeHomeBallotCompareResult);
-                      },
-                      textColor: homeController.compareList.length == 2
-                          ? AppColors.white
-                          : AppColors.generalOnDisabled,
+                    SizedBox(
+                      width: double.infinity,
+                      child: MainButton(
+                        title: homeController.compareList.length == 1
+                            ? AppTexts.selectOneMorePerson
+                            : homeController.compareList.length == 2
+                                ? AppTexts.compare
+                                : "",
+                        isActive: homeController.compareList.length == 2 ? true : false,
+                        onTap: () {
+                          Get.toNamed(routeHomeBallotCompareResult);
+                        },
+                        textColor: homeController.compareList.length == 2
+                            ? AppColors.white
+                            : AppColors.generalOnDisabled,
+                      ),
                     )
                   ],
                 ),

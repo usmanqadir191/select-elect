@@ -78,14 +78,17 @@ class HomeFindBallot extends StatelessWidget {
                     WidgetSpacer(
                       height: 24.h,
                     ),
-                    MainButton(
-                      title: "Search",
-                      isActive: true,
-                      titleStyle: AppTextStyle.bodyNormalBold
-                          .copyWith(fontSize: 16.sp, color: AppColors.background),
-                      onTap: () {
-                        Get.toNamed(routeHomeBallotResult);
-                      },
+                    SizedBox(
+                      width: double.infinity,
+                      child: MainButton(
+                        title: "Search",
+                        isActive: true,
+                        titleStyle: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.background),
+                        onTap: () {
+                          Get.toNamed(routeHomeBallotResult);
+                        },
+                      ),
                     ),
                   ],
                 ),

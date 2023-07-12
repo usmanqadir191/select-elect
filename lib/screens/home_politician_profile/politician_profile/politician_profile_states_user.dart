@@ -44,7 +44,7 @@ class PoliticianProfileStatesUser extends StatelessWidget {
                 labelStyle: AppTextStyle.bodySmallMedium
                     .copyWith(color: AppColors.primary, fontSize: 14.sp),
                 unselectedLabelStyle: AppTextStyle.bodySmallRegular
-                    .copyWith(color: AppColors.generalSecondary, fontSize: 15.sp),
+                    .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
                 tabs: homePoliticianStatsTab,
               ),
             ),

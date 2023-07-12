@@ -147,7 +147,6 @@ class PoliticianStats extends StatelessWidget {
           height: 16.h,
         ),
         Container(
-          height: 40.h,
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0),
           child: Row(
             children: [
@@ -155,7 +154,7 @@ class PoliticianStats extends StatelessWidget {
                 child: MainButton(
                     title: AppTexts.follow,
                     isActive: true,
-                    height: 40.h,
+                    // height: 40.h,
                     titleStyle: AppTextStyle.bodyNormalBold
                         .copyWith(fontSize: 16.sp, color: AppColors.background),
                     onTap: followOnTap),
@@ -167,7 +166,6 @@ class PoliticianStats extends StatelessWidget {
                 child: MainButton(
                     title: AppTexts.endorse,
                     isActive: true,
-                    height: 40.h,
                     isOutlined: true,
                     titleStyle: AppTextStyle.bodyNormalBold
                         .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
@@ -185,14 +183,17 @@ class PoliticianStats extends StatelessWidget {
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: MainButton(
-              title: AppTexts.becomeAVolunteer,
-              isActive: true,
-              height: 40.h,
-              isOutlined: true,
-              titleStyle: AppTextStyle.bodyNormalBold
-                  .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
-              onTap: becomeVolunteerOnTap),
+          child: SizedBox(
+            width: double.infinity,
+            child: MainButton(
+                title: AppTexts.becomeAVolunteer,
+                isActive: true,
+                height: 40.h,
+                isOutlined: true,
+                titleStyle: AppTextStyle.bodyNormalBold
+                    .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                onTap: becomeVolunteerOnTap),
+          ),
         ),
       ],
     );
