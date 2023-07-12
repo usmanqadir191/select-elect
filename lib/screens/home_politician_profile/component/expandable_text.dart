@@ -45,18 +45,6 @@ class ExpandableText extends StatelessWidget {
                             fontSize: 14.sp,
                           ),
                         ),
-                        // WidgetSpan(
-                        //   child: InkWell(
-                        //     onTap: () {
-                        //       homeController.updatePoliticianAboutSeeMore();
-                        //     },
-                        //     child: Text(
-                        //       " See less",
-                        //       style: AppTextStyle.bodySmallBold
-                        //           .copyWith(color: AppColors.secondary500, fontSize: 14.sp),
-                        //     ),
-                        //   ),
-                        // )
                       ]),
                 ),
               ),

@@ -31,7 +31,7 @@ class ProfileGuestUser extends StatelessWidget {
           borderRadius: BorderRadius.circular(kBorderRadius8)),
       child: Column(
         children: [
-          Get.find<AuthApiController>().isGuest.isTrue
+          Get.find<AuthApiController>().isGuest.isFalse
               ? Column(
                   children: [
                     Text(
