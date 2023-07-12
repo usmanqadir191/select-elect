@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/constants/space_constants.dart';
+
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -53,9 +53,9 @@ class HomeScreen extends StatelessWidget {
                 unselectedLabelColor: AppColors.generalSecondary,
                 labelPadding: EdgeInsets.symmetric(horizontal: 9.w),
                 labelStyle: AppTextStyle.bodySmallMedium
-                    .copyWith(color: AppColors.primary, fontSize: 14.sp),
-                unselectedLabelStyle: AppTextStyle.bodyNormalRegular.copyWith(
-                    color: AppColors.generalSecondary, fontSize: 15.sp),
+                    .copyWith(color: AppColors.primary, fontSize: 15.sp),
+                unselectedLabelStyle: AppTextStyle.bodySmallRegular
+                    .copyWith(color: AppColors.generalSecondary, fontSize: 15.sp),
                 tabs: tabs,
               ),
               Expanded(

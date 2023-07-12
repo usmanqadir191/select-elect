@@ -10,11 +10,13 @@ class CommonExpandable extends StatelessWidget {
   final int? index;
   final String heading, svgImg;
   final Widget expandData;
+  final bool? isBgRequired;
   final bool? showBorder;
   const CommonExpandable({
     super.key,
     required this.onExpand,
     this.index,
+    this.isBgRequired = true,
     required this.heading,
     required this.svgImg,
     required this.expandData,
@@ -30,7 +32,7 @@ class CommonExpandable extends StatelessWidget {
         GestureDetector(
           onTap: onExpand,
           child: Container(
-            color: AppColors.generalBG,
+            color: isBgRequired == true ? AppColors.generalBG : Colors.transparent,
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -38,7 +40,9 @@ class CommonExpandable extends StatelessWidget {
                 Expanded(
                   child: Text(
                     heading,
-                    style: AppTextStyle.bodyNormalBold.copyWith(fontSize: 16.sp),
+                    style: isBgRequired == true
+                        ? AppTextStyle.bodyNormalBold.copyWith(fontSize: 16.sp)
+                        : AppTextStyle.bodySmallMedium.copyWith(fontSize: 16.sp),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

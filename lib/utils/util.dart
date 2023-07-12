@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -81,8 +80,7 @@ class Util {
       snackPosition: SnackPosition.BOTTOM,
       titleText: Text(
         message,
-        style: AppTextStyle.bodyNormalRegular
-            .copyWith(color: AppColors.background),
+        style: AppTextStyle.bodyNormalRegular.copyWith(color: AppColors.background),
       ),
       messageText: const SizedBox(),
       padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
@@ -229,8 +227,7 @@ class Util {
                     },
                     child: Text(
                       AppTexts.login,
-                      style: AppTextStyle.headingsH4
-                          .copyWith(color: AppColors.secondary),
+                      style: AppTextStyle.headingsH4.copyWith(color: AppColors.secondary),
                     ),
                   )
                 ],
@@ -462,8 +459,7 @@ class Util {
   static void verificationDialog({String? title}) {
     Get.dialog(
         AlertDialog(
-          contentPadding:
-              EdgeInsets.symmetric(horizontal: 14.sp, vertical: 14.sp),
+          contentPadding: EdgeInsets.symmetric(horizontal: 14.sp, vertical: 14.sp),
           backgroundColor: AppColors.generalPrimary.withOpacity(0.05),
           alignment: Alignment.center,
           shape: RoundedRectangleBorder(
@@ -488,11 +484,12 @@ class Util {
                         child: CircularProgressIndicator(
                       color: AppColors.primary,
                     )),
-                    size12sp,
+                    WidgetSpacer(
+                      height: 12.h,
+                    ),
                     Text(
                       title ?? AppTexts.verifying,
-                      style: AppTextStyle.bodySmallRegular
-                          .copyWith(fontSize: 12.sp),
+                      style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 12.sp),
                     ),
                   ],
                 ),
@@ -530,8 +527,7 @@ class Util {
             if (fromProfile == true)
               Column(
                 children: [
-                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy,
-                      onTap: () {
+                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy, onTap: () {
                     Get.back();
                     editPostPrivacyBottomSheet(context);
                   }),
@@ -598,8 +594,7 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AppAssets.createCampaign, AppTexts.campaign,
-                onTap: () {}),
+            listTileItemWidget(AppAssets.createCampaign, AppTexts.campaign, onTap: () {}),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,
             )
@@ -637,8 +632,7 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AppAssets.warning, AppTexts.reportComment,
-                onTap: () {
+            listTileItemWidget(AppAssets.warning, AppTexts.reportComment, onTap: () {
               ///TODO of report comment
             }),
             WidgetSpacer(
@@ -656,8 +650,7 @@ class Util {
     );
   }
 
-  static Widget listTileItemWidget(String iconPath, String title,
-      {Function()? onTap}) {
+  static Widget listTileItemWidget(String iconPath, String title, {Function()? onTap}) {
     return ListTile(
       onTap: onTap,
       dense: true,

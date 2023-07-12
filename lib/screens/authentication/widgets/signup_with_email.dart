@@ -144,16 +144,19 @@ class EmailSignUpWidget extends StatelessWidget {
             WidgetSpacer(
               height: 24.h,
             ),
-            MainButton(
-              isActive: authenticationController.isEmailSignUpButtonActive(),
-              onTap: () {
-                if (emailFormKey.currentState!.validate()) {
-                  emailFormKey.currentState!.save();
-                  Get.toNamed(routeDashboard);
-                }
-              },
-              title: AppTexts.createMyAccount,
-              textColor: AppColors.white,
+            SizedBox(
+              width: double.infinity,
+              child: MainButton(
+                isActive: authenticationController.isEmailSignUpButtonActive(),
+                onTap: () {
+                  if (emailFormKey.currentState!.validate()) {
+                    emailFormKey.currentState!.save();
+                    Get.toNamed(routeDashboard);
+                  }
+                },
+                title: AppTexts.createMyAccount,
+                textColor: AppColors.white,
+              ),
             ),
           ],
         ),

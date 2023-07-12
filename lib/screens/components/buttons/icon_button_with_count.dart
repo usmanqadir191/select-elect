@@ -35,7 +35,7 @@ class IconButtonWithCount extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 1.w, vertical: 5.h),
             child: SvgDisplayComponent(
-              iconPath: iconPath!,
+              iconPath: iconPath,
               height: iconHeight ?? 20.h,
               width: iconWidth ?? 20.w,
               color: color,

@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/constants/space_constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonDropdownFormField extends StatefulWidget {
   final Widget? hintText;
@@ -43,7 +43,9 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
           widget.label,
           style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
         ),
-        size8sp,
+        WidgetSpacer(
+          height: 8.h,
+        ),
         DropdownButtonFormField2(
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(

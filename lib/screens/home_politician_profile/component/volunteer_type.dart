@@ -29,8 +29,8 @@ class VolunteerTypes extends StatelessWidget {
         child: Center(
           child: Text(
             type,
-            style: AppTextStyle.bodySmallMedium
-                .copyWith(color: textColor ?? AppColors.generalPrimary, fontSize: 12.sp),
+            style: AppTextStyle.bodyNormalMedium
+                .copyWith(color: textColor ?? AppColors.generalPrimary, fontSize: 16.sp),
           ),
         ),
       ),

@@ -122,6 +122,7 @@ class Routes {
           Get.lazyPut<DashboardController>(() => DashboardController());
           Get.lazyPut<CommentsController>(() => CommentsController());
           Get.lazyPut<UserController>(() => UserController());
+          Get.lazyPut<HomeController>(() => HomeController());
           Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
         })),
     GetPage(

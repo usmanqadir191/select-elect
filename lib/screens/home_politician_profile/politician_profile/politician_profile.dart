@@ -60,7 +60,7 @@ class PoliticianProfile extends StatelessWidget {
             floatHeaderSlivers: true,
             headerSliverBuilder: (context, innerBoxIsScrolled) {
               return [
-                const SliverToBoxAdapter(
+                SliverToBoxAdapter(
                   child: PoliticianProfileImage(
                     coverImage: AppAssets.coverImage,
                     profile: AppAssets.candidate,
@@ -119,7 +119,7 @@ class PoliticianProfile extends StatelessWidget {
                         unselectedLabelColor: AppColors.generalSecondary,
                         labelPadding: EdgeInsets.symmetric(horizontal: 9.w),
                         labelStyle: AppTextStyle.bodySmallMedium
-                            .copyWith(color: AppColors.primary, fontSize: 14.sp),
+                            .copyWith(color: AppColors.primary, fontSize: 15.sp),
                         unselectedLabelStyle: AppTextStyle.bodySmallRegular
                             .copyWith(color: AppColors.generalSecondary, fontSize: 15.sp),
                         tabs: homePoliticianProfile,

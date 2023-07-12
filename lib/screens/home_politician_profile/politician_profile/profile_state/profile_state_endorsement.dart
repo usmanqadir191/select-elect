@@ -9,28 +9,25 @@ class ProfileStateEndorsement extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return ListView(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "56 Endorsements",
-            style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
-          ),
-          WidgetSpacer(
-            height: 12.h,
-          ),
-          ListView.builder(
-            itemCount: 7,
-            shrinkWrap: true,
-            itemBuilder: (context, index) {
-              return Container(
-                  margin: EdgeInsets.only(bottom: 12.h), child: EndorsementTile());
-            },
-          ),
-        ],
-      ),
+      children: [
+        Text(
+          "56 Endorsements",
+          style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+        ),
+        WidgetSpacer(
+          height: 12.h,
+        ),
+        ListView.builder(
+          itemCount: 7,
+          shrinkWrap: true,
+          itemBuilder: (context, index) {
+            return Container(
+                margin: EdgeInsets.only(bottom: 12.h), child: EndorsementTile());
+          },
+        ),
+      ],
     );
   }
 }

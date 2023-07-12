@@ -12,6 +12,7 @@ class MainButton extends StatelessWidget {
   final Color? textColor;
   final double? height;
   final double? width;
+  final EdgeInsetsGeometry? padding;
   final double? borderRadius;
   final bool? isOutlined;
   final Color? borderColor;
@@ -25,6 +26,7 @@ class MainButton extends StatelessWidget {
       this.width,
       this.borderRadius,
       this.isOutlined,
+      this.padding,
       this.borderColor,
       this.titleStyle,
       this.textColor,
@@ -39,7 +41,8 @@ class MainButton extends StatelessWidget {
         clipBehavior: Clip.none,
         style: ElevatedButton.styleFrom(
             elevation: 0,
-            minimumSize: Size(width ?? MediaQuery.of(context).size.width, height ?? 48.h),
+            padding: padding ?? EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+            //  minimumSize: Size(width ?? MediaQuery.of(context).size.width, height ?? 48.h),
             backgroundColor:
                 isOutlined == true ? AppColors.background : color ?? AppColors.primary,
             foregroundColor: isOutlined == true

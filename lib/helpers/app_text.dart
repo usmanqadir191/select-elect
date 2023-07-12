@@ -32,8 +32,7 @@ class AppTexts {
   static const changePassword = "Change Password";
   static const newPassword = "New Password";
   static const confirmPassword = "Confirm Password";
-  static const passwordResetSuccessfully =
-      "Your password has reset successfully";
+  static const passwordResetSuccessfully = "Your password has reset successfully";
   static const continueText = "Continue";
   static const searchByCountryName = "Search By Country Name";
   static const confirmPhoneNumber = "Confirm Phone Number";
@@ -126,8 +125,7 @@ class AppTexts {
   static const String egDemocrats = "e.g. Democrats";
   static const String egPresident = "e.g. President";
   static const String eg2024 = "e.g. 2024";
-  static const String notMatched =
-      "Password and confirm password doesn't match";
+  static const String notMatched = "Password and confirm password doesn't match";
   static const String replyingTo = "Replying to";
   static const String cancel = "Cancel";
   static const String reportComment = "Report comment";
@@ -142,5 +140,12 @@ class AppTexts {
   static const String deletePost = "Delete post";
   static const String turnOffComments = "Turn off comments";
   static const String myInfo = "My Info";
+  static const String viewProfile = "View Profile";
+  static const String organizations = "Organizations";
+  static const String parties = "Parties";
+  static const String vendors = "Vendors";
+  static const String issues = "Issues";
+  static const String setting = "Settings";
+  static const String logout = "Logout";
   static const String iAm18Years = "I am at least 18 years old";
 }

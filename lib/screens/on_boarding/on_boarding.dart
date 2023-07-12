@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -42,19 +43,18 @@ class OnBoarding extends StatelessWidget {
                             children: [
                               TextSpan(
                                 text: AppTexts.select,
-                                style: AppTextStyle.headingsH4.copyWith(
-                                    fontSize: 32.sp, color: AppColors.primary),
+                                style: AppTextStyle.headingsH4
+                                    .copyWith(fontSize: 32.sp, color: AppColors.primary),
                               ),
                               TextSpan(
                                   text: AppTexts.n,
-                                  style: AppTextStyle.headingsH4.copyWith(
-                                      fontSize: 32.sp, color: AppColors.accent),
+                                  style: AppTextStyle.headingsH4
+                                      .copyWith(fontSize: 32.sp, color: AppColors.accent),
                                   children: const [TextSpan()]),
                               TextSpan(
                                   text: AppTexts.elect,
                                   style: AppTextStyle.headingsH4.copyWith(
-                                      fontSize: 32.sp,
-                                      color: AppColors.secondary500),
+                                      fontSize: 32.sp, color: AppColors.secondary500),
                                   children: const [TextSpan()]),
                             ]),
                       ),
@@ -63,8 +63,8 @@ class OnBoarding extends StatelessWidget {
                       ),
                       Text(
                         AppTexts.purpose,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 16.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 16.sp, color: AppColors.generalSecondary),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -131,6 +131,7 @@ class OnBoarding extends StatelessWidget {
                         ///continue as guest button widget
                         MainButtonWithIcon(
                           onTap: () {
+                            Get.find<AuthApiController>().updateIsGuest(true);
                             Get.toNamed(routeDashboard);
                           },
                           title: AppTexts.continueAsGuest,

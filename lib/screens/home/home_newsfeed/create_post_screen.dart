@@ -40,8 +40,9 @@ class CreatePostScreen extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: MainButton(
                         onTap: () {},
-                        height: 34.h,
-                        width: 55.w,
+                        // height: 34.h,
+                        // width: 55.w,
+                        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
                         textColor: AppColors.white,
                         isActive: true,
                         title: AppTexts.post),
