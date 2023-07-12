@@ -100,7 +100,7 @@ class ProfileScreen extends StatelessWidget {
                     width: 16.w,
                   ),
                   Expanded(
-                      child: Get.find<AuthApiController>().isGuest.isFalse
+                      child: Get.find<AuthApiController>().isGuest.isTrue
                           ? ProfileIconText(
                               onTap: () {
                                 Get.find<AuthApiController>().updateIsGuest(false);
@@ -110,6 +110,9 @@ class ProfileScreen extends StatelessWidget {
                               heading: AppTexts.logout)
                           : const SizedBox()),
                 ],
+              ),
+              WidgetSpacer(
+                height: 28.h,
               ),
             ],
           ),

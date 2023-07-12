@@ -71,10 +71,17 @@ class NewsFeedWidget extends StatelessWidget {
                                   WidgetSpacer(
                                     width: 5.w,
                                   ),
-                                  Text(
-                                    AppTexts.follow,
-                                    style: AppTextStyle.bodySmallBold.copyWith(
-                                        color: AppColors.secondary500, fontSize: 14.sp),
+                                  Material(
+                                    color: Colors.transparent,
+                                    child: InkWell(
+                                      onTap: () {},
+                                      child: Text(
+                                        AppTexts.follow,
+                                        style: AppTextStyle.bodySmallBold.copyWith(
+                                            color: AppColors.secondary500,
+                                            fontSize: 14.sp),
+                                      ),
+                                    ),
                                   )
                                 ],
                               ),
