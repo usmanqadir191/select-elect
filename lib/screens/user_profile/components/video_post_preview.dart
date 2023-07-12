@@ -39,7 +39,7 @@ class VideoPostPreviewScreen extends StatelessWidget {
                           AppColors.generalPrimary
                         ], center: Alignment.center)),
                         child: AspectRatio(
-                          aspectRatio: 500.w / 400.h,
+                          aspectRatio: 400.w / 500.h,
                           child: Chewie(
                             controller: mediaPreviewCon.chewieController!,
                           ),
@@ -64,6 +64,7 @@ class VideoPostPreviewScreen extends StatelessWidget {
                             },
                             svg: AppAssets.menu,
                             showBorder: false,
+                            iconSize: 40.h,
                             iconColor: AppColors.white,
                           )
                         ]),

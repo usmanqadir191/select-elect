@@ -32,7 +32,6 @@ class CreatePostScreen extends StatelessWidget {
           appBar: customAppBar(
               showBackButton: true,
               title: AppTexts.postInfo,
-              titleSpacing: 16.w,
               centerTitle: false,
               actions: [
                 Center(
@@ -42,7 +41,8 @@ class CreatePostScreen extends StatelessWidget {
                         onTap: () {},
                         // height: 34.h,
                         // width: 55.w,
-                        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+                        padding: EdgeInsets.symmetric(
+                            vertical: 12.h, horizontal: 12.w),
                         textColor: AppColors.white,
                         isActive: true,
                         title: AppTexts.post),

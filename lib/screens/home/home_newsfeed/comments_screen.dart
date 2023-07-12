@@ -31,6 +31,7 @@ class CommentsScreen extends StatelessWidget {
                 svg: AppAssets.menu,
                 onTap: () {},
                 showBorder: false,
+                iconSize: 35.h,
                 splashRadius: 10,
               ),
             ),

@@ -119,16 +119,19 @@ class ChangePassword extends StatelessWidget {
                 WidgetSpacer(
                   height: 24.h,
                 ),
-                MainButton(
-                  onTap: () {
-                    if (formKey!.currentState!.validate()) {
-                      formKey!.currentState?.save();
-                    }
-                  },
-                  isActive:
-                      authenticationController.isChangePasswordButtonActive(),
-                  title: AppTexts.resetPassword,
-                  textColor: AppColors.white,
+                SizedBox(
+                  width: double.infinity,
+                  child: MainButton(
+                    onTap: () {
+                      if (formKey!.currentState!.validate()) {
+                        formKey!.currentState?.save();
+                      }
+                    },
+                    isActive:
+                        authenticationController.isChangePasswordButtonActive(),
+                    title: AppTexts.resetPassword,
+                    textColor: AppColors.white,
+                  ),
                 ),
               ],
             ),

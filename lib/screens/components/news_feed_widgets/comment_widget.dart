@@ -63,6 +63,7 @@ class CommentContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CommentsController>(builder: (commentsCon) {
+      commentsCon.checkBottomSheetStatus();
       return Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.start,
@@ -80,7 +81,8 @@ class CommentContent extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(8.h),
               decoration: BoxDecoration(
-                  color: commentsCon.commentLocaleModel.value.id == id
+                  color: commentsCon.commentLocaleModel.value.id == id &&
+                          commentsCon.isBottomSheetOpened.value
                       ? AppColors.primary100
                       : AppColors.generalBG1,
                   borderRadius: BorderRadius.circular(kBorderRadius8)),

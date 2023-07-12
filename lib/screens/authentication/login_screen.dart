@@ -29,71 +29,73 @@ class LoginScreen extends StatelessWidget {
         ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Text(
-                    AppTexts.login,
-                    style: AppTextStyle.headingsH4.copyWith(fontSize: 30.sp),
-                  ),
-                ],
-              ),
-              WidgetSpacer(
-                height: 24.h,
-              ),
-              EmailPhoneSwapping(
-                isEmailSelected: authenticationController.isEmailSelected.value,
-                onEmailTap: () {
-                  authenticationController.isEmailSelected.value = true;
-                  authenticationController.update();
-                },
-                onPhoneTap: () {
-                  authenticationController.isEmailSelected.value = false;
-                  authenticationController.update();
-                },
-              ),
-              if (authenticationController.isEmailSelected.value)
-                EmailLoginWidget(
-                  emailFormKey: emailFormKey,
-                )
-              else
-                PhoneLoginWidget(
-                  phoneFormKey: phoneFormKey,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                WidgetSpacer(
+                  height: 16.h,
                 ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text(
-                    AppTexts.notHaveAnAccount,
-                    style: AppTextStyle.bodyNormalRegular,
-                  ),
-                  WidgetSpacer(
-                    width: 2.w,
-                  ),
-                  InkWell(
-                    onTap: () {
-
-                      Get.toNamed(routeSignUp);
-                    },
-                    child: Text(
-                      AppTexts.signUp,
-                      style: AppTextStyle.bodyNormalBold
-                          .copyWith(color: AppColors.secondary500),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppTexts.login,
+                      style: AppTextStyle.headingsH4.copyWith(fontSize: 30.sp),
                     ),
+                  ],
+                ),
+                WidgetSpacer(
+                  height: 24.h,
+                ),
+                EmailPhoneSwapping(
+                  isEmailSelected:
+                      authenticationController.isEmailSelected.value,
+                  onEmailTap: () {
+                    authenticationController.isEmailSelected.value = true;
+                    authenticationController.update();
+                  },
+                  onPhoneTap: () {
+                    authenticationController.isEmailSelected.value = false;
+                    authenticationController.update();
+                  },
+                ),
+                if (authenticationController.isEmailSelected.value)
+                  EmailLoginWidget(
+                    emailFormKey: emailFormKey,
                   )
-                ],
-              ),
-            ],
+                else
+                  PhoneLoginWidget(
+                    phoneFormKey: phoneFormKey,
+                  ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text(
+                      AppTexts.notHaveAnAccount,
+                      style: AppTextStyle.bodyNormalRegular,
+                    ),
+                    WidgetSpacer(
+                      width: 2.w,
+                    ),
+                    InkWell(
+                      onTap: () {
+                        Get.toNamed(routeSignUp);
+                      },
+                      child: Text(
+                        AppTexts.signUp,
+                        style: AppTextStyle.bodyNormalBold
+                            .copyWith(color: AppColors.secondary500),
+                      ),
+                    )
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       );

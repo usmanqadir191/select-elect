@@ -79,7 +79,7 @@ class MainButtonWithIcon extends StatelessWidget {
               )
             else
               const SizedBox(),
-            if (isBefore ?? false)
+            if (mainAxisAlignment != null)
               WidgetSpacer(
                 width: 8.w,
               ),
@@ -89,7 +89,7 @@ class MainButtonWithIcon extends StatelessWidget {
                   AppTextStyle.bodyNormalBold
                       .copyWith(color: textColor ?? AppColors.generalPrimary),
             ),
-            if (isBefore == false)
+            if (mainAxisAlignment != null)
               WidgetSpacer(
                 width: 8.w,
               ),

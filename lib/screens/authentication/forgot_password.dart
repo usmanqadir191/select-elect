@@ -74,22 +74,25 @@ class ForgotPassword extends StatelessWidget {
                   WidgetSpacer(
                     height: 24.h,
                   ),
-                  MainButton(
-                    onTap: () {
-                      if (formKey!.currentState!.validate()) {
-                        formKey!.currentState?.save();
-                        Get.toNamed(routeChangePassword);
-                      }
-                    },
-                    isActive: (authenticationController
-                                .userLocaleModel.value.email
-                                ?.trim()
-                                .isNotEmpty ??
-                            false)
-                        ? true
-                        : false,
-                    title: AppTexts.resetPassword,
-                    textColor: AppColors.white,
+                  SizedBox(
+                    width: double.infinity,
+                    child: MainButton(
+                      onTap: () {
+                        if (formKey!.currentState!.validate()) {
+                          formKey!.currentState?.save();
+                          Get.toNamed(routeChangePassword);
+                        }
+                      },
+                      isActive: (authenticationController
+                                  .userLocaleModel.value.email
+                                  ?.trim()
+                                  .isNotEmpty ??
+                              false)
+                          ? true
+                          : false,
+                      title: AppTexts.resetPassword,
+                      textColor: AppColors.white,
+                    ),
                   ),
                 ],
               ),

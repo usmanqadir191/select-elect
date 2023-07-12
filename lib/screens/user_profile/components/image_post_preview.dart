@@ -58,6 +58,7 @@ class ImagePostPreviewScreen extends StatelessWidget {
                             },
                             svg: AppAssets.menu,
                             showBorder: false,
+                            iconSize: 40.h,
                             iconColor: AppColors.white,
                           )
                         ]),
