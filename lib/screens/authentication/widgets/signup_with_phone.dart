@@ -9,7 +9,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
-import 'package:select_elect/screens/components/buttons/icon_button.dart';
+import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
@@ -19,11 +19,13 @@ import 'package:select_elect/utils/extra_function.dart';
 class PhoneSignUpWidget extends StatelessWidget {
   final GlobalKey<FormState> phoneFormKey;
 
-  const PhoneSignUpWidget({Key? key, required this.phoneFormKey}) : super(key: key);
+  const PhoneSignUpWidget({Key? key, required this.phoneFormKey})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(
+        builder: (authenticationController) {
       return Form(
         key: phoneFormKey,
         child: Column(
@@ -34,7 +36,8 @@ class PhoneSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.firstName,
                 isRequired: true,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.fName);
@@ -54,7 +57,8 @@ class PhoneSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.lastName,
                 isRequired: true,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.lName);
@@ -80,7 +84,8 @@ class PhoneSignUpWidget extends StatelessWidget {
             ),
             IntlPhoneField(
               disableLengthCheck: true,
-              pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+              pickerDialogStyle:
+                  PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
               keyboardType: TextInputType.number,
               inputFormatters: phoneInputFormatters(),
               decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
@@ -103,22 +108,38 @@ class PhoneSignUpWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                CommonIconButton(
-                  onTap: () {},
+                CommonCheckboxButton(
+                  onTap: () {
+                    authenticationController.toggleAgeFactorCheck();
+                  },
                   svg: AppAssets.check,
-                  showBorder: false,
-                  fillColor: AppColors.primary,
+                  showBorder: authenticationController
+                              .userLocaleModel.value.isAgeFactorChecked ==
+                          true
+                      ? false
+                      : true,
+                  fillColor: authenticationController
+                              .userLocaleModel.value.isAgeFactorChecked ==
+                          true
+                      ? AppColors.primary
+                      : Colors.transparent,
                   boxShape: BoxShape.circle,
+                  splashRadius: 20,
                   height: 24.h,
                   width: 24.w,
-                  iconSize: 12,
                 ),
                 WidgetSpacer(
                   width: 8.w,
                 ),
-                Text(
-                  AppTexts.iAm18Years,
-                  style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                GestureDetector(
+                  onTap: () {
+                    authenticationController.toggleAgeFactorCheck();
+                  },
+                  child: Text(
+                    AppTexts.iAm18Years,
+                    style:
+                        AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                  ),
                 ),
               ],
             ),

@@ -19,16 +19,17 @@ class MediaPreviewController extends GetxController {
 
   initializePlayer({isFile = false}) async {
     chewieController = ChewieController(
-        videoPlayerController:
-            VideoPlayerController.networkUrl(Uri.parse(videoURL.value)),
-        autoPlay: true,
-        showOptions: true,
-        showControls: true,
-        draggableProgressBar: true,
-        allowMuting: true,
-        allowPlaybackSpeedChanging: true,
-        showControlsOnInitialize: true,
-        autoInitialize: true);
+      videoPlayerController:
+          VideoPlayerController.networkUrl(Uri.parse(videoURL.value)),
+      autoPlay: true,
+      showOptions: true,
+      showControls: true,
+      draggableProgressBar: true,
+      allowMuting: true,
+      allowPlaybackSpeedChanging: true,
+      showControlsOnInitialize: true,
+      autoInitialize: true,
+    );
     isInitialized.value = true;
     update();
   }
@@ -36,6 +37,10 @@ class MediaPreviewController extends GetxController {
   updateFile(File mediaFile) {
     file = mediaFile;
     update();
+  }
+
+  disposeVideoControllers() {
+    chewieController?.pause();
   }
 
   updateUserAboutSeeMore() {

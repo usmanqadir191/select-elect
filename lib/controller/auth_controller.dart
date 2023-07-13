@@ -24,6 +24,7 @@ class AuthenticationController extends GetxController {
     } else if (typeEnum == UserDataEnums.password) {
       userLocaleModel.value.password = value;
     } else if (typeEnum == UserDataEnums.confirmPassword) {
+      userLocaleModel.value.confirmPassword = value;
     } else if (typeEnum == UserDataEnums.phone) {
       userLocaleModel.value.phone = value;
     }
@@ -51,11 +52,12 @@ class AuthenticationController extends GetxController {
     }
   }
 
-  ///check login with email button state
+  ///check signup with email button state
   isEmailSignUpButtonActive() {
     if ((userLocaleModel.value.firstName?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.lastName?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.email?.trim().isNotEmpty ?? false) &&
+        (userLocaleModel.value.isAgeFactorChecked == true) &&
         (userLocaleModel.value.password?.trim().isNotEmpty ?? false)) {
       return true;
     } else {
@@ -63,10 +65,11 @@ class AuthenticationController extends GetxController {
     }
   }
 
-  ///check login with email button state
+  ///check signup with phone button state
   isPhoneSignUpButtonActive() {
     if ((userLocaleModel.value.firstName?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.lastName?.trim().isNotEmpty ?? false) &&
+        (userLocaleModel.value.isAgeFactorChecked == true) &&
         (userLocaleModel.value.phone?.trim().isNotEmpty ?? false)) {
       return true;
     } else {
@@ -81,5 +84,12 @@ class AuthenticationController extends GetxController {
     } else {
       false;
     }
+  }
+
+  ///toggle age factor button state
+  toggleAgeFactorCheck() {
+    userLocaleModel.value.isAgeFactorChecked =
+        !userLocaleModel.value.isAgeFactorChecked!;
+    update();
   }
 }

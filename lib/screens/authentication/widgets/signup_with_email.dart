@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -122,22 +123,38 @@ class EmailSignUpWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                CommonIconButton(
-                  onTap: () {},
+                CommonCheckboxButton(
+                  onTap: () {
+                    authenticationController.toggleAgeFactorCheck();
+                  },
                   svg: AppAssets.check,
-                  showBorder: false,
-                  fillColor: AppColors.primary,
+                  showBorder: authenticationController
+                              .userLocaleModel.value.isAgeFactorChecked ==
+                          true
+                      ? false
+                      : true,
+                  fillColor: authenticationController
+                              .userLocaleModel.value.isAgeFactorChecked ==
+                          true
+                      ? AppColors.primary
+                      : Colors.transparent,
                   boxShape: BoxShape.circle,
+                  splashRadius: 20,
                   height: 24.h,
                   width: 24.w,
-                  iconSize: 12,
                 ),
                 WidgetSpacer(
                   width: 8.w,
                 ),
-                Text(
-                  AppTexts.iAm18Years,
-                  style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                GestureDetector(
+                  onTap: () {
+                    authenticationController.toggleAgeFactorCheck();
+                  },
+                  child: Text(
+                    AppTexts.iAm18Years,
+                    style:
+                        AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                  ),
                 ),
               ],
             ),

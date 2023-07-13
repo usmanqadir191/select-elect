@@ -27,7 +27,7 @@ class UserMedia extends StatelessWidget {
                 Get.toNamed(routeImagePostPreview);
               } else {
                 mediaPreviewCon.videoURL.value =
-                    "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+                    "https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4";
                 mediaPreviewCon.update();
                 mediaPreviewCon.initializePlayer();
                 Get.toNamed(routeVideoPostPreview);

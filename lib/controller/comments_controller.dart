@@ -10,6 +10,9 @@ class CommentsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    ever(isBottomSheetOpened, (value) {
+      isBottomSheetOpened.value = value;
+    });
   }
 
   updateCommentLocaleModel(CommentModel commentModel) {
@@ -21,18 +24,11 @@ class CommentsController extends GetxController {
     focusNode.value = focus;
   }
 
-  bool checkBottomSheetStatus() {
+  checkBottomSheetStatus() {
     if (Get.isBottomSheetOpen == true) {
       isBottomSheetOpened.value = true;
-      Future.delayed(const Duration(milliseconds: 300), () {
-        update();
-      });
     } else {
-      isBottomSheetOpened.value = true;
-      Future.delayed(const Duration(milliseconds: 300), () {
-        update();
-      });
+      isBottomSheetOpened.value = false;
     }
-    return isBottomSheetOpened.value;
   }
 }

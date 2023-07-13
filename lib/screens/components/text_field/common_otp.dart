@@ -134,16 +134,18 @@ class _CommonOTPState extends State<CommonOTP> {
         WidgetSpacer(
           height: 24.h,
         ),
-        MainButton(
-          onTap: () {
-            Get.toNamed(routeDashboard);
-          },
-          isActive: isActive,
-          height: 55.h,
-          title: isActive
-              ? AppTexts.didNotGetTheCode
-              : "${AppTexts.didNotGetTheCode}(${_start.toString()})",
-          textColor: AppColors.white,
+        SizedBox(
+          width: double.infinity,
+          child: MainButton(
+            onTap: () {
+              Get.toNamed(routeDashboard);
+            },
+            isActive: isActive,
+            title: isActive
+                ? AppTexts.didNotGetTheCode
+                : "${AppTexts.didNotGetTheCode}(${_start.toString()})",
+            textColor: AppColors.white,
+          ),
         ),
       ],
     );

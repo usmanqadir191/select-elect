@@ -52,9 +52,9 @@ class MainButtonWithIcon extends StatelessWidget {
     return InkWell(
       onTap: isActive == true ? onTap : null,
       child: Container(
-        height: height ?? 48.h,
-        width: width ?? SizeConfig.screenWidth,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        // height: height ?? 48.h,
+        // width: width ?? SizeConfig.screenWidth,
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
         decoration: BoxDecoration(
             color: color ??
                 (isOutlined == true ? Colors.transparent : AppColors.primary),

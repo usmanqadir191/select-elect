@@ -81,8 +81,7 @@ class CommentContent extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(8.h),
               decoration: BoxDecoration(
-                  color: commentsCon.commentLocaleModel.value.id == id &&
-                          commentsCon.isBottomSheetOpened.value
+                  color: commentsCon.commentLocaleModel.value.id == id
                       ? AppColors.primary100
                       : AppColors.generalBG1,
                   borderRadius: BorderRadius.circular(kBorderRadius8)),

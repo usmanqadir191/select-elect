@@ -150,7 +150,11 @@ class ImagePostPreviewScreen extends StatelessWidget {
                               color: AppColors.white,
                             ),
                           ],
-                        )
+                        ),
+                        WidgetSpacer(
+                          height: Get.mediaQuery.viewInsets.bottom +
+                              Get.mediaQuery.padding.bottom,
+                        ),
                       ],
                     ),
                   ))

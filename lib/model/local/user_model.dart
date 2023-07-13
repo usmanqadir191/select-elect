@@ -5,6 +5,7 @@ class UserModel {
   String? phone;
   String? password;
   String? confirmPassword;
+  bool? isAgeFactorChecked;
 
   UserModel(
       {this.firstName,
@@ -12,5 +13,6 @@ class UserModel {
       this.email,
       this.phone,
       this.password,
-      this.confirmPassword});
+      this.confirmPassword,
+      this.isAgeFactorChecked = false});
 }

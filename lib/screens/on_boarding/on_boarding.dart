@@ -43,18 +43,21 @@ class OnBoarding extends StatelessWidget {
                             children: [
                               TextSpan(
                                 text: AppTexts.select,
-                                style: AppTextStyle.headingsH4
-                                    .copyWith(fontSize: 32.sp, color: AppColors.primary),
+                                style: AppTextStyle.headingsH4.copyWith(
+                                    fontSize: 32.sp,
+                                    color: AppColors.primary),
                               ),
                               TextSpan(
                                   text: AppTexts.n,
-                                  style: AppTextStyle.headingsH4
-                                      .copyWith(fontSize: 32.sp, color: AppColors.accent),
+                                  style: AppTextStyle.headingsH4.copyWith(
+                                      fontSize: 32.sp,
+                                      color: AppColors.accent),
                                   children: const [TextSpan()]),
                               TextSpan(
                                   text: AppTexts.elect,
                                   style: AppTextStyle.headingsH4.copyWith(
-                                      fontSize: 32.sp, color: AppColors.secondary500),
+                                      fontSize: 32.sp,
+                                      color: AppColors.secondary500),
                                   children: const [TextSpan()]),
                             ]),
                       ),
@@ -63,8 +66,9 @@ class OnBoarding extends StatelessWidget {
                       ),
                       Text(
                         AppTexts.purpose,
-                        style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 16.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodyNormalRegular.copyWith(
+                            fontSize: 16.sp,
+                            color: AppColors.generalSecondary),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -170,7 +174,7 @@ class OnBoarding extends StatelessWidget {
 
                           //spacer
                           WidgetSpacer(
-                            width: 16.w,
+                            width: 16.h,
                           ),
 
                           //sign in with apple button widget
