@@ -43,8 +43,7 @@ class CommentsScreen extends StatelessWidget {
             Expanded(
                 child: ListView.builder(
                     itemCount: 4,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                     itemBuilder: (context, index) {
                       return CommentWidget(
                         hasChild: index % 2 == 0 ? true : false,
@@ -63,35 +62,31 @@ class CommentsScreen extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-                  decoration: const BoxDecoration(
-                      color: AppColors.background,
-                      boxShadow: [
-                        BoxShadow(
-                            spreadRadius: 0,
-                            blurRadius: 24,
-                            offset: Offset(0, -8),
-                            color: AppColors.generalBGG)
-                      ]),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                  decoration:
+                      const BoxDecoration(color: AppColors.background, boxShadow: [
+                    BoxShadow(
+                        spreadRadius: 0,
+                        blurRadius: 24,
+                        offset: Offset(0, -8),
+                        color: AppColors.generalBGG)
+                  ]),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (commentsCon.commentLocaleModel.value.replyingTo !=
-                          null)
+                      if (commentsCon.commentLocaleModel.value.replyingTo != null)
                         Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
                               AppTexts.replyingTo,
-                              style: AppTextStyle.bodySmallRegular
-                                  .copyWith(fontSize: 14.sp),
+                              style:
+                                  AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
                             ),
                             Text(
                               " ${commentsCon.commentLocaleModel.value.replyingTo ?? ""}",
-                              style: AppTextStyle.bodySmallBold
-                                  .copyWith(fontSize: 14.sp),
+                              style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
                             ),
                             Container(
                               height: 2,
@@ -103,24 +98,19 @@ class CommentsScreen extends StatelessWidget {
                             ),
                             TextButtonWidget(
                               onTap: () {
-                                commentsCon.commentLocaleModel.value
-                                    .isLongPress = false;
-                                commentsCon.commentLocaleModel.value.isReply =
-                                    false;
+                                commentsCon.commentLocaleModel.value.isLongPress = false;
+                                commentsCon.commentLocaleModel.value.isReply = false;
                                 commentsCon.commentLocaleModel.value.id = null;
-                                commentsCon
-                                    .commentLocaleModel.value.replyingTo = null;
+                                commentsCon.commentLocaleModel.value.replyingTo = null;
                                 commentsCon.update();
                               },
                               label: AppTexts.cancel,
                               textStyle: AppTextStyle.bodySmallBold.copyWith(
-                                  fontSize: 12.sp,
-                                  color: AppColors.statesError500),
+                                  fontSize: 12.sp, color: AppColors.statesError500),
                             )
                           ],
                         ),
-                      if (commentsCon.commentLocaleModel.value.replyingTo !=
-                          null)
+                      if (commentsCon.commentLocaleModel.value.replyingTo != null)
                         WidgetSpacer(
                           height: 8.h,
                         ),
@@ -136,18 +126,16 @@ class CommentsScreen extends StatelessWidget {
                               },
                               maxLines: 4,
                               minLines: 1,
-                              autoFocused: commentsCon
-                                          .commentLocaleModel.value.isReply ==
-                                      true
-                                  ? true
-                                  : false,
+                              autoFocused:
+                                  commentsCon.commentLocaleModel.value.isReply == true
+                                      ? true
+                                      : false,
                               hintText: "${AppTexts.commentAs} Cory Skinner",
-                              contentPadding: EdgeInsets.symmetric(
-                                  vertical: 8.5.h, horizontal: 16.w),
+                              contentPadding:
+                                  EdgeInsets.symmetric(vertical: 8.5.h, horizontal: 16.w),
                               showLabel: false,
                               onChanged: (value) {
-                                commentsCon.commentLocaleModel.value.text =
-                                    value;
+                                commentsCon.commentLocaleModel.value.text = value;
                                 commentsCon.update();
                               },
                             ),
@@ -158,19 +146,19 @@ class CommentsScreen extends StatelessWidget {
                           CommonIconButton(
                             svg: AppAssets.send,
                             onTap: () {},
-                            height: 42.h,
-                            width: 40.w,
                             showBorder: false,
-                            fillColor: (commentsCon.commentLocaleModel.value
-                                        .text?.isNotEmpty ??
-                                    false)
-                                ? AppColors.primary
-                                : AppColors.generalDisabled,
-                            iconColor: (commentsCon.commentLocaleModel.value
-                                        .text?.isNotEmpty ??
-                                    false)
-                                ? AppColors.white
-                                : AppColors.generalOnDisabled,
+                            padding:
+                                EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+                            fillColor:
+                                (commentsCon.commentLocaleModel.value.text?.isNotEmpty ??
+                                        false)
+                                    ? AppColors.primary
+                                    : AppColors.generalDisabled,
+                            iconColor:
+                                (commentsCon.commentLocaleModel.value.text?.isNotEmpty ??
+                                        false)
+                                    ? AppColors.white
+                                    : AppColors.generalOnDisabled,
                           )
                         ],
                       )

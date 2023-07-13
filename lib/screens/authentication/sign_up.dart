@@ -19,8 +19,7 @@ class SignUpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(
-        builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
@@ -43,7 +42,7 @@ class SignUpScreen extends StatelessWidget {
                       authenticationController.isEmailSelected.value
                           ? AppTexts.signUpWithEmail
                           : AppTexts.signUpWithPhone,
-                      style: AppTextStyle.headingsH4.copyWith(fontSize: 30.sp),
+                      style: AppTextStyle.headingsH4.copyWith(fontSize: 32.sp),
                     ),
                   ],
                 ),
@@ -64,7 +63,7 @@ class SignUpScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
+                    Text(
                       AppTexts.alreadyHaveAnAccount,
                       style: AppTextStyle.bodyNormalRegular,
                     ),

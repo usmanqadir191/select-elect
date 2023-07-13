@@ -42,7 +42,7 @@ class MyApp extends StatelessWidget {
                 child = easyLoading(context, child);
                 Util.setEasyLoading();
                 return MediaQuery(
-                  data: MediaQuery.of(context).copyWith(textScaleFactor: 0.90.sp),
+                  data: MediaQuery.of(context).copyWith(textScaleFactor: 1.sp),
                   child: child,
                 );
               },

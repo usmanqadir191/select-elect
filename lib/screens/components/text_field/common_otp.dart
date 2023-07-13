@@ -141,6 +141,7 @@ class _CommonOTPState extends State<CommonOTP> {
               Get.toNamed(routeDashboard);
             },
             isActive: isActive,
+            height: 55.h,
             title: isActive
                 ? AppTexts.didNotGetTheCode
                 : "${AppTexts.didNotGetTheCode}(${_start.toString()})",

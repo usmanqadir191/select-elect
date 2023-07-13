@@ -44,7 +44,7 @@ class EndorsementTile extends StatelessWidget {
                   WidgetSpacer(
                     width: 4.w,
                   ),
-                  const Text(
+                  Text(
                     "·",
                     style: AppTextStyle.bodySmallBold,
                   ),

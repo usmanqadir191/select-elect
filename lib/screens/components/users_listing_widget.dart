@@ -37,7 +37,7 @@ class UsersListItemWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             UserAvatar(
-              radius: 20.h,
+              radius: 25.r,
             ),
             WidgetSpacer(
               width: 16.w,
@@ -48,16 +48,14 @@ class UsersListItemWidget extends StatelessWidget {
               children: [
                 Text(
                   "Cory Skinner",
-                  style:
-                      AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
+                  style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
                 ),
                 if (subTitle != null)
                   Padding(
                     padding: EdgeInsets.only(top: 5.h),
                     child: Text(
                       "Speaker",
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 12.sp),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 12.sp),
                     ),
                   ),
               ],
@@ -68,9 +66,10 @@ class UsersListItemWidget extends StatelessWidget {
           MainButton(
             onTap: onFollowTap,
             title: AppTexts.follow,
-            width: 66.w,
-            height: 32.h,
+            padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
             textColor: AppColors.white,
+            titleStyle: AppTextStyle.bodySmallBold
+                .copyWith(color: AppColors.white, fontSize: 14.sp),
             isActive: true,
           )
       ],

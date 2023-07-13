@@ -127,7 +127,7 @@ class NotLoggedIn extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Text(
+              Text(
                 AppTexts.alreadyHaveAnAccount,
                 style: AppTextStyle.bodyNormalRegular,
               ),

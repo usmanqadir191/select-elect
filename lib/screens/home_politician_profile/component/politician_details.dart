@@ -24,9 +24,6 @@ class PoliticianDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
       return ListView(
-        shrinkWrap: true,
-        physics: ScrollPhysics(),
-        //   crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CommonExpandable(
             onExpand: () {
@@ -90,7 +87,9 @@ class PoliticianDetails extends StatelessWidget {
                 : AppAssets.angleDown,
             expandData: homeController.isPersonalInfoOpen.isTrue
                 ? Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                    ),
                     child: const Column(
                       children: [
                         CommonInfoTile(
@@ -139,23 +138,26 @@ class PoliticianDetails extends StatelessWidget {
                     shrinkWrap: true,
                     physics: ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
-                      return CommonExpandable(
-                        isBgRequired: false,
-                        onExpand: () {
-                          homeController.isSocialOpen.value =
-                              homeController.isSocialOpen.value;
-                          homeController.update();
-                        },
-                        heading: accordionHeading[index],
-                        svgImg: homeController.isSocialOpen.isTrue
-                            ? AppAssets.angleUp
-                            : AppAssets.angleDown,
-                        expandData: accordionHeading[index] == "Education"
-                            ? Container(
-                                margin: EdgeInsets.symmetric(
-                                    horizontal: 16.w, vertical: 16.h),
-                                child: const EducationAccordion())
-                            : SizedBox(),
+                      return Container(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: CommonExpandable(
+                          isBgRequired: false,
+                          onExpand: () {
+                            homeController.isSocialOpen.value =
+                                homeController.isSocialOpen.value;
+                            homeController.update();
+                          },
+                          heading: accordionHeading[index],
+                          svgImg: homeController.isSocialOpen.isTrue
+                              ? AppAssets.angleUp
+                              : AppAssets.angleDown,
+                          expandData: accordionHeading[index] == "Education"
+                              ? Container(
+                                  margin: EdgeInsets.symmetric(
+                                      horizontal: 16.w, vertical: 16.h),
+                                  child: const EducationAccordion())
+                              : SizedBox(),
+                        ),
                       );
                     },
                   )

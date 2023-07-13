@@ -26,7 +26,7 @@ class ProfileStateFollowers extends StatelessWidget {
             shrinkWrap: true,
             itemBuilder: (context, index) {
               return Container(
-                margin: EdgeInsets.only(bottom: 12.h),
+                margin: EdgeInsets.only(bottom: 22.h),
                 child: UsersListItemWidget(
                   title: "Cory Skinner",
                   isFollowed: index % 2 == 0 ? false : true,

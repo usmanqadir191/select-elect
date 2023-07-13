@@ -32,10 +32,7 @@ PreferredSizeWidget customAppBar({
     title: (title != null)
         ? Text(
             title,
-            style: textStyle ??
-                AppTextStyle.headingH6.copyWith(
-                  fontSize: 20.sp,
-                ),
+            style: textStyle ?? AppTextStyle.headingH6,
           )
         : null,
     automaticallyImplyLeading: false,

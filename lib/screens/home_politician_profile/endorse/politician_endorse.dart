@@ -32,10 +32,10 @@ class PoliticianEndorse extends StatelessWidget {
           actions: [
             UnconstrainedBox(
               child: MainButton(
-                height: 32.h,
-                width: 60.w,
                 title: AppTexts.submit,
                 isActive: true,
+                titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                 textColor: AppColors.background,
                 onTap: () {},
               ),
@@ -67,7 +67,7 @@ class PoliticianEndorse extends StatelessWidget {
                     outerLabelText: AppTexts.endorseMessage,
                     hintText: "",
                     contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       ///TODO of email on saved
                     },
@@ -82,7 +82,7 @@ class PoliticianEndorse extends StatelessWidget {
                 ),
                 Text(
                   AppTexts.whoIsEndorsing,
-                  style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+                  style: AppTextStyle.bodySmallMedium,
                 ),
                 ListView.builder(
                   itemCount: whoIsEndorsing.length,

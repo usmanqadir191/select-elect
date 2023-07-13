@@ -311,18 +311,18 @@ class HomeBallotResult extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          const Text(
+                          Text(
                             "Joseph R. Biden",
                             style: AppTextStyle.bodySmallRegular,
                           ),
                           SizedBox(
                             width: 24.w,
-                            child: const Text(
+                            child: Text(
                               AppTexts.vs,
                               style: AppTextStyle.bodySmallRegular,
                             ),
                           ),
-                          const Text(
+                          Text(
                             "Donald J. Trump",
                             style: AppTextStyle.bodySmallRegular,
                           )

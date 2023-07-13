@@ -1,30 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 
 class AppTextStyle {
-  static const TextStyle headingH6 = TextStyle(
+  static TextStyle headingH6 = TextStyle(
     fontWeight: FontWeight.w700,
     fontFamily: kRoboto,
     color: AppColors.generalPrimary,
+    fontSize: 20.sp,
     height: 1.4,
   );
 
-  static const TextStyle bodyNormalBold = TextStyle(
+  static TextStyle bodyNormalBold = TextStyle(
     fontWeight: FontWeight.w700,
     fontFamily: kRoboto,
     color: AppColors.generalPrimary,
+    fontSize: 16.sp,
     height: 1.4,
   );
-  static const TextStyle bodyNormalRegular = TextStyle(
+  static TextStyle bodyNormalRegular = TextStyle(
     fontWeight: FontWeight.w400,
     height: 1.4,
     color: AppColors.generalPrimary,
+    fontSize: 16.sp,
     fontFamily: kRoboto,
   );
-  static const TextStyle bodyNormalMedium = TextStyle(
+  static TextStyle bodyNormalMedium = TextStyle(
     fontWeight: FontWeight.w500,
     height: 1.4,
+    fontSize: 16.sp,
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
   );
@@ -36,45 +41,51 @@ class AppTextStyle {
     height: 1.4,
   );
 
-  static const TextStyle bodySmallMedium = TextStyle(
+  static TextStyle bodySmallMedium = TextStyle(
     fontWeight: FontWeight.w500,
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
+    fontSize: 14.sp,
     height: 1.4,
   );
 
-  static const TextStyle bodySmallBold = TextStyle(
+  static TextStyle bodySmallBold = TextStyle(
     fontWeight: FontWeight.w700,
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
+    fontSize: 14.sp,
     height: 1.4,
   );
 
-  static const bodySmallRegular = TextStyle(
+  static TextStyle bodySmallRegular = TextStyle(
     fontWeight: FontWeight.w400,
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
+    fontSize: 14.sp,
     height: 1.4,
   );
 
-  static const captionRegular = TextStyle(
+  static TextStyle captionRegular = TextStyle(
     fontWeight: FontWeight.w400,
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
+    fontSize: 12.sp,
     height: 1.4,
   );
 
-  static const captionMedium = TextStyle(
+  static TextStyle captionMedium = TextStyle(
     fontWeight: FontWeight.w500,
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
+    fontSize: 12.sp,
     height: 1.4,
   );
 
-  static const captionBold = TextStyle(
+  static TextStyle captionBold = TextStyle(
     fontWeight: FontWeight.w700,
     color: AppColors.generalPrimary,
     fontFamily: kRoboto,
+    fontSize: 12.sp,
     height: 1.4,
   );
 }

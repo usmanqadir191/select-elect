@@ -71,7 +71,16 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                       return Stack(
                         children: [
                           GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              homeController.updateBallotCompareIndexTwo(index);
+
+                              if (homeController.compareList.length <= 1) {
+                                homeController.compareList.insert(1, "as");
+                              } else {
+                                homeController.compareList.removeAt(1);
+                                homeController.compareList.insert(1, "as");
+                              }
+                            },
                             child: CommonCandidateImage(
                               image: resultImage[index],
                               index: index,
@@ -125,37 +134,40 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    const Text(
+                    Text(
                       "Joseph R. Biden",
                       style: AppTextStyle.bodySmallRegular,
                     ),
                     SizedBox(
                       width: 24.w,
-                      child: const Text(
+                      child: Text(
                         AppTexts.vs,
                         style: AppTextStyle.bodySmallRegular,
                       ),
                     ),
-                    const Text(
+                    Text(
                       "Donald J. Trump",
                       style: AppTextStyle.bodySmallRegular,
                     )
                   ],
                 ),
               ),
-              MainButton(
-                title: homeController.compareList.length == 1
-                    ? AppTexts.selectOneMorePerson
-                    : homeController.compareList.length == 2
-                        ? AppTexts.compare
-                        : "",
-                isActive: homeController.compareList.length == 2 ? true : false,
-                onTap: () {
-                  Get.toNamed(routeHomeBallotCompareResult);
-                },
-                textColor: homeController.compareList.length == 2
-                    ? AppColors.white
-                    : AppColors.generalOnDisabled,
+              SizedBox(
+                width: double.infinity,
+                child: MainButton(
+                  title: homeController.compareList.length == 1
+                      ? AppTexts.selectOneMorePerson
+                      : homeController.compareList.length == 2
+                          ? AppTexts.compare
+                          : "",
+                  isActive: homeController.compareList.length == 2 ? true : false,
+                  onTap: () {
+                    Get.toNamed(routeHomeBallotCompareResult);
+                  },
+                  textColor: homeController.compareList.length == 2
+                      ? AppColors.white
+                      : AppColors.generalOnDisabled,
+                ),
               )
             ],
           ),
