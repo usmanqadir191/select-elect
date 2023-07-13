@@ -42,30 +42,27 @@ class PoliticianStats extends StatelessWidget {
             children: [
               Text(
                 partyName,
-                style: AppTextStyle.bodySmallBold
-                    .copyWith(fontSize: 12.sp, color: AppColors.primary),
+                style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
               Text(
                 politicianName,
-                style: AppTextStyle.headingH6.copyWith(
-                  fontSize: 20.sp,
-                ),
+                style: AppTextStyle.headingH6,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
               Text(
                 position,
                 style: AppTextStyle.bodySmallRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
+                    .copyWith(color: AppColors.generalSecondary),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
               Text(
                 positionDate,
                 style: AppTextStyle.bodySmallRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
+                    .copyWith(color: AppColors.generalSecondary),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -94,8 +91,8 @@ class PoliticianStats extends StatelessWidget {
                     ),
                     Text(
                       AppTexts.follower,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
+                      style: AppTextStyle.captionRegular
+                          .copyWith(color: AppColors.generalSecondary),
                     ),
                   ],
                 ),
@@ -114,7 +111,7 @@ class PoliticianStats extends StatelessWidget {
                     ),
                     Text(
                       AppTexts.endorsements,
-                      style: AppTextStyle.bodyNormalRegular
+                      style: AppTextStyle.captionRegular
                           .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                     ),
                   ],
@@ -134,7 +131,7 @@ class PoliticianStats extends StatelessWidget {
                     ),
                     Text(
                       AppTexts.likes,
-                      style: AppTextStyle.bodyNormalRegular
+                      style: AppTextStyle.captionRegular
                           .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                     ),
                   ],
@@ -154,7 +151,7 @@ class PoliticianStats extends StatelessWidget {
                     ),
                     Text(
                       AppTexts.volunteers,
-                      style: AppTextStyle.bodyNormalRegular
+                      style: AppTextStyle.captionRegular
                           .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                     ),
                   ],
@@ -174,9 +171,8 @@ class PoliticianStats extends StatelessWidget {
                 child: MainButton(
                     title: AppTexts.follow,
                     isActive: true,
-                    // height: 40.h,
-                    titleStyle: AppTextStyle.bodyNormalBold
-                        .copyWith(fontSize: 16.sp, color: AppColors.background),
+                    titleStyle:
+                        AppTextStyle.bodySmallBold.copyWith(color: AppColors.background),
                     onTap: followOnTap),
               ),
               WidgetSpacer(
@@ -187,8 +183,8 @@ class PoliticianStats extends StatelessWidget {
                     title: AppTexts.endorse,
                     isActive: true,
                     isOutlined: true,
-                    titleStyle: AppTextStyle.bodyNormalBold
-                        .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                    titleStyle: AppTextStyle.bodySmallBold
+                        .copyWith(color: AppColors.generalPrimary),
                     onTap: endorseOnTap),
               ),
               WidgetSpacer(
@@ -210,8 +206,8 @@ class PoliticianStats extends StatelessWidget {
                 isActive: true,
                 height: 40.h,
                 isOutlined: true,
-                titleStyle: AppTextStyle.bodyNormalBold
-                    .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                titleStyle:
+                    AppTextStyle.bodySmallBold.copyWith(color: AppColors.generalPrimary),
                 onTap: becomeVolunteerOnTap),
           ),
         ),

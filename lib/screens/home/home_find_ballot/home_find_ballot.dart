@@ -43,7 +43,7 @@ class HomeFindBallot extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.findYourBallot,
-                      style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+                      style: AppTextStyle.headingH6,
                     ),
                     WidgetSpacer(
                       height: 24.h,

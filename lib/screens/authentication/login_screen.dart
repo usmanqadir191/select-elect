@@ -20,8 +20,7 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(
-        builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
@@ -42,7 +41,7 @@ class LoginScreen extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.login,
-                      style: AppTextStyle.headingsH4.copyWith(fontSize: 30.sp),
+                      style: AppTextStyle.headingsH4.copyWith(fontSize: 32.sp),
                     ),
                   ],
                 ),
@@ -50,8 +49,7 @@ class LoginScreen extends StatelessWidget {
                   height: 24.h,
                 ),
                 EmailPhoneSwapping(
-                  isEmailSelected:
-                      authenticationController.isEmailSelected.value,
+                  isEmailSelected: authenticationController.isEmailSelected.value,
                   onEmailTap: () {
                     authenticationController.isEmailSelected.value = true;
                     authenticationController.update();
@@ -75,7 +73,7 @@ class LoginScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
+                    Text(
                       AppTexts.notHaveAnAccount,
                       style: AppTextStyle.bodyNormalRegular,
                     ),

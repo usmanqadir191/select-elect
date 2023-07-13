@@ -9,7 +9,7 @@ class PostCaptionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       "We are introducing new construction policies w.e.f 23rd of August 2023, in Ohio",
-      style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+      style: AppTextStyle.bodyNormalRegular,
     );
   }
 }

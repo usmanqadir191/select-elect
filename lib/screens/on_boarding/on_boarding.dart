@@ -47,15 +47,15 @@ class OnBoarding extends StatelessWidget {
                                     .copyWith(fontSize: 32.sp, color: AppColors.primary),
                               ),
                               TextSpan(
-                                  text: AppTexts.n,
-                                  style: AppTextStyle.headingsH4
-                                      .copyWith(fontSize: 32.sp, color: AppColors.accent),
-                                  children: const [TextSpan()]),
+                                text: AppTexts.n,
+                                style: AppTextStyle.headingsH4
+                                    .copyWith(fontSize: 32.sp, color: AppColors.accent),
+                              ),
                               TextSpan(
-                                  text: AppTexts.elect,
-                                  style: AppTextStyle.headingsH4.copyWith(
-                                      fontSize: 32.sp, color: AppColors.secondary500),
-                                  children: const [TextSpan()]),
+                                text: AppTexts.elect,
+                                style: AppTextStyle.headingsH4.copyWith(
+                                    fontSize: 32.sp, color: AppColors.secondary500),
+                              ),
                             ]),
                       ),
                       WidgetSpacer(
@@ -64,7 +64,7 @@ class OnBoarding extends StatelessWidget {
                       Text(
                         AppTexts.purpose,
                         style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 16.sp, color: AppColors.generalSecondary),
+                            .copyWith(color: AppColors.generalSecondary),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -195,7 +195,7 @@ class OnBoarding extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          const Text(
+                          Text(
                             AppTexts.alreadyHaveAnAccount,
                             style: AppTextStyle.bodyNormalRegular,
                           ),

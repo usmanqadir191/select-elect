@@ -106,17 +106,21 @@ const List<Tab> userProfileTabs = [
   ),
 ];
 
-const List<Tab> homePoliticianStatsTab = [
-  Tab(
+List<Tab> homePoliticianStatsTab = [
+  const Tab(
+    iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.follower),
   ),
-  Tab(
+  const Tab(
+    iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.endorsements),
   ),
-  Tab(
+  const Tab(
+    iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.likes),
   ),
-  Tab(
+  const Tab(
+    iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.volunteers),
   ),
 ];

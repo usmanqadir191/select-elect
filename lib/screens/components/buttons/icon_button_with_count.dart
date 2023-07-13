@@ -37,7 +37,7 @@ class IconButtonWithCount extends StatelessWidget {
             child: SvgDisplayComponent(
               iconPath: iconPath,
               height: iconHeight ?? 20.h,
-              width: iconWidth ?? 20.w,
+              width: iconWidth ?? 20.h,
               color: color,
             ),
           ),
@@ -52,7 +52,7 @@ class IconButtonWithCount extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 1.w, vertical: 5.h),
               child: Text(
                 countWithUnit!,
-                style: AppTextStyle.captionMedium.copyWith(fontSize: 12.sp, color: color),
+                style: AppTextStyle.bodySmallMedium.copyWith(color: color),
               ),
             ),
           )

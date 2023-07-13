@@ -51,10 +51,7 @@ class NewsFeedWidget extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            Text(
-                              "Cory Skinner",
-                              style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
-                            ),
+                            Text("Cory Skinner", style: AppTextStyle.bodySmallBold),
                             if (fromProfile != true)
                               Row(
                                 children: [

@@ -6,7 +6,7 @@ class AppTexts {
   static const String n = "n";
   static const String elect = "Elect";
   static const String purpose =
-      "Where voters can find  authentic candidates’ data\nsourced from local, state and national authorities";
+      "Where voters can find authentic candidates’ data sourced from local, state and national authorities";
   static const String continueWithPhone = "Signup with Phone Number";
   static const String signUpWithPhone = "Signup with Phone\nNumber";
   static const String signUpWithEmail = "Signup with Email";
@@ -49,8 +49,7 @@ class AppTexts {
   static const String campaign = "Campaigns";
   static const String emptyField = "This field cannot be empty";
   static const String invalidEmail = "This email is invalid";
-  static const String emailContainWhiteSpaces =
-      "Email should not contain white space";
+  static const String emailContainWhiteSpaces = "Email should not contain white space";
   static const String passwordLength = "Password must be at least 6 characters";
   static const String completeProfile = "Complete Profile";
   static const String addYourDetails = "Add your details";
@@ -79,8 +78,7 @@ class AppTexts {
   static const String message = "Message";
   static const String selectVolunteerType = "Select Volunteer Type";
   static const String submit = "Submit";
-  static const String createAnAccountToContinue =
-      "Create an account to continue";
+  static const String createAnAccountToContinue = "Create an account to continue";
   static const String join = "Join";
   static const String whatOnYourMind = "What’s on your mind?";
   static const String comment = "Comment";

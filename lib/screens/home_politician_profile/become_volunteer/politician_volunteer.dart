@@ -37,6 +37,7 @@ class PoliticianVolunteer extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                   title: AppTexts.submit,
                   isActive: true,
+                  titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                   textColor: AppColors.background,
                   onTap: () {},
                 ),
@@ -132,7 +133,7 @@ class PoliticianVolunteer extends StatelessWidget {
                     WidgetSpacer(
                       height: 16.h,
                     ),
-                    const Text(
+                    Text(
                       AppTexts.selectVolunteerType,
                       style: AppTextStyle.bodySmallMedium,
                     ),
@@ -172,15 +173,15 @@ class PoliticianVolunteer extends StatelessWidget {
                             ));
                       }).toList(),
                     ),
-                    // WidgetSpacer(
-                    //   height: 8.h,
-                    // ),
+                    WidgetSpacer(
+                      height: 2.h,
+                    ),
                     CommonTextFieldNewWithLabel(
                         outerLabelText: '',
                         showLabel: false,
                         hintText: "Other",
                         contentPadding:
-                            EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                            EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
                           ///TODO of email on saved
                         },
@@ -195,7 +196,7 @@ class PoliticianVolunteer extends StatelessWidget {
                         outerLabelText: AppTexts.message,
                         hintText: "",
                         contentPadding:
-                            EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                            EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
                           ///TODO of email on saved
                         },

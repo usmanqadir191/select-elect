@@ -16,7 +16,7 @@ class PoliticianTimeLine extends StatelessWidget {
         ),
         child: ListView.builder(
             itemCount: 5,
-            physics: const NeverScrollableScrollPhysics(),
+            // physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             padding: EdgeInsets.zero,
             itemBuilder: (context, index) {

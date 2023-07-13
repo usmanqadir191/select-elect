@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
+import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_details.dart';
@@ -97,12 +98,9 @@ class PoliticianProfile extends StatelessWidget {
                   pinned: true,
                   floating: false,
                   delegate: _SliverAppBarDelegate(
-                    maxHeight: 54.h,
-                    minHeight: 54.h,
-                    child: Container(
-                      // padding: EdgeInsets.only(
-                      //   top: 18.h,
-                      // ),
+                      maxHeight: 60.h,
+                      minHeight: 60.h,
+                      /*child: Container(
                       decoration: BoxDecoration(color: AppColors.white, boxShadow: [
                         BoxShadow(
                             color: AppColors.primary700.withOpacity(0.04),
@@ -117,25 +115,32 @@ class PoliticianProfile extends StatelessWidget {
                         indicatorSize: TabBarIndicatorSize.tab,
                         labelColor: AppColors.primary,
                         unselectedLabelColor: AppColors.generalSecondary,
-                        labelPadding: EdgeInsets.symmetric(horizontal: 9.w),
+                        labelPadding:
+                            EdgeInsets.symmetric(horizontal: 9.w, vertical: 8.h),
                         labelStyle: AppTextStyle.bodySmallMedium
-                            .copyWith(color: AppColors.primary, fontSize: 15.sp),
+                            .copyWith(color: AppColors.primary, fontSize: 14.sp),
                         unselectedLabelStyle: AppTextStyle.bodySmallRegular
-                            .copyWith(color: AppColors.generalSecondary, fontSize: 15.sp),
+                            .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
                         tabs: homePoliticianProfile,
                       ),
-                    ),
-                  ),
+                    ),*/
+                      child: commonTabBar(homePoliticianProfile)),
                 ),
               ];
             },
             body: Container(
               color: AppColors.background,
-              child: TabBarView(
-                // controller: _tabController,
+              child: Column(
                 children: [
-                  PoliticianDetails(),
-                  Container(color: AppColors.generalBG1, child: PoliticianTimeLine()),
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        PoliticianDetails(),
+                        Container(
+                            color: AppColors.generalBG1, child: PoliticianTimeLine()),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),

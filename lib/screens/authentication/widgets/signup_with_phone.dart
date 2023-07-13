@@ -40,7 +40,7 @@ class PhoneSignUpWidget extends StatelessWidget {
                       value, UserDataEnums.fName);
                 },
                 validator: (value) {
-                  return simpleValidator(value!, "");
+                  return simpleValidator(value!, null);
                 },
                 onChanged: (value) {
                   authenticationController.updateUserLocaleModel(
@@ -60,7 +60,7 @@ class PhoneSignUpWidget extends StatelessWidget {
                       value, UserDataEnums.lName);
                 },
                 validator: (value) {
-                  return simpleValidator(value, "");
+                  return simpleValidator(value, null);
                 },
                 onChanged: (value) {
                   authenticationController.updateUserLocaleModel(

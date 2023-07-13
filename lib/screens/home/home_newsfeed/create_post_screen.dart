@@ -35,18 +35,18 @@ class CreatePostScreen extends StatelessWidget {
               centerTitle: false,
               actions: [
                 Center(
-                  child: UnconstrainedBox(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12.w,
-                      ),
-                      child: MainButton(
-                          onTap: () {},
-                          padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
-                          textColor: AppColors.white,
-                          isActive: true,
-                          title: AppTexts.post),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
                     ),
+                    child: MainButton(
+                        onTap: () {},
+                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                        textColor: AppColors.white,
+                        isActive: true,
+                        titleStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                        title: AppTexts.post),
                   ),
                 )
               ]),

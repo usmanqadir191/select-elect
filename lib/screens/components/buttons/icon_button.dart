@@ -12,6 +12,7 @@ class CommonIconButton extends StatelessWidget {
   final Color? fillColor;
   final Color? iconColor;
   final double? borderRadius;
+  final EdgeInsetsGeometry? padding;
   final double? height;
   final double? width;
   final double? iconSize;
@@ -26,6 +27,7 @@ class CommonIconButton extends StatelessWidget {
       this.splashRadius,
       this.iconColor,
       this.fillColor,
+      this.padding,
       this.borderRadius,
       this.boxShape,
       this.height,
@@ -40,7 +42,8 @@ class CommonIconButton extends StatelessWidget {
       child: Container(
           // height: height ?? 40.h,
           // width: width ?? 40.w,
-          padding: EdgeInsets.only(top: 12.h, bottom: 11.h, left: 10.w, right: 10.w),
+          padding: padding ??
+              EdgeInsets.only(top: 12.h, bottom: 11.h, left: 10.w, right: 10.w),
           decoration: BoxDecoration(
               color: fillColor,
               border: showBorder! ? Border.all(color: AppColors.generalTertiary) : null,

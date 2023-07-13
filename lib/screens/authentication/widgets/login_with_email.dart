@@ -40,7 +40,7 @@ class EmailLoginWidget extends StatelessWidget {
                       value, UserDataEnums.email);
                 },
                 validator: (value) {
-                  return emailValidator(value, "Email is required");
+                  return emailValidator(value, null);
                 },
                 onChanged: (value) {
                   authenticationController.updateUserLocaleModel(
@@ -48,7 +48,7 @@ class EmailLoginWidget extends StatelessWidget {
                 },
                 filled: false),
             WidgetSpacer(
-              height: 16.sp,
+              height: 16.h,
             ),
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.password,
@@ -59,7 +59,7 @@ class EmailLoginWidget extends StatelessWidget {
                       value, UserDataEnums.password);
                 },
                 validator: (value) {
-                  return passwordValidator(value, "");
+                  return passwordValidator(value, null);
                 },
                 onChanged: (value) {
                   authenticationController.updateUserLocaleModel(
