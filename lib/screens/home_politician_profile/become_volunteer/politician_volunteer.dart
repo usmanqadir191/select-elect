@@ -30,14 +30,16 @@ class PoliticianVolunteer extends StatelessWidget {
             showBackButton: true,
             centerTitle: false,
             title: AppTexts.becomeAVolunteer,
-            scrollUnderElevation: 2.0,
+            scrollUnderElevation: 4.0,
             actions: [
               UnconstrainedBox(
                 child: MainButton(
-                  padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                  padding:
+                      EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                   title: AppTexts.submit,
                   isActive: true,
-                  titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                  titleStyle: AppTextStyle.bodySmallBold
+                      .copyWith(color: AppColors.white),
                   textColor: AppColors.background,
                   onTap: () {},
                 ),
@@ -74,8 +76,8 @@ class PoliticianVolunteer extends StatelessWidget {
                         outerLabelText: AppTexts.firstName,
                         hintText: "",
                         isRequired: true,
-                        contentPadding:
-                            EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                        contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12.sp, vertical: 12.sp),
                         onSaved: (value) {
                           ///TODO of email on saved
                         },
@@ -90,8 +92,8 @@ class PoliticianVolunteer extends StatelessWidget {
                         outerLabelText: AppTexts.lastName,
                         hintText: "",
                         isRequired: true,
-                        contentPadding:
-                            EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                        contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12.sp, vertical: 12.sp),
                         onSaved: (value) {
                           ///TODO of email on saved
                         },
@@ -106,8 +108,8 @@ class PoliticianVolunteer extends StatelessWidget {
                         outerLabelText: AppTexts.email,
                         hintText: "",
                         isRequired: true,
-                        contentPadding:
-                            EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                        contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12.sp, vertical: 12.sp),
                         onSaved: (value) {
                           ///TODO of email on saved
                         },
@@ -125,7 +127,8 @@ class PoliticianVolunteer extends StatelessWidget {
                     ),
                     IntlPhoneField(
                       disableLengthCheck: true,
-                      pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+                      pickerDialogStyle:
+                          PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                       keyboardType: TextInputType.number,
                       inputFormatters: phoneInputFormatters(),
                       decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
@@ -148,13 +151,14 @@ class PoliticianVolunteer extends StatelessWidget {
                             onTap: () {
                               if (homeController.selectType1.isEmpty) {
                                 homeController.updateSelectedType1(e);
-                                homeController.selectedVolunteerType
-                                    .insert(0, homeController.selectType1.value);
+                                homeController.selectedVolunteerType.insert(
+                                    0, homeController.selectType1.value);
                               } else if (homeController.selectType2.isEmpty) {
                                 homeController.updateSelectedType2(e);
-                                homeController.selectedVolunteerType
-                                    .insert(1, homeController.selectType2.value);
-                              } else if (homeController.selectType1.isNotEmpty) {}
+                                homeController.selectedVolunteerType.insert(
+                                    1, homeController.selectType2.value);
+                              } else if (homeController
+                                  .selectType1.isNotEmpty) {}
                             },
                             child: VolunteerTypes(
                               type: e,
@@ -162,14 +166,16 @@ class PoliticianVolunteer extends StatelessWidget {
                                       e == homeController.selectType2.value
                                   ? AppColors.primary
                                   : AppColors.white,
-                              textColor: e == homeController.selectType1.value ||
-                                      e == homeController.selectType2.value
-                                  ? AppColors.white
-                                  : AppColors.generalPrimary,
-                              borderColor: e == homeController.selectType1.value ||
-                                      e == homeController.selectType2.value
-                                  ? AppColors.primary
-                                  : AppColors.generalTertiary,
+                              textColor:
+                                  e == homeController.selectType1.value ||
+                                          e == homeController.selectType2.value
+                                      ? AppColors.white
+                                      : AppColors.generalPrimary,
+                              borderColor:
+                                  e == homeController.selectType1.value ||
+                                          e == homeController.selectType2.value
+                                      ? AppColors.primary
+                                      : AppColors.generalTertiary,
                             ));
                       }).toList(),
                     ),
@@ -180,8 +186,8 @@ class PoliticianVolunteer extends StatelessWidget {
                         outerLabelText: '',
                         showLabel: false,
                         hintText: "Other",
-                        contentPadding:
-                            EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                        contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
                           ///TODO of email on saved
                         },
@@ -195,8 +201,8 @@ class PoliticianVolunteer extends StatelessWidget {
                     CommonTextFieldNewWithLabel(
                         outerLabelText: AppTexts.message,
                         hintText: "",
-                        contentPadding:
-                            EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                        contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
                           ///TODO of email on saved
                         },

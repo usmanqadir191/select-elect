@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/auth_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -73,9 +74,18 @@ class ChangePassword extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.password,
                     isRequired: true,
+                    // obscure: authenticationController.showPassword.value,
                     capitalization: TextCapitalization.none,
                     contentPadding: EdgeInsets.symmetric(
                         horizontal: 12.sp, vertical: 12.sp),
+                    // suffixSvg: authenticationController
+                    //         .checkPasswordEyeIconVisibility()
+                    //     ? authenticationController.showPassword.value
+                    //         ? AppAssets.eyeCross
+                    //         : AppAssets.eye
+                    //     : null,
+                    // suffixOnTap:
+                    //     authenticationController.togglePasswordVisibility,
                     onSaved: (value) {
                       authenticationController.updateUserLocaleModel(
                           value, UserDataEnums.password);
@@ -94,9 +104,18 @@ class ChangePassword extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.confirmPassword,
                     isRequired: true,
+                    obscure: !authenticationController.showConfirmPassword.value,
                     capitalization: TextCapitalization.none,
                     contentPadding: EdgeInsets.symmetric(
                         horizontal: 12.sp, vertical: 12.sp),
+                    suffixSvg: authenticationController
+                            .checkConfirmPasswordEyeIconVisibility()
+                        ? authenticationController.showConfirmPassword.value
+                            ? AppAssets.eyeCross
+                            : AppAssets.eye
+                        : null,
+                    suffixOnTap: authenticationController
+                        .toggleConfirmPasswordVisibility,
                     onSaved: (value) {
                       authenticationController.updateUserLocaleModel(
                           value, UserDataEnums.confirmPassword);

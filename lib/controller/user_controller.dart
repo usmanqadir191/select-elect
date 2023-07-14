@@ -13,6 +13,12 @@ class UserController extends GetxController
   Future<void> onInit() async {
     super.onInit();
     timelineInfoTabController = TabController(length: 3, vsync: this);
+    listenToUserProfileScrollingState();
+  }
+
+  ///function to add listener to listen the
+  ///profile scrolling state
+  listenToUserProfileScrollingState() {
     scrollController = ScrollController();
     scrollController!.addListener(() {
       if (scrollController!.position.userScrollDirection ==
@@ -28,11 +34,14 @@ class UserController extends GetxController
     });
   }
 
+  ///function to change the user about state
+  ///expand to collapse or collapse to expand
   updateUserAboutSeeMore() {
     isSeeMoreAbout.value = !isSeeMoreAbout.value;
     update();
   }
 
+  ///function to update timeline info selected tab index
   updateTimelineInfoTab(int index) {
     timelineInfoTabController.index = index;
     update();

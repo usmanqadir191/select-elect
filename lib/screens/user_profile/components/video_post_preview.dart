@@ -11,7 +11,10 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
+import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/components/video_player_controls/mute_unmute.dart';
+import 'package:select_elect/screens/components/video_player_controls/seek_bar.dart';
 import '../../../configs/routes.dart';
 
 class VideoPostPreviewScreen extends StatelessWidget {

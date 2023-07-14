@@ -10,7 +10,6 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/utils/extra_function.dart';
 
 class UserStates extends StatelessWidget {
   final String politicianName, position;

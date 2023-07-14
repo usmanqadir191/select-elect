@@ -11,27 +11,38 @@ class UserProfileStateEndorsed extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "56 Endorsements",
-            style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
-          ),
-          WidgetSpacer(
-            height: 12.h,
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: 7,
-              itemBuilder: (context, index) {
-                return Container(
-                    margin: EdgeInsets.only(bottom: 12.h),
-                    child: const EndorsementTile());
-              },
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                WidgetSpacer(
+                  height: 12.h,
+                ),
+                Text(
+                  "56 Endorsements",
+                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+                ),
+                WidgetSpacer(
+                  height: 12.h,
+                ),
+                ListView.builder(
+                  itemCount: 7,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return Container(
+                        margin: EdgeInsets.symmetric(vertical: 12.h),
+                        child: const EndorsementTile());
+                  },
+                ),
+              ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

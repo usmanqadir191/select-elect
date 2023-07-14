@@ -37,7 +37,7 @@ class PhoneSignUpWidget extends StatelessWidget {
                 outerLabelText: AppTexts.firstName,
                 isRequired: true,
                 contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.fName);
@@ -58,7 +58,7 @@ class PhoneSignUpWidget extends StatelessWidget {
                 outerLabelText: AppTexts.lastName,
                 isRequired: true,
                 contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.lName);
@@ -72,7 +72,7 @@ class PhoneSignUpWidget extends StatelessWidget {
                 },
                 filled: false),
             WidgetSpacer(
-              height: 12.h,
+              height: 16.h,
             ),
 
             ///phone field

@@ -6,6 +6,8 @@ import '../helpers/enums.dart';
 class AuthenticationController extends GetxController {
   Rx<UserModel> userLocaleModel = UserModel().obs;
   RxBool isEmailSelected = true.obs;
+  RxBool showPassword = false.obs;
+  RxBool showConfirmPassword = false.obs;
 
   @override
   Future<void> onInit() async {
@@ -91,5 +93,59 @@ class AuthenticationController extends GetxController {
     userLocaleModel.value.isAgeFactorChecked =
         !userLocaleModel.value.isAgeFactorChecked!;
     update();
+  }
+
+  ///function to toggle
+  ///password visibility icon state
+  checkPasswordEyeIconVisibility() {
+    if (userLocaleModel.value.password?.isNotEmpty ?? false) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///function to toggle
+  ///confirm password visibility icon state
+  checkConfirmPasswordEyeIconVisibility() {
+    if (userLocaleModel.value.confirmPassword?.isNotEmpty ?? false) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///toggle password visibility function
+  ///
+  togglePasswordVisibility() {
+    if (showPassword.value == true) {
+      showPassword.value = false;
+    } else {
+      showPassword.value = true;
+    }
+    update();
+  }
+
+  ///toggle confirm password visibility function
+  ///
+  toggleConfirmPasswordVisibility() {
+    if (showConfirmPassword.value == true) {
+      showConfirmPassword.value = false;
+    } else {
+      showConfirmPassword.value = true;
+    }
+    update();
+  }
+
+  ///check password visibility
+  ///
+  passwordVisibilityState() {
+    return showPassword.value;
+  }
+
+  ///check password visibility
+  ///
+  confirmPasswordPasswordVisibilityState() {
+    return showConfirmPassword.value;
   }
 }

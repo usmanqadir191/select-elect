@@ -5,9 +5,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/model/local/user_model.dart';
-import 'package:select_elect/utils/extra_function.dart';
 
-class HomeController extends GetxController with GetSingleTickerProviderStateMixin {
+class HomeController extends GetxController
+    with GetSingleTickerProviderStateMixin {
   late TabController tabController;
   late TabController postInfoTabController;
   ScrollController? scrollController = ScrollController();

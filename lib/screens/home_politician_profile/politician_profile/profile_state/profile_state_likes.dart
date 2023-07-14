@@ -11,32 +11,38 @@ class ProfileStateLikes extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "235678 Likes",
-            style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
-          ),
-          WidgetSpacer(
-            height: 12.h,
-          ),
-          ListView.builder(
-            itemCount: 7,
-            shrinkWrap: true,
-            itemBuilder: (context, index) {
-              return Container(
-                margin: EdgeInsets.only(bottom: 12.h),
-                child: UsersListItemWidget(
-                  title: "Cory Skinner",
-                  isFollowed: index % 2 == 0 ? false : true,
-                  onPressed: () {},
-                  onFollowTap: () {},
-                ),
-              );
-            },
-          ),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            WidgetSpacer(
+              height: 12.h,
+            ),
+            Text(
+              "235678 Likes",
+              style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+            ),
+            WidgetSpacer(
+              height: 12.h,
+            ),
+            ListView.builder(
+              itemCount: 12,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                return Container(
+                  margin: EdgeInsets.only(bottom: 12.h),
+                  child: UsersListItemWidget(
+                    title: "Cory Skinner",
+                    isFollowed: index % 2 == 0 ? false : true,
+                    onPressed: () {},
+                    onFollowTap: () {},
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

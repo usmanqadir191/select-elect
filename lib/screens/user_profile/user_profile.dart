@@ -6,11 +6,12 @@ import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
+import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/user_profile/components/user_profile_image.dart';
@@ -35,6 +36,7 @@ class UserProfile extends StatelessWidget {
                 ? "Cory Skinner"
                 : AppTexts.myProfile,
             centerTitle: false,
+            scrollUnderElevation: 0.0,
             actions: [
               AppBarActionButton(
                   onTap: () {
@@ -46,7 +48,7 @@ class UserProfile extends StatelessWidget {
               ),
               const CommonPopUpMenuButton(
                 items: [
-                  [AppTexts.shares, AppAssets.share1],
+                  [AppTexts.share, AppAssets.share1],
                   [AppTexts.copyText, AppAssets.copy]
                 ],
               ),
@@ -97,31 +99,15 @@ class UserProfile extends StatelessWidget {
                       maxHeight: 54.h,
                       minHeight: 54.h,
                       child: Container(
-                        decoration:
-                            BoxDecoration(color: AppColors.white, boxShadow: [
-                          BoxShadow(
-                              color: AppColors.primary700.withOpacity(0.04),
-                              offset: const Offset(0, 4),
-                              blurRadius: 4,
-                              spreadRadius: 0)
-                        ]),
-                        child: TabBar(
-                          indicatorWeight: 2,
-                          isScrollable: false,
-                          indicatorColor: AppColors.secondary500,
-                          indicatorSize: TabBarIndicatorSize.tab,
-                          labelColor: AppColors.primary,
-                          unselectedLabelColor: AppColors.generalSecondary,
-                          labelPadding: EdgeInsets.symmetric(horizontal: 9.w),
-                          labelStyle: AppTextStyle.bodySmallMedium.copyWith(
-                              color: AppColors.primary, fontSize: 15.sp),
-                          unselectedLabelStyle: AppTextStyle.bodySmallRegular
-                              .copyWith(
-                                  color: AppColors.generalSecondary,
-                                  fontSize: 15.sp),
-                          tabs: userProfileTabs,
-                        ),
-                      ),
+                          decoration:
+                              BoxDecoration(color: AppColors.white, boxShadow: [
+                            BoxShadow(
+                                color: AppColors.primary700.withOpacity(0.04),
+                                offset: const Offset(0, 4),
+                                blurRadius: 4,
+                                spreadRadius: 0)
+                          ]),
+                          child: commonTabBar(userProfileTabs)),
                     ),
                   ),
                 ];
@@ -144,17 +130,28 @@ class UserProfile extends StatelessWidget {
           floatingActionButton: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              CommonIconButton(
-                onTap: () {
-                  Util.createPostCampaignOrPageBottomSheet(context);
-                },
-                svg: AppAssets.add,
-                height: 60.h,
-                width: 60.h,
-                showBorder: false,
-                boxShape: BoxShape.circle,
-                fillColor: AppColors.primary,
-                iconColor: AppColors.white,
+              Container(
+                decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                  CustomBoxShadow.boxShadow(
+                      color: AppColors.primary700.withOpacity(
+                        0.32,
+                      ),
+                      blurRadius: 40,
+                      spreadRadius: 0,
+                      offset: const Offset(0, 12)),
+                ]),
+                child: CommonIconButton(
+                  onTap: () {
+                    Util.createPostCampaignOrPageBottomSheet(context);
+                  },
+                  svg: AppAssets.add,
+                  showBorder: false,
+                  boxShape: BoxShape.circle,
+                  iconSize: 20.h,
+                  padding: EdgeInsets.all(18.h),
+                  fillColor: AppColors.primary,
+                  iconColor: AppColors.white,
+                ),
               ),
             ],
           ));

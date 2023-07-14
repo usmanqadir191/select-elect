@@ -1,9 +1,16 @@
 import 'dart:io';
 import 'package:chewie/chewie.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/local/video_seek_bar.dart';
+import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
+import 'package:select_elect/screens/components/video_player_controls/mute_unmute.dart';
+import 'package:select_elect/screens/components/video_player_controls/seek_bar.dart';
 import 'package:video_player/video_player.dart';
 
 class MediaPreviewController extends GetxController {
@@ -37,6 +44,77 @@ class MediaPreviewController extends GetxController {
       allowMuting: true,
       allowPlaybackSpeedChanging: true,
       showControlsOnInitialize: true,
+      customControls: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Align(
+            alignment: Alignment.center,
+            child: GestureDetector(
+              onTap: () {
+                if (chewieController?.isPlaying == true) {
+                  pauseMedia();
+                  update();
+                } else {
+                  resumeMedia();
+                  update();
+                }
+              },
+              child: SvgDisplayComponent(
+                iconPath: chewieController?.isPlaying == true
+                    ? AppAssets.pauseIcon
+                    : AppAssets.play,
+                height: 80.h,
+                width: 80.w,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                  gradient: RadialGradient(colors: [
+                AppColors.black.withOpacity(0.05),
+                AppColors.black
+              ], radius: 0.95)),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        "${videoSeekBar.value.current}/${videoSeekBar.value.maximum}",
+                        style: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.white),
+                      ),
+                      MuteUnMuteWidget(
+                          onChanged: () {
+                            if (videoPlayerController!.value.volume == 0.0) {
+                              unMuteVideo();
+                            } else {
+                              unMuteVideo();
+                            }
+                          },
+                          isMuted: videoPlayerController!.value.volume == 0.0
+                              ? true
+                              : false)
+                    ],
+                  ),
+                  SeekBarWidget(
+                    buffered: videoSeekBar.value.buffered!,
+                    maximum: videoPlayerController!.value.duration,
+                    currentValue: videoPlayerController!.value.position,
+                    onChanged: (Duration? value) {
+                      seekPlayerPosition(value ?? const Duration(seconds: 0));
+                    },
+                  )
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
       autoInitialize: true,
     );
     isInitialized.value = true;
@@ -58,11 +136,9 @@ class MediaPreviewController extends GetxController {
     update();
   }
 
-
   ///resume media
   ///
   resumeMedia() {
-    videoPlayerController!.play();
     chewieController!.play();
     update();
   }
@@ -70,7 +146,6 @@ class MediaPreviewController extends GetxController {
   ///resume media
   ///
   pauseMedia() {
-    videoPlayerController!.pause();
     chewieController!.pause();
     update();
   }
@@ -95,11 +170,12 @@ class MediaPreviewController extends GetxController {
   videoPlayerListener() {
     chewieController!.addListener(() async {
       print('in listener');
-      if (videoPlayerController!.value.position != videoSeekBar.value.current) {
-        videoSeekBar.value.buffered = videoSeekBar.value.current;
-        videoSeekBar.value.current = await videoPlayerController!.position;
-        update();
-      }
+      videoSeekBar.value.buffered = videoSeekBar.value.current;
+      videoSeekBar.value.current =
+          await chewieController!.videoPlayerController.position;
+      videoSeekBar.value.maximum =
+          await chewieController!.videoPlayerController.value.duration;
+      update();
     });
   }
 
@@ -113,6 +189,8 @@ class MediaPreviewController extends GetxController {
   ///dispose media controller
   ///
   disposeMedia() {
+    videoPlayerController?.dispose();
+    chewieController?.videoPlayerController.dispose();
     chewieController?.dispose();
     update();
   }
