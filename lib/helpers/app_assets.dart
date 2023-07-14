@@ -97,4 +97,8 @@ class AppAssets {
   static const check = "${assetsIcon}check.svg";
   static const share1 = "${assetsIcon}share1.svg";
   static const play = "${assetsIcon}play.svg";
+  static const playButton = "${assetsIcon}play_button.svg";
+  static const volumeButton = "${assetsIcon}volume_button.svg";
+  static const pauseIcon = "${assetsIcon}pause_icon.svg";
+  static const unMute = "${assetsIcon}un_mute.svg";
 }
