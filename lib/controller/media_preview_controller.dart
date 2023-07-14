@@ -44,77 +44,77 @@ class MediaPreviewController extends GetxController {
       allowMuting: true,
       allowPlaybackSpeedChanging: true,
       showControlsOnInitialize: true,
-      customControls: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Align(
-            alignment: Alignment.center,
-            child: GestureDetector(
-              onTap: () {
-                if (chewieController?.isPlaying == true) {
-                  pauseMedia();
-                  update();
-                } else {
-                  resumeMedia();
-                  update();
-                }
-              },
-              child: SvgDisplayComponent(
-                iconPath: chewieController?.isPlaying == true
-                    ? AppAssets.pauseIcon
-                    : AppAssets.play,
-                height: 80.h,
-                width: 80.w,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                  gradient: RadialGradient(colors: [
-                AppColors.black.withOpacity(0.05),
-                AppColors.black
-              ], radius: 0.95)),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        "${videoSeekBar.value.current}/${videoSeekBar.value.maximum}",
-                        style: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.white),
-                      ),
-                      MuteUnMuteWidget(
-                          onChanged: () {
-                            if (videoPlayerController!.value.volume == 0.0) {
-                              unMuteVideo();
-                            } else {
-                              unMuteVideo();
-                            }
-                          },
-                          isMuted: videoPlayerController!.value.volume == 0.0
-                              ? true
-                              : false)
-                    ],
-                  ),
-                  SeekBarWidget(
-                    buffered: videoSeekBar.value.buffered!,
-                    maximum: videoPlayerController!.value.duration,
-                    currentValue: videoPlayerController!.value.position,
-                    onChanged: (Duration? value) {
-                      seekPlayerPosition(value ?? const Duration(seconds: 0));
-                    },
-                  )
-                ],
-              ),
-            ),
-          )
-        ],
-      ),
+      // customControls: Column(
+      //   mainAxisAlignment: MainAxisAlignment.end,
+      //   children: [
+      //     Align(
+      //       alignment: Alignment.center,
+      //       child: GestureDetector(
+      //         onTap: () {
+      //           if (chewieController?.isPlaying == true) {
+      //             pauseMedia();
+      //             update();
+      //           } else {
+      //             resumeMedia();
+      //             update();
+      //           }
+      //         },
+      //         child: SvgDisplayComponent(
+      //           iconPath: chewieController?.isPlaying == true
+      //               ? AppAssets.pauseIcon
+      //               : AppAssets.play,
+      //           height: 80.h,
+      //           width: 80.w,
+      //         ),
+      //       ),
+      //     ),
+      //     Expanded(
+      //       child: Container(
+      //         width: double.infinity,
+      //         decoration: BoxDecoration(
+      //             gradient: RadialGradient(colors: [
+      //           AppColors.black.withOpacity(0.05),
+      //           AppColors.black
+      //         ], radius: 0.95)),
+      //         child: Column(
+      //           mainAxisAlignment: MainAxisAlignment.end,
+      //           children: [
+      //             Row(
+      //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      //               crossAxisAlignment: CrossAxisAlignment.center,
+      //               children: [
+      //                 Text(
+      //                   "${videoSeekBar.value.current}/${videoSeekBar.value.maximum}",
+      //                   style: AppTextStyle.bodySmallBold
+      //                       .copyWith(color: AppColors.white),
+      //                 ),
+      //                 MuteUnMuteWidget(
+      //                     onChanged: () {
+      //                       if (videoPlayerController!.value.volume == 0.0) {
+      //                         unMuteVideo();
+      //                       } else {
+      //                         unMuteVideo();
+      //                       }
+      //                     },
+      //                     isMuted: videoPlayerController!.value.volume == 0.0
+      //                         ? true
+      //                         : false)
+      //               ],
+      //             ),
+      //             SeekBarWidget(
+      //               buffered: videoSeekBar.value.buffered!,
+      //               maximum: videoPlayerController!.value.duration,
+      //               currentValue: videoPlayerController!.value.position,
+      //               onChanged: (Duration? value) {
+      //                 seekPlayerPosition(value ?? const Duration(seconds: 0));
+      //               },
+      //             )
+      //           ],
+      //         ),
+      //       ),
+      //     )
+      //   ],
+      // ),
       autoInitialize: true,
     );
     isInitialized.value = true;
