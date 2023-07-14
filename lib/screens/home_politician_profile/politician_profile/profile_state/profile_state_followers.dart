@@ -10,20 +10,25 @@ class ProfileStateFollowers extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: EdgeInsets.symmetric(
+        horizontal: 16.w,
+      ),
+      child: ListView(
         children: [
+          WidgetSpacer(
+            height: 8.h,
+          ),
           Text(
             "235678 Followers",
             style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
           ),
           WidgetSpacer(
-            height: 12.h,
+            height: 18.h,
           ),
           ListView.builder(
-            itemCount: 7,
+            itemCount: 20,
             shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (context, index) {
               return Container(
                 margin: EdgeInsets.only(bottom: 22.h),
