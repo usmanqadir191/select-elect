@@ -39,14 +39,14 @@ class PoliticianCompareDrawer extends StatelessWidget {
               hintText: Text(
                 AppTexts.egArizona,
                 style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: stats
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(
                           item,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                          style: AppTextStyle.bodyNormalRegular,
                           // overflow: TextOverflow.ellipsis,
                         ),
                       ))
@@ -65,7 +65,7 @@ class PoliticianCompareDrawer extends StatelessWidget {
               hintText: Text(
                 AppTexts.egPresident,
                 style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: positions
                   .map((String item) => DropdownMenuItem<String>(
@@ -97,7 +97,7 @@ class PoliticianCompareDrawer extends StatelessWidget {
               hintText: Text(
                 AppTexts.egDemocrats,
                 style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: party
                   .map((String item) => DropdownMenuItem<String>(
@@ -120,7 +120,7 @@ class PoliticianCompareDrawer extends StatelessWidget {
               hintText: Text(
                 AppTexts.eg2024,
                 style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 16.sp, color: AppColors.generalPlaceHolder),
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: years
                   .map((String item) => DropdownMenuItem<String>(
@@ -137,15 +137,18 @@ class PoliticianCompareDrawer extends StatelessWidget {
             WidgetSpacer(
               height: 24.h,
             ),
-            MainButton(
-              title: AppTexts.apply,
-              isActive: homeController.filterState.isNotEmpty ? true : false,
-              textColor: homeController.filterState.isNotEmpty
-                  ? AppColors.white
-                  : AppColors.generalOnDisabled,
-              onTap: () {
-                //Get.toNamed(routeHomeBallotResult);
-              },
+            SizedBox(
+              width: double.infinity,
+              child: MainButton(
+                title: AppTexts.apply,
+                isActive: homeController.filterState.isNotEmpty ? true : false,
+                textColor: homeController.filterState.isNotEmpty
+                    ? AppColors.white
+                    : AppColors.generalOnDisabled,
+                onTap: () {
+                  //Get.toNamed(routeHomeBallotResult);
+                },
+              ),
             ),
           ],
         ),
