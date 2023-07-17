@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 
-class UserController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+class UserController extends GetxController with GetSingleTickerProviderStateMixin {
   late TabController timelineInfoTabController;
   ScrollController? scrollController = ScrollController();
   RxBool isSeeMoreAbout = false.obs;
@@ -12,7 +11,7 @@ class UserController extends GetxController
   @override
   Future<void> onInit() async {
     super.onInit();
-    timelineInfoTabController = TabController(length: 3, vsync: this);
+    timelineInfoTabController = TabController(length: 4, vsync: this);
     listenToUserProfileScrollingState();
   }
 
@@ -21,13 +20,11 @@ class UserController extends GetxController
   listenToUserProfileScrollingState() {
     scrollController = ScrollController();
     scrollController!.addListener(() {
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.forward) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
         isProfileScroll.value = false;
         update();
       }
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.reverse) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
         isProfileScroll.value = true;
         update();
       }

@@ -4,11 +4,10 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
+import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_followers.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_likes.dart';
-import 'package:select_elect/screens/user_profile/components/user_likes_listing.dart';
 import 'package:select_elect/screens/user_profile/components/user_profile_state_endorsed.dart';
 import 'package:select_elect/screens/user_profile/components/user_volunteered_listing.dart';
 import '../../../utils/extra_function.dart';
@@ -31,8 +30,8 @@ class MyInfoScreen extends StatelessWidget {
           child: Column(
             children: [
               commonTabBar(myInfoTabs,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                  isScrollable: true,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                   controller: userController.timelineInfoTabController),
               Expanded(
                 child: Container(
@@ -40,7 +39,8 @@ class MyInfoScreen extends StatelessWidget {
                   child: TabBarView(
                     controller: userController.timelineInfoTabController,
                     children: const [
-                      ProfileStateLikes(),
+                      ProfileStateFollowers(),
+                      ProfileStateFollowers(),
                       UserProfileStateEndorsed(),
                       UserProfileStateVolunteered()
                     ],

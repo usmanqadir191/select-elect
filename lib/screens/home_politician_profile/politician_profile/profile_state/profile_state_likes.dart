@@ -17,7 +17,7 @@ class ProfileStateLikes extends StatelessWidget {
             height: 8.h,
           ),
           Text(
-            "235678 Likes",
+            "100 Likes",
             style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
           ),
           WidgetSpacer(

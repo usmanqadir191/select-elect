@@ -13,6 +13,7 @@ PreferredSizeWidget customAppBar({
   List<Widget>? actions,
   bool? centerTitle = true,
   Widget? leadingWidget,
+  Widget? titleWidget,
   double? titleSpacing,
   scrollUnderElevation,
   EdgeInsetsGeometry? showButtonPadding,
@@ -34,7 +35,7 @@ PreferredSizeWidget customAppBar({
             title,
             style: textStyle ?? AppTextStyle.headingH6,
           )
-        : null,
+        : titleWidget,
     automaticallyImplyLeading: false,
     leading: showBackButton
         ? Padding(

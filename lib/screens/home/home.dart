@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -12,7 +11,6 @@ import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_find_ballot.dart';
 import 'package:select_elect/screens/home/home_newsfeed/home_news_feed.dart';
-
 import 'package:select_elect/utils/extra_function.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -45,6 +43,7 @@ class HomeScreen extends StatelessWidget {
               commonTabBar(
                 tabs,
               ),
+
               // TabBar(
               //   // controller: homeController.tabController,
               //   indicatorWeight: 2,

@@ -10,13 +10,15 @@ Widget commonTabBar(
   TabController? controller,
 }) {
   return Container(
-    margin: EdgeInsets.only(bottom: 4.h),
+    width: double.infinity,
+    height: 56.h,
+    margin: EdgeInsets.only(bottom: 2.h),
     decoration: BoxDecoration(color: AppColors.white, boxShadow: [
       BoxShadow(
-        color: AppColors.primary.withOpacity(0.06),
-        blurRadius: 4,
+        color: AppColors.primary.withOpacity(0.04),
+        blurRadius: 40,
         spreadRadius: 0,
-        offset: const Offset(0, 4),
+        offset: const Offset(0, 40),
       )
     ]),
     child: TabBar(

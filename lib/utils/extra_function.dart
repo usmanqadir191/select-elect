@@ -136,6 +136,9 @@ const List<Tab> postInfoTabs = [
 
 const List<Tab> myInfoTabs = [
   Tab(
+    child: Text(AppTexts.followers),
+  ),
+  Tab(
     child: Text(AppTexts.following),
   ),
   Tab(

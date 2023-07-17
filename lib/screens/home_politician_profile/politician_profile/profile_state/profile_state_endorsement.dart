@@ -9,18 +9,11 @@ class ProfileStateEndorsement extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         WidgetSpacer(
-          height: 8.h,
-        ),
-        Text(
-          "56 Endorsements",
-          style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
-        ),
-        WidgetSpacer(
-          height: 18.h,
+          height: 16.h,
         ),
         ListView.builder(
           itemCount: 7,
@@ -28,7 +21,7 @@ class ProfileStateEndorsement extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (context, index) {
             return Container(
-                margin: EdgeInsets.only(bottom: 24.h), child: EndorsementTile());
+                margin: EdgeInsets.only(bottom: 16.h), child: EndorsementTile());
           },
         ),
       ],

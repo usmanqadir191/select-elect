@@ -80,6 +80,7 @@ class UserProfile extends StatelessWidget {
                         politicianName: "Cory Skinner",
                         position: "DEMOCRATS",
                         following: "235k",
+                        followers: "12k",
                         endorsed: "56",
                         volunteered: "1.5M",
                         followingOnTap: () {
@@ -99,21 +100,20 @@ class UserProfile extends StatelessWidget {
                       maxHeight: 54.h,
                       minHeight: 54.h,
                       child: Container(
-                          decoration:
-                              BoxDecoration(color: AppColors.white, boxShadow: [
-                            BoxShadow(
-                                color: AppColors.primary700.withOpacity(0.04),
-                                offset: const Offset(0, 4),
-                                blurRadius: 4,
-                                spreadRadius: 0)
-                          ]),
+                          // decoration:
+                          //     BoxDecoration(color: AppColors.white, boxShadow: [
+                          //   BoxShadow(
+                          //       color: AppColors.primary700.withOpacity(0.04),
+                          //       offset: const Offset(0, 4),
+                          //       blurRadius: 4,
+                          //       spreadRadius: 0)
+                          // ]),
                           child: commonTabBar(userProfileTabs)),
                     ),
                   ),
                 ];
               },
-              body: GetBuilder<MediaPreviewController>(
-                  builder: (mediaPreviewCon) {
+              body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
                 return Container(
                   color: AppColors.background,
                   child: const TabBarView(
@@ -177,8 +177,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

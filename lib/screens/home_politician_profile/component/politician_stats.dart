@@ -78,10 +78,7 @@ class PoliticianStats extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               GestureDetector(
-                onTap: () {
-                  Get.find<HomeController>().updateStatInfoTab(0);
-                  Get.toNamed(routePoliticianProfileStats);
-                },
+                onTap: () {},
                 child: Column(
                   children: [
                     Text(
@@ -99,7 +96,7 @@ class PoliticianStats extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  Get.find<HomeController>().updateStatInfoTab(1);
+                  // Get.find<HomeController>().updateStatInfoTab(1);
                   Get.toNamed(routePoliticianProfileStats);
                 },
                 child: Column(
@@ -119,8 +116,8 @@ class PoliticianStats extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  Get.find<HomeController>().updateStatInfoTab(2);
-                  Get.toNamed(routePoliticianProfileStats);
+                  // Get.find<HomeController>().updateStatInfoTab(2);
+                  // Get.toNamed(routePoliticianProfileStats);
                 },
                 child: Column(
                   children: [
@@ -139,8 +136,8 @@ class PoliticianStats extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  Get.find<HomeController>().updateStatInfoTab(3);
-                  Get.toNamed(routePoliticianProfileStats);
+                  // Get.find<HomeController>().updateStatInfoTab(3);
+                  //Get.toNamed(routePoliticianProfileStats);
                 },
                 child: Column(
                   children: [
