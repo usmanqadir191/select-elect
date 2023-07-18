@@ -108,7 +108,8 @@ class AuthenticationController extends GetxController {
   ///function to toggle
   ///confirm password visibility icon state
   checkConfirmPasswordEyeIconVisibility() {
-    if (userLocaleModel.value.confirmPassword?.isNotEmpty ?? false) {
+    if (userLocaleModel.value.confirmPassword != null &&
+        (userLocaleModel.value.confirmPassword?.isNotEmpty ?? false)) {
       return true;
     } else {
       return false;

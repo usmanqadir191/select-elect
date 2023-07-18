@@ -56,16 +56,10 @@ class EmailLoginWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.password,
                 capitalization: TextCapitalization.none,
-                // obscure: !authenticationController.showPassword.value,
+                obscure:
+                    authenticationController.checkPasswordEyeIconVisibility(),
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                // suffixSvg:
-                //     authenticationController.checkPasswordEyeIconVisibility()
-                //         ? authenticationController.showPassword.value
-                //             ? AppAssets.eyeCross
-                //             : AppAssets.eye
-                //         : null,
-                // suffixOnTap: authenticationController.togglePasswordVisibility,
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.password);

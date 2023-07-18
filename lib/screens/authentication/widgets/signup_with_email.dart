@@ -100,7 +100,8 @@ class EmailSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.password,
                 isRequired: true,
-                // obscure: !authenticationController.showPassword.value,
+                obscure:
+                    authenticationController.checkPasswordEyeIconVisibility(),
                 capitalization: TextCapitalization.none,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -111,13 +112,6 @@ class EmailSignUpWidget extends StatelessWidget {
                 validator: (value) {
                   return passwordValidator(value, "");
                 },
-                // suffixSvg:
-                //     authenticationController.checkPasswordEyeIconVisibility()
-                //         ? authenticationController.passwordVisibilityState()
-                //             ? AppAssets.eyeCross
-                //             : AppAssets.eye
-                //         : null,
-                // suffixOnTap: authenticationController.togglePasswordVisibility,
                 onChanged: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.password);

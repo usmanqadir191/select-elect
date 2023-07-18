@@ -73,19 +73,11 @@ class ChangePassword extends StatelessWidget {
                 ),
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.password,
-                    isRequired: true,
-                    // obscure: authenticationController.showPassword.value,
+                    isRequired: authenticationController
+                        .checkPasswordEyeIconVisibility(),
                     capitalization: TextCapitalization.none,
                     contentPadding: EdgeInsets.symmetric(
                         horizontal: 12.sp, vertical: 12.sp),
-                    // suffixSvg: authenticationController
-                    //         .checkPasswordEyeIconVisibility()
-                    //     ? authenticationController.showPassword.value
-                    //         ? AppAssets.eyeCross
-                    //         : AppAssets.eye
-                    //     : null,
-                    // suffixOnTap:
-                    //     authenticationController.togglePasswordVisibility,
                     onSaved: (value) {
                       authenticationController.updateUserLocaleModel(
                           value, UserDataEnums.password);
@@ -104,18 +96,11 @@ class ChangePassword extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.confirmPassword,
                     isRequired: true,
-                    obscure: !authenticationController.showConfirmPassword.value,
+                    obscure: authenticationController
+                        .checkConfirmPasswordEyeIconVisibility(),
                     capitalization: TextCapitalization.none,
                     contentPadding: EdgeInsets.symmetric(
                         horizontal: 12.sp, vertical: 12.sp),
-                    suffixSvg: authenticationController
-                            .checkConfirmPasswordEyeIconVisibility()
-                        ? authenticationController.showConfirmPassword.value
-                            ? AppAssets.eyeCross
-                            : AppAssets.eye
-                        : null,
-                    suffixOnTap: authenticationController
-                        .toggleConfirmPasswordVisibility,
                     onSaved: (value) {
                       authenticationController.updateUserLocaleModel(
                           value, UserDataEnums.confirmPassword);
