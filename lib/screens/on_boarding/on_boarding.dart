@@ -43,18 +43,19 @@ class OnBoarding extends StatelessWidget {
                             children: [
                               TextSpan(
                                 text: AppTexts.select,
-                                style: AppTextStyle.headingsH4
-                                    .copyWith(fontSize: 32.sp, color: AppColors.primary),
+                                style: AppTextStyle.headingsH4.copyWith(
+                                    fontSize: 32.sp, color: AppColors.primary),
                               ),
                               TextSpan(
                                 text: AppTexts.n,
-                                style: AppTextStyle.headingsH4
-                                    .copyWith(fontSize: 32.sp, color: AppColors.accent),
+                                style: AppTextStyle.headingsH4.copyWith(
+                                    fontSize: 32.sp, color: AppColors.accent),
                               ),
                               TextSpan(
                                 text: AppTexts.elect,
                                 style: AppTextStyle.headingsH4.copyWith(
-                                    fontSize: 32.sp, color: AppColors.secondary500),
+                                    fontSize: 32.sp,
+                                    color: AppColors.secondary500),
                               ),
                             ]),
                       ),
@@ -89,6 +90,8 @@ class OnBoarding extends StatelessWidget {
                         ///
                         MainButtonWithIcon(
                           onTap: () {
+                            authController.isSocialSignup.value = false;
+                            authController.update();
                             authController.isEmailSelected.value = true;
                             Get.toNamed(routeSignUp);
                           },
@@ -111,6 +114,8 @@ class OnBoarding extends StatelessWidget {
                         ///
                         MainButtonWithIcon(
                           onTap: () {
+                            authController.isSocialSignup.value = false;
+                            authController.update();
                             authController.isEmailSelected.value = false;
                             Get.toNamed(routeSignUp);
                           },
@@ -131,6 +136,8 @@ class OnBoarding extends StatelessWidget {
                         ///continue as guest button widget
                         MainButtonWithIcon(
                           onTap: () {
+                            authController.isSocialSignup.value = false;
+                            authController.update();
                             Get.find<AuthApiController>().updateIsGuest(true);
                             Get.toNamed(routeDashboard);
                           },
@@ -161,27 +168,45 @@ class OnBoarding extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           ///sign in with google button
-                          CircleBorderedBox(
-                              child: ImageDisplayComponent(
-                            imagePath: AppAssets.googleLogo,
-                            height: 24.h,
-                            width: 24.w,
-                          )),
+                          GestureDetector(
+                            onTap: () {
+                              authController.connectedWith.value =
+                                  AppTexts.connectedWithGoogle;
+                              authController.isSocialSignup.value = true;
+                              authController.update();
+                              Get.toNamed(routeSignUp);
+                            },
+                            child: CircleBorderedBox(
+                                child: ImageDisplayComponent(
+                              imagePath: AppAssets.googleLogo,
+                              height: 24.h,
+                              width: 24.w,
+                            )),
+                          ),
 
                           //spacer
                           WidgetSpacer(
                             width: 16.h,
                           ),
 
-                          //sign in with apple button widget
-                          CircleBorderedBox(
-                              child: Center(
-                            child: ImageDisplayComponent(
-                              imagePath: AppAssets.appleLogo,
-                              height: 24.h,
-                              width: 24.w,
-                            ),
-                          ))
+                          //sign in with apple button GestureDetector
+                          GestureDetector(
+                            onTap: () {
+                              authController.connectedWith.value =
+                                  AppTexts.connectedWithApple;
+                              authController.isSocialSignup.value = true;
+                              authController.update();
+                              Get.toNamed(routeSignUp);
+                            },
+                            child: CircleBorderedBox(
+                                child: Center(
+                              child: ImageDisplayComponent(
+                                imagePath: AppAssets.appleLogo,
+                                height: 24.h,
+                                width: 24.w,
+                              ),
+                            )),
+                          )
                         ],
                       ),
                       //spacer
@@ -204,6 +229,8 @@ class OnBoarding extends StatelessWidget {
                           ),
                           InkWell(
                             onTap: () {
+                              authController.isSocialSignup.value = false;
+                              authController.update();
                               Get.toNamed(routeLogin);
                             },
                             child: Text(

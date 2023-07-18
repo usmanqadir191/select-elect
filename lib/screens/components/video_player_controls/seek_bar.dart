@@ -31,6 +31,7 @@ class SeekBarWidget extends StatelessWidget {
       thumbColor: Colors.white,
       barHeight: 3.0,
       thumbRadius: 5.0,
+      timeLabelType: TimeLabelType.remainingTime,
       onSeek: onChanged,
     );
   }

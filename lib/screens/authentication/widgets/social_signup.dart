@@ -1,0 +1,202 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/auth_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
+import 'package:select_elect/utils/extra_function.dart';
+
+class SocialSignUpWidget extends StatelessWidget {
+  final GlobalKey<FormState> emailFormKey;
+
+  const SocialSignUpWidget({Key? key, required this.emailFormKey})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<AuthenticationController>(
+        builder: (authenticationController) {
+      return Form(
+        key: emailFormKey,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            WidgetSpacer(
+              height: 24.h,
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+              decoration: BoxDecoration(
+                color: AppColors.primary100,
+                borderRadius: BorderRadius.circular(kBorderRadius8),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  UserAvatar(
+                    radius: 20.r,
+                  ),
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        authenticationController.connectedWith.value,
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 16.sp),
+                      ),
+                      Text(
+                        "Cory Skinner",
+                        style: AppTextStyle.bodySmallRegular.copyWith(
+                            color: AppColors.generalSecondary, fontSize: 14.sp),
+                      )
+                    ],
+                  )
+                ],
+              ),
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            //first name field
+            CommonTextFieldNewWithLabel(
+                outerLabelText: AppTexts.firstName,
+                isRequired: true,
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                onSaved: (value) {
+                  authenticationController.updateUserLocaleModel(
+                      value, UserDataEnums.fName);
+                },
+                validator: (value) {
+                  return simpleValidator(value, "");
+                },
+                onChanged: (value) {
+                  authenticationController.updateUserLocaleModel(
+                      value, UserDataEnums.fName);
+                },
+                filled: false),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            //first name field
+            CommonTextFieldNewWithLabel(
+                outerLabelText: AppTexts.lastName,
+                isRequired: true,
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                onSaved: (value) {
+                  authenticationController.updateUserLocaleModel(
+                      value, UserDataEnums.lName);
+                },
+                validator: (value) {
+                  return simpleValidator(value!, "");
+                },
+                onChanged: (value) {
+                  authenticationController.updateUserLocaleModel(
+                      value, UserDataEnums.lName);
+                },
+                filled: false),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            CommonTextFieldNewWithLabel(
+                outerLabelText: AppTexts.email,
+                hintText: AppTexts.emailHintText,
+                capitalization: TextCapitalization.none,
+                isRequired: false,
+                fillColor: AppColors.generalDisabled,
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                onSaved: (value) {
+                  authenticationController.updateUserLocaleModel(
+                      value, UserDataEnums.email);
+                },
+                onChanged: (value) {
+                  authenticationController.updateUserLocaleModel(
+                      value, UserDataEnums.email);
+                },
+                validator: (value) {
+                  return emailValidator(value, AppTexts.emailIsRequired);
+                },
+                filled: false),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                CommonCheckboxButton(
+                  onTap: () {
+                    authenticationController.toggleAgeFactorCheck();
+                  },
+                  svg: AppAssets.check,
+                  showBorder: authenticationController
+                              .userLocaleModel.value.isAgeFactorChecked ==
+                          true
+                      ? false
+                      : true,
+                  fillColor: authenticationController
+                              .userLocaleModel.value.isAgeFactorChecked ==
+                          true
+                      ? AppColors.primary
+                      : Colors.transparent,
+                  boxShape: BoxShape.circle,
+                  splashRadius: 20,
+                  height: 24.h,
+                  width: 24.w,
+                ),
+                WidgetSpacer(
+                  width: 8.w,
+                ),
+                GestureDetector(
+                  onTap: () {
+                    authenticationController.toggleAgeFactorCheck();
+                  },
+                  child: Text(
+                    AppTexts.iAm18Years,
+                    style:
+                        AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                  ),
+                ),
+              ],
+            ),
+            WidgetSpacer(
+              height: 24.h,
+            ),
+            SizedBox(
+              width: double.infinity,
+              child: MainButton(
+                isActive: authenticationController.isEmailSignUpButtonActive(),
+                onTap: () {
+                  if (emailFormKey.currentState!.validate()) {
+                    emailFormKey.currentState!.save();
+                    Get.toNamed(routeDashboard);
+                  }
+                },
+                title: AppTexts.continueText,
+                textColor: AppColors.white,
+              ),
+            ),
+          ],
+        ),
+      );
+    });
+  }
+}

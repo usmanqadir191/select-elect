@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/authentication/widgets/signup_with_phone.dart';
 import 'package:select_elect/screens/authentication/widgets/signup_with_email.dart';
+import 'package:select_elect/screens/authentication/widgets/social_signup.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
@@ -19,7 +20,8 @@ class SignUpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(
+        builder: (authenticationController) {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
@@ -39,9 +41,11 @@ class SignUpScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Text(
-                      authenticationController.isEmailSelected.value
-                          ? AppTexts.signUpWithEmail
-                          : AppTexts.signUpWithPhone,
+                      authenticationController.isSocialSignup.value
+                          ? AppTexts.confrimYourDetails
+                          : authenticationController.isEmailSelected.value
+                              ? AppTexts.signUpWithEmail
+                              : AppTexts.signUpWithPhone,
                       style: AppTextStyle.headingsH4.copyWith(fontSize: 32.sp),
                     ),
                   ],
@@ -49,7 +53,9 @@ class SignUpScreen extends StatelessWidget {
                 WidgetSpacer(
                   height: 16.h,
                 ),
-                if (authenticationController.isEmailSelected.value)
+                if (authenticationController.isSocialSignup.value)
+                  SocialSignUpWidget(emailFormKey: emailFormKey)
+                else if (authenticationController.isEmailSelected.value)
                   EmailSignUpWidget(
                     emailFormKey: emailFormKey,
                   )
@@ -60,26 +66,27 @@ class SignUpScreen extends StatelessWidget {
                 WidgetSpacer(
                   height: 16.h,
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      AppTexts.alreadyHaveAnAccount,
-                      style: AppTextStyle.bodyNormalRegular,
-                    ),
-                    WidgetSpacer(width: 2.w),
-                    InkWell(
-                      onTap: () {
-                        Get.toNamed(routeLogin);
-                      },
-                      child: Text(
-                        AppTexts.login,
-                        style: AppTextStyle.bodyNormalBold
-                            .copyWith(color: AppColors.secondary500),
+                if (!authenticationController.isSocialSignup.value)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        AppTexts.alreadyHaveAnAccount,
+                        style: AppTextStyle.bodyNormalRegular,
                       ),
-                    )
-                  ],
-                ),
+                      WidgetSpacer(width: 2.w),
+                      InkWell(
+                        onTap: () {
+                          Get.toNamed(routeLogin);
+                        },
+                        child: Text(
+                          AppTexts.login,
+                          style: AppTextStyle.bodyNormalBold
+                              .copyWith(color: AppColors.secondary500),
+                        ),
+                      )
+                    ],
+                  ),
               ],
             ),
           ),

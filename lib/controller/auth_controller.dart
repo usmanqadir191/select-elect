@@ -1,12 +1,14 @@
 import 'package:get/get.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/local/user_model.dart';
-
 import '../helpers/enums.dart';
 
 class AuthenticationController extends GetxController {
   Rx<UserModel> userLocaleModel = UserModel().obs;
   RxBool isEmailSelected = true.obs;
+  RxBool isSocialSignup = false.obs;
   RxBool showPassword = false.obs;
+  RxString connectedWith = AppTexts.connectedWithGoogle.obs;
   RxBool showConfirmPassword = false.obs;
 
   @override
