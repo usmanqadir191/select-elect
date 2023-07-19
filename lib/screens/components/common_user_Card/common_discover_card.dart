@@ -1,0 +1,110 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+
+class CommonDiscoverCard extends StatelessWidget {
+  final String name, followers, imageUrl, errorImage, about;
+  final bool isPolitician;
+  final String? partyName;
+  const CommonDiscoverCard({
+    super.key,
+    required this.name,
+    required this.followers,
+    required this.isPolitician,
+    required this.about,
+    required this.imageUrl,
+    required this.errorImage,
+    this.partyName,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 346.w,
+      // margin: EdgeInsets.only(left: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(kBorderRadius8),
+          border: Border.all(color: AppColors.generalTertiary)),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  ClipOval(
+                    child: CommonCacheNetworkLetter(
+                      imgUrl: imageUrl,
+                      height: 40.w,
+                      width: 40.w,
+                      errorImg: errorImage,
+                      boxFit: BoxFit.cover,
+                      borderRadius: kBorderRadius8,
+                    ),
+                  ),
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
+                  SizedBox(
+                    width: 175.w,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (isPolitician)
+                          Text(
+                            partyName ?? "",
+                            style: AppTextStyle.captionBold
+                                .copyWith(color: AppColors.primary),
+                            maxLines: 1,
+                          ),
+                        Text(
+                          name,
+                          style: AppTextStyle.bodyNormalBold
+                              .copyWith(color: AppColors.generalPrimary),
+                          maxLines: 1,
+                        ),
+                        Text(
+                          followers + " followers",
+                          style: AppTextStyle.bodySmallRegular
+                              .copyWith(color: AppColors.generalSecondary),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              MainButton(
+                title: AppTexts.follow,
+                isActive: true,
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                titleStyle:
+                    AppTextStyle.bodySmallBold.copyWith(color: AppColors.background),
+                onTap: () {
+                  //  Get.toNamed(routeHomeBallotResult);
+                },
+              ),
+            ],
+          ),
+          WidgetSpacer(
+            height: 16.h,
+          ),
+          Text(
+            about,
+            style: AppTextStyle.bodySmallRegular.copyWith(
+              color: AppColors.generalSecondary,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          )
+        ],
+      ),
+    );
+  }
+}

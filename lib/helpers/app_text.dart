@@ -32,8 +32,7 @@ class AppTexts {
   static const changePassword = "Change Password";
   static const newPassword = "New Password";
   static const confirmPassword = "Confirm Password";
-  static const passwordResetSuccessfully =
-      "Your password has reset successfully";
+  static const passwordResetSuccessfully = "Your password has reset successfully";
   static const continueText = "Continue";
   static const searchByCountryName = "Search By Country Name";
   static const confirmPhoneNumber = "Confirm Phone Number";
@@ -50,8 +49,7 @@ class AppTexts {
   static const String campaign = "Campaigns";
   static const String emptyField = "This field cannot be empty";
   static const String invalidEmail = "This email is invalid";
-  static const String emailContainWhiteSpaces =
-      "Email should not contain white space";
+  static const String emailContainWhiteSpaces = "Email should not contain white space";
   static const String passwordLength = "Password must be at least 6 characters";
   static const String completeProfile = "Complete Profile";
   static const String addYourDetails = "Add your details";
@@ -80,8 +78,7 @@ class AppTexts {
   static const String message = "Message";
   static const String selectVolunteerType = "Select Volunteer Type";
   static const String submit = "Submit";
-  static const String createAnAccountToContinue =
-      "Create an account to continue";
+  static const String createAnAccountToContinue = "Create an account to continue";
   static const String join = "Join";
   static const String whatOnYourMind = "What’s on your mind?";
   static const String comment = "Comment";
@@ -127,8 +124,7 @@ class AppTexts {
   static const String egDemocrats = "e.g. Democrats";
   static const String egPresident = "e.g. President";
   static const String eg2024 = "e.g. 2024";
-  static const String notMatched =
-      "Password and confirm password doesn't match";
+  static const String notMatched = "Password and confirm password doesn't match";
   static const String replyingTo = "Replying to";
   static const String cancel = "Cancel";
   static const String reportComment = "Report comment";
@@ -156,4 +152,10 @@ class AppTexts {
   static const String connectedWithGoogle = "Connected with Google";
   static const String connectedWithApple = "Connected with Apple";
   static const String confrimYourDetails = "Confirm your details";
+  static const String discover = "Discover";
+  static const String candidateYouMightFollow = "Candidates you might follow";
+  static const String peopleYouMightFollow = "People you might follow";
+  static const String orgPartyVendor = "Org, Party, Vendor (WIP)";
+  static const String seeAll = "See All";
+  static const String recent = "Recent";
 }
