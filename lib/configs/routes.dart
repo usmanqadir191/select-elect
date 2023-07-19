@@ -12,7 +12,9 @@ import 'package:select_elect/screens/authentication/forgot_password.dart';
 import 'package:select_elect/screens/authentication/login_screen.dart';
 import 'package:select_elect/screens/authentication/otp_screen.dart';
 import 'package:select_elect/screens/authentication/sign_up.dart';
-import 'package:select_elect/screens/botton_bar/bottom_bar.dart';
+import 'package:select_elect/screens/bottom_bar/bottom_bar.dart';
+import 'package:select_elect/screens/discover/discover_more.dart';
+import 'package:select_elect/screens/discover/search.dart';
 import 'package:select_elect/screens/home/home.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_ballot_compare_result.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_ballot_result.dart';
@@ -57,6 +59,8 @@ const routesUserProfile = '/routesUserProfile';
 const routeMyInfo = '/routeMyInfo';
 const routeImagePostPreview = '/routeImagePostPreview';
 const routeVideoPostPreview = '/routeVideoPostPreview';
+const routeDiscoverMore = '/routeDiscoverMore';
+const routeSearch = '/routeSearch';
 
 class Routes {
   static final routes = [
@@ -68,15 +72,13 @@ class Routes {
         name: routeOnBoarding,
         page: () => const TKDismiss(OnBoarding()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeLogin,
         page: () => TKDismiss(LoginScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHome,
@@ -86,15 +88,13 @@ class Routes {
         name: routeOTP,
         page: () => const TKDismiss(EnterOTPScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeSignUp,
         page: () => TKDismiss(SignUpScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHomeBallotResult,
@@ -141,15 +141,13 @@ class Routes {
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeChangePassword,
         page: () => TKDismiss(ChangePassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeEndorse,
@@ -192,6 +190,14 @@ class Routes {
     GetPage(
       name: routeVideoPostPreview,
       page: () => const TKDismiss(VideoPostPreviewScreen()),
+    ),
+    GetPage(
+      name: routeDiscoverMore,
+      page: () => const TKDismiss(DiscoverMore()),
+    ),
+    GetPage(
+      name: routeSearch,
+      page: () => const TKDismiss(SearchScreen()),
     ),
   ];
 }

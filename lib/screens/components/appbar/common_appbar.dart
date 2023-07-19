@@ -15,6 +15,7 @@ PreferredSizeWidget customAppBar({
   Widget? leadingWidget,
   Widget? titleWidget,
   double? titleSpacing,
+  double? elevation,
   scrollUnderElevation,
   EdgeInsetsGeometry? showButtonPadding,
   TextStyle? textStyle,
@@ -24,9 +25,9 @@ PreferredSizeWidget customAppBar({
 }) {
   return AppBar(
     //toolbarHeight: 56.h,
-    elevation: 0,
+    elevation: elevation ?? 0,
     centerTitle: centerTitle,
-    shadowColor: AppColors.primary700.withOpacity(0.3),
+    shadowColor: AppColors.primary700.withOpacity(0.09),
     scrolledUnderElevation: scrollUnderElevation ?? 0.04,
     backgroundColor: backgroundColor ?? AppColors.background,
     titleSpacing: titleSpacing ?? 0,

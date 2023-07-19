@@ -1,0 +1,189 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
+import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
+import 'package:select_elect/screens/components/common_user_Card/common_user_card.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+
+class DiscoverScreen extends StatelessWidget {
+  const DiscoverScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: customAppBar(
+          title: AppTexts.discover,
+          centerTitle: false,
+          showBackButton: false,
+          titleSpacing: 16.w,
+          elevation: 4,
+          actions: [
+            AppBarActionButton(
+              onTap: () {
+                Get.toNamed(routeSearch);
+              },
+              svg: AppAssets.search,
+            ),
+            WidgetSpacer(
+              width: 16.w,
+            )
+          ]),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            WidgetSpacer(
+              height: 20.h,
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    AppTexts.candidateYouMightFollow,
+                    style: AppTextStyle.headingH6,
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Get.toNamed(routeDiscoverMore);
+                    },
+                    child: Text(
+                      AppTexts.seeAll,
+                      style: AppTextStyle.bodySmallBold
+                          .copyWith(color: AppColors.secondary500),
+                    ),
+                  )
+                ],
+              ),
+            ),
+            WidgetSpacer(
+              height: 12.h,
+            ),
+            SizedBox(
+              height: 345.h,
+              width: double.infinity,
+              child: ListView.builder(
+                itemCount: 6,
+                shrinkWrap: true,
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, index) {
+                  return const CommonUserCard(
+                    isPolitician: true,
+                    partyName: "DEMOCRATS",
+                    name: 'Michael Bennet',
+                    followers: '1.2k',
+                    imageUrl: '',
+                  );
+                },
+              ),
+            ),
+            WidgetSpacer(
+              height: 28.h,
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    AppTexts.peopleYouMightFollow,
+                    style: AppTextStyle.headingH6,
+                  ),
+                  Text(
+                    AppTexts.seeAll,
+                    style: AppTextStyle.bodySmallBold
+                        .copyWith(color: AppColors.secondary500),
+                  )
+                ],
+              ),
+            ),
+            WidgetSpacer(
+              height: 12.h,
+            ),
+            SizedBox(
+              height: 325.h,
+              width: double.infinity,
+              child: ListView.builder(
+                itemCount: 6,
+                shrinkWrap: true,
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, index) {
+                  return const CommonUserCard(
+                    isPolitician: false,
+                    partyName: "",
+                    name: 'Lara Croft',
+                    followers: '1.9k',
+                    imageUrl:
+                        'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGVyc29ufGVufDB8fDB8fHww&w=1000&q=80',
+                  );
+                },
+              ),
+            ),
+            WidgetSpacer(
+              height: 28.h,
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    AppTexts.orgPartyVendor,
+                    style: AppTextStyle.headingH6,
+                  ),
+                  Text(
+                    AppTexts.seeAll,
+                    style: AppTextStyle.bodySmallBold
+                        .copyWith(color: AppColors.secondary500),
+                  )
+                ],
+              ),
+            ),
+            WidgetSpacer(
+              height: 12.h,
+            ),
+            SizedBox(
+              height: 160.h,
+              width: double.infinity,
+              child: ListView.builder(
+                itemCount: 6,
+                shrinkWrap: true,
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, index) {
+                  return Container(
+                    margin: EdgeInsets.only(left: 16.w),
+                    child: const CommonDiscoverCard(
+                      isPolitician: true,
+                      partyName: "DEMOCRATS",
+                      name: 'Lara Croft',
+                      followers: '1.9k',
+                      imageUrl: '',
+                      errorImage: 'AC',
+                      about:
+                          "an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009",
+                    ),
+                  );
+                },
+              ),
+            ),
+            WidgetSpacer(
+              height: 38.h,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

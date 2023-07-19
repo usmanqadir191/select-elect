@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/screens/discover/discover_screen.dart';
 import 'package:select_elect/screens/home/home.dart';
 import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
 import 'package:select_elect/screens/user_profile/profile_screen.dart';
@@ -22,7 +23,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
     const HomeScreen(),
     Container(),
     const CreatePostScreen(),
-    Container(),
+    const DiscoverScreen(),
     const ProfileScreen(),
   ];
   List<String> listOfIconsFilled = [

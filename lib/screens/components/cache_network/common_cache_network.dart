@@ -11,6 +11,7 @@ class CustomCachedNetworkImage extends StatelessWidget {
   final String? errorImg;
   final Color? errorImgColor;
   Widget? errorImageName;
+  final BorderRadiusGeometry? imageBorder;
 
   CustomCachedNetworkImage({
     Key? key,
@@ -21,6 +22,7 @@ class CustomCachedNetworkImage extends StatelessWidget {
     this.errorImg,
     this.errorImageName,
     this.errorImgColor,
+    this.imageBorder,
     this.boxFit,
   }) : super(key: key);
 
@@ -34,13 +36,12 @@ class CustomCachedNetworkImage extends StatelessWidget {
             errorWidget: (context, url, error) => ClipRRect(
                 borderRadius: borderRadius != null
                     ? BorderRadius.circular(borderRadius!)
-                    : null,
+                    : imageBorder,
                 child: errorImg != null
-                    ? SvgPicture.asset(
+                    ? Image.asset(
                         errorImg!,
-                        width: height,
-                        height: width,
-                        color: errorImgColor,
+                        width: width,
+                        height: height,
                         fit: boxFit ?? BoxFit.fill,
                       )
                     : Icon(
@@ -52,12 +53,15 @@ class CustomCachedNetworkImage extends StatelessWidget {
             fit: boxFit ?? BoxFit.cover,
           )
         : errorImg != null
-            ? SvgPicture.asset(
-                errorImg!,
-                width: height,
-                height: width,
-                color: errorImgColor,
-                fit: boxFit ?? BoxFit.fill,
+            ? ClipRRect(
+                borderRadius: imageBorder ?? BorderRadius.circular(0),
+                child: Image.asset(
+                  errorImg!,
+                  width: width,
+                  height: height,
+                  color: errorImgColor,
+                  fit: boxFit ?? BoxFit.fill,
+                ),
               )
             : Icon(
                 Icons.error,
