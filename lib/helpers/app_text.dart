@@ -155,5 +155,14 @@ class AppTexts {
   static const String emailIsRequired = "Email is required";
   static const String connectedWithGoogle = "Connected with Google";
   static const String connectedWithApple = "Connected with Apple";
-  static const String confrimYourDetails = "Confirm your details";
+  static const String confirmYourDetails = "Confirm your details";
+  static const String postAs = "Post as";
+  static const String chooseAccountToPost = "Choose an account to post from";
+  static const String lockedProfile = "Emma has locked the profile";
+  static const String lockedProfileDetail =
+      "You won’t be able to follow or view this profile details unless Emma changes privacy settings to public";
+  static const String endorsing = "Endorsing";
+  static const String volunteering = "Volunteering";
+  static const String report = "Report";
+  static const String politicians = "Politicians";
 }

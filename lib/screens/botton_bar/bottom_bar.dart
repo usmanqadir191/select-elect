@@ -7,8 +7,8 @@ import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/home/home.dart';
+import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
 import 'package:select_elect/screens/user_profile/profile_screen.dart';
-import 'package:select_elect/utils/util.dart';
 
 class BottomNavBar extends StatefulWidget {
   const BottomNavBar({Key? key}) : super(key: key);
@@ -21,7 +21,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
   final List<Widget> buildScreens = [
     const HomeScreen(),
     Container(),
-    Container(),
+    const CreatePostScreen(),
     Container(),
     const ProfileScreen(),
   ];
@@ -79,14 +79,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) => InkWell(
                 onTap: () {
-                  if (index == 2) {
-                    // Get.toNamed(routeAddPostMPScreen,
-                    // );
-                    dashboardController.updateCurrentIndex(0);
-                    Util.createPostCampaignOrPageBottomSheet(context);
-                  } else {
-                    dashboardController.updateCurrentIndex(index);
-                  }
+                  dashboardController.updateCurrentIndex(index);
                 },
                 splashColor: Colors.transparent,
                 highlightColor: Colors.transparent,

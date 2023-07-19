@@ -34,56 +34,36 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {},
-                          svg: AppAssets.campaignSvg,
-                          heading: AppTexts.campaign)),
+                          svg: AppAssets.candidateSvg,
+                          heading: AppTexts.politicians)),
                   WidgetSpacer(
                     width: 16.w,
                   ),
-                  Expanded(
-                      child: ProfileIconText(
-                          onTap: () {},
-                          svg: AppAssets.candidateSvg,
-                          heading: AppTexts.candidates)),
-                ],
-              ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              Row(
-                children: [
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {},
                           svg: AppAssets.organizationSvg,
                           heading: AppTexts.organizations)),
-                  WidgetSpacer(
-                    width: 16.w,
-                  ),
+                ],
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              Row(
+                children: [
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {},
                           svg: AppAssets.partiesSvg,
                           heading: AppTexts.parties)),
-                ],
-              ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              Row(
-                children: [
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {},
                           svg: AppAssets.vendorSvg,
                           heading: AppTexts.vendors)),
-                  WidgetSpacer(
-                    width: 16.w,
-                  ),
-                  Expanded(
-                      child: ProfileIconText(
-                          onTap: () {},
-                          svg: AppAssets.issuesSvg,
-                          heading: AppTexts.issues)),
                 ],
               ),
               WidgetSpacer(
@@ -94,21 +74,38 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {},
-                          svg: AppAssets.settingsSvg,
-                          heading: AppTexts.setting)),
+                          svg: AppAssets.issuesSvg,
+                          heading: AppTexts.issues)),
                   WidgetSpacer(
                     width: 16.w,
                   ),
                   Expanded(
+                      child: ProfileIconText(
+                          onTap: () {},
+                          svg: AppAssets.settingsSvg,
+                          heading: AppTexts.setting)),
+                ],
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              Row(
+                children: [
+                  Expanded(
                       child: Get.find<AuthApiController>().isGuest.isTrue
                           ? ProfileIconText(
                               onTap: () {
-                                Get.find<AuthApiController>().updateIsGuest(false);
+                                Get.find<AuthApiController>()
+                                    .updateIsGuest(false);
                                 Get.offAllNamed(routeSplash);
                               },
                               svg: AppAssets.logoutSvg,
                               heading: AppTexts.logout)
                           : const SizedBox()),
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
+                  const Expanded(child: SizedBox())
                 ],
               ),
               WidgetSpacer(

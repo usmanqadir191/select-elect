@@ -6,7 +6,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 
 class CommonCheckboxButton extends StatelessWidget {
   final String svg;
-  final Function() onTap;
+  final Function()? onTap;
   final bool? showBorder;
   final double? splashRadius;
   final Color? fillColor;
@@ -22,7 +22,7 @@ class CommonCheckboxButton extends StatelessWidget {
   const CommonCheckboxButton(
       {super.key,
       required this.svg,
-      required this.onTap,
+      this.onTap,
       this.showBorder = true,
       this.splashRadius,
       this.iconColor,

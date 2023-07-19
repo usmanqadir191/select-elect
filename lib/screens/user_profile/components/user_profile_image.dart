@@ -8,11 +8,13 @@ import 'package:select_elect/utils/util.dart';
 
 class UserProfileImage extends StatelessWidget {
   final String coverImage, profile;
+  final bool? isPublicView;
 
   const UserProfileImage({
     super.key,
     required this.coverImage,
     required this.profile,
+    this.isPublicView = false,
   });
 
   @override
@@ -51,45 +53,47 @@ class UserProfileImage extends StatelessWidget {
                   ),
                 ),
               ),
-              Positioned(
-                  bottom: 6.h,
-                  right: 1.w,
-                  child: CommonIconButton(
-                    onTap: () async {
-                      List<XFile>? images =
-                          await Util.pickImage(source: ImageSource.camera);
-                    },
-                    svg: AppAssets.camera,
-                    boxShape: BoxShape.circle,
-                    showBorder: false,
-                    iconSize: 16.h,
-                    height: 32.h,
-                    width: 32.w,
-                    isCenterAligned: true,
-                    fillColor: AppColors.primary,
-                    iconColor: AppColors.white,
-                  ))
+              if (isPublicView == false)
+                Positioned(
+                    bottom: 6.h,
+                    right: 1.w,
+                    child: CommonIconButton(
+                      onTap: () async {
+                        List<XFile>? images =
+                            await Util.pickImage(source: ImageSource.camera);
+                      },
+                      svg: AppAssets.camera,
+                      boxShape: BoxShape.circle,
+                      showBorder: false,
+                      iconSize: 16.h,
+                      height: 32.h,
+                      width: 32.w,
+                      isCenterAligned: true,
+                      fillColor: AppColors.primary,
+                      iconColor: AppColors.white,
+                    ))
             ],
           ),
         ),
-        Positioned(
-            bottom: 58.h,
-            right: 12.w,
-            child: CommonIconButton(
-              onTap: () async {
-                List<XFile>? images =
-                    await Util.pickImage(source: ImageSource.camera);
-              },
-              svg: AppAssets.camera,
-              boxShape: BoxShape.circle,
-              showBorder: false,
-              iconSize: 16.h,
-              height: 32.h,
-              width: 32.w,
-              isCenterAligned: true,
-              fillColor: AppColors.primary,
-              iconColor: AppColors.white,
-            ))
+        if (isPublicView == false)
+          Positioned(
+              bottom: 58.h,
+              right: 12.w,
+              child: CommonIconButton(
+                onTap: () async {
+                  List<XFile>? images =
+                      await Util.pickImage(source: ImageSource.camera);
+                },
+                svg: AppAssets.camera,
+                boxShape: BoxShape.circle,
+                showBorder: false,
+                iconSize: 16.h,
+                height: 32.h,
+                width: 32.w,
+                isCenterAligned: true,
+                fillColor: AppColors.primary,
+                iconColor: AppColors.white,
+              ))
       ],
     );
   }

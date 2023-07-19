@@ -11,12 +11,14 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
 
 class Util {
   static ImagePicker imagePicker = ImagePicker();
@@ -502,6 +504,85 @@ class Util {
           ),
         ),
         barrierColor: AppColors.generalPrimary.withOpacity(0.05),
+        barrierDismissible: true);
+  }
+
+  ///choose account to create post dialog
+  ///
+  static void chooseAccountForPost({String? title}) {
+    Get.dialog(
+        AlertDialog(
+          backgroundColor: Colors.transparent,
+          alignment: Alignment.center,
+          shadowColor: Colors.transparent,
+          clipBehavior: Clip.hardEdge,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(
+              Radius.circular(8.r),
+            ),
+          ),
+          content: Center(
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(kBorderRadius8),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    AppTexts.chooseAccountToPost,
+                    style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp),
+                  ),
+                  WidgetSpacer(
+                    height: 12.h,
+                  ),
+                  SizedBox(
+                    height: 60.h * 4,
+                    width: Get.width,
+                    child: ListView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        return ListTile(
+                          contentPadding: EdgeInsets.symmetric(vertical: 8.h),
+                          dense: true,
+                          onTap: () {
+                            ///TODO of account selection for post
+                          },
+                          leading: UserAvatar(
+                            radius: 20.w,
+                          ),
+                          title: Text(
+                            "Cory Skinner",
+                            style: AppTextStyle.bodyNormalRegular
+                                .copyWith(fontSize: 16.sp),
+                          ),
+                          trailing: CommonCheckboxButton(
+                            onTap: null,
+                            svg: AppAssets.check,
+                            showBorder: false,
+                            fillColor: index == 0
+                                ? AppColors.primary
+                                : Colors.transparent,
+                            boxShape: BoxShape.circle,
+                            splashRadius: 20,
+                            height: 24.h,
+                            width: 24.w,
+                          ),
+                        );
+                      },
+                      itemCount: 4,
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ),
+        ),
+        barrierColor: AppColors.generalPrimary.withOpacity(0.3),
         barrierDismissible: true);
   }
 

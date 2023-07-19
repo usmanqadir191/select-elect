@@ -1,4 +1,4 @@
-import 'package:chewie/chewie.dart';
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,7 +11,12 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
+import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/components/video_player_controls/mute_unmute.dart';
+import 'package:select_elect/screens/components/video_player_controls/seek_bar.dart';
+import 'package:select_elect/utils/extra_function.dart';
+import 'package:video_player/video_player.dart';
 import '../../../configs/routes.dart';
 
 class VideoPostPreviewScreen extends StatelessWidget {
@@ -37,107 +42,132 @@ class VideoPostPreviewScreen extends StatelessWidget {
                   width: Get.width,
                   height: Get.height,
                   alignment: Alignment.center,
-                  child: mediaPreviewCon.isInitialized.value == true
-                      ? Container(
-                          height: 390.h,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                              gradient: RadialGradient(colors: [
-                            AppColors.black.withOpacity(0.8),
-                            AppColors.black
-                          ], radius: 0.65)),
-                          child: Stack(
-                            children: [
-                              Chewie(
-                                controller: mediaPreviewCon.chewieController!,
-                              ),
-                              // Align(
-                              //   alignment: Alignment.center,
-                              //   child: GestureDetector(
-                              //     onTap: () {
-                              //       if (mediaPreviewCon.videoPlayerController!
-                              //               .value.isPlaying ==
-                              //           true) {
-                              //         mediaPreviewCon.pauseMedia();
-                              //         mediaPreviewCon.update();
-                              //       } else {
-                              //         mediaPreviewCon.resumeMedia();
-                              //         mediaPreviewCon.update();
-                              //       }
-                              //     },
-                              //     child: SvgDisplayComponent(
-                              //       iconPath: mediaPreviewCon
-                              //                   .videoPlayerController!
-                              //                   .value
-                              //                   .isPlaying ==
-                              //               true
-                              //           ? AppAssets.pauseIcon
-                              //           : AppAssets.play,
-                              //       height: 80.h,
-                              //       width: 80.w,
-                              //     ),
-                              //   ),
-                              // ),
-                              // Container(
-                              //   height: 350.h,
-                              //   width: double.infinity,
-                              //   decoration: BoxDecoration(
-                              //       gradient: RadialGradient(colors: [
-                              //     AppColors.black.withOpacity(0.05),
-                              //     AppColors.black
-                              //   ], radius: 0.95)),
-                              //   child: Column(
-                              //     mainAxisAlignment: MainAxisAlignment.end,
-                              //     children: [
-                              //       Row(
-                              //         mainAxisAlignment:
-                              //             MainAxisAlignment.spaceBetween,
-                              //         crossAxisAlignment:
-                              //             CrossAxisAlignment.center,
-                              //         children: [
-                              //           Text(
-                              //             "${mediaPreviewCon.videoSeekBar.value.current}/${mediaPreviewCon.videoSeekBar.value.maximum}",
-                              //             style: AppTextStyle.bodySmallBold
-                              //                 .copyWith(color: AppColors.white),
-                              //           ),
-                              //           MuteUnMuteWidget(
-                              //               onChanged: () {
-                              //                 if (mediaPreviewCon
-                              //                         .videoPlayerController!
-                              //                         .value
-                              //                         .volume ==
-                              //                     0.0) {
-                              //                   mediaPreviewCon.unMuteVideo();
-                              //                 } else {
-                              //                   mediaPreviewCon.unMuteVideo();
-                              //                 }
-                              //               },
-                              //               isMuted: mediaPreviewCon
-                              //                           .videoPlayerController!
-                              //                           .value
-                              //                           .volume ==
-                              //                       0.0
-                              //                   ? true
-                              //                   : false)
-                              //         ],
-                              //       ),
-                              //       SeekBarWidget(
-                              //         buffered: mediaPreviewCon
-                              //             .videoSeekBar.value.buffered!,
-                              //         maximum: mediaPreviewCon
-                              //             .videoSeekBar.value.maximum!,
-                              //         currentValue: mediaPreviewCon
-                              //             .videoSeekBar.value.current!,
-                              //         onChanged: (Duration? value) {
-                              //           mediaPreviewCon.seekPlayerPosition(
-                              //               value ??
-                              //                   const Duration(seconds: 0));
-                              //         },
-                              //       )
-                              //     ],
-                              //   ),
-                              // )
-                            ],
+                  child: mediaPreviewCon
+                              .videoPlayerController?.value.isInitialized ==
+                          true
+                      ? GestureDetector(
+                          onTap: mediaPreviewCon.showControls.value == false
+                              ? () {
+                                  mediaPreviewCon.showMediaControls();
+                                }
+                              : null,
+                          child: Container(
+                            height: 390.h,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                                gradient: RadialGradient(colors: [
+                              AppColors.black.withOpacity(0.8),
+                              AppColors.black
+                            ], radius: 0.65)),
+                            child: Stack(
+                              children: [
+                                VideoPlayer(
+                                  mediaPreviewCon.videoPlayerController!,
+                                ),
+                                if (mediaPreviewCon.showControls.value)
+                                  Container(
+                                    height: 350.h,
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                        gradient: RadialGradient(colors: [
+                                      AppColors.black.withOpacity(0.05),
+                                      AppColors.black
+                                    ], radius: 0.95)),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        const SizedBox(
+                                          height: 100,
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            if (mediaPreviewCon
+                                                    .videoPlayerController!
+                                                    .value
+                                                    .isPlaying ==
+                                                true) {
+                                              log("in pause media");
+                                              mediaPreviewCon.pauseMedia();
+                                            } else {
+                                              log("in resume media");
+                                              mediaPreviewCon.resumeMedia();
+                                            }
+                                          },
+                                          child: SvgDisplayComponent(
+                                            iconPath: mediaPreviewCon
+                                                    .checkForPlayOrPauseIcon()
+                                                ? AppAssets.pauseIcon
+                                                : AppAssets.play,
+                                            height: 80.h,
+                                            width: 80.w,
+                                          ),
+                                        ),
+                                        Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
+                                          children: [
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.center,
+                                              children: [
+                                                Text(
+                                                  "${formatTheDuration(mediaPreviewCon.videoSeekBar.value.current!)}/${formatTheDuration(mediaPreviewCon.videoSeekBar.value.maximum!)}",
+                                                  style: AppTextStyle
+                                                      .bodySmallBold
+                                                      .copyWith(
+                                                          color:
+                                                              AppColors.white),
+                                                ),
+                                                MuteUnMuteWidget(
+                                                    onChanged: () {
+                                                      if (mediaPreviewCon
+                                                              .videoPlayerController!
+                                                              .value
+                                                              .volume ==
+                                                          0.0) {
+                                                        log("in un mute function");
+                                                        mediaPreviewCon
+                                                            .unMuteVideo();
+                                                      } else {
+                                                        log("in mute function");
+                                                        mediaPreviewCon
+                                                            .muteVideo();
+                                                      }
+                                                    },
+                                                    isMuted: mediaPreviewCon
+                                                                .videoPlayerController!
+                                                                .value
+                                                                .volume ==
+                                                            0.0
+                                                        ? true
+                                                        : false)
+                                              ],
+                                            ),
+                                            SeekBarWidget(
+                                              buffered: mediaPreviewCon
+                                                  .videoSeekBar.value.buffered!,
+                                              maximum: mediaPreviewCon
+                                                  .videoSeekBar.value.maximum!,
+                                              currentValue: mediaPreviewCon
+                                                  .videoSeekBar.value.current!,
+                                              onChanged: (Duration? value) {
+                                                mediaPreviewCon
+                                                    .seekPlayerPosition(value ??
+                                                        const Duration(
+                                                            seconds: 0));
+                                              },
+                                            )
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                              ],
+                            ),
                           ),
                         )
                       : const Center(child: CircularProgressIndicator()),

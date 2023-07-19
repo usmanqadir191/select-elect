@@ -40,6 +40,12 @@ class AppTextStyle {
     color: AppColors.generalPrimary,
     height: 1.4,
   );
+  static const TextStyle headingsH5 = TextStyle(
+    fontWeight: FontWeight.w700,
+    fontFamily: kRoboto,
+    color: AppColors.generalPrimary,
+    height: 1.4,
+  );
 
   static TextStyle bodySmallMedium = TextStyle(
     fontWeight: FontWeight.w500,

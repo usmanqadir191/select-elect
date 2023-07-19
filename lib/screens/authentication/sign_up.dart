@@ -42,7 +42,7 @@ class SignUpScreen extends StatelessWidget {
                   children: [
                     Text(
                       authenticationController.isSocialSignup.value
-                          ? AppTexts.confrimYourDetails
+                          ? AppTexts.confirmYourDetails
                           : authenticationController.isEmailSelected.value
                               ? AppTexts.signUpWithEmail
                               : AppTexts.signUpWithPhone,

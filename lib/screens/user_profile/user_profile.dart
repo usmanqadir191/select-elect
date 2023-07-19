@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -11,6 +11,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
+import 'package:select_elect/screens/components/common_info_note.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -27,14 +28,16 @@ class UserProfile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<UserController>(builder: (userController) {
+    return GetBuilder<ProfileViewController>(builder: (profileViewCon) {
       return Scaffold(
           backgroundColor: AppColors.background,
           appBar: customAppBar(
             showBackButton: true,
-            title: userController.isProfileScroll.isTrue
+            title: profileViewCon.isProfileScroll.isTrue
                 ? "Cory Skinner"
-                : AppTexts.myProfile,
+                : profileViewCon.isPublicView.value == true
+                    ? ""
+                    : AppTexts.myProfile,
             centerTitle: false,
             scrollUnderElevation: 0.0,
             actions: [
@@ -46,11 +49,17 @@ class UserProfile extends StatelessWidget {
               WidgetSpacer(
                 width: 4.w,
               ),
-              const CommonPopUpMenuButton(
-                items: [
-                  [AppTexts.share, AppAssets.share1],
-                  [AppTexts.copyText, AppAssets.copy]
-                ],
+              CommonPopUpMenuButton(
+                items: profileViewCon.isPublicView.value == true
+                    ? [
+                        [AppTexts.share, AppAssets.share1],
+                        [AppTexts.copyText, AppAssets.copy],
+                        [AppTexts.report, AppAssets.reportWhiteSvg]
+                      ]
+                    : [
+                        [AppTexts.share, AppAssets.share1],
+                        [AppTexts.copyText, AppAssets.copy]
+                      ],
               ),
               WidgetSpacer(
                 width: 16.w,
@@ -60,14 +69,15 @@ class UserProfile extends StatelessWidget {
           body: DefaultTabController(
             length: 2,
             child: NestedScrollView(
-              controller: userController.scrollController,
+              controller: profileViewCon.scrollController,
               floatHeaderSlivers: true,
               headerSliverBuilder: (context, innerBoxIsScrolled) {
                 return [
-                  const SliverToBoxAdapter(
+                  SliverToBoxAdapter(
                     child: UserProfileImage(
                       coverImage: AppAssets.coverImage,
                       profile: AppAssets.candidate,
+                      isPublicView: profileViewCon.isPublicView.value,
                     ),
                   ),
                   SliverToBoxAdapter(
@@ -77,84 +87,90 @@ class UserProfile extends StatelessWidget {
                   ),
                   SliverToBoxAdapter(
                     child: UserStates(
-                        politicianName: "Cory Skinner",
-                        position: "DEMOCRATS",
-                        following: "235k",
-                        followers: "12k",
-                        endorsed: "56",
-                        volunteered: "1.5M",
-                        followingOnTap: () {
-                          Get.toNamed(routeMyInfo);
-                        },
-                        endorsedOnTap: () {
-                          Get.toNamed(routeMyInfo);
-                        },
-                        volunteeredOnTap: () {
-                          Get.toNamed(routeMyInfo);
-                        }),
-                  ),
-                  SliverPersistentHeader(
-                    pinned: true,
-                    floating: false,
-                    delegate: _SliverAppBarDelegate(
-                      maxHeight: 54.h,
-                      minHeight: 54.h,
-                      child: Container(
-                          // decoration:
-                          //     BoxDecoration(color: AppColors.white, boxShadow: [
-                          //   BoxShadow(
-                          //       color: AppColors.primary700.withOpacity(0.04),
-                          //       offset: const Offset(0, 4),
-                          //       blurRadius: 4,
-                          //       spreadRadius: 0)
-                          // ]),
-                          child: commonTabBar(userProfileTabs)),
+                      politicianName: "Cory Skinner",
+                      position: "DEMOCRATS",
+                      following: "235k",
+                      followers: "12k",
+                      endorsed: "56",
+                      volunteered: "1.5M",
+                      followingOnTap: () {
+                        Get.toNamed(routeMyInfo);
+                      },
+                      endorsedOnTap: () {
+                        Get.toNamed(routeMyInfo);
+                      },
+                      volunteeredOnTap: () {
+                        Get.toNamed(routeMyInfo);
+                      },
+                      isPublicView: profileViewCon.isPublicView.value,
                     ),
                   ),
+                  if (profileViewCon.isProfileLocked.value == false)
+                    SliverPersistentHeader(
+                      pinned: true,
+                      floating: false,
+                      delegate: _SliverAppBarDelegate(
+                        maxHeight: 54.h,
+                        minHeight: 54.h,
+                        child: Container(child: commonTabBar(userProfileTabs)),
+                      ),
+                    ),
                 ];
               },
-              body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
-                return Container(
-                  color: AppColors.background,
-                  child: const TabBarView(
-                    // controller: _tabController,
-                    children: [
-                      UserTimeLine(),
-                      UserMedia(),
-                    ],
-                  ),
-                );
+              body: GetBuilder<MediaPreviewController>(
+                  builder: (mediaPreviewCon) {
+                if (profileViewCon.isProfileLocked.value == false) {
+                  return Container(
+                    color: AppColors.background,
+                    child: const TabBarView(
+                      // controller: _tabController,
+                      children: [
+                        UserTimeLine(),
+                        UserMedia(),
+                      ],
+                    ),
+                  );
+                } else {
+                  return const CommonInfoNote(
+                    imagePath: AppAssets.shield,
+                    title: "Emma Watson ${AppTexts.lockedProfile}",
+                    description: AppTexts.lockedProfileDetail,
+                  );
+                }
               }),
             ),
           ),
-          floatingActionButton: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Container(
-                decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
-                  CustomBoxShadow.boxShadow(
-                      color: AppColors.primary700.withOpacity(
-                        0.32,
+          floatingActionButton: profileViewCon.isPublicView == false
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Container(
+                      decoration:
+                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                        CustomBoxShadow.boxShadow(
+                            color: AppColors.primary700.withOpacity(
+                              0.32,
+                            ),
+                            blurRadius: 40,
+                            spreadRadius: 0,
+                            offset: const Offset(0, 12)),
+                      ]),
+                      child: CommonIconButton(
+                        onTap: () {
+                          Util.createPostCampaignOrPageBottomSheet(context);
+                        },
+                        svg: AppAssets.add,
+                        showBorder: false,
+                        boxShape: BoxShape.circle,
+                        iconSize: 20.h,
+                        padding: EdgeInsets.all(18.h),
+                        fillColor: AppColors.primary,
+                        iconColor: AppColors.white,
                       ),
-                      blurRadius: 40,
-                      spreadRadius: 0,
-                      offset: const Offset(0, 12)),
-                ]),
-                child: CommonIconButton(
-                  onTap: () {
-                    Util.createPostCampaignOrPageBottomSheet(context);
-                  },
-                  svg: AppAssets.add,
-                  showBorder: false,
-                  boxShape: BoxShape.circle,
-                  iconSize: 20.h,
-                  padding: EdgeInsets.all(18.h),
-                  fillColor: AppColors.primary,
-                  iconColor: AppColors.white,
-                ),
-              ),
-            ],
-          ));
+                    ),
+                  ],
+                )
+              : null);
     });
   }
 }
@@ -177,7 +193,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

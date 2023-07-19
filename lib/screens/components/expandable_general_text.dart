@@ -13,6 +13,7 @@ class GeneralExpandableText extends StatelessWidget {
   final Function()? onTap;
   final String? expandTextName;
   final String? collapseTextName;
+  final double? lineHeight;
 
   const GeneralExpandableText(
       {super.key,
@@ -23,7 +24,8 @@ class GeneralExpandableText extends StatelessWidget {
       this.isExpanded,
       this.onTap,
       this.expandableTextColor,
-      this.actionTextColor});
+      this.actionTextColor,
+      this.lineHeight});
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +38,9 @@ class GeneralExpandableText extends StatelessWidget {
                 text: TextSpan(
                     text: text,
                     style: AppTextStyle.bodySmallRegular.copyWith(
-                      color: expandableTextColor ?? AppColors.generalPrimary,
-                      fontSize: 14.sp,
-                    ),
+                        color: expandableTextColor ?? AppColors.generalPrimary,
+                        fontSize: 14.sp,
+                        height: lineHeight),
                     children: [
                       TextSpan(
                         recognizer: TapGestureRecognizer()..onTap = onTap,
@@ -60,9 +62,9 @@ class GeneralExpandableText extends StatelessWidget {
                   text:
                       "${text!.substring(0, int.parse("${(text!.length * max).toInt()}"))}  ",
                   style: AppTextStyle.bodySmallRegular.copyWith(
-                    color: expandableTextColor ?? AppColors.generalPrimary,
-                    fontSize: 14.sp,
-                  ),
+                      color: expandableTextColor ?? AppColors.generalPrimary,
+                      fontSize: 14.sp,
+                      height: lineHeight),
                   children: [
                     TextSpan(
                       recognizer: TapGestureRecognizer()..onTap = onTap,

@@ -5,6 +5,7 @@ import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/screens/authentication/change_password.dart';
 import 'package:select_elect/screens/authentication/forgot_password.dart';
@@ -170,6 +171,7 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut<UserController>(() => UserController());
           Get.lazyPut<HomeController>(() => HomeController());
+          Get.lazyPut<ProfileViewController>(() => ProfileViewController());
           Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
           Get.lazyPut<CommentsController>(() => CommentsController());
         })),
