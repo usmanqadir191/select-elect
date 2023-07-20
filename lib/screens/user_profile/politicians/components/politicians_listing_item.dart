@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
+
+class PoliticiansListingItem extends StatelessWidget {
+  final String? imagePath;
+  final String? title;
+  final String? subTitle;
+  final Function()? onPressed;
+  final bool? isVerified;
+
+  const PoliticiansListingItem(
+      {Key? key,
+      this.imagePath,
+      this.title,
+      this.subTitle,
+      this.onPressed,
+      this.isVerified})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+        onTap: onPressed,
+        contentPadding:
+            EdgeInsets.symmetric(vertical: subTitle != null ? 0.h : 6.h),
+        leading: UserAvatar(
+          radius: 20.r,
+        ),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              "Kevin Clan",
+              style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+            ),
+            WidgetSpacer(
+              width: 4.w,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 3.0),
+              child: SvgDisplayComponent(
+                iconPath: AppAssets.verificationBadge,
+                height: 14.h,
+                width: 14.h,
+              ),
+            )
+          ],
+        ),
+        subtitle: subTitle != null
+            ? Text(
+                "Pending Approval",
+                style: AppTextStyle.bodySmallRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalSecondary),
+              )
+            : null,
+        trailing: const SvgDisplayComponent(
+          iconPath: AppAssets.arrowForward,
+          height: 14,
+          width: 7.17,
+        ));
+  }
+}

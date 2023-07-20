@@ -106,4 +106,10 @@ class AppAssets {
   static const recentSvg = "${assetsIcon}recent.svg";
   static const arrowForward = "${assetsIcon}arrow_forward.svg";
   static const shield = "${assetsIcon}shield.svg";
+  static const verificationBadge = "${assetsIcon}verified_badge.svg";
+  static const calender = "${assetsIcon}calendar.svg";
+  static const fbIconWithoutCircle = "${assetsIcon}fb_icon.svg";
+  static const linkedIcon = "${assetsIcon}linkedin_icon.svg";
+  static const twitterIcon = "${assetsIcon}twitter_icon.svg";
+  static const youtubeIcon = "${assetsIcon}youtube_icon.jpg";
 }

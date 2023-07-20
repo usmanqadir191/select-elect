@@ -180,4 +180,38 @@ class AppTexts {
   static const String volunteerWork = "Volunteer Work";
   static const String education = "Education";
   static const String manage = "Manage";
+  static const String noPoliticianFound = "You don’t have any politicians";
+  static const String addPolitician =
+      "Press the plus button on the top to introduce your own candidate";
+  static const String introducePolitician = "Introduce a Politician";
+  static const String politicianIntroduceGuidelines =
+      "This form takes few minutes to fill. Please ensure you are providing correct information. Once the form is submitted, we’ll review it.\n\n"
+      "You’ll be filling out following information\n\n"
+      "1. Politician name\n"
+      "2. Official information\n"
+      "3. Political experience\n"
+      "4. Professional experience\n"
+      "5. Volunteer work\n"
+      "6. Education\n"
+      "7. Photos\n"
+      "8. Verify Documents (Optional)\n";
+  static const String usaCitizen = "I am a citizen of United States";
+  static const String getStarted = "Get Started";
+  static const String politicianName = "Politician Name";
+  static const String prefix = "Prefix";
+  static const String middleName = "Middle Name";
+  static const String suffix = "Suffix";
+  static const String next = "Next";
+  static const String officialInformation = "Official Information";
+  static const String dateOfBirth = "Date of Birth";
+  static const String streetAddress = "Street Address";
+  static const String officialSite = "Official Website";
+  static const String facebookLink = "Facebook Link";
+  static const String twitterLink = "Twitter Link";
+  static const String linkedInLink = "LinkedIn Link";
+  static const String youTubeLink = "YouTube Link";
+  static const String male = "Male";
+  static const String female = "Female";
+  static const String other = "Other";
+  static const String gender = "Gender";
 }

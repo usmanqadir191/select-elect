@@ -5,7 +5,7 @@ import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
-import 'package:select_elect/controller/politicians_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/screens/authentication/change_password.dart';
@@ -32,6 +32,8 @@ import 'package:select_elect/screens/splash/splash_screen.dart';
 import 'package:select_elect/screens/user_profile/components/image_post_preview.dart';
 import 'package:select_elect/screens/user_profile/components/my_info.dart';
 import 'package:select_elect/screens/user_profile/components/video_post_preview.dart';
+import 'package:select_elect/screens/user_profile/politicians/add_a_politician/add_politician.dart';
+import 'package:select_elect/screens/user_profile/politicians/add_a_politician/introduce_a_politician.dart';
 import 'package:select_elect/screens/user_profile/politicians/politicians_screen.dart';
 import 'package:select_elect/screens/user_profile/user_profile.dart';
 import 'package:select_elect/utils/keyboard_dismiss.dart';
@@ -64,6 +66,8 @@ const routeVideoPostPreview = '/routeVideoPostPreview';
 const routeDiscoverMore = '/routeDiscoverMore';
 const routeSearch = '/routeSearch';
 const routePoliticiansScreen = '/routePoliticiansScreen';
+const routeIntroducePolitician = '/routeIntroducePolitician';
+const routeAddPolitician = '/routeAddPolitician';
 
 class Routes {
   static final routes = [
@@ -212,8 +216,16 @@ class Routes {
         name: routePoliticiansScreen,
         page: () => const TKDismiss(PoliticiansScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<PoliticiansController>(() => PoliticiansController());
+          Get.lazyPut<PoliticianController>(() => PoliticianController());
         })),
+    GetPage(
+      name: routeIntroducePolitician,
+      page: () => const TKDismiss(IntroduceAPoliticianGuidelines()),
+    ),
+    GetPage(
+      name: routeAddPolitician,
+      page: () => const TKDismiss(AddPolitician()),
+    ),
   ];
 }
 

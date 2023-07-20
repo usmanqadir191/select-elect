@@ -14,7 +14,7 @@ class PhoneFieldWidgets {
   static InputDecoration phoneFieldInputDecoration(
       {double? borderRadius, bool? disableBorder}) {
     return InputDecoration(
-      contentPadding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+      contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
       enabledBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
