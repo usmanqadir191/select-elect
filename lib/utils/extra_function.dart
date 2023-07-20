@@ -165,6 +165,31 @@ const List<Tab> myInfoTabs = [
     child: Text(AppTexts.volunteered),
   )
 ];
+
+const List<Tab> searchTabs = [
+  Tab(
+    child: Text(AppTexts.posts),
+  ),
+  Tab(
+    child: Text(AppTexts.candidates),
+  ),
+  Tab(
+    child: Text(AppTexts.people),
+  ),
+  Tab(
+    child: Text(AppTexts.organizations),
+  ),
+  Tab(
+    child: Text(AppTexts.parties),
+  ),
+  Tab(
+    child: Text(AppTexts.vendors),
+  ),
+  Tab(
+    child: Text(AppTexts.issues),
+  )
+];
+
 final List<String> items = [
   '2000',
   '2004',
