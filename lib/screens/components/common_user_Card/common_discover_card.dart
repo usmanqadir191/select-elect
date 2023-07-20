@@ -9,15 +9,15 @@ import 'package:select_elect/screens/components/cache_network/common_cache_netwo
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonDiscoverCard extends StatelessWidget {
-  final String name, followers, imageUrl, errorImage, about;
+  final String name, followers, imageUrl, errorImage;
   final bool isPolitician;
-  final String? partyName;
+  final String? partyName, about;
   const CommonDiscoverCard({
     super.key,
     required this.name,
     required this.followers,
     required this.isPolitician,
-    required this.about,
+    this.about,
     required this.imageUrl,
     required this.errorImage,
     this.partyName,
@@ -92,17 +92,19 @@ class CommonDiscoverCard extends StatelessWidget {
               ),
             ],
           ),
-          WidgetSpacer(
-            height: 16.h,
-          ),
-          Text(
-            about,
-            style: AppTextStyle.bodySmallRegular.copyWith(
-              color: AppColors.generalSecondary,
+          if (about != null)
+            WidgetSpacer(
+              height: 16.h,
             ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          )
+          if (about != null)
+            Text(
+              about!,
+              style: AppTextStyle.bodySmallRegular.copyWith(
+                color: AppColors.generalSecondary,
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            )
         ],
       ),
     );

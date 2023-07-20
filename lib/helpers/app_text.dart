@@ -168,4 +168,6 @@ class AppTexts {
   static const String volunteering = "Volunteering";
   static const String report = "Report";
   static const String politicians = "Politicians";
+  static const String posts = "Posts";
+  static const String people = "People";
 }

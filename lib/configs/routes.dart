@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -196,9 +197,11 @@ class Routes {
       page: () => const TKDismiss(DiscoverMore()),
     ),
     GetPage(
-      name: routeSearch,
-      page: () => const TKDismiss(SearchScreen()),
-    ),
+        name: routeSearch,
+        page: () => const TKDismiss(SearchScreen()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<DiscoverSearchController>(() => DiscoverSearchController());
+        })),
   ];
 }
 
