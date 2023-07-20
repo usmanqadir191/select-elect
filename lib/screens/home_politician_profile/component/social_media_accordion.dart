@@ -12,15 +12,30 @@ class SocialMediaAccordion extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        CircleBorderedBox(child: SvgPicture.asset(AppAssets.facebookSvg)),
+        CircleBorderedBox(
+            child: SvgPicture.asset(
+          AppAssets.facebookSvg,
+          height: 30.h,
+          width: 30.w,
+        )),
         WidgetSpacer(
-          width: 8.w,
+          width: 16.w,
         ),
-        CircleBorderedBox(child: SvgPicture.asset(AppAssets.twitterSvg)),
+        CircleBorderedBox(
+            child: SvgPicture.asset(
+          AppAssets.twitterSvg,
+          height: 30.h,
+          width: 30.w,
+        )),
         WidgetSpacer(
-          width: 8.w,
+          width: 16.w,
         ),
-        CircleBorderedBox(child: SvgPicture.asset(AppAssets.facebookSvg)),
+        CircleBorderedBox(
+            child: SvgPicture.asset(
+          AppAssets.facebookSvg,
+          height: 30.h,
+          width: 30.w,
+        )),
       ],
     );
   }

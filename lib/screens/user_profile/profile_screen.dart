@@ -33,7 +33,9 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   Expanded(
                       child: ProfileIconText(
-                          onTap: () {},
+                          onTap: () {
+                            Get.toNamed(routePoliticiansScreen);
+                          },
                           svg: AppAssets.candidateSvg,
                           heading: AppTexts.politicians)),
                   WidgetSpacer(

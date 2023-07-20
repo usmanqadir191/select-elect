@@ -5,6 +5,7 @@ import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
+import 'package:select_elect/controller/politicians_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/screens/authentication/change_password.dart';
@@ -31,6 +32,7 @@ import 'package:select_elect/screens/splash/splash_screen.dart';
 import 'package:select_elect/screens/user_profile/components/image_post_preview.dart';
 import 'package:select_elect/screens/user_profile/components/my_info.dart';
 import 'package:select_elect/screens/user_profile/components/video_post_preview.dart';
+import 'package:select_elect/screens/user_profile/politicians/politicians_screen.dart';
 import 'package:select_elect/screens/user_profile/user_profile.dart';
 import 'package:select_elect/utils/keyboard_dismiss.dart';
 import '../screens/components/media_preview/image_preview.dart';
@@ -61,6 +63,7 @@ const routeImagePostPreview = '/routeImagePostPreview';
 const routeVideoPostPreview = '/routeVideoPostPreview';
 const routeDiscoverMore = '/routeDiscoverMore';
 const routeSearch = '/routeSearch';
+const routePoliticiansScreen = '/routePoliticiansScreen';
 
 class Routes {
   static final routes = [
@@ -72,13 +75,15 @@ class Routes {
         name: routeOnBoarding,
         page: () => const TKDismiss(OnBoarding()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeLogin,
         page: () => TKDismiss(LoginScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeHome,
@@ -88,13 +93,15 @@ class Routes {
         name: routeOTP,
         page: () => const TKDismiss(EnterOTPScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeSignUp,
         page: () => TKDismiss(SignUpScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeHomeBallotResult,
@@ -141,13 +148,15 @@ class Routes {
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeChangePassword,
         page: () => TKDismiss(ChangePassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeEndorse,
@@ -199,6 +208,12 @@ class Routes {
       name: routeSearch,
       page: () => const TKDismiss(SearchScreen()),
     ),
+    GetPage(
+        name: routePoliticiansScreen,
+        page: () => const TKDismiss(PoliticiansScreen()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<PoliticiansController>(() => PoliticiansController());
+        })),
   ];
 }
 

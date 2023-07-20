@@ -13,17 +13,9 @@ class EducationAccordion extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "1989",
-          style: AppTextStyle.captionRegular
-              .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
-        ),
-        WidgetSpacer(
-          height: 4.h,
-        ),
-        Text(
           "College of Law - Syracuse University",
-          style: AppTextStyle.bodySmallMedium.copyWith(
-            fontSize: 14.sp,
+          style: AppTextStyle.bodyNormalRegular.copyWith(
+            fontSize: 16.sp,
           ),
         ),
       ],

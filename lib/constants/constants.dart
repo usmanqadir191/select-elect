@@ -1,7 +1,6 @@
 // Radius
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
 const kManRope = "manrope";
 const kRoboto = "roboto";
 const assetsImage = "assets/images/";
@@ -21,3 +20,4 @@ final double kBorderRadius40 = 40.r;
 
 final double kBorderRadius50 = 50.r;
 final double kBorderRadius80 = 80.r;
+final double kBorderRadius400 = 400.r;

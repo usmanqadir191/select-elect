@@ -34,7 +34,8 @@ class PoliticianEndorse extends StatelessWidget {
               child: MainButton(
                 title: AppTexts.submit,
                 isActive: true,
-                titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                titleStyle:
+                    AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                 padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                 textColor: AppColors.background,
                 onTap: () {},
@@ -93,12 +94,14 @@ class PoliticianEndorse extends StatelessWidget {
                       margin: EdgeInsets.only(top: 8.h),
                       child: CommonRadioTile(
                         isImageRequired: false,
-                        selectedValue: homeController.selectedEndorseType.value.isNotEmpty
-                            ? homeController.selectedEndorseType.value
-                            : "",
+                        selectedValue:
+                            homeController.selectedEndorseType.value.isNotEmpty
+                                ? homeController.selectedEndorseType.value
+                                : "",
                         radioButtonValue: whoIsEndorsing[index],
                         onPressed: () {
-                          homeController.updateSelectEndorsingType(whoIsEndorsing[index]);
+                          homeController
+                              .updateSelectEndorsingType(whoIsEndorsing[index]);
                         },
                       ),
                     );
@@ -109,7 +112,8 @@ class PoliticianEndorse extends StatelessWidget {
                 ),
                 if (homeController.selectedEndorseType.value == "My Page")
                   Container(
-                    padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                    padding:
+                        EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(kBorderRadius8),
                         border: Border.all(color: AppColors.generalTertiary)),
@@ -124,10 +128,10 @@ class PoliticianEndorse extends StatelessWidget {
                             children: [
                               CommonRadioTile(
                                 isImageRequired: true,
-                                selectedValue:
-                                    homeController.selectedEndorseGroup.value.isNotEmpty
-                                        ? homeController.selectedEndorseGroup.value
-                                        : "",
+                                selectedValue: homeController
+                                        .selectedEndorseGroup.value.isNotEmpty
+                                    ? homeController.selectedEndorseGroup.value
+                                    : "",
                                 radioButtonValue: whoIsEndorsingGroups[index],
                                 onPressed: () {
                                   homeController.updateSelectEndorsingTypeGroup(

@@ -7,11 +7,13 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonInfoTile extends StatelessWidget {
   final String svg, data;
+  final bool? showAngleRight;
 
   const CommonInfoTile({
     super.key,
     required this.svg,
     required this.data,
+    this.showAngleRight = true,
   });
 
   @override
@@ -24,8 +26,13 @@ class CommonInfoTile extends StatelessWidget {
         children: [
           Row(
             ///  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SvgPicture.asset(svg),
+              SvgPicture.asset(
+                svg,
+                height: 20,
+                width: 20,
+              ),
               WidgetSpacer(
                 width: 16.w,
               ),
@@ -33,12 +40,14 @@ class CommonInfoTile extends StatelessWidget {
                 flex: 4,
                 child: Text(
                   data,
-                  style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
+                  style:
+                      AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                 ),
               ),
-              SvgPicture.asset(
-                AppAssets.angleRight,
-              ),
+              if (showAngleRight == true)
+                SvgPicture.asset(
+                  AppAssets.angleRight,
+                ),
             ],
           ),
         ],

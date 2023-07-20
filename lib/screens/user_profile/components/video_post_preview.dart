@@ -27,7 +27,7 @@ class VideoPostPreviewScreen extends StatelessWidget {
     return GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
       return WillPopScope(
         onWillPop: () async {
-          mediaPreviewCon.pauseMedia();
+          mediaPreviewCon.disposeMedia();
           mediaPreviewCon.update();
           return true;
         },
@@ -107,45 +107,50 @@ class VideoPostPreviewScreen extends StatelessWidget {
                                           mainAxisAlignment:
                                               MainAxisAlignment.end,
                                           children: [
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
-                                              children: [
-                                                Text(
-                                                  "${formatTheDuration(mediaPreviewCon.videoSeekBar.value.current!)}/${formatTheDuration(mediaPreviewCon.videoSeekBar.value.maximum!)}",
-                                                  style: AppTextStyle
-                                                      .bodySmallBold
-                                                      .copyWith(
-                                                          color:
-                                                              AppColors.white),
-                                                ),
-                                                MuteUnMuteWidget(
-                                                    onChanged: () {
-                                                      if (mediaPreviewCon
-                                                              .videoPlayerController!
-                                                              .value
-                                                              .volume ==
-                                                          0.0) {
-                                                        log("in un mute function");
-                                                        mediaPreviewCon
-                                                            .unMuteVideo();
-                                                      } else {
-                                                        log("in mute function");
-                                                        mediaPreviewCon
-                                                            .muteVideo();
-                                                      }
-                                                    },
-                                                    isMuted: mediaPreviewCon
+                                            Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                  horizontal: 12.w,
+                                                  vertical: 6.h),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.center,
+                                                children: [
+                                                  Text(
+                                                    "${formatTheDuration(mediaPreviewCon.videoSeekBar.value.current!)}/${formatTheDuration(mediaPreviewCon.videoSeekBar.value.maximum!)}",
+                                                    style: AppTextStyle
+                                                        .bodySmallBold
+                                                        .copyWith(
+                                                            color: AppColors
+                                                                .white),
+                                                  ),
+                                                  MuteUnMuteWidget(
+                                                      onChanged: () {
+                                                        if (mediaPreviewCon
                                                                 .videoPlayerController!
                                                                 .value
                                                                 .volume ==
-                                                            0.0
-                                                        ? true
-                                                        : false)
-                                              ],
+                                                            0.0) {
+                                                          log("in un mute function");
+                                                          mediaPreviewCon
+                                                              .unMuteVideo();
+                                                        } else {
+                                                          log("in mute function");
+                                                          mediaPreviewCon
+                                                              .muteVideo();
+                                                        }
+                                                      },
+                                                      isMuted: mediaPreviewCon
+                                                                  .videoPlayerController!
+                                                                  .value
+                                                                  .volume ==
+                                                              0.0
+                                                          ? true
+                                                          : false)
+                                                ],
+                                              ),
                                             ),
                                             SeekBarWidget(
                                               buffered: mediaPreviewCon

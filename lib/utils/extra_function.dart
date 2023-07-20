@@ -1,12 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
-
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:share_plus/share_plus.dart';
@@ -81,7 +75,11 @@ String formatTheDuration(Duration duration) {
   final hh = (duration.inHours).toString().padLeft(2, '0');
   final mm = (duration.inMinutes % 60).toString().padLeft(2, '0');
   final ss = (duration.inSeconds % 60).toString().padLeft(2, '0');
-  return '$hh:$mm:$ss';
+  if (hh == "00") {
+    return '$mm:$ss';
+  } else {
+    return '$hh:$mm:$ss';
+  }
 }
 
 const List<Tab> tabs = [
@@ -138,6 +136,18 @@ const List<Tab> postInfoTabs = [
   ),
   Tab(
     child: Text(AppTexts.shares),
+  )
+];
+
+const List<Tab> politiciansTab = [
+  Tab(
+    child: Text(AppTexts.manage),
+  ),
+  Tab(
+    child: Text(AppTexts.following),
+  ),
+  Tab(
+    child: Text(AppTexts.discover),
   )
 ];
 

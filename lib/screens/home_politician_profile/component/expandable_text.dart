@@ -11,6 +11,7 @@ class ExpandableText extends StatelessWidget {
   final double max;
   final String? expandTextName;
   final String? collapseTextName;
+
   const ExpandableText(
       {super.key,
       this.text,
@@ -29,10 +30,10 @@ class ExpandableText extends StatelessWidget {
                   textAlign: TextAlign.start,
                   text: TextSpan(
                       text: text,
-                      style: AppTextStyle.bodySmallRegular.copyWith(
-                        color: AppColors.generalPrimary,
-                        fontSize: 14.sp,
-                      ),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          color: AppColors.generalPrimary,
+                          fontSize: 16.sp,
+                          height: 1.5),
                       children: [
                         TextSpan(
                           recognizer: TapGestureRecognizer()
@@ -40,10 +41,10 @@ class ExpandableText extends StatelessWidget {
                               homeController.updatePoliticianAboutSeeMore();
                             },
                           text: collapseTextName ?? " See less",
-                          style: AppTextStyle.bodySmallBold.copyWith(
-                            color: AppColors.secondary500,
-                            fontSize: 14.sp,
-                          ),
+                          style: AppTextStyle.bodyNormalBold.copyWith(
+                              color: AppColors.secondary500,
+                              fontSize: 16.sp,
+                              height: 1.5),
                         ),
                       ]),
                 ),
@@ -56,10 +57,10 @@ class ExpandableText extends StatelessWidget {
                 text: TextSpan(
                     text:
                         "${text!.substring(0, int.parse("${(text!.length * max).toInt()}"))}  ",
-                    style: AppTextStyle.bodySmallRegular.copyWith(
-                      color: AppColors.generalPrimary,
-                      fontSize: 14.sp,
-                    ),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        color: AppColors.generalPrimary,
+                        fontSize: 16.sp,
+                        height: 1.5),
                     children: [
                       TextSpan(
                         recognizer: TapGestureRecognizer()
@@ -67,8 +68,8 @@ class ExpandableText extends StatelessWidget {
                             homeController.updatePoliticianAboutSeeMore();
                           },
                         text: expandTextName ?? "See more",
-                        style: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.secondary500, fontSize: 14.sp),
+                        style: AppTextStyle.bodyNormalBold.copyWith(
+                            color: AppColors.secondary500, fontSize: 16.sp),
                       ),
                     ]),
               ),
