@@ -10,12 +10,15 @@ class CommonRadioTile extends StatelessWidget {
   final String radioButtonValue;
   final bool isImageRequired;
   final void Function() onPressed;
+  final double? height;
+
   CommonRadioTile({
     super.key,
     required this.selectedValue,
     required this.radioButtonValue,
     required this.isImageRequired,
     required this.onPressed,
+    this.height,
   });
 
   @override
@@ -33,7 +36,7 @@ class CommonRadioTile extends StatelessWidget {
                   selectedValue == radioButtonValue
                       ? AppAssets.checkedRadio1
                       : AppAssets.unchecked,
-                  height: 24.h,
+                  height: height ?? 24.h,
                 ),
                 WidgetSpacer(width: 12.w),
                 Expanded(

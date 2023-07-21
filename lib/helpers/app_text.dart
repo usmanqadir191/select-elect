@@ -240,4 +240,19 @@ class AppTexts {
   static const String school = "School";
   static const String addEducation = "Add Education";
   static const String uploadPictures = "Upload Pictures";
+  static const String verifyDocuments = "Verify Documents (Optional)";
+  static const String passport = "Passport";
+  static const String drivingLicense = "Driving License";
+  static const String stateID = "State ID";
+  static const String skip = "Skip";
+  static const String passportId = "Passport ID";
+  static const String drivingLicenceId = "Driving License Id";
+  static const String applicationSubmitted = "Application submitted";
+  static const String applicationSubmittedDetail =
+      "Your application has been submitted for review. Candidate will be created after approval";
+  static const String goToPoliticians = "Go to Politicians";
+  static const String citizenCheckMark =
+      "To continue! Please confirm you are a USA citizen";
+  static const String ageFactorCheckMark =
+      "To continue! Please confirm you are at least 18 years old";
 }

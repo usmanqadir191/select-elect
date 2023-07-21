@@ -133,7 +133,7 @@ class PoliticianDetails extends StatelessWidget {
                 height: 6.h,
               ),
               ListView.builder(
-                itemCount: 4,
+                itemCount: 2,
                 shrinkWrap: true,
                 physics: const ClampingScrollPhysics(),
                 itemBuilder: (context, index) {
@@ -147,7 +147,7 @@ class PoliticianDetails extends StatelessWidget {
             ],
           ),
           WidgetSpacer(
-            height: 8.h,
+            height: 24.h,
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -163,7 +163,7 @@ class PoliticianDetails extends StatelessWidget {
                 height: 6.h,
               ),
               ListView.builder(
-                itemCount: 4,
+                itemCount: 2,
                 shrinkWrap: true,
                 physics: const ClampingScrollPhysics(),
                 itemBuilder: (context, index) {
@@ -173,7 +173,7 @@ class PoliticianDetails extends StatelessWidget {
             ],
           ),
           WidgetSpacer(
-            height: 16.h,
+            height: 24.h,
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,7 +186,7 @@ class PoliticianDetails extends StatelessWidget {
                 height: 6.h,
               ),
               ListView.builder(
-                itemCount: 4,
+                itemCount: 2,
                 shrinkWrap: true,
                 physics: const ClampingScrollPhysics(),
                 itemBuilder: (context, index) {
@@ -196,7 +196,7 @@ class PoliticianDetails extends StatelessWidget {
             ],
           ),
           WidgetSpacer(
-            height: 16.h,
+            height: 24.h,
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,7 +211,7 @@ class PoliticianDetails extends StatelessWidget {
                 height: 6.h,
               ),
               ListView.builder(
-                itemCount: 4,
+                itemCount: 2,
                 shrinkWrap: true,
                 physics: const ClampingScrollPhysics(),
                 itemBuilder: (context, index) {

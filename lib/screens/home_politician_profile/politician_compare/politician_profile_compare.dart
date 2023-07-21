@@ -17,6 +17,7 @@ import 'package:select_elect/utils/extra_function.dart';
 
 class HomePoliticianProfileCompare extends StatelessWidget {
   HomePoliticianProfileCompare({super.key});
+
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
@@ -62,11 +63,12 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                     itemCount: resultImage.length,
                     shrinkWrap: true,
                     physics: const ClampingScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        childAspectRatio: 0.9,
-                        crossAxisSpacing: 0,
-                        mainAxisSpacing: 0),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            childAspectRatio: 0.9,
+                            crossAxisSpacing: 0,
+                            mainAxisSpacing: 0),
                     itemBuilder: (context, index) {
                       return Stack(
                         children: [
@@ -91,7 +93,8 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                               top: 23.h,
                               child: GestureDetector(
                                 onTap: () {
-                                  homeController.updateBallotCompareIndexTwo(index);
+                                  homeController
+                                      .updateBallotCompareIndexTwo(index);
 
                                   if (homeController.compareList.length <= 1) {
                                     homeController.compareList.insert(1, "as");
@@ -100,12 +103,14 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                                     homeController.compareList.insert(1, "as");
                                   }
                                 },
-                                child: SvgPicture.asset(
-                                    index == homeController.ballotResultCompareIndexTwo ||
-                                            index ==
-                                                homeController.ballotResultCompareIndexOne
-                                        ? AppAssets.checkedRadio
-                                        : AppAssets.unchecked),
+                                child: SvgPicture.asset(index ==
+                                            homeController
+                                                .ballotResultCompareIndexTwo ||
+                                        index ==
+                                            homeController
+                                                .ballotResultCompareIndexOne
+                                    ? AppAssets.checkedRadio
+                                    : AppAssets.unchecked),
                               ))
                         ],
                       );
@@ -160,7 +165,8 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                       : homeController.compareList.length == 2
                           ? AppTexts.compare
                           : "",
-                  isActive: homeController.compareList.length == 2 ? true : false,
+                  isActive:
+                      homeController.compareList.length == 2 ? true : false,
                   onTap: () {
                     Get.toNamed(routeHomeBallotCompareResult);
                   },

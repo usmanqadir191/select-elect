@@ -8,7 +8,6 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/home_politician_profile/component/political_experience.dart';
 import 'package:select_elect/screens/home_politician_profile/component/professional_experience.dart';
 import 'package:select_elect/screens/politicians/add_politician_forms/add_professional_experience_form.dart';
 import 'package:select_elect/screens/politicians/components/add_detail_placeholder.dart';
@@ -59,17 +58,23 @@ class ProfessionalExperienceScreen extends StatelessWidget {
                         true)
                   ListView.builder(
                       itemCount: politiciansController.addPolitician.value
-                              .politicalExperiences?.length ??
+                              .professionalExperiences?.length ??
                           0,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return const ProfessionalExperienceAccordion(
+                        return ProfessionalExperienceAccordion(
                           showActions: true,
                           details: null,
+                          removeOnTap: () {
+                            politiciansController
+                                .addPolitician.value.professionalExperiences
+                                ?.removeAt(index);
+                            politiciansController.update();
+                          },
                         );
-                      }),
-                if (politiciansController
+                      })
+                else if (politiciansController
                         .addPolitician.value.isAddingProfessionalExp ==
                     true)
                   const AddProfessionalExperienceForm()
@@ -81,8 +86,11 @@ class ProfessionalExperienceScreen extends StatelessWidget {
                       politiciansController.update();
                     },
                     iconPath: AppAssets.add,
-                    title: AppTexts.addExperience,
-                  )
+                    title: AppTexts.addYourWorkingExperience,
+                  ),
+                WidgetSpacer(
+                  height: 40.h,
+                ),
               ],
             ),
           ),

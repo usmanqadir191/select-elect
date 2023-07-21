@@ -5,6 +5,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
@@ -151,7 +152,7 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                 style: AppTextStyle.bodyNormalRegular.copyWith(
                     fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
-              items: years
+              items: party
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(
@@ -173,7 +174,7 @@ class AddVolunteerExperienceForm extends StatelessWidget {
             CommonTextFieldNewWithLabel(
               outerLabelText: AppTexts.roleDescription,
               hintText: AppTexts.writeHere,
-              isRequired: true,
+              isRequired: false,
               filled: true,
               fillColor: AppColors.background,
               minLines: 6,
@@ -199,7 +200,14 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                 Expanded(
                     child: MainButton(
                         onTap: () {
-                          ///TODO of add professional experience
+                          politicianController
+                              .addPolitician.value.volunteerWorks ??= [];
+                          politicianController
+                              .addPolitician.value.volunteerWorks!
+                              .add(VolunteerWorkExpModel());
+                          politicianController
+                              .addPolitician.value.isAddingVolunteerExp = false;
+                          politicianController.update();
                         },
                         isActive: true,
                         title: AppTexts.addExperience)),

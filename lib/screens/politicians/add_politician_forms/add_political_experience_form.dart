@@ -5,6 +5,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
@@ -37,7 +38,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                 style: AppTextStyle.bodyNormalRegular.copyWith(
                     fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
-              items: years
+              items: stats
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(
@@ -64,7 +65,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                 style: AppTextStyle.bodyNormalRegular.copyWith(
                     fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
-              items: years
+              items: party
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(
@@ -91,7 +92,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                 style: AppTextStyle.bodyNormalRegular.copyWith(
                     fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
-              items: years
+              items: positions
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(
@@ -118,7 +119,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                 style: AppTextStyle.bodyNormalRegular.copyWith(
                     fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
-              items: years
+              items: positions
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(
@@ -167,7 +168,14 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                 Expanded(
                     child: MainButton(
                         onTap: () {
-                          ///TODO of add political experience
+                          politicianController
+                              .addPolitician.value.politicalExperiences ??= [];
+                          politicianController
+                              .addPolitician.value.politicalExperiences!
+                              .add(PoliticalExperienceModel());
+                          politicianController.addPolitician.value
+                              .isAddingPoliticalExperience = false;
+                          politicianController.update();
                         },
                         isActive: true,
                         title: AppTexts.addExperience)),

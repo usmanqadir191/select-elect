@@ -59,14 +59,19 @@ class EducationDetailsScreen extends StatelessWidget {
                             .addPolitician.value.educations?.isEmpty !=
                         true)
                   ListView.builder(
-                      itemCount: politiciansController.addPolitician.value
-                              .politicalExperiences?.length ??
+                      itemCount: politiciansController
+                              .addPolitician.value.educations?.length ??
                           0,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return const EducationAchievement(
+                        return EducationAchievement(
                           showActions: true,
+                          removeOnTap: () {
+                            politiciansController.addPolitician.value.educations
+                                ?.removeAt(index);
+                            politiciansController.update();
+                          },
                         );
                       })
                 else
@@ -77,7 +82,10 @@ class EducationDetailsScreen extends StatelessWidget {
                       politiciansController.update();
                     },
                     title: AppTexts.addYourEducation,
-                  )
+                  ),
+                WidgetSpacer(
+                  height: 40.h,
+                ),
               ],
             ),
           ),

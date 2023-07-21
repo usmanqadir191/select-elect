@@ -22,7 +22,9 @@ class PoliticianTimeLine extends StatelessWidget {
             itemBuilder: (context, index) {
               return Padding(
                 padding: EdgeInsets.only(bottom: 8.h),
-                child: const NewsFeedWidget(),
+                child: const NewsFeedWidget(
+                  title: "Joseph R. Biden",
+                ),
               );
             }),
       ),

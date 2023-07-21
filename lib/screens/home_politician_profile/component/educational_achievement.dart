@@ -10,8 +10,11 @@ import '../../../constants/constants.dart';
 
 class EducationAchievement extends StatelessWidget {
   final bool? showActions;
+  final Function()? removeOnTap;
+  final Function()? editOnTap;
 
-  const EducationAchievement({super.key, this.showActions});
+  const EducationAchievement(
+      {super.key, this.showActions, this.removeOnTap, this.editOnTap});
 
   @override
   Widget build(BuildContext context) {
@@ -57,9 +60,7 @@ class EducationAchievement extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 TextButtonWidget(
-                  onTap: () {
-                    ///TODO of delete political experience
-                  },
+                  onTap: removeOnTap,
                   label: AppTexts.remove,
                   color: AppColors.statesError500,
                 ),
@@ -67,9 +68,7 @@ class EducationAchievement extends StatelessWidget {
                   width: 16.w,
                 ),
                 TextButtonWidget(
-                  onTap: () {
-                    ///TODO of delete political experience
-                  },
+                  onTap: editOnTap,
                   label: AppTexts.edit,
                   color: AppColors.primary,
                 )

@@ -10,9 +10,15 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class ProfessionalExperienceAccordion extends StatelessWidget {
   final bool? showActions;
   final String? details;
+  final Function()? removeOnTap;
+  final Function()? editOnTap;
 
   const ProfessionalExperienceAccordion(
-      {super.key, this.showActions = false, this.details});
+      {super.key,
+      this.showActions = false,
+      this.details,
+      this.removeOnTap,
+      this.editOnTap});
 
   @override
   Widget build(BuildContext context) {
@@ -64,9 +70,7 @@ class ProfessionalExperienceAccordion extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 TextButtonWidget(
-                  onTap: () {
-                    ///TODO of delete political experience
-                  },
+                  onTap: removeOnTap,
                   label: AppTexts.remove,
                   color: AppColors.statesError500,
                 ),
@@ -74,9 +78,7 @@ class ProfessionalExperienceAccordion extends StatelessWidget {
                   width: 16.w,
                 ),
                 TextButtonWidget(
-                  onTap: () {
-                    ///TODO of delete political experience
-                  },
+                  onTap: editOnTap,
                   label: AppTexts.edit,
                   color: AppColors.primary,
                 )

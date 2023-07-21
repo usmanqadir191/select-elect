@@ -40,16 +40,20 @@ class PoliticianProfile extends StatelessWidget {
                   homeController.updateBallotCompareIndexOne(0);
                   homeController.update();
                 },
+                backgroundColor: Colors.transparent,
                 svg: AppAssets.compare),
             WidgetSpacer(
-              width: 4.w,
+              width: 8.w,
             ),
             SvgPicture.asset(
               AppAssets.search,
             ),
+            WidgetSpacer(
+              width: 4.w,
+            ),
             const CommonPopUpMenuButton(),
             WidgetSpacer(
-              width: 16.w,
+              width: 8.w,
             ),
           ],
         ),
@@ -136,7 +140,8 @@ class PoliticianProfile extends StatelessWidget {
                       children: [
                         PoliticianDetails(),
                         Container(
-                            color: AppColors.generalBG1, child: PoliticianTimeLine()),
+                            color: AppColors.generalBG1,
+                            child: PoliticianTimeLine()),
                       ],
                     ),
                   ),
@@ -156,6 +161,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
     required this.maxHeight,
     required this.child,
   });
+
   final double minHeight;
   final double maxHeight;
   final Widget child;
@@ -167,7 +173,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

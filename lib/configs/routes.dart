@@ -30,6 +30,7 @@ import 'package:select_elect/screens/home_politician_profile/politician_profile/
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile_states_user.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/add_politician.dart';
+import 'package:select_elect/screens/politicians/add_a_politician/add_request_submitted.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/introduce_a_politician.dart';
 import 'package:select_elect/screens/politicians/politicians_screen.dart';
 import 'package:select_elect/screens/splash/splash_screen.dart';
@@ -69,6 +70,8 @@ const routeSearch = '/routeSearch';
 const routePoliticiansScreen = '/routePoliticiansScreen';
 const routeIntroducePolitician = '/routeIntroducePolitician';
 const routeAddPolitician = '/routeAddPolitician';
+const routeAddPoliticianRequestSubmitted =
+    '/routeAddPoliticianRequestSubmitted';
 
 class Routes {
   static final routes = [
@@ -229,6 +232,10 @@ class Routes {
     GetPage(
       name: routeAddPolitician,
       page: () => const TKDismiss(AddPolitician()),
+    ),
+    GetPage(
+      name: routeAddPoliticianRequestSubmitted,
+      page: () => const TKDismiss(AddPoliticianRequestSubmitted()),
     ),
   ];
 }

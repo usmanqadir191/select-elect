@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 
@@ -21,12 +23,15 @@ class PoliticiansListing extends StatelessWidget {
           ),
           Expanded(
             child: ListView.builder(
-                itemCount: 12,
+                itemCount: 3,
                 itemBuilder: (context, index) {
                   return PoliticiansListingItem(
-                    title: "Kevin Clan",
-                    onPressed: () {},
+                    title: "Joseph R. Biden",
+                    onPressed: () {
+                      Get.toNamed(routeHomePoliticianProfile);
+                    },
                     subTitle: index == 0 ? "Pending Approval" : null,
+                    isVerified: index == 1 ? true : false,
                   );
                 }),
           ),

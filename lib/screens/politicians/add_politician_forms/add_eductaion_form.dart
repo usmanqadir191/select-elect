@@ -5,6 +5,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_politician/education_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
@@ -172,7 +173,13 @@ class AddEducationForm extends StatelessWidget {
                 Expanded(
                     child: MainButton(
                         onTap: () {
-                          ///TODO of add eductaion experience
+                          politicianController
+                              .addPolitician.value.educations ??= [];
+                          politicianController.addPolitician.value.educations!
+                              .add(EducationModel());
+                          politicianController
+                              .addPolitician.value.isAddingEducation = false;
+                          politicianController.update();
                         },
                         isActive: true,
                         title: AppTexts.addEducation)),

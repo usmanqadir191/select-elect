@@ -17,8 +17,10 @@ import 'package:select_elect/utils/util.dart';
 
 class NewsFeedWidget extends StatelessWidget {
   final bool? fromProfile;
+  final String? title;
 
-  const NewsFeedWidget({Key? key, this.fromProfile}) : super(key: key);
+  const NewsFeedWidget({Key? key, this.fromProfile, this.title})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +53,8 @@ class NewsFeedWidget extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            Text("Cory Skinner", style: AppTextStyle.bodySmallBold),
+                            Text(title ?? "Cory Skinner",
+                                style: AppTextStyle.bodySmallBold),
                             if (fromProfile != true)
                               Row(
                                 children: [
@@ -74,9 +77,10 @@ class NewsFeedWidget extends StatelessWidget {
                                       onTap: () {},
                                       child: Text(
                                         AppTexts.follow,
-                                        style: AppTextStyle.bodySmallBold.copyWith(
-                                            color: AppColors.secondary500,
-                                            fontSize: 14.sp),
+                                        style: AppTextStyle.bodySmallBold
+                                            .copyWith(
+                                                color: AppColors.secondary500,
+                                                fontSize: 14.sp),
                                       ),
                                     ),
                                   )
@@ -91,7 +95,8 @@ class NewsFeedWidget extends StatelessWidget {
                             Text(
                               "23m",
                               style: AppTextStyle.captionRegular.copyWith(
-                                  fontSize: 12.sp, color: AppColors.generalSecondary),
+                                  fontSize: 12.sp,
+                                  color: AppColors.generalSecondary),
                             ),
                             WidgetSpacer(
                               width: 4.w,
@@ -119,7 +124,8 @@ class NewsFeedWidget extends StatelessWidget {
                 ),
                 CommonIconButton(
                   onTap: () {
-                    Util.feedPostActionButtonSheet(context, fromProfile: fromProfile);
+                    Util.feedPostActionButtonSheet(context,
+                        fromProfile: fromProfile);
                   },
                   svg: AppAssets.menu,
                   showBorder: false,

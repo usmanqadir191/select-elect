@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -16,6 +17,7 @@ import 'package:select_elect/screens/politicians/add_a_politician/politician_off
 import 'package:select_elect/screens/politicians/add_a_politician/professional_experience.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/profile_cover_photo.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/volunteer_experience.dart';
+import 'package:select_elect/screens/politicians/verification_documents_screen.dart';
 
 class AddPolitician extends StatelessWidget {
   const AddPolitician({super.key});
@@ -44,8 +46,17 @@ class AddPolitician extends StatelessWidget {
                     ),
                     child: MainButton(
                         onTap: () {
-                          politiciansController.updateStep(
-                              politiciansController.currentStep.value + 1);
+                          if (politiciansController
+                                      .checkForAddPoliticianButtonState() ==
+                                  AppTexts.next ||
+                              politiciansController
+                                      .checkForAddPoliticianButtonState() ==
+                                  AppTexts.skip) {
+                            politiciansController.updateStep(
+                                politiciansController.currentStep.value + 1);
+                          } else {
+                            Get.toNamed(routeAddPoliticianRequestSubmitted);
+                          }
                         },
                         padding: EdgeInsets.symmetric(
                             vertical: 6.h, horizontal: 12.w),
@@ -53,7 +64,9 @@ class AddPolitician extends StatelessWidget {
                         isActive: true,
                         titleStyle: AppTextStyle.bodySmallBold
                             .copyWith(color: AppColors.white),
-                        title: AppTexts.next),
+                        title: politiciansController
+                                .checkForAddPoliticianButtonState() ??
+                            AppTexts.next),
                   ),
                 )
               ]),
@@ -102,6 +115,11 @@ class AddPolitician extends StatelessWidget {
                         child: ProfileAndCoverPhoto(
                       showAppBar: false,
                     ))
+                  else
+                    const Expanded(
+                        child: VerificationDocumentsScreen(
+                      showAppBar: false,
+                    )),
                 ],
               ),
             );

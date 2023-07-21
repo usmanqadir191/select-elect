@@ -60,14 +60,20 @@ class VolunteerExperienceScreen extends StatelessWidget {
                             .addPolitician.value.volunteerWorks?.isEmpty !=
                         true)
                   ListView.builder(
-                      itemCount: politiciansController.addPolitician.value
-                              .politicalExperiences?.length ??
+                      itemCount: politiciansController
+                              .addPolitician.value.volunteerWorks?.length ??
                           0,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return const AddedVolunteerExperienceItem(
+                        return AddedVolunteerExperienceItem(
                           showActions: true,
+                          removeOnTap: () {
+                            politiciansController
+                                .addPolitician.value.volunteerWorks
+                                ?.removeAt(index);
+                            politiciansController.update();
+                          },
                         );
                       })
                 else
@@ -78,7 +84,10 @@ class VolunteerExperienceScreen extends StatelessWidget {
                       politiciansController.update();
                     },
                     title: AppTexts.addYourVolunteerExperience,
-                  )
+                  ),
+                WidgetSpacer(
+                  height: 40.h,
+                ),
               ],
             ),
           ),

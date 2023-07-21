@@ -75,6 +75,12 @@ class PoliticalExperienceScreen extends StatelessWidget {
                                   ? const PositionElectedBadge()
                                   : null,
                           showActions: true,
+                          removeOnTap: () {
+                            politiciansController
+                                .addPolitician.value.politicalExperiences
+                                ?.removeAt(index);
+                            politiciansController.update();
+                          },
                         );
                       })
                 else
@@ -86,6 +92,9 @@ class PoliticalExperienceScreen extends StatelessWidget {
                     },
                     title: AppTexts.addPositions,
                   ),
+                WidgetSpacer(
+                  height: 40.h,
+                ),
               ],
             ),
           ),

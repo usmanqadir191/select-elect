@@ -101,6 +101,7 @@ class AppAssets {
   static const volumeButton = "${assetsIcon}volume_button.svg";
   static const pauseIcon = "${assetsIcon}pause_icon.svg";
   static const unMute = "${assetsIcon}un_mute.svg";
+  static const applicationSubmitted = "${assetsIcon}application_submitted.svg";
 
   ///Discover
   static const recentSvg = "${assetsIcon}recent.svg";

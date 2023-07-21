@@ -5,6 +5,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
@@ -91,14 +92,14 @@ class AddProfessionalExperienceForm extends StatelessWidget {
 
             ///state dropdown
             CommonDropdownFormField(
-              label: AppTexts.partyAffiliation,
+              label: AppTexts.state,
               isRequired: true,
               hintText: Text(
-                AppTexts.partyAffiliation,
+                AppTexts.state,
                 style: AppTextStyle.bodyNormalRegular.copyWith(
                     fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
-              items: years
+              items: stats
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(
@@ -117,53 +118,51 @@ class AddProfessionalExperienceForm extends StatelessWidget {
             ),
 
             ///job title dropdown
-            CommonDropdownFormField(
-              label: AppTexts.jobTitle,
+            CommonTextFieldNewWithLabel(
+              outerLabelText: AppTexts.jobTitle,
+              hintText: AppTexts.jobTitle,
               isRequired: true,
-              hintText: Text(
-                AppTexts.jobTitle,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-              ),
-              items: years
-                  .map((String item) => DropdownMenuItem<String>(
-                        value: item,
-                        child: Text(
-                          item,
-                          style: AppTextStyle.bodyNormalRegular,
-                          // overflow: TextOverflow.ellipsis,
-                        ),
-                      ))
-                  .toList(),
-              onChanged: (dynamic value) {
-                ///TODO
+              filled: true,
+              fillColor: AppColors.background,
+              minLines: 1,
+              maxLines: 1,
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              onSaved: (value) {
+                ///TODO of job title on saved
+              },
+              validator: (value) {
+                ///TODO job title validator
+                return null;
+              },
+              onChanged: (value) {
+                ///TODO of job title on changed
               },
             ),
             WidgetSpacer(
               height: 16.h,
             ),
 
-            ///position dropdown
-            CommonDropdownFormField(
-              label: AppTexts.company,
+            ///company name text field
+            CommonTextFieldNewWithLabel(
+              outerLabelText: AppTexts.company,
+              hintText: AppTexts.company,
               isRequired: true,
-              hintText: Text(
-                AppTexts.company,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-              ),
-              items: years
-                  .map((String item) => DropdownMenuItem<String>(
-                        value: item,
-                        child: Text(
-                          item,
-                          style: AppTextStyle.bodyNormalRegular,
-                          // overflow: TextOverflow.ellipsis,
-                        ),
-                      ))
-                  .toList(),
-              onChanged: (dynamic value) {
-                ///TODO
+              filled: true,
+              fillColor: AppColors.background,
+              minLines: 1,
+              maxLines: 1,
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              onSaved: (value) {
+                ///TODO of company name on saved
+              },
+              validator: (value) {
+                ///TODO company name validator
+                return null;
+              },
+              onChanged: (value) {
+                ///TODO of company name on changed
               },
             ),
             WidgetSpacer(
@@ -174,7 +173,7 @@ class AddProfessionalExperienceForm extends StatelessWidget {
             CommonTextFieldNewWithLabel(
               outerLabelText: AppTexts.roleDescription,
               hintText: AppTexts.writeHere,
-              isRequired: true,
+              isRequired: false,
               filled: true,
               fillColor: AppColors.background,
               minLines: 6,
@@ -200,7 +199,14 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                 Expanded(
                     child: MainButton(
                         onTap: () {
-                          ///TODO of add professional experience
+                          politicianController.addPolitician.value
+                              .professionalExperiences ??= [];
+                          politicianController
+                              .addPolitician.value.professionalExperiences!
+                              .add(ProfessionalExperienceModel());
+                          politicianController.addPolitician.value
+                              .isAddingProfessionalExp = false;
+                          politicianController.update();
                         },
                         isActive: true,
                         title: AppTexts.addExperience)),

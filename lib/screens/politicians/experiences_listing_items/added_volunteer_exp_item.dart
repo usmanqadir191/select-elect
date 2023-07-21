@@ -9,8 +9,11 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class AddedVolunteerExperienceItem extends StatelessWidget {
   final bool? showActions;
+  final Function()? removeOnTap;
+  final Function()? editOnTap;
 
-  const AddedVolunteerExperienceItem({super.key, this.showActions});
+  const AddedVolunteerExperienceItem(
+      {super.key, this.showActions, this.removeOnTap, this.editOnTap});
 
   @override
   Widget build(BuildContext context) {
@@ -62,9 +65,7 @@ class AddedVolunteerExperienceItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 TextButtonWidget(
-                  onTap: () {
-                    ///TODO of delete political experience
-                  },
+                  onTap: removeOnTap,
                   label: AppTexts.remove,
                   color: AppColors.statesError500,
                 ),
@@ -72,9 +73,7 @@ class AddedVolunteerExperienceItem extends StatelessWidget {
                   width: 16.w,
                 ),
                 TextButtonWidget(
-                  onTap: () {
-                    ///TODO of delete political experience
-                  },
+                  onTap: editOnTap,
                   label: AppTexts.edit,
                   color: AppColors.primary,
                 )

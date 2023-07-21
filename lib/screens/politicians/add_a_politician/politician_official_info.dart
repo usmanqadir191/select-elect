@@ -98,7 +98,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                   outerLabelText: AppTexts.dateOfBirth,
                   capitalization: TextCapitalization.none,
-                  isRequired: false,
+                  isRequired: true,
                   contentPadding:
                       EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
@@ -318,6 +318,9 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       ],
                     ),
                   ),
+                ),
+                WidgetSpacer(
+                  height: 40.h,
                 ),
               ],
             ),

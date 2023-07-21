@@ -37,20 +37,22 @@ class PoliticiansListingItem extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              "Kevin Clan",
-              style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+              title!,
+              style: AppTextStyle.bodyNormalRegular
+                  .copyWith(fontSize: 16.sp, height: 1.6),
             ),
             WidgetSpacer(
               width: 4.w,
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 3.0),
-              child: SvgDisplayComponent(
-                iconPath: AppAssets.verificationBadge,
-                height: 14.h,
-                width: 14.h,
-              ),
-            )
+            if (isVerified == true)
+              Padding(
+                padding: const EdgeInsets.only(top: 3.0),
+                child: SvgDisplayComponent(
+                  iconPath: AppAssets.verificationBadge,
+                  height: 14.h,
+                  width: 14.h,
+                ),
+              )
           ],
         ),
         subtitle: subTitle != null

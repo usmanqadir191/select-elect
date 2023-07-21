@@ -140,6 +140,9 @@ class PoliticianName extends StatelessWidget {
                     ///TODO fo politician suffix name on changed
                   },
                   filled: false),
+              WidgetSpacer(
+                height: 40.h,
+              ),
             ],
           ),
         ),

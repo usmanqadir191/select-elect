@@ -1,11 +1,11 @@
 import 'dart:io';
-
 import 'package:select_elect/model/local/add_politician/education_model.dart';
 import 'package:select_elect/model/local/add_politician/official_info_model.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/politician_name_model.dart';
 import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model.dart';
+import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
 
 class AddPoliticianMD {
   PoliticianNameMD? politicianNames;
@@ -14,6 +14,9 @@ class AddPoliticianMD {
   List<ProfessionalExperienceModel>? professionalExperiences;
   List<EducationModel>? educations;
   List<VolunteerWorkExpModel>? volunteerWorks;
+  VerificationModel? verificationModel;
+  bool? is18YearsOld;
+  bool? isAmericanCitizen;
   File? coverPhoto;
   File? profilePhoto;
   bool? isAddingPoliticalExperience;
@@ -31,5 +34,10 @@ class AddPoliticianMD {
       this.isAddingPoliticalExperience,
       this.isAddingProfessionalExp,
       this.isAddingVolunteerExp,
-      this.isAddingEducation});
+      this.isAddingEducation,
+      this.verificationModel,
+      this.profilePhoto,
+      this.coverPhoto,
+      this.is18YearsOld = false,
+      this.isAmericanCitizen = false});
 }
