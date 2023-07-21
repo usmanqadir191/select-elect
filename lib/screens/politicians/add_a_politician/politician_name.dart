@@ -29,7 +29,7 @@ class PoliticianName extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               WidgetSpacer(
-                height: 16.h,
+                height: 8.h,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -42,7 +42,7 @@ class PoliticianName extends StatelessWidget {
                 ],
               ),
               WidgetSpacer(
-                height: 16.h,
+                height: 8.h,
               ),
               CommonTextFieldNewWithLabel(
                   outerLabelText: AppTexts.prefix,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/user_profile/politicians/components/politicians_listing_item.dart';
+import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 
 ///politicians listing
 ///
@@ -12,7 +12,7 @@ class PoliticiansListing extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: 16.0.w,
+        horizontal: 16.w,
       ),
       child: Column(
         children: [

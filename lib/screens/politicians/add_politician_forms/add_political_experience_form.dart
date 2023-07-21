@@ -1,0 +1,196 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
+import '../../../../constants/constants.dart';
+import '../../../../helpers/app_colors.dart';
+
+class AddPoliticalExperienceForm extends StatelessWidget {
+  const AddPoliticalExperienceForm({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<PoliticianController>(builder: (politicianController) {
+      return Container(
+        padding: EdgeInsets.all(16.h),
+        decoration: BoxDecoration(
+          color: AppColors.primary100,
+          borderRadius: BorderRadius.circular(kBorderRadius8),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            ///election year dropdown
+            CommonDropdownFormField(
+              label: AppTexts.state,
+              isRequired: true,
+              hintText: Text(
+                AppTexts.state,
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+              ),
+              items: years
+                  .map((String item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(
+                          item,
+                          style: AppTextStyle.bodyNormalRegular,
+                          // overflow: TextOverflow.ellipsis,
+                        ),
+                      ))
+                  .toList(),
+              onChanged: (dynamic value) {
+                ///TODO
+              },
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+
+            ///state dropdown
+            CommonDropdownFormField(
+              label: AppTexts.partyAffiliation,
+              isRequired: true,
+              hintText: Text(
+                AppTexts.partyAffiliation,
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+              ),
+              items: years
+                  .map((String item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(
+                          item,
+                          style: AppTextStyle.bodyNormalRegular,
+                          // overflow: TextOverflow.ellipsis,
+                        ),
+                      ))
+                  .toList(),
+              onChanged: (dynamic value) {
+                ///TODO
+              },
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+
+            ///party affiliation
+            CommonDropdownFormField(
+              label: AppTexts.position,
+              isRequired: true,
+              hintText: Text(
+                AppTexts.position,
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+              ),
+              items: years
+                  .map((String item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(
+                          item,
+                          style: AppTextStyle.bodyNormalRegular,
+                          // overflow: TextOverflow.ellipsis,
+                        ),
+                      ))
+                  .toList(),
+              onChanged: (dynamic value) {
+                ///TODO
+              },
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+
+            ///position dropdown
+            CommonDropdownFormField(
+              label: AppTexts.typeOfElections,
+              isRequired: true,
+              hintText: Text(
+                AppTexts.typeOfElections,
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+              ),
+              items: years
+                  .map((String item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(
+                          item,
+                          style: AppTextStyle.bodyNormalRegular,
+                          // overflow: TextOverflow.ellipsis,
+                        ),
+                      ))
+                  .toList(),
+              onChanged: (dynamic value) {
+                ///TODO
+              },
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+
+            ///type of elections dropdown
+            CommonDropdownFormField(
+              label: AppTexts.yearOfElection,
+              isRequired: true,
+              hintText: Text(
+                AppTexts.year,
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+              ),
+              items: years
+                  .map((String item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(
+                          item,
+                          style: AppTextStyle.bodyNormalRegular,
+                          // overflow: TextOverflow.ellipsis,
+                        ),
+                      ))
+                  .toList(),
+              onChanged: (dynamic value) {
+                ///TODO
+              },
+            ),
+            WidgetSpacer(
+              height: 24.h,
+            ),
+            Row(
+              children: [
+                Expanded(
+                    child: MainButton(
+                        onTap: () {
+                          ///TODO of add political experience
+                        },
+                        isActive: true,
+                        title: AppTexts.addExperience)),
+                WidgetSpacer(
+                  width: 8.w,
+                ),
+                CommonIconButton(
+                  onTap: () {
+                    politicianController.addPolitician.value
+                        .isAddingPoliticalExperience = false;
+                    politicianController.update();
+                  },
+                  iconColor: AppColors.generalPrimary,
+                  fillColor: AppColors.background,
+                  svg: AppAssets.delete,
+                  height: 20.h,
+                  width: 16.67.w,
+                )
+              ],
+            )
+          ],
+        ),
+      );
+    });
+  }
+}

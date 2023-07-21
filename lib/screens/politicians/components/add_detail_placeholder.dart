@@ -50,9 +50,10 @@ class AddDetailPlaceHolder extends StatelessWidget {
                     decoration: const BoxDecoration(
                         shape: BoxShape.circle, color: AppColors.primary100),
                     child: SvgDisplayComponent(
-                      iconPath: AppAssets.camera,
+                      iconPath: iconPath ?? AppAssets.add,
                       height: 24.h,
                       width: 24.h,
+                      color: AppColors.generalPrimary,
                     ),
                   ),
                   WidgetSpacer(

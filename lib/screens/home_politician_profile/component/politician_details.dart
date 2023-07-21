@@ -146,13 +146,18 @@ class PoliticianDetails extends StatelessWidget {
               ),
             ],
           ),
+          WidgetSpacer(
+            height: 8.h,
+          ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text(
                 AppTexts.professionalExperience,
-                style: AppTextStyle.headingH6
-                    .copyWith(fontSize: 20.sp, height: 1.6),
+                style: AppTextStyle.headingH6.copyWith(
+                  fontSize: 20.sp,
+                ),
               ),
               WidgetSpacer(
                 height: 6.h,
@@ -167,13 +172,15 @@ class PoliticianDetails extends StatelessWidget {
               ),
             ],
           ),
+          WidgetSpacer(
+            height: 16.h,
+          ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 AppTexts.volunteerWork,
-                style: AppTextStyle.headingH6
-                    .copyWith(fontSize: 20.sp, height: 1.6),
+                style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
               ),
               WidgetSpacer(
                 height: 6.h,
@@ -188,13 +195,17 @@ class PoliticianDetails extends StatelessWidget {
               ),
             ],
           ),
+          WidgetSpacer(
+            height: 16.h,
+          ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 AppTexts.education,
-                style: AppTextStyle.headingH6
-                    .copyWith(fontSize: 20.sp, height: 1.6),
+                style: AppTextStyle.headingH6.copyWith(
+                  fontSize: 20.sp,
+                ),
               ),
               WidgetSpacer(
                 height: 6.h,

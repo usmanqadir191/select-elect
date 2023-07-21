@@ -29,13 +29,13 @@ import 'package:select_elect/screens/home_politician_profile/politician_compare/
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile_states_user.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
+import 'package:select_elect/screens/politicians/add_a_politician/add_politician.dart';
+import 'package:select_elect/screens/politicians/add_a_politician/introduce_a_politician.dart';
+import 'package:select_elect/screens/politicians/politicians_screen.dart';
 import 'package:select_elect/screens/splash/splash_screen.dart';
 import 'package:select_elect/screens/user_profile/components/image_post_preview.dart';
 import 'package:select_elect/screens/user_profile/components/my_info.dart';
 import 'package:select_elect/screens/user_profile/components/video_post_preview.dart';
-import 'package:select_elect/screens/user_profile/politicians/add_a_politician/add_politician.dart';
-import 'package:select_elect/screens/user_profile/politicians/add_a_politician/introduce_a_politician.dart';
-import 'package:select_elect/screens/user_profile/politicians/politicians_screen.dart';
 import 'package:select_elect/screens/user_profile/user_profile.dart';
 import 'package:select_elect/utils/keyboard_dismiss.dart';
 import '../screens/components/media_preview/image_preview.dart';

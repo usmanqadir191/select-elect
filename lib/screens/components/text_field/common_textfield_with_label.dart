@@ -157,6 +157,7 @@ class _CommonTextFieldNewWithLabelState
           inputFormatters: widget.inputFormatters,
           autofocus: widget.autoFocused ?? false,
           focusNode: widget.focusNode,
+
           textCapitalization:
               widget.capitalization ?? TextCapitalization.sentences,
           keyboardType: widget.inputType,

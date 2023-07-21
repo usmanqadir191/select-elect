@@ -9,8 +9,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
-import 'package:select_elect/screens/user_profile/components/user_likes_listing.dart';
-import 'package:select_elect/screens/user_profile/politicians/politicians_listing.dart';
+import 'package:select_elect/screens/politicians/politicians_listing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class PoliticiansScreen extends StatelessWidget {

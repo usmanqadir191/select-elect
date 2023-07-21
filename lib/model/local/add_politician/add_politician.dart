@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:select_elect/model/local/add_politician/education_model.dart';
 import 'package:select_elect/model/local/add_politician/official_info_model.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
@@ -12,6 +14,12 @@ class AddPoliticianMD {
   List<ProfessionalExperienceModel>? professionalExperiences;
   List<EducationModel>? educations;
   List<VolunteerWorkExpModel>? volunteerWorks;
+  File? coverPhoto;
+  File? profilePhoto;
+  bool? isAddingPoliticalExperience;
+  bool? isAddingProfessionalExp;
+  bool? isAddingVolunteerExp;
+  bool? isAddingEducation;
 
   AddPoliticianMD(
       {this.politicianNames,
@@ -19,5 +27,9 @@ class AddPoliticianMD {
       this.politicalExperiences,
       this.professionalExperiences,
       this.educations,
-      this.volunteerWorks});
+      this.volunteerWorks,
+      this.isAddingPoliticalExperience,
+      this.isAddingProfessionalExp,
+      this.isAddingVolunteerExp,
+      this.isAddingEducation});
 }

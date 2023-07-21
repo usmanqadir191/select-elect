@@ -1,0 +1,96 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/position_badges/elected.dart';
+import 'package:select_elect/screens/components/position_badges/running.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/home_politician_profile/component/political_experience.dart';
+import 'package:select_elect/screens/politicians/add_politician_forms/add_political_experience_form.dart';
+import 'package:select_elect/screens/politicians/components/add_detail_placeholder.dart';
+
+class PoliticalExperienceScreen extends StatelessWidget {
+  final bool? showAppBar;
+
+  const PoliticalExperienceScreen({super.key, this.showAppBar = true});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<PoliticianController>(builder: (politiciansController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: showAppBar == true
+            ? customAppBar(
+                showBackButton: true,
+              )
+            : null,
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                WidgetSpacer(
+                  height: 8.h,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppTexts.politicalExperience,
+                      style: AppTextStyle.headingsH5
+                          .copyWith(fontSize: 24.sp, height: 1.6),
+                    ),
+                  ],
+                ),
+                WidgetSpacer(
+                  height: 8.h,
+                ),
+                if (politiciansController
+                        .addPolitician.value.isAddingPoliticalExperience ==
+                    true)
+                  const AddPoliticalExperienceForm()
+                else if (politiciansController
+                            .addPolitician.value.politicalExperiences !=
+                        null &&
+                    politiciansController.addPolitician.value
+                            .politicalExperiences?.isEmpty !=
+                        true)
+                  ListView.builder(
+                      itemCount: politiciansController.addPolitician.value
+                              .politicalExperiences?.length ??
+                          0,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        return PoliticalExperienceAccordion(
+                          badge: index == 0
+                              ? const PositionRunningBadge()
+                              : index == 1
+                                  ? const PositionElectedBadge()
+                                  : null,
+                          showActions: true,
+                        );
+                      })
+                else
+                  AddDetailPlaceHolder(
+                    onPressed: () {
+                      politiciansController.addPolitician.value
+                          .isAddingPoliticalExperience = true;
+                      politiciansController.update();
+                    },
+                    title: AppTexts.addPositions,
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
+  }
+}

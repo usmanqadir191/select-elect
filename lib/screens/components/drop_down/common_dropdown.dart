@@ -11,12 +11,14 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class CommonDropdownFormField extends StatefulWidget {
   final Widget? hintText;
   final String label;
+  final bool? isRequired;
   final Widget? dropdownIcon;
   final List<DropdownMenuItem> items;
   final String? Function(dynamic)? validator;
   final String? Function(dynamic)? onChanged;
   final String? Function(dynamic)? onSaved;
   dynamic value;
+
   CommonDropdownFormField({
     Key? key,
     this.hintText,
@@ -27,10 +29,12 @@ class CommonDropdownFormField extends StatefulWidget {
     this.onChanged,
     this.onSaved,
     this.value,
+    this.isRequired,
   }) : super(key: key);
 
   @override
-  State<CommonDropdownFormField> createState() => _CommonDropdownFormFieldState();
+  State<CommonDropdownFormField> createState() =>
+      _CommonDropdownFormFieldState();
 }
 
 class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
@@ -39,9 +43,22 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          widget.label,
-          style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Text(
+              widget.label,
+              style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+            ),
+            widget.isRequired == true
+                ? Text(
+                    "*",
+                    style: AppTextStyle.bodySmallMedium.copyWith(
+                      color: AppColors.secondary,
+                    ),
+                  )
+                : const SizedBox(),
+          ],
         ),
         WidgetSpacer(
           height: 8.h,
@@ -69,7 +86,8 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
             isDense: true,
             fillColor: AppColors.background,
             filled: true,
-            contentPadding: EdgeInsets.only(top: 12.h, bottom: 12.h, right: 16.w),
+            contentPadding:
+                EdgeInsets.only(top: 12.h, bottom: 12.h, right: 16.w),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(15),
             ),
