@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -28,6 +29,7 @@ class _CommonOTPState extends State<CommonOTP> {
   bool isActive = false;
   Timer? _timer;
   int _start = 60;
+  String? otp;
 
   void startTimer() {
     const oneSec = Duration(seconds: 1);
@@ -65,91 +67,96 @@ class _CommonOTPState extends State<CommonOTP> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            RichText(
-              textAlign: TextAlign.start,
-              text: TextSpan(
-                text: '${AppTexts.confirmationCodeSent} \n',
-                style: AppTextStyle.bodySmallMedium.copyWith(
-                  color: AppColors.generalSecondary,
+    return GetBuilder<AuthenticationController>(
+        builder: (authenticationConroller) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              RichText(
+                textAlign: TextAlign.start,
+                text: TextSpan(
+                  text: '${AppTexts.confirmationCodeSent} \n',
+                  style: AppTextStyle.bodySmallMedium.copyWith(
+                    color: AppColors.generalSecondary,
+                  ),
+                  children: <TextSpan>[
+                    TextSpan(
+                        text: '${widget.phoneNumber} ',
+                        style: AppTextStyle.bodySmallBold.copyWith(
+                          color: AppColors.generalSecondary,
+                        )),
+                  ],
                 ),
-                children: <TextSpan>[
-                  TextSpan(
-                      text: '${widget.phoneNumber} ',
-                      style: AppTextStyle.bodySmallBold.copyWith(
-                        color: AppColors.generalSecondary,
-                      )),
-                ],
               ),
-            ),
-          ],
-        ),
-        WidgetSpacer(
-          height: 20.h,
-        ),
-        Pinput(
-          controller: _pinPutController,
-          length: 4,
-          obscureText: true,
-          obscuringWidget: Container(
-            height: 12.h,
-            width: 12.h,
-            decoration: const BoxDecoration(
-                color: AppColors.generalPrimary, shape: BoxShape.circle),
+            ],
           ),
-          pinContentAlignment: Alignment.center,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          focusNode: focusNode,
-          defaultPinTheme: defaultPinTheme,
-          onCompleted: (pin) async {
-            isActive = true;
-            setState(() {});
-          },
-          onChanged: (c) {
-            isActive = false;
-            setState(() {});
-          },
-          focusedPinTheme: defaultPinTheme.copyWith(
+          WidgetSpacer(
+            height: 20.h,
+          ),
+          Pinput(
+            controller: _pinPutController,
+            length: 6,
+            obscureText: true,
+            obscuringWidget: Container(
+              height: 12.h,
+              width: 12.h,
+              decoration: const BoxDecoration(
+                  color: AppColors.generalPrimary, shape: BoxShape.circle),
+            ),
+            pinContentAlignment: Alignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            focusNode: focusNode,
+            defaultPinTheme: defaultPinTheme,
+            onCompleted: (pin) async {
+              isActive = true;
+              otp = pin;
+              setState(() {});
+            },
+            onChanged: (c) {
+              isActive = false;
+              setState(() {});
+            },
+            focusedPinTheme: defaultPinTheme.copyWith(
+                height: 85.h,
+                width: 85.h,
+                // padding: EdgeInsets.only(right: 12.w),
+                decoration: BoxDecoration(
+                    color: AppColors.background,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: AppColors.primary))),
+            errorPinTheme: defaultPinTheme.copyWith(
               height: 85.h,
               width: 85.h,
-              // padding: EdgeInsets.only(right: 12.w),
               decoration: BoxDecoration(
-                  color: AppColors.background,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: AppColors.primary))),
-          errorPinTheme: defaultPinTheme.copyWith(
-            height: 85.h,
-            width: 85.h,
-            decoration: BoxDecoration(
-              color: AppColors.generalTertiary,
-              borderRadius: BorderRadius.circular(8),
+                color: AppColors.generalTertiary,
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
           ),
-        ),
-        WidgetSpacer(
-          height: 24.h,
-        ),
-        SizedBox(
-          width: double.infinity,
-          child: MainButton(
-            onTap: () {
-              Get.toNamed(routeDashboard);
-            },
-            isActive: isActive,
-            height: 55.h,
-            title: isActive
-                ? AppTexts.didNotGetTheCode
-                : "${AppTexts.didNotGetTheCode}(${_start.toString()})",
-            textColor: AppColors.white,
+          WidgetSpacer(
+            height: 24.h,
           ),
-        ),
-      ],
-    );
+          SizedBox(
+            width: double.infinity,
+            child: MainButton(
+              onTap: () {
+                authenticationConroller.verifyPhoneNumber(otp!);
+                Get.toNamed(routeDashboard);
+              },
+              isActive: isActive,
+              height: 55.h,
+              title: isActive
+                  ? AppTexts.didNotGetTheCode
+                  : "${AppTexts.didNotGetTheCode}(${_start.toString()})",
+              textColor: AppColors.white,
+            ),
+          ),
+        ],
+      );
+    });
   }
 
   final defaultPinTheme = PinTheme(

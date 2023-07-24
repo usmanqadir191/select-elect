@@ -255,4 +255,5 @@ class AppTexts {
       "To continue! Please confirm you are a USA citizen";
   static const String ageFactorCheckMark =
       "To continue! Please confirm you are at least 18 years old";
+  static const String wasElected = "Was this person elected?";
 }

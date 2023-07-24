@@ -17,11 +17,13 @@ import 'package:select_elect/utils/extra_function.dart';
 class PhoneLoginWidget extends StatelessWidget {
   final GlobalKey<FormState> phoneFormKey;
 
-  const PhoneLoginWidget({Key? key, required this.phoneFormKey}) : super(key: key);
+  const PhoneLoginWidget({Key? key, required this.phoneFormKey})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(
+        builder: (authenticationController) {
       return Form(
         key: phoneFormKey,
         child: Column(
@@ -34,7 +36,8 @@ class PhoneLoginWidget extends StatelessWidget {
             IntlPhoneField(
               disableLengthCheck: true,
               decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
-              pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+              pickerDialogStyle:
+                  PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
               inputFormatters: phoneInputFormatters(),
               dropdownDecoration: PhoneFieldWidgets.phoneFieldBoxDecoration(),
               validator: (value) {
@@ -46,7 +49,7 @@ class PhoneLoginWidget extends StatelessWidget {
               },
               onSaved: (value) {
                 authenticationController.updateUserLocaleModel(
-                    value?.number, UserDataEnums.phone);
+                    value?.completeNumber, UserDataEnums.phone);
               },
             ),
             WidgetSpacer(
@@ -59,6 +62,8 @@ class PhoneLoginWidget extends StatelessWidget {
                 onTap: () {
                   if (phoneFormKey.currentState!.validate()) {
                     phoneFormKey.currentState!.save();
+                    authenticationController.sendOTPToPhone(
+                        authenticationController.userLocaleModel.value.phone!);
                     Get.toNamed(routeOTP);
                   }
                 },

@@ -170,11 +170,12 @@ class OnBoarding extends StatelessWidget {
                           ///sign in with google button
                           GestureDetector(
                             onTap: () {
-                              authController.connectedWith.value =
-                                  AppTexts.connectedWithGoogle;
-                              authController.isSocialSignup.value = true;
-                              authController.update();
-                              Get.toNamed(routeSignUp);
+                              authController.googleAuthSignIn();
+                              // authController.connectedWith.value =
+                              //     AppTexts.connectedWithGoogle;
+                              // authController.isSocialSignup.value = true;
+                              // authController.update();
+                              // Get.toNamed(routeSignUp);
                             },
                             child: CircleBorderedBox(
                                 child: ImageDisplayComponent(

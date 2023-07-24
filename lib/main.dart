@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -9,7 +10,9 @@ import 'package:select_elect/utils/util.dart';
 import 'helpers/get_di.dart';
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await init();
+  await Firebase.initializeApp();
   runApp(const MyApp());
 }
 

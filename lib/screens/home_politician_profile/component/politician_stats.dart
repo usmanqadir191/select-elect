@@ -204,6 +204,9 @@ class PoliticianStats extends StatelessWidget {
             ],
           ),
         ),
+        WidgetSpacer(
+          height: 8.h,
+        ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: SizedBox(

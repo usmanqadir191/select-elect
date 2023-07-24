@@ -16,7 +16,6 @@ import 'package:select_elect/screens/home_politician_profile/component/politicia
 import 'package:select_elect/screens/home_politician_profile/component/politician_stats.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
 import 'dart:math' as math;
-
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -138,10 +137,10 @@ class PoliticianProfile extends StatelessWidget {
                   Expanded(
                     child: TabBarView(
                       children: [
-                        PoliticianDetails(),
+                        const PoliticianDetails(),
                         Container(
                             color: AppColors.generalBG1,
-                            child: PoliticianTimeLine()),
+                            child: const PoliticianTimeLine()),
                       ],
                     ),
                   ),

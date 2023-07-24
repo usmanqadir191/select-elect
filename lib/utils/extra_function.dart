@@ -40,6 +40,7 @@ String? passwordValidator(String? value, String? validationError) {
 }
 
 String? phoneValidator(String? value, String? validationError) {
+  RegExp exp = RegExp(r"^\+(?:\d\s?){6,14}\d$");
   value = value.toString().trim();
   if (value == 'null' || value.isEmpty) {
     return validationError ?? AppTexts.emptyField;

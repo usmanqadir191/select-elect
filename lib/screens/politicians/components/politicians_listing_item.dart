@@ -27,8 +27,7 @@ class PoliticiansListingItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
         onTap: onPressed,
-        contentPadding:
-            EdgeInsets.symmetric(vertical: subTitle != null ? 0.h : 6.h),
+        contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 3.h),
         leading: UserAvatar(
           radius: 20.r,
         ),

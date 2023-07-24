@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -80,7 +81,12 @@ class _BottomNavBarState extends State<BottomNavBar> {
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) => InkWell(
                 onTap: () {
-                  dashboardController.updateCurrentIndex(index);
+                  if (index == 2) {
+                    dashboardController.updateCurrentIndex(0);
+                    Get.toNamed(routeCreatePost);
+                  } else {
+                    dashboardController.updateCurrentIndex(index);
+                  }
                 },
                 splashColor: Colors.transparent,
                 highlightColor: Colors.transparent,

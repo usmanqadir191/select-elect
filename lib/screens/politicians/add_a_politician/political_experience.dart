@@ -5,6 +5,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/add_more_widget.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/position_badges/elected.dart';
 import 'package:select_elect/screens/components/position_badges/running.dart';
@@ -62,26 +63,35 @@ class PoliticalExperienceScreen extends StatelessWidget {
                             .politicalExperiences?.isEmpty !=
                         true)
                   ListView.builder(
-                      itemCount: politiciansController.addPolitician.value
-                              .politicalExperiences?.length ??
-                          0,
+                      itemCount: (politiciansController.addPolitician.value
+                                  .politicalExperiences?.length ??
+                              0) +
+                          1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return PoliticalExperienceAccordion(
-                          badge: index == 0
-                              ? const PositionRunningBadge()
-                              : index == 1
-                                  ? const PositionElectedBadge()
-                                  : null,
-                          showActions: true,
-                          removeOnTap: () {
-                            politiciansController
-                                .addPolitician.value.politicalExperiences
-                                ?.removeAt(index);
-                            politiciansController.update();
-                          },
-                        );
+                        if (index ==
+                            politiciansController.addPolitician.value
+                                .politicalExperiences?.length) {
+                          return const AddMoreWidget(
+                            title: AppTexts.addYourWorkingExperience,
+                          );
+                        } else {
+                          return PoliticalExperienceAccordion(
+                            badge: index == 0
+                                ? const PositionRunningBadge()
+                                : index == 1
+                                    ? const PositionElectedBadge()
+                                    : null,
+                            showActions: true,
+                            removeOnTap: () {
+                              politiciansController
+                                  .addPolitician.value.politicalExperiences
+                                  ?.removeAt(index);
+                              politiciansController.update();
+                            },
+                          );
+                        }
                       })
                 else
                   AddDetailPlaceHolder(

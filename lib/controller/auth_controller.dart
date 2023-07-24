@@ -1,15 +1,24 @@
+import 'dart:developer';
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/local/user_model.dart';
+import 'package:select_elect/repositeries/auth_repository.dart';
 import '../helpers/enums.dart';
 
 class AuthenticationController extends GetxController {
   Rx<UserModel> userLocaleModel = UserModel().obs;
+  AuthenticationRepository authenticationRepository =
+      AuthenticationRepository();
   RxBool isEmailSelected = true.obs;
   RxBool isSocialSignup = false.obs;
   RxBool showPassword = false.obs;
   RxString connectedWith = AppTexts.connectedWithGoogle.obs;
   RxBool showConfirmPassword = false.obs;
+  String? phoneReceivedId;
+  PhoneAuthCredential? phoneAuthCredential;
 
   @override
   Future<void> onInit() async {
@@ -150,5 +159,31 @@ class AuthenticationController extends GetxController {
   ///
   confirmPasswordPasswordVisibilityState() {
     return showConfirmPassword.value;
+  }
+
+  ///googleAuthSignIn
+  ///
+  googleAuthSignIn() async {
+    String? googleId = await AuthenticationRepository.signInWithGoogle();
+    log(googleId.toString());
+    update();
+  }
+
+  ///send otp to phone
+  sendOTPToPhone(String phoneNumber) async {
+    phoneReceivedId =
+        await authenticationRepository.sendOTPToPhone(phoneNumber);
+    update();
+  }
+
+  ///function to verifyPhoneNumber with firebase
+  ///
+  verifyPhoneNumber(String otp) {
+    phoneAuthCredential =
+        authenticationRepository.verifyPhoneOTP(phoneReceivedId!, otp);
+    if (kDebugMode) {
+      print(phoneAuthCredential);
+    }
+    update();
   }
 }

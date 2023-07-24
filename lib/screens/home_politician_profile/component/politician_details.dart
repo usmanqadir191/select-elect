@@ -96,7 +96,7 @@ class PoliticianDetails extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return CommonExpandable(
                       isBgRequired: false,
-                      padding: EdgeInsets.symmetric(vertical: 16.h),
+                      padding: EdgeInsets.symmetric(vertical: 8.h),
                       onExpand: () {
                         homeController.isSocialOpen.value =
                             homeController.isSocialOpen.value;
@@ -112,6 +112,8 @@ class PoliticianDetails extends StatelessWidget {
                                   horizontal: 0, vertical: 16.h),
                               child: const EducationAccordion())
                           : const SizedBox(),
+                      showBorder:
+                          index == accordionHeading.length - 1 ? false : true,
                     );
                   },
                 ),

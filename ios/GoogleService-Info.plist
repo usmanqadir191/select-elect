@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>177860146601-54rijdamlcgj5mrs7s8hj1timeio1pg5.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.177860146601-54rijdamlcgj5mrs7s8hj1timeio1pg5</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>177860146601-pp1kqouhp78n41hjmhmv5b10595eegs6.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyBySinAiWmeemuPecbZ6ihc3y2XESNYwCw</string>
+	<key>GCM_SENDER_ID</key>
+	<string>177860146601</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.greelogix.selectelectstagging</string>
+	<key>PROJECT_ID</key>
+	<string>selectnelect-5ba16</string>
+	<key>STORAGE_BUCKET</key>
+	<string>selectnelect-5ba16.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:177860146601:ios:0eacec40e16b181afb00b8</string>
+</dict>
+</plist>

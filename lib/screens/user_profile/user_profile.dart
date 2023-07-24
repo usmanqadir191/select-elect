@@ -20,7 +20,6 @@ import 'package:select_elect/screens/user_profile/components/user_states.dart';
 import 'package:select_elect/screens/user_profile/components/user_timeline.dart';
 import 'dart:math' as math;
 import 'package:select_elect/utils/extra_function.dart';
-import 'package:select_elect/utils/util.dart';
 import 'components/user_media.dart';
 
 class UserProfile extends StatelessWidget {
@@ -157,7 +156,7 @@ class UserProfile extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
-                          Util.createPostCampaignOrPageBottomSheet(context);
+                          Get.toNamed(routeCreatePost);
                         },
                         svg: AppAssets.add,
                         showBorder: false,

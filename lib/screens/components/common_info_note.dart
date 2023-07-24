@@ -28,7 +28,7 @@ class CommonInfoNote extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          margin: EdgeInsets.all(16.h),
+          margin: EdgeInsets.symmetric(horizontal: 16.h, vertical: 8.h),
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           decoration: BoxDecoration(
               color: backgroundColor ?? AppColors.primary100,

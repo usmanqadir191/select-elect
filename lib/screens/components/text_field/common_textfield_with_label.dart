@@ -177,7 +177,7 @@ class _CommonTextFieldNewWithLabelState
                   ),
             hintStyle: widget.hintStyle ??
                 AppTextStyle.bodyNormalRegular.copyWith(
-                    color: AppColors.generalSecondary, fontSize: 14.sp),
+                    color: AppColors.generalPlaceHolder, fontSize: 14.sp),
             hintTextDirection: widget.hintDirection,
             contentPadding: widget.contentPadding ??
                 EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
