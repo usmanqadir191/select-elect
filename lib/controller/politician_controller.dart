@@ -6,21 +6,21 @@ import 'package:select_elect/model/local/add_politician/education_model.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model.dart';
+import 'package:select_elect/model/local/admin_model.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
 
-class PoliticianController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+class PoliticianController extends GetxController with GetSingleTickerProviderStateMixin {
   TabController? tabController;
   Rx<AddPoliticianMD> addPolitician = AddPoliticianMD().obs;
-  Rx<PoliticalExperienceModel> politicalExperience =
-      PoliticalExperienceModel().obs;
+  Rx<PoliticalExperienceModel> politicalExperience = PoliticalExperienceModel().obs;
   Rx<ProfessionalExperienceModel> professionalExperience =
       ProfessionalExperienceModel().obs;
-  Rx<VolunteerWorkExpModel> volunteerExperienceModel =
-      VolunteerWorkExpModel().obs;
+  Rx<VolunteerWorkExpModel> volunteerExperienceModel = VolunteerWorkExpModel().obs;
   Rx<EducationModel> educationModel = EducationModel().obs;
   Rx<VerificationModel> verificationModel = VerificationModel().obs;
   RxInt currentStep = 1.obs;
+  Rx<adminData> addAdmin = adminData(0, "", "").obs;
+  RxBool isAdminSelect = false.obs;
 
   RxString gender = "Male".obs;
 
@@ -89,5 +89,10 @@ class PoliticianController extends GetxController
       return AppTexts.submit;
     }
     return null;
+  }
+
+  selectAddmin(adminData value) {
+    addAdmin.value = value;
+    update();
   }
 }

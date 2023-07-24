@@ -25,121 +25,124 @@ class SearchScreen extends StatelessWidget {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
-            titleWidget: SearchTextField(
-                focusNode: searchController.focusNodes.value,
-                controller: searchController.searchController,
-                hintText: "Search....",
-                fillColor: AppColors.generalBG,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                onSaved: (value) {
-                  ///TODO of email on saved
-                },
-                prefixSvg: AppAssets.search,
-                suffixSvg: AppAssets.cross,
-                suffixIconColor: searchController.searchController.text != ""
-                    ? AppColors.generalPrimary
-                    : Colors.transparent,
-                suffixOnTap: () {
-                  searchController.searchController.clear();
-                  searchController.update();
-                },
-                validator: (value) {},
-                onChanged: (value) {
-                  if (value != null && value.isNotEmpty) {
-                    searchController.updateShowSearchSuggestion(false);
-                  } else {
-                    searchController.updateShowSearchSuggestion(true);
-                  }
-                },
-                filled: true),
-            elevation: 4,
-            actions: [
-              WidgetSpacer(
-                width: 16.w,
-              )
-            ]),
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              searchController.searchController.text == ""
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        WidgetSpacer(
-                          height: 20.h,
+          titleWidget: SearchTextField(
+              focusNode: searchController.focusNodes.value,
+              controller: searchController.searchController,
+              hintText: "Search....",
+              fillColor: AppColors.generalBG1,
+              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+              onSaved: (value) {
+                ///TODO of email on saved
+              },
+              prefixSvg: AppAssets.search,
+              suffixSvg: AppAssets.cross,
+              suffixIconColor: searchController.searchController.text != ""
+                  ? AppColors.generalPrimary
+                  : Colors.transparent,
+              suffixOnTap: () {
+                searchController.searchController.clear();
+                searchController.update();
+              },
+              validator: (value) {},
+              onChanged: (value) {
+                if (value != null && value.isNotEmpty) {
+                  searchController.updateShowSearchSuggestion(false);
+                } else {
+                  searchController.updateShowSearchSuggestion(true);
+                }
+              },
+              filled: true),
+          elevation: 0,
+          scrollUnderElevation: 3.0,
+          actions: [
+            WidgetSpacer(
+              width: 16.w,
+            )
+          ],
+          // bottom:
+        ),
+        body: DefaultTabController(
+          length: 7,
+          child: searchController.searchController.text != ""
+              ? Column(
+                  children: [
+                    SizedBox(
+                      height: 70.h,
+                      child: commonTabBar(searchTabs,
+                          isScrollable: true,
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h)),
+                    ),
+                    Expanded(
+                      child: Container(
+                        margin: EdgeInsets.only(top: 16.h),
+                        color: AppColors.background,
+                        height: MediaQuery.of(context).size.height,
+                        child: TabBarView(
+                          children: [
+                            SearchPost(),
+                            SearchCandidate(),
+                            SearchPeople(),
+                            Container(),
+                            Container(),
+                            Container(),
+                            Container(),
+                          ],
                         ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16.w),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                AppTexts.recent,
-                                style: AppTextStyle.headingH6,
-                              ),
-                              GestureDetector(
-                                onTap: () {
-                                  // Get.toNamed(routeDiscoverMore);
-                                },
-                                child: Text(
-                                  AppTexts.seeAll,
-                                  style: AppTextStyle.bodySmallBold
-                                      .copyWith(color: AppColors.secondary500),
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        ListView.builder(
-                          itemCount: 4,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemBuilder: (context, index) {
-                            return CommonSearchTile(
-                              searchText: "John Oliver",
-                              onTap: () {},
-                              isRecent: index == 4 - 1 ? true : false,
-                              imageUrl: index == 4 - 2
-                                  ? "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGVyc29ufGVufDB8fDB8fHww&w=1000&q=80"
-                                  : null,
-                            );
-                          },
-                        )
-                      ],
-                    )
-                  : DefaultTabController(
-                      length: 7,
-                      child: Column(
+                      ),
+                    ),
+                  ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    WidgetSpacer(
+                      height: 20.h,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          SizedBox(
-                            height: 70.h,
-                            child: commonTabBar(searchTabs,
-                                isScrollable: true,
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 16.w, vertical: 12.h)),
+                          Text(
+                            AppTexts.recent,
+                            style: AppTextStyle.headingH6,
                           ),
-                          Container(
-                            margin: EdgeInsets.only(top: 16.h),
-                            color: AppColors.background,
-                            height: MediaQuery.of(context).size.height,
-                            child: TabBarView(
-                              children: [
-                                SearchPost(),
-                                SearchCandidate(),
-                                SearchPeople(),
-                                Container(),
-                                Container(),
-                                Container(),
-                                Container(),
-                              ],
+                          GestureDetector(
+                            onTap: () {
+                              // Get.toNamed(routeDiscoverMore);
+                            },
+                            child: Text(
+                              AppTexts.clearAll,
+                              style: AppTextStyle.bodySmallBold
+                                  .copyWith(color: AppColors.secondary500),
                             ),
-                          ),
+                          )
                         ],
                       ),
                     ),
-            ],
-          ),
+                    WidgetSpacer(
+                      height: 8.h,
+                    ),
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: 4,
+                        shrinkWrap: true,
+                        physics: const ScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          return CommonSearchTile(
+                            searchText: "John Oliver",
+                            onTap: () {},
+                            isRecent: index == 4 - 1 ? true : false,
+                            imageUrl: index == 4 - 2
+                                ? "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGVyc29ufGVufDB8fDB8fHww&w=1000&q=80"
+                                : null,
+                          );
+                        },
+                      ),
+                    )
+                  ],
+                ),
         ),
       );
     });

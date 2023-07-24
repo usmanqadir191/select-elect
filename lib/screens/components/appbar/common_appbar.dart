@@ -28,7 +28,7 @@ PreferredSizeWidget customAppBar({
     elevation: elevation ?? 0,
     centerTitle: centerTitle,
     shadowColor: AppColors.primary700.withOpacity(0.09),
-    scrolledUnderElevation: scrollUnderElevation ?? 0.04,
+    scrolledUnderElevation: scrollUnderElevation ?? 1.0,
     backgroundColor: backgroundColor ?? AppColors.background,
     titleSpacing: titleSpacing ?? 0,
     title: (title != null)

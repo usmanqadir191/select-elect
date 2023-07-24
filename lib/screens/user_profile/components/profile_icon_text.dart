@@ -25,6 +25,7 @@ class ProfileIconText extends StatelessWidget {
           width: 171.w,
           padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 16.h),
           decoration: BoxDecoration(
+              color: Colors.white,
               borderRadius: BorderRadius.circular(kBorderRadius8),
               border: Border.all(color: AppColors.generalTertiary)),
           child: Column(

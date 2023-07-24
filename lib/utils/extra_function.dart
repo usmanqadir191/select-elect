@@ -287,3 +287,14 @@ final List<String> whoIsEndorsingGroups = [
   "Stacy Campaign",
   "Kevin Campaign",
 ];
+
+final List<String> adminName = [
+  "Cory Skinner (You)",
+  "Emma Watson",
+  "Lara Croft",
+];
+final List<String> adminPosition = [
+  "Owner",
+  "Admin",
+  "Admin",
+];

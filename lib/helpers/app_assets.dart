@@ -102,6 +102,11 @@ class AppAssets {
   static const pauseIcon = "${assetsIcon}pause_icon.svg";
   static const unMute = "${assetsIcon}un_mute.svg";
   static const applicationSubmitted = "${assetsIcon}application_submitted.svg";
+  static const search1 = "${assetsIcon}search1.svg";
+  static const addPrimary = "${assetsIcon}add_primary.svg";
+  static const horizontalDots = "${assetsIcon}horizontal_dots.svg";
+  static const transfer = "${assetsIcon}transfer.svg";
+  static const checkRadioFilled = "${assetsIcon}check_radio2.svg";
 
   ///Discover
   static const recentSvg = "${assetsIcon}recent.svg";

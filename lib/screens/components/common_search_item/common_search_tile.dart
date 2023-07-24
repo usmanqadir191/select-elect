@@ -28,32 +28,42 @@ class CommonSearchTile extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           isRecent == true
-              ? SvgPicture.asset(
-                  AppAssets.recentSvg,
-                  width: 20.w,
-                  height: 20.w,
-                  fit: BoxFit.scaleDown,
+              ? Expanded(
+                  flex: 0,
+                  child: SvgPicture.asset(
+                    AppAssets.recentSvg,
+                    width: 22.w,
+                    height: 22.w,
+                    fit: BoxFit.scaleDown,
+                  ),
                 )
               : imageUrl != null && imageUrl!.isNotEmpty
-                  ? ClipOval(
-                      child: CommonCacheNetworkLetter(
-                        imgUrl: imageUrl ?? "",
-                        height: 24.w,
-                        width: 24.w,
-                        errorImg: "Ac",
-                        boxFit: BoxFit.cover,
-                        borderRadius: kBorderRadius8,
+                  ? Expanded(
+                      flex: 0,
+                      child: ClipOval(
+                        child: CommonCacheNetworkLetter(
+                          imgUrl: imageUrl ?? "",
+                          height: 24.w,
+                          width: 24.w,
+                          errorImg: "Ac",
+                          boxFit: BoxFit.cover,
+                          borderRadius: kBorderRadius8,
+                        ),
                       ),
                     )
-                  : SvgPicture.asset(
-                      AppAssets.search,
-                      // width: 24.w,
-                      // height: 24.w,
+                  : Expanded(
+                      flex: 0,
+                      child: SvgPicture.asset(
+                        AppAssets.search1,
+                        width: 22.w,
+                        height: 22.w,
+                      ),
                     ),
           WidgetSpacer(
             width: 16.w,
           ),
           Expanded(
+            flex: 10,
             child: Text(
               searchText,
               style: AppTextStyle.bodyNormalRegular,
@@ -61,8 +71,6 @@ class CommonSearchTile extends StatelessWidget {
           ),
           SvgPicture.asset(
             AppAssets.cross,
-            width: 24.w,
-            height: 24.w,
           ),
         ],
       ),

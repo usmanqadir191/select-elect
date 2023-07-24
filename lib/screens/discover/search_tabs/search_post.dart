@@ -9,11 +9,11 @@ class SearchPost extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(
-        bottom: 28.h,
+        bottom: 46.h,
       ),
       child: ListView.builder(
           itemCount: 5,
-          // physics: const NeverScrollableScrollPhysics(),
+          physics: const ScrollPhysics(),
           shrinkWrap: true,
           padding: EdgeInsets.zero,
           itemBuilder: (context, index) {
