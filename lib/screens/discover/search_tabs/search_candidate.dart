@@ -12,6 +12,7 @@ class SearchCandidate extends StatelessWidget {
       child: ListView.builder(
         itemCount: 6,
         shrinkWrap: true,
+        physics: const ScrollPhysics(),
         itemBuilder: (context, index) {
           return Container(
             margin: EdgeInsets.only(bottom: 12.h),

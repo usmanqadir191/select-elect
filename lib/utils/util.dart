@@ -1,24 +1,35 @@
 // ignore_for_file: no_leading_underscores_for_local_identifiers, unused_local_variable
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/model/local/admin_model.dart';
 import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
+import 'package:select_elect/screens/components/buttons/text_button.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
+import 'package:select_elect/screens/components/divider/common_divider.dart';
+import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
+import 'package:select_elect/screens/politicians/components/admin_list_item.dart';
+import 'package:select_elect/screens/politicians/components/ownership_item.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class Util {
   static ImagePicker imagePicker = ImagePicker();
@@ -507,6 +518,103 @@ class Util {
         barrierDismissible: true);
   }
 
+  static void addNewAdmin() {
+    Get.dialog(
+      AlertDialog(
+          alignment: Alignment.center,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(
+              Radius.circular(8.r),
+            ),
+          ),
+          content: StatefulBuilder(builder: (context, StateSetter setState) {
+            return Container(
+              width: 335.w,
+              // height: 40.h,
+              color: AppColors.white,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    AppTexts.addAdmin,
+                    style: AppTextStyle.headingsH5,
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  CommonDropdownFormField(
+                    dropdownIcon: const SizedBox(),
+                    itemHeight: 64.h,
+                    buttonHeight: 52.h,
+                    padding: EdgeInsets.only(top: 12.h),
+                    contentPadding: EdgeInsets.symmetric(vertical: 10.h),
+                    hintText: Text(
+                      "Name or email",
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    ),
+                    items: adminData.allAdminData.map((adminData user) {
+                      return DropdownMenuItem(
+                        value: user,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            Row(
+                              children: [
+                                ClipOval(
+                                  child: CustomCachedNetworkImage(
+                                    imgUrl: "",
+                                    height: 40.h,
+                                    width: 40.h,
+                                    errorImg: user.images,
+                                    boxFit: BoxFit.cover,
+                                  ),
+                                ),
+                                Text(
+                                  user.name ?? "",
+                                  style: AppTextStyle.bodyNormalRegular,
+                                ),
+                              ],
+                            ),
+                            WidgetSpacer(
+                              height: 12.h,
+                            )
+                          ],
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (dynamic value) {
+                      Get.find<PoliticianController>().isAdminSelect.value = true;
+                      Get.find<PoliticianController>().update();
+                      Get.find<PoliticianController>().selectAddmin(value);
+                    },
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: TextButtonWidget(
+                      label: AppTexts.sendInvite,
+                      onTap: () {
+                        Get.back();
+                        Get.find<PoliticianController>().isAdminSelect.value = false;
+                        Get.find<PoliticianController>().update();
+                      },
+                      textStyle:
+                          AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                    ),
+                  )
+                ],
+              ),
+            );
+          })),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      barrierDismissible: false,
+    );
+  }
+
   ///choose account to create post dialog
   ///
   static void chooseAccountForPost({String? title}) {
@@ -586,8 +694,7 @@ class Util {
   }
 
   ///feed post reaction bottom sheet
-  static feedPostActionButtonSheet(BuildContext context,
-      {bool? fromProfile = false}) {
+  static feedPostActionButtonSheet(BuildContext context, {bool? fromProfile = false}) {
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -611,8 +718,7 @@ class Util {
             if (fromProfile == true)
               Column(
                 children: [
-                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy,
-                      onTap: () {
+                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy, onTap: () {
                     Get.back();
                     editPostPrivacyBottomSheet(context);
                   }),
@@ -795,6 +901,286 @@ class Util {
               topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
       elevation: 0,
       enableDrag: true,
+    );
+  }
+
+  void deleteOwner() {
+    Get.bottomSheet(
+      ignoreSafeArea: false,
+      isDismissible: true,
+      isScrollControlled: true,
+      enterBottomSheetDuration: const Duration(milliseconds: 200),
+      exitBottomSheetDuration: const Duration(milliseconds: 200),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      backgroundColor: AppColors.white,
+      enableDrag: false,
+      StatefulBuilder(builder: (context, StateSetter setState) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              OwnerShipItem(
+                  onTap: () {
+                    transferOwnerShip();
+                  },
+                  svg: AppAssets.delete,
+                  heading: AppTexts.deleteOwner,
+                  secLine: AppTexts.youWillAskedToTransferOwnership),
+              WidgetSpacer(
+                height: Platform.isIOS ? 28.h : 15.h,
+              )
+            ],
+          ),
+        );
+      }),
+    );
+  }
+
+  void deleteAdmin() {
+    Get.bottomSheet(
+      ignoreSafeArea: false,
+      isDismissible: true,
+      isScrollControlled: true,
+      enterBottomSheetDuration: const Duration(milliseconds: 200),
+      exitBottomSheetDuration: const Duration(milliseconds: 200),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      backgroundColor: AppColors.white,
+      enableDrag: false,
+      StatefulBuilder(builder: (context, StateSetter setState) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              OwnerShipItem(
+                onTap: () {},
+                svg: AppAssets.delete,
+                heading: AppTexts.deleteOwner,
+              ),
+              WidgetSpacer(
+                height: 24.h,
+              ),
+              OwnerShipItem(
+                onTap: () {
+                  transferOwnerShip();
+                },
+                svg: AppAssets.transfer,
+                heading: AppTexts.transferOwner,
+              ),
+              WidgetSpacer(
+                height: Platform.isIOS ? 28.h : 15.h,
+              )
+            ],
+          ),
+        );
+      }),
+    );
+  }
+
+  void transferOwnerShip() {
+    int choosenIndex = 0;
+
+    Get.bottomSheet(
+      ignoreSafeArea: false,
+      isDismissible: true,
+      isScrollControlled: true,
+      enterBottomSheetDuration: const Duration(milliseconds: 200),
+      exitBottomSheetDuration: const Duration(milliseconds: 200),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      backgroundColor: AppColors.white,
+      enableDrag: false,
+      StatefulBuilder(builder: (context, StateSetter setState) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                AppTexts.transferOwner,
+                style: AppTextStyle.headingH6,
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              ListView.builder(
+                itemCount: 2,
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, index) {
+                  return Column(
+                    children: [
+                      AdminListItem(
+                        showBorder: false,
+                        showIcon: false,
+                        selectIndex: choosenIndex == index,
+                        textStyle: AppTextStyle.bodyNormalRegular,
+                        name: adminName[index],
+                        imageUrl: "",
+                        transferOnTap: () {
+                          log("message");
+                          setState(() {
+                            choosenIndex = index;
+                          });
+                        },
+                      ),
+                      if (index != 2 - 1)
+                        WidgetSpacer(
+                          height: 5.h,
+                        ),
+                      if (index != 2 - 1) CommonDivider(),
+                      if (index != 2 - 1)
+                        WidgetSpacer(
+                          height: 10.h,
+                        ),
+                    ],
+                  );
+                },
+              ),
+              WidgetSpacer(
+                height: Platform.isIOS ? 28.h : 15.h,
+              )
+            ],
+          ),
+        );
+      }),
+    );
+  }
+
+  static void deletePoliticianPage() {
+    Get.dialog(
+      AlertDialog(
+          alignment: Alignment.center,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(
+              Radius.circular(8.r),
+            ),
+          ),
+          content: StatefulBuilder(builder: (context, StateSetter setState) {
+            return Container(
+              width: 335.w,
+              // height: 40.h,
+              color: AppColors.white,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    AppTexts.deletePoliticalPage,
+                    style: AppTextStyle.headingsH5,
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  Text(
+                    AppTexts.deletePoliticianPageWarning,
+                    style: AppTextStyle.bodySmallRegular
+                        .copyWith(color: AppColors.generalSecondary),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      TextButtonWidget(
+                        label: AppTexts.remove,
+                        onTap: () {
+                          Get.back();
+                          Get.find<PoliticianController>().isAdminSelect.value = false;
+                          Get.find<PoliticianController>().update();
+                        },
+                        textStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.statesError500),
+                      ),
+                      WidgetSpacer(
+                        width: 8.w,
+                      ),
+                      TextButtonWidget(
+                        label: AppTexts.keepIt,
+                        onTap: () {
+                          Get.back();
+                          Get.find<PoliticianController>().isAdminSelect.value = false;
+                          Get.find<PoliticianController>().update();
+                        },
+                        textStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            );
+          })),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      barrierDismissible: true,
+    );
+  }
+
+  static void transferOwnerShipConfirm() {
+    Get.dialog(
+      AlertDialog(
+          alignment: Alignment.center,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(
+              Radius.circular(8.r),
+            ),
+          ),
+          content: StatefulBuilder(builder: (context, StateSetter setState) {
+            return Container(
+              width: 335.w,
+              // height: 40.h,
+              color: AppColors.white,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    AppTexts.areYouSure,
+                    style: AppTextStyle.headingsH5,
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  Text(
+                    AppTexts.ownershipWarning,
+                    style: AppTextStyle.bodySmallRegular
+                        .copyWith(color: AppColors.generalSecondary),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      TextButtonWidget(
+                        label: AppTexts.cancel,
+                        onTap: () {
+                          Get.back();
+                          Get.find<PoliticianController>().isAdminSelect.value = false;
+                          Get.find<PoliticianController>().update();
+                        },
+                        textStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.statesError500),
+                      ),
+                      WidgetSpacer(
+                        width: 8.w,
+                      ),
+                      TextButtonWidget(
+                        label: AppTexts.transferOwner,
+                        onTap: () {
+                          Get.back();
+                          Get.find<PoliticianController>().isAdminSelect.value = false;
+                          Get.find<PoliticianController>().update();
+                        },
+                        textStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            );
+          })),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      barrierDismissible: true,
     );
   }
 }

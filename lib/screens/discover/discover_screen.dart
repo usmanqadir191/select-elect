@@ -25,7 +25,8 @@ class DiscoverScreen extends StatelessWidget {
           centerTitle: false,
           showBackButton: false,
           titleSpacing: 16.w,
-          elevation: 4,
+          scrollUnderElevation: 4.0,
+          // elevation: 4,
           actions: [
             AppBarActionButton(
               onTap: () {
@@ -75,7 +76,7 @@ class DiscoverScreen extends StatelessWidget {
                 itemCount: 6,
                 shrinkWrap: true,
                 scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.zero,
+                padding: EdgeInsets.only(right: 16.w),
                 itemBuilder: (context, index) {
                   return const CommonUserCard(
                     isPolitician: true,
@@ -117,7 +118,7 @@ class DiscoverScreen extends StatelessWidget {
                 itemCount: 6,
                 shrinkWrap: true,
                 scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.zero,
+                padding: EdgeInsets.only(right: 16.w),
                 itemBuilder: (context, index) {
                   return const CommonUserCard(
                     isPolitician: false,
@@ -160,7 +161,7 @@ class DiscoverScreen extends StatelessWidget {
                 itemCount: 6,
                 shrinkWrap: true,
                 scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.zero,
+                padding: EdgeInsets.only(right: 16.w),
                 itemBuilder: (context, index) {
                   return Container(
                     margin: EdgeInsets.only(left: 16.w),

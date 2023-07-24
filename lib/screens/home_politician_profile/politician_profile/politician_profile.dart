@@ -93,7 +93,8 @@ class PoliticianProfile extends StatelessWidget {
                       likeOnTap: () {},
                       becomeVolunteerOnTap: () {
                         //  Util().volunteeringDialog();
-                        Get.toNamed(routeBecomeVolunteer);
+                        // Get.toNamed(routeBecomeVolunteer);
+                        Get.toNamed(routeEditPoliticianProfile);
                       }),
                 ),
                 SliverPersistentHeader(
@@ -139,8 +140,7 @@ class PoliticianProfile extends StatelessWidget {
                       children: [
                         const PoliticianDetails(),
                         Container(
-                            color: AppColors.generalBG1,
-                            child: const PoliticianTimeLine()),
+                            color: AppColors.generalBG1, child: PoliticianTimeLine()),
                       ],
                     ),
                   ),
@@ -172,8 +172,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

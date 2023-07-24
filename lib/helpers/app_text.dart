@@ -32,8 +32,7 @@ class AppTexts {
   static const changePassword = "Change Password";
   static const newPassword = "New Password";
   static const confirmPassword = "Confirm Password";
-  static const passwordResetSuccessfully =
-      "Your password has reset successfully";
+  static const passwordResetSuccessfully = "Your password has reset successfully";
   static const continueText = "Continue";
   static const searchByCountryName = "Search By Country Name";
   static const confirmPhoneNumber = "Confirm Phone Number";
@@ -50,8 +49,7 @@ class AppTexts {
   static const String campaign = "Campaigns";
   static const String emptyField = "This field cannot be empty";
   static const String invalidEmail = "This email is invalid";
-  static const String emailContainWhiteSpaces =
-      "Email should not contain white space";
+  static const String emailContainWhiteSpaces = "Email should not contain white space";
   static const String passwordLength = "Password must be at least 6 characters";
   static const String completeProfile = "Complete Profile";
   static const String addYourDetails = "Add your details";
@@ -80,8 +78,7 @@ class AppTexts {
   static const String message = "Message";
   static const String selectVolunteerType = "Select Volunteer Type";
   static const String submit = "Submit";
-  static const String createAnAccountToContinue =
-      "Create an account to continue";
+  static const String createAnAccountToContinue = "Create an account to continue";
   static const String join = "Join";
   static const String whatOnYourMind = "What’s on your mind?";
   static const String comment = "Comment";
@@ -127,8 +124,7 @@ class AppTexts {
   static const String egDemocrats = "e.g. Democrats";
   static const String egPresident = "e.g. President";
   static const String eg2024 = "e.g. 2024";
-  static const String notMatched =
-      "Password and confirm password doesn't match";
+  static const String notMatched = "Password and confirm password doesn't match";
   static const String replyingTo = "Replying to";
   static const String cancel = "Cancel";
   static const String reportComment = "Report comment";
@@ -232,8 +228,7 @@ class AppTexts {
   static const String edit = "Edit";
   static const String addExperience = "Add Experience";
   static const String addYourEducation = "Add your education";
-  static const String addYourVolunteerExperience =
-      "Add your volunteer experience";
+  static const String addYourVolunteerExperience = "Add your volunteer experience";
   static const String addYourWorkingExperience = "Add your working experience";
   static const String addPositions = "Add positions you ran for or running for";
   static const String degreeTitle = "Degree Title";
@@ -255,5 +250,33 @@ class AppTexts {
       "To continue! Please confirm you are a USA citizen";
   static const String ageFactorCheckMark =
       "To continue! Please confirm you are at least 18 years old";
+  static const String clearAll = "Clear All";
+  static const String pagePrivacyPublic = "Page Privacy: Public";
+  static const String turnOffToMakeYourPagePrivate = "Turn off to make your page private";
+  static const String admins = "Admins";
+  static const String addAdmin = "Add Admin";
+  static const String editProfileOf = "Edit Profile of";
+  static const String prefixFirstLastMiddle =
+      "Prefix, first, last and middle name, suffix";
+  static const String aboutEmailPhoneLink = "About, email, phone, links etc";
+  static const String sendInvite = "Send Invite";
+  static const String deletePoliticalPage = "Delete Politician Page";
+  static const String youRanOnRunningElection = "When you ran or running for elections";
+  static const String whoDidyYouWorkFor = "Who did you work for";
+  static const String whereDidYouStudy = "Where did you study";
+  static const String whichPartyCandidateYouWork =
+      "Which party or candidate you worked with";
+  static const String yourStanceOnDifferentPoliticalIssue =
+      "Your stance on different political issues";
+  static const String deleteOwner = "Delete owner";
+  static const String transferOwner = "Transfer Owner";
+  static const String keepIt = "Keep it";
+  static const String deletePoliticianPage = "Delete Politician Page";
+  static const String areYouSure = "Are you sure";
+  static const String ownershipWarning = "Are you sure you want to remove ownership?";
+  static const String deletePoliticianPageWarning =
+      "Jospeh R. Biden will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
+  static const String youWillAskedToTransferOwnership =
+      "You will be asked to transfer ownership";
   static const String wasElected = "Was this person elected?";
 }

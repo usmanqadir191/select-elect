@@ -25,6 +25,7 @@ class MainButtonWithIcon extends StatelessWidget {
   final double? iconHeight;
   final double? iconWidth;
   final MainAxisAlignment? mainAxisAlignment;
+  final EdgeInsetsGeometry? padding;
 
   const MainButtonWithIcon(
       {Key? key,
@@ -44,68 +45,67 @@ class MainButtonWithIcon extends StatelessWidget {
       this.isActive,
       this.mainAxisAlignment,
       this.iconHeight,
-      this.iconWidth})
+      this.iconWidth,
+      this.padding})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: isActive == true ? onTap : null,
-      child: Container(
-        // height: height ?? 48.h,
-        // width: width ?? SizeConfig.screenWidth,
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-        decoration: BoxDecoration(
-            color: color ??
-                (isOutlined == true ? Colors.transparent : AppColors.primary),
-            borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
-            border: isOutlined == true
-                ? Border.all(color: AppColors.generalPrimary, width: 0.25)
-                : null),
-        child: Row(
-          mainAxisAlignment:
-              mainAxisAlignment ?? MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            if (isBefore ?? false)
-              SvgDisplayComponent(
-                iconPath: iconPath,
-                color: iconColor ??
-                    (isOutlined == true
-                        ? AppColors.generalPrimary
-                        : AppColors.white),
-                height: iconHeight,
-                width: iconWidth,
-              )
-            else
-              const SizedBox(),
-            if (mainAxisAlignment != null)
-              WidgetSpacer(
-                width: 8.w,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: isActive == true ? onTap : null,
+        child: Container(
+          // height: height ?? 48.h,
+          // width: width ?? SizeConfig.screenWidth,
+          padding: padding ?? EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+          decoration: BoxDecoration(
+              color:
+                  color ?? (isOutlined == true ? Colors.transparent : AppColors.primary),
+              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              border: isOutlined == true
+                  ? Border.all(color: AppColors.generalPrimary, width: 0.25)
+                  : null),
+          child: Row(
+            mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              if (isBefore ?? false)
+                SvgDisplayComponent(
+                  iconPath: iconPath,
+                  color: iconColor ??
+                      (isOutlined == true ? AppColors.generalPrimary : AppColors.white),
+                  height: iconHeight,
+                  width: iconWidth,
+                )
+              else
+                const SizedBox(),
+              if (mainAxisAlignment != null)
+                WidgetSpacer(
+                  width: 8.w,
+                ),
+              Text(
+                title,
+                style: titleStyle ??
+                    AppTextStyle.bodyNormalBold
+                        .copyWith(color: textColor ?? AppColors.generalPrimary),
               ),
-            Text(
-              title,
-              style: titleStyle ??
-                  AppTextStyle.bodyNormalBold
-                      .copyWith(color: textColor ?? AppColors.generalPrimary),
-            ),
-            if (mainAxisAlignment != null)
-              WidgetSpacer(
-                width: 8.w,
-              ),
-            if (isBefore == false)
-              SvgDisplayComponent(
-                iconPath: iconPath,
-                color: iconColor ??
-                    (isOutlined == true
-                        ? AppColors.generalPrimary
-                        : AppColors.white),
-                height: iconHeight,
-                width: iconWidth,
-              )
-            else
-              const SizedBox(),
-          ],
+              if (mainAxisAlignment != null)
+                WidgetSpacer(
+                  width: 8.w,
+                ),
+              if (isBefore == false)
+                SvgDisplayComponent(
+                  iconPath: iconPath,
+                  color: iconColor ??
+                      (isOutlined == true ? AppColors.generalPrimary : AppColors.white),
+                  height: iconHeight,
+                  width: iconWidth,
+                )
+              else
+                const SizedBox(),
+            ],
+          ),
         ),
       ),
     );

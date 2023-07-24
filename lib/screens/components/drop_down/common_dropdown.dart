@@ -10,7 +10,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonDropdownFormField extends StatefulWidget {
   final Widget? hintText;
-  final String label;
+  final String? label;
   final bool? isRequired;
   final Widget? dropdownIcon;
   final List<DropdownMenuItem> items;
@@ -18,23 +18,28 @@ class CommonDropdownFormField extends StatefulWidget {
   final String? Function(dynamic)? onChanged;
   final String? Function(dynamic)? onSaved;
   dynamic value;
+  final double? itemHeight, buttonHeight;
+  final EdgeInsetsGeometry? padding, contentPadding;
 
   CommonDropdownFormField({
     Key? key,
     this.hintText,
     required this.items,
-    required this.label,
+    this.label,
     this.dropdownIcon,
     this.validator,
     this.onChanged,
     this.onSaved,
     this.value,
     this.isRequired,
+    this.itemHeight,
+    this.padding,
+    this.contentPadding,
+    this.buttonHeight,
   }) : super(key: key);
 
   @override
-  State<CommonDropdownFormField> createState() =>
-      _CommonDropdownFormFieldState();
+  State<CommonDropdownFormField> createState() => _CommonDropdownFormFieldState();
 }
 
 class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
@@ -46,10 +51,11 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
         Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Text(
-              widget.label,
-              style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
-            ),
+            if (widget.label != null)
+              Text(
+                widget.label ?? "",
+                style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+              ),
             widget.isRequired == true
                 ? Text(
                     "*",
@@ -60,9 +66,10 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
                 : const SizedBox(),
           ],
         ),
-        WidgetSpacer(
-          height: 8.h,
-        ),
+        if (widget.label != null)
+          WidgetSpacer(
+            height: 8.h,
+          ),
         DropdownButtonFormField2(
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
@@ -86,7 +93,7 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
             isDense: true,
             fillColor: AppColors.background,
             filled: true,
-            contentPadding:
+            contentPadding: widget.contentPadding ??
                 EdgeInsets.only(top: 12.h, bottom: 12.h, right: 16.w),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(15),
@@ -96,8 +103,10 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
           hint: widget.hintText,
           icon: widget.dropdownIcon ?? SvgPicture.asset(AppAssets.caretDown),
           iconEnabledColor: AppColors.generalPrimary,
+          itemHeight: widget.itemHeight ?? kMinInteractiveDimension,
+          dropdownPadding: widget.padding ?? EdgeInsets.zero,
           //iconSize: 3,
-          // buttonHeight: 60,
+          buttonHeight: widget.buttonHeight ?? null,
           // buttonPadding: EdgeInsets.only(left: 20.w, right: 10.w),
           dropdownDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),

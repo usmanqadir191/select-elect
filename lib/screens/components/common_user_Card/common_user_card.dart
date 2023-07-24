@@ -30,7 +30,7 @@ class CommonUserCard extends StatelessWidget {
       decoration: BoxDecoration(
           border: Border.all(color: AppColors.generalTertiary),
           borderRadius: BorderRadius.circular(kBorderRadius8)),
-      margin: EdgeInsets.only(left: 12.w),
+      margin: EdgeInsets.only(left: 16.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

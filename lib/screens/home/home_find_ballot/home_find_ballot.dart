@@ -60,6 +60,9 @@ class HomeFindBallot extends StatelessWidget {
                     ),
                     CommonDropdownFormField(
                       label: AppTexts.yearOfElection,
+                      // itemHeight: 0.h,
+                      // buttonHeight: 0,
+                      // padding: EdgeInsets.only(top: 12.h),
                       items: items
                           .map((String item) => DropdownMenuItem<String>(
                                 value: item,

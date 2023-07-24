@@ -8,10 +8,11 @@ class SearchPeople extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.only(bottom: 46.h, left: 16.w, right: 16.w),
       child: ListView.builder(
         itemCount: 6,
         shrinkWrap: true,
+        physics: const ScrollPhysics(),
         itemBuilder: (context, index) {
           return Container(
             margin: EdgeInsets.only(bottom: 12.h),
