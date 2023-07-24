@@ -140,7 +140,7 @@ class PoliticianProfile extends StatelessWidget {
                       children: [
                         const PoliticianDetails(),
                         Container(
-                            color: AppColors.generalBG1, child: PoliticianTimeLine()),
+                            color: AppColors.generalBG1, child: const PoliticianTimeLine()),
                       ],
                     ),
                   ),
