@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -155,7 +154,7 @@ class AuthenticationController extends GetxController {
     return showPassword.value;
   }
 
-  ///check password visibility
+  ///check confirm password visibility
   ///
   confirmPasswordPasswordVisibilityState() {
     return showConfirmPassword.value;

@@ -73,8 +73,13 @@ class PoliticalExperienceScreen extends StatelessWidget {
                         if (index ==
                             politiciansController.addPolitician.value
                                 .politicalExperiences?.length) {
-                          return const AddMoreWidget(
-                            title: AppTexts.addYourWorkingExperience,
+                          return AddMoreWidget(
+                            title: AppTexts.addExperience,
+                            onPressed: () {
+                              politiciansController.addPolitician.value
+                                  .isAddingPoliticalExperience = true;
+                              politiciansController.update();
+                            },
                           );
                         } else {
                           return PoliticalExperienceAccordion(

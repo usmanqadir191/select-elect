@@ -19,6 +19,7 @@ class CommonDropdownFormField extends StatefulWidget {
   final String? Function(dynamic)? onSaved;
   dynamic value;
   final double? itemHeight, buttonHeight;
+  final Widget? selectedItemBuilder;
   final EdgeInsetsGeometry? padding, contentPadding;
 
   CommonDropdownFormField({
@@ -36,10 +37,12 @@ class CommonDropdownFormField extends StatefulWidget {
     this.padding,
     this.contentPadding,
     this.buttonHeight,
+    this.selectedItemBuilder,
   }) : super(key: key);
 
   @override
-  State<CommonDropdownFormField> createState() => _CommonDropdownFormFieldState();
+  State<CommonDropdownFormField> createState() =>
+      _CommonDropdownFormFieldState();
 }
 
 class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
@@ -71,6 +74,7 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
             height: 8.h,
           ),
         DropdownButtonFormField2(
+          alignment: Alignment.centerLeft,
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
               borderSide: const BorderSide(
@@ -94,7 +98,7 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
             fillColor: AppColors.background,
             filled: true,
             contentPadding: widget.contentPadding ??
-                EdgeInsets.only(top: 12.h, bottom: 12.h, right: 16.w),
+                EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(15),
             ),
@@ -106,12 +110,18 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
           itemHeight: widget.itemHeight ?? kMinInteractiveDimension,
           dropdownPadding: widget.padding ?? EdgeInsets.zero,
           //iconSize: 3,
-          buttonHeight: widget.buttonHeight ?? null,
+          buttonHeight: widget.buttonHeight,
           // buttonPadding: EdgeInsets.only(left: 20.w, right: 10.w),
           dropdownDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
           ),
+          selectedItemBuilder: widget.selectedItemBuilder != null
+              ? (context) {
+                  return [widget.selectedItemBuilder!];
+                }
+              : null,
           items: widget.items,
+          dropdownScrollPadding: EdgeInsets.symmetric(vertical: 12.h),
           validator: widget.validator,
           onChanged: widget.onChanged,
           onSaved: widget.onSaved,

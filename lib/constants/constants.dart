@@ -20,4 +20,5 @@ final double kBorderRadius40 = 40.r;
 
 final double kBorderRadius50 = 50.r;
 final double kBorderRadius80 = 80.r;
+final double kBorderRadius100 = 100.r;
 final double kBorderRadius400 = 400.r;

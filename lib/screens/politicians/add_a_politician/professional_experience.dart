@@ -6,6 +6,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/add_more_widget.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/professional_experience.dart';
@@ -51,28 +52,42 @@ class ProfessionalExperienceScreen extends StatelessWidget {
                   height: 12.h,
                 ),
                 if (politiciansController
-                            .addPolitician.value.professionalExperiences !=
-                        null &&
+                            .addPolitician.value.isAddingProfessionalExp !=
+                        true &&
                     politiciansController.addPolitician.value
                             .professionalExperiences?.isEmpty !=
                         true)
                   ListView.builder(
-                      itemCount: politiciansController.addPolitician.value
-                              .professionalExperiences?.length ??
-                          0,
+                      itemCount: (politiciansController.addPolitician.value
+                                  .professionalExperiences?.length ??
+                              0) +
+                          1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return ProfessionalExperienceAccordion(
-                          showActions: true,
-                          details: null,
-                          removeOnTap: () {
-                            politiciansController
-                                .addPolitician.value.professionalExperiences
-                                ?.removeAt(index);
-                            politiciansController.update();
-                          },
-                        );
+                        if (index ==
+                            politiciansController.addPolitician.value
+                                .professionalExperiences?.length) {
+                          return AddMoreWidget(
+                            title: AppTexts.addExperience,
+                            onPressed: () {
+                              politiciansController.addPolitician.value
+                                  .isAddingProfessionalExp = true;
+                              politiciansController.update();
+                            },
+                          );
+                        } else {
+                          return ProfessionalExperienceAccordion(
+                            showActions: true,
+                            details: null,
+                            removeOnTap: () {
+                              politiciansController
+                                  .addPolitician.value.professionalExperiences
+                                  ?.removeAt(index);
+                              politiciansController.update();
+                            },
+                          );
+                        }
                       })
                 else if (politiciansController
                         .addPolitician.value.isAddingProfessionalExp ==

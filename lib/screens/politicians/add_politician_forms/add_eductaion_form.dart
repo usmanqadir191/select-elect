@@ -182,6 +182,8 @@ class AddEducationForm extends StatelessWidget {
                           politicianController.update();
                         },
                         isActive: true,
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 20.w, vertical: 8.5.h),
                         title: AppTexts.addEducation)),
                 WidgetSpacer(
                   width: 8.w,

@@ -49,18 +49,18 @@ class AddPoliticianRequestSubmitted extends StatelessWidget {
               WidgetSpacer(
                 height: 24.h,
               ),
-              SizedBox(
-                  width: Get.width / 2,
-                  child: MainButton(
-                      onTap: () {
-                        politicianController.currentStep.value = 1;
-                        politicianController.update();
-                        Get.back();
-                        Get.back();
-                        Get.back();
-                      },
-                      isActive: true,
-                      title: AppTexts.goToPoliticians))
+              MainButton(
+                  onTap: () {
+                    politicianController.currentStep.value = 1;
+                    politicianController.update();
+                    Get.back();
+                    Get.back();
+                    Get.back();
+                  },
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                  isActive: true,
+                  title: AppTexts.goToPoliticians)
             ],
           ),
         ),

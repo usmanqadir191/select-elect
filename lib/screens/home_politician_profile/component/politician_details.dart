@@ -27,6 +27,8 @@ class PoliticianDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
       return ListView(
+        shrinkWrap: true,
+        clipBehavior: Clip.none,
         padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 12.h),
         children: [
           Text(
@@ -85,7 +87,7 @@ class PoliticianDetails extends StatelessWidget {
               ),
               Container(
                 margin: EdgeInsets.symmetric(vertical: 12.h),
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(color: AppColors.generalTertiary)),
@@ -96,22 +98,24 @@ class PoliticianDetails extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return CommonExpandable(
                       isBgRequired: false,
-                      padding: EdgeInsets.symmetric(vertical: 8.h),
                       onExpand: () {
                         homeController.isSocialOpen.value =
                             homeController.isSocialOpen.value;
                         homeController.update();
                       },
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
                       heading: accordionHeading[index],
                       svgImg: homeController.isSocialOpen.isTrue
-                          ? AppAssets.angleUp
-                          : AppAssets.angleDown,
+                          ? AppAssets.angleDown
+                          : AppAssets.angleUp,
                       expandData: accordionHeading[index] == "Education"
                           ? Container(
-                              margin: EdgeInsets.symmetric(
-                                  horizontal: 0, vertical: 16.h),
+                              margin: EdgeInsets.only(bottom: 16.h),
                               child: const EducationAccordion())
-                          : const SizedBox(),
+                          : const SizedBox(
+                              height: 0,
+                            ),
                       showBorder:
                           index == accordionHeading.length - 1 ? false : true,
                     );
@@ -120,107 +124,111 @@ class PoliticianDetails extends StatelessWidget {
               )
             ],
           ),
-          WidgetSpacer(
-            height: 16.h,
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppTexts.politicalExperience,
-                style: AppTextStyle.headingH6
-                    .copyWith(fontSize: 20.sp, height: 1.6),
-              ),
-              WidgetSpacer(
-                height: 6.h,
-              ),
-              ListView.builder(
-                itemCount: 2,
-                shrinkWrap: true,
-                physics: const ClampingScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return PoliticalExperienceAccordion(
-                    badge: index % 2 == 0
-                        ? const PositionRunningBadge()
-                        : const PositionElectedBadge(),
-                  );
-                },
-              ),
-            ],
-          ),
-          WidgetSpacer(
-            height: 24.h,
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Text(
-                AppTexts.professionalExperience,
-                style: AppTextStyle.headingH6.copyWith(
-                  fontSize: 20.sp,
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: 12.0.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  AppTexts.politicalExperience,
+                  style: AppTextStyle.headingH6
+                      .copyWith(fontSize: 20.sp, height: 1.6),
                 ),
-              ),
-              WidgetSpacer(
-                height: 6.h,
-              ),
-              ListView.builder(
-                itemCount: 2,
-                shrinkWrap: true,
-                physics: const ClampingScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return const ProfessionalExperienceAccordion();
-                },
-              ),
-            ],
-          ),
-          WidgetSpacer(
-            height: 24.h,
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppTexts.volunteerWork,
-                style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
-              ),
-              WidgetSpacer(
-                height: 6.h,
-              ),
-              ListView.builder(
-                itemCount: 2,
-                shrinkWrap: true,
-                physics: const ClampingScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return const VolunteerExperienceAccordion();
-                },
-              ),
-            ],
-          ),
-          WidgetSpacer(
-            height: 24.h,
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppTexts.education,
-                style: AppTextStyle.headingH6.copyWith(
-                  fontSize: 20.sp,
+                WidgetSpacer(
+                  height: 4.h,
                 ),
-              ),
-              WidgetSpacer(
-                height: 6.h,
-              ),
-              ListView.builder(
-                itemCount: 2,
-                shrinkWrap: true,
-                physics: const ClampingScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return const EducationAchievement();
-                },
-              ),
-            ],
+                ListView.builder(
+                  itemCount: 2,
+                  shrinkWrap: true,
+                  physics: const ClampingScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return PoliticalExperienceAccordion(
+                      badge: index % 2 == 0
+                          ? const PositionRunningBadge()
+                          : const PositionElectedBadge(),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: 12.0.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  AppTexts.professionalExperience,
+                  style: AppTextStyle.headingH6
+                      .copyWith(fontSize: 20.sp, height: 1.6),
+                ),
+                WidgetSpacer(
+                  height: 4.h,
+                ),
+                ListView.builder(
+                  itemCount: 2,
+                  shrinkWrap: true,
+                  physics: const ClampingScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return const ProfessionalExperienceAccordion();
+                  },
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: 12.h),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  AppTexts.volunteerWork,
+                  style: AppTextStyle.headingH6
+                      .copyWith(fontSize: 20.sp, height: 1.6),
+                ),
+                WidgetSpacer(
+                  height: 4.h,
+                ),
+                ListView.builder(
+                  itemCount: 2,
+                  shrinkWrap: true,
+                  physics: const ClampingScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return const VolunteerExperienceAccordion();
+                  },
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: 12.0.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  AppTexts.education,
+                  style: AppTextStyle.headingH6
+                      .copyWith(fontSize: 20.sp, height: 1.6),
+                ),
+                WidgetSpacer(
+                  height: 4.h,
+                ),
+                ListView.builder(
+                  itemCount: 2,
+                  shrinkWrap: true,
+                  physics: const ClampingScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return const EducationAchievement();
+                  },
+                ),
+              ],
+            ),
           ),
           WidgetSpacer(
             height: 28.h,

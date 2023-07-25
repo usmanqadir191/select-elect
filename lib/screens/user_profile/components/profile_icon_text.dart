@@ -9,6 +9,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class ProfileIconText extends StatelessWidget {
   final String svg, heading;
   final Function() onTap;
+
   const ProfileIconText({
     super.key,
     required this.svg,
@@ -25,7 +26,7 @@ class ProfileIconText extends StatelessWidget {
           width: 171.w,
           padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 16.h),
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.background,
               borderRadius: BorderRadius.circular(kBorderRadius8),
               border: Border.all(color: AppColors.generalTertiary)),
           child: Column(

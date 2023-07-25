@@ -120,7 +120,7 @@ class _CommonOTPState extends State<CommonOTP> {
               setState(() {});
             },
             focusedPinTheme: defaultPinTheme.copyWith(
-                height: 85.h,
+                height: 60.h,
                 width: 85.h,
                 // padding: EdgeInsets.only(right: 12.w),
                 decoration: BoxDecoration(
@@ -129,7 +129,7 @@ class _CommonOTPState extends State<CommonOTP> {
                     border: Border.all(color: AppColors.primary))),
             errorPinTheme: defaultPinTheme.copyWith(
               height: 85.h,
-              width: 85.h,
+              width: 60.h,
               decoration: BoxDecoration(
                 color: AppColors.generalTertiary,
                 borderRadius: BorderRadius.circular(8),
@@ -161,8 +161,8 @@ class _CommonOTPState extends State<CommonOTP> {
 
   final defaultPinTheme = PinTheme(
     width: 85.h,
-    height: 85.h,
-    margin: EdgeInsets.symmetric(horizontal: 8.w),
+    height: 60.h,
+    margin: EdgeInsets.symmetric(horizontal: 1.w),
     textStyle: AppTextStyle.headingsH4,
     decoration: BoxDecoration(
       color: AppColors.white,

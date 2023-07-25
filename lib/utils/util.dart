@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
@@ -519,6 +518,7 @@ class Util {
   }
 
   static void addNewAdmin() {
+    Get.put(PoliticianController());
     Get.dialog(
       AlertDialog(
           alignment: Alignment.center,
@@ -534,9 +534,10 @@ class Util {
               color: AppColors.white,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
+                  const Text(
                     AppTexts.addAdmin,
                     style: AppTextStyle.headingsH5,
                   ),
@@ -545,49 +546,94 @@ class Util {
                   ),
                   CommonDropdownFormField(
                     dropdownIcon: const SizedBox(),
-                    itemHeight: 64.h,
-                    buttonHeight: 52.h,
-                    padding: EdgeInsets.only(top: 12.h),
-                    contentPadding: EdgeInsets.symmetric(vertical: 10.h),
+                    itemHeight: 55.h,
+                    buttonHeight: 60.h,
+                    contentPadding: EdgeInsets.symmetric(horizontal: 0.h),
                     hintText: Text(
                       "Name or email",
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: adminData.allAdminData.map((adminData user) {
                       return DropdownMenuItem(
                         value: user,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.max,
-                          children: [
-                            Row(
-                              children: [
-                                ClipOval(
-                                  child: CustomCachedNetworkImage(
-                                    imgUrl: "",
-                                    height: 40.h,
-                                    width: 40.h,
-                                    errorImg: user.images,
-                                    boxFit: BoxFit.cover,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: 4.h),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Row(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius:
+                                        BorderRadius.circular(kBorderRadius100),
+                                    child: CustomCachedNetworkImage(
+                                      imgUrl: "",
+                                      height: 40.h,
+                                      width: 40.h,
+                                      errorImg: user.images,
+                                      boxFit: BoxFit.cover,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  user.name ?? "",
-                                  style: AppTextStyle.bodyNormalRegular,
-                                ),
-                              ],
-                            ),
-                            WidgetSpacer(
-                              height: 12.h,
-                            )
-                          ],
+                                  WidgetSpacer(
+                                    width: 16.w,
+                                  ),
+                                  Text(
+                                    user.name ?? "",
+                                    style: AppTextStyle.bodyNormalRegular,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       );
                     }).toList(),
+                    selectedItemBuilder: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 4.h),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Row(
+                            children: [
+                              ClipRRect(
+                                borderRadius:
+                                    BorderRadius.circular(kBorderRadius100),
+                                child: CustomCachedNetworkImage(
+                                  imgUrl: "",
+                                  height: 40.h,
+                                  width: 40.h,
+                                  errorImg: Get.find<PoliticianController>()
+                                      .addAdmin
+                                      .value
+                                      .images,
+                                  boxFit: BoxFit.cover,
+                                ),
+                              ),
+                              WidgetSpacer(
+                                width: 16.w,
+                              ),
+                              Text(
+                                Get.find<PoliticianController>()
+                                        .addAdmin
+                                        .value
+                                        .name ??
+                                    "",
+                                style: AppTextStyle.bodyNormalRegular,
+                              ),
+                            ],
+                          ),
+                          const SvgDisplayComponent(iconPath: AppAssets.delete)
+                        ],
+                      ),
+                    ),
                     onChanged: (dynamic value) {
-                      Get.find<PoliticianController>().isAdminSelect.value = true;
-                      Get.find<PoliticianController>().update();
+                      Get.find<PoliticianController>().isAdminSelect.value =
+                          true;
                       Get.find<PoliticianController>().selectAddmin(value);
+                      Get.find<PoliticianController>().update();
                     },
                   ),
                   WidgetSpacer(
@@ -599,11 +645,9 @@ class Util {
                       label: AppTexts.sendInvite,
                       onTap: () {
                         Get.back();
-                        Get.find<PoliticianController>().isAdminSelect.value = false;
-                        Get.find<PoliticianController>().update();
                       },
-                      textStyle:
-                          AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                      textStyle: AppTextStyle.bodySmallBold
+                          .copyWith(color: AppColors.primary),
                     ),
                   )
                 ],
@@ -694,7 +738,8 @@ class Util {
   }
 
   ///feed post reaction bottom sheet
-  static feedPostActionButtonSheet(BuildContext context, {bool? fromProfile = false}) {
+  static feedPostActionButtonSheet(BuildContext context,
+      {bool? fromProfile = false}) {
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -718,7 +763,8 @@ class Util {
             if (fromProfile == true)
               Column(
                 children: [
-                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy, onTap: () {
+                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy,
+                      onTap: () {
                     Get.back();
                     editPostPrivacyBottomSheet(context);
                   }),
@@ -1087,7 +1133,8 @@ class Util {
                         label: AppTexts.remove,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value = false;
+                          Get.find<PoliticianController>().isAdminSelect.value =
+                              false;
                           Get.find<PoliticianController>().update();
                         },
                         textStyle: AppTextStyle.bodySmallBold
@@ -1100,11 +1147,12 @@ class Util {
                         label: AppTexts.keepIt,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value = false;
+                          Get.find<PoliticianController>().isAdminSelect.value =
+                              false;
                           Get.find<PoliticianController>().update();
                         },
-                        textStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                        textStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.primary),
                       ),
                     ],
                   )
@@ -1154,7 +1202,8 @@ class Util {
                         label: AppTexts.cancel,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value = false;
+                          Get.find<PoliticianController>().isAdminSelect.value =
+                              false;
                           Get.find<PoliticianController>().update();
                         },
                         textStyle: AppTextStyle.bodySmallBold
@@ -1167,11 +1216,12 @@ class Util {
                         label: AppTexts.transferOwner,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value = false;
+                          Get.find<PoliticianController>().isAdminSelect.value =
+                              false;
                           Get.find<PoliticianController>().update();
                         },
-                        textStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                        textStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.primary),
                       ),
                     ],
                   )

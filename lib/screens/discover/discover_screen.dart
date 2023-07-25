@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -70,7 +69,7 @@ class DiscoverScreen extends StatelessWidget {
               height: 12.h,
             ),
             SizedBox(
-              height: 345.h,
+              height: 347.h,
               width: double.infinity,
               child: ListView.builder(
                 itemCount: 6,
@@ -112,7 +111,7 @@ class DiscoverScreen extends StatelessWidget {
               height: 12.h,
             ),
             SizedBox(
-              height: 325.h,
+              height: 328.h,
               width: double.infinity,
               child: ListView.builder(
                 itemCount: 6,

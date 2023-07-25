@@ -224,6 +224,8 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                           politicianController.update();
                         },
                         isActive: true,
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 20.w, vertical: 8.5.h),
                         title: AppTexts.addExperience)),
                 WidgetSpacer(
                   width: 8.w,

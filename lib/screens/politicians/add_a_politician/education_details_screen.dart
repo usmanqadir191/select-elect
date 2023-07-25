@@ -5,6 +5,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/add_more_widget.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/educational_achievement.dart';
@@ -59,20 +60,35 @@ class EducationDetailsScreen extends StatelessWidget {
                             .addPolitician.value.educations?.isEmpty !=
                         true)
                   ListView.builder(
-                      itemCount: politiciansController
-                              .addPolitician.value.educations?.length ??
-                          0,
+                      itemCount: (politiciansController
+                                  .addPolitician.value.educations?.length ??
+                              0) +
+                          1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return EducationAchievement(
-                          showActions: true,
-                          removeOnTap: () {
-                            politiciansController.addPolitician.value.educations
-                                ?.removeAt(index);
-                            politiciansController.update();
-                          },
-                        );
+                        if (index ==
+                            politiciansController
+                                .addPolitician.value.educations?.length) {
+                          return AddMoreWidget(
+                            title: AppTexts.addEducation,
+                            onPressed: () {
+                              politiciansController
+                                  .addPolitician.value.isAddingEducation = true;
+                              politiciansController.update();
+                            },
+                          );
+                        } else {
+                          return EducationAchievement(
+                            showActions: true,
+                            removeOnTap: () {
+                              politiciansController
+                                  .addPolitician.value.educations
+                                  ?.removeAt(index);
+                              politiciansController.update();
+                            },
+                          );
+                        }
                       })
                 else
                   AddDetailPlaceHolder(

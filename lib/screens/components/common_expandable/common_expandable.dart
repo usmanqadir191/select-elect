@@ -30,17 +30,19 @@ class CommonExpandable extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        // if (index != 0) const CommonDivider(),
         GestureDetector(
           onTap: onExpand,
           child: Container(
             color:
                 isBgRequired == true ? AppColors.generalBG : Colors.transparent,
             padding: padding ??
-                EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            alignment: Alignment.center,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
                   child: Text(

@@ -18,8 +18,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     log(Get.find<AuthApiController>().isGuest.toString());
     return Scaffold(
-      backgroundColor: AppColors.white,
-      // appBar: customAppBar(),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),

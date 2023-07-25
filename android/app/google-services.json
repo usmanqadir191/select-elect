@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "177860146601-pp1kqouhp78n41hjmhmv5b10595eegs6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.greelogix.selectelectstagging",
+            "certificate_hash": "94a3ccb40f8d73e2ca6150ae579973e24acccc2d"
+          }
+        },
+        {
           "client_id": "177860146601-siei6sphjl97fh1aa9hb87ba93tstbeq.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -29,6 +37,13 @@
             {
               "client_id": "177860146601-qptpoh7nm62vcbsuh915utqjpqvrktq3.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "177860146601-54rijdamlcgj5mrs7s8hj1timeio1pg5.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.greelogix.selectelectstagging"
+              }
             }
           ]
         }
