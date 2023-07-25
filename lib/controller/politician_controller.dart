@@ -21,6 +21,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   RxInt currentStep = 1.obs;
   Rx<adminData> addAdmin = adminData(0, "", "").obs;
   RxBool isAdminSelect = false.obs;
+  RxBool issueAdd = false.obs;
 
   RxString gender = "Male".obs;
 

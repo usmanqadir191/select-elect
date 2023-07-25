@@ -6,8 +6,7 @@ import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/model/local/user_model.dart';
 
-class HomeController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+class HomeController extends GetxController with GetSingleTickerProviderStateMixin {
   late TabController tabController;
   late TabController postInfoTabController;
   ScrollController? scrollController = ScrollController();
@@ -28,16 +27,8 @@ class HomeController extends GetxController
     initialPage: 0,
   );
   RxBool isSeeMore = false.obs;
-  RxBool isAboutOpen = true.obs;
-  RxBool isInfoOPen = true.obs;
-  RxBool isPersonalInfoOpen = true.obs;
   RxBool isSocialOpen = true.obs;
   RxBool isUserEngageOpen = true.obs;
-  RxBool isPoliticalOpen = true.obs;
-  RxBool isEducationOpen = true.obs;
-  RxBool isVolunteerOpen = true.obs;
-  RxBool isPoliticalExOpen = true.obs;
-  RxBool isPersonalExOpen = true.obs;
   RxBool isPositionOPen = true.obs;
   RxString selectType1 = "".obs;
   RxString selectType2 = "".obs;
@@ -51,13 +42,11 @@ class HomeController extends GetxController
     super.onInit();
     tabController = TabController(length: 4, vsync: this);
     scrollController!.addListener(() {
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.forward) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
         isProfileScroll.value = false;
         update();
       }
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.reverse) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
         isProfileScroll.value = true;
         update();
       }

@@ -279,4 +279,13 @@ class AppTexts {
   static const String youWillAskedToTransferOwnership =
       "You will be asked to transfer ownership";
   static const String wasElected = "Was this person elected?";
+  static const String general = "General";
+  static const String custom = "Custom";
+  static const String noIssueFound = "No issues found";
+  static const String addIssue = "Add Issue";
+  static const String add = "Add";
+  static const String addInformation = "Add Information";
+  static const String writeYourPositionOnThisIssue = "Write your position on this issue";
+  static const String youCanAddYourOwnCustomIssue =
+      "You can add your own custom issues that will appear on your profile";
 }

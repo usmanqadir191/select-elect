@@ -26,6 +26,7 @@ import 'package:select_elect/screens/components/icon_image_component/image_compo
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
 import 'package:select_elect/screens/politicians/components/admin_list_item.dart';
 import 'package:select_elect/screens/politicians/components/ownership_item.dart';
@@ -93,8 +94,7 @@ class Util {
       snackPosition: SnackPosition.BOTTOM,
       titleText: Text(
         message,
-        style: AppTextStyle.bodyNormalRegular
-            .copyWith(color: AppColors.background),
+        style: AppTextStyle.bodyNormalRegular.copyWith(color: AppColors.background),
       ),
       messageText: const SizedBox(),
       padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
@@ -241,8 +241,7 @@ class Util {
                     },
                     child: Text(
                       AppTexts.login,
-                      style: AppTextStyle.headingsH4
-                          .copyWith(color: AppColors.secondary),
+                      style: AppTextStyle.headingsH4.copyWith(color: AppColors.secondary),
                     ),
                   )
                 ],
@@ -474,8 +473,7 @@ class Util {
   static void verificationDialog({String? title}) {
     Get.dialog(
         AlertDialog(
-          contentPadding:
-              EdgeInsets.symmetric(horizontal: 14.sp, vertical: 14.sp),
+          contentPadding: EdgeInsets.symmetric(horizontal: 14.sp, vertical: 14.sp),
           backgroundColor: AppColors.generalPrimary.withOpacity(0.05),
           alignment: Alignment.center,
           shape: RoundedRectangleBorder(
@@ -505,8 +503,7 @@ class Util {
                     ),
                     Text(
                       title ?? AppTexts.verifying,
-                      style: AppTextStyle.bodySmallRegular
-                          .copyWith(fontSize: 12.sp),
+                      style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 12.sp),
                     ),
                   ],
                 ),
@@ -665,16 +662,13 @@ class Util {
                         ),
                         title: Text(
                           "Cory Skinner",
-                          style: AppTextStyle.bodyNormalRegular
-                              .copyWith(fontSize: 16.sp),
+                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                         ),
                         trailing: CommonCheckboxButton(
                           onTap: null,
                           svg: AppAssets.check,
                           showBorder: false,
-                          fillColor: index == 0
-                              ? AppColors.primary
-                              : Colors.transparent,
+                          fillColor: index == 0 ? AppColors.primary : Colors.transparent,
                           boxShape: BoxShape.circle,
                           splashRadius: 20,
                           height: 24.h,
@@ -785,8 +779,7 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AppAssets.createCampaign, AppTexts.campaign,
-                onTap: () {}),
+            listTileItemWidget(AppAssets.createCampaign, AppTexts.campaign, onTap: () {}),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,
             )
@@ -824,8 +817,7 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AppAssets.warning, AppTexts.reportComment,
-                onTap: () {
+            listTileItemWidget(AppAssets.warning, AppTexts.reportComment, onTap: () {
               ///TODO of report comment
             }),
             WidgetSpacer(
@@ -843,8 +835,7 @@ class Util {
     );
   }
 
-  static Widget listTileItemWidget(String iconPath, String title,
-      {Function()? onTap}) {
+  static Widget listTileItemWidget(String iconPath, String title, {Function()? onTap}) {
     return ListTile(
       onTap: onTap,
       dense: true,
@@ -1117,6 +1108,177 @@ class Util {
     );
   }
 
+  static void addNewPositionOnIssue() {
+    Get.dialog(
+      AlertDialog(
+          alignment: Alignment.center,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(
+              Radius.circular(8.r),
+            ),
+          ),
+          content: StatefulBuilder(builder: (context, StateSetter setState) {
+            return Container(
+              width: 335.w,
+              // height: 40.h,
+              color: AppColors.white,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    AppTexts.addIssue,
+                    style: AppTextStyle.headingsH5,
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  CommonTextFieldNewWithLabel(
+                      outerLabelText: '',
+                      showLabel: false,
+                      hintText: "Issue title",
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      onSaved: (value) {
+                        ///TODO of email on saved
+                      },
+                      validator: (value) {
+                        return simpleValidator(value, null);
+                      },
+                      filled: false),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  CommonTextFieldNewWithLabel(
+                      outerLabelText: '',
+                      showLabel: false,
+                      hintText: AppTexts.writeYourPositionOnThisIssue,
+                      maxLines: 5,
+                      minLines: 5,
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      onSaved: (value) {
+                        ///TODO of email on saved
+                      },
+                      validator: (value) {
+                        return simpleValidator(value, null);
+                      },
+                      filled: false),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      TextButtonWidget(
+                        label: AppTexts.cancel,
+                        onTap: () {
+                          Get.back();
+                        },
+                        textStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                      ),
+                      WidgetSpacer(
+                        width: 8.w,
+                      ),
+                      TextButtonWidget(
+                        label: AppTexts.add,
+                        onTap: () {
+                          Get.find<PoliticianController>().issueAdd.value = true;
+                          Get.find<PoliticianController>().update();
+                          log(Get.find<PoliticianController>().issueAdd.toString());
+                          Get.back();
+                        },
+                        textStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            );
+          })),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      barrierDismissible: true,
+    );
+  }
+
+  static void addGeneralPositionComment(String title) {
+    Get.dialog(
+      AlertDialog(
+          alignment: Alignment.center,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(
+              Radius.circular(8.r),
+            ),
+          ),
+          content: StatefulBuilder(builder: (context, StateSetter setState) {
+            return Container(
+              width: 335.w,
+              // height: 40.h,
+              color: AppColors.white,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    style: AppTextStyle.headingsH5,
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  CommonTextFieldNewWithLabel(
+                      outerLabelText: '',
+                      showLabel: false,
+                      hintText: AppTexts.writeYourPositionOnThisIssue,
+                      maxLines: 5,
+                      minLines: 5,
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      onSaved: (value) {
+                        ///TODO of email on saved
+                      },
+                      validator: (value) {
+                        return simpleValidator(value, null);
+                      },
+                      filled: false),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      TextButtonWidget(
+                        label: AppTexts.cancel,
+                        onTap: () {
+                          Get.back();
+                        },
+                        textStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                      ),
+                      WidgetSpacer(
+                        width: 8.w,
+                      ),
+                      TextButtonWidget(
+                        label: AppTexts.add,
+                        onTap: () {
+                          Get.back();
+                        },
+                        textStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            );
+          })),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      barrierDismissible: true,
+    );
+  }
+
   static void transferOwnerShipConfirm() {
     Get.dialog(
       AlertDialog(
@@ -1135,7 +1297,7 @@ class Util {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
+                  Text(
                     AppTexts.areYouSure,
                     style: AppTextStyle.headingsH5,
                   ),

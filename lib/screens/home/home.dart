@@ -43,22 +43,6 @@ class HomeScreen extends StatelessWidget {
               commonTabBar(
                 tabs,
               ),
-
-              // TabBar(
-              //   // controller: homeController.tabController,
-              //   indicatorWeight: 2,
-              //   isScrollable: false,
-              //   indicatorColor: AppColors.secondary500,
-              //   indicatorSize: TabBarIndicatorSize.tab,
-              //   labelColor: AppColors.primary,
-              //   unselectedLabelColor: AppColors.generalSecondary,
-              //   labelPadding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 8.h),
-              //   labelStyle: AppTextStyle.bodySmallMedium
-              //       .copyWith(color: AppColors.primary, fontSize: 14.sp),
-              //   unselectedLabelStyle: AppTextStyle.bodySmallRegular
-              //       .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
-              //   tabs: tabs,
-              // ),
               Expanded(
                 child: Container(
                   color: AppColors.background,

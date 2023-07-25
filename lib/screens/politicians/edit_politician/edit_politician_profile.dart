@@ -137,7 +137,7 @@ class EditPoliticianProfile extends StatelessWidget {
               heading: AppTexts.positionOnIssues,
               items: AppTexts.yourStanceOnDifferentPoliticalIssue,
               onTap: () {
-                // Get.toNamed(, arguments: true);
+                Get.toNamed(routePoliticianPositionIssues);
               },
             ),
             EditProfileOfListItem(

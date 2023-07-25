@@ -18,15 +18,17 @@ class TextButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 2.h),
-        child: Text(
-          label ?? "",
-          style: textStyle ??
-              AppTextStyle.bodySmallMedium
-                  .copyWith(fontSize: 14.sp, color: color),
+    return Material(
+      color: Colors.white,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.h),
+          child: Text(
+            label ?? "",
+            style: textStyle ??
+                AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp, color: color),
+          ),
         ),
       ),
     );

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/divider/common_divider.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonExpandable extends StatelessWidget {
   final Function()? onExpand;
@@ -31,14 +32,11 @@ class CommonExpandable extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // if (index != 0) const CommonDivider(),
         GestureDetector(
           onTap: onExpand,
           child: Container(
-            color:
-                isBgRequired == true ? AppColors.generalBG : Colors.transparent,
-            padding: padding ??
-                EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            color: isBgRequired == true ? AppColors.generalBG : Colors.transparent,
+            padding: padding ?? EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
