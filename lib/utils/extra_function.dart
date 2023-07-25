@@ -94,6 +94,14 @@ const List<Tab> tabs = [
     child: Text(AppTexts.campaign),
   ),
 ];
+const List<Tab> positionIssues = [
+  Tab(
+    child: Text(AppTexts.general),
+  ),
+  Tab(
+    child: Text(AppTexts.custom),
+  ),
+];
 const List<Tab> homePoliticianProfile = [
   Tab(
     child: Text(AppTexts.details),

@@ -36,6 +36,7 @@ import 'package:select_elect/screens/politicians/add_a_politician/introduce_a_po
 import 'package:select_elect/screens/politicians/add_a_politician/political_experience.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/politician_name.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/politician_official_info.dart';
+import 'package:select_elect/screens/politicians/add_a_politician/position_issues.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/professional_experience.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/volunteer_experience.dart';
 import 'package:select_elect/screens/politicians/edit_politician/edit_politician_profile.dart';
@@ -85,6 +86,7 @@ const routePoliticianExperience = '/routePoliticianExperience';
 const routePoliticianProfessionalExperience = '/routePoliticianProfessionalExperience';
 const routePoliticianVolunteerExperience = '/routePoliticianVolunteerExperience';
 const routePoliticianEducation = '/routePoliticianEducation';
+const routePoliticianPositionIssues = '/routePoliticianPositionIssues';
 
 class Routes {
   static final routes = [
@@ -291,6 +293,10 @@ class Routes {
       page: () => TKDismiss(EducationDetailsScreen(
         showAppBar: Get.arguments as bool,
       )),
+    ),
+    GetPage(
+      name: routePoliticianPositionIssues,
+      page: () => const TKDismiss(PositionOnIssues()),
     ),
   ];
 }

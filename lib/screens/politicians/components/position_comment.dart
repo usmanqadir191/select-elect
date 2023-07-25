@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/buttons/text_button.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+
+class PositionComment extends StatelessWidget {
+  final String comment;
+  final Function() editOnTap, removeOnTap;
+  const PositionComment(
+      {super.key,
+      required this.comment,
+      required this.editOnTap,
+      required this.removeOnTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text(
+          comment,
+          style: AppTextStyle.bodyNormalRegular,
+          maxLines: 4,
+        ),
+        WidgetSpacer(height: 16.h),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            TextButtonWidget(
+              onTap: removeOnTap,
+              label: AppTexts.remove,
+              color: AppColors.statesError500,
+            ),
+            WidgetSpacer(
+              width: 16.w,
+            ),
+            TextButtonWidget(
+              onTap: editOnTap,
+              label: AppTexts.edit,
+              color: AppColors.primary,
+            )
+          ],
+        )
+      ],
+    );
+  }
+}
