@@ -32,11 +32,9 @@ class UserProfile extends StatelessWidget {
           backgroundColor: AppColors.background,
           appBar: customAppBar(
             showBackButton: true,
-            title: profileViewCon.isProfileScroll.isTrue
-                ? "Cory Skinner"
-                : profileViewCon.isPublicView.value == true
-                    ? ""
-                    : AppTexts.myProfile,
+            title: profileViewCon.isPublicView.value == true
+                ? ""
+                : AppTexts.myProfile,
             centerTitle: false,
             scrollUnderElevation: 0.0,
             actions: [
@@ -69,7 +67,7 @@ class UserProfile extends StatelessWidget {
             length: 2,
             child: NestedScrollView(
               controller: profileViewCon.scrollController,
-              floatHeaderSlivers: true,
+              floatHeaderSlivers: false,
               headerSliverBuilder: (context, innerBoxIsScrolled) {
                 return [
                   SliverToBoxAdapter(

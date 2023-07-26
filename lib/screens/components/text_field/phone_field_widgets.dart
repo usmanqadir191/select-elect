@@ -14,7 +14,7 @@ class PhoneFieldWidgets {
   static InputDecoration phoneFieldInputDecoration(
       {double? borderRadius, bool? disableBorder}) {
     return InputDecoration(
-      contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+      contentPadding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 16.w),
       enabledBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
@@ -91,12 +91,22 @@ class PhoneFieldWidgets {
   static PickerDialogStyle phoneFieldPickerDialogStyle() {
     return PickerDialogStyle(
       backgroundColor: AppColors.background,
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       searchFieldInputDecoration: InputDecoration(
           hintText: AppTexts.searchByCountryName,
-          prefixIcon: SvgDisplayComponent(
-            iconPath: AppAssets.search,
-            height: 20.02.h,
-            width: 20.02.w,
+          contentPadding: EdgeInsets.only(top: 5.h),
+          prefixIcon: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SvgDisplayComponent(
+                iconPath: AppAssets.search,
+                height: 20.02.h,
+                width: 20.02.w,
+                boxFit: BoxFit.fitHeight,
+              ),
+            ],
           ),
           focusColor: AppColors.primary,
           focusedBorder: const UnderlineInputBorder(

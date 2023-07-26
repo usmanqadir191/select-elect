@@ -60,7 +60,7 @@ class PoliticianProfile extends StatelessWidget {
           length: 2,
           child: NestedScrollView(
             controller: homeController.scrollController,
-            floatHeaderSlivers: true,
+            floatHeaderSlivers: false,
             headerSliverBuilder: (context, innerBoxIsScrolled) {
               return [
                 const SliverToBoxAdapter(

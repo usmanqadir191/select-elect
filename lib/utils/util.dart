@@ -93,7 +93,8 @@ class Util {
       snackPosition: SnackPosition.BOTTOM,
       titleText: Text(
         message,
-        style: AppTextStyle.bodyNormalRegular.copyWith(color: AppColors.background),
+        style: AppTextStyle.bodyNormalRegular
+            .copyWith(color: AppColors.background),
       ),
       messageText: const SizedBox(),
       padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
@@ -240,7 +241,8 @@ class Util {
                     },
                     child: Text(
                       AppTexts.login,
-                      style: AppTextStyle.headingsH4.copyWith(color: AppColors.secondary),
+                      style: AppTextStyle.headingsH4
+                          .copyWith(color: AppColors.secondary),
                     ),
                   )
                 ],
@@ -472,7 +474,8 @@ class Util {
   static void verificationDialog({String? title}) {
     Get.dialog(
         AlertDialog(
-          contentPadding: EdgeInsets.symmetric(horizontal: 14.sp, vertical: 14.sp),
+          contentPadding:
+              EdgeInsets.symmetric(horizontal: 14.sp, vertical: 14.sp),
           backgroundColor: AppColors.generalPrimary.withOpacity(0.05),
           alignment: Alignment.center,
           shape: RoundedRectangleBorder(
@@ -502,7 +505,8 @@ class Util {
                     ),
                     Text(
                       title ?? AppTexts.verifying,
-                      style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 12.sp),
+                      style: AppTextStyle.bodySmallRegular
+                          .copyWith(fontSize: 12.sp),
                     ),
                   ],
                 ),
@@ -534,7 +538,7 @@ class Util {
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
+                  Text(
                     AppTexts.addAdmin,
                     style: AppTextStyle.headingsH5,
                   ),
@@ -706,13 +710,16 @@ class Util {
                         ),
                         title: Text(
                           "Cory Skinner",
-                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 16.sp),
                         ),
                         trailing: CommonCheckboxButton(
                           onTap: null,
                           svg: AppAssets.check,
                           showBorder: false,
-                          fillColor: index == 0 ? AppColors.primary : Colors.transparent,
+                          fillColor: index == 0
+                              ? AppColors.primary
+                              : Colors.transparent,
                           boxShape: BoxShape.circle,
                           splashRadius: 20,
                           height: 24.h,
@@ -825,7 +832,8 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AppAssets.createCampaign, AppTexts.campaign, onTap: () {}),
+            listTileItemWidget(AppAssets.createCampaign, AppTexts.campaign,
+                onTap: () {}),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,
             )
@@ -863,7 +871,8 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AppAssets.warning, AppTexts.reportComment, onTap: () {
+            listTileItemWidget(AppAssets.warning, AppTexts.reportComment,
+                onTap: () {
               ///TODO of report comment
             }),
             WidgetSpacer(
@@ -881,7 +890,8 @@ class Util {
     );
   }
 
-  static Widget listTileItemWidget(String iconPath, String title, {Function()? onTap}) {
+  static Widget listTileItemWidget(String iconPath, String title,
+      {Function()? onTap}) {
     return ListTile(
       onTap: onTap,
       dense: true,
@@ -1068,7 +1078,7 @@ class Util {
                         WidgetSpacer(
                           height: 5.h,
                         ),
-                      if (index != 2 - 1) CommonDivider(),
+                      if (index != 2 - 1) const CommonDivider(),
                       if (index != 2 - 1)
                         WidgetSpacer(
                           height: 10.h,
@@ -1185,8 +1195,8 @@ class Util {
                       outerLabelText: '',
                       showLabel: false,
                       hintText: "Issue title",
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         ///TODO of email on saved
                       },
@@ -1203,8 +1213,8 @@ class Util {
                       hintText: AppTexts.writeYourPositionOnThisIssue,
                       maxLines: 5,
                       minLines: 5,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         ///TODO of email on saved
                       },
@@ -1223,8 +1233,8 @@ class Util {
                         onTap: () {
                           Get.back();
                         },
-                        textStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                        textStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.primary),
                       ),
                       WidgetSpacer(
                         width: 8.w,
@@ -1232,13 +1242,16 @@ class Util {
                       TextButtonWidget(
                         label: AppTexts.add,
                         onTap: () {
-                          Get.find<PoliticianController>().issueAdd.value = true;
+                          Get.find<PoliticianController>().issueAdd.value =
+                              true;
                           Get.find<PoliticianController>().update();
-                          log(Get.find<PoliticianController>().issueAdd.toString());
+                          log(Get.find<PoliticianController>()
+                              .issueAdd
+                              .toString());
                           Get.back();
                         },
-                        textStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                        textStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.primary),
                       ),
                     ],
                   )
@@ -1282,8 +1295,8 @@ class Util {
                       hintText: AppTexts.writeYourPositionOnThisIssue,
                       maxLines: 5,
                       minLines: 5,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         ///TODO of email on saved
                       },
@@ -1302,8 +1315,8 @@ class Util {
                         onTap: () {
                           Get.back();
                         },
-                        textStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                        textStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.primary),
                       ),
                       WidgetSpacer(
                         width: 8.w,
@@ -1313,8 +1326,8 @@ class Util {
                         onTap: () {
                           Get.back();
                         },
-                        textStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                        textStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.primary),
                       ),
                     ],
                   )
