@@ -534,7 +534,7 @@ class Util {
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
+                  Text(
                     AppTexts.addAdmin,
                     style: AppTextStyle.headingsH5,
                   ),
@@ -548,8 +548,8 @@ class Util {
                     contentPadding: EdgeInsets.symmetric(horizontal: 0.h),
                     hintText: Text(
                       "Name or email",
-                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: adminData.allAdminData.map((adminData user) {
                       return DropdownMenuItem(
@@ -563,8 +563,7 @@ class Util {
                               Row(
                                 children: [
                                   ClipRRect(
-                                    borderRadius:
-                                        BorderRadius.circular(kBorderRadius100),
+                                    borderRadius: BorderRadius.circular(kBorderRadius100),
                                     child: CustomCachedNetworkImage(
                                       imgUrl: "",
                                       height: 40.h,
@@ -596,8 +595,7 @@ class Util {
                           Row(
                             children: [
                               ClipRRect(
-                                borderRadius:
-                                    BorderRadius.circular(kBorderRadius100),
+                                borderRadius: BorderRadius.circular(kBorderRadius100),
                                 child: CustomCachedNetworkImage(
                                   imgUrl: "",
                                   height: 40.h,
@@ -613,10 +611,7 @@ class Util {
                                 width: 16.w,
                               ),
                               Text(
-                                Get.find<PoliticianController>()
-                                        .addAdmin
-                                        .value
-                                        .name ??
+                                Get.find<PoliticianController>().addAdmin.value.name ??
                                     "",
                                 style: AppTextStyle.bodyNormalRegular,
                               ),
@@ -627,8 +622,7 @@ class Util {
                       ),
                     ),
                     onChanged: (dynamic value) {
-                      Get.find<PoliticianController>().isAdminSelect.value =
-                          true;
+                      Get.find<PoliticianController>().isAdminSelect.value = true;
                       Get.find<PoliticianController>().selectAddmin(value);
                       Get.find<PoliticianController>().update();
                     },
@@ -643,8 +637,8 @@ class Util {
                       onTap: () {
                         Get.back();
                       },
-                      textStyle: AppTextStyle.bodySmallBold
-                          .copyWith(color: AppColors.primary),
+                      textStyle:
+                          AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
                     ),
                   )
                 ],
@@ -732,8 +726,7 @@ class Util {
   }
 
   ///feed post reaction bottom sheet
-  static feedPostActionButtonSheet(BuildContext context,
-      {bool? fromProfile = false}) {
+  static feedPostActionButtonSheet(BuildContext context, {bool? fromProfile = false}) {
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -757,8 +750,7 @@ class Util {
             if (fromProfile == true)
               Column(
                 children: [
-                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy,
-                      onTap: () {
+                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy, onTap: () {
                     Get.back();
                     editPostPrivacyBottomSheet(context);
                   }),
@@ -1124,8 +1116,7 @@ class Util {
                         label: AppTexts.remove,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value =
-                              false;
+                          Get.find<PoliticianController>().isAdminSelect.value = false;
                           Get.find<PoliticianController>().update();
                         },
                         textStyle: AppTextStyle.bodySmallBold
@@ -1138,12 +1129,11 @@ class Util {
                         label: AppTexts.keepIt,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value =
-                              false;
+                          Get.find<PoliticianController>().isAdminSelect.value = false;
                           Get.find<PoliticianController>().update();
                         },
-                        textStyle: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.primary),
+                        textStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
                       ),
                     ],
                   )
@@ -1364,8 +1354,7 @@ class Util {
                         label: AppTexts.cancel,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value =
-                              false;
+                          Get.find<PoliticianController>().isAdminSelect.value = false;
                           Get.find<PoliticianController>().update();
                         },
                         textStyle: AppTextStyle.bodySmallBold
@@ -1378,12 +1367,11 @@ class Util {
                         label: AppTexts.transferOwner,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value =
-                              false;
+                          Get.find<PoliticianController>().isAdminSelect.value = false;
                           Get.find<PoliticianController>().update();
                         },
-                        textStyle: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.primary),
+                        textStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
                       ),
                     ],
                   )
