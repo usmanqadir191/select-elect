@@ -46,26 +46,22 @@ class AddPolitician extends StatelessWidget {
                     ),
                     child: MainButton(
                         onTap: () {
-                          if (politiciansController
-                                      .checkForAddPoliticianButtonState() ==
+                          if (politiciansController.checkForAddPoliticianButtonState() ==
                                   AppTexts.next ||
-                              politiciansController
-                                      .checkForAddPoliticianButtonState() ==
+                              politiciansController.checkForAddPoliticianButtonState() ==
                                   AppTexts.skip) {
-                            politiciansController.updateStep(
-                                politiciansController.currentStep.value + 1);
+                            politiciansController
+                                .updateStep(politiciansController.currentStep.value + 1);
                           } else {
                             Get.toNamed(routeAddPoliticianRequestSubmitted);
                           }
                         },
-                        padding: EdgeInsets.symmetric(
-                            vertical: 6.h, horizontal: 12.w),
+                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                         textColor: AppColors.white,
                         isActive: true,
-                        titleStyle: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.white),
-                        title: politiciansController
-                                .checkForAddPoliticianButtonState() ??
+                        titleStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                        title: politiciansController.checkForAddPoliticianButtonState() ??
                             AppTexts.next),
                   ),
                 )
@@ -86,7 +82,7 @@ class AddPolitician extends StatelessWidget {
                       showAppBar: false,
                     ))
                   else if (politiciansController.currentStep.value == 2)
-                    const Expanded(
+                    Expanded(
                         child: PoliticianOfficialInfo(
                       showAppBar: false,
                     ))

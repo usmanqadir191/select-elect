@@ -32,11 +32,7 @@ class UserProfile extends StatelessWidget {
           backgroundColor: AppColors.background,
           appBar: customAppBar(
             showBackButton: true,
-            title: profileViewCon.isProfileScroll.isTrue
-                ? "Cory Skinner"
-                : profileViewCon.isPublicView.value == true
-                    ? ""
-                    : AppTexts.myProfile,
+            title: AppTexts.myProfile,
             centerTitle: false,
             scrollUnderElevation: 0.0,
             actions: [
@@ -116,8 +112,7 @@ class UserProfile extends StatelessWidget {
                     ),
                 ];
               },
-              body: GetBuilder<MediaPreviewController>(
-                  builder: (mediaPreviewCon) {
+              body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
                 if (profileViewCon.isProfileLocked.value == false) {
                   return Container(
                     color: AppColors.background,
@@ -144,8 +139,7 @@ class UserProfile extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Container(
-                      decoration:
-                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
                         CustomBoxShadow.boxShadow(
                             color: AppColors.primary700.withOpacity(
                               0.32,
@@ -192,8 +186,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

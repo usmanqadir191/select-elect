@@ -14,7 +14,7 @@ class PoliticiansListing extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: 16.w,
+        horizontal: 4.w,
       ),
       child: Column(
         children: [
@@ -24,6 +24,7 @@ class PoliticiansListing extends StatelessWidget {
           Expanded(
             child: ListView.builder(
                 itemCount: 3,
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
                 itemBuilder: (context, index) {
                   return PoliticiansListingItem(
                     title: "Joseph R. Biden",

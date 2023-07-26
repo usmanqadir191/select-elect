@@ -20,12 +20,13 @@ class OwnerShipItem extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SvgPicture.asset(
               svg,
               color: AppColors.generalPrimary,
-              height: 24.h,
-              width: 24.h,
+              height: 22.h,
+              width: 22.h,
             ),
             WidgetSpacer(
               width: 16.w,

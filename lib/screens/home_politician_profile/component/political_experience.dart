@@ -39,8 +39,8 @@ class PoliticalExperienceAccordion extends StatelessWidget {
                 children: [
                   Text(
                     "DEMOCRATS",
-                    style: AppTextStyle.captionBold.copyWith(
-                        color: AppColors.generalSecondary, fontSize: 12.sp),
+                    style: AppTextStyle.captionBold
+                        .copyWith(color: AppColors.generalSecondary, fontSize: 12.sp),
                   ),
                   WidgetSpacer(
                     height: 4.h,
@@ -55,33 +55,36 @@ class PoliticalExperienceAccordion extends StatelessWidget {
                   ),
                   Text(
                     "Alabama · General Elections 2024",
-                    style: AppTextStyle.captionRegular.copyWith(
-                        fontSize: 12.sp, color: AppColors.generalSecondary),
-                  )
+                    style: AppTextStyle.captionRegular
+                        .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
+                  ),
                 ],
               ),
               if (badge != null) badge!
             ],
           ),
           if (showActions == true)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                TextButtonWidget(
-                  onTap: removeOnTap,
-                  label: AppTexts.remove,
-                  color: AppColors.statesError500,
-                ),
-                WidgetSpacer(
-                  width: 16.w,
-                ),
-                TextButtonWidget(
-                  onTap: editOnTap,
-                  label: AppTexts.edit,
-                  color: AppColors.primary,
-                )
-              ],
+            Container(
+              margin: EdgeInsets.only(top: 16.h),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  TextButtonWidget(
+                    onTap: removeOnTap,
+                    label: AppTexts.remove,
+                    color: AppColors.statesError500,
+                  ),
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
+                  TextButtonWidget(
+                    onTap: editOnTap,
+                    label: AppTexts.edit,
+                    color: AppColors.primary,
+                  )
+                ],
+              ),
             )
         ],
       ),

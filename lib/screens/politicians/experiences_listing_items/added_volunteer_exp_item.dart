@@ -35,24 +35,23 @@ class AddedVolunteerExperienceItem extends StatelessWidget {
                   children: [
                     Text(
                       "DEMOCRATS",
-                      style: AppTextStyle.captionBold.copyWith(
-                          fontSize: 12.sp, color: AppColors.generalSecondary),
+                      style: AppTextStyle.captionBold
+                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                     ),
                     WidgetSpacer(
                       height: 2.h,
                     ),
                     Text(
                       "Lawyer",
-                      style: AppTextStyle.bodyNormalMedium
-                          .copyWith(fontSize: 16.sp),
+                      style: AppTextStyle.bodyNormalMedium.copyWith(fontSize: 16.sp),
                     ),
                     WidgetSpacer(
                       height: 2.h,
                     ),
                     Text(
                       "Alabama · 2018 – 2020",
-                      style: AppTextStyle.captionRegular.copyWith(
-                          fontSize: 12.sp, color: AppColors.generalSecondary),
+                      style: AppTextStyle.captionRegular
+                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                     ),
                   ],
                 ),
@@ -60,24 +59,27 @@ class AddedVolunteerExperienceItem extends StatelessWidget {
             ],
           ),
           if (showActions == true)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                TextButtonWidget(
-                  onTap: removeOnTap,
-                  label: AppTexts.remove,
-                  color: AppColors.statesError500,
-                ),
-                WidgetSpacer(
-                  width: 16.w,
-                ),
-                TextButtonWidget(
-                  onTap: editOnTap,
-                  label: AppTexts.edit,
-                  color: AppColors.primary,
-                )
-              ],
+            Container(
+              margin: EdgeInsets.only(top: 16.h),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  TextButtonWidget(
+                    onTap: removeOnTap,
+                    label: AppTexts.remove,
+                    color: AppColors.statesError500,
+                  ),
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
+                  TextButtonWidget(
+                    onTap: editOnTap,
+                    label: AppTexts.edit,
+                    color: AppColors.primary,
+                  )
+                ],
+              ),
             )
         ],
       ),

@@ -1,6 +1,11 @@
 // ignore_for_file: use_build_context_synchronously
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:share_plus/share_plus.dart';
@@ -82,6 +87,29 @@ String formatTheDuration(Duration duration) {
     return '$hh:$mm:$ss';
   }
 }
+
+final calenderThemeData = ThemeData().copyWith(
+  textTheme: const TextTheme(
+    bodyMedium: TextStyle(
+      color: AppColors.primary,
+      fontFamily: kRoboto,
+    ),
+  ),
+  scaffoldBackgroundColor: AppColors.white,
+  appBarTheme: ThemeData().appBarTheme.copyWith(
+        backgroundColor: AppColors.primary,
+        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
+        toolbarHeight: Platform.isIOS ? 70.h : 55.h,
+        toolbarTextStyle: const TextStyle(
+          color: AppColors.primary,
+          fontFamily: kRoboto,
+        ),
+      ),
+  colorScheme: const ColorScheme.light(
+    onPrimary: AppColors.white,
+    primary: AppColors.primary,
+  ),
+);
 
 const List<Tab> tabs = [
   Tab(
@@ -180,7 +208,7 @@ const List<Tab> searchTabs = [
     child: Text(AppTexts.posts),
   ),
   Tab(
-    child: Text(AppTexts.candidates),
+    child: Text(AppTexts.politicians),
   ),
   Tab(
     child: Text(AppTexts.people),

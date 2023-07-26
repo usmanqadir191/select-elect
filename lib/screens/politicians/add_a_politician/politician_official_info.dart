@@ -18,7 +18,7 @@ import 'package:select_elect/utils/extra_function.dart';
 class PoliticianOfficialInfo extends StatelessWidget {
   final bool? showAppBar;
 
-  const PoliticianOfficialInfo({super.key, this.showAppBar = true});
+  PoliticianOfficialInfo({super.key, this.showAppBar = true});
 
   @override
   Widget build(BuildContext context) {
@@ -45,8 +45,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.officialInformation,
-                      style: AppTextStyle.headingsH5
-                          .copyWith(fontSize: 24.sp, height: 1.6),
+                      style:
+                          AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
                     ),
                   ],
                 ),
@@ -99,8 +99,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   outerLabelText: AppTexts.dateOfBirth,
                   capitalization: TextCapitalization.none,
                   isRequired: true,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     ///TODO of politician date of birth on saved
                   },
@@ -110,6 +109,9 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   validator: (value) {
                     ///TODO of politician date of birth validator
                     return null;
+                  },
+                  suffixOnTap: () {
+                    politiciansController.openCalender(context);
                   },
                   filled: false,
                   suffixSvg: AppAssets.calender,
@@ -123,8 +125,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                 ),
                 IntlPhoneField(
                   disableLengthCheck: true,
-                  pickerDialogStyle:
-                      PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+                  pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                   keyboardType: TextInputType.number,
                   inputFormatters: phoneInputFormatters(),
                   decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
@@ -145,8 +146,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   outerLabelText: AppTexts.streetAddress,
                   isRequired: false,
                   capitalization: TextCapitalization.none,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     ///TODO fo politician suffix name on saved
                   },
@@ -172,8 +172,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                     radioButtonValue: AppTexts.male,
                     isImageRequired: false,
                     onPressed: () {
-                      politiciansController
-                          .updateGenderSelection(AppTexts.male);
+                      politiciansController.updateGenderSelection(AppTexts.male);
                     }),
                 WidgetSpacer(
                   height: 8.h,
@@ -183,8 +182,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                     radioButtonValue: AppTexts.female,
                     isImageRequired: false,
                     onPressed: () {
-                      politiciansController
-                          .updateGenderSelection(AppTexts.female);
+                      politiciansController.updateGenderSelection(AppTexts.female);
                     }),
                 WidgetSpacer(
                   height: 8.h,
@@ -194,8 +192,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                     radioButtonValue: AppTexts.other,
                     isImageRequired: false,
                     onPressed: () {
-                      politiciansController
-                          .updateGenderSelection(AppTexts.other);
+                      politiciansController.updateGenderSelection(AppTexts.other);
                     }),
                 WidgetSpacer(
                   height: 16.h,
@@ -204,8 +201,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   outerLabelText: AppTexts.officialSite,
                   isRequired: false,
                   capitalization: TextCapitalization.none,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     ///TODO fo politician suffix name on saved
                   },
@@ -225,8 +221,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   outerLabelText: AppTexts.facebookLink,
                   isRequired: false,
                   capitalization: TextCapitalization.none,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     ///TODO fo politician suffix name on saved
                   },
@@ -247,8 +242,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   outerLabelText: AppTexts.twitterLink,
                   isRequired: false,
                   capitalization: TextCapitalization.none,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     ///TODO fo politician suffix name on saved
                   },
@@ -269,8 +263,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   outerLabelText: AppTexts.linkedInLink,
                   isRequired: false,
                   capitalization: TextCapitalization.none,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     ///TODO fo politician suffix name on saved
                   },
@@ -291,8 +284,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   outerLabelText: AppTexts.youTubeLink,
                   isRequired: false,
                   capitalization: TextCapitalization.none,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     ///TODO fo politician suffix name on saved
                   },
