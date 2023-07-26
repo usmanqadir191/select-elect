@@ -48,17 +48,19 @@ class ProfessionalExperienceAccordion extends StatelessWidget {
                     ),
                     Text(
                       "Alabama · 2018 – 2020",
-                      style: AppTextStyle.captionRegular.copyWith(
-                          fontSize: 12.sp, color: AppColors.generalSecondary),
+                      style: AppTextStyle.captionRegular
+                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                     ),
                     if (details != null)
                       Text(
                         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus rhoncus fringilla elit, ut lobortis mauris luctus eget. Fusce id scelerisque orci, eget fermentum felis",
-                        style: AppTextStyle.bodySmallRegular
-                            .copyWith(fontSize: 14.sp),
+                        style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
+                    WidgetSpacer(
+                      height: 16.h,
+                    )
                   ],
                 ),
               ),

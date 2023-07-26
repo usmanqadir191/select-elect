@@ -114,8 +114,7 @@ class UserProfile extends StatelessWidget {
                     ),
                 ];
               },
-              body: GetBuilder<MediaPreviewController>(
-                  builder: (mediaPreviewCon) {
+              body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
                 if (profileViewCon.isProfileLocked.value == false) {
                   return Container(
                     color: AppColors.background,

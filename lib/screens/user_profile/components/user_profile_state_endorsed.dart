@@ -27,7 +27,7 @@ class UserProfileStateEndorsed extends StatelessWidget {
                   style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                 ),
                 WidgetSpacer(
-                  height: 12.h,
+                  height: 8.h,
                 ),
                 ListView.builder(
                   itemCount: 7,
@@ -35,7 +35,7 @@ class UserProfileStateEndorsed extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     return Container(
-                        margin: EdgeInsets.symmetric(vertical: 12.h),
+                        margin: EdgeInsets.symmetric(vertical: 8.h),
                         child: const EndorsementTile());
                   },
                 ),

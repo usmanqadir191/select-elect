@@ -36,16 +36,15 @@ class EducationAchievement extends StatelessWidget {
                   children: [
                     Text(
                       "Lawyer – New York University",
-                      style: AppTextStyle.bodyNormalMedium
-                          .copyWith(fontSize: 16.sp),
+                      style: AppTextStyle.bodyNormalMedium.copyWith(fontSize: 16.sp),
                     ),
                     WidgetSpacer(
                       height: 4.h,
                     ),
                     Text(
                       "New York · 2018 – Present",
-                      style: AppTextStyle.captionRegular.copyWith(
-                          fontSize: 12.sp, color: AppColors.generalSecondary),
+                      style: AppTextStyle.captionRegular
+                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -55,24 +54,27 @@ class EducationAchievement extends StatelessWidget {
             ],
           ),
           if (showActions == true)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                TextButtonWidget(
-                  onTap: removeOnTap,
-                  label: AppTexts.remove,
-                  color: AppColors.statesError500,
-                ),
-                WidgetSpacer(
-                  width: 16.w,
-                ),
-                TextButtonWidget(
-                  onTap: editOnTap,
-                  label: AppTexts.edit,
-                  color: AppColors.primary,
-                )
-              ],
+            Container(
+              margin: EdgeInsets.only(top: 16.h),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  TextButtonWidget(
+                    onTap: removeOnTap,
+                    label: AppTexts.remove,
+                    color: AppColors.statesError500,
+                  ),
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
+                  TextButtonWidget(
+                    onTap: editOnTap,
+                    label: AppTexts.edit,
+                    color: AppColors.primary,
+                  )
+                ],
+              ),
             )
         ],
       ),
