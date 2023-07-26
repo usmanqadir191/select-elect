@@ -538,7 +538,7 @@ class Util {
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
+                  Text(
                     AppTexts.addAdmin,
                     style: AppTextStyle.headingsH5,
                   ),
@@ -631,7 +631,8 @@ class Util {
                       ),
                     ),
                     onChanged: (dynamic value) {
-                      Get.find<PoliticianController>().isAdminSelect.value = true;
+                      Get.find<PoliticianController>().isAdminSelect.value =
+                          true;
                       Get.find<PoliticianController>().selectAddmin(value);
                       Get.find<PoliticianController>().update();
                     },
@@ -646,8 +647,8 @@ class Util {
                       onTap: () {
                         Get.back();
                       },
-                      textStyle:
-                          AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                      textStyle: AppTextStyle.bodySmallBold
+                          .copyWith(color: AppColors.primary),
                     ),
                   )
                 ],
@@ -709,13 +710,16 @@ class Util {
                         ),
                         title: Text(
                           "Cory Skinner",
-                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 16.sp),
                         ),
                         trailing: CommonCheckboxButton(
                           onTap: null,
                           svg: AppAssets.check,
                           showBorder: false,
-                          fillColor: index == 0 ? AppColors.primary : Colors.transparent,
+                          fillColor: index == 0
+                              ? AppColors.primary
+                              : Colors.transparent,
                           boxShape: BoxShape.circle,
                           splashRadius: 20,
                           height: 24.h,
@@ -1139,8 +1143,8 @@ class Util {
                   Get.find<PoliticianController>().isAdminSelect.value = false;
                   Get.find<PoliticianController>().update();
                 },
-                textStyle:
-                    AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
+                textStyle: AppTextStyle.bodySmallBold
+                    .copyWith(color: AppColors.statesError500),
               ),
               WidgetSpacer(
                 width: 8.w,
@@ -1152,7 +1156,8 @@ class Util {
                   Get.find<PoliticianController>().isAdminSelect.value = false;
                   Get.find<PoliticianController>().update();
                 },
-                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                textStyle: AppTextStyle.bodySmallBold
+                    .copyWith(color: AppColors.primary),
               ),
             ],
           )
@@ -1235,7 +1240,8 @@ class Util {
                 onTap: () {
                   Get.back();
                 },
-                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                textStyle: AppTextStyle.bodySmallBold
+                    .copyWith(color: AppColors.primary),
               ),
               WidgetSpacer(
                 width: 8.w,
@@ -1248,7 +1254,8 @@ class Util {
                   log(Get.find<PoliticianController>().issueAdd.toString());
                   Get.back();
                 },
-                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                textStyle: AppTextStyle.bodySmallBold
+                    .copyWith(color: AppColors.primary),
               ),
             ],
           )
@@ -1311,8 +1318,8 @@ class Util {
                         onTap: () {
                           Get.back();
                         },
-                        textStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                        textStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.primary),
                       ),
                       WidgetSpacer(
                         width: 8.w,
@@ -1322,8 +1329,8 @@ class Util {
                         onTap: () {
                           Get.back();
                         },
-                        textStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                        textStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.primary),
                       ),
                     ],
                   )
@@ -1373,7 +1380,8 @@ class Util {
                         label: AppTexts.cancel,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value = false;
+                          Get.find<PoliticianController>().isAdminSelect.value =
+                              false;
                           Get.find<PoliticianController>().update();
                         },
                         textStyle: AppTextStyle.bodySmallBold
@@ -1386,11 +1394,12 @@ class Util {
                         label: AppTexts.transferOwner,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value = false;
+                          Get.find<PoliticianController>().isAdminSelect.value =
+                              false;
                           Get.find<PoliticianController>().update();
                         },
-                        textStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+                        textStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.primary),
                       ),
                     ],
                   )
