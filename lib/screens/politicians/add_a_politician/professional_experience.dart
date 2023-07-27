@@ -51,9 +51,10 @@ class ProfessionalExperienceScreen extends StatelessWidget {
                 WidgetSpacer(
                   height: 12.h,
                 ),
-                if (politiciansController
-                            .addPolitician.value.isAddingProfessionalExp !=
-                        true &&
+                if (politiciansController.addPolitician.value.isAddingProfessionalExp != true &&
+                    politiciansController
+                            .addPolitician.value.professionalExperiences !=
+                        null &&
                     politiciansController.addPolitician.value
                             .professionalExperiences?.isEmpty !=
                         true)

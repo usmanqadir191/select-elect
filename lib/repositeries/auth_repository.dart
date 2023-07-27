@@ -5,10 +5,11 @@ import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/auth_controller.dart';
+import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/utils/util.dart';
 
-class AuthenticationRepository {
+class AuthenticationRepository extends ApiHelper {
   static final GoogleSignIn _googleSignIn = GoogleSignIn();
   static final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
 
@@ -63,19 +64,25 @@ class AuthenticationRepository {
             print(phoneAuthCredential);
           }
           User? user = FirebaseAuth.instance.currentUser;
-          print(user?.getIdToken());
+          if (kDebugMode) {
+            print(user?.getIdToken());
+          }
           Util.showToast(AppTexts.phoneVerified);
           AuthenticationController().update();
         },
         verificationFailed: (FirebaseAuthException error) {
           log("in verification failed");
-          print(error.message);
+          if (kDebugMode) {
+            print(error.message);
+          }
           Util.showToast(error.message ?? AppTexts.verificationFailed);
         },
         codeAutoRetrievalTimeout: (String verificationId) {
           Util.showToast("Code retrieval timeout");
         });
-    print(receivedId);
+    if (kDebugMode) {
+      print(receivedId);
+    }
     return receivedId;
   }
 
@@ -86,8 +93,64 @@ class AuthenticationRepository {
       verificationId: receivedId,
       smsCode: otp,
     );
-    print("--------Auth Credentials-----------");
-    print(credential.asMap());
+    if (kDebugMode) {
+      print("--------Auth Credentials-----------");
+      print(credential.asMap());
+    }
     return credential;
+  }
+
+  ///Register with email function
+  ///
+  Future<dynamic> registerWithEmailRepo(
+      String phone, String name, String email, password) async {
+    dynamic resultData = await super.post("register",
+        super.getApiUrls()[kRegister]!, super.defaultHeader, <String, dynamic>{
+      "first_name": name,
+      "last_name": phone,
+      "email": email,
+      "password": password,
+    });
+    log(resultData.toString());
+    return resultData;
+  }
+
+  ///Login with email function
+  ///
+  Future<dynamic> loginWithEmailRepo(
+      String phone, String name, String email, password) async {
+    dynamic resultData = await super.post("login",
+        super.getApiUrls()[kRegister]!, super.defaultHeader, <String, dynamic>{
+      "email": name,
+      "password": password,
+    });
+    log(resultData.toString());
+    return resultData;
+  }
+
+  ///Login with google function
+  ///
+  Future<dynamic> loginWithGoogleRepo(
+      String phone, String name, String email, password) async {
+    dynamic resultData = await super.post("login",
+        super.getApiUrls()[kRegister]!, super.defaultHeader, <String, dynamic>{
+      "email": name,
+      "password": password,
+    });
+    log(resultData.toString());
+    return resultData;
+  }
+
+  ///Login with apple function
+  ///
+  Future<dynamic> loginWithAppleRepo(
+      String phone, String name, String email, password) async {
+    dynamic resultData = await super.post("login",
+        super.getApiUrls()[kRegister]!, super.defaultHeader, <String, dynamic>{
+      "email": name,
+      "password": password,
+    });
+    log(resultData.toString());
+    return resultData;
   }
 }

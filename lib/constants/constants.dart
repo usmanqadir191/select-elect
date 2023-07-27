@@ -1,6 +1,8 @@
 // Radius
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+const baseUrl = "";
+
 const kManRope = "manrope";
 const kRoboto = "roboto";
 const assetsImage = "assets/images/";

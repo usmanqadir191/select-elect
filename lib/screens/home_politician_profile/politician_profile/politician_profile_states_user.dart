@@ -6,10 +6,19 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_endorsement.dart';
+import 'package:select_elect/utils/extra_function.dart';
+import 'profile_state/profile_state_followers.dart';
+import 'profile_state/profile_state_likes.dart';
+import 'profile_state/profile_state_volunteer.dart';
 
 class PoliticianProfileStatesUser extends StatelessWidget {
-  const PoliticianProfileStatesUser({super.key});
+  final String? title;
+  final bool? isPrivateView;
+
+  const PoliticianProfileStatesUser(
+      {super.key, this.isPrivateView = false, this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -18,41 +27,69 @@ class PoliticianProfileStatesUser extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: customAppBar(
             showBackButton: true,
-            titleWidget: RichText(
-              text: TextSpan(
-                text: AppTexts.endorsements,
-                style: AppTextStyle.headingH6,
-                children: <TextSpan>[
-                  TextSpan(
-                      text: ' (10)',
-                      style: AppTextStyle.bodySmallRegular
-                          .copyWith(color: AppColors.generalSecondary)),
-                ],
-              ),
-            ),
+            title: title,
+            titleWidget: title == null
+                ? RichText(
+                    text: TextSpan(
+                      text: AppTexts.endorsements,
+                      style: AppTextStyle.headingH6,
+                      children: <TextSpan>[
+                        TextSpan(
+                            text: ' (10)',
+                            style: AppTextStyle.bodySmallRegular
+                                .copyWith(color: AppColors.generalSecondary)),
+                      ],
+                    ),
+                  )
+                : null,
             centerTitle: false),
-        body: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: const Column(
-            children: [
-              ProfileStateEndorsement(),
-              // commonTabBar(homePoliticianStatsTab,
-              //     controller: homeController.tabController,
-              //     isScrollable: true,
-              //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
-              // Expanded(
-              //   child: TabBarView(
-              //     controller: homeController.tabController,
-              //     children: const [
-              //       ProfileStateFollowers(),
-              //       ProfileStateEndorsement(),
-              //       ProfileStateLikes(),
-              //       ProfileStateVolunteer(),
-              //     ],
-              //   ),
-              // ),
-            ],
-          ),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            if (!isPrivateView!)
+              Expanded(
+                  child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: const ProfileStateEndorsement(
+                  isPrivateView: false,
+                ),
+              ))
+            else
+              Expanded(
+                child: Column(
+                  children: [
+                    commonTabBar(homePoliticianStatsTab,
+                        controller: homeController.tabController,
+                        isScrollable: true,
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 16.w, vertical: 8.h)),
+                    Expanded(
+                      child: TabBarView(
+                        controller: homeController.tabController,
+                        children: [
+                          const ProfileStateFollowers(),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            child: const ProfileStateEndorsement(
+                              isPrivateView: true,
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            child: const ProfileStateEndorsement(
+                              isPrivateView: true,
+                              title: AppTexts.endorsed,
+                            ),
+                          ),
+                          const ProfileStateLikes(),
+                          const ProfileStateVolunteer(),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              )
+          ],
         ),
       );
     });

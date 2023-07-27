@@ -29,7 +29,7 @@ class PoliticiansListing extends StatelessWidget {
                   return PoliticiansListingItem(
                     title: "Joseph R. Biden",
                     onPressed: () {
-                      Get.toNamed(routeHomePoliticianProfile);
+                      Get.toNamed(routeHomePoliticianProfile, arguments: true);
                     },
                     subTitle: index == 0 ? "Pending Approval" : null,
                     isVerified: index == 1 ? true : false,

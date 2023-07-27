@@ -8,7 +8,7 @@ class PoliticalExperienceModel {
 
   PoliticalExperienceModel(
       {this.electionYear,
-      this.wasElected,
+      this.wasElected = false,
       this.state,
       this.partyAffiliation,
       this.position,

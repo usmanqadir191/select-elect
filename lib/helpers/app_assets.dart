@@ -118,4 +118,7 @@ class AppAssets {
   static const linkedIcon = "${assetsIcon}linkedin_icon.svg";
   static const twitterIcon = "${assetsIcon}twitter_icon.svg";
   static const youtubeIcon = "${assetsIcon}youtube_icon.jpg";
+
+  ///politician profile
+  static const editPencilWhite = "${assetsIcon}editWhite.svg";
 }

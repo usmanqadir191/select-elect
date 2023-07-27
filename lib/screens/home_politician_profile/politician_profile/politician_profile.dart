@@ -1,3 +1,5 @@
+import 'package:clipboard/clipboard.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -6,6 +8,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
@@ -20,7 +23,9 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class PoliticianProfile extends StatelessWidget {
-  const PoliticianProfile({super.key});
+  final bool? isPrivateView;
+
+  const PoliticianProfile({super.key, this.isPrivateView = false});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +55,28 @@ class PoliticianProfile extends StatelessWidget {
             WidgetSpacer(
               width: 4.w,
             ),
-            const CommonPopUpMenuButton(),
+            CommonPopUpMenuButton(
+              items: isPrivateView!
+                  ? [
+                      [AppTexts.share, AppAssets.share1],
+                      [AppTexts.copyLink, AppAssets.copyLinkWhite],
+                      [AppTexts.editProfile, AppAssets.editPencilWhite]
+                    ]
+                  : null,
+              onSelected: (value) async {
+                if (value == 0) {
+                  await shareIndent("Joseph R.Biden", "text");
+                } else if (value == 1) {
+                  FlutterClipboard.copy('Joseph R.Biden').then((value) {
+                    Util.showToast("Copied");
+                  });
+                } else if (value == 2) {
+                  if (kDebugMode) {
+                    Get.toNamed(routeEditPoliticianProfile);
+                  }
+                }
+              },
+            ),
             WidgetSpacer(
               width: 8.w,
             ),
@@ -76,26 +102,30 @@ class PoliticianProfile extends StatelessWidget {
                 ),
                 SliverToBoxAdapter(
                   child: PoliticianStats(
-                      partyName: "DEMOCRATS",
-                      politicianName: "Joseph R. Biden",
-                      position: "President of the United States",
-                      positionDate: "(Jan 20, 2021 – Present)",
-                      followers: "235k",
-                      endorsements: "56",
-                      likes: "1.5M",
-                      volunteers: "1.2k",
-                      followOnTap: () {
-                        Util().createAccountToContinue();
-                      },
-                      endorseOnTap: () {
-                        Get.toNamed(routeEndorse);
-                      },
-                      likeOnTap: () {},
-                      becomeVolunteerOnTap: () {
-                        //  Util().volunteeringDialog();
-                        // Get.toNamed(routeBecomeVolunteer);
-                        Get.toNamed(routeEditPoliticianProfile);
-                      }),
+                    partyName: "DEMOCRATS",
+                    politicianName: "Joseph R. Biden",
+                    position: "President of the United States",
+                    positionDate: "(Jan 20, 2021 – Present)",
+                    followers: "235k",
+                    endorsements: "56",
+                    likes: "1.5M",
+                    volunteers: "1.2k",
+                    isPrivateView: isPrivateView,
+                    followOnTap: () {
+                      Util().createAccountToContinue();
+                    },
+                    endorseOnTap: () {
+                      Get.toNamed(routeEndorse);
+                    },
+                    likeOnTap: () {},
+                    becomeVolunteerOnTap: () {
+                      // Util().volunteeringDialog();
+                      Get.toNamed(routeBecomeVolunteer);
+                    },
+                    editProfileOnTap: () {
+                      Get.toNamed(routeEditPoliticianProfile);
+                    },
+                  ),
                 ),
                 SliverPersistentHeader(
                   pinned: true,

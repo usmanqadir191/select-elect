@@ -98,7 +98,10 @@ final calenderThemeData = ThemeData().copyWith(
   scaffoldBackgroundColor: AppColors.white,
   appBarTheme: ThemeData().appBarTheme.copyWith(
         backgroundColor: AppColors.primary,
-        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
+        iconTheme: ThemeData()
+            .appBarTheme
+            .iconTheme
+            ?.copyWith(color: AppColors.primary),
         toolbarHeight: Platform.isIOS ? 70.h : 55.h,
         toolbarTextStyle: const TextStyle(
           color: AppColors.primary,
@@ -156,6 +159,10 @@ List<Tab> homePoliticianStatsTab = [
   const Tab(
     iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.endorsements),
+  ),
+  const Tab(
+    iconMargin: EdgeInsets.zero,
+    child: Text(AppTexts.endorsed),
   ),
   const Tab(
     iconMargin: EdgeInsets.zero,

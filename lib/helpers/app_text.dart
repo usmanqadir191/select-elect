@@ -302,4 +302,6 @@ class AppTexts {
   static const String phoneVerified = "Phone verified successfully";
   static const String verificationCodeSent =
       "Verification code sent successfully to";
+  static const String internetNotAvailable = "Internet is not available";
+  static const String copyLink = "Copy link";
 }

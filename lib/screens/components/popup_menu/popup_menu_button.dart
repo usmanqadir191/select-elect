@@ -11,8 +11,9 @@ import 'package:select_elect/utils/util.dart';
 
 class CommonPopUpMenuButton extends StatelessWidget {
   final List<dynamic>? items;
+  final Function(int value)? onSelected;
 
-  const CommonPopUpMenuButton({super.key, this.items});
+  const CommonPopUpMenuButton({super.key, this.items, this.onSelected});
 
   @override
   Widget build(BuildContext context) {
@@ -57,18 +58,20 @@ class CommonPopUpMenuButton extends StatelessWidget {
                       )),
                 ];
               },
-        onSelected: (value) async {
-          if (value == 0) {
-            await shareIndent("Joseph R.Biden", "text");
-          } else if (value == 1) {
-            FlutterClipboard.copy('Joseph R.Biden').then((value) {
-              Util.showToast("Copied");
-            });
-          } else if (value == 2) {
-            if (kDebugMode) {
-              print("Logout menu is selected.");
-            }
-          }
-        });
+        onSelected: items != null
+            ? onSelected
+            : (value) async {
+                if (value == 0) {
+                  await shareIndent("Joseph R.Biden", "text");
+                } else if (value == 1) {
+                  FlutterClipboard.copy('Joseph R.Biden').then((value) {
+                    Util.showToast("Copied");
+                  });
+                } else if (value == 2) {
+                  if (kDebugMode) {
+                    print("Logout menu is selected.");
+                  }
+                }
+              });
   }
 }

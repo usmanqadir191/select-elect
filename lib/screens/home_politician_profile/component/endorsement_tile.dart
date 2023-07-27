@@ -25,51 +25,53 @@ class EndorsementTile extends StatelessWidget {
         WidgetSpacer(
           width: 8.w,
         ),
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
-          decoration: BoxDecoration(
-              color: AppColors.generalBGG,
-              borderRadius: BorderRadius.circular(kBorderRadius8)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    "Cory Skinner",
-                    style: AppTextStyle.bodySmallBold.copyWith(
-                      fontSize: 14.sp,
+        Expanded(
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+            decoration: BoxDecoration(
+                color: AppColors.generalBGG,
+                borderRadius: BorderRadius.circular(kBorderRadius8)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      "Cory Skinner",
+                      style: AppTextStyle.bodySmallBold.copyWith(
+                        fontSize: 14.sp,
+                      ),
                     ),
-                  ),
-                  WidgetSpacer(
-                    width: 4.w,
-                  ),
-                  Text(
-                    "·",
-                    style: AppTextStyle.bodySmallBold,
-                  ),
-                  WidgetSpacer(
-                    width: 4.w,
-                  ),
-                  Text(
-                    "23 Jun at 3:05 PM",
+                    WidgetSpacer(
+                      width: 4.w,
+                    ),
+                    Text(
+                      "·",
+                      style: AppTextStyle.bodySmallBold,
+                    ),
+                    WidgetSpacer(
+                      width: 4.w,
+                    ),
+                    Text(
+                      "23 Jun at 3:05 PM",
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                        color: AppColors.generalPrimary,
+                        fontSize: 12.sp,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  width: 294.w,
+                  child: Text(
+                    "Joseph R. Biden is a good politician and he really helped us in many ways",
                     style: AppTextStyle.bodyNormalRegular.copyWith(
-                      color: AppColors.generalPrimary,
-                      fontSize: 12.sp,
+                      fontSize: 16.sp,
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                width: 294.w,
-                child: Text(
-                  "Joseph R. Biden is a good politician and he really helped us in many ways",
-                  style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 16.sp,
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         )
       ],

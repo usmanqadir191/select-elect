@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/custom_switch.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -49,8 +50,30 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                       ))
                   .toList(),
               onChanged: (dynamic value) {
-                ///TODO
+                ///TODO of state change
               },
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  AppTexts.wasElected,
+                  style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+                ),
+                CustomSwitch(
+                    value: politicianController
+                        .politicalExperience.value.wasElected!,
+                    onChanged: (v) {
+                      politicianController
+                          .politicalExperience.value.wasElected = v;
+                      politicianController.update();
+                    })
+              ],
             ),
             WidgetSpacer(
               height: 16.h,
@@ -172,7 +195,10 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                               .addPolitician.value.politicalExperiences ??= [];
                           politicianController
                               .addPolitician.value.politicalExperiences!
-                              .add(PoliticalExperienceModel());
+                              .add(politicianController
+                                  .politicalExperience.value);
+                          politicianController.politicalExperience.value =
+                              PoliticalExperienceModel();
                           politicianController.addPolitician.value
                               .isAddingPoliticalExperience = false;
                           politicianController.update();

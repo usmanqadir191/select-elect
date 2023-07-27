@@ -16,25 +16,28 @@ class AddMoreWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onPressed,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          SvgDisplayComponent(
-            iconPath: AppAssets.add,
-            height: 16.h,
-            width: 16.w,
-            color: AppColors.primary,
-          ),
-          WidgetSpacer(
-            width: 8.w,
-          ),
-          Text(
-            title!,
-            style: AppTextStyle.bodySmallBold
-                .copyWith(fontSize: 14.sp, color: AppColors.primary),
-          )
-        ],
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SvgDisplayComponent(
+              iconPath: AppAssets.add,
+              height: 16.h,
+              width: 16.w,
+              color: AppColors.primary,
+            ),
+            WidgetSpacer(
+              width: 8.w,
+            ),
+            Text(
+              title!,
+              style: AppTextStyle.bodySmallBold
+                  .copyWith(fontSize: 14.sp, color: AppColors.primary),
+            )
+          ],
+        ),
       ),
     );
   }

@@ -92,9 +92,15 @@ class PhoneFieldWidgets {
     return PickerDialogStyle(
       backgroundColor: AppColors.background,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
+      listTilePadding: EdgeInsets.zero,
+      listTileDivider: const Divider(
+        height: 0,
+        thickness: 1,
+        color: AppColors.generalDisabled,
+      ),
       searchFieldInputDecoration: InputDecoration(
           hintText: AppTexts.searchByCountryName,
-          contentPadding: EdgeInsets.only(top: 5.h),
+          contentPadding: EdgeInsets.only(top: 16.h),
           prefixIcon: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.start,
