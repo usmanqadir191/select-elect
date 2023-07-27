@@ -36,8 +36,9 @@ class CustomStepper extends StatelessWidget {
             top: 0,
             bottom: 0,
             left: 0,
-            child: Container(
+            child: AnimatedContainer(
               width: calculateSelectedStepsWidth(),
+              duration: const Duration(milliseconds: 300),
               height: lineHeight ?? 7.h,
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(roundEdgesBorder ?? 0.0),
