@@ -8,7 +8,6 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/custom_switch.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
@@ -87,20 +86,7 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                 ),
               ],
             ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  AppTexts.wasElected,
-                  style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
-                ),
-                CustomSwitch(value: false, onChanged: (v) {})
-              ],
-            ),
+
             WidgetSpacer(
               height: 16.h,
             ),
