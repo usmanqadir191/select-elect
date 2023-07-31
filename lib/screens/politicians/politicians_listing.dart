@@ -27,6 +27,7 @@ class PoliticiansListing extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 itemBuilder: (context, index) {
                   return PoliticiansListingItem(
+                    imagePath: '',
                     title: "Joseph R. Biden",
                     onPressed: () {
                       Get.toNamed(routeHomePoliticianProfile, arguments: true);
@@ -39,10 +40,13 @@ class PoliticiansListing extends StatelessWidget {
 
           ///no politician
           ///found widget
-          // Expanded(
+          // const Expanded(
           //     child: Align(
           //         alignment: Alignment.center,
-          //         child: const NoPoliticianExist())),
+          //         child:  NoPoliticianExist(
+          //           title: AppTexts.noPoliticianFound,
+          //           subTitle:AppTexts.addPolitician ,
+          //         ))),
         ],
       ),
     );

@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/media_preview_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/custom_stepper.dart';
+import 'package:select_elect/screens/party/add_party/add_contact_info.dart';
+import 'package:select_elect/screens/party/add_party/add_party_details.dart';
+
+class AddNewParty extends StatelessWidget {
+  const AddNewParty({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<PartyController>(builder: (partyController) {
+      return Scaffold(
+          backgroundColor: AppColors.background,
+          appBar: customAppBar(
+              onLeadingTap: () {
+                if (partyController.currentStep.value == 1) {
+                  Get.back();
+                } else {
+                  partyController.updateStep(partyController.currentStep.value - 1);
+                }
+              },
+              showBackButton: true,
+              centerTitle: false,
+              actions: [
+                Center(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                    ),
+                    child: MainButton(
+                        onTap: () {
+                          if (partyController.checkForAddPoliticianButtonState() ==
+                                  AppTexts.next ||
+                              partyController.checkForAddPoliticianButtonState() ==
+                                  AppTexts.skip) {
+                            partyController
+                                .updateStep(partyController.currentStep.value + 1);
+                          } else {
+                            // Get.toNamed(routeAddPoliticianRequestSubmitted);
+                          }
+                        },
+                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                        textColor: AppColors.white,
+                        isActive: true,
+                        titleStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                        title: partyController.checkForAddPoliticianButtonState() ??
+                            AppTexts.next),
+                  ),
+                )
+              ]),
+          body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
+            return SafeArea(
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: 10.h,
+                  ),
+                  CustomStepper(
+                      totalSteps: 5, currentStep: partyController.currentStep.value),
+                  if (partyController.currentStep.value == 1)
+                    const Expanded(
+                        child: AddPartyDetailScreen(
+                      showAppBar: false,
+                    ))
+                  else if (partyController.currentStep.value == 2)
+                    const Expanded(
+                        child: AddContactInfoScreen(
+                      showAppBar: false,
+                    ))
+                  else if (partyController.currentStep.value == 3)
+                    Container()
+                  else if (partyController.currentStep.value == 4)
+                    Container()
+                  else if (partyController.currentStep.value == 5)
+                    Container(),
+                ],
+              ),
+            );
+          }));
+    });
+  }
+}

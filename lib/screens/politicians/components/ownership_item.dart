@@ -19,34 +19,37 @@ class OwnerShipItem extends StatelessWidget {
       color: Colors.white,
       child: InkWell(
         onTap: onTap,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              svg,
-              color: AppColors.generalPrimary,
-              height: 22.h,
-              width: 22.h,
-            ),
-            WidgetSpacer(
-              width: 16.w,
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  heading,
-                  style: AppTextStyle.bodySmallRegular,
-                ),
-                if (secLine != null)
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SvgPicture.asset(
+                svg,
+                color: AppColors.generalPrimary,
+                height: 22.h,
+                width: 22.h,
+              ),
+              WidgetSpacer(
+                width: 16.w,
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Text(
-                    secLine!,
-                    style: AppTextStyle.bodySmallRegular
-                        .copyWith(color: AppColors.generalSecondary),
+                    heading,
+                    style: AppTextStyle.bodySmallRegular,
                   ),
-              ],
-            )
-          ],
+                  if (secLine != null)
+                    Text(
+                      secLine!,
+                      style: AppTextStyle.bodySmallRegular
+                          .copyWith(color: AppColors.generalSecondary),
+                    ),
+                ],
+              )
+            ],
+          ),
         ),
       ),
     );

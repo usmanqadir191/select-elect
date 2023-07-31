@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
@@ -28,8 +30,13 @@ class PoliticiansListingItem extends StatelessWidget {
     return ListTile(
         onTap: onPressed,
         contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 3.h),
-        leading: UserAvatar(
-          radius: 20.r,
+        leading: ClipOval(
+          child: CommonCacheNetworkLetter(
+            imgUrl: imagePath!,
+            width: 40.h,
+            height: 40.h,
+            errorImg: "GP",
+          ),
         ),
         title: Row(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -37,8 +44,8 @@ class PoliticiansListingItem extends StatelessWidget {
           children: [
             Text(
               title!,
-              style: AppTextStyle.bodyNormalRegular
-                  .copyWith(fontSize: 16.sp, height: 1.6),
+              style:
+                  AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp, height: 1.6),
             ),
             WidgetSpacer(
               width: 4.w,
@@ -57,8 +64,8 @@ class PoliticiansListingItem extends StatelessWidget {
         subtitle: subTitle != null
             ? Text(
                 "Pending Approval",
-                style: AppTextStyle.bodySmallRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalSecondary),
+                style: AppTextStyle.bodySmallRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
               )
             : null,
         trailing: const SvgDisplayComponent(

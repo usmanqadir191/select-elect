@@ -52,14 +52,18 @@ class DiscoverScreen extends StatelessWidget {
                     AppTexts.candidateYouMightFollow,
                     style: AppTextStyle.headingH6,
                   ),
-                  GestureDetector(
-                    onTap: () {
-                      Get.toNamed(routeDiscoverMore);
-                    },
-                    child: Text(
-                      AppTexts.seeAll,
-                      style: AppTextStyle.bodySmallBold
-                          .copyWith(color: AppColors.secondary500),
+                  Material(
+                    color: Colors.white,
+                    child: InkWell(
+                      onTap: () {
+                        Get.toNamed(routeDiscoverMore,
+                            arguments: {"see": "organization"});
+                      },
+                      child: Text(
+                        AppTexts.seeAll,
+                        style: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.secondary500),
+                      ),
                     ),
                   )
                 ],
@@ -99,10 +103,18 @@ class DiscoverScreen extends StatelessWidget {
                     AppTexts.peopleYouMightFollow,
                     style: AppTextStyle.headingH6,
                   ),
-                  Text(
-                    AppTexts.seeAll,
-                    style: AppTextStyle.bodySmallBold
-                        .copyWith(color: AppColors.secondary500),
+                  Material(
+                    color: Colors.white,
+                    child: InkWell(
+                      onTap: () {
+                        Get.toNamed(routeDiscoverMore, arguments: {"see": "people"});
+                      },
+                      child: Text(
+                        AppTexts.seeAll,
+                        style: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.secondary500),
+                      ),
+                    ),
                   )
                 ],
               ),
@@ -139,13 +151,79 @@ class DiscoverScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    AppTexts.orgPartyVendor,
+                    AppTexts.party,
                     style: AppTextStyle.headingH6,
                   ),
+                  Material(
+                    color: Colors.white,
+                    child: InkWell(
+                      onTap: () {
+                        Get.toNamed(routeDiscoverMore,
+                            arguments: {"see": "organization"});
+                      },
+                      child: Text(
+                        AppTexts.seeAll,
+                        style: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.secondary500),
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ),
+            WidgetSpacer(
+              height: 12.h,
+            ),
+            SizedBox(
+              height: 160.h,
+              width: double.infinity,
+              child: ListView.builder(
+                itemCount: 6,
+                shrinkWrap: true,
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.only(right: 16.w),
+                itemBuilder: (context, index) {
+                  return Container(
+                    margin: EdgeInsets.only(left: 16.w),
+                    child: const CommonDiscoverCard(
+                      isPolitician: true,
+                      partyName: "DEMOCRATS",
+                      name: 'Lara Croft',
+                      followers: '1.9k',
+                      imageUrl: '',
+                      errorImage: 'AC',
+                      about:
+                          "an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009",
+                    ),
+                  );
+                },
+              ),
+            ),
+            WidgetSpacer(
+              height: 28.h,
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
                   Text(
-                    AppTexts.seeAll,
-                    style: AppTextStyle.bodySmallBold
-                        .copyWith(color: AppColors.secondary500),
+                    AppTexts.organizations,
+                    style: AppTextStyle.headingH6,
+                  ),
+                  Material(
+                    color: Colors.white,
+                    child: InkWell(
+                      onTap: () {
+                        Get.toNamed(routeDiscoverMore,
+                            arguments: {"see": "organization"});
+                      },
+                      child: Text(
+                        AppTexts.seeAll,
+                        style: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.secondary500),
+                      ),
+                    ),
                   )
                 ],
               ),

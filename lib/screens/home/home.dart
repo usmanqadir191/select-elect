@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_find_ballot.dart';
@@ -27,9 +29,11 @@ class HomeScreen extends StatelessWidget {
           titleSpacing: 16.w,
           centerTitle: false,
           actions: [
-            SvgPicture.asset(
-              AppAssets.search,
-            ),
+            AppBarActionButton(
+                onTap: () {
+                  Get.toNamed(routeSearch);
+                },
+                svg: AppAssets.search),
             WidgetSpacer(
               width: 16.w,
             )

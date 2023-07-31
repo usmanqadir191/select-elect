@@ -54,7 +54,9 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   Expanded(
                       child: ProfileIconText(
-                          onTap: () {},
+                          onTap: () {
+                            Get.toNamed(routeParties);
+                          },
                           svg: AppAssets.partiesSvg,
                           heading: AppTexts.parties)),
                   WidgetSpacer(
@@ -96,8 +98,7 @@ class ProfileScreen extends StatelessWidget {
                       child: Get.find<AuthApiController>().isGuest.isTrue
                           ? ProfileIconText(
                               onTap: () {
-                                Get.find<AuthApiController>()
-                                    .updateIsGuest(false);
+                                Get.find<AuthApiController>().updateIsGuest(false);
                                 Get.offAllNamed(routeSplash);
                               },
                               svg: AppAssets.logoutSvg,

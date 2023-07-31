@@ -12,9 +12,12 @@ class PhoneFieldWidgets {
   ///phone field decoration
   ///
   static InputDecoration phoneFieldInputDecoration(
-      {double? borderRadius, bool? disableBorder}) {
+      {double? borderRadius, bool? disableBorder, EdgeInsetsGeometry? contentPadding}) {
     return InputDecoration(
-      contentPadding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 16.w),
+      isDense: true,
+      isCollapsed: true,
+      contentPadding:
+          contentPadding ?? EdgeInsets.symmetric(vertical: 5.h, horizontal: 16.w),
       enabledBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
@@ -22,8 +25,7 @@ class PhoneFieldWidgets {
                 color: AppColors.generalTertiary,
                 width: 1,
               ),
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
             ),
       border: disableBorder == true
           ? null
@@ -32,14 +34,12 @@ class PhoneFieldWidgets {
                 color: AppColors.generalTertiary,
                 width: 1,
               ),
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
             ),
       errorBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
               borderSide: const BorderSide(
                 color: AppColors.secondary,
                 width: 1,
@@ -48,8 +48,7 @@ class PhoneFieldWidgets {
       focusedBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
-              borderRadius:
-                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
               borderSide: const BorderSide(
                 color: AppColors.primary,
                 width: 1,

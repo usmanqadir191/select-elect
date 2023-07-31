@@ -73,6 +73,7 @@ class EditPoliticianProfile extends StatelessWidget {
                 MainButtonWithIcon(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   title: AppTexts.addAdmin,
+                  textColor: AppColors.primary,
                   iconPath: AppAssets.addPrimary,
                   iconColor: AppColors.primary,
                   isBefore: true,

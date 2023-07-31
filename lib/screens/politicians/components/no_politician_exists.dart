@@ -5,20 +5,13 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 
 class NoPoliticianExist extends StatelessWidget {
-  final String? imagePath;
-  final String? title;
-  final String? subTitle;
-  final Function()? onPressed;
-  final bool? isVerified;
-
-  const NoPoliticianExist(
-      {Key? key,
-      this.imagePath,
-      this.title,
-      this.subTitle,
-      this.onPressed,
-      this.isVerified})
-      : super(key: key);
+  final String title;
+  final String subTitle;
+  const NoPoliticianExist({
+    Key? key,
+    required this.title,
+    required this.subTitle,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -27,12 +20,12 @@ class NoPoliticianExist extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
-          AppTexts.noPoliticianFound,
+          title,
           style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
           textAlign: TextAlign.center,
         ),
         Text(
-          AppTexts.addPolitician,
+          subTitle,
           style: AppTextStyle.bodySmallRegular
               .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
           textAlign: TextAlign.center,
