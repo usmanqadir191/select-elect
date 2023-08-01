@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -10,7 +11,10 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_stepper.dart';
 import 'package:select_elect/screens/party/add_party/add_contact_info.dart';
+import 'package:select_elect/screens/party/add_party/add_manifesto.dart';
 import 'package:select_elect/screens/party/add_party/add_party_details.dart';
+import 'package:select_elect/screens/party/add_party/party_verify_document.dart';
+import 'package:select_elect/screens/party/add_party/upload_party_image.dart';
 
 class AddNewParty extends StatelessWidget {
   const AddNewParty({super.key});
@@ -45,7 +49,7 @@ class AddNewParty extends StatelessWidget {
                             partyController
                                 .updateStep(partyController.currentStep.value + 1);
                           } else {
-                            // Get.toNamed(routeAddPoliticianRequestSubmitted);
+                            Get.toNamed(routeAddPartySubmit);
                           }
                         },
                         padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
@@ -78,11 +82,20 @@ class AddNewParty extends StatelessWidget {
                       showAppBar: false,
                     ))
                   else if (partyController.currentStep.value == 3)
-                    Container()
+                    const Expanded(
+                        child: AddPartyManifesto(
+                      showAppBar: false,
+                    ))
                   else if (partyController.currentStep.value == 4)
-                    Container()
+                    const Expanded(
+                        child: UploadPartyImages(
+                      showAppBar: false,
+                    ))
                   else if (partyController.currentStep.value == 5)
-                    Container(),
+                    const Expanded(
+                        child: PartyVerifyDocument(
+                      showAppBar: false,
+                    ))
                 ],
               ),
             );

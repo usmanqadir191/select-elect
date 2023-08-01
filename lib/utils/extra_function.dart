@@ -1,6 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -88,6 +89,19 @@ String formatTheDuration(Duration duration) {
   }
 }
 
+void pickFile() async {
+  final result = await FilePicker.platform.pickFiles(allowMultiple: false);
+
+  // if no file is picked
+  if (result == null) return;
+
+  // we will log the name, size and path of the
+  // first picked file (if multiple are selected)
+  print(result.files.first.name);
+  print(result.files.first.size);
+  print(result.files.first.path);
+}
+
 final calenderThemeData = ThemeData().copyWith(
   textTheme: const TextTheme(
     bodyMedium: TextStyle(
@@ -98,10 +112,7 @@ final calenderThemeData = ThemeData().copyWith(
   scaffoldBackgroundColor: AppColors.white,
   appBarTheme: ThemeData().appBarTheme.copyWith(
         backgroundColor: AppColors.primary,
-        iconTheme: ThemeData()
-            .appBarTheme
-            .iconTheme
-            ?.copyWith(color: AppColors.primary),
+        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
         toolbarHeight: Platform.isIOS ? 70.h : 55.h,
         toolbarTextStyle: const TextStyle(
           color: AppColors.primary,

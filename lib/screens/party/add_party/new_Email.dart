@@ -1,0 +1,38 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+
+class AddNewEmailField extends StatelessWidget {
+  final Function(AddNewEmailField) removeCard;
+  final int index;
+  const AddNewEmailField({super.key, required this.removeCard, required this.index});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<PartyController>(builder: (partyController) {
+      return CommonTextFieldNewWithLabel(
+          outerLabelText: "",
+          showLabel: false,
+          isRequired: false,
+          suffixSvg: AppAssets.delete,
+          suffixOnTap: () {
+            partyController.removeEmail(this);
+          },
+          contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+          onSaved: (value) {
+            ///TODO of politician prefix on saved
+          },
+          validator: (value) {
+            ///TODO of politician prefix validator
+            return null;
+          },
+          onChanged: (value) {
+            ///TODO of politician prefix on changed
+          },
+          filled: false);
+    });
+  }
+}

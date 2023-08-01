@@ -30,9 +30,15 @@ import 'package:select_elect/screens/home_politician_profile/politician_compare/
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile_states_user.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
+import 'package:select_elect/screens/party/add_party/add_contact_info.dart';
+import 'package:select_elect/screens/party/add_party/add_manifesto.dart';
 import 'package:select_elect/screens/party/add_party/add_new_party.dart';
+import 'package:select_elect/screens/party/add_party/add_party_details.dart';
+import 'package:select_elect/screens/party/add_party/add_party_submit_success.dart';
 import 'package:select_elect/screens/party/add_party/introduce_party.dart';
+import 'package:select_elect/screens/party/edit_party/edit_party.dart';
 import 'package:select_elect/screens/party/party_screen.dart';
+import 'package:select_elect/screens/party/view_party/view_party_screen.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/add_politician.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/add_request_submitted.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/education_details_screen.dart';
@@ -94,6 +100,12 @@ const routePoliticianPositionIssues = '/routePoliticianPositionIssues';
 const routeParties = '/routeParties';
 const routeIntroParty = '/routeIntroParty';
 const routeAddParty = '/routeAddParty';
+const routeAddPartySubmit = '/routeAddPartySubmit';
+const routeEditPartyProfile = '/routeEditPartyProfile';
+const routePartyDetail = '/routePartyDetail';
+const routePartyContactInfo = '/routePartyContactInfo';
+const routePartyUploadManifesto = '/routePartyUploadManifesto';
+const routeViewPartyScreen = '/routeViewPartyScreen';
 
 class Routes {
   static final routes = [
@@ -322,6 +334,38 @@ class Routes {
     GetPage(
       name: routeAddParty,
       page: () => const TKDismiss(AddNewParty()),
+    ),
+    GetPage(
+      name: routeAddPartySubmit,
+      page: () => const TKDismiss(AddPartySubmitSuccess()),
+    ),
+    GetPage(
+      name: routeEditPartyProfile,
+      page: () => const TKDismiss(EditPartyDetail()),
+    ),
+    GetPage(
+      name: routePartyDetail,
+      page: () => TKDismiss(AddPartyDetailScreen(
+        showAppBar: Get.arguments as bool,
+      )),
+    ),
+    GetPage(
+      name: routePartyContactInfo,
+      page: () => TKDismiss(AddContactInfoScreen(
+        showAppBar: Get.arguments as bool,
+      )),
+    ),
+    GetPage(
+      name: routePartyUploadManifesto,
+      page: () => TKDismiss(AddPartyManifesto(
+        showAppBar: Get.arguments as bool,
+      )),
+    ),
+    GetPage(
+      name: routeViewPartyScreen,
+      page: () => TKDismiss(ViewPartyScreen(
+        isPrivateView: Get.arguments as bool,
+      )),
     ),
   ];
 }

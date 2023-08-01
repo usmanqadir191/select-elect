@@ -51,6 +51,7 @@ dependencies:
   date_format: ^2.0.7
   http: ^1.1.0
   connectivity_plus: ^4.0.1
+  file_picker: ^5.3.3
 
   #social auth packages
   google_sign_in: ^6.1.4

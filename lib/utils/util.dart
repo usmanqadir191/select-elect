@@ -1079,7 +1079,7 @@ class Util {
     );
   }
 
-  static void deletePoliticianPage() {
+  static void deletePoliticianPage(String title, String detail, Function() removeOnTap,) {
     Get.dialog(
       AlertDialog(
         alignment: Alignment.center,
@@ -1099,14 +1099,14 @@ class Util {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  AppTexts.deletePoliticalPage,
+                  title,
                   style: AppTextStyle.headingsH5,
                 ),
                 WidgetSpacer(
                   height: 16.h,
                 ),
                 Text(
-                  AppTexts.deletePoliticianPageWarning,
+                  detail,
                   style: AppTextStyle.bodySmallRegular
                       .copyWith(color: AppColors.generalSecondary),
                 ),
@@ -1120,11 +1120,7 @@ class Util {
             children: [
               TextButtonWidget(
                 label: AppTexts.remove,
-                onTap: () {
-                  Get.back();
-                  Get.find<PoliticianController>().isAdminSelect.value = false;
-                  Get.find<PoliticianController>().update();
-                },
+                onTap: removeOnTap,
                 textStyle:
                     AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
               ),
