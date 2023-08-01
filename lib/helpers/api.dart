@@ -12,7 +12,7 @@ class ApiHelper {
   String kStoreType = "StoreType";
   String kStoreList = "StoreList";
   String kLogin = "Login";
-  String kRegister = "Register";
+  String signUpWithEmail = "register";
   String kProducts = "Products";
   String kStoreCategories = "StoreCategories";
 
@@ -21,7 +21,7 @@ class ApiHelper {
       kStoreType: Uri.parse("$testingUrl/stores-types"),
       kStoreList: Uri.parse("$testingUrl/stores"),
       kLogin: Uri.parse("$testingUrl/login"),
-      kRegister: Uri.parse("$testingUrl/register"),
+      signUpWithEmail: Uri.parse("$testingUrl/register"),
       kProducts: Uri.parse("$testingUrl/products"),
       kStoreCategories: Uri.parse("$testingUrl/stores/categories"),
     };
@@ -30,7 +30,7 @@ class ApiHelper {
   Map<String, String> defaultHeader = {
     "Accept": "application/json",
     "Content-Type": "application/json",
-    "Accept-Language": "en-US"
+    // "Accept-Language": "en-US"
   };
 
   Map<String, String> getAuthHeader() {

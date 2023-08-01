@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -169,7 +169,9 @@ class EmailSignUpWidget extends StatelessWidget {
                 onTap: () {
                   if (emailFormKey.currentState!.validate()) {
                     emailFormKey.currentState!.save();
-                    Get.toNamed(routeDashboard);
+                    Get.find<AuthApiController>().signUpWithEmail(
+                        authenticationController.userLocaleModel.value);
+                    // Get.toNamed(routeDashboard);
                   }
                 },
                 title: AppTexts.createMyAccount,

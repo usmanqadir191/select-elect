@@ -1,0 +1,76 @@
+class GeneralResponseModel {
+  GeneralResponseModel({
+    this.status,
+    this.error,
+  });
+
+  GeneralResponseModel.fromJson(dynamic json) {
+    status = json['status'] != null ? Status.fromJson(json['status']) : null;
+    if (json['error'] != null) {
+      error = [];
+      json['error'].forEach((v) {
+        error?.add(v.fromJson(v));
+      });
+    }
+  }
+
+  Status? status;
+  List<dynamic>? error;
+
+  GeneralResponseModel copyWith({
+    Status? status,
+    List<dynamic>? error,
+  }) =>
+      GeneralResponseModel(
+        status: status ?? this.status,
+        error: error ?? this.error,
+      );
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    if (status != null) {
+      map['status'] = status?.toJson();
+    }
+    if (error != null) {
+      map['error'] = error?.map((v) => v.toJson()).toList();
+    }
+    return map;
+  }
+}
+
+class Status {
+  Status({
+    this.success,
+    this.code,
+    this.message,
+  });
+
+  Status.fromJson(dynamic json) {
+    success = json['success'];
+    code = json['code'];
+    message = json['message'];
+  }
+
+  bool? success;
+  String? code;
+  String? message;
+
+  Status copyWith({
+    bool? success,
+    String? code,
+    String? message,
+  }) =>
+      Status(
+        success: success ?? this.success,
+        code: code ?? this.code,
+        message: message ?? this.message,
+      );
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['success'] = success;
+    map['code'] = code;
+    map['message'] = message;
+    return map;
+  }
+}

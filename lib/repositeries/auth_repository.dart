@@ -7,7 +7,10 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/user_model.dart';
 import 'package:select_elect/utils/util.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthenticationRepository extends ApiHelper {
   static final GoogleSignIn _googleSignIn = GoogleSignIn();
@@ -45,6 +48,21 @@ class AuthenticationRepository extends ApiHelper {
       return null;
     });
     return null;
+  }
+
+  ///sign in with apple
+  signInWithApple() async {
+    final credential = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+    );
+
+    print(credential);
+
+    // Now send the credential (especially `credential.authorizationCode`) to your server to create a session
+    // after they have been validated with Apple (see `Integration` section for more information on how to do this)
   }
 
   ///send OTP to phone number
@@ -102,25 +120,28 @@ class AuthenticationRepository extends ApiHelper {
 
   ///Register with email function
   ///
-  Future<dynamic> registerWithEmailRepo(
-      String phone, String name, String email, password) async {
-    dynamic resultData = await super.post("register",
-        super.getApiUrls()[kRegister]!, super.defaultHeader, <String, dynamic>{
-      "first_name": name,
-      "last_name": phone,
-      "email": email,
-      "password": password,
+  Future<GeneralResponseModel?> signUpWithEmailRepo(UserModel userModel) async {
+    dynamic resultData = await super.post(
+        "register",
+        super.getApiUrls()[signUpWithEmail]!,
+        super.defaultHeader, <String, dynamic>{
+      "first_name": userModel.firstName,
+      "last_name": userModel.lastName,
+      "email": userModel.email,
+      "password": userModel.password,
     });
     log(resultData.toString());
-    return resultData;
+    return GeneralResponseModel.fromJson(resultData);
   }
 
   ///Login with email function
   ///
   Future<dynamic> loginWithEmailRepo(
       String phone, String name, String email, password) async {
-    dynamic resultData = await super.post("login",
-        super.getApiUrls()[kRegister]!, super.defaultHeader, <String, dynamic>{
+    dynamic resultData = await super.post(
+        "login",
+        super.getApiUrls()[signUpWithEmail]!,
+        super.defaultHeader, <String, dynamic>{
       "email": name,
       "password": password,
     });
@@ -132,8 +153,10 @@ class AuthenticationRepository extends ApiHelper {
   ///
   Future<dynamic> loginWithGoogleRepo(
       String phone, String name, String email, password) async {
-    dynamic resultData = await super.post("login",
-        super.getApiUrls()[kRegister]!, super.defaultHeader, <String, dynamic>{
+    dynamic resultData = await super.post(
+        "login",
+        super.getApiUrls()[signUpWithEmail]!,
+        super.defaultHeader, <String, dynamic>{
       "email": name,
       "password": password,
     });
@@ -145,8 +168,10 @@ class AuthenticationRepository extends ApiHelper {
   ///
   Future<dynamic> loginWithAppleRepo(
       String phone, String name, String email, password) async {
-    dynamic resultData = await super.post("login",
-        super.getApiUrls()[kRegister]!, super.defaultHeader, <String, dynamic>{
+    dynamic resultData = await super.post(
+        "login",
+        super.getApiUrls()[signUpWithEmail]!,
+        super.defaultHeader, <String, dynamic>{
       "email": name,
       "password": password,
     });

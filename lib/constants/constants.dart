@@ -1,7 +1,7 @@
 // Radius
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-const baseUrl = "";
+const baseUrl = "http://selectnelect.greelogix.com/api";
 
 const kManRope = "manrope";
 const kRoboto = "roboto";
