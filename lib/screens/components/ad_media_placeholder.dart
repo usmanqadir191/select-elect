@@ -15,6 +15,8 @@ class AddMediaPlaceholder extends StatelessWidget {
   final String? iconPath;
   final String? title;
   final bool? isAddMore;
+  final TextStyle? textStyle;
+  final Color? iconColor;
   final Function()? onPressed;
 
   const AddMediaPlaceholder(
@@ -24,7 +26,9 @@ class AddMediaPlaceholder extends StatelessWidget {
       this.iconPath,
       this.title,
       this.isAddMore = false,
-      this.onPressed})
+      this.onPressed,
+      this.iconColor,
+      this.textStyle})
       : super(key: key);
 
   @override
@@ -50,25 +54,25 @@ class AddMediaPlaceholder extends StatelessWidget {
                     decoration: const BoxDecoration(
                         shape: BoxShape.circle, color: AppColors.primary100),
                     child: SvgDisplayComponent(
-                      iconPath: AppAssets.camera,
+                      iconPath: iconPath ?? AppAssets.camera,
                       height: 24.h,
                       width: 24.h,
+                      color: iconColor,
                     ),
                   ),
                   WidgetSpacer(
                     height: 16.h,
                   ),
                   if (title != null)
-                    Text(
-                      isAddMore == true ? AppTexts.upload : title!,
-                      style: isAddMore == true
-                          ? AppTextStyle.captionBold.copyWith(
-                              fontSize: 12.sp,
-                              color: AppColors.generalSecondary)
-                          : AppTextStyle.captionRegular.copyWith(
-                              fontSize: 12.sp,
-                              color: AppColors.generalSecondary),
-                      textAlign: TextAlign.center,
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10.w),
+                      child: Text(
+                        isAddMore == true ? AppTexts.upload : title!,
+                        style: isAddMore == true
+                            ? AppTextStyle.captionBold
+                            : textStyle ?? AppTextStyle.captionRegular,
+                        textAlign: TextAlign.center,
+                      ),
                     )
                 ],
               ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -18,214 +20,248 @@ class AddContactInfoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: showAppBar == true
-          ? customAppBar(
-              showBackButton: true,
-            )
-          : null,
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            WidgetSpacer(
-              height: 8.h,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  AppTexts.contactInfo,
-                  style: AppTextStyle.headingsH5,
+    return GetBuilder<PartyController>(builder: (partyController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: showAppBar == true
+            ? customAppBar(
+                showBackButton: true,
+              )
+            : null,
+        body: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              WidgetSpacer(
+                height: 8.h,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    AppTexts.contactInfo,
+                    style: AppTextStyle.headingsH5,
+                  ),
+                ],
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              CommonTextFieldNewWithLabel(
+                  outerLabelText: AppTexts.officialSite,
+                  isRequired: false,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  onSaved: (value) {
+                    ///TODO of politician prefix on saved
+                  },
+                  validator: (value) {
+                    ///TODO of politician prefix validator
+                    return null;
+                  },
+                  onChanged: (value) {
+                    ///TODO of politician prefix on changed
+                  },
+                  filled: false),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              CommonTextFieldNewWithLabel(
+                  outerLabelText: AppTexts.facebookLink,
+                  isRequired: false,
+                  prefixSvg: AppAssets.fbIconWithoutCircle,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  onSaved: (value) {
+                    ///TODO of politician prefix on saved
+                  },
+                  validator: (value) {
+                    ///TODO of politician prefix validator
+                    return null;
+                  },
+                  onChanged: (value) {
+                    ///TODO of politician prefix on changed
+                  },
+                  filled: false),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              CommonTextFieldNewWithLabel(
+                  outerLabelText: AppTexts.twitterLink,
+                  isRequired: false,
+                  prefixSvg: AppAssets.twitterIcon,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  onSaved: (value) {
+                    ///TODO of politician prefix on saved
+                  },
+                  validator: (value) {
+                    ///TODO of politician prefix validator
+                    return null;
+                  },
+                  onChanged: (value) {
+                    ///TODO of politician prefix on changed
+                  },
+                  filled: false),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              CommonTextFieldNewWithLabel(
+                  outerLabelText: AppTexts.linkedInLink,
+                  isRequired: false,
+                  prefixSvg: AppAssets.linkedIcon,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  onSaved: (value) {
+                    ///TODO of politician prefix on saved
+                  },
+                  validator: (value) {
+                    ///TODO of politician prefix validator
+                    return null;
+                  },
+                  onChanged: (value) {
+                    ///TODO of politician prefix on changed
+                  },
+                  filled: false),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              CommonTextFieldNewWithLabel(
+                  outerLabelText: AppTexts.youTubeLink,
+                  isRequired: false,
+                  prefixSvg: AppAssets.youtubeSvG,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  onSaved: (value) {
+                    ///TODO of politician prefix on saved
+                  },
+                  validator: (value) {
+                    ///TODO of politician prefix validator
+                    return null;
+                  },
+                  onChanged: (value) {
+                    ///TODO of politician prefix on changed
+                  },
+                  filled: false),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              Text(
+                AppTexts.emails,
+                style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+              ),
+              WidgetSpacer(
+                height: 8.h,
+              ),
+              // CommonTextFieldNewWithLabel(
+              //     outerLabelText: AppTexts.emails,
+              //     isRequired: false,
+              //     suffixSvg: AppAssets.delete,
+              //     contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              //     onSaved: (value) {
+              //       ///TODO of politician prefix on saved
+              //     },
+              //     validator: (value) {
+              //       ///TODO of politician prefix validator
+              //       return null;
+              //     },
+              //     onChanged: (value) {
+              //       ///TODO of politician prefix on changed
+              //     },
+              //     filled: false),
+              // WidgetSpacer(
+              //   height: 8.h,
+              // ),
+              ListView.builder(
+                itemCount: partyController.emailLists.length,
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, index) {
+                  return Container(
+                      margin: EdgeInsets.only(bottom: 8.h),
+                      child: partyController.emailLists[index]);
+                },
+              ),
+
+              SizedBox(
+                width: 170.w,
+                child: MainButtonWithIcon(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  title: AppTexts.addEmail,
+                  textColor: AppColors.primary,
+                  iconPath: AppAssets.addPrimary,
+                  iconColor: AppColors.primary,
+                  iconHeight: 16.h,
+                  iconWidth: 16.h,
+                  isBefore: true,
+                  color: Colors.transparent,
+                  onTap: () {
+                    partyController.addNewEmailField();
+                  },
+                  isActive: true,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                 ),
-              ],
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonTextFieldNewWithLabel(
-                outerLabelText: AppTexts.officialSite,
-                isRequired: false,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                onSaved: (value) {
-                  ///TODO of politician prefix on saved
-                },
-                validator: (value) {
-                  ///TODO of politician prefix validator
-                  return null;
-                },
-                onChanged: (value) {
-                  ///TODO of politician prefix on changed
-                },
-                filled: false),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonTextFieldNewWithLabel(
-                outerLabelText: AppTexts.facebookLink,
-                isRequired: false,
-                prefixSvg: AppAssets.fbIconWithoutCircle,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                onSaved: (value) {
-                  ///TODO of politician prefix on saved
-                },
-                validator: (value) {
-                  ///TODO of politician prefix validator
-                  return null;
-                },
-                onChanged: (value) {
-                  ///TODO of politician prefix on changed
-                },
-                filled: false),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonTextFieldNewWithLabel(
-                outerLabelText: AppTexts.twitterLink,
-                isRequired: false,
-                prefixSvg: AppAssets.twitterIcon,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                onSaved: (value) {
-                  ///TODO of politician prefix on saved
-                },
-                validator: (value) {
-                  ///TODO of politician prefix validator
-                  return null;
-                },
-                onChanged: (value) {
-                  ///TODO of politician prefix on changed
-                },
-                filled: false),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonTextFieldNewWithLabel(
-                outerLabelText: AppTexts.linkedInLink,
-                isRequired: false,
-                prefixSvg: AppAssets.linkedIcon,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                onSaved: (value) {
-                  ///TODO of politician prefix on saved
-                },
-                validator: (value) {
-                  ///TODO of politician prefix validator
-                  return null;
-                },
-                onChanged: (value) {
-                  ///TODO of politician prefix on changed
-                },
-                filled: false),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonTextFieldNewWithLabel(
-                outerLabelText: AppTexts.youTubeLink,
-                isRequired: false,
-                prefixSvg: AppAssets.youtubeSvG,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                onSaved: (value) {
-                  ///TODO of politician prefix on saved
-                },
-                validator: (value) {
-                  ///TODO of politician prefix validator
-                  return null;
-                },
-                onChanged: (value) {
-                  ///TODO of politician prefix on changed
-                },
-                filled: false),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonTextFieldNewWithLabel(
-                outerLabelText: AppTexts.emails,
-                isRequired: false,
-                suffixSvg: AppAssets.delete,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                onSaved: (value) {
-                  ///TODO of politician prefix on saved
-                },
-                validator: (value) {
-                  ///TODO of politician prefix validator
-                  return null;
-                },
-                onChanged: (value) {
-                  ///TODO of politician prefix on changed
-                },
-                filled: false),
-            WidgetSpacer(
-              height: 8.h,
-            ),
-            SizedBox(
-              width: 170.w,
-              child: MainButtonWithIcon(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                title: AppTexts.addEmail,
-                textColor: AppColors.primary,
-                iconPath: AppAssets.addPrimary,
-                iconColor: AppColors.primary,
-                iconHeight: 16.h,
-                iconWidth: 16.h,
-                isBefore: true,
-                color: Colors.transparent,
-                onTap: () {
-                  //Util.addNewPositionOnIssue();
-                },
-                isActive: true,
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
               ),
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            PhoneFieldWidgets.phoneFieldLabel(labelText: AppTexts.phoneNumbers),
-            WidgetSpacer(
-              height: 8.h,
-            ),
-            IntlPhoneField(
-              disableLengthCheck: true,
-              pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
-              keyboardType: TextInputType.number,
-              inputFormatters: phoneInputFormatters(),
-              decoration: PhoneFieldWidgets.phoneFieldInputDecoration(
-                  contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h)),
-              validator: (value) {
-                return phoneValidator(value?.number, null);
-              },
-              onChanged: (value) {
-                ///TODO of phone number on changed
-              },
-              onSaved: (value) {
-                ///TODO fo phone number on saved
-              },
-            ),
-            WidgetSpacer(
-              height: 8.h,
-            ),
-            SizedBox(
-              width: 180.w,
-              child: MainButtonWithIcon(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                title: AppTexts.addPhone,
-                textColor: AppColors.primary,
-                iconPath: AppAssets.addPrimary,
-                iconColor: AppColors.primary,
-                iconHeight: 16.h,
-                iconWidth: 16.h,
-                isBefore: true,
-                color: Colors.transparent,
-                onTap: () {
-                  //Util.addNewPositionOnIssue();
-                },
-                isActive: true,
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+              WidgetSpacer(
+                height: 16.h,
               ),
-            ),
-          ],
+              PhoneFieldWidgets.phoneFieldLabel(labelText: AppTexts.phoneNumbers),
+              WidgetSpacer(
+                height: 8.h,
+              ),
+              ListView.builder(
+                itemCount: partyController.phoneList.length,
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, index) {
+                  return Container(
+                      margin: EdgeInsets.only(bottom: 8.h),
+                      child: partyController.phoneList[index]);
+                },
+              ),
+
+              // IntlPhoneField(
+              //   disableLengthCheck: true,
+              //   pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+              //   keyboardType: TextInputType.number,
+              //   inputFormatters: phoneInputFormatters(),
+              //   decoration: PhoneFieldWidgets.phoneFieldInputDecoration(
+              //       contentPadding:
+              //           EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h)),
+              //   validator: (value) {
+              //     return phoneValidator(value?.number, null);
+              //   },
+              //   onChanged: (value) {
+              //     ///TODO of phone number on changed
+              //   },
+              //   onSaved: (value) {
+              //     ///TODO fo phone number on saved
+              //   },
+              // ),
+              WidgetSpacer(
+                height: 8.h,
+              ),
+              SizedBox(
+                width: 180.w,
+                child: MainButtonWithIcon(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  title: AppTexts.addPhone,
+                  textColor: AppColors.primary,
+                  iconPath: AppAssets.addPrimary,
+                  iconColor: AppColors.primary,
+                  iconHeight: 16.h,
+                  iconWidth: 16.h,
+                  isBefore: true,
+                  color: Colors.transparent,
+                  onTap: () {
+                    partyController.addNewPhoneField();
+                  },
+                  isActive: true,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

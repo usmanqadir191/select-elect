@@ -323,4 +323,17 @@ class AppTexts {
   static const String phoneNumbers = "Phone Number(s)";
   static const String addEmail = "Add Email";
   static const String addPhone = "Add Phone No";
+  static const String manifesto = "Manifesto";
+  static const String goToParty = "Go to Parties";
+  static const String provideAtLeastOne =
+      "Provide at least one of the following documents. After approval, the page will be marked Official";
+  static const String manifestoTitle =
+      "Upload Manifesto. Only PDF supported. Max file size is 50MB";
+  static const String nameAboutMission = "Name, about, mission statement etc";
+  static const String emailPhoneLink = "Email, phone, links etc";
+  static const String uploadManifesto = "Upload manifesto";
+  static const String deletePartyPage = "Delete Party Page";
+  static const String thisProfileUnderReview = "This profile is under review";
+  static const String deletePageWarning =
+      "Green Party will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
 }

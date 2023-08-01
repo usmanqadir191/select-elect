@@ -1,0 +1,216 @@
+import 'package:clipboard/clipboard.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
+import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
+import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/home_politician_profile/component/politician_details.dart';
+import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
+import 'package:select_elect/screens/home_politician_profile/component/politician_stats.dart';
+import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
+import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
+import 'dart:math' as math;
+
+class ViewPartyScreen extends StatelessWidget {
+  final bool? isPrivateView;
+  const ViewPartyScreen({super.key, this.isPrivateView});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<PartyController>(builder: (partyController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: customAppBar(
+          showBackButton: true,
+          title: "",
+          centerTitle: false,
+          actions: [
+            AppBarActionButton(
+                onTap: () {
+                  // Get.toNamed(routeProfileCompare);
+                  // homeController.compareList.insert(0, "joe Biden");
+                  // homeController.updateBallotCompareIndexOne(0);
+                  // homeController.update();
+                },
+                backgroundColor: Colors.transparent,
+                svg: AppAssets.compare),
+            WidgetSpacer(
+              width: 8.w,
+            ),
+            SvgPicture.asset(
+              AppAssets.search,
+            ),
+            WidgetSpacer(
+              width: 4.w,
+            ),
+            CommonPopUpMenuButton(
+              items: isPrivateView!
+                  ? [
+                      [AppTexts.share, AppAssets.share1],
+                      [AppTexts.copyLink, AppAssets.copyLinkWhite],
+                      [AppTexts.editProfile, AppAssets.editPencilWhite]
+                    ]
+                  : null,
+              onSelected: (value) async {
+                if (value == 0) {
+                  await shareIndent("Joseph R.Biden", "text");
+                } else if (value == 1) {
+                  FlutterClipboard.copy('Joseph R.Biden').then((value) {
+                    Util.showToast("Copied");
+                  });
+                } else if (value == 2) {
+                  if (kDebugMode) {
+                    //Get.toNamed(routeEditPoliticianProfile);
+                  }
+                }
+              },
+            ),
+            WidgetSpacer(
+              width: 8.w,
+            ),
+          ],
+        ),
+        body: DefaultTabController(
+          length: 2,
+          child: NestedScrollView(
+            controller: partyController.scrollController,
+            floatHeaderSlivers: false,
+            headerSliverBuilder: (context, innerBoxIsScrolled) {
+              return [
+                SliverToBoxAdapter(
+                  child: Container(
+                    color: AppColors.primary100,
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(AppAssets.info),
+                        WidgetSpacer(
+                          width: 12.w,
+                        ),
+                        Text(
+                          AppTexts.thisProfileUnderReview,
+                          style: AppTextStyle.bodyNormalBold
+                              .copyWith(color: AppColors.primary),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SliverToBoxAdapter(
+                  child: PoliticianProfileImage(
+                    coverImage: AppAssets.coverImage,
+                    profile: AppAssets.candidate,
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: WidgetSpacer(
+                    height: 7.h,
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: PoliticianStats(
+                    partyName: "DEMOCRATS",
+                    politicianName: "New Party",
+                    position: "National Level Party",
+                    positionDate: "(Jan 20, 2021 – Present)",
+                    followers: "235k",
+                    endorsements: "56",
+                    likes: "1.5M",
+                    showRunningNote: false,
+                    isPosition: false,
+                    isPolitician: false,
+                    volunteers: "1.2k",
+                    isPrivateView: isPrivateView,
+                    followOnTap: () {
+                      Util().createAccountToContinue();
+                    },
+                    endorseOnTap: () {
+                      Get.toNamed(routeEndorse);
+                    },
+                    likeOnTap: () {},
+                    becomeVolunteerOnTap: () {
+                      // Util().volunteeringDialog();
+                      Get.toNamed(routeBecomeVolunteer);
+                    },
+                    editProfileOnTap: () {
+                      Get.toNamed(routeEditPoliticianProfile);
+                    },
+                  ),
+                ),
+                SliverPersistentHeader(
+                  pinned: true,
+                  floating: false,
+                  delegate: _SliverAppBarDelegate(
+                      maxHeight: 60.h,
+                      minHeight: 60.h,
+                      child: commonTabBar(homePoliticianProfile)),
+                ),
+              ];
+            },
+            body: Container(
+              color: AppColors.background,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        const PoliticianDetails(),
+                        Container(
+                            color: AppColors.generalBG1,
+                            child: PoliticianTimeLine(
+                              fromProfile: isPrivateView! ? true : false,
+                            )),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    });
+  }
+}
+
+class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
+  _SliverAppBarDelegate({
+    required this.minHeight,
+    required this.maxHeight,
+    required this.child,
+  });
+
+  final double minHeight;
+  final double maxHeight;
+  final Widget child;
+
+  @override
+  double get minExtent => minHeight;
+
+  @override
+  double get maxExtent => math.max(maxHeight, minHeight);
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return SizedBox.expand(child: child);
+  }
+
+  @override
+  bool shouldRebuild(_SliverAppBarDelegate oldDelegate) {
+    return maxHeight != oldDelegate.maxHeight ||
+        minHeight != oldDelegate.minHeight ||
+        child != oldDelegate.child;
+  }
+}

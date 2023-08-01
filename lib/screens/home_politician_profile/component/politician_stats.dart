@@ -17,7 +17,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class PoliticianStats extends StatelessWidget {
   final String partyName, politicianName, position, positionDate;
   final String followers, endorsements, likes, volunteers;
-  final bool? isPrivateView;
+  final bool? isPrivateView, showRunningNote, isPosition, isPolitician;
   final Function() followOnTap,
       endorseOnTap,
       likeOnTap,
@@ -40,6 +40,9 @@ class PoliticianStats extends StatelessWidget {
     required this.becomeVolunteerOnTap,
     this.isPrivateView = true,
     required this.editProfileOnTap,
+    this.showRunningNote = true,
+    this.isPosition = true,
+    this.isPolitician = true,
   });
 
   @override
@@ -65,18 +68,22 @@ class PoliticianStats extends StatelessWidget {
               ),
               Text(
                 position,
-                style: AppTextStyle.bodyNormalMedium
-                    .copyWith(color: AppColors.generalSecondary),
+                style: AppTextStyle.bodyNormalMedium.copyWith(
+                    color: isPosition == true
+                        ? AppColors.generalSecondary
+                        : AppColors.generalPrimary),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              Text(
-                "Alabama  General Elections 2024",
-                style: AppTextStyle.captionRegular.copyWith(
-                    color: AppColors.generalSecondary, fontSize: 12.sp),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              isPolitician == true
+                  ? Text(
+                      "Alabama  General Elections 2024",
+                      style: AppTextStyle.captionRegular
+                          .copyWith(color: AppColors.generalSecondary, fontSize: 12.sp),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    )
+                  : Text("idaho "),
             ],
           ),
         ),
@@ -84,17 +91,17 @@ class PoliticianStats extends StatelessWidget {
           height: 8.h,
         ),
 
-        CommonInfoNote(
-          imagePath: AppAssets.info,
-          title: "Running in 2024 Elections",
-          description:
-              "This candidate is running for President of the United States",
-          trailing: SvgDisplayComponent(
-            iconPath: AppAssets.arrowForward,
-            height: 11.67.h,
-            width: 5.89.w,
+        if (showRunningNote == true)
+          CommonInfoNote(
+            imagePath: AppAssets.info,
+            title: "Running in 2024 Elections",
+            description: "This candidate is running for President of the United States",
+            trailing: SvgDisplayComponent(
+              iconPath: AppAssets.arrowForward,
+              height: 11.67.h,
+              width: 5.89.w,
+            ),
           ),
-        ),
         if (!isPrivateView!)
           Padding(
             padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
@@ -114,8 +121,7 @@ class PoliticianStats extends StatelessWidget {
                         Get.toNamed(routePoliticianProfileStats,
                             arguments: isPrivateView!);
                       },
-                      child: commonStateCount(
-                          AppTexts.endorsements, endorsements)),
+                      child: commonStateCount(AppTexts.endorsements, endorsements)),
                 ),
 
                 ///endorsed count and on tap
@@ -149,8 +155,7 @@ class PoliticianStats extends StatelessWidget {
                             Get.toNamed(routePoliticianProfileStats,
                                 arguments: isPrivateView!);
                           },
-                          child:
-                              commonStateCount(AppTexts.followers, followers)),
+                          child: commonStateCount(AppTexts.followers, followers)),
                     ),
 
                     ///endorsements count and on tap
@@ -161,8 +166,7 @@ class PoliticianStats extends StatelessWidget {
                             Get.toNamed(routePoliticianProfileStats,
                                 arguments: isPrivateView!);
                           },
-                          child: commonStateCount(
-                              AppTexts.endorsements, endorsements)),
+                          child: commonStateCount(AppTexts.endorsements, endorsements)),
                     ),
 
                     ///endorsed count and on tap
@@ -173,8 +177,7 @@ class PoliticianStats extends StatelessWidget {
                             Get.toNamed(routePoliticianProfileStats,
                                 arguments: isPrivateView!);
                           },
-                          child: commonStateCount(
-                              AppTexts.endorsed, endorsements)),
+                          child: commonStateCount(AppTexts.endorsed, endorsements)),
                     ),
                   ],
                 ),
@@ -216,8 +219,7 @@ class PoliticianStats extends StatelessWidget {
                                     arguments: isPrivateView!);
                               }
                             },
-                            child: commonStateCount(
-                                AppTexts.volunteers, volunteers)),
+                            child: commonStateCount(AppTexts.volunteers, volunteers)),
                       ),
                       const Expanded(child: SizedBox(width: double.maxFinite))
                     ],
@@ -313,8 +315,7 @@ class PoliticianStats extends StatelessWidget {
         ),
         Text(
           title,
-          style: AppTextStyle.captionRegular
-              .copyWith(color: AppColors.generalSecondary),
+          style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
         ),
       ],
     );

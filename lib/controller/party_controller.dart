@@ -2,15 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
+import 'package:select_elect/model/local/add_party/email_model.dart';
+import 'package:select_elect/screens/party/add_party/add_contact_info.dart';
+import 'package:select_elect/screens/party/add_party/new_Email.dart';
+import 'package:select_elect/screens/party/add_party/new_phone_number.dart';
+import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
 
 class PartyController extends GetxController with GetSingleTickerProviderStateMixin {
   TabController? tabController;
   RxInt currentStep = 1.obs;
   Rx<AddPartyModel> addParty = AddPartyModel().obs;
-
+  Rx<VerificationModel> verificationModel = VerificationModel().obs;
+  List<AddNewEmailField> emailLists = [];
+  List<AddNewPhoneNumber> phoneList = [];
+  RxBool partyISPublic = true.obs;
+  ScrollController? scrollController = ScrollController();
   @override
   void onInit() {
     tabController = TabController(length: 3, vsync: this);
+    addNewEmailField();
+    addNewPhoneField();
     super.onInit();
   }
 
@@ -40,5 +51,36 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
       currentStep.value = step;
       update();
     }
+  }
+
+  void removeEmail(index) {
+    emailLists.remove(index);
+    update();
+  }
+
+  void addNewEmailField() {
+    emailLists.add(AddNewEmailField(
+      index: emailLists.length,
+      removeCard: removeEmail,
+    ));
+    update();
+  }
+
+  void removePhone(index) {
+    phoneList.remove(index);
+    update();
+  }
+
+  void addNewPhoneField() {
+    phoneList.add(AddNewPhoneNumber(
+      index: phoneList.length,
+      removeCard: removePhone,
+    ));
+    update();
+  }
+
+  updatePartyIsPublic(bool val) {
+    partyISPublic.value = val;
+    update();
   }
 }

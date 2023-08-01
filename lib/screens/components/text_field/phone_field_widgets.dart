@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -12,8 +13,18 @@ class PhoneFieldWidgets {
   ///phone field decoration
   ///
   static InputDecoration phoneFieldInputDecoration(
-      {double? borderRadius, bool? disableBorder, EdgeInsetsGeometry? contentPadding}) {
+      {double? borderRadius,
+      bool? disableBorder,
+      EdgeInsetsGeometry? contentPadding,
+      Function()? suffixOnTap,
+      String? suffixSvg,
+      Color? suffixColor}) {
     return InputDecoration(
+      suffixIcon: IconButton(
+        onPressed: suffixOnTap,
+        icon: SvgPicture.asset(suffixSvg!, height: 20.h, width: 20.w, color: suffixColor),
+        color: AppColors.background,
+      ),
       isDense: true,
       isCollapsed: true,
       contentPadding:

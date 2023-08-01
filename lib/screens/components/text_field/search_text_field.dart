@@ -189,7 +189,7 @@ class _SearchTextFieldState extends State<SearchTextField> {
                       splashRadius: 20.h,
                       icon: SvgPicture.asset(
                         widget.prefixSvg!,
-                        color: widget.prefixIconColor ?? AppColors.generalSecondary,
+                        color: widget.prefixIconColor,
                       ),
                     ),
                   )
@@ -220,7 +220,7 @@ class _SearchTextFieldState extends State<SearchTextField> {
                       onPressed: widget.suffixOnTap,
                       icon: SvgPicture.asset(
                         widget.suffixSvg!,
-                        color: widget.suffixIconColor ?? AppColors.generalPrimary,
+                        color: widget.suffixIconColor,
                       ),
                       color: AppColors.background,
                     ),

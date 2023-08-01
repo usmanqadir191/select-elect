@@ -176,7 +176,11 @@ class EditPoliticianProfile extends StatelessWidget {
               color: Colors.white,
               child: InkWell(
                 onTap: () {
-                  Util.deletePoliticianPage();
+                  Util.deletePoliticianPage(
+                    AppTexts.deletePoliticalPage,
+                    AppTexts.deletePoliticianPageWarning,
+                    () {},
+                  );
                 },
                 child: Row(
                   children: [
