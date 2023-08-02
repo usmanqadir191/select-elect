@@ -353,3 +353,19 @@ final List<String> adminPosition = [
   "Admin",
   "Admin",
 ];
+
+final List<String> partyDetailList = [
+  AppTexts.about,
+  AppTexts.partyPosition,
+  AppTexts.ideology,
+  AppTexts.spectrum,
+  AppTexts.missionStatement,
+];
+
+final List<String> filters = [
+  AppTexts.all,
+  AppTexts.people,
+  AppTexts.politicians,
+  AppTexts.parties,
+  AppTexts.organizations,
+];

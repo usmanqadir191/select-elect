@@ -15,6 +15,7 @@ class CommonUserCard extends StatelessWidget {
   final String name;
   final String imageUrl;
   final String followers;
+  final EdgeInsetsGeometry? margin;
   const CommonUserCard({
     super.key,
     required this.isPolitician,
@@ -22,6 +23,7 @@ class CommonUserCard extends StatelessWidget {
     required this.followers,
     required this.imageUrl,
     this.partyName,
+    this.margin,
   });
 
   @override
@@ -30,7 +32,7 @@ class CommonUserCard extends StatelessWidget {
       decoration: BoxDecoration(
           border: Border.all(color: AppColors.generalTertiary),
           borderRadius: BorderRadius.circular(kBorderRadius8)),
-      margin: EdgeInsets.only(left: 16.w),
+      margin: margin ?? EdgeInsets.only(left: 16.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

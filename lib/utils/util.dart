@@ -89,7 +89,7 @@ class Util {
     Get.snackbar(
       "",
       "",
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(milliseconds: 3000),
       snackPosition: SnackPosition.BOTTOM,
       titleText: Text(
         message,
@@ -1079,7 +1079,11 @@ class Util {
     );
   }
 
-  static void deletePoliticianPage(String title, String detail, Function() removeOnTap,) {
+  static void deletePoliticianPage(
+    String title,
+    String detail,
+    Function() removeOnTap,
+  ) {
     Get.dialog(
       AlertDialog(
         alignment: Alignment.center,

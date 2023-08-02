@@ -336,6 +336,8 @@ class AppTexts {
   static const String thisProfileUnderReview = "This profile is under review";
   static const String deletePageWarning =
       "Green Party will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
-  static const String errorTryAGainLater =
-      "An error occurred, please try again later";
+  static const String errorTryAGainLater = "An error occurred, please try again later";
+  static const String associatedPolitician = "Associated Politicians";
+  static const String all = "All";
+  static const String location = "Location";
 }
