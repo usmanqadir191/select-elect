@@ -339,7 +339,6 @@ class AppTexts {
   static const String errorTryAGainLater =
       "An error occurred, please try again later";
   static const String pleaseWait = "Please wait";
-  static const String errorTryAGainLater = "An error occurred, please try again later";
   static const String associatedPolitician = "Associated Politicians";
   static const String all = "All";
   static const String location = "Location";

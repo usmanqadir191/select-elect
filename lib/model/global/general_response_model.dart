@@ -7,7 +7,7 @@ class GeneralResponseModel {
 
   GeneralResponseModel.fromJson(dynamic json) {
     status = json['status'] != null ? Status.fromJson(json['status']) : null;
-    status = json['data'];
+    data = json['data'];
     if (json['error'] != null) {
       error = [];
       json['error'].forEach((v) {
