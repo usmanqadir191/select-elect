@@ -23,6 +23,11 @@ class PoliticianStats extends StatelessWidget {
       likeOnTap,
       becomeVolunteerOnTap,
       editProfileOnTap;
+  final Function()? followerOnTap,
+      endorsementOnTap,
+      likesOnTap,
+      volunteerOnTap,
+      endorseByOnTap;
 
   const PoliticianStats({
     super.key,
@@ -43,6 +48,11 @@ class PoliticianStats extends StatelessWidget {
     this.showRunningNote = true,
     this.isPosition = true,
     this.isPolitician = true,
+    this.followerOnTap,
+    this.endorsementOnTap,
+    this.likesOnTap,
+    this.volunteerOnTap,
+    this.endorseByOnTap,
   });
 
   @override
@@ -83,7 +93,23 @@ class PoliticianStats extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     )
-                  : Text("idaho "),
+                  : RichText(
+                      text: TextSpan(
+                        text: 'Idaho ',
+                        style: AppTextStyle.captionRegular
+                            .copyWith(color: AppColors.generalPrimary),
+                        children: <TextSpan>[
+                          TextSpan(
+                              text: '·',
+                              style: AppTextStyle.captionRegular
+                                  .copyWith(color: AppColors.generalPrimary)),
+                          TextSpan(
+                              text: ' Ada County',
+                              style: AppTextStyle.captionRegular
+                                  .copyWith(color: AppColors.generalPrimary)),
+                        ],
+                      ),
+                    ),
             ],
           ),
         ),
@@ -102,131 +128,136 @@ class PoliticianStats extends StatelessWidget {
               width: 5.89.w,
             ),
           ),
-        if (!isPrivateView!)
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                ///followers count and on tap
-                ///in private view
-                Expanded(
-                  child: commonStateCount(AppTexts.followers, followers),
-                ),
+        //if (!isPrivateView!)
+        // Padding(
+        //   padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
+        //   child: Row(
+        //     mainAxisAlignment: MainAxisAlignment.spaceAround,
+        //     children: [
+        //       ///followers count and on tap
+        //       ///in private view
+        //       Expanded(
+        //         child: commonStateCount(AppTexts.followers, followers),
+        //       ),
+        //
+        //       ///endorsements count and on tap
+        //       Expanded(
+        //         child: GestureDetector(
+        //             onTap: () {
+        //               Get.toNamed(routePoliticianProfileStats,
+        //                   arguments: isPrivateView!);
+        //             },
+        //             child: commonStateCount(AppTexts.endorsements, endorsements)),
+        //       ),
+        //
+        //       ///endorsed count and on tap
+        //       Expanded(
+        //         child: commonStateCount(AppTexts.likes, likes),
+        //       ),
+        //
+        //       ///endorsed count and on tap
+        //       Expanded(
+        //         child: commonStateCount(AppTexts.volunteers, volunteers),
+        //       ),
+        //     ],
+        //   ),
+        // ),
 
-                ///endorsements count and on tap
-                Expanded(
-                  child: GestureDetector(
-                      onTap: () {
-                        Get.toNamed(routePoliticianProfileStats,
-                            arguments: isPrivateView!);
-                      },
-                      child: commonStateCount(AppTexts.endorsements, endorsements)),
-                ),
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
+          child: Column(
+            children: [
+              ///followers, endorsements and endorsed count and
+              ///listing display on taps in private view
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  ///followers count and on tap
+                  ///in private view
+                  Expanded(
+                    child: GestureDetector(
+                        onTap: followerOnTap ??
+                            () {
+                              Get.find<HomeController>().updateStatInfoTab(0);
+                              Get.toNamed(routePoliticianProfileStats,
+                                  arguments: isPrivateView!);
+                            },
+                        child: commonStateCount(AppTexts.followers, followers)),
+                  ),
 
-                ///endorsed count and on tap
-                Expanded(
-                  child: commonStateCount(AppTexts.likes, likes),
-                ),
+                  ///endorsements count and on tap
+                  Expanded(
+                    child: GestureDetector(
+                        onTap: endorsementOnTap ??
+                            () {
+                              Get.find<HomeController>().updateStatInfoTab(1);
+                              Get.toNamed(routePoliticianProfileStats,
+                                  arguments: isPrivateView!);
+                            },
+                        child: commonStateCount(AppTexts.endorsements, endorsements)),
+                  ),
 
-                ///endorsed count and on tap
-                Expanded(
-                  child: commonStateCount(AppTexts.volunteers, volunteers),
-                ),
-              ],
-            ),
-          )
-        else
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
-            child: Column(
-              children: [
-                ///followers, endorsements and endorsed count and
-                ///listing display on taps in private view
+                  ///endorsed count and on tap
+                  Expanded(
+                    child: GestureDetector(
+                        onTap: endorseByOnTap ??
+                            () {
+                              Get.find<HomeController>().updateStatInfoTab(2);
+                              Get.toNamed(routePoliticianProfileStats,
+                                  arguments: isPrivateView!);
+                            },
+                        child: commonStateCount(AppTexts.endorsed, endorsements)),
+                  ),
+                ],
+              ),
+
+              ///spacer
+              WidgetSpacer(
+                height: 16.h,
+              ),
+
+              ///likes and volunteers count, and listing
+              ///display on tap in private view
+              ///
+              if (isPrivateView!)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    ///followers count and on tap
-                    ///in private view
+                    ///likes count and on tap for listing
+                    ///display if there is private view
                     Expanded(
                       child: GestureDetector(
-                          onTap: () {
-                            Get.find<HomeController>().updateStatInfoTab(0);
-                            Get.toNamed(routePoliticianProfileStats,
-                                arguments: isPrivateView!);
-                          },
-                          child: commonStateCount(AppTexts.followers, followers)),
+                          onTap: likeOnTap ??
+                              () {
+                                if (isPrivateView!) {
+                                  Get.find<HomeController>().updateStatInfoTab(3);
+                                  Get.toNamed(routePoliticianProfileStats,
+                                      arguments: isPrivateView!);
+                                }
+                              },
+                          child: commonStateCount(AppTexts.likes, likes)),
                     ),
 
-                    ///endorsements count and on tap
+                    ///volunteers count and listing display
+                    ///if there is private view
                     Expanded(
                       child: GestureDetector(
-                          onTap: () {
-                            Get.find<HomeController>().updateStatInfoTab(1);
-                            Get.toNamed(routePoliticianProfileStats,
-                                arguments: isPrivateView!);
-                          },
-                          child: commonStateCount(AppTexts.endorsements, endorsements)),
+                          onTap: volunteerOnTap ??
+                              () {
+                                if (isPrivateView!) {
+                                  Get.find<HomeController>().updateStatInfoTab(4);
+                                  Get.toNamed(routePoliticianProfileStats,
+                                      arguments: isPrivateView!);
+                                }
+                              },
+                          child: commonStateCount(AppTexts.volunteers, volunteers)),
                     ),
-
-                    ///endorsed count and on tap
-                    Expanded(
-                      child: GestureDetector(
-                          onTap: () {
-                            Get.find<HomeController>().updateStatInfoTab(2);
-                            Get.toNamed(routePoliticianProfileStats,
-                                arguments: isPrivateView!);
-                          },
-                          child: commonStateCount(AppTexts.endorsed, endorsements)),
-                    ),
+                    const Expanded(child: SizedBox(width: double.maxFinite))
                   ],
-                ),
-
-                ///spacer
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-
-                ///likes and volunteers count, and listing
-                ///display on tap in private view
-                ///
-                if (isPrivateView!)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      ///likes count and on tap for listing
-                      ///display if there is private view
-                      Expanded(
-                        child: GestureDetector(
-                            onTap: () {
-                              if (isPrivateView!) {
-                                Get.find<HomeController>().updateStatInfoTab(3);
-                                Get.toNamed(routePoliticianProfileStats,
-                                    arguments: isPrivateView!);
-                              }
-                            },
-                            child: commonStateCount(AppTexts.likes, likes)),
-                      ),
-
-                      ///volunteers count and listing display
-                      ///if there is private view
-                      Expanded(
-                        child: GestureDetector(
-                            onTap: () {
-                              if (isPrivateView!) {
-                                Get.find<HomeController>().updateStatInfoTab(4);
-                                Get.toNamed(routePoliticianProfileStats,
-                                    arguments: isPrivateView!);
-                              }
-                            },
-                            child: commonStateCount(AppTexts.volunteers, volunteers)),
-                      ),
-                      const Expanded(child: SizedBox(width: double.maxFinite))
-                    ],
-                  )
-              ],
-            ),
+                )
+            ],
           ),
+        ),
 
         if (!isPrivateView!)
           Container(
@@ -272,16 +303,16 @@ class PoliticianStats extends StatelessWidget {
         // ),
         if (!isPrivateView!)
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 1.h),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
             child: SizedBox(
               width: double.infinity,
               child: MainButton(
                   title: AppTexts.becomeAVolunteer,
                   isActive: true,
                   height: 40.h,
-                  isOutlined: true,
-                  titleStyle: AppTextStyle.bodySmallBold
-                      .copyWith(color: AppColors.generalPrimary),
+                  isOutlined: false,
+                  color: AppColors.secondary500,
+                  titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                   onTap: becomeVolunteerOnTap),
             ),
           )

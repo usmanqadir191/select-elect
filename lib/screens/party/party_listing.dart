@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 
 class PartyListing extends StatelessWidget {

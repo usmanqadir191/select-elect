@@ -29,12 +29,11 @@ class PoliticianDetails extends StatelessWidget {
       return ListView(
         shrinkWrap: true,
         clipBehavior: Clip.none,
-        padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 12.h),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         children: [
           Text(
             AppTexts.about,
-            style:
-                AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
+            style: AppTextStyle.headingH6.copyWith(fontSize: 20.w, height: 1.6),
           ),
           const ExpandableText(
             max: 0.20,
@@ -50,24 +49,20 @@ class PoliticianDetails extends StatelessWidget {
             children: [
               Text(
                 AppTexts.officialInfo,
-                style: AppTextStyle.headingH6
-                    .copyWith(fontSize: 20.sp, height: 1.6),
+                style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
               ),
               const CommonInfoTile(
-                  svg: AppAssets.envelope,
-                  data: "joseph-r-biden@selectnelect.com"),
+                  svg: AppAssets.envelope, data: "joseph-r-biden@selectnelect.com"),
               const CommonInfoTile(svg: AppAssets.phoneSvg, data: "+123456789"),
               const CommonInfoTile(
                   svg: AppAssets.marker,
-                  data:
-                      "1600 Pennsylvania Avenue, Northwest, Washington, 20500"),
+                  data: "1600 Pennsylvania Avenue, Northwest, Washington, 20500"),
               const CommonInfoTile(
                 svg: AppAssets.personSvg,
                 data: "Male",
                 showAngleRight: false,
               ),
-              const CommonInfoTile(
-                  svg: AppAssets.globe, data: "www.whitehouse.gov"),
+              const CommonInfoTile(svg: AppAssets.globe, data: "www.whitehouse.gov"),
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 12.h),
                 child: const SocialMediaAccordion(),
@@ -82,8 +77,7 @@ class PoliticianDetails extends StatelessWidget {
             children: [
               Text(
                 AppTexts.positionOnIssues,
-                style: AppTextStyle.headingH6
-                    .copyWith(fontSize: 20.sp, height: 1.6),
+                style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
               ),
               Container(
                 margin: EdgeInsets.symmetric(vertical: 12.h),
@@ -103,8 +97,7 @@ class PoliticianDetails extends StatelessWidget {
                             homeController.isSocialOpen.value;
                         homeController.update();
                       },
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
+                      padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
                       heading: accordionHeading[index],
                       svgImg: homeController.isSocialOpen.isTrue
                           ? AppAssets.angleDown
@@ -116,8 +109,7 @@ class PoliticianDetails extends StatelessWidget {
                           : const SizedBox(
                               height: 0,
                             ),
-                      showBorder:
-                          index == accordionHeading.length - 1 ? false : true,
+                      showBorder: index == accordionHeading.length - 1 ? false : true,
                     );
                   },
                 ),
@@ -133,8 +125,7 @@ class PoliticianDetails extends StatelessWidget {
               children: [
                 Text(
                   AppTexts.politicalExperience,
-                  style: AppTextStyle.headingH6
-                      .copyWith(fontSize: 20.sp, height: 1.6),
+                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
                 ),
                 WidgetSpacer(
                   height: 4.h,
@@ -162,8 +153,7 @@ class PoliticianDetails extends StatelessWidget {
               children: [
                 Text(
                   AppTexts.professionalExperience,
-                  style: AppTextStyle.headingH6
-                      .copyWith(fontSize: 20.sp, height: 1.6),
+                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
                 ),
                 WidgetSpacer(
                   height: 4.h,
@@ -187,8 +177,7 @@ class PoliticianDetails extends StatelessWidget {
               children: [
                 Text(
                   AppTexts.volunteerWork,
-                  style: AppTextStyle.headingH6
-                      .copyWith(fontSize: 20.sp, height: 1.6),
+                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
                 ),
                 WidgetSpacer(
                   height: 4.h,
@@ -213,8 +202,7 @@ class PoliticianDetails extends StatelessWidget {
               children: [
                 Text(
                   AppTexts.education,
-                  style: AppTextStyle.headingH6
-                      .copyWith(fontSize: 20.sp, height: 1.6),
+                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
                 ),
                 WidgetSpacer(
                   height: 4.h,

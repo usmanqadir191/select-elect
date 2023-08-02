@@ -39,8 +39,8 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                     isRequired: true,
                     hintText: Text(
                       AppTexts.startYear,
-                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: years
                         .map((String item) => DropdownMenuItem<String>(
@@ -66,8 +66,8 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                     isRequired: true,
                     hintText: Text(
                       AppTexts.endYear,
-                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: years
                         .map((String item) => DropdownMenuItem<String>(
@@ -96,8 +96,8 @@ class AddVolunteerExperienceForm extends StatelessWidget {
               isRequired: true,
               hintText: Text(
                 AppTexts.state,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: years
                   .map((String item) => DropdownMenuItem<String>(
@@ -126,8 +126,7 @@ class AddVolunteerExperienceForm extends StatelessWidget {
               fillColor: AppColors.background,
               minLines: 1,
               maxLines: 1,
-              contentPadding:
-                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
               onSaved: (value) {
                 ///TODO of volunteer title on saved
               },
@@ -149,8 +148,8 @@ class AddVolunteerExperienceForm extends StatelessWidget {
               isRequired: true,
               hintText: Text(
                 AppTexts.partyOrCandidate,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: party
                   .map((String item) => DropdownMenuItem<String>(
@@ -179,8 +178,7 @@ class AddVolunteerExperienceForm extends StatelessWidget {
               fillColor: AppColors.background,
               minLines: 6,
               maxLines: 15,
-              contentPadding:
-                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
               onSaved: (value) {
                 ///TODO of role description on saved
               },
@@ -200,33 +198,28 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                 Expanded(
                     child: MainButton(
                         onTap: () {
-                          politicianController
-                              .addPolitician.value.volunteerWorks ??= [];
-                          politicianController
-                              .addPolitician.value.volunteerWorks!
+                          politicianController.addPolitician.value.volunteerWorks ??= [];
+                          politicianController.addPolitician.value.volunteerWorks!
                               .add(VolunteerWorkExpModel());
-                          politicianController
-                              .addPolitician.value.isAddingVolunteerExp = false;
+                          politicianController.addPolitician.value.isAddingVolunteerExp =
+                              false;
                           politicianController.update();
                         },
                         isActive: true,
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 20.w, vertical: 8.5.h),
+                        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
                         title: AppTexts.addExperience)),
                 WidgetSpacer(
                   width: 8.w,
                 ),
                 CommonIconButton(
                   onTap: () {
-                    politicianController
-                        .addPolitician.value.isAddingVolunteerExp = false;
+                    politicianController.addPolitician.value.isAddingVolunteerExp = false;
                     politicianController.update();
                   },
                   iconColor: AppColors.generalPrimary,
                   fillColor: AppColors.background,
                   svg: AppAssets.delete,
-                  height: 20.h,
-                  width: 16.67.w,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                 )
               ],
             )

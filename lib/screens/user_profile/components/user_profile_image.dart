@@ -66,11 +66,10 @@ class UserProfileImage extends StatelessWidget {
                       boxShape: BoxShape.circle,
                       showBorder: false,
                       iconSize: 16.h,
-                      height: 32.h,
-                      width: 32.w,
                       isCenterAligned: true,
                       fillColor: AppColors.primary,
                       iconColor: AppColors.white,
+                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                     ))
             ],
           ),
@@ -81,18 +80,16 @@ class UserProfileImage extends StatelessWidget {
               right: 12.w,
               child: CommonIconButton(
                 onTap: () async {
-                  List<XFile>? images =
-                      await Util.pickImage(source: ImageSource.camera);
+                  List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
                 },
                 svg: AppAssets.camera,
                 boxShape: BoxShape.circle,
                 showBorder: false,
                 iconSize: 16.h,
-                height: 32.h,
-                width: 32.w,
                 isCenterAligned: true,
                 fillColor: AppColors.primary,
                 iconColor: AppColors.white,
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
               ))
       ],
     );

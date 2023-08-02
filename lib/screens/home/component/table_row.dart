@@ -29,7 +29,10 @@ class TableRowTile extends StatelessWidget {
                 .copyWith(color: AppColors.generalSecondary),
           ),
           value != null
-              ? Text(value ?? "", style: style ?? AppTextStyle.bodySmallBold)
+              ? Text(value ?? "",
+                  style: style ??
+                      AppTextStyle.bodySmallRegular
+                          .copyWith(color: AppColors.generalPrimary))
               : valueWidget ?? const SizedBox(),
         ],
       ),

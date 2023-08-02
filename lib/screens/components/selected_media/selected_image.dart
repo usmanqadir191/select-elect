@@ -39,8 +39,8 @@ class ImageSelectedWidget extends StatelessWidget {
             width: width ?? 175.w,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(kBorderRadius8),
-              image: DecorationImage(
-                  image: FileImage(File(image.path)), fit: BoxFit.cover),
+              image:
+                  DecorationImage(image: FileImage(File(image.path)), fit: BoxFit.cover),
             ),
           ),
         ),
@@ -48,8 +48,6 @@ class ImageSelectedWidget extends StatelessWidget {
           return Padding(
             padding: EdgeInsets.all(8.h),
             child: CommonIconButton(
-                height: 32.h,
-                width: 32.w,
                 svg: AppAssets.delete,
                 boxShape: BoxShape.circle,
                 fillColor: AppColors.statesError100,
