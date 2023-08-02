@@ -15,10 +15,10 @@ import 'package:select_elect/screens/components/buttons/app_barr_action_button.d
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/home_politician_profile/component/politician_details.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_stats.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
+import 'package:select_elect/screens/party/view_party/view_party_detail_tab.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 import 'dart:math' as math;
@@ -36,6 +36,7 @@ class ViewPartyScreen extends StatelessWidget {
           showBackButton: true,
           title: "",
           centerTitle: false,
+          scrollUnderElevation: 0.0,
           actions: [
             AppBarActionButton(
                 onTap: () {
@@ -133,6 +134,26 @@ class ViewPartyScreen extends StatelessWidget {
                     isPolitician: false,
                     volunteers: "1.2k",
                     isPrivateView: isPrivateView,
+                    followerOnTap: () {
+                      partyController.updateStatInfoTab(0);
+                      Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                    },
+                    endorseByOnTap: () {
+                      partyController.updateStatInfoTab(2);
+                      Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                    },
+                    endorsementOnTap: () {
+                      partyController.updateStatInfoTab(1);
+                      Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                    },
+                    likesOnTap: () {
+                      partyController.updateStatInfoTab(3);
+                      Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                    },
+                    volunteerOnTap: () {
+                      partyController.updateStatInfoTab(4);
+                      Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                    },
                     followOnTap: () {
                       Util().createAccountToContinue();
                     },
@@ -141,11 +162,10 @@ class ViewPartyScreen extends StatelessWidget {
                     },
                     likeOnTap: () {},
                     becomeVolunteerOnTap: () {
-                      // Util().volunteeringDialog();
                       Get.toNamed(routeBecomeVolunteer);
                     },
                     editProfileOnTap: () {
-                      Get.toNamed(routeEditPoliticianProfile);
+                      Get.toNamed(routeEditPartyProfile);
                     },
                   ),
                 ),
@@ -166,7 +186,7 @@ class ViewPartyScreen extends StatelessWidget {
                   Expanded(
                     child: TabBarView(
                       children: [
-                        const PoliticianDetails(),
+                        const ViewPartyDetailTab(),
                         Container(
                             color: AppColors.generalBG1,
                             child: PoliticianTimeLine(

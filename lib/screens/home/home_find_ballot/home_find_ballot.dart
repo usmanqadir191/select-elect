@@ -50,7 +50,7 @@ class HomeFindBallot extends StatelessWidget {
                     ),
                     CommonTextFieldNewWithLabel(
                       initialText: "Arizona,USA",
-                      outerLabelText: AppTexts.state,
+                      outerLabelText: AppTexts.location,
                       onSaved: (value) {},
                       validator: (value) {},
                       suffixSvg: AppAssets.marker,

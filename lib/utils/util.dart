@@ -89,7 +89,7 @@ class Util {
     Get.snackbar(
       "",
       "",
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(milliseconds: 3000),
       snackPosition: SnackPosition.BOTTOM,
       titleText: Text(
         message,

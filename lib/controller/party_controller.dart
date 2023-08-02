@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
-import 'package:select_elect/model/local/add_party/email_model.dart';
-import 'package:select_elect/screens/party/add_party/add_contact_info.dart';
 import 'package:select_elect/screens/party/add_party/new_Email.dart';
 import 'package:select_elect/screens/party/add_party/new_phone_number.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
@@ -17,9 +15,12 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   List<AddNewPhoneNumber> phoneList = [];
   RxBool partyISPublic = true.obs;
   ScrollController? scrollController = ScrollController();
+  RxnInt selectIndex = RxnInt();
+  RxnInt partyEndorsementIndex = RxnInt();
   @override
   void onInit() {
-    tabController = TabController(length: 3, vsync: this);
+    // tabController = TabController(length: 3, vsync: this);
+    tabController = TabController(length: 5, vsync: this);
     addNewEmailField();
     addNewPhoneField();
     super.onInit();
@@ -81,6 +82,21 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
 
   updatePartyIsPublic(bool val) {
     partyISPublic.value = val;
+    update();
+  }
+
+  updateSelectedIndexOnPartyView(int? val) {
+    selectIndex.value = val;
+    update();
+  }
+
+  updateSelectedIndexOnEndorse(int? val) {
+    partyEndorsementIndex.value = val;
+    update();
+  }
+
+  updateStatInfoTab(int index) {
+    tabController!.index = index;
     update();
   }
 }

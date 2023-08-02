@@ -38,6 +38,7 @@ import 'package:select_elect/screens/party/add_party/add_party_submit_success.da
 import 'package:select_elect/screens/party/add_party/introduce_party.dart';
 import 'package:select_elect/screens/party/edit_party/edit_party.dart';
 import 'package:select_elect/screens/party/party_screen.dart';
+import 'package:select_elect/screens/party/view_party/party_state.dart';
 import 'package:select_elect/screens/party/view_party/view_party_screen.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/add_politician.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/add_request_submitted.dart';
@@ -109,6 +110,7 @@ const routePartyDetail = '/routePartyDetail';
 const routePartyContactInfo = '/routePartyContactInfo';
 const routePartyUploadManifesto = '/routePartyUploadManifesto';
 const routeViewPartyScreen = '/routeViewPartyScreen';
+const routeViewPartyStat = '/routeViewPartyStat';
 
 class Routes {
   static final routes = [
@@ -374,6 +376,12 @@ class Routes {
     GetPage(
       name: routeViewPartyScreen,
       page: () => TKDismiss(ViewPartyScreen(
+        isPrivateView: Get.arguments as bool,
+      )),
+    ),
+    GetPage(
+      name: routeViewPartyStat,
+      page: () => TKDismiss(PartyStates(
         isPrivateView: Get.arguments as bool,
       )),
     ),

@@ -13,8 +13,6 @@ class CommonIconButton extends StatelessWidget {
   final Color? iconColor;
   final double? borderRadius;
   final EdgeInsetsGeometry? padding;
-  final double? height;
-  final double? width;
   final double? iconSize;
   final BoxShape? boxShape;
   final bool? isCenterAligned;
@@ -30,8 +28,6 @@ class CommonIconButton extends StatelessWidget {
       this.padding,
       this.borderRadius,
       this.boxShape,
-      this.height,
-      this.width,
       this.iconSize,
       this.isCenterAligned});
 

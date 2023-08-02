@@ -112,7 +112,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                         homeController.update();
                       },
                       showBorder: homeController.isUserEngageOpen.isTrue ? false : true,
-                      heading: AppTexts.userEngagement,
+                      heading: AppTexts.details,
                       svgImg: homeController.isUserEngageOpen.isTrue
                           ? AppAssets.angleUp
                           : AppAssets.angleDown,
@@ -120,22 +120,60 @@ class HomeBallotCompareResult extends StatelessWidget {
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
-                              children: const [
+                              children: [
+                                const TableRow(children: [
+                                  TableRowTile(
+                                      value: "President of the United States",
+                                      heading: "Current Position"),
+                                  TableRowTile(value: "N/A", heading: "Current Position"),
+                                ]),
+                                const TableRow(children: [
+                                  TableRowTile(value: "Democrats", heading: "Party"),
+                                  TableRowTile(value: "Republican", heading: "Party"),
+                                ]),
+                                const TableRow(children: [
+                                  TableRowTile(value: "Pennsylvania", heading: "State"),
+                                  TableRowTile(value: "New York", heading: "State"),
+                                ]),
                                 TableRow(children: [
+                                  TableRowTile(
+                                    value: "145k",
+                                    heading: AppTexts.follower,
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
+                                  TableRowTile(
+                                    value: "145k",
+                                    heading: AppTexts.follower,
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                    value: "145k",
+                                    heading: AppTexts.follower,
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
+                                  TableRowTile(
+                                    value: "145k",
+                                    heading: AppTexts.follower,
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
+                                ]),
+                                const TableRow(children: [
                                   TableRowTile(value: "145k", heading: AppTexts.follower),
                                   TableRowTile(value: "145k", heading: AppTexts.follower),
                                 ]),
-                                TableRow(children: [
+                                const TableRow(children: [
                                   TableRowTile(
                                       value: "15k", heading: AppTexts.endorsements),
                                   TableRowTile(
                                       value: "12k", heading: AppTexts.endorsements),
                                 ]),
-                                TableRow(children: [
+                                const TableRow(children: [
                                   TableRowTile(value: "152k", heading: AppTexts.likes),
                                   TableRowTile(value: "122k", heading: AppTexts.likes),
                                 ]),
-                                TableRow(children: [
+                                const TableRow(children: [
                                   TableRowTile(
                                       value: "152k", heading: AppTexts.volunteers),
                                   TableRowTile(

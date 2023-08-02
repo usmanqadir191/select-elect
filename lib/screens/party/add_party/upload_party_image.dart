@@ -119,11 +119,11 @@ class UploadPartyImages extends StatelessWidget {
                               boxShape: BoxShape.circle,
                               showBorder: false,
                               iconSize: 16.h,
-                              height: 32.h,
-                              width: 32.w,
                               isCenterAligned: true,
                               fillColor: AppColors.primary,
                               iconColor: AppColors.white,
+                              padding:
+                                  EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                             ))
                       ],
                     ),
@@ -144,11 +144,10 @@ class UploadPartyImages extends StatelessWidget {
                         boxShape: BoxShape.circle,
                         showBorder: false,
                         iconSize: 16.h,
-                        height: 32.h,
-                        width: 32.w,
                         isCenterAligned: true,
                         fillColor: AppColors.primary,
                         iconColor: AppColors.white,
+                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                       ))
                 ],
               )
