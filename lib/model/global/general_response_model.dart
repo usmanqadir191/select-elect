@@ -2,10 +2,12 @@ class GeneralResponseModel {
   GeneralResponseModel({
     this.status,
     this.error,
+    this.data,
   });
 
   GeneralResponseModel.fromJson(dynamic json) {
     status = json['status'] != null ? Status.fromJson(json['status']) : null;
+    status = json['data'];
     if (json['error'] != null) {
       error = [];
       json['error'].forEach((v) {
@@ -16,14 +18,17 @@ class GeneralResponseModel {
 
   Status? status;
   List<dynamic>? error;
+  Map<String, dynamic>? data;
 
   GeneralResponseModel copyWith({
     Status? status,
     List<dynamic>? error,
+    Map<String, dynamic>? data,
   }) =>
       GeneralResponseModel(
         status: status ?? this.status,
         error: error ?? this.error,
+        data: data ?? this.data,
       );
 
   Map<String, dynamic> toJson() {
@@ -34,6 +39,7 @@ class GeneralResponseModel {
     if (error != null) {
       map['error'] = error?.map((v) => v.toJson()).toList();
     }
+    map['data'] = data;
     return map;
   }
 }
