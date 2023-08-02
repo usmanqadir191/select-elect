@@ -47,7 +47,7 @@ class Status {
 
   Status.fromJson(dynamic json) {
     success = json['success'];
-    code = json['code'];
+    code = json['code'].toString();
     message = json['message'];
   }
 

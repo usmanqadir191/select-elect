@@ -8,10 +8,13 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/user_model.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/util.dart';
 
 class OnBoarding extends StatelessWidget {
   const OnBoarding({super.key});
@@ -169,13 +172,25 @@ class OnBoarding extends StatelessWidget {
                         children: [
                           ///sign in with google button
                           GestureDetector(
-                            onTap: () {
-                              authController.googleAuthSignIn();
-                              // authController.connectedWith.value =
-                              //     AppTexts.connectedWithGoogle;
-                              // authController.isSocialSignup.value = true;
-                              // authController.update();
-                              // Get.toNamed(routeSignUp);
+                            onTap: () async {
+                              Util.showLoading(AppTexts.pleaseWait);
+                              UserModel? userModel =
+                                  await authController.googleAuthSignIn();
+                              if (userModel?.email != null) {
+                                GeneralResponseModel? generalResponseModel =
+                                    await Get.find<AuthApiController>()
+                                        .loginWithGoogle(userModel!);
+                                if (generalResponseModel?.status?.success ==
+                                        false &&
+                                    (generalResponseModel?.status?.message
+                                            ?.contains(
+                                                "User does not exists") ??
+                                        false)) {
+                                  Get.toNamed(routeSignUp);
+                                }
+                              } else {
+                                Util.dismiss();
+                              }
                             },
                             child: CircleBorderedBox(
                                 child: ImageDisplayComponent(

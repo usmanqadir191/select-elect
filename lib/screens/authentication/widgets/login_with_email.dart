@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -97,9 +98,11 @@ class EmailLoginWidget extends StatelessWidget {
               width: double.infinity,
               child: MainButton(
                 onTap: () {
+                  FocusScope.of(context).unfocus();
                   if (emailFormKey.currentState!.validate()) {
                     emailFormKey.currentState!.save();
-                    Get.toNamed(routeDashboard);
+                    Get.find<AuthApiController>().loginWithEmail(
+                        authenticationController.userLocaleModel.value);
                   }
                 },
                 isActive: authenticationController.isEmailLoginButtonActive(),

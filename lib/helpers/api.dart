@@ -7,32 +7,43 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/utils/util.dart';
 
 class ApiHelper {
+  ///base url for APIs request
+  ///
   String testingUrl = baseUrl;
 
-  String kStoreType = "StoreType";
-  String kStoreList = "StoreList";
-  String kLogin = "Login";
+  ///API's end points
+  ///
+  String loginWithEmail = "auth/login";
+  String loginWithPhone = "auth/login/phone_number";
   String signUpWithEmail = "register";
-  String kProducts = "Products";
-  String kStoreCategories = "StoreCategories";
+  String signUpWithPhone = "register/phone_number";
+  String signUpWithGoogle = "auth/social_signup";
+  String loginWithGoogle = "auth/social_login";
+  String forgotPassword = "auth/forgot/";
 
+  ///function to get request URI
+  ///
   Map<String, Uri> getApiUrls() {
     return <String, Uri>{
-      kStoreType: Uri.parse("$testingUrl/stores-types"),
-      kStoreList: Uri.parse("$testingUrl/stores"),
-      kLogin: Uri.parse("$testingUrl/login"),
-      signUpWithEmail: Uri.parse("$testingUrl/register"),
-      kProducts: Uri.parse("$testingUrl/products"),
-      kStoreCategories: Uri.parse("$testingUrl/stores/categories"),
+      loginWithEmail: Uri.parse("$testingUrl/$loginWithEmail"),
+      signUpWithEmail: Uri.parse("$testingUrl/$signUpWithEmail"),
+      signUpWithGoogle: Uri.parse("$testingUrl/$signUpWithGoogle"),
+      loginWithGoogle: Uri.parse("$testingUrl/$loginWithGoogle"),
+      signUpWithPhone: Uri.parse("$testingUrl/$signUpWithPhone"),
+      loginWithPhone: Uri.parse("$testingUrl/$loginWithPhone"),
     };
   }
 
+  ///headers without auth token
+  ///
   Map<String, String> defaultHeader = {
     "Accept": "application/json",
     "Content-Type": "application/json",
     // "Accept-Language": "en-US"
   };
 
+  ///function to get header with token
+  ///
   Map<String, String> getAuthHeader() {
     // String token = Get.find<AuthController>().token.value;
     return <String, String>{
@@ -44,6 +55,8 @@ class ApiHelper {
     };
   }
 
+  ///get type request
+  ///
   Future<dynamic> get(
       String apiName, Uri uri, Map<String, String>? header) async {
     log("Header = ${header ?? defaultHeader}");
@@ -72,6 +85,8 @@ class ApiHelper {
     }
   }
 
+  ///put type request
+  ///
   Future<dynamic> put(String apiName, Uri uri, Map<String, String>? header,
       Map<String, dynamic>? body) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
@@ -99,6 +114,8 @@ class ApiHelper {
     }
   }
 
+  ///post type request
+  ///
   Future<dynamic> post(String apiName, Uri uri, Map<String, String>? header,
       Map<String, dynamic> body) async {
     log("Body = $body");
@@ -130,6 +147,8 @@ class ApiHelper {
     }
   }
 
+  ///function to check the response validation
+  ///
   Future<bool> responseIsGoodCheck(
       String apiName, http.Response response) async {
     if (response.statusCode == 404) {
@@ -178,6 +197,8 @@ class ApiHelper {
     }
   }
 
+  ///function to check the internet availability
+  ///
   Future<bool> internetAvailabilityCheck(bool fromInternetCheckScreen) async {
     var connectivityResult = await (Connectivity().checkConnectivity());
     if (connectivityResult == ConnectivityResult.mobile ||

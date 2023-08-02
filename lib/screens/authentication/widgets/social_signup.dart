@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -61,7 +62,9 @@ class SocialSignUpWidget extends StatelessWidget {
                             .copyWith(fontSize: 16.sp),
                       ),
                       Text(
-                        "Cory Skinner",
+                        authenticationController
+                                .userLocaleModel.value.firstName ??
+                            "",
                         style: AppTextStyle.bodySmallRegular.copyWith(
                             color: AppColors.generalSecondary, fontSize: 14.sp),
                       )
@@ -76,6 +79,9 @@ class SocialSignUpWidget extends StatelessWidget {
             //first name field
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.firstName,
+                initialText:
+                    authenticationController.userLocaleModel.value.firstName ??
+                        "",
                 isRequired: true,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -96,6 +102,9 @@ class SocialSignUpWidget extends StatelessWidget {
             ),
             //first name field
             CommonTextFieldNewWithLabel(
+                initialText:
+                    authenticationController.userLocaleModel.value.firstName ??
+                        "",
                 outerLabelText: AppTexts.lastName,
                 isRequired: true,
                 contentPadding:
@@ -116,25 +125,32 @@ class SocialSignUpWidget extends StatelessWidget {
               height: 16.h,
             ),
             CommonTextFieldNewWithLabel(
-                outerLabelText: AppTexts.email,
-                hintText: AppTexts.emailHintText,
-                capitalization: TextCapitalization.none,
-                isRequired: false,
-                fillColor: AppColors.generalDisabled,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                onSaved: (value) {
-                  authenticationController.updateUserLocaleModel(
-                      value, UserDataEnums.email);
-                },
-                onChanged: (value) {
-                  authenticationController.updateUserLocaleModel(
-                      value, UserDataEnums.email);
-                },
-                validator: (value) {
-                  return emailValidator(value, AppTexts.emailIsRequired);
-                },
-                filled: false),
+              outerLabelText: AppTexts.email,
+              initialText:
+                  authenticationController.userLocaleModel.value.email ?? "",
+              hintText: AppTexts.emailHintText,
+              capitalization: TextCapitalization.none,
+              isRequired: false,
+              enabled: false,
+              filled:
+                  authenticationController.userLocaleModel.value.email != null
+                      ? true
+                      : false,
+              fillColor: AppColors.generalDisabled,
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              onSaved: (value) {
+                authenticationController.updateUserLocaleModel(
+                    value, UserDataEnums.email);
+              },
+              onChanged: (value) {
+                authenticationController.updateUserLocaleModel(
+                    value, UserDataEnums.email);
+              },
+              validator: (value) {
+                return emailValidator(value, AppTexts.emailIsRequired);
+              },
+            ),
             WidgetSpacer(
               height: 16.h,
             ),
@@ -185,9 +201,12 @@ class SocialSignUpWidget extends StatelessWidget {
               child: MainButton(
                 isActive: authenticationController.isEmailSignUpButtonActive(),
                 onTap: () {
+                  FocusScope.of(context).unfocus();
                   if (emailFormKey.currentState!.validate()) {
                     emailFormKey.currentState!.save();
-                    Get.toNamed(routeDashboard);
+                    Get.find<AuthApiController>().signUpWithGoogle(
+                        authenticationController.userLocaleModel.value);
+                    // Get.toNamed(routeDashboard);
                   }
                 },
                 title: AppTexts.continueText,

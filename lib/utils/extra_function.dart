@@ -63,6 +63,27 @@ String? simpleValidator(String? value, String? validationMsg) {
   return null;
 }
 
+///function to split full name
+///into first and last name
+List<String>? splitFullNameToFirstAndLastName(String fullName) {
+  var names = fullName.split(" ");
+  if (names.length == 2) {
+    return names;
+  } else {
+    List<String> listOfNames = [];
+    listOfNames.add(names[0]);
+    for (int i = 1; i < names.length; i++) {
+      if (i == 1) {
+        listOfNames.add(names[1]);
+      } else {
+        listOfNames[1] = "${listOfNames[1]} ${names[i]}";
+      }
+    }
+    return listOfNames;
+  }
+  return null;
+}
+
 ///phone input formatters
 ///
 List<TextInputFormatter> phoneInputFormatters() {
@@ -112,7 +133,10 @@ final calenderThemeData = ThemeData().copyWith(
   scaffoldBackgroundColor: AppColors.white,
   appBarTheme: ThemeData().appBarTheme.copyWith(
         backgroundColor: AppColors.primary,
-        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
+        iconTheme: ThemeData()
+            .appBarTheme
+            .iconTheme
+            ?.copyWith(color: AppColors.primary),
         toolbarHeight: Platform.isIOS ? 70.h : 55.h,
         toolbarTextStyle: const TextStyle(
           color: AppColors.primary,

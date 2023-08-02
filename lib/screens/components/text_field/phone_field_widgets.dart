@@ -20,15 +20,18 @@ class PhoneFieldWidgets {
       String? suffixSvg,
       Color? suffixColor}) {
     return InputDecoration(
-      suffixIcon: IconButton(
-        onPressed: suffixOnTap,
-        icon: SvgPicture.asset(suffixSvg!, height: 20.h, width: 20.w, color: suffixColor),
-        color: AppColors.background,
-      ),
+      suffixIcon: suffixSvg != null
+          ? IconButton(
+              onPressed: suffixOnTap,
+              icon: SvgPicture.asset(
+                suffixSvg,
+              ),
+              color: AppColors.background,
+            )
+          : null,
       isDense: true,
-      isCollapsed: true,
       contentPadding:
-          contentPadding ?? EdgeInsets.symmetric(vertical: 5.h, horizontal: 16.w),
+          contentPadding ?? EdgeInsets.symmetric(vertical: 0, horizontal: 16.w),
       enabledBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
@@ -36,7 +39,8 @@ class PhoneFieldWidgets {
                 color: AppColors.generalTertiary,
                 width: 1,
               ),
-              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
             ),
       border: disableBorder == true
           ? null
@@ -45,12 +49,14 @@ class PhoneFieldWidgets {
                 color: AppColors.generalTertiary,
                 width: 1,
               ),
-              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
             ),
       errorBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
-              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
               borderSide: const BorderSide(
                 color: AppColors.secondary,
                 width: 1,
@@ -59,7 +65,8 @@ class PhoneFieldWidgets {
       focusedBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
-              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
               borderSide: const BorderSide(
                 color: AppColors.primary,
                 width: 1,

@@ -144,7 +144,6 @@ class _CommonOTPState extends State<CommonOTP> {
             child: MainButton(
               onTap: () {
                 authenticationConroller.verifyPhoneNumber(otp!);
-                Get.toNamed(routeDashboard);
               },
               isActive: isActive,
               height: 55.h,

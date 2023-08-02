@@ -167,6 +167,7 @@ class EmailSignUpWidget extends StatelessWidget {
               child: MainButton(
                 isActive: authenticationController.isEmailSignUpButtonActive(),
                 onTap: () {
+                  FocusScope.of(context).unfocus();
                   if (emailFormKey.currentState!.validate()) {
                     emailFormKey.currentState!.save();
                     Get.find<AuthApiController>().signUpWithEmail(

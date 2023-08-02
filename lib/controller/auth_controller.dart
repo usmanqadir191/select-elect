@@ -1,10 +1,9 @@
-import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/local/user_model.dart';
-import 'package:select_elect/repositeries/auth_repository.dart';
+import 'package:select_elect/repositories/auth_repository.dart';
 import '../helpers/enums.dart';
 
 class AuthenticationController extends GetxController {
@@ -69,8 +68,7 @@ class AuthenticationController extends GetxController {
     if ((userLocaleModel.value.firstName?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.lastName?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.email?.trim().isNotEmpty ?? false) &&
-        (userLocaleModel.value.isAgeFactorChecked == true) &&
-        (userLocaleModel.value.password?.trim().isNotEmpty ?? false)) {
+        (userLocaleModel.value.isAgeFactorChecked == true)) {
       return true;
     } else {
       false;
@@ -162,10 +160,29 @@ class AuthenticationController extends GetxController {
 
   ///googleAuthSignIn
   ///
-  googleAuthSignIn() async {
-    String? googleId = await AuthenticationRepository.signInWithGoogle();
-    log(googleId.toString());
+  Future<UserModel?> googleAuthSignIn() async {
+    UserModel? userModel = await AuthenticationRepository.googleAuthenticator();
+    if (userModel != null) {
+      connectedWith.value = AppTexts.connectedWithGoogle;
+      isSocialSignup.value = true;
+      userLocaleModel.value = userModel;
+    }
     update();
+    return userModel;
+  }
+
+  ///googleAuthSignIn
+  ///
+  Future<UserModel?> appleSignIn() async {
+    UserModel? userModel =
+        await AuthenticationRepository().appleAuthenticator();
+    if (userModel != null) {
+      connectedWith.value = AppTexts.connectedWithGoogle;
+      isSocialSignup.value = true;
+      userLocaleModel.value = userModel;
+    }
+    update();
+    return userModel;
   }
 
   ///send otp to phone
@@ -175,7 +192,7 @@ class AuthenticationController extends GetxController {
     update();
   }
 
-  ///function to verifyPhoneNumber with firebase
+  ///function to verify Phone Number with firebase
   ///
   verifyPhoneNumber(String otp) {
     phoneAuthCredential =
@@ -183,6 +200,13 @@ class AuthenticationController extends GetxController {
     if (kDebugMode) {
       print(phoneAuthCredential);
     }
+    update();
+  }
+
+  ///reset local user model
+  ///
+  resetUserLocalModel() {
+    userLocaleModel.value = UserModel();
     update();
   }
 }

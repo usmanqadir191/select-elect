@@ -5,6 +5,9 @@ class UserModel {
   String? phone;
   String? password;
   String? confirmPassword;
+  String? signUpBy;
+  String? accessToken;
+  String? accessId;
   bool? isAgeFactorChecked;
 
   UserModel(
@@ -14,5 +17,8 @@ class UserModel {
       this.phone,
       this.password,
       this.confirmPassword,
+      this.signUpBy,
+      this.accessToken,
+      this.accessId,
       this.isAgeFactorChecked = false});
 }
