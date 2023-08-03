@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
-import 'package:select_elect/model/local/user_model.dart';
+import 'package:select_elect/model/local/user_local_model.dart';
 
 class HomeController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -23,7 +23,7 @@ class HomeController extends GetxController
   RxInt currentPage = 0.obs;
   RxInt postInfoCurrentTab = 0.obs;
   Rx<CreatePostModel> createPostModel = CreatePostModel().obs;
-  Rx<UserModel> userLocaleModel = UserModel().obs;
+  Rx<UserLocalModel> userLocaleModel = UserLocalModel().obs;
   final pageController = PageController(
     initialPage: 0,
   );
@@ -114,7 +114,7 @@ class HomeController extends GetxController
 
   ///update user locale model
   ///
-  updateUserLocaleModel(UserModel userModel) {
+  updateUserLocaleModel(UserLocalModel userModel) {
     userLocaleModel.value = userModel;
     update();
   }

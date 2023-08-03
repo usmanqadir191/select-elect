@@ -10,6 +10,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/user_profile/components/profile_guest_user.dart';
 import 'package:select_elect/screens/user_profile/components/profile_icon_text.dart';
+import 'package:select_elect/utils/util.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -95,10 +96,14 @@ class ProfileScreen extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                      child: Get.find<AuthApiController>().isGuest.isTrue
+                      child: Get.find<AuthApiController>().isGuest.isFalse
                           ? ProfileIconText(
-                              onTap: () {
-                                Get.find<AuthApiController>().updateIsGuest(false);
+                              onTap: () async {
+                                Util.showLoading(AppTexts.pleaseWait);
+                                await Get.find<AuthApiController>()
+                                    .updateIsGuest(false);
+                                await Get.find<AuthApiController>()
+                                    .logoutLocally();
                                 Get.offAllNamed(routeSplash);
                               },
                               svg: AppAssets.logoutSvg,

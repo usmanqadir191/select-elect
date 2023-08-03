@@ -9,7 +9,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
-import 'package:select_elect/model/local/user_model.dart';
+import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
@@ -174,7 +174,7 @@ class OnBoarding extends StatelessWidget {
                           GestureDetector(
                             onTap: () async {
                               Util.showLoading(AppTexts.pleaseWait);
-                              UserModel? userModel =
+                              UserLocalModel? userModel =
                                   await authController.googleAuthSignIn();
                               if (userModel?.email != null) {
                                 GeneralResponseModel? generalResponseModel =

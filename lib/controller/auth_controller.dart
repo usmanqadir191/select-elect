@@ -2,12 +2,12 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/model/local/user_model.dart';
+import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/auth_repository.dart';
 import '../helpers/enums.dart';
 
-class AuthenticationController extends GetxController {
-  Rx<UserModel> userLocaleModel = UserModel().obs;
+class AuthenticationController extends GetxController implements GetxService{
+  Rx<UserLocalModel> userLocaleModel = UserLocalModel().obs;
   AuthenticationRepository authenticationRepository =
       AuthenticationRepository();
   RxBool isEmailSelected = true.obs;
@@ -17,6 +17,7 @@ class AuthenticationController extends GetxController {
   RxBool showConfirmPassword = false.obs;
   String? phoneReceivedId;
   PhoneAuthCredential? phoneAuthCredential;
+  RxBool isVerified = false.obs;
 
   @override
   Future<void> onInit() async {
@@ -160,8 +161,8 @@ class AuthenticationController extends GetxController {
 
   ///googleAuthSignIn
   ///
-  Future<UserModel?> googleAuthSignIn() async {
-    UserModel? userModel = await AuthenticationRepository.googleAuthenticator();
+  Future<UserLocalModel?> googleAuthSignIn() async {
+    UserLocalModel? userModel = await AuthenticationRepository.googleAuthenticator();
     if (userModel != null) {
       connectedWith.value = AppTexts.connectedWithGoogle;
       isSocialSignup.value = true;
@@ -173,8 +174,8 @@ class AuthenticationController extends GetxController {
 
   ///googleAuthSignIn
   ///
-  Future<UserModel?> appleSignIn() async {
-    UserModel? userModel =
+  Future<UserLocalModel?> appleSignIn() async {
+    UserLocalModel? userModel =
         await AuthenticationRepository().appleAuthenticator();
     if (userModel != null) {
       connectedWith.value = AppTexts.connectedWithGoogle;
@@ -194,9 +195,10 @@ class AuthenticationController extends GetxController {
 
   ///function to verify Phone Number with firebase
   ///
-  verifyPhoneNumber(String otp) {
-    phoneAuthCredential =
-        authenticationRepository.verifyPhoneOTP(phoneReceivedId!, otp);
+  verifyPhoneNumber(String otp) async {
+    isVerified.value =
+        await authenticationRepository.verifyPhoneOTP(phoneReceivedId!, otp) ??
+            false;
     if (kDebugMode) {
       print(phoneAuthCredential);
     }
@@ -206,7 +208,7 @@ class AuthenticationController extends GetxController {
   ///reset local user model
   ///
   resetUserLocalModel() {
-    userLocaleModel.value = UserModel();
+    userLocaleModel.value = UserLocalModel();
     update();
   }
 }

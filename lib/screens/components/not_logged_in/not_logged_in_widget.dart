@@ -2,22 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
+import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/util.dart';
 
 class NotLoggedIn extends StatelessWidget {
   const NotLoggedIn({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    Get.lazyPut(() => AuthenticationController());
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -39,7 +45,9 @@ class NotLoggedIn extends StatelessWidget {
           ///
           MainButtonWithIcon(
             onTap: () {
-              Get.toNamed(routeSignUp, arguments: [true]);
+              Get.find<AuthenticationController>().isEmailSelected.value = true;
+              Get.find<AuthenticationController>().update();
+              Get.toNamed(routeSignUp);
             },
             isActive: true,
             title: AppTexts.signUpWithEmail,
@@ -60,7 +68,10 @@ class NotLoggedIn extends StatelessWidget {
           ///
           MainButtonWithIcon(
             onTap: () {
-              Get.toNamed(routeSignUp, arguments: [false]);
+              Get.find<AuthenticationController>().isEmailSelected.value =
+                  false;
+              Get.find<AuthenticationController>().update();
+              Get.toNamed(routeSignUp);
             },
             isActive: true,
             title: AppTexts.continueWithPhone,
@@ -71,20 +82,6 @@ class NotLoggedIn extends StatelessWidget {
             iconColor: AppColors.generalPrimary,
           ),
 
-          //spacer
-          WidgetSpacer(
-            height: 8.h,
-          ),
-
-          ///continue as guest button widget
-          const MainButtonWithIcon(
-            title: AppTexts.continueAsGuest,
-            isBefore: true,
-            isOutlined: true,
-            textColor: AppColors.generalPrimary,
-            iconPath: AppAssets.person,
-            iconColor: AppColors.generalPrimary,
-          ),
           WidgetSpacer(
             height: 16.h,
           ),
@@ -93,12 +90,38 @@ class NotLoggedIn extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               ///sign in with google button
-              CircleBorderedBox(
-                  child: ImageDisplayComponent(
-                imagePath: AppAssets.googleLogo,
-                height: 24.h,
-                width: 24.w,
-              )),
+              GestureDetector(
+                onTap: () async {
+                  Get.find<AuthenticationController>().isSocialSignup.value =
+                      true;
+                  Get.find<AuthenticationController>().connectedWith.value =
+                      AppTexts.connectedWithGoogle;
+                  Get.find<AuthenticationController>().update();
+                  Util.showLoading(AppTexts.pleaseWait);
+                  UserLocalModel? userModel =
+                      await Get.find<AuthenticationController>()
+                          .googleAuthSignIn();
+                  if (userModel?.email != null) {
+                    GeneralResponseModel? generalResponseModel =
+                        await Get.find<AuthApiController>()
+                            .loginWithGoogle(userModel!);
+                    if (generalResponseModel?.status?.success == false &&
+                        (generalResponseModel?.status?.message
+                                ?.contains("User does not exists") ??
+                            false)) {
+                      Get.toNamed(routeSignUp);
+                    }
+                  } else {
+                    Util.dismiss();
+                  }
+                },
+                child: CircleBorderedBox(
+                    child: ImageDisplayComponent(
+                  imagePath: AppAssets.googleLogo,
+                  height: 24.h,
+                  width: 24.w,
+                )),
+              ),
 
               //spacer
               WidgetSpacer(
@@ -106,14 +129,24 @@ class NotLoggedIn extends StatelessWidget {
               ),
 
               //sign in with apple button widget
-              CircleBorderedBox(
-                  child: Center(
-                child: ImageDisplayComponent(
-                  imagePath: AppAssets.appleLogo,
-                  height: 24.h,
-                  width: 24.w,
-                ),
-              ))
+              GestureDetector(
+                onTap: () async {
+                  Get.find<AuthenticationController>().isSocialSignup.value =
+                      true;
+                  Get.find<AuthenticationController>().connectedWith.value =
+                      AppTexts.connectedWithGoogle;
+                  Get.find<AuthenticationController>().update();
+                  await Get.find<AuthenticationController>().appleSignIn();
+                },
+                child: CircleBorderedBox(
+                    child: Center(
+                  child: ImageDisplayComponent(
+                    imagePath: AppAssets.appleLogo,
+                    height: 24.h,
+                    width: 24.w,
+                  ),
+                )),
+              )
             ],
           ),
           //spacer
@@ -140,7 +173,8 @@ class NotLoggedIn extends StatelessWidget {
                 },
                 child: Text(
                   AppTexts.login,
-                  style: AppTextStyle.headingsH4.copyWith(color: AppColors.secondary),
+                  style: AppTextStyle.headingsH4
+                      .copyWith(color: AppColors.secondary),
                 ),
               )
             ],

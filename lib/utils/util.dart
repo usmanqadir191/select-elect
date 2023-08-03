@@ -120,7 +120,7 @@ class Util {
     EasyLoading.dismiss();
   }
 
-  void createAccountToContinue() {
+  createAccountToContinue() {
     Get.bottomSheet(
       ignoreSafeArea: false,
       isDismissible: true,
@@ -134,12 +134,17 @@ class Util {
         return Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                AppTexts.createAccountToContinue,
-                style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    AppTexts.createAccountToContinue,
+                    style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+                  ),
+                ],
               ),
               WidgetSpacer(
                 height: 16.h,

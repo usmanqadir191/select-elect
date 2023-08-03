@@ -2,15 +2,19 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
-import 'package:select_elect/model/local/user_model.dart';
+import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/auth_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
 class AuthApiController extends GetxController implements GetxService {
-  RxBool isGuest = true.obs;
-  RxBool isLogin = false.obs;
   RxBool isLoading = false.obs;
+  RxBool isLogin = false.obs;
+  RxBool isGuest = false.obs;
+  RxString token = "".obs;
+  Rx<UserGlobal> userModel = UserGlobal().obs;
   AuthenticationRepository authenticationRepository =
       AuthenticationRepository();
 
@@ -21,12 +25,14 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///sign up with email function
   ///
-  Future<GeneralResponseModel?> signUpWithEmail(UserModel userModel) async {
+  Future<GeneralResponseModel?> signUpWithEmail(
+      UserLocalModel userModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.signUpWithEmailRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
+
       Util.dismiss();
       Get.find<AuthenticationController>().resetUserLocalModel();
       Get.toNamed(routeLogin);
@@ -43,7 +49,8 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///sign up with phone function
   ///
-  Future<GeneralResponseModel?> signUpWithPhone(UserModel userModel) async {
+  Future<GeneralResponseModel?> signUpWithPhone(
+      UserLocalModel userModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.signUpWithPhoneRepo(userModel);
@@ -65,12 +72,15 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///login with email function
   ///
-  Future<GeneralResponseModel?> loginWithEmail(UserModel userModel) async {
+  Future<GeneralResponseModel?> loginWithEmail(UserLocalModel userModel) async {
     Util.showLoading(AppTexts.verifying);
     GeneralResponseModel? generalResponseModel = await authenticationRepository
         .loginWithEmailRepo(userModel.email!, userModel.password!);
     if (generalResponseModel?.status?.success == true) {
       Get.find<AuthenticationController>().resetUserLocalModel();
+      await loginAsUserLocally(
+          UserGlobal.fromJson(generalResponseModel?.data!['user']),
+          generalResponseModel?.data!['token']);
       Util.dismiss();
       Get.offAllNamed(routeDashboard);
     } else if (generalResponseModel?.status?.success == false &&
@@ -87,13 +97,16 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///login with phone function
   ///
-  Future<GeneralResponseModel?> loginWithPhone(UserModel userModel) async {
+  Future<GeneralResponseModel?> loginWithPhone(UserLocalModel userModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.loginWithPhoneNumberRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
       Get.find<AuthenticationController>().resetUserLocalModel();
       Util.showToast(generalResponseModel!.status!.message!);
+      await loginAsUserLocally(
+          UserGlobal.fromJson(generalResponseModel.data!['user']),
+          generalResponseModel.data!['token']);
       Util.dismiss();
       Get.offAllNamed(routeDashboard);
     } else if (generalResponseModel?.status?.success == false &&
@@ -109,13 +122,17 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///sign up with google
   ///
-  Future<GeneralResponseModel?> signUpWithGoogle(UserModel userModel) async {
+  Future<GeneralResponseModel?> signUpWithGoogle(
+      UserLocalModel userModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.signUpWithGoogleRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
       Get.find<AuthenticationController>().resetUserLocalModel();
       Util.showToast(generalResponseModel!.status!.message!);
+      await loginAsUserLocally(
+          UserGlobal.fromJson(generalResponseModel.data!['user']),
+          generalResponseModel.data!['token']);
       Util.dismiss();
       Get.offAllNamed(routeDashboard);
     } else if (generalResponseModel?.status?.success == false &&
@@ -131,11 +148,15 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///login with google
   ///
-  Future<GeneralResponseModel?> loginWithGoogle(UserModel userModel) async {
+  Future<GeneralResponseModel?> loginWithGoogle(
+      UserLocalModel userModel) async {
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.loginWithGoogleRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
       Get.find<AuthenticationController>().resetUserLocalModel();
+      await loginAsUserLocally(
+          UserGlobal.fromJson(generalResponseModel?.data!['user']),
+          generalResponseModel?.data!['token']);
       Util.dismiss();
       Get.offAllNamed(routeDashboard);
     } else if (generalResponseModel?.status?.success == false &&
@@ -148,5 +169,109 @@ class AuthApiController extends GetxController implements GetxService {
       Util.showToast(AppTexts.errorTryAGainLater);
     }
     return null;
+  }
+
+  updateLocalValues(
+    UserGlobal userModel,
+    String tempToken,
+  ) {
+    token.value = tempToken;
+    changeUserModel(userModel);
+  }
+
+  Future<void> loginAsUserLocally(
+    UserGlobal userModel,
+    String tempToken,
+  ) async {
+    print("userModel.toJson()");
+    print(userModel.toJson());
+    await saveLoginUserInHive(userModel, tempToken);
+
+    isLogin.value = true;
+    isGuest.value = false;
+    updateLocalValues(userModel, tempToken);
+    update();
+  }
+
+  Future<void> saveLoginUserInHive(
+    UserGlobal userGlobal,
+    String tempToken,
+  ) async {
+    final userModelBox = Boxes.getUserModel();
+    final isLoginBox = Boxes.getIsLogin();
+    final isGuestBox = Boxes.getIsGuest();
+    final tokenBox = Boxes.getToken();
+
+    await userModelBox.put(AppTexts.hiveUserModel, userGlobal);
+    await isLoginBox.put(AppTexts.hiveIsLogin, true);
+    await isGuestBox.put(AppTexts.hiveIsGuest, false);
+    await tokenBox.put(AppTexts.hiveToken, tempToken);
+  }
+
+  Future<void> saveInfoInHive(UserGlobal userModel) async {
+    final userModelBox = Boxes.getUserModel();
+    final isLoginBox = Boxes.getIsLogin();
+    final isGuestBox = Boxes.getIsGuest();
+    await userModelBox.put(AppTexts.hiveUserModel, userModel);
+    await isLoginBox.put(AppTexts.hiveIsLogin, true);
+    await isGuestBox.put(AppTexts.hiveIsGuest, false);
+  }
+
+  Future<void> saveLoginGuestInHive() async {
+    final userModelBox = Boxes.getUserModel();
+    final isLoginBox = Boxes.getIsLogin();
+    final isGuestBox = Boxes.getIsGuest();
+    final tokenBox = Boxes.getToken();
+
+    await userModelBox.put(AppTexts.hiveUserModel, UserGlobal());
+    await isLoginBox.put(AppTexts.hiveIsLogin, false);
+    await isGuestBox.put(AppTexts.hiveIsGuest, true);
+    await tokenBox.put(AppTexts.hiveToken, "");
+  }
+
+  Future<void> logoutLocally() async {
+    final userModelBox = Boxes.getUserModel();
+    final isLoginBox = Boxes.getIsLogin();
+    final isGuestBox = Boxes.getIsGuest();
+    final tokenBox = Boxes.getToken();
+
+    await userModelBox.put(AppTexts.hiveUserModel, UserGlobal());
+    await isLoginBox.put(AppTexts.hiveIsLogin, false);
+    await isGuestBox.put(AppTexts.hiveIsGuest, false);
+    await tokenBox.put(AppTexts.hiveToken, "");
+
+    isLogin.value = false;
+    isGuest.value = false;
+    token.value = "";
+    Get.back();
+    Util.dismiss();
+    Get.offAllNamed(routeSplash);
+    changeUserModel(UserGlobal());
+    update();
+  }
+
+  updateIsLoading(bool newValue) {
+    isLoading.value = newValue;
+    update();
+  }
+
+  void changeIsLogin(bool value) {
+    isLogin.value = value;
+    update();
+  }
+
+  void changeIsGuest(bool value) {
+    isGuest.value = value;
+    update();
+  }
+
+  void changeToken(String value) {
+    token.value = value;
+    update();
+  }
+
+  void changeUserModel(UserGlobal tempUserModel) {
+    userModel.value = tempUserModel;
+    update();
   }
 }

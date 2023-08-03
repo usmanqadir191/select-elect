@@ -3,10 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/configs/size_config.dart';
+import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
@@ -36,7 +38,7 @@ class _SplashScreenState extends State<SplashScreen>
       parent: _controller!.view,
       curve: Curves.easeIn,
     );
-    onBoardingNavigation();
+    userNavigationAccordingToTheState();
   }
 
   @override
@@ -96,11 +98,43 @@ class _SplashScreenState extends State<SplashScreen>
 
   ///navigate to on boarding
   ///
-  onBoardingNavigation() {
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
-      Future.delayed(const Duration(seconds: 2), () {
-        Get.offAllNamed(routeOnBoarding);
-      });
-    });
+  userNavigationAccordingToTheState() {
+    WidgetsBinding.instance.addPostFrameCallback(
+      (timeStamp) async {
+        Future.delayed(const Duration(seconds: 2), () async {
+          final box = Boxes.getIsLogin();
+          bool? isLogin = box.get(AppTexts.hiveIsLogin);
+          if (isLogin != null && isLogin == true) {
+            bool navCheck = await Get.find<SplashController>().userIsLogin();
+            if (navCheck) {
+              Get.offAllNamed(routeDashboard);
+              if (Get.context != null) {
+                // await checkVersion(Get.context!);
+              }
+            }
+          } else {
+            final guestBox = Boxes.getIsGuest();
+            bool? isGuest = guestBox.get(AppTexts.hiveIsGuest);
+            if (isGuest != null && isGuest == true) {
+              bool navCheck = await Get.find<SplashController>().guestIsLogin();
+              if (navCheck) {
+                Get.offAllNamed(routeDashboard);
+                if (Get.context != null) {
+                  // await checkVersion(Get.context!);
+                }
+              }
+            } else {
+              bool navCheck = await Get.find<SplashController>().guestIsLogin();
+              if (navCheck) {
+                Get.offAllNamed(routeDashboard);
+                if (Get.context != null) {
+                  // await checkVersion(Get.context!);
+                }
+              }
+            }
+          }
+        });
+      },
+    );
   }
 }

@@ -1,0 +1,53 @@
+import 'package:hive_flutter/hive_flutter.dart';
+
+part 'user_global.g.dart';
+
+@HiveType(typeId: 1)
+class UserGlobal {
+  UserGlobal({
+    this.id,
+    this.firstName,
+    this.lastName,
+    this.email,
+    this.phoneNumber,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  UserGlobal.fromJson(dynamic json) {
+    id = json['id'];
+    firstName = json['first_name'];
+    lastName = json['last_name'];
+    email = json['email'];
+    phoneNumber = json['phone_number'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  @HiveField(1)
+  int? id;
+  @HiveField(2)
+  String? firstName;
+  @HiveField(3)
+  String? lastName;
+  @HiveField(4)
+  String? email;
+  @HiveField(5)
+  String? phoneNumber;
+  @HiveField(6)
+  String? createdAt;
+  @HiveField(7)
+  String? updatedAt;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['id'] = id;
+    map['first_name'] = firstName;
+    map['last_name'] = lastName;
+    map['email'] = email;
+    map['phone_number'] = phoneNumber;
+    map['created_at'] = createdAt;
+    map['updated_at'] = updatedAt;
+    return map;
+  }
+}

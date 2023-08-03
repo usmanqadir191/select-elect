@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,9 +11,18 @@ import 'package:select_elect/utils/util.dart';
 import 'helpers/get_di.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
   await init();
-  await Firebase.initializeApp();
+  WidgetsFlutterBinding.ensureInitialized();
+  if (Platform.isIOS) {
+    await Firebase.initializeApp(
+        options: const FirebaseOptions(
+            apiKey: "AIzaSyBySinAiWmeemuPecbZ6ihc3y2XESNYwCw",
+            appId: "1:403202331111:ios:fa64f53a8c1e8ba556ad42",
+            messagingSenderId: "403202331111",
+            projectId: "selectnelect-21efb"));
+  } else {
+    await Firebase.initializeApp();
+  }
   runApp(const MyApp());
 }
 

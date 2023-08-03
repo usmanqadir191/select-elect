@@ -1,4 +1,4 @@
-class UserModel {
+class UserLocalModel {
   String? firstName;
   String? lastName;
   String? email;
@@ -10,7 +10,7 @@ class UserModel {
   String? accessId;
   bool? isAgeFactorChecked;
 
-  UserModel(
+  UserLocalModel(
       {this.firstName,
       this.lastName,
       this.email,

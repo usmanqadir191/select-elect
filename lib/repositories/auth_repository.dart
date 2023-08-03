@@ -9,7 +9,7 @@ import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
-import 'package:select_elect/model/local/user_model.dart';
+import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/utils/util.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
@@ -19,7 +19,8 @@ class AuthenticationRepository extends ApiHelper {
 
   ///signup with email function
   ///
-  Future<GeneralResponseModel?> signUpWithEmailRepo(UserModel userModel) async {
+  Future<GeneralResponseModel?> signUpWithEmailRepo(
+      UserLocalModel userModel) async {
     dynamic resultData = await super.post(
         "register",
         super.getApiUrls()[signUpWithEmail]!,
@@ -35,7 +36,8 @@ class AuthenticationRepository extends ApiHelper {
 
   ///signup with phone number function
   ///
-  Future<GeneralResponseModel?> signUpWithPhoneRepo(UserModel userModel) async {
+  Future<GeneralResponseModel?> signUpWithPhoneRepo(
+      UserLocalModel userModel) async {
     dynamic resultData = await super.post(
         "register",
         super.getApiUrls()[signUpWithPhone]!,
@@ -51,7 +53,7 @@ class AuthenticationRepository extends ApiHelper {
   ///signup with phone number function
   ///
   Future<GeneralResponseModel?> loginWithPhoneNumberRepo(
-      UserModel userModel) async {
+      UserLocalModel userModel) async {
     try {
       dynamic resultData = await super.post(
           "login",
@@ -69,7 +71,7 @@ class AuthenticationRepository extends ApiHelper {
   ///Register with email function
   ///
   Future<GeneralResponseModel?> signUpWithGoogleRepo(
-      UserModel userModel) async {
+      UserLocalModel userModel) async {
     try {
       dynamic resultData = await super.post(
           "register",
@@ -110,7 +112,8 @@ class AuthenticationRepository extends ApiHelper {
 
   ///Login with google function
   ///
-  Future<GeneralResponseModel?> loginWithGoogleRepo(UserModel userModel) async {
+  Future<GeneralResponseModel?> loginWithGoogleRepo(
+      UserLocalModel userModel) async {
     try {
       dynamic resultData = await super.post(
           "login",
@@ -156,7 +159,6 @@ class AuthenticationRepository extends ApiHelper {
           AppleIDAuthorizationScopes.fullName,
         ],
       );
-
       if (kDebugMode) {
         print(credential);
       }
@@ -189,12 +191,18 @@ class AuthenticationRepository extends ApiHelper {
           Util.dismiss();
           AuthenticationController().update();
         },
-        verificationFailed: (FirebaseAuthException error) {
-          log("in verification failed");
-          if (kDebugMode) {
-            print(error.message);
+        verificationFailed: (FirebaseAuthException e) {
+          if (e.code == 'invalid-phone-number') {
+            Util.showErrorSnackBar('The provided phone number is not valid.');
+          } else if (e.code == "too-many-requests") {
+            Util.showErrorSnackBar('Too many requests, Please try later');
+          } else if (e.code == "code-expired") {
+            Util.showErrorSnackBar(
+                "The SMS code has expired. Please re-send the verification code to try again.");
+          } else {
+            Util.showErrorSnackBar(
+                e.message ?? "Something went wrong, Please Try again");
           }
-          Util.showToast(error.message ?? AppTexts.verificationFailed);
           Util.dismiss();
         },
         codeAutoRetrievalTimeout: (String verificationId) {
@@ -209,24 +217,32 @@ class AuthenticationRepository extends ApiHelper {
 
   ///function to verify phone otp
   ///with firebase
-  PhoneAuthCredential? verifyPhoneOTP(String receivedId, String otp) {
+  Future<bool?> verifyPhoneOTP(String receivedId, String otp) async {
     Util.showLoading(AppTexts.verifying);
     PhoneAuthCredential credential = PhoneAuthProvider.credential(
       verificationId: receivedId,
       smsCode: otp,
     );
-    if (credential.verificationId != null) {}
-    if (kDebugMode) {
-      print("--------Auth Credentials-----------");
-      print(credential.asMap());
-    }
+    bool? result =
+        await firebaseAuth.signInWithCredential(credential).then((value) {
+      Util.dismiss();
+      if (value.user != null) {
+        Util.showErrorSnackBar('OTP successfully confirmed');
+        return true;
+      } else {
+        Util.dismiss();
+        Util.showErrorSnackBar('Verification failed');
+        return false;
+      }
+    });
+
     Util.dismiss();
-    return credential;
+    return result;
   }
 
   ///sign in with google function
   ///
-  static Future<UserModel?> googleAuthenticator() async {
+  static Future<UserLocalModel?> googleAuthenticator() async {
     await _googleSignIn.signOut();
     return await _googleSignIn.signIn().then((result) async {
       if (result != null) {
@@ -243,7 +259,7 @@ class AuthenticationRepository extends ApiHelper {
           log("in authenticity");
           log("access token => ${googleKey.accessToken}");
           log("id token => ${googleKey.idToken}");
-          return UserModel(
+          return UserLocalModel(
               signUpBy: "google",
               email: result.email,
               accessId: result.id,
