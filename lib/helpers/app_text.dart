@@ -367,4 +367,6 @@ class AppTexts {
   static const String codeExpired =
       "The SMS code has expired. Please re-send the verification code to try again.";
   static const String tryAgain = "Something went wrong, Please Try again";
+  static const String iAgreeTo = "I agree to SnE";
+  static const String termsAndConditions = "Terms & Conditions";
 }

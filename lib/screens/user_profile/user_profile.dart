@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -84,7 +85,8 @@ class UserProfile extends StatelessWidget {
                   ),
                   SliverToBoxAdapter(
                     child: UserStates(
-                      politicianName: "Cory Skinner",
+                      politicianName:
+                          "${Get.find<AuthApiController>().userModel.value.firstName ?? ""} ${Get.find<AuthApiController>().userModel.value.lastName ?? ""}",
                       position: "DEMOCRATS",
                       following: "235k",
                       followers: "12k",
@@ -114,7 +116,8 @@ class UserProfile extends StatelessWidget {
                     ),
                 ];
               },
-              body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
+              body: GetBuilder<MediaPreviewController>(
+                  builder: (mediaPreviewCon) {
                 if (profileViewCon.isProfileLocked.value == false) {
                   return Container(
                     color: AppColors.background,

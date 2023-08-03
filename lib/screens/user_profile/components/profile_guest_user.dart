@@ -29,55 +29,58 @@ class ProfileGuestUser extends StatelessWidget {
         children: [
           Get.find<AuthApiController>().isGuest.isTrue
               ? const NotLoggedIn()
-              : Column(
-                  children: [
-                    ClipOval(
-                      child: Image.asset(
-                        AppAssets.userImage,
-                        width: 80.w,
-                        height: 80.w,
-                        fit: BoxFit.cover,
+              : Padding(
+                  padding: EdgeInsets.all(16.h),
+                  child: Column(
+                    children: [
+                      ClipOval(
+                        child: Image.asset(
+                          AppAssets.userImage,
+                          width: 80.w,
+                          height: 80.w,
+                          fit: BoxFit.cover,
+                        ),
                       ),
-                    ),
-                    WidgetSpacer(
-                      height: 16.h,
-                    ),
-                    Text(
-                      "Cory Skinner",
-                      style: AppTextStyle.headingH6.copyWith(
-                        fontSize: 20.sp,
+                      WidgetSpacer(
+                        height: 16.h,
                       ),
-                    ),
-                    WidgetSpacer(
-                      height: 16.h,
-                    ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: MainButton(
-                            title: AppTexts.viewProfile,
-                            isActive: true,
-                            padding: EdgeInsets.symmetric(vertical: 10.h),
-                            titleStyle: AppTextStyle.bodyNormalBold.copyWith(
-                                fontSize: 16.sp, color: AppColors.background),
-                            onTap: () {
-                              Get.toNamed(routesUserProfile);
-                            },
+                      Text(
+                        "${Get.find<AuthApiController>().userModel.value.firstName ?? ""} ${Get.find<AuthApiController>().userModel.value.lastName ?? ""}",
+                        style: AppTextStyle.headingH6.copyWith(
+                          fontSize: 20.sp,
+                        ),
+                      ),
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: MainButton(
+                              title: AppTexts.viewProfile,
+                              isActive: true,
+                              padding: EdgeInsets.symmetric(vertical: 10.h),
+                              titleStyle: AppTextStyle.bodyNormalBold.copyWith(
+                                  fontSize: 16.sp, color: AppColors.background),
+                              onTap: () {
+                                Get.toNamed(routesUserProfile);
+                              },
+                            ),
                           ),
-                        ),
-                        WidgetSpacer(
-                          width: 8.w,
-                        ),
-                        CommonIconButton(
-                          svg: AppAssets.editSvg,
-                          // height: ,
+                          WidgetSpacer(
+                            width: 8.w,
+                          ),
+                          CommonIconButton(
+                            svg: AppAssets.editSvg,
+                            // height: ,
 
-                          onTap: () {},
-                          fillColor: AppColors.white,
-                        ),
-                      ],
-                    )
-                  ],
+                            onTap: () {},
+                            fillColor: AppColors.white,
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
                 )
         ],
       ),

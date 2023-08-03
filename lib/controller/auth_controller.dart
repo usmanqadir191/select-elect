@@ -6,7 +6,7 @@ import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/auth_repository.dart';
 import '../helpers/enums.dart';
 
-class AuthenticationController extends GetxController implements GetxService{
+class AuthenticationController extends GetxController implements GetxService {
   Rx<UserLocalModel> userLocaleModel = UserLocalModel().obs;
   AuthenticationRepository authenticationRepository =
       AuthenticationRepository();
@@ -104,6 +104,13 @@ class AuthenticationController extends GetxController implements GetxService{
     update();
   }
 
+  ///toggle terms and conditions button state
+  toggleTermsChecked() {
+    userLocaleModel.value.isTermsChecked =
+        !userLocaleModel.value.isTermsChecked!;
+    update();
+  }
+
   ///function to toggle
   ///password visibility icon state
   checkPasswordEyeIconVisibility() {
@@ -162,7 +169,8 @@ class AuthenticationController extends GetxController implements GetxService{
   ///googleAuthSignIn
   ///
   Future<UserLocalModel?> googleAuthSignIn() async {
-    UserLocalModel? userModel = await AuthenticationRepository.googleAuthenticator();
+    UserLocalModel? userModel =
+        await AuthenticationRepository.googleAuthenticator();
     if (userModel != null) {
       connectedWith.value = AppTexts.connectedWithGoogle;
       isSocialSignup.value = true;

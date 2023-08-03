@@ -9,6 +9,7 @@ class UserLocalModel {
   String? accessToken;
   String? accessId;
   bool? isAgeFactorChecked;
+  bool? isTermsChecked;
 
   UserLocalModel(
       {this.firstName,
@@ -20,5 +21,6 @@ class UserLocalModel {
       this.signUpBy,
       this.accessToken,
       this.accessId,
-      this.isAgeFactorChecked = false});
+      this.isAgeFactorChecked = false,
+      this.isTermsChecked = false});
 }

@@ -1,8 +1,10 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/configs/size_config.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -56,41 +58,54 @@ class _SplashScreenState extends State<SplashScreen>
         width: SizeConfig.screenWidth,
         color: AppColors.background,
         alignment: Alignment.center,
-        child: ScaleTransition(
-          scale: _animation!,
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SvgDisplayComponent(
-                iconPath: AppAssets.logo,
-                height: 48.w,
-                width: 42.h,
-              ),
-              WidgetSpacer(
-                width: 12.w,
-              ),
-              RichText(
-                text: TextSpan(
-                    text: AppTexts.select,
-                    style: AppTextStyle.headingsH4
-                        .copyWith(fontSize: 32.sp, color: AppColors.primary),
-                    children: [
-                      TextSpan(
-                          text: AppTexts.n,
+        margin: EdgeInsets.symmetric(vertical: 30.h),
+        child: Column(
+          children: [
+            Expanded(
+              child: ScaleTransition(
+                scale: _animation!,
+                alignment: Alignment.center,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SvgDisplayComponent(
+                      iconPath: AppAssets.logo,
+                      height: 48.w,
+                      width: 42.h,
+                    ),
+                    WidgetSpacer(
+                      width: 12.w,
+                    ),
+                    RichText(
+                      text: TextSpan(
+                          text: AppTexts.select,
                           style: AppTextStyle.headingsH4.copyWith(
-                              fontSize: 32.sp, color: AppColors.accent),
-                          children: const [TextSpan()]),
-                      TextSpan(
-                          text: AppTexts.elect,
-                          style: AppTextStyle.headingsH4.copyWith(
-                              fontSize: 32.sp, color: AppColors.secondary500),
-                          children: const [TextSpan()]),
-                    ]),
+                              fontSize: 32.sp, color: AppColors.primary),
+                          children: [
+                            TextSpan(
+                                text: AppTexts.n,
+                                style: AppTextStyle.headingsH4.copyWith(
+                                    fontSize: 32.sp, color: AppColors.accent),
+                                children: const [TextSpan()]),
+                            TextSpan(
+                                text: AppTexts.elect,
+                                style: AppTextStyle.headingsH4.copyWith(
+                                    fontSize: 32.sp,
+                                    color: AppColors.secondary500),
+                                children: const [TextSpan()]),
+                          ]),
+                    ),
+                  ],
+                ),
               ),
-            ],
-          ),
+            ),
+            CupertinoActivityIndicator(
+              animating: true,
+              color: AppColors.generalPrimary,
+              radius: kBorderRadius20,
+            ),
+          ],
         ),
       ),
     );
@@ -101,7 +116,7 @@ class _SplashScreenState extends State<SplashScreen>
   userNavigationAccordingToTheState() {
     WidgetsBinding.instance.addPostFrameCallback(
       (timeStamp) async {
-        Future.delayed(const Duration(seconds: 2), () async {
+        Future.delayed(const Duration(milliseconds: 1000), () async {
           final box = Boxes.getIsLogin();
           bool? isLogin = box.get(AppTexts.hiveIsLogin);
           if (isLogin != null && isLogin == true) {
