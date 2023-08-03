@@ -18,12 +18,12 @@ class GeneralResponseModel {
 
   Status? status;
   List<dynamic>? error;
-  Map<String, dynamic>? data;
+  dynamic data;
 
   GeneralResponseModel copyWith({
     Status? status,
     List<dynamic>? error,
-    Map<String, dynamic>? data,
+    dynamic data,
   }) =>
       GeneralResponseModel(
         status: status ?? this.status,
