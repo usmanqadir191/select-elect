@@ -30,6 +30,118 @@ class AddPoliticalExperienceForm extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  AppTexts.wasElected,
+                  style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+                ),
+                Container(
+                  decoration: BoxDecoration(
+                      color: politicianController.politicalExperience.value.wasElected!
+                          ? AppColors.primary
+                          : AppColors.white,
+                      border: Border.all(color: AppColors.generalTertiary),
+                      borderRadius: BorderRadius.circular(100.r)),
+                  child: CustomSwitch(
+                      value: politicianController.politicalExperience.value.wasElected!,
+                      onChanged: (v) {
+                        politicianController.politicalExperience.value.wasElected = v;
+                        politicianController.update();
+                      }),
+                )
+              ],
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: CommonDropdownFormField(
+                    label: AppTexts.yearOfElection,
+                    isRequired: true,
+                    hintText: Text(
+                      AppTexts.year,
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    ),
+                    items: years
+                        .map((String item) => DropdownMenuItem<String>(
+                              value: item,
+                              child: Text(
+                                item,
+                                style: AppTextStyle.bodyNormalRegular,
+                                // overflow: TextOverflow.ellipsis,
+                              ),
+                            ))
+                        .toList(),
+                    onChanged: (dynamic value) {
+                      ///TODO
+                    },
+                  ),
+                ),
+                WidgetSpacer(
+                  width: 16.w,
+                ),
+                Expanded(
+                  child: CommonDropdownFormField(
+                    label: AppTexts.termExpiration,
+                    isRequired: true,
+                    hintText: Text(
+                      AppTexts.year,
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    ),
+                    items: years
+                        .map((String item) => DropdownMenuItem<String>(
+                              value: item,
+                              child: Text(
+                                item,
+                                style: AppTextStyle.bodyNormalRegular,
+                                // overflow: TextOverflow.ellipsis,
+                              ),
+                            ))
+                        .toList(),
+                    onChanged: (dynamic value) {
+                      ///TODO
+                    },
+                  ),
+                ),
+              ],
+            ),
+
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            CommonDropdownFormField(
+              label: AppTexts.position,
+              isRequired: true,
+              hintText: Text(
+                AppTexts.position,
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+              ),
+              items: positions
+                  .map((String item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(
+                          item,
+                          style: AppTextStyle.bodyNormalRegular,
+                          // overflow: TextOverflow.ellipsis,
+                        ),
+                      ))
+                  .toList(),
+              onChanged: (dynamic value) {
+                ///TODO
+              },
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+
             ///election year dropdown
             CommonDropdownFormField(
               label: AppTexts.state,
@@ -52,26 +164,6 @@ class AddPoliticalExperienceForm extends StatelessWidget {
               onChanged: (dynamic value) {
                 ///TODO of state change
               },
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  AppTexts.wasElected,
-                  style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
-                ),
-                CustomSwitch(
-                    value: politicianController.politicalExperience.value.wasElected!,
-                    onChanged: (v) {
-                      politicianController.politicalExperience.value.wasElected = v;
-                      politicianController.update();
-                    })
-              ],
             ),
             WidgetSpacer(
               height: 16.h,
@@ -104,33 +196,6 @@ class AddPoliticalExperienceForm extends StatelessWidget {
               height: 16.h,
             ),
 
-            ///party affiliation
-            CommonDropdownFormField(
-              label: AppTexts.position,
-              isRequired: true,
-              hintText: Text(
-                AppTexts.position,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-              ),
-              items: positions
-                  .map((String item) => DropdownMenuItem<String>(
-                        value: item,
-                        child: Text(
-                          item,
-                          style: AppTextStyle.bodyNormalRegular,
-                          // overflow: TextOverflow.ellipsis,
-                        ),
-                      ))
-                  .toList(),
-              onChanged: (dynamic value) {
-                ///TODO
-              },
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-
             ///position dropdown
             CommonDropdownFormField(
               label: AppTexts.typeOfElections,
@@ -141,33 +206,6 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                     .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: positions
-                  .map((String item) => DropdownMenuItem<String>(
-                        value: item,
-                        child: Text(
-                          item,
-                          style: AppTextStyle.bodyNormalRegular,
-                          // overflow: TextOverflow.ellipsis,
-                        ),
-                      ))
-                  .toList(),
-              onChanged: (dynamic value) {
-                ///TODO
-              },
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-
-            ///type of elections dropdown
-            CommonDropdownFormField(
-              label: AppTexts.yearOfElection,
-              isRequired: true,
-              hintText: Text(
-                AppTexts.year,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-              ),
-              items: years
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(

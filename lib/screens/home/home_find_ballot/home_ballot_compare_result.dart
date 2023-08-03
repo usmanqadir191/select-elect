@@ -9,11 +9,13 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
+import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
 import 'package:select_elect/screens/home/component/table_row.dart';
 import 'package:select_elect/screens/home_politician_profile/component/expandable_text.dart';
+import 'package:select_elect/screens/home_politician_profile/component/social_media_accordion.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class HomeBallotCompareResult extends StatelessWidget {
@@ -159,25 +161,246 @@ class HomeBallotCompareResult extends StatelessWidget {
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                 ]),
-                                const TableRow(children: [
-                                  TableRowTile(value: "145k", heading: AppTexts.follower),
-                                  TableRowTile(value: "145k", heading: AppTexts.follower),
+                                TableRow(children: [
+                                  TableRowTile(
+                                    value: "145k",
+                                    heading: AppTexts.endorsements,
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
+                                  TableRowTile(
+                                    value: "145k",
+                                    heading: AppTexts.endorsements,
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                    value: "145k",
+                                    heading: AppTexts.likes,
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
+                                  TableRowTile(
+                                    value: "145k",
+                                    heading: AppTexts.likes,
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                    value: "145k",
+                                    heading: AppTexts.volunteers,
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
+                                  TableRowTile(
+                                    value: "145k",
+                                    heading: AppTexts.volunteers,
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
                                 ]),
                                 const TableRow(children: [
                                   TableRowTile(
-                                      value: "15k", heading: AppTexts.endorsements),
+                                    value:
+                                        "lorem ipsum sit amet dolor and is a dummy text masma ",
+                                    heading: AppTexts.about,
+                                  ),
                                   TableRowTile(
-                                      value: "12k", heading: AppTexts.endorsements),
+                                    value:
+                                        "lorem ipsum sit amet dolor and is a dummy text masma ",
+                                    heading: AppTexts.about,
+                                  ),
                                 ]),
                                 const TableRow(children: [
-                                  TableRowTile(value: "152k", heading: AppTexts.likes),
-                                  TableRowTile(value: "122k", heading: AppTexts.likes),
+                                  TableRowTile(
+                                    value: " joseph-r-biden@selectnelect.com",
+                                    heading: AppTexts.email,
+                                  ),
+                                  TableRowTile(
+                                    value: "joseph-r-biden@selectnelect.com",
+                                    heading: AppTexts.email,
+                                  ),
                                 ]),
                                 const TableRow(children: [
                                   TableRowTile(
-                                      value: "152k", heading: AppTexts.volunteers),
+                                    value: " Nov 20, 1942",
+                                    heading: "Date of Birth",
+                                  ),
                                   TableRowTile(
-                                      value: "122k", heading: AppTexts.volunteers),
+                                    value: "jNov 20, 1942",
+                                    heading: "Date of Birth",
+                                  ),
+                                ]),
+                                const TableRow(children: [
+                                  TableRowTile(
+                                    value:
+                                        " 1600 Pennsylvania Avenue, Northwest, Washington, 20500",
+                                    heading: "Location",
+                                  ),
+                                  TableRowTile(
+                                    value:
+                                        "1600 Pennsylvania Avenue, Northwest, Washington, 20500",
+                                    heading: "Location",
+                                  ),
+                                ]),
+                                const TableRow(children: [
+                                  TableRowTile(
+                                    value: "Male",
+                                    heading: "Gender",
+                                  ),
+                                  TableRowTile(
+                                    value: "Male",
+                                    heading: "Gender",
+                                  ),
+                                ]),
+                                const TableRow(children: [
+                                  TableRowTile(
+                                    value: "www.whitehouse.gov",
+                                    heading: "Website",
+                                  ),
+                                  TableRowTile(
+                                    value: "www.whitehouse.gov",
+                                    heading: "Website",
+                                  ),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                    valueWidget: Container(
+                                      margin: EdgeInsets.only(top: 2.h),
+                                      child: Row(
+                                        children: [
+                                          CircleBorderedBox(
+                                              child: SvgPicture.asset(
+                                            AppAssets.facebookSvg,
+                                            height: 20.w,
+                                            width: 20.w,
+                                          )),
+                                          CircleBorderedBox(
+                                              child: SvgPicture.asset(
+                                            AppAssets.twitterSvg,
+                                            height: 20.w,
+                                            width: 20.w,
+                                          )),
+                                          CircleBorderedBox(
+                                              child: SvgPicture.asset(
+                                            AppAssets.facebookSvg,
+                                            height: 20.h,
+                                            width: 20.h,
+                                          )),
+                                        ],
+                                      ),
+                                    ),
+                                    heading: "Social Media",
+                                  ),
+                                  TableRowTile(
+                                    valueWidget: Container(
+                                      margin: EdgeInsets.only(top: 2.h),
+                                      child: Row(
+                                        children: [
+                                          CircleBorderedBox(
+                                              child: SvgPicture.asset(
+                                            AppAssets.facebookSvg,
+                                            height: 20.w,
+                                            width: 20.w,
+                                          )),
+                                          CircleBorderedBox(
+                                              child: SvgPicture.asset(
+                                            AppAssets.twitterSvg,
+                                            height: 20.w,
+                                            width: 20.w,
+                                          )),
+                                          CircleBorderedBox(
+                                              child: SvgPicture.asset(
+                                            AppAssets.facebookSvg,
+                                            height: 20.h,
+                                            width: 20.h,
+                                          )),
+                                        ],
+                                      ),
+                                    ),
+                                    heading: "Social Media",
+                                  ),
+                                ]),
+                              ],
+                            )
+                          : const SizedBox()),
+                  CommonExpandable(
+                      onExpand: () {
+                        homeController.isUserEngageOpen.value =
+                            !homeController.isUserEngageOpen.value;
+                        homeController.update();
+                      },
+                      showBorder: homeController.isUserEngageOpen.isTrue ? false : true,
+                      heading: AppTexts.positionOnIssues,
+                      svgImg: homeController.isUserEngageOpen.isTrue
+                          ? AppAssets.angleUp
+                          : AppAssets.angleDown,
+                      expandData: homeController.isUserEngageOpen.isTrue
+                          ? Table(
+                              border: TableBorder.all(
+                                  color: AppColors.generalTertiary, width: 1),
+                              children: const [
+                                TableRow(children: [
+                                  TableRowTile(
+                                      value: "lorem ipsum sit amet dolor ",
+                                      heading: "Economy"),
+                                  TableRowTile(
+                                      value:
+                                          "lorem ipsum sit amet dolor and is a dummy text masma ",
+                                      heading: "Economy"),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(value: "N/A", heading: "Gun Regulation"),
+                                  TableRowTile(value: "N/A", heading: "Gun Regulation"),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(value: "N/A", heading: "Healthcare"),
+                                  TableRowTile(value: "N/A", heading: "Healthcare"),
+                                ]),
+                              ],
+                            )
+                          : const SizedBox()),
+                  CommonExpandable(
+                      onExpand: () {
+                        homeController.isUserEngageOpen.value =
+                            !homeController.isUserEngageOpen.value;
+                        homeController.update();
+                      },
+                      showBorder: homeController.isUserEngageOpen.isTrue ? false : true,
+                      heading: AppTexts.politicalExperience,
+                      svgImg: homeController.isUserEngageOpen.isTrue
+                          ? AppAssets.angleUp
+                          : AppAssets.angleDown,
+                      expandData: homeController.isUserEngageOpen.isTrue
+                          ? Table(
+                              border: TableBorder.all(
+                                  color: AppColors.generalTertiary, width: 1),
+                              children: const [
+                                TableRow(children: [
+                                  TableRowTile(
+                                      showBadge: true,
+                                      badgeColor: AppColors.stateWarning500,
+                                      badgeText: "Running",
+                                      value: "President of the United States ",
+                                      heading: "2024"),
+                                  TableRowTile(value: "N/A ", heading: "2024"),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                      value: "President of the United States",
+                                      heading: "2020"),
+                                  TableRowTile(
+                                      showBadge: true,
+                                      value: "President of the United States",
+                                      heading: "2020"),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                      showBadge: true,
+                                      value: "Vice President of the United States",
+                                      heading: "2016"),
+                                  TableRowTile(
+                                      showBadge: true,
+                                      value: "Vice President of the United States",
+                                      heading: "2016"),
                                 ]),
                               ],
                             )
@@ -189,7 +412,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                             !homeController.isPositionOPen.value;
                         homeController.update();
                       },
-                      heading: AppTexts.positionOnIssues,
+                      heading: AppTexts.professionalExperience,
                       svgImg: homeController.isPositionOPen.isTrue
                           ? AppAssets.angleUp
                           : AppAssets.angleDown,
@@ -200,21 +423,42 @@ class HomeBallotCompareResult extends StatelessWidget {
                               children: [
                                 TableRow(children: [
                                   TableRowTile(
-                                      value:
-                                          "lorem ipsum sit amet dolor and is a dummy text masma",
-                                      heading: "Economy",
+                                      valueWidget: Column(
+                                        children: [
+                                          Text(
+                                            "Lawyer – Lawrence Firm LLC",
+                                            style: AppTextStyle.bodySmallBold,
+                                          ),
+                                          const ExpandableText(
+                                            max: 0.5,
+                                            text:
+                                                "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
+                                            collapseTextName: " read less",
+                                            expandTextName: " read more",
+                                          ),
+                                        ],
+                                      ),
+                                      heading: "2018 – 2020",
                                       style: AppTextStyle.bodyNormalRegular.copyWith(
                                         fontSize: 14.sp,
                                       )),
                                   TableRowTile(
-                                    valueWidget: const ExpandableText(
-                                      max: 0.5,
-                                      text:
-                                          "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
-                                      collapseTextName: " read less",
-                                      expandTextName: " read more",
+                                    valueWidget: Column(
+                                      children: [
+                                        Text(
+                                          "Lawyer – Lawrence Firm LLC",
+                                          style: AppTextStyle.bodySmallBold,
+                                        ),
+                                        const ExpandableText(
+                                          max: 0.5,
+                                          text:
+                                              "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
+                                          collapseTextName: " read less",
+                                          expandTextName: " read more",
+                                        ),
+                                      ],
                                     ),
-                                    heading: "Economy",
+                                    heading: "2018 – 2020",
                                     style: AppTextStyle.bodyNormalRegular.copyWith(
                                       fontSize: 14.sp,
                                     ),
@@ -222,31 +466,107 @@ class HomeBallotCompareResult extends StatelessWidget {
                                 ]),
                                 TableRow(children: [
                                   TableRowTile(
-                                      value: "N/A",
-                                      heading: "Gun Regulation",
-                                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                                        fontSize: 14.sp,
-                                      )),
+                                    value: "Lawyer – Lawrence Firm LLC",
+                                    heading: "2014 – 2016",
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
                                   TableRowTile(
-                                      value: "N/A",
-                                      heading: "Gun Regulation",
+                                      value: "",
+                                      heading: "",
                                       style: AppTextStyle.bodyNormalRegular.copyWith(
                                         fontSize: 14.sp,
                                       )),
                                 ]),
+                              ],
+                            )
+                          : const SizedBox()),
+                  CommonExpandable(
+                      showBorder: homeController.isPositionOPen.isTrue ? false : true,
+                      onExpand: () {
+                        homeController.isPositionOPen.value =
+                            !homeController.isPositionOPen.value;
+                        homeController.update();
+                      },
+                      heading: AppTexts.volunteerWork,
+                      svgImg: homeController.isPositionOPen.isTrue
+                          ? AppAssets.angleUp
+                          : AppAssets.angleDown,
+                      expandData: homeController.isPositionOPen.isTrue
+                          ? Table(
+                              border: TableBorder.all(
+                                  color: AppColors.generalTertiary, width: 1),
+                              children: [
                                 TableRow(children: [
                                   TableRowTile(
-                                      value: "N/A",
-                                      heading: "Healthcare",
+                                      valueWidget: Column(
+                                        children: [
+                                          Text(
+                                            "Lawyer – Lawrence Firm LLC",
+                                            style: AppTextStyle.bodySmallBold,
+                                          ),
+                                          const ExpandableText(
+                                            max: 0.5,
+                                            text:
+                                                "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
+                                            collapseTextName: " read less",
+                                            expandTextName: " read more",
+                                          ),
+                                        ],
+                                      ),
+                                      heading: "2018 – 2020",
                                       style: AppTextStyle.bodyNormalRegular.copyWith(
                                         fontSize: 14.sp,
                                       )),
                                   TableRowTile(
-                                      value: "N/A",
-                                      heading: "Healthcare",
-                                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                                        fontSize: 14.sp,
-                                      )),
+                                    valueWidget: Column(
+                                      children: [
+                                        Text(
+                                          "Lawyer – Lawrence Firm LLC",
+                                          style: AppTextStyle.bodySmallBold,
+                                        ),
+                                        const ExpandableText(
+                                          max: 0.5,
+                                          text:
+                                              "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
+                                          collapseTextName: " read less",
+                                          expandTextName: " read more",
+                                        ),
+                                      ],
+                                    ),
+                                    heading: "2018 – 2020",
+                                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                                      fontSize: 14.sp,
+                                    ),
+                                  ),
+                                ]),
+                              ],
+                            )
+                          : const SizedBox()),
+                  CommonExpandable(
+                      onExpand: () {
+                        homeController.isUserEngageOpen.value =
+                            !homeController.isUserEngageOpen.value;
+                        homeController.update();
+                      },
+                      showBorder: homeController.isUserEngageOpen.isTrue ? false : true,
+                      heading: AppTexts.education,
+                      svgImg: homeController.isUserEngageOpen.isTrue
+                          ? AppAssets.angleUp
+                          : AppAssets.angleDown,
+                      expandData: homeController.isUserEngageOpen.isTrue
+                          ? Table(
+                              border: TableBorder.all(
+                                  color: AppColors.generalTertiary, width: 1),
+                              children: [
+                                TableRow(children: [
+                                  TableRowTile(
+                                      value: "Lawyer – New York University ",
+                                      style: AppTextStyle.bodySmallBold,
+                                      heading: "2018 – 2020"),
+                                  TableRowTile(
+                                      value: "Lawyer – New York University",
+                                      style: AppTextStyle.bodySmallBold,
+                                      heading: "2018 – 2020"),
                                 ]),
                               ],
                             )
