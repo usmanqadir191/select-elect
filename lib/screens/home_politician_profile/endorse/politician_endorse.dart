@@ -1,3 +1,6 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -34,8 +37,7 @@ class PoliticianEndorse extends StatelessWidget {
               child: MainButton(
                 title: AppTexts.submit,
                 isActive: true,
-                titleStyle:
-                    AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                 padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                 textColor: AppColors.background,
                 onTap: () {},
@@ -89,68 +91,82 @@ class PoliticianEndorse extends StatelessWidget {
                   itemCount: whoIsEndorsing.length,
                   shrinkWrap: true,
                   padding: EdgeInsets.zero,
+                  physics: NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
-                    return Container(
-                      margin: EdgeInsets.only(top: 8.h),
-                      child: CommonRadioTile(
-                        isImageRequired: false,
-                        selectedValue:
-                            homeController.selectedEndorseType.value.isNotEmpty
-                                ? homeController.selectedEndorseType.value
-                                : "",
-                        radioButtonValue: whoIsEndorsing[index],
-                        onPressed: () {
-                          homeController
-                              .updateSelectEndorsingType(whoIsEndorsing[index]);
-                        },
-                      ),
+                    return Column(
+                      children: [
+                        Container(
+                          margin: EdgeInsets.only(top: 8.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue:
+                                homeController.selectedEndorseType.value.isNotEmpty
+                                    ? homeController.selectedEndorseType.value
+                                    : "",
+                            radioButtonValue: whoIsEndorsing[index],
+                            onPressed: () {
+                              homeController
+                                  .updateSelectEndorsingType(whoIsEndorsing[index]);
+                              homeController.updateEndorseSelectedIndex(index);
+
+                              log(homeController.selectedEndorseIndex.toString());
+                            },
+                          ),
+                        ),
+                        if (index != 0 &&
+                            index == homeController.selectedEndorseIndex.value)
+                          if (homeController.selectedEndorseType.value == "My Page" ||
+                              homeController.selectedEndorseType.value == "My Parties" ||
+                              homeController.selectedEndorseType.value ==
+                                  "My Organizations")
+                            Container(
+                              margin: EdgeInsets.only(top: 8.h),
+                              padding:
+                                  EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(kBorderRadius8),
+                                  border: Border.all(color: AppColors.generalTertiary)),
+                              child: ListView.builder(
+                                itemCount: whoIsEndorsingGroups.length,
+                                shrinkWrap: true,
+                                padding: EdgeInsets.zero,
+                                itemBuilder: (context, index) {
+                                  return Container(
+                                    margin: EdgeInsets.only(top: 8.h),
+                                    child: Column(
+                                      children: [
+                                        CommonRadioTile(
+                                          isImageRequired: true,
+                                          selectedValue: homeController
+                                                  .selectedEndorseGroup.value.isNotEmpty
+                                              ? homeController.selectedEndorseGroup.value
+                                              : "",
+                                          radioButtonValue: whoIsEndorsingGroups[index],
+                                          onPressed: () {
+                                            homeController.updateSelectEndorsingTypeGroup(
+                                                whoIsEndorsingGroups[index]);
+                                          },
+                                        ),
+                                        if (index != whoIsEndorsingGroups.length - 1)
+                                          WidgetSpacer(
+                                            height: 12.h,
+                                          ),
+                                        index != whoIsEndorsingGroups.length - 1
+                                            ? const CommonDivider()
+                                            : const SizedBox(),
+                                      ],
+                                    ),
+                                  );
+                                },
+                              ),
+                            )
+                      ],
                     );
                   },
                 ),
                 WidgetSpacer(
-                  height: 8.h,
+                  height: Platform.isIOS ? 40.h : 16.h,
                 ),
-                if (homeController.selectedEndorseType.value == "My Page")
-                  Container(
-                    padding:
-                        EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(kBorderRadius8),
-                        border: Border.all(color: AppColors.generalTertiary)),
-                    child: ListView.builder(
-                      itemCount: whoIsEndorsingGroups.length,
-                      shrinkWrap: true,
-                      padding: EdgeInsets.zero,
-                      itemBuilder: (context, index) {
-                        return Container(
-                          margin: EdgeInsets.only(top: 8.h),
-                          child: Column(
-                            children: [
-                              CommonRadioTile(
-                                isImageRequired: true,
-                                selectedValue: homeController
-                                        .selectedEndorseGroup.value.isNotEmpty
-                                    ? homeController.selectedEndorseGroup.value
-                                    : "",
-                                radioButtonValue: whoIsEndorsingGroups[index],
-                                onPressed: () {
-                                  homeController.updateSelectEndorsingTypeGroup(
-                                      whoIsEndorsingGroups[index]);
-                                },
-                              ),
-                              if (index != whoIsEndorsingGroups.length - 1)
-                                WidgetSpacer(
-                                  height: 12.h,
-                                ),
-                              index != whoIsEndorsingGroups.length - 1
-                                  ? const CommonDivider()
-                                  : const SizedBox(),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                  )
               ],
             ),
           ),

@@ -8,12 +8,18 @@ class TableRowTile extends StatelessWidget {
   final String? value;
   final Widget? valueWidget;
   final TextStyle? style;
+  final bool? showBadge;
+  final Color? badgeColor;
+  final String? badgeText;
   const TableRowTile({
     super.key,
     this.value,
     required this.heading,
     this.valueWidget,
     this.style,
+    this.showBadge = false,
+    this.badgeColor,
+    this.badgeText,
   });
 
   @override
@@ -23,10 +29,26 @@ class TableRowTile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            heading,
-            style: AppTextStyle.bodyNormalRegular
-                .copyWith(color: AppColors.generalSecondary),
+          Row(
+            children: [
+              Text(
+                heading,
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(color: AppColors.generalSecondary),
+              ),
+              if (showBadge == true)
+                Container(
+                  margin: EdgeInsets.only(left: 4.w),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+                  decoration: BoxDecoration(
+                      color: badgeColor ?? AppColors.statesSuccess500,
+                      borderRadius: BorderRadius.circular(40.r)),
+                  child: Text(
+                    badgeText ?? "Success",
+                    style: AppTextStyle.captionMedium.copyWith(color: AppColors.white),
+                  ),
+                )
+            ],
           ),
           value != null
               ? Text(value ?? "",

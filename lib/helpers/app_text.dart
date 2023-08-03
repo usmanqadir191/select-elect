@@ -67,7 +67,8 @@ class AppTexts {
       "Please open the link from your email app and verify your account";
   static const String verifyEmailAddress = "Verify Email Address";
   static const String state = "State";
-  static const String yearOfElection = "Year of Election";
+  static const String yearOfElection = "Year Elected";
+  static const String termExpiration = "Expiration of Term";
   static const String incumbents = "Incumbents";
   static const String candidates = "Candidates";
   static const String follower = "Followers";
@@ -355,8 +356,7 @@ class AppTexts {
   static const String thisProfileUnderReview = "This profile is under review";
   static const String deletePageWarning =
       "Green Party will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
-  static const String errorTryAGainLater =
-      "An error occurred, please try again later";
+  static const String errorTryAGainLater = "An error occurred, please try again later";
   static const String pleaseWait = "Please wait";
   static const String associatedPolitician = "Associated Politicians";
   static const String all = "All";

@@ -6,8 +6,7 @@ import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 
-class HomeController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+class HomeController extends GetxController with GetSingleTickerProviderStateMixin {
   late TabController tabController;
   late TabController postInfoTabController;
   ScrollController? scrollController = ScrollController();
@@ -37,19 +36,17 @@ class HomeController extends GetxController
   RxString selectedEndorseGroup = "".obs;
   RxList<String> selectedVolunteerType = <String>[].obs;
   RxString filterState = "".obs;
-
+  RxInt selectedEndorseIndex = 0.obs;
   @override
   Future<void> onInit() async {
     super.onInit();
     tabController = TabController(length: 5, vsync: this);
     scrollController!.addListener(() {
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.forward) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
         isProfileScroll.value = false;
         update();
       }
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.reverse) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
         isProfileScroll.value = true;
         update();
       }
@@ -159,6 +156,11 @@ class HomeController extends GetxController
 
   updateStatInfoTab(int index) {
     tabController.index = index;
+    update();
+  }
+
+  updateEndorseSelectedIndex(int index) {
+    selectedEndorseIndex.value = index;
     update();
   }
 }

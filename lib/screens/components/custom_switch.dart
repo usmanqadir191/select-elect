@@ -15,7 +15,7 @@ class CustomSwitch extends StatelessWidget {
         // overrides the default green color of the track
         activeColor: AppColors.primary,
         // color of the round icon, which moves from right to left
-        thumbColor: Colors.white,
+        thumbColor: value == true ? Colors.white : AppColors.generalTertiary,
         // when the switch is off
         trackColor: AppColors.background,
 

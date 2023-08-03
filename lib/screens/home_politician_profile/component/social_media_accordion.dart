@@ -15,7 +15,7 @@ class SocialMediaAccordion extends StatelessWidget {
         CircleBorderedBox(
             child: SvgPicture.asset(
           AppAssets.facebookSvg,
-          height: 30.h,
+          height: 30.w,
           width: 30.w,
         )),
         WidgetSpacer(
@@ -24,7 +24,7 @@ class SocialMediaAccordion extends StatelessWidget {
         CircleBorderedBox(
             child: SvgPicture.asset(
           AppAssets.twitterSvg,
-          height: 30.h,
+          height: 30.w,
           width: 30.w,
         )),
         WidgetSpacer(
@@ -34,7 +34,7 @@ class SocialMediaAccordion extends StatelessWidget {
             child: SvgPicture.asset(
           AppAssets.facebookSvg,
           height: 30.h,
-          width: 30.w,
+          width: 30.h,
         )),
       ],
     );

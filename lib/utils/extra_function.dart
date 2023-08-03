@@ -133,10 +133,7 @@ final calenderThemeData = ThemeData().copyWith(
   scaffoldBackgroundColor: AppColors.white,
   appBarTheme: ThemeData().appBarTheme.copyWith(
         backgroundColor: AppColors.primary,
-        iconTheme: ThemeData()
-            .appBarTheme
-            .iconTheme
-            ?.copyWith(color: AppColors.primary),
+        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
         toolbarHeight: Platform.isIOS ? 70.h : 55.h,
         toolbarTextStyle: const TextStyle(
           color: AppColors.primary,
@@ -360,6 +357,8 @@ final List<String> volunteerTypeList = [
 final List<String> whoIsEndorsing = [
   "Me",
   "My Page",
+  "My Parties",
+  "My Organizations",
 ];
 final List<String> whoIsEndorsingGroups = [
   "Mike Campaign",
