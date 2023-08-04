@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class HomeController extends GetxController
     with GetSingleTickerProviderStateMixin
@@ -60,7 +61,7 @@ class HomeController extends GetxController
 
   closeHomePopUp(bool value) {
     isClose.value = value;
-    update(["close_home_pop"]);
+    update();
   }
 
   updateBallotResultSelectedIndex(int value) {
@@ -166,6 +167,17 @@ class HomeController extends GetxController
 
   updateEndorseSelectedIndex(int index) {
     selectedEndorseIndex.value = index;
+    update();
+  }
+
+  reorderItem(int oldIndex, int newIndex) {
+    if (oldIndex < newIndex) {
+      newIndex -= 1;
+      update();
+    }
+
+    final String item = accordionHeading.removeAt(oldIndex);
+    accordionHeading.insert(newIndex, item);
     update();
   }
 }

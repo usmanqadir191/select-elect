@@ -108,6 +108,7 @@ class AppAssets {
   static const transfer = "${assetsIcon}transfer.svg";
   static const checkRadioFilled = "${assetsIcon}check_radio2.svg";
   static const youtubeSvG = "${assetsIcon}youtube_svg.svg";
+  static const dragIndicator = "${assetsIcon}drag_indicator.svg";
 
   ///Discover
   static const recentSvg = "${assetsIcon}recent.svg";

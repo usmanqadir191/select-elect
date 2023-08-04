@@ -43,7 +43,8 @@ class PositionComment extends StatelessWidget {
               color: AppColors.primary,
             )
           ],
-        )
+        ),
+        WidgetSpacer(height: 16.h),
       ],
     );
   }
