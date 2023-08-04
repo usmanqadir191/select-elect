@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -12,6 +13,7 @@ import 'package:select_elect/screens/components/buttons/main_button_with_icon.da
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/politicians/components/position_comment.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class PositionIssuesCustoms extends StatelessWidget {
@@ -71,34 +73,42 @@ class PositionIssuesCustoms extends StatelessWidget {
                   margin: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
                   padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: AppColors.generalTertiary)),
-                  child: ListView.builder(
-                    itemCount: 1,
+                    border: Border.all(color: AppColors.generalTertiary),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: ReorderableListView.builder(
+                    itemCount: 2,
                     shrinkWrap: true,
-                    physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
-                      return CommonExpandable(
-                        isBgRequired: false,
-                        padding: EdgeInsets.symmetric(vertical: 8.h),
-                        onExpand: () {},
-                        heading: "My Policy",
-                        svgImg: Get.find<HomeController>().isSocialOpen.isTrue
-                            ? AppAssets.angleUp
-                            : AppAssets.angleDown,
-                        expandData: Get.find<HomeController>().isSocialOpen.isTrue
-                            ? PositionComment(
-                                comment:
-                                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus pulvinar nisl a felis scelerisque, vitae rhoncus magna ultrices. Vestibulum ullamcorper elementum lectus.",
-                                editOnTap: () {},
-                                removeOnTap: () {
-                                  policiticianController.issueAdd.value = false;
-                                  policiticianController.update();
-                                },
-                              )
-                            : SizedBox(),
-                        showBorder: false,
+                      return Container(
+                        margin: EdgeInsets.only(bottom: 12.h),
+                        key: Key('$index'),
+                        child: CommonExpandable(
+                          isBgRequired: false,
+                          padding: EdgeInsets.symmetric(vertical: 8.h),
+                          showDragIcon: true,
+                          onExpand: () {},
+                          heading: "My Policy",
+                          svgImg: Get.find<HomeController>().isSocialOpen.isTrue
+                              ? AppAssets.angleUp
+                              : AppAssets.angleDown,
+                          expandData: Get.find<HomeController>().isSocialOpen.isTrue
+                              ? PositionComment(
+                                  comment:
+                                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus pulvinar nisl a felis scelerisque, vitae rhoncus magna ultrices. Vestibulum ullamcorper elementum lectus.",
+                                  editOnTap: () {},
+                                  removeOnTap: () {
+                                    policiticianController.issueAdd.value = false;
+                                    policiticianController.update();
+                                  },
+                                )
+                              : SizedBox(),
+                          showBorder: index == 2 - 1 ? false : true,
+                        ),
                       );
+                    },
+                    onReorder: (newIndex, oldIndex) {
+                      // homeController.reorderItem(oldIndex, newIndex);
                     },
                   ),
                 ),
