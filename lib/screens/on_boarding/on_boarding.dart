@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
+import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -138,11 +139,19 @@ class OnBoarding extends StatelessWidget {
 
                         ///continue as guest button widget
                         MainButtonWithIcon(
-                          onTap: () {
-                            authController.isSocialSignup.value = false;
-                            authController.update();
-                            Get.find<AuthApiController>().updateIsGuest(true);
-                            Get.toNamed(routeDashboard);
+                          onTap: () async {
+                            bool navCheck = await Get.find<SplashController>()
+                                .guestIsLogin();
+                            if (navCheck) {
+                              Get.offAllNamed(routeDashboard);
+                              if (Get.context != null) {
+                                // await checkVersion(Get.context!);
+                              }
+                              authController.isSocialSignup.value = false;
+                              authController.update();
+                              Get.find<AuthApiController>().updateIsGuest(true);
+                              Get.toNamed(routeDashboard);
+                            }
                           },
                           title: AppTexts.continueAsGuest,
                           isActive: true,

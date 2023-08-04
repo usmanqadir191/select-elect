@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/configs/size_config.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -13,6 +14,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -116,22 +118,13 @@ class _SplashScreenState extends State<SplashScreen>
   userNavigationAccordingToTheState() {
     WidgetsBinding.instance.addPostFrameCallback(
       (timeStamp) async {
-        Future.delayed(const Duration(milliseconds: 1000), () async {
-          final box = Boxes.getIsLogin();
-          bool? isLogin = box.get(AppTexts.hiveIsLogin);
-          if (isLogin != null && isLogin == true) {
-            bool navCheck = await Get.find<SplashController>().userIsLogin();
-            if (navCheck) {
-              Get.offAllNamed(routeDashboard);
-              if (Get.context != null) {
-                // await checkVersion(Get.context!);
-              }
-            }
-          } else {
-            final guestBox = Boxes.getIsGuest();
-            bool? isGuest = guestBox.get(AppTexts.hiveIsGuest);
-            if (isGuest != null && isGuest == true) {
-              bool navCheck = await Get.find<SplashController>().guestIsLogin();
+        String? userEmail = await getDynamicLink();
+        if (userEmail == null) {
+          Future.delayed(const Duration(milliseconds: 1000), () async {
+            final box = Boxes.getIsLogin();
+            bool? isLogin = box.get(AppTexts.hiveIsLogin);
+            if (isLogin != null && isLogin == true) {
+              bool navCheck = await Get.find<SplashController>().userIsLogin();
               if (navCheck) {
                 Get.offAllNamed(routeDashboard);
                 if (Get.context != null) {
@@ -139,16 +132,25 @@ class _SplashScreenState extends State<SplashScreen>
                 }
               }
             } else {
-              bool navCheck = await Get.find<SplashController>().guestIsLogin();
-              if (navCheck) {
-                Get.offAllNamed(routeDashboard);
-                if (Get.context != null) {
-                  // await checkVersion(Get.context!);
+              final guestBox = Boxes.getIsGuest();
+              bool? isGuest = guestBox.get(AppTexts.hiveIsGuest);
+              if (isGuest != null && isGuest == true) {
+                bool navCheck =
+                    await Get.find<SplashController>().guestIsLogin();
+                if (navCheck) {
+                  Get.offAllNamed(routeDashboard);
+                  if (Get.context != null) {
+                    // await checkVersion(Get.context!);
+                  }
                 }
+              } else {
+                Get.offAllNamed(routeOnBoarding);
               }
             }
-          }
-        });
+          });
+        } else {
+          Get.toNamed(routeChangePassword, arguments: userEmail);
+        }
       },
     );
   }

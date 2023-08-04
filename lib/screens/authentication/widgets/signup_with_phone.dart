@@ -31,7 +31,6 @@ class PhoneSignUpWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-
             //first name field
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.firstName,
@@ -53,7 +52,6 @@ class PhoneSignUpWidget extends StatelessWidget {
             WidgetSpacer(
               height: 16.h,
             ),
-
 
             //last name field
             CommonTextFieldNewWithLabel(
@@ -208,8 +206,7 @@ class PhoneSignUpWidget extends StatelessWidget {
                   if (phoneFormKey.currentState!.validate()) {
                     phoneFormKey.currentState!.save();
                     authenticationController.sendOTPToPhone(
-                        authenticationController.userLocaleModel.value.phone!);
-                    // Get.toNamed(routeOTP);
+                        authenticationController.userLocaleModel.value.phone!,isLogin: false);
                   }
                 },
                 title: AppTexts.continueText,

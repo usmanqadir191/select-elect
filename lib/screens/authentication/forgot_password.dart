@@ -1,6 +1,8 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -11,8 +13,6 @@ import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
-
-import '../../configs/routes.dart';
 
 class ForgotPassword extends StatelessWidget {
   ForgotPassword({super.key});
@@ -77,10 +77,22 @@ class ForgotPassword extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: MainButton(
-                      onTap: () {
+                      onTap: () async {
                         if (formKey!.currentState!.validate()) {
+                          FocusScope.of(context).unfocus();
                           formKey!.currentState?.save();
-                          Get.toNamed(routeChangePassword);
+                          Uri? link = await generateDynamicLink(
+                              authenticationController
+                                  .userLocaleModel.value.email!);
+                          if (link != null) {
+                            log("link path: ${link}");
+                            Get.find<AuthApiController>().forgotPasswordRequest(
+                                authenticationController.userLocaleModel.value,
+                                link.toString());
+                          } else {
+                            log("link is null");
+                          }
+                          // Get.toNamed(routeChangePassword);
                         }
                       },
                       isActive: (authenticationController

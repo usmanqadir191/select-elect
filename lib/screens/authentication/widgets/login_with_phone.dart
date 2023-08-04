@@ -62,7 +62,8 @@ class PhoneLoginWidget extends StatelessWidget {
                   if (phoneFormKey.currentState!.validate()) {
                     phoneFormKey.currentState!.save();
                     authenticationController.sendOTPToPhone(
-                        authenticationController.userLocaleModel.value.phone!);
+                        authenticationController.userLocaleModel.value.phone!,
+                        isLogin: true);
                   }
                 },
                 title: AppTexts.continueText,

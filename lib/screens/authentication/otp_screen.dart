@@ -10,7 +10,9 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_otp.dart';
 
 class EnterOTPScreen extends StatelessWidget {
-  const EnterOTPScreen({Key? key}) : super(key: key);
+  final bool? isLogin;
+
+  const EnterOTPScreen({Key? key, this.isLogin = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +46,8 @@ class EnterOTPScreen extends StatelessWidget {
               ),
               CommonOTP(
                 phoneNumber:
-                    authenticationController.userLocaleModel.value.phone!,
+                    authenticationController.userLocaleModel.value.phone ?? "",
+                isLogin: isLogin,
               ),
             ],
           ),

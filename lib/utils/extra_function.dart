@@ -2,6 +2,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -84,6 +85,61 @@ List<String>? splitFullNameToFirstAndLastName(String fullName) {
   return null;
 }
 
+///generate dynamic link for reset password
+///
+Future<Uri?> generateDynamicLink(String email) async {
+  final dynamicLinkParams = DynamicLinkParameters(
+    link: Uri.parse(
+        "https://selectelectstagging.page.link/resetPassword?email=$email"),
+    uriPrefix: "https://selectelectstagging.page.link",
+    androidParameters:
+        const AndroidParameters(packageName: "com.selectnelect.greelogix"),
+    iosParameters:
+        const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
+  );
+  final dynamicLink =
+      await FirebaseDynamicLinks.instance.buildLink(dynamicLinkParams);
+
+  return dynamicLink;
+}
+
+///handle link data
+///
+String? handleLinkData(PendingDynamicLinkData? data) {
+  final Uri? uri = data?.link;
+  if (uri != null) {
+    final queryParams = uri.queryParameters;
+    if (queryParams.length > 0) {
+      String? userName = queryParams["email"];
+      // verify the username is parsed correctly
+      print("My users username is: $userName");
+      return userName;
+    }
+    return null;
+  }
+  return null;
+}
+
+///get dynamic link
+///
+Future<String?> getDynamicLink() async {
+  String? email;
+  // FirebaseDynamicLinks.getInitialLInk does a call to firebase to get us the real link because we have shortened it.
+  var link = await FirebaseDynamicLinks.instance.getInitialLink();
+
+  // This link may exist if the app was opened fresh so we'll want to handle it the same way onLink will.
+  email = handleLinkData(link);
+
+  // This will handle incoming links if the application is already opened
+  Stream onLink = FirebaseDynamicLinks.instance.onLink;
+  // onLink.
+  FirebaseDynamicLinks.instance.onLink
+      .listen((PendingDynamicLinkData dynamicLink) async {
+    email = handleLinkData(dynamicLink);
+  });
+  return email;
+}
+
 ///phone input formatters
 ///
 List<TextInputFormatter> phoneInputFormatters() {
@@ -133,7 +189,10 @@ final calenderThemeData = ThemeData().copyWith(
   scaffoldBackgroundColor: AppColors.white,
   appBarTheme: ThemeData().appBarTheme.copyWith(
         backgroundColor: AppColors.primary,
-        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
+        iconTheme: ThemeData()
+            .appBarTheme
+            .iconTheme
+            ?.copyWith(color: AppColors.primary),
         toolbarHeight: Platform.isIOS ? 70.h : 55.h,
         toolbarTextStyle: const TextStyle(
           color: AppColors.primary,

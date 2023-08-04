@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/auth_repository.dart';
@@ -81,6 +82,7 @@ class AuthenticationController extends GetxController implements GetxService {
     if ((userLocaleModel.value.firstName?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.lastName?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.isAgeFactorChecked == true) &&
+        (userLocaleModel.value.isTermsChecked == true) &&
         (userLocaleModel.value.phone?.trim().isNotEmpty ?? false)) {
       return true;
     } else {
@@ -195,18 +197,25 @@ class AuthenticationController extends GetxController implements GetxService {
   }
 
   ///send otp to phone
-  sendOTPToPhone(String phoneNumber) async {
-    phoneReceivedId =
-        await authenticationRepository.sendOTPToPhone(phoneNumber);
+  sendOTPToPhone(String phoneNumber, {bool? isLogin = false}) async {
+    phoneReceivedId = await authenticationRepository.sendOTPToPhone(phoneNumber,
+        isLogin: isLogin);
     update();
   }
 
   ///function to verify Phone Number with firebase
   ///
-  verifyPhoneNumber(String otp) async {
+  verifyPhoneNumber(String otp, {bool? isLogin = false}) async {
     isVerified.value =
         await authenticationRepository.verifyPhoneOTP(phoneReceivedId!, otp) ??
             false;
+    if (isVerified.isTrue) {
+      if (isLogin!) {
+        Get.find<AuthApiController>().loginWithPhone(userLocaleModel.value);
+      } else {
+        Get.find<AuthApiController>().signUpWithPhone(userLocaleModel.value);
+      }
+    }
     if (kDebugMode) {
       print(phoneAuthCredential);
     }

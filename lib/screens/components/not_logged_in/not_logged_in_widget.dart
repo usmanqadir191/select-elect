@@ -46,6 +46,7 @@ class NotLoggedIn extends StatelessWidget {
           MainButtonWithIcon(
             onTap: () {
               Get.find<AuthenticationController>().isEmailSelected.value = true;
+              Get.find<AuthenticationController>().isSocialSignup.value = false;
               Get.find<AuthenticationController>().update();
               Get.toNamed(routeSignUp);
             },
@@ -70,6 +71,7 @@ class NotLoggedIn extends StatelessWidget {
             onTap: () {
               Get.find<AuthenticationController>().isEmailSelected.value =
                   false;
+              Get.find<AuthenticationController>().isSocialSignup.value = false;
               Get.find<AuthenticationController>().update();
               Get.toNamed(routeSignUp);
             },
@@ -169,6 +171,11 @@ class NotLoggedIn extends StatelessWidget {
               ),
               InkWell(
                 onTap: () {
+                  Get.find<AuthenticationController>().isSocialSignup.value =
+                      false;
+                  Get.find<AuthenticationController>().connectedWith.value =
+                      AppTexts.connectedWithGoogle;
+                  Get.find<AuthenticationController>().update();
                   Get.toNamed(routeLogin);
                 },
                 child: Text(

@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -16,6 +15,7 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 class AuthenticationRepository extends ApiHelper {
   static final GoogleSignIn _googleSignIn = GoogleSignIn();
   static final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
+  String? id;
 
   ///signup with email function
   ///
@@ -85,6 +85,7 @@ class AuthenticationRepository extends ApiHelper {
         "accessId": userModel.accessId,
       });
       log(resultData.toString());
+      Get.find<AuthenticationController>().isSocialSignup.value = false;
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       return null;
@@ -150,6 +151,65 @@ class AuthenticationRepository extends ApiHelper {
     }
   }
 
+  ///function to send forgot password request
+  ///
+  Future<GeneralResponseModel?> forgotPasswordRepo(
+      String email, String link) async {
+    try {
+      dynamic resultData = await super.post(
+          "forgot",
+          super.getApiUrls()[forgotPassword]!,
+          super.defaultHeader,
+          <String, dynamic>{"email": email, "app_link": link});
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  ///function to send change password request
+  ///
+  Future<GeneralResponseModel?> changePasswordRepo(
+      UserLocalModel userLocalModel) async {
+    try {
+      dynamic resultData = await super.post(
+          "change",
+          super.getApiUrls()[changePassword]!,
+          super.defaultHeader, <String, dynamic>{
+        "email": userLocalModel.email,
+        "current_password": userLocalModel.currentPassword,
+        "new_password": userLocalModel.password
+      });
+      log(resultData.toString());
+      GeneralResponseModel.fromJson(resultData);
+      return resultData;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  ///function to send reset password request
+  ///
+  Future<GeneralResponseModel?> resetPasswordRepo(
+      UserLocalModel userLocalModel) async {
+    try {
+      dynamic resultData = await super.post(
+          "forgot",
+          super.getApiUrls()[resetPassword]!,
+          super.defaultHeader, <String, dynamic>{
+        "email": userLocalModel.email,
+        "password": userLocalModel.password,
+        "confirm_password": userLocalModel.confirmPassword
+      });
+      log(resultData.toString());
+      GeneralResponseModel.fromJson(resultData);
+      return resultData;
+    } catch (e) {
+      return null;
+    }
+  }
+
   ///sign in with apple
   appleAuthenticator() async {
     try {
@@ -172,36 +232,33 @@ class AuthenticationRepository extends ApiHelper {
 
   ///send OTP to phone number
   ///
-  Future<String?> sendOTPToPhone(String phoneNumber) async {
+  Future<String?> sendOTPToPhone(String phoneNumber,
+      {bool? isLogin = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     String receivedId = "";
     await firebaseAuth.verifyPhoneNumber(
         phoneNumber: phoneNumber,
         codeSent: (String verificationId, int? resendToken) {
           receivedId = verificationId;
+          id = verificationId;
           Util.showToast(AppTexts.verificationCodeSent);
           Util.dismiss();
-          Get.toNamed(routeOTP);
+          Get.toNamed(routeOTP, arguments: isLogin);
         },
         verificationCompleted: (PhoneAuthCredential phoneAuthCredential) {
           log("in verification completed");
-          Get.find<AuthApiController>().signUpWithPhone(
-              Get.find<AuthenticationController>().userLocaleModel.value);
-          Util.showToast(AppTexts.phoneVerified);
           Util.dismiss();
           AuthenticationController().update();
         },
         verificationFailed: (FirebaseAuthException e) {
           if (e.code == 'invalid-phone-number') {
-            Util.showErrorSnackBar('The provided phone number is not valid.');
+            Util.showErrorSnackBar(AppTexts.invalidPhoneNumber);
           } else if (e.code == "too-many-requests") {
-            Util.showErrorSnackBar('Too many requests, Please try later');
+            Util.showErrorSnackBar(AppTexts.toManyAttempts);
           } else if (e.code == "code-expired") {
-            Util.showErrorSnackBar(
-                "The SMS code has expired. Please re-send the verification code to try again.");
+            Util.showErrorSnackBar(AppTexts.codeExpired);
           } else {
-            Util.showErrorSnackBar(
-                e.message ?? "Something went wrong, Please Try again");
+            Util.showErrorSnackBar(e.message ?? AppTexts.tryAgain);
           }
           Util.dismiss();
         },
@@ -217,17 +274,19 @@ class AuthenticationRepository extends ApiHelper {
 
   ///function to verify phone otp
   ///with firebase
-  Future<bool?> verifyPhoneOTP(String receivedId, String otp) async {
+  Future<bool?> verifyPhoneOTP(String receivedId, String otp,
+      {bool? isLogin}) async {
     Util.showLoading(AppTexts.verifying);
-    PhoneAuthCredential credential = PhoneAuthProvider.credential(
-      verificationId: receivedId,
+    bool? result = await firebaseAuth
+        .signInWithCredential(PhoneAuthProvider.credential(
+      verificationId: id!,
       smsCode: otp,
-    );
-    bool? result =
-        await firebaseAuth.signInWithCredential(credential).then((value) {
+    ))
+        .then((value) {
       Util.dismiss();
       if (value.user != null) {
-        Util.showErrorSnackBar('OTP successfully confirmed');
+        firebaseAuth.signOut();
+        Util.showErrorSnackBar(AppTexts.phoneVerified);
         return true;
       } else {
         Util.dismiss();
@@ -235,7 +294,6 @@ class AuthenticationRepository extends ApiHelper {
         return false;
       }
     });
-
     Util.dismiss();
     return result;
   }

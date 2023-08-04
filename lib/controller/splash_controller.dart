@@ -35,7 +35,6 @@ class SplashController extends GetxController implements GetxService {
     Get.find<AuthApiController>().changeUserModel(UserGlobal());
     Get.find<AuthApiController>().changeIsLogin(false);
     Get.find<AuthApiController>().changeToken("");
-
     return true;
   }
 }

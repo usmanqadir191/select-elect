@@ -4,6 +4,7 @@ class UserLocalModel {
   String? email;
   String? phone;
   String? password;
+  String? currentPassword;
   String? confirmPassword;
   String? signUpBy;
   String? accessToken;
@@ -17,6 +18,7 @@ class UserLocalModel {
       this.email,
       this.phone,
       this.password,
+      this.currentPassword,
       this.confirmPassword,
       this.signUpBy,
       this.accessToken,

@@ -138,7 +138,9 @@ class Routes {
     ),
     GetPage(
         name: routeOTP,
-        page: () => const TKDismiss(EnterOTPScreen()),
+        page: () => TKDismiss(EnterOTPScreen(
+              isLogin: Get.arguments as bool?,
+            )),
         binding: BindingsBuilder(() {
           Get.lazyPut<AuthenticationController>(
               () => AuthenticationController());
@@ -204,7 +206,9 @@ class Routes {
         })),
     GetPage(
         name: routeChangePassword,
-        page: () => TKDismiss(ChangePassword()),
+        page: () => TKDismiss(ChangePassword(
+              email: Get.arguments as String?,
+            )),
         binding: BindingsBuilder(() {
           Get.lazyPut<AuthenticationController>(
               () => AuthenticationController());

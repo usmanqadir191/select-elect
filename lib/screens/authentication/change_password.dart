@@ -14,7 +14,9 @@ import 'package:select_elect/screens/components/text_field/common_textfield_with
 import 'package:select_elect/utils/extra_function.dart';
 
 class ChangePassword extends StatelessWidget {
-  ChangePassword({super.key});
+  final String? email;
+
+  ChangePassword({super.key, this.email});
 
   final GlobalKey<FormState>? formKey = GlobalKey();
 

@@ -77,5 +77,10 @@
 	<true/>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>FirebaseDynamicLinksCustomDomains</key>
+    <array>
+      <string>https://selectelectstagging.page.link/promotions</string>
+      <string>https://selectelectstagging.page.link/resetPassword</string>
+    </array>
 </dict>
 </plist>

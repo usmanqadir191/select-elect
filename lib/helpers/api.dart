@@ -19,7 +19,9 @@ class ApiHelper {
   String signUpWithPhone = "register/phone_number";
   String signUpWithGoogle = "auth/social_signup";
   String loginWithGoogle = "auth/social_login";
-  String forgotPassword = "auth/forgot/";
+  String forgotPassword = "auth/forgot";
+  String changePassword = "auth/change_password";
+  String resetPassword = "auth/password_reset";
 
   ///function to get request URI
   ///
@@ -31,6 +33,9 @@ class ApiHelper {
       loginWithGoogle: Uri.parse("$testingUrl/$loginWithGoogle"),
       signUpWithPhone: Uri.parse("$testingUrl/$signUpWithPhone"),
       loginWithPhone: Uri.parse("$testingUrl/$loginWithPhone"),
+      forgotPassword: Uri.parse("$testingUrl/$forgotPassword"),
+      changePassword: Uri.parse("$testingUrl/$changePassword"),
+      resetPassword: Uri.parse("$testingUrl/$resetPassword"),
     };
   }
 
@@ -130,6 +135,7 @@ class ApiHelper {
           body: jsonEncode(body),
         );
         log("API => Post => Link => ${uri.toString()}");
+        log("API => Post => response => ${responseData.body}");
         bool responseGood = await responseIsGoodCheck(apiName, responseData);
         if (responseGood) {
           return jsonDecode(responseData.body);

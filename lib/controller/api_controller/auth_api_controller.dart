@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/auth_controller.dart';
@@ -171,6 +172,76 @@ class AuthApiController extends GetxController implements GetxService {
     return null;
   }
 
+  ///forgot password request
+  ///
+  Future<GeneralResponseModel?> forgotPasswordRequest(
+      UserLocalModel userModel, String link) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel = await authenticationRepository
+        .forgotPasswordRepo(userModel.email!, link);
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(
+          "${generalResponseModel!.status!.message!}, Please open the link on mobile device");
+      Util.dismiss();
+      Get.find<AuthenticationController>().resetUserLocalModel();
+      Get.toNamed(routeLogin);
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true)) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
+  }
+
+  ///change password request
+  ///
+  Future<GeneralResponseModel?> changePasswordRequest(
+      UserLocalModel userModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel =
+        await authenticationRepository.changePasswordRepo(userModel);
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+      Util.dismiss();
+      Get.find<AuthenticationController>().resetUserLocalModel();
+      Get.toNamed(routeLogin);
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true)) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
+  }
+
+  ///change password request
+  ///
+  Future<GeneralResponseModel?> resetPasswordRequest(
+      UserLocalModel userModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel =
+        await authenticationRepository.resetPasswordRepo(userModel);
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+      Util.dismiss();
+      Get.find<AuthenticationController>().resetUserLocalModel();
+      Get.toNamed(routeLogin);
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true)) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
+  }
+
   updateLocalValues(
     UserGlobal userModel,
     String tempToken,
@@ -183,8 +254,10 @@ class AuthApiController extends GetxController implements GetxService {
     UserGlobal userModel,
     String tempToken,
   ) async {
-    print("userModel.toJson()");
-    print(userModel.toJson());
+    if (kDebugMode) {
+      print("userModel.toJson()");
+      print(userModel.toJson());
+    }
     await saveLoginUserInHive(userModel, tempToken);
 
     isLogin.value = true;

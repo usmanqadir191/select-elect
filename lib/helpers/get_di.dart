@@ -11,7 +11,6 @@ Future<void> init() async {
   // Controller
 
   Get.lazyPut(() => DashboardController());
-  Get.lazyPut(() => HomeController());
   Get.lazyPut(() => AuthApiController());
   Get.lazyPut(() => SplashController());
 
