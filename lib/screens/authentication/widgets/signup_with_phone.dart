@@ -31,6 +31,7 @@ class PhoneSignUpWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+
             //first name field
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.firstName,
@@ -52,6 +53,8 @@ class PhoneSignUpWidget extends StatelessWidget {
             WidgetSpacer(
               height: 16.h,
             ),
+
+
             //last name field
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.lastName,
