@@ -317,7 +317,9 @@ class AppTexts {
       "5. Verify documents(Optional)";
 
   static const String partyDetails = "Party Details";
+  static const String organizationDetails = "Organization Details";
   static const String partyName = "Party Name";
+  static const String organizationName = "Organization Name";
   static const String addPartyAffiliation = "Party Affiliation (why do we need it)";
   static const String partyLevel = "Party Level";
   static const String stateName = "State Name";
@@ -359,4 +361,16 @@ class AppTexts {
   static const String reorderIssues = "Reorder issues";
   static const String taoAndHold =
       "Tap & Hold to move issues up and down in your listing";
+  static const String introAnOrganization = "Introduce an Organization";
+  static const String organizationGuideLine =
+      "This form takes few minutes to fill. Please ensure you are providing correct information. Once the form is submitted, we’ll review it.\n\n"
+      "You’ll be filling out following information\n\n"
+      "1. Organization detail\n"
+      "2. Contact information\n"
+      "3. Profile and cover photo\n"
+      "4. Verify documents(Optional)";
+  static const String geographicLevel = "Geographical Level";
+  static const String organizationPosition = "Organization Position";
+  static const String typeOfOrganization = "Type of Organization";
+  static const String address = "Address";
 }

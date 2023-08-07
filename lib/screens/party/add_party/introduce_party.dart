@@ -14,7 +14,8 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/util.dart';
 
 class IntroduceParty extends StatelessWidget {
-  const IntroduceParty({super.key});
+  final bool? isParty;
+  const IntroduceParty({super.key, this.isParty});
 
   @override
   Widget build(BuildContext context) {
@@ -29,14 +30,16 @@ class IntroduceParty extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
             children: [
               Text(
-                AppTexts.introduceParty,
+                isParty == true ? AppTexts.introduceParty : AppTexts.introAnOrganization,
                 style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
               ),
               WidgetSpacer(
                 height: 8.h,
               ),
               Text(
-                AppTexts.partyIntroGuideLines,
+                isParty == true
+                    ? AppTexts.partyIntroGuideLines
+                    : AppTexts.organizationGuideLine,
                 style: AppTextStyle.bodyNormalRegular.copyWith(
                     fontSize: 16.sp, color: AppColors.generalSecondary, height: 1.5),
               ),
@@ -125,7 +128,8 @@ class IntroduceParty extends StatelessWidget {
                   onTap: () {
                     if (partyController.addParty.value.is18YearsOld!) {
                       if (partyController.addParty.value.isAmericanCitizen!) {
-                        Get.toNamed(routeAddParty);
+                        Get.toNamed(routeAddParty, arguments: isParty);
+                        partyController.updateIsParty(isParty ?? true);
                       } else {
                         Util.showToast(AppTexts.citizenCheckMark);
                       }

@@ -43,7 +43,9 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   Expanded(
                       child: ProfileIconText(
-                          onTap: () {},
+                          onTap: () {
+                            Get.toNamed(routeParties, arguments: false);
+                          },
                           svg: AppAssets.organizationSvg,
                           heading: AppTexts.organizations)),
                 ],
@@ -56,7 +58,7 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            Get.toNamed(routeParties);
+                            Get.toNamed(routeParties, arguments: true);
                           },
                           svg: AppAssets.partiesSvg,
                           heading: AppTexts.parties)),
@@ -100,10 +102,8 @@ class ProfileScreen extends StatelessWidget {
                           ? ProfileIconText(
                               onTap: () async {
                                 Util.showLoading(AppTexts.pleaseWait);
-                                await Get.find<AuthApiController>()
-                                    .updateIsGuest(false);
-                                await Get.find<AuthApiController>()
-                                    .logoutLocally();
+                                await Get.find<AuthApiController>().updateIsGuest(false);
+                                await Get.find<AuthApiController>().logoutLocally();
                                 Get.offAllNamed(routeSplash);
                               },
                               svg: AppAssets.logoutSvg,

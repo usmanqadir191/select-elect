@@ -346,6 +346,14 @@ final List<String> items = [
   '2020',
 ];
 
+final List<String> geographicLevel = ['National', 'State', 'Local'];
+final List<String> typeOfOrganization = ['PAC', 'PAC', 'PAC'];
+final List<String> organizationPosition = [
+  'Conservative',
+  'Conservative',
+  'Conservative'
+];
+
 final List<String> stats = [
   'Arizona',
   'California',
@@ -430,6 +438,10 @@ final List<String> whoIsEndorsing = [
   "My Page",
   "My Parties",
   "My Organizations",
+];
+final List<String> partisanship = [
+  "Partisan",
+  "Non-Partisan",
 ];
 final List<String> whoIsEndorsingGroups = [
   "Mike Campaign",
