@@ -89,16 +89,12 @@ List<String>? splitFullNameToFirstAndLastName(String fullName) {
 ///
 Future<Uri?> generateDynamicLink(String email) async {
   final dynamicLinkParams = DynamicLinkParameters(
-    link: Uri.parse(
-        "https://selectelectstagging.page.link/resetPassword?email=$email"),
+    link: Uri.parse("https://selectelectstagging.page.link/resetPassword?email=$email"),
     uriPrefix: "https://selectelectstagging.page.link",
-    androidParameters:
-        const AndroidParameters(packageName: "com.selectnelect.greelogix"),
-    iosParameters:
-        const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
+    androidParameters: const AndroidParameters(packageName: "com.selectnelect.greelogix"),
+    iosParameters: const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
   );
-  final dynamicLink =
-      await FirebaseDynamicLinks.instance.buildLink(dynamicLinkParams);
+  final dynamicLink = await FirebaseDynamicLinks.instance.buildLink(dynamicLinkParams);
 
   return dynamicLink;
 }
@@ -133,8 +129,7 @@ Future<String?> getDynamicLink() async {
   // This will handle incoming links if the application is already opened
   Stream onLink = FirebaseDynamicLinks.instance.onLink;
   // onLink.
-  FirebaseDynamicLinks.instance.onLink
-      .listen((PendingDynamicLinkData dynamicLink) async {
+  FirebaseDynamicLinks.instance.onLink.listen((PendingDynamicLinkData dynamicLink) async {
     email = handleLinkData(dynamicLink);
   });
   return email;
@@ -189,10 +184,7 @@ final calenderThemeData = ThemeData().copyWith(
   scaffoldBackgroundColor: AppColors.white,
   appBarTheme: ThemeData().appBarTheme.copyWith(
         backgroundColor: AppColors.primary,
-        iconTheme: ThemeData()
-            .appBarTheme
-            .iconTheme
-            ?.copyWith(color: AppColors.primary),
+        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
         toolbarHeight: Platform.isIOS ? 70.h : 55.h,
         toolbarTextStyle: const TextStyle(
           color: AppColors.primary,
@@ -334,6 +326,14 @@ final List<String> items = [
   '2020',
 ];
 
+final List<String> geographicLevel = ['National', 'State', 'Local'];
+final List<String> typeOfOrganization = ['PAC', 'PAC', 'PAC'];
+final List<String> organizationPosition = [
+  'Conservative',
+  'Conservative',
+  'Conservative'
+];
+
 final List<String> stats = [
   'Arizona',
   'California',
@@ -418,6 +418,10 @@ final List<String> whoIsEndorsing = [
   "My Page",
   "My Parties",
   "My Organizations",
+];
+final List<String> partisanship = [
+  "Partisan",
+  "Non-Partisan",
 ];
 final List<String> whoIsEndorsingGroups = [
   "Mike Campaign",

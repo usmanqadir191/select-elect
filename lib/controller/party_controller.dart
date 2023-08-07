@@ -17,6 +17,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ScrollController? scrollController = ScrollController();
   RxnInt selectIndex = RxnInt();
   RxnInt partyEndorsementIndex = RxnInt();
+  RxBool isParty = true.obs;
   @override
   void onInit() {
     // tabController = TabController(length: 3, vsync: this);
@@ -27,23 +28,38 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   }
 
   String? checkForAddPoliticianButtonState() {
-    if (currentStep.value == 1 || currentStep.value == 2) {
-      return AppTexts.next;
-    } else if (currentStep.value == 3) {
-      if (addParty.value.manifesto == null) {
-        return AppTexts.skip;
-      } else {
+    if (isParty.isTrue) {
+      if (currentStep.value == 1 || currentStep.value == 2) {
         return AppTexts.next;
+      } else if (currentStep.value == 3) {
+        if (addParty.value.manifesto == null) {
+          return AppTexts.skip;
+        } else {
+          return AppTexts.next;
+        }
+      } else if (currentStep.value == 4) {
+        if (addParty.value.coverPhoto == null && addParty.value.profilePhoto == null) {
+          return AppTexts.skip;
+        } else {
+          return AppTexts.next;
+        }
+      } else if (currentStep.value == 5) {
+        return AppTexts.submit;
       }
-    } else if (currentStep.value == 4) {
-      if (addParty.value.coverPhoto == null && addParty.value.profilePhoto == null) {
-        return AppTexts.skip;
-      } else {
+    } else {
+      if (currentStep.value == 1 || currentStep.value == 2) {
         return AppTexts.next;
+      } else if (currentStep.value == 3) {
+        if (addParty.value.coverPhoto == null && addParty.value.profilePhoto == null) {
+          return AppTexts.skip;
+        } else {
+          return AppTexts.next;
+        }
+      } else if (currentStep.value == 4) {
+        return AppTexts.submit;
       }
-    } else if (currentStep.value == 5) {
-      return AppTexts.submit;
     }
+
     return null;
   }
 
@@ -97,6 +113,11 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
 
   updateStatInfoTab(int index) {
     tabController!.index = index;
+    update();
+  }
+
+  updateIsParty(bool value) {
+    isParty.value = value;
     update();
   }
 }
