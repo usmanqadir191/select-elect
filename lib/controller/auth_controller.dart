@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -28,6 +30,7 @@ class AuthenticationController extends GetxController implements GetxService {
   ///update user locale model
   ///
   updateUserLocaleModel(String? value, UserDataEnums typeEnum) {
+    log("in update user data => $value");
     if (typeEnum == UserDataEnums.email) {
       userLocaleModel.value.email = value;
     } else if (typeEnum == UserDataEnums.fName) {

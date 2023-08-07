@@ -146,6 +146,9 @@ class ApiHelper {
         if (e.toString().contains("Failed host lookup")) {
           Util.showErrorSnackBar(AppTexts.internetNotAvailable);
           return null;
+        } else {
+          log("Exception -> apiName -> $e");
+          return null;
         }
       }
     } else {

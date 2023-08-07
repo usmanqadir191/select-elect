@@ -175,7 +175,7 @@ class AuthApiController extends GetxController implements GetxService {
   ///forgot password request
   ///
   Future<GeneralResponseModel?> forgotPasswordRequest(
-      UserLocalModel userModel, String link) async {
+      UserLocalModel userModel, Uri link) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel = await authenticationRepository
         .forgotPasswordRepo(userModel.email!, link);
@@ -230,7 +230,7 @@ class AuthApiController extends GetxController implements GetxService {
       Util.showToast(generalResponseModel!.status!.message!);
       Util.dismiss();
       Get.find<AuthenticationController>().resetUserLocalModel();
-      Get.toNamed(routeLogin);
+      Get.offAllNamed(routeSplash);
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true)) {
       Util.dismiss();

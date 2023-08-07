@@ -85,10 +85,11 @@ class ForgotPassword extends StatelessWidget {
                               authenticationController
                                   .userLocaleModel.value.email!);
                           if (link != null) {
-                            log("link path: ${link}");
+                            log("has empty path: ${link.hasEmptyPath}");
+                            log("link path: ${link.path}");
                             Get.find<AuthApiController>().forgotPasswordRequest(
                                 authenticationController.userLocaleModel.value,
-                                link.toString());
+                                link);
                           } else {
                             log("link is null");
                           }

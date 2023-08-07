@@ -1,8 +1,9 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -24,6 +25,8 @@ class ChangePassword extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<AuthenticationController>(
         builder: (authenticationController) {
+      authenticationController.updateUserLocaleModel(
+          email, UserDataEnums.email);
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
@@ -55,6 +58,9 @@ class ChangePassword extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.email,
                     isRequired: true,
+                    initialText:
+                        authenticationController.userLocaleModel.value.email ??
+                            "",
                     capitalization: TextCapitalization.none,
                     contentPadding: EdgeInsets.symmetric(
                         horizontal: 12.sp, vertical: 12.sp),
@@ -62,6 +68,7 @@ class ChangePassword extends StatelessWidget {
                       authenticationController.updateUserLocaleModel(
                           value, UserDataEnums.email);
                     },
+                    enabled: false,
                     validator: (value) {
                       return emailValidator(value, "");
                     },
@@ -131,6 +138,8 @@ class ChangePassword extends StatelessWidget {
                     onTap: () {
                       if (formKey!.currentState!.validate()) {
                         formKey!.currentState?.save();
+                        Get.find<AuthApiController>().resetPasswordRequest(
+                            authenticationController.userLocaleModel.value);
                       }
                     },
                     isActive:

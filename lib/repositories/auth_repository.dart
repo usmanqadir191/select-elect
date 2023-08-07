@@ -154,13 +154,13 @@ class AuthenticationRepository extends ApiHelper {
   ///function to send forgot password request
   ///
   Future<GeneralResponseModel?> forgotPasswordRepo(
-      String email, String link) async {
+      String email, Uri link) async {
     try {
       dynamic resultData = await super.post(
           "forgot",
           super.getApiUrls()[forgotPassword]!,
           super.defaultHeader,
-          <String, dynamic>{"email": email, "app_link": link});
+          <String, dynamic>{"email": email, "app_link": link.toString()});
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -195,7 +195,7 @@ class AuthenticationRepository extends ApiHelper {
       UserLocalModel userLocalModel) async {
     try {
       dynamic resultData = await super.post(
-          "forgot",
+          "reset password",
           super.getApiUrls()[resetPassword]!,
           super.defaultHeader, <String, dynamic>{
         "email": userLocalModel.email,
@@ -203,8 +203,7 @@ class AuthenticationRepository extends ApiHelper {
         "confirm_password": userLocalModel.confirmPassword
       });
       log(resultData.toString());
-      GeneralResponseModel.fromJson(resultData);
-      return resultData;
+      return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       return null;
     }

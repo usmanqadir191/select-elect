@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/configs/size_config.dart';
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -149,7 +150,8 @@ class _SplashScreenState extends State<SplashScreen>
             }
           });
         } else {
-          Get.toNamed(routeChangePassword, arguments: userEmail);
+          log("in else route of splash");
+          Get.offAllNamed(routeChangePassword, arguments: userEmail);
         }
       },
     );

@@ -216,7 +216,7 @@ class OnBoarding extends StatelessWidget {
 
                           //sign in with apple button GestureDetector
                           GestureDetector(
-                            onTap: () async{
+                            onTap: () async {
                               authController.connectedWith.value =
                                   AppTexts.connectedWithApple;
                               authController.isSocialSignup.value = true;
