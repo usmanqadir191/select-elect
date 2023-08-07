@@ -220,9 +220,9 @@ class OnBoarding extends StatelessWidget {
                               authController.connectedWith.value =
                                   AppTexts.connectedWithApple;
                               authController.isSocialSignup.value = true;
-                              authController.update();
                               await authController.appleSignIn();
-                              Get.toNamed(routeSignUp);
+                              authController.update();
+                              // Get.toNamed(routeSignUp);
                             },
                             child: CircleBorderedBox(
                                 child: Center(
