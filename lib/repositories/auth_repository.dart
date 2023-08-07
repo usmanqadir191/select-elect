@@ -223,6 +223,9 @@ class AuthenticationRepository extends ApiHelper {
         print(credential);
       }
     } catch (e) {
+      if (kDebugMode) {
+        print(e.toString());
+      }
       return null;
     }
 

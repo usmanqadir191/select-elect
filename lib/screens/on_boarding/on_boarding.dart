@@ -216,11 +216,12 @@ class OnBoarding extends StatelessWidget {
 
                           //sign in with apple button GestureDetector
                           GestureDetector(
-                            onTap: () {
+                            onTap: () async{
                               authController.connectedWith.value =
                                   AppTexts.connectedWithApple;
                               authController.isSocialSignup.value = true;
                               authController.update();
+                              await authController.appleSignIn();
                               Get.toNamed(routeSignUp);
                             },
                             child: CircleBorderedBox(
