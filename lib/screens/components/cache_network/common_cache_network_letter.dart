@@ -15,7 +15,7 @@ class CommonCacheNetworkLetter extends StatelessWidget {
   final Color? errorImgColor;
   final bool? isPending;
 
-  CommonCacheNetworkLetter({
+  const CommonCacheNetworkLetter({
     Key? key,
     required this.imgUrl,
     required this.height,
@@ -47,8 +47,8 @@ class CommonCacheNetworkLetter extends StatelessWidget {
               child: Container(
                 width: 90.w,
                 height: 80.w,
-                decoration:
-                    BoxDecoration(color: AppColors.secondary100, shape: BoxShape.circle),
+                decoration: const BoxDecoration(
+                    color: AppColors.secondary100, shape: BoxShape.circle),
                 child: Center(
                     child: Text(
                   imgUrl.isEmpty ? errorImg.toString() : "",
@@ -62,7 +62,9 @@ class CommonCacheNetworkLetter extends StatelessWidget {
         ),
         if (isPending == true)
           Positioned(
-              bottom: 7.h, right: 3.w, child: SvgPicture.asset(AppAssets.pendingSvg))
+              bottom: 7.h,
+              right: 3.w,
+              child: SvgPicture.asset(AppAssets.pendingSvg))
       ],
     );
   }
