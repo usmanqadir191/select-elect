@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -9,7 +8,6 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_endorsement.dart';
-import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_followers.dart';
 import 'package:select_elect/screens/party/view_party/party_state_pages/party_endorsements.dart';
 import 'package:select_elect/screens/party/view_party/party_state_pages/party_follower.dart';
 import 'package:select_elect/screens/party/view_party/party_state_pages/party_like.dart';
@@ -29,7 +27,7 @@ class PartyStates extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: customAppBar(
             showBackButton: true,
-            title: title,
+            title: partyController.isParty.isTrue ? title : "New Organization Info",
             titleWidget: title == null
                 ? RichText(
                     text: TextSpan(
@@ -60,7 +58,10 @@ class PartyStates extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    commonTabBar(homePoliticianStatsTab,
+                    commonTabBar(
+                        partyController.isParty.isTrue
+                            ? homePoliticianStatsTab
+                            : organizationTab,
                         controller: partyController.tabController,
                         isScrollable: true,
                         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),

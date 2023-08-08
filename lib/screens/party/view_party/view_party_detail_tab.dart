@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -33,7 +35,9 @@ class ViewPartyDetailTab extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: ListView.builder(
-              itemCount: partyDetailList.length,
+              itemCount: partyController.isParty.isTrue
+                  ? partyDetailList.length
+                  : organizationList.length,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               padding: EdgeInsets.zero,
@@ -45,7 +49,9 @@ class ViewPartyDetailTab extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        partyDetailList[index],
+                        partyController.isParty.isTrue
+                            ? partyDetailList[index]
+                            : organizationList[index],
                         style:
                             AppTextStyle.headingH6.copyWith(fontSize: 20.w, height: 1.6),
                       ),
@@ -98,147 +104,154 @@ class ViewPartyDetailTab extends StatelessWidget {
           WidgetSpacer(
             height: 16.h,
           ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Text(
-              AppTexts.manifesto,
-              style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
+          if (partyController.isParty.isTrue)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Text(
+                AppTexts.manifesto,
+                style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
+              ),
             ),
-          ),
-          Container(
-              margin: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
-              decoration: BoxDecoration(
-                  border: Border.all(
-                    color: AppColors.generalTertiary,
-                  ),
-                  borderRadius: BorderRadius.circular(8.r)),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
-                    child: Image.asset(
-                      "assets/images/pdf.png",
-                      height: 160.h,
+          if (partyController.isParty.isTrue)
+            Container(
+                margin: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                decoration: BoxDecoration(
+                    border: Border.all(
+                      color: AppColors.generalTertiary,
                     ),
+                    borderRadius: BorderRadius.circular(8.r)),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
+                      child: Image.asset(
+                        "assets/images/pdf.png",
+                        height: 160.h,
+                      ),
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      width: double.infinity,
+                      height: 164.h,
+                    ),
+                    CommonIconButton(
+                      svg: AppAssets.download,
+                      onTap: () {},
+                      boxShape: BoxShape.circle,
+                      fillColor: AppColors.primary100,
+                      iconSize: 28.h,
+                      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+                    ),
+                  ],
+                )),
+          if (partyController.isParty.isTrue)
+            WidgetSpacer(
+              height: 16.h,
+            ),
+          if (partyController.isParty.isTrue)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    AppTexts.associatedPolitician,
+                    style: AppTextStyle.headingH6,
+                  ),
+                  Material(
+                    color: Colors.white,
+                    child: InkWell(
+                      onTap: () {
+                        // Get.toNamed(routeDiscoverMore,
+                        //     arguments: {"see": "organization"});
+                      },
+                      child: Text(
+                        AppTexts.seeAll,
+                        style: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.secondary500),
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ),
+          if (partyController.isParty.isTrue)
+            WidgetSpacer(
+              height: 12.h,
+            ),
+          if (partyController.isParty.isTrue)
+            SizedBox(
+              height: 347.h,
+              width: double.infinity,
+              child: ListView.builder(
+                itemCount: 6,
+                shrinkWrap: true,
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.only(right: 16.w),
+                itemBuilder: (context, index) {
+                  return const CommonUserCard(
+                    isPolitician: true,
+                    partyName: "DEMOCRATS",
+                    name: 'Michael Bennet',
+                    followers: '1.2k',
+                    imageUrl: '',
+                  );
+                },
+              ),
+            ),
+          WidgetSpacer(
+            height: 16.h,
+          ),
+          if (partyController.isParty.isTrue)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppTexts.positionOnIssues,
+                    style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
                   ),
                   Container(
+                    margin: EdgeInsets.symmetric(vertical: 12.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(8.r),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: AppColors.generalTertiary)),
+                    child: ListView.builder(
+                      itemCount: accordionHeading.length,
+                      shrinkWrap: true,
+                      physics: const ClampingScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        return CommonExpandable(
+                          isBgRequired: false,
+                          onExpand: () {
+                            // homeController.isSocialOpen.value =
+                            //     homeController.isSocialOpen.value;
+                            // homeController.update();
+                          },
+                          padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
+                          heading: accordionHeading[index],
+                          svgImg: AppAssets.angleUp,
+                          expandData: accordionHeading[index] == "Education"
+                              ? Container(
+                                  margin: EdgeInsets.only(bottom: 16.h),
+                                  child: const EducationAccordion())
+                              : const SizedBox(
+                                  height: 0,
+                                ),
+                          showBorder: index == accordionHeading.length - 1 ? false : true,
+                        );
+                      },
                     ),
-                    width: double.infinity,
-                    height: 164.h,
-                  ),
-                  CommonIconButton(
-                    svg: AppAssets.download,
-                    onTap: () {},
-                    boxShape: BoxShape.circle,
-                    fillColor: AppColors.primary100,
-                    iconSize: 28.h,
-                    padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
-                  ),
+                  )
                 ],
-              )),
-          WidgetSpacer(
-            height: 16.h,
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  AppTexts.associatedPolitician,
-                  style: AppTextStyle.headingH6,
-                ),
-                Material(
-                  color: Colors.white,
-                  child: InkWell(
-                    onTap: () {
-                      // Get.toNamed(routeDiscoverMore,
-                      //     arguments: {"see": "organization"});
-                    },
-                    child: Text(
-                      AppTexts.seeAll,
-                      style: AppTextStyle.bodySmallBold
-                          .copyWith(color: AppColors.secondary500),
-                    ),
-                  ),
-                )
-              ],
+              ),
             ),
-          ),
-          WidgetSpacer(
-            height: 12.h,
-          ),
-          SizedBox(
-            height: 347.h,
-            width: double.infinity,
-            child: ListView.builder(
-              itemCount: 6,
-              shrinkWrap: true,
-              scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.only(right: 16.w),
-              itemBuilder: (context, index) {
-                return const CommonUserCard(
-                  isPolitician: true,
-                  partyName: "DEMOCRATS",
-                  name: 'Michael Bennet',
-                  followers: '1.2k',
-                  imageUrl: '',
-                );
-              },
-            ),
-          ),
-          WidgetSpacer(
-            height: 16.h,
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  AppTexts.positionOnIssues,
-                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
-                ),
-                Container(
-                  margin: EdgeInsets.symmetric(vertical: 12.h),
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: AppColors.generalTertiary)),
-                  child: ListView.builder(
-                    itemCount: accordionHeading.length,
-                    shrinkWrap: true,
-                    physics: const ClampingScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      return CommonExpandable(
-                        isBgRequired: false,
-                        onExpand: () {
-                          // homeController.isSocialOpen.value =
-                          //     homeController.isSocialOpen.value;
-                          // homeController.update();
-                        },
-                        padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
-                        heading: accordionHeading[index],
-                        svgImg: AppAssets.angleUp,
-                        expandData: accordionHeading[index] == "Education"
-                            ? Container(
-                                margin: EdgeInsets.only(bottom: 16.h),
-                                child: const EducationAccordion())
-                            : const SizedBox(
-                                height: 0,
-                              ),
-                        showBorder: index == accordionHeading.length - 1 ? false : true,
-                      );
-                    },
-                  ),
-                )
-              ],
-            ),
-          ),
         ],
       );
     });

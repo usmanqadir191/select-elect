@@ -10,6 +10,7 @@ import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/screens/authentication/change_password.dart';
 import 'package:select_elect/screens/authentication/forgot_password.dart';
 import 'package:select_elect/screens/authentication/login_screen.dart';
@@ -30,6 +31,7 @@ import 'package:select_elect/screens/home_politician_profile/politician_compare/
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile_states_user.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
+import 'package:select_elect/screens/organization/organization_detail.dart';
 import 'package:select_elect/screens/party/add_party/add_contact_info.dart';
 import 'package:select_elect/screens/party/add_party/add_manifesto.dart';
 import 'package:select_elect/screens/party/add_party/add_new_party.dart';
@@ -57,6 +59,12 @@ import 'package:select_elect/screens/user_profile/components/image_post_preview.
 import 'package:select_elect/screens/user_profile/components/my_info.dart';
 import 'package:select_elect/screens/user_profile/components/video_post_preview.dart';
 import 'package:select_elect/screens/user_profile/user_profile.dart';
+import 'package:select_elect/screens/vendor/add_vendor/add_new_vendor.dart';
+import 'package:select_elect/screens/vendor/add_vendor/intro_vendor.dart';
+import 'package:select_elect/screens/vendor/add_vendor/vendor_form_scucess.dart';
+import 'package:select_elect/screens/vendor/vendor_screen.dart';
+import 'package:select_elect/screens/vendor/view_vendor_profile/vendor_all_stats/vendor_stats.dart';
+import 'package:select_elect/screens/vendor/view_vendor_profile/view_vendor.dart';
 import 'package:select_elect/utils/keyboard_dismiss.dart';
 import '../screens/components/media_preview/image_preview.dart';
 
@@ -108,6 +116,13 @@ const routePartyContactInfo = '/routePartyContactInfo';
 const routePartyUploadManifesto = '/routePartyUploadManifesto';
 const routeViewPartyScreen = '/routeViewPartyScreen';
 const routeViewPartyStat = '/routeViewPartyStat';
+const routeOrganizationDetail = '/routeOrganizationDetail';
+const routeVendorScreen = '/routeVendorScreen';
+const routeIntroVendor = '/vendorController';
+const routeAddAnVendor = '/routeAddAnVendor';
+const routeVendorSuccess = '/routeVendorSuccess';
+const routeViewVendor = '/routeViewVendor';
+const routeViewVendorStats = '/routeViewVendorStats';
 
 class Routes {
   static final routes = [
@@ -382,6 +397,41 @@ class Routes {
     GetPage(
       name: routeViewPartyStat,
       page: () => TKDismiss(PartyStates(
+        isPrivateView: Get.arguments as bool,
+      )),
+    ),
+    GetPage(
+      name: routeOrganizationDetail,
+      page: () => TKDismiss(OrganizationDetailPage(
+        showAppBar: Get.arguments as bool,
+      )),
+    ),
+    GetPage(
+        name: routeVendorScreen,
+        page: () => TKDismiss(VendorScreen()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<VendorController>(() => VendorController());
+        })),
+
+    GetPage(
+      name: routeIntroVendor,
+      page: () => const TKDismiss(IntroduceVendor()),
+    ),
+    GetPage(
+      name: routeAddAnVendor,
+      page: () => const TKDismiss(AddNewVendor()),
+    ),
+    GetPage(
+      name: routeVendorSuccess,
+      page: () => const TKDismiss(AddVendorSubmitSuccess()),
+    ),
+    GetPage(
+      name: routeViewVendorStats,
+      page: () => const TKDismiss(VendorStatTab()),
+    ),
+    GetPage(
+      name: routeViewVendor,
+      page: () => TKDismiss(ViewVendorScreen(
         isPrivateView: Get.arguments as bool,
       )),
     ),

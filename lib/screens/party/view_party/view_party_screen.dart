@@ -18,6 +18,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_stats.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
+import 'package:select_elect/screens/organization/organization_states.dart';
 import 'package:select_elect/screens/party/view_party/view_party_detail_tab.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -121,53 +122,92 @@ class ViewPartyScreen extends StatelessWidget {
                   ),
                 ),
                 SliverToBoxAdapter(
-                  child: PoliticianStats(
-                    partyName: "DEMOCRATS",
-                    politicianName: "New Party",
-                    position: "National Level Party",
-                    positionDate: "(Jan 20, 2021 – Present)",
-                    followers: "235k",
-                    endorsements: "56",
-                    likes: "1.5M",
-                    showRunningNote: false,
-                    isPosition: false,
-                    isPolitician: false,
-                    volunteers: "1.2k",
-                    isPrivateView: isPrivateView,
-                    followerOnTap: () {
-                      partyController.updateStatInfoTab(0);
-                      Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                    },
-                    endorseByOnTap: () {
-                      partyController.updateStatInfoTab(2);
-                      Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                    },
-                    endorsementOnTap: () {
-                      partyController.updateStatInfoTab(1);
-                      Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                    },
-                    likesOnTap: () {
-                      partyController.updateStatInfoTab(3);
-                      Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                    },
-                    volunteerOnTap: () {
-                      partyController.updateStatInfoTab(4);
-                      Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                    },
-                    followOnTap: () {
-                      Util().createAccountToContinue();
-                    },
-                    endorseOnTap: () {
-                      Get.toNamed(routeEndorse);
-                    },
-                    likeOnTap: () {},
-                    becomeVolunteerOnTap: () {
-                      Get.toNamed(routeBecomeVolunteer);
-                    },
-                    editProfileOnTap: () {
-                      Get.toNamed(routeEditPartyProfile);
-                    },
-                  ),
+                  child: partyController.isParty.isTrue
+                      ? PoliticianStats(
+                          partyName: "DEMOCRATS",
+                          politicianName: "New Party",
+                          position: "National Level Party",
+                          positionDate: "(Jan 20, 2021 – Present)",
+                          followers: "235k",
+                          endorsements: "56",
+                          likes: "1.5M",
+                          showRunningNote: false,
+                          isPosition: false,
+                          isPolitician: false,
+                          volunteers: "1.2k",
+                          isPrivateView: isPrivateView,
+                          followerOnTap: () {
+                            partyController.updateStatInfoTab(0);
+                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                          },
+                          endorseByOnTap: () {
+                            partyController.updateStatInfoTab(2);
+                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                          },
+                          endorsementOnTap: () {
+                            partyController.updateStatInfoTab(1);
+                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                          },
+                          likesOnTap: () {
+                            partyController.updateStatInfoTab(3);
+                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                          },
+                          volunteerOnTap: () {
+                            partyController.updateStatInfoTab(4);
+                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                          },
+                          followOnTap: () {
+                            Util().createAccountToContinue();
+                          },
+                          endorseOnTap: () {
+                            Get.toNamed(routeEndorse);
+                          },
+                          likeOnTap: () {},
+                          becomeVolunteerOnTap: () {
+                            Get.toNamed(routeBecomeVolunteer);
+                          },
+                          editProfileOnTap: () {
+                            Get.toNamed(routeEditPartyProfile);
+                          },
+                        )
+                      : OrganizationStats(
+                          politicianName: "Oragnization",
+                          position: "National Party",
+                          followers: "100",
+                          endorsements: "300",
+                          likes: "100",
+                          volunteers: "100",
+                          followOnTap: () {
+                            Util().createAccountToContinue();
+                          },
+                          endorseOnTap: () {
+                            Get.toNamed(routeEndorse);
+                          },
+                          likesOnTap: () {
+                            partyController.updateIsParty(false);
+                            partyController.updateStatInfoTab(2);
+                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                          },
+                          likeOnTap: () {},
+                          followerOnTap: () {
+                            partyController.updateStatInfoTab(0);
+                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                          },
+                          endorsedOnTap: () {
+                            partyController.updateStatInfoTab(1);
+                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                          },
+                          volunteerOnTap: () {
+                            partyController.updateStatInfoTab(3);
+                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
+                          },
+                          becomeVolunteerOnTap: () {
+                            Get.toNamed(routeBecomeVolunteer);
+                          },
+                          editProfileOnTap: () {
+                            partyController.updateIsParty(false);
+                            Get.toNamed(routeEditPartyProfile);
+                          }),
                 ),
                 SliverPersistentHeader(
                   pinned: true,

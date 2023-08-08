@@ -19,7 +19,7 @@ class PartyFollowers extends StatelessWidget {
             height: 8.h,
           ),
           Text(
-            "235678 Likes",
+            "235678 Followers",
             style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
           ),
           WidgetSpacer(

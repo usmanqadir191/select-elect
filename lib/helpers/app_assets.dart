@@ -109,6 +109,7 @@ class AppAssets {
   static const checkRadioFilled = "${assetsIcon}check_radio2.svg";
   static const youtubeSvG = "${assetsIcon}youtube_svg.svg";
   static const dragIndicator = "${assetsIcon}drag_indicator.svg";
+  static const pendingSvg = "${assetsIcon}pending.svg";
 
   ///Discover
   static const recentSvg = "${assetsIcon}recent.svg";

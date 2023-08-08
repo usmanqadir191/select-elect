@@ -21,7 +21,9 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   @override
   void onInit() {
     // tabController = TabController(length: 3, vsync: this);
-    tabController = TabController(length: 5, vsync: this);
+    tabController = isParty.isTrue
+        ? TabController(length: 5, vsync: this)
+        : TabController(length: 4, vsync: this);
     addNewEmailField();
     addNewPhoneField();
     super.onInit();

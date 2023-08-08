@@ -14,7 +14,7 @@ class PoliticiansListingItem extends StatelessWidget {
   final String? title;
   final String? subTitle;
   final Function()? onPressed;
-  final bool? isVerified;
+  final bool? isVerified, isPending;
 
   const PoliticiansListingItem(
       {Key? key,
@@ -22,7 +22,8 @@ class PoliticiansListingItem extends StatelessWidget {
       this.title,
       this.subTitle,
       this.onPressed,
-      this.isVerified})
+      this.isVerified,
+      this.isPending})
       : super(key: key);
 
   @override
@@ -33,9 +34,10 @@ class PoliticiansListingItem extends StatelessWidget {
         leading: ClipOval(
           child: CommonCacheNetworkLetter(
             imgUrl: imagePath!,
-            width: 40.h,
-            height: 40.h,
+            width: 43.h,
+            height: 43.h,
             errorImg: "GP",
+            isPending: isPending,
           ),
         ),
         title: Row(
@@ -63,7 +65,7 @@ class PoliticiansListingItem extends StatelessWidget {
         ),
         subtitle: subTitle != null
             ? Text(
-                "Pending Approval",
+                "Address",
                 style: AppTextStyle.bodySmallRegular
                     .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
               )

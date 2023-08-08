@@ -92,13 +92,11 @@ List<String>? splitFullNameToFirstAndLastName(String fullName) {
 Future<Uri?> generateDynamicLink(String email) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
-      link: Uri.parse(
-          "https://selectelectstagging.page.link/resetPassword?email=$email"),
+      link: Uri.parse("https://selectelectstagging.page.link/resetPassword?email=$email"),
       uriPrefix: "https://selectelectstagging.page.link",
       androidParameters:
           const AndroidParameters(packageName: "com.selectnelect.greelogix"),
-      iosParameters:
-          const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
+      iosParameters: const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
     );
     final dynamicLink =
         await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
@@ -137,8 +135,7 @@ String? handleLinkData(PendingDynamicLinkData? data) {
 ///
 Future<String?> getDynamicLink() async {
   String? email;
-  PendingDynamicLinkData? data =
-      await FirebaseDynamicLinks.instance.getInitialLink();
+  PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
   if (data != null) {
     final queryParams = data.link.queryParameters;
     if (queryParams.isNotEmpty) {
@@ -201,10 +198,7 @@ final calenderThemeData = ThemeData().copyWith(
   scaffoldBackgroundColor: AppColors.white,
   appBarTheme: ThemeData().appBarTheme.copyWith(
         backgroundColor: AppColors.primary,
-        iconTheme: ThemeData()
-            .appBarTheme
-            .iconTheme
-            ?.copyWith(color: AppColors.primary),
+        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
         toolbarHeight: Platform.isIOS ? 70.h : 55.h,
         toolbarTextStyle: const TextStyle(
           color: AppColors.primary,
@@ -277,6 +271,34 @@ List<Tab> homePoliticianStatsTab = [
   ),
 ];
 
+List<Tab> organizationTab = [
+  const Tab(
+    iconMargin: EdgeInsets.zero,
+    child: Text(AppTexts.follower),
+  ),
+  const Tab(
+    iconMargin: EdgeInsets.zero,
+    child: Text(AppTexts.endorsed),
+  ),
+  const Tab(
+    iconMargin: EdgeInsets.zero,
+    child: Text(AppTexts.likes),
+  ),
+  const Tab(
+    iconMargin: EdgeInsets.zero,
+    child: Text(AppTexts.volunteers),
+  ),
+];
+List<Tab> vendorTab = [
+  const Tab(
+    iconMargin: EdgeInsets.zero,
+    child: Text(AppTexts.follower),
+  ),
+  const Tab(
+    iconMargin: EdgeInsets.zero,
+    child: Text(AppTexts.likes),
+  ),
+];
 const List<Tab> postInfoTabs = [
   Tab(
     child: Text(AppTexts.likes),
@@ -347,12 +369,8 @@ final List<String> items = [
 ];
 
 final List<String> geographicLevel = ['National', 'State', 'Local'];
-final List<String> typeOfOrganization = ['PAC', 'PAC', 'PAC'];
-final List<String> organizationPosition = [
-  'Conservative',
-  'Conservative',
-  'Conservative'
-];
+final List<String> typeOfOrganization = ['PAC', 'VAP', 'CA'];
+final List<String> organizationPosition = ['Conservative', 'Local', 'Stat'];
 
 final List<String> stats = [
   'Arizona',
@@ -468,6 +486,10 @@ final List<String> partyDetailList = [
   AppTexts.missionStatement,
 ];
 
+final List<String> organizationList = [
+  AppTexts.about,
+  AppTexts.missionStatement,
+];
 final List<String> filters = [
   AppTexts.all,
   AppTexts.people,

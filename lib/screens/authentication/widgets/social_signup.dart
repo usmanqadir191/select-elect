@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
@@ -20,13 +19,11 @@ import 'package:select_elect/utils/extra_function.dart';
 class SocialSignUpWidget extends StatelessWidget {
   final GlobalKey<FormState> emailFormKey;
 
-  const SocialSignUpWidget({Key? key, required this.emailFormKey})
-      : super(key: key);
+  const SocialSignUpWidget({Key? key, required this.emailFormKey}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(
-        builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
       return Form(
         key: emailFormKey,
         child: Column(
@@ -58,15 +55,12 @@ class SocialSignUpWidget extends StatelessWidget {
                     children: [
                       Text(
                         authenticationController.connectedWith.value,
-                        style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 16.sp),
+                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                       ),
                       Text(
-                        authenticationController
-                                .userLocaleModel.value.firstName ??
-                            "",
-                        style: AppTextStyle.bodySmallRegular.copyWith(
-                            color: AppColors.generalSecondary, fontSize: 14.sp),
+                        authenticationController.userLocaleModel.value.firstName ?? "",
+                        style: AppTextStyle.bodySmallRegular
+                            .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
                       )
                     ],
                   )
@@ -80,11 +74,9 @@ class SocialSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.firstName,
                 initialText:
-                    authenticationController.userLocaleModel.value.firstName ??
-                        "",
+                    authenticationController.userLocaleModel.value.firstName ?? "",
                 isRequired: true,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.fName);
@@ -103,12 +95,10 @@ class SocialSignUpWidget extends StatelessWidget {
             //first name field
             CommonTextFieldNewWithLabel(
                 initialText:
-                    authenticationController.userLocaleModel.value.firstName ??
-                        "",
+                    authenticationController.userLocaleModel.value.firstName ?? "",
                 outerLabelText: AppTexts.lastName,
                 isRequired: true,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.lName);
@@ -126,19 +116,16 @@ class SocialSignUpWidget extends StatelessWidget {
             ),
             CommonTextFieldNewWithLabel(
               outerLabelText: AppTexts.email,
-              initialText:
-                  authenticationController.userLocaleModel.value.email ?? "",
+              initialText: authenticationController.userLocaleModel.value.email ?? "",
               hintText: AppTexts.emailHintText,
               capitalization: TextCapitalization.none,
               isRequired: false,
               enabled: false,
-              filled:
-                  authenticationController.userLocaleModel.value.email != null
-                      ? true
-                      : false,
+              filled: authenticationController.userLocaleModel.value.email != null
+                  ? true
+                  : false,
               fillColor: AppColors.generalDisabled,
-              contentPadding:
-                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
               onSaved: (value) {
                 authenticationController.updateUserLocaleModel(
                     value, UserDataEnums.email);
@@ -163,16 +150,16 @@ class SocialSignUpWidget extends StatelessWidget {
                     authenticationController.toggleAgeFactorCheck();
                   },
                   svg: AppAssets.check,
-                  showBorder: authenticationController
-                              .userLocaleModel.value.isAgeFactorChecked ==
-                          true
-                      ? false
-                      : true,
-                  fillColor: authenticationController
-                              .userLocaleModel.value.isAgeFactorChecked ==
-                          true
-                      ? AppColors.primary
-                      : Colors.transparent,
+                  showBorder:
+                      authenticationController.userLocaleModel.value.isAgeFactorChecked ==
+                              true
+                          ? false
+                          : true,
+                  fillColor:
+                      authenticationController.userLocaleModel.value.isAgeFactorChecked ==
+                              true
+                          ? AppColors.primary
+                          : Colors.transparent,
                   boxShape: BoxShape.circle,
                   splashRadius: 20,
                   height: 24.h,
@@ -187,8 +174,7 @@ class SocialSignUpWidget extends StatelessWidget {
                   },
                   child: Text(
                     AppTexts.iAm18Years,
-                    style:
-                        AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
                   ),
                 ),
               ],
@@ -204,8 +190,8 @@ class SocialSignUpWidget extends StatelessWidget {
                   FocusScope.of(context).unfocus();
                   if (emailFormKey.currentState!.validate()) {
                     emailFormKey.currentState!.save();
-                    Get.find<AuthApiController>().signUpWithGoogle(
-                        authenticationController.userLocaleModel.value);
+                    Get.find<AuthApiController>()
+                        .signUpWithGoogle(authenticationController.userLocaleModel.value);
                     // Get.toNamed(routeDashboard);
                   }
                 },

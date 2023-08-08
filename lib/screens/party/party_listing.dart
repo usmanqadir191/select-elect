@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 
@@ -29,7 +30,7 @@ class PartyListing extends StatelessWidget {
                     title: "Green Party",
                     onPressed: () {
                       Get.toNamed(routeViewPartyScreen, arguments: true);
-                      //  Get.toNamed(routeEditPartyProfile);
+                      Get.find<PartyController>().updateIsParty(false);
                     },
                     subTitle: index == 0 ? "Pending Approval" : null,
                     isVerified: index == 1 ? true : false,

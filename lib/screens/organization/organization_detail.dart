@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -27,6 +28,7 @@ class OrganizationDetailPage extends StatelessWidget {
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             WidgetSpacer(
               height: 8.h,
@@ -63,6 +65,7 @@ class OrganizationDetailPage extends StatelessWidget {
             ),
             CommonDropdownFormField(
               label: AppTexts.geographicLevel,
+              isRequired: true,
               items: geographicLevel
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
@@ -73,11 +76,18 @@ class OrganizationDetailPage extends StatelessWidget {
                         ),
                       ))
                   .toList(),
-              value: "2020",
+              value: "National",
               onChanged: (dynamic value) {},
             ),
             WidgetSpacer(
               height: 16.h,
+            ),
+            Text(
+              AppTexts.partisanship,
+              style: AppTextStyle.bodySmallMedium,
+            ),
+            WidgetSpacer(
+              height: 8.h,
             ),
             ListView.builder(
               itemCount: partisanship.length,
@@ -93,13 +103,7 @@ class OrganizationDetailPage extends StatelessWidget {
                         isImageRequired: false,
                         selectedValue: "Partisan",
                         radioButtonValue: partisanship[index],
-                        onPressed: () {
-                          // homeController
-                          //     .updateSelectEndorsingType(whoIsEndorsing[index]);
-                          // homeController.updateEndorseSelectedIndex(index);
-                          //
-                          // log(homeController.selectedEndorseIndex.toString());
-                        },
+                        onPressed: () {},
                       ),
                     ),
                   ],
@@ -111,6 +115,7 @@ class OrganizationDetailPage extends StatelessWidget {
             ),
             CommonDropdownFormField(
               label: AppTexts.organizationPosition,
+              isRequired: true,
               items: organizationPosition
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
@@ -121,7 +126,7 @@ class OrganizationDetailPage extends StatelessWidget {
                         ),
                       ))
                   .toList(),
-              value: "2020",
+              value: "Conservative",
               onChanged: (dynamic value) {},
             ),
             WidgetSpacer(
@@ -129,6 +134,7 @@ class OrganizationDetailPage extends StatelessWidget {
             ),
             CommonDropdownFormField(
               label: AppTexts.typeOfOrganization,
+              isRequired: true,
               items: typeOfOrganization
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
@@ -139,13 +145,14 @@ class OrganizationDetailPage extends StatelessWidget {
                         ),
                       ))
                   .toList(),
-              value: "2020",
+              value: "PAC",
               onChanged: (dynamic value) {},
             ),
             WidgetSpacer(
               height: 16.h,
             ),
             CommonTextFieldNewWithLabel(
+              isRequired: true,
               initialText: "Arizona,USA",
               outerLabelText: AppTexts.location,
               onSaved: (value) {},
@@ -192,6 +199,9 @@ class OrganizationDetailPage extends StatelessWidget {
                   ///TODO of politician prefix on changed
                 },
                 filled: false),
+            WidgetSpacer(
+              height: Platform.isIOS ? 42 : 16.h,
+            ),
           ],
         ),
       ),

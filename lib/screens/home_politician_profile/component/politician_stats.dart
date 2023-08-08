@@ -15,7 +15,8 @@ import 'package:select_elect/screens/components/icon_image_component/svg_compone
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PoliticianStats extends StatelessWidget {
-  final String partyName, politicianName, position, positionDate;
+  final String? partyName;
+  final String politicianName, position, positionDate;
   final String followers, endorsements, likes, volunteers;
   final bool? isPrivateView, showRunningNote, isPosition, isPolitician;
   final Function() followOnTap,
@@ -31,7 +32,7 @@ class PoliticianStats extends StatelessWidget {
 
   const PoliticianStats({
     super.key,
-    required this.partyName,
+    this.partyName,
     required this.politicianName,
     required this.position,
     required this.positionDate,
@@ -64,7 +65,7 @@ class PoliticianStats extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                partyName,
+                partyName ?? "",
                 style: AppTextStyle.captionBold
                     .copyWith(color: AppColors.primary, fontSize: 12.sp),
                 maxLines: 1,
@@ -128,41 +129,10 @@ class PoliticianStats extends StatelessWidget {
               width: 5.89.w,
             ),
           ),
-        //if (!isPrivateView!)
-        // Padding(
-        //   padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
-        //   child: Row(
-        //     mainAxisAlignment: MainAxisAlignment.spaceAround,
-        //     children: [
-        //       ///followers count and on tap
-        //       ///in private view
-        //       Expanded(
-        //         child: commonStateCount(AppTexts.followers, followers),
-        //       ),
-        //
-        //       ///endorsements count and on tap
-        //       Expanded(
-        //         child: GestureDetector(
-        //             onTap: () {
-        //               Get.toNamed(routePoliticianProfileStats,
-        //                   arguments: isPrivateView!);
-        //             },
-        //             child: commonStateCount(AppTexts.endorsements, endorsements)),
-        //       ),
-        //
-        //       ///endorsed count and on tap
-        //       Expanded(
-        //         child: commonStateCount(AppTexts.likes, likes),
-        //       ),
-        //
-        //       ///endorsed count and on tap
-        //       Expanded(
-        //         child: commonStateCount(AppTexts.volunteers, volunteers),
-        //       ),
-        //     ],
-        //   ),
-        // ),
 
+        //if (!isPrivateView!)
+
+        // ),
         Padding(
           padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
           child: Column(
@@ -258,6 +228,45 @@ class PoliticianStats extends StatelessWidget {
             ],
           ),
         ),
+        // else
+        //   Padding(
+        //     padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
+        //     child: Row(
+        //       mainAxisAlignment: MainAxisAlignment.spaceAround,
+        //       children: [
+        //         ///followers count and on tap
+        //         ///in private view
+        //         Expanded(
+        //           child: GestureDetector(
+        //               onTap: followerOnTap,
+        //               child: commonStateCount(AppTexts.followers, followers)),
+        //         ),
+        //
+        //         ///endorsements count and on tap
+        //         Expanded(
+        //           child: GestureDetector(
+        //               onTap: endorsementOnTap,
+        //               child: commonStateCount(AppTexts.endorsements, endorsements)),
+        //         ),
+        //
+        //         ///endorsed count and on tap
+        //         Expanded(
+        //           child: GestureDetector(
+        //             onTap: likesOnTap,
+        //             child: commonStateCount(AppTexts.likes, likes),
+        //           ),
+        //         ),
+        //
+        //         ///endorsed count and on tap
+        //         Expanded(
+        //           child: GestureDetector(
+        //             onTap: volunteerOnTap,
+        //             child: commonStateCount(AppTexts.volunteers, volunteers),
+        //           ),
+        //         ),
+        //       ],
+        //     ),
+        //   ),
 
         if (!isPrivateView!)
           Container(

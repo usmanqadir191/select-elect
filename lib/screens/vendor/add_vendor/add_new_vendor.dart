@@ -1,0 +1,101 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/media_preview_controller.dart';
+import 'package:select_elect/controller/vendor_controller.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/custom_stepper.dart';
+import 'package:select_elect/screens/vendor/add_vendor/contact_info.dart';
+import 'package:select_elect/screens/vendor/add_vendor/upload_vendor_image.dart';
+import 'package:select_elect/screens/vendor/add_vendor/vendor_details.dart';
+import 'package:select_elect/screens/vendor/add_vendor/vendor_verify_document.dart';
+
+class AddNewVendor extends StatelessWidget {
+  const AddNewVendor({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<VendorController>(builder: (vendorController) {
+      return Scaffold(
+          backgroundColor: AppColors.background,
+          appBar: customAppBar(
+              onLeadingTap: () {
+                if (vendorController.currentStep.value == 1) {
+                  Get.back();
+                } else {
+                  vendorController.updateStep(vendorController.currentStep.value - 1);
+                }
+              },
+              showBackButton: true,
+              centerTitle: false,
+              actions: [
+                Center(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                    ),
+                    child: MainButton(
+                        onTap: () {
+                          if (vendorController.checkForAddVendorState() ==
+                                  AppTexts.next ||
+                              vendorController.checkForAddVendorState() ==
+                                  AppTexts.skip) {
+                            vendorController
+                                .updateStep(vendorController.currentStep.value + 1);
+                          } else {
+                            Get.toNamed(routeVendorSuccess);
+                          }
+                        },
+                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                        textColor: AppColors.white,
+                        isActive: true,
+                        titleStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                        title:
+                            vendorController.checkForAddVendorState() ?? AppTexts.next),
+                  ),
+                )
+              ]),
+          body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
+            return SafeArea(
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: 10.h,
+                  ),
+                  CustomStepper(
+                      totalSteps: 4, currentStep: vendorController.currentStep.value),
+                  if (vendorController.currentStep.value == 1)
+                    const Expanded(
+                        child: VendorDetails(
+                      showAppBar: false,
+                    ))
+                  else if (vendorController.currentStep.value == 2)
+                    const Expanded(
+                        child: AddVendorContactInfoScreen(
+                      showAppBar: false,
+                    ))
+                  else if (vendorController.currentStep.value == 3)
+                    const Expanded(
+                        child: UploadVendorImages(
+                      showAppBar: false,
+                    ))
+                  else if (vendorController.currentStep.value == 4)
+                    const Expanded(
+                        child: VendorVerifyDocument(
+                      showAppBar: false,
+                    ))
+                  else
+                    const SizedBox()
+                ],
+              ),
+            );
+          }));
+    });
+  }
+}
