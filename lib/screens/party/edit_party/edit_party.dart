@@ -122,14 +122,20 @@ class EditPartyDetail extends StatelessWidget {
                 height: 16.h,
               ),
               Text(
-                "${AppTexts.editProfileOf}Joseph R. Biden",
+                "${AppTexts.editProfileOf}",
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(
-                heading: AppTexts.partyDetails,
+                heading: partyController.isParty.isTrue
+                    ? AppTexts.partyDetails
+                    : AppTexts.organizationDetails,
                 items: AppTexts.nameAboutMission,
                 onTap: () {
-                  Get.toNamed(routePartyDetail, arguments: true);
+                  if (partyController.isParty.isTrue) {
+                    Get.toNamed(routePartyDetail, arguments: true);
+                  } else {
+                    Get.toNamed(routeOrganizationDetail, arguments: true);
+                  }
                 },
               ),
               EditProfileOfListItem(
@@ -139,18 +145,27 @@ class EditPartyDetail extends StatelessWidget {
                   Get.toNamed(routePartyContactInfo, arguments: true);
                 },
               ),
+              if (partyController.isParty.isTrue)
+                EditProfileOfListItem(
+                  heading: AppTexts.manifesto,
+                  items: AppTexts.uploadManifesto,
+                  onTap: () {
+                    Get.toNamed(routePartyUploadManifesto, arguments: true);
+                  },
+                ),
+              if (partyController.isParty.isTrue)
+                EditProfileOfListItem(
+                  heading: AppTexts.positionOnIssues,
+                  items: AppTexts.yourStanceOnDifferentPoliticalIssue,
+                  onTap: () {
+                    Get.toNamed(routePoliticianPositionIssues, arguments: true);
+                  },
+                ),
               EditProfileOfListItem(
-                heading: AppTexts.manifesto,
-                items: AppTexts.uploadManifesto,
+                heading: AppTexts.verifyDocument,
+                items: AppTexts.makeYourPageOfficial,
                 onTap: () {
-                  Get.toNamed(routePartyUploadManifesto, arguments: true);
-                },
-              ),
-              EditProfileOfListItem(
-                heading: AppTexts.positionOnIssues,
-                items: AppTexts.yourStanceOnDifferentPoliticalIssue,
-                onTap: () {
-                  Get.toNamed(routePoliticianPositionIssues, arguments: true);
+                  // Get.toNamed(routePoliticianPositionIssues, arguments: true);
                 },
               ),
               WidgetSpacer(
@@ -161,8 +176,12 @@ class EditPartyDetail extends StatelessWidget {
                 child: InkWell(
                   onTap: () {
                     Util.deletePoliticianPage(
-                      AppTexts.deletePartyPage,
-                      AppTexts.deletePageWarning,
+                      partyController.isParty.isTrue
+                          ? AppTexts.deletePartyPage
+                          : AppTexts.deletePoliticianPage,
+                      partyController.isParty.isTrue
+                          ? AppTexts.deletePageWarning
+                          : AppTexts.organizationDeleteWaning,
                       () {},
                     );
                   },
@@ -176,7 +195,9 @@ class EditPartyDetail extends StatelessWidget {
                         width: 8.w,
                       ),
                       Text(
-                        AppTexts.deletePartyPage,
+                        partyController.isParty.isTrue
+                            ? AppTexts.deletePartyPage
+                            : AppTexts.deletePoliticianPage,
                         style: AppTextStyle.bodySmallBold
                             .copyWith(color: AppColors.statesError500),
                       )

@@ -125,6 +125,16 @@ class AddNewParty extends StatelessWidget {
                         child: AddContactInfoScreen(
                       showAppBar: false,
                     ))
+                  else if (partyController.currentStep.value == 3)
+                    const Expanded(
+                        child: UploadPartyImages(
+                      showAppBar: false,
+                    ))
+                  else if (partyController.currentStep.value == 4)
+                    const Expanded(
+                        child: PartyVerifyDocument(
+                      showAppBar: false,
+                    ))
                 ],
               ),
             );
