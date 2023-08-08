@@ -19,6 +19,7 @@ import 'package:select_elect/screens/party/add_party/upload_party_image.dart';
 
 class AddNewParty extends StatelessWidget {
   final bool? isParty;
+
   const AddNewParty({super.key, this.isParty});
 
   @override
@@ -31,7 +32,8 @@ class AddNewParty extends StatelessWidget {
                 if (partyController.currentStep.value == 1) {
                   Get.back();
                 } else {
-                  partyController.updateStep(partyController.currentStep.value - 1);
+                  partyController
+                      .updateStep(partyController.currentStep.value - 1);
                 }
               },
               showBackButton: true,
@@ -44,22 +46,33 @@ class AddNewParty extends StatelessWidget {
                     ),
                     child: MainButton(
                         onTap: () {
-                          if (partyController.checkForAddPoliticianButtonState() ==
+                          if (partyController
+                                      .checkForAddPoliticianButtonState() ==
                                   AppTexts.next ||
-                              partyController.checkForAddPoliticianButtonState() ==
+                              partyController
+                                      .checkForAddPoliticianButtonState() ==
                                   AppTexts.skip) {
-                            partyController
-                                .updateStep(partyController.currentStep.value + 1);
+                            if (partyController.currentStep.value == 1) {
+                              if (partyController.validatePartyDetailsForm()) {
+                                partyController.updateStep(
+                                    partyController.currentStep.value + 1);
+                              }
+                            } else {
+                              partyController.updateStep(
+                                  partyController.currentStep.value + 1);
+                            }
                           } else {
                             Get.toNamed(routeAddPartySubmit);
                           }
                         },
-                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                        padding: EdgeInsets.symmetric(
+                            vertical: 6.h, horizontal: 12.w),
                         textColor: AppColors.white,
                         isActive: true,
-                        titleStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
-                        title: partyController.checkForAddPoliticianButtonState() ??
+                        titleStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.white),
+                        title: partyController
+                                .checkForAddPoliticianButtonState() ??
                             AppTexts.next),
                   ),
                 )

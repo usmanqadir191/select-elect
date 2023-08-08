@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/custom_switch.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+
 import '../../../../constants/constants.dart';
 import '../../../../helpers/app_colors.dart';
 
@@ -40,15 +41,18 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                 ),
                 Container(
                   decoration: BoxDecoration(
-                      color: politicianController.politicalExperience.value.wasElected!
+                      color: politicianController
+                              .localPoliticalExperience.value.wasElected!
                           ? AppColors.primary
                           : AppColors.white,
                       border: Border.all(color: AppColors.generalTertiary),
                       borderRadius: BorderRadius.circular(100.r)),
                   child: CustomSwitch(
-                      value: politicianController.politicalExperience.value.wasElected!,
+                      value: politicianController
+                          .localPoliticalExperience.value.wasElected!,
                       onChanged: (v) {
-                        politicianController.politicalExperience.value.wasElected = v;
+                        politicianController
+                            .localPoliticalExperience.value.wasElected = v;
                         politicianController.update();
                       }),
                 )
@@ -65,8 +69,8 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                     isRequired: true,
                     hintText: Text(
                       AppTexts.year,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: years
                         .map((String item) => DropdownMenuItem<String>(
@@ -92,8 +96,8 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                     isRequired: true,
                     hintText: Text(
                       AppTexts.year,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: years
                         .map((String item) => DropdownMenuItem<String>(
@@ -121,8 +125,8 @@ class AddPoliticalExperienceForm extends StatelessWidget {
               isRequired: true,
               hintText: Text(
                 AppTexts.position,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: positions
                   .map((String item) => DropdownMenuItem<String>(
@@ -148,8 +152,8 @@ class AddPoliticalExperienceForm extends StatelessWidget {
               isRequired: true,
               hintText: Text(
                 AppTexts.state,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: stats
                   .map((String item) => DropdownMenuItem<String>(
@@ -175,8 +179,8 @@ class AddPoliticalExperienceForm extends StatelessWidget {
               isRequired: true,
               hintText: Text(
                 AppTexts.partyAffiliation,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: party
                   .map((String item) => DropdownMenuItem<String>(
@@ -202,8 +206,8 @@ class AddPoliticalExperienceForm extends StatelessWidget {
               isRequired: true,
               hintText: Text(
                 AppTexts.typeOfElections,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: positions
                   .map((String item) => DropdownMenuItem<String>(
@@ -227,32 +231,36 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                 Expanded(
                     child: MainButton(
                         onTap: () {
+                          politicianController.localPoliticianModel.value
+                              .politicalExperiences ??= [];
                           politicianController
-                              .addPolitician.value.politicalExperiences ??= [];
-                          politicianController.addPolitician.value.politicalExperiences!
-                              .add(politicianController.politicalExperience.value);
-                          politicianController.politicalExperience.value =
+                              .localPoliticianModel.value.politicalExperiences!
+                              .add(politicianController
+                                  .localPoliticalExperience.value);
+                          politicianController.localPoliticalExperience.value =
                               PoliticalExperienceModel();
-                          politicianController
-                              .addPolitician.value.isAddingPoliticalExperience = false;
+                          politicianController.localPoliticianModel.value
+                              .isAddingPoliticalExperience = false;
                           politicianController.update();
                         },
                         isActive: true,
-                        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 20.w, vertical: 8.5.h),
                         title: AppTexts.addExperience)),
                 WidgetSpacer(
                   width: 8.w,
                 ),
                 CommonIconButton(
                   onTap: () {
-                    politicianController.addPolitician.value.isAddingPoliticalExperience =
-                        false;
+                    politicianController.localPoliticianModel.value
+                        .isAddingPoliticalExperience = false;
                     politicianController.update();
                   },
                   iconColor: AppColors.generalPrimary,
                   fillColor: AppColors.background,
                   svg: AppAssets.delete,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                 )
               ],
             )

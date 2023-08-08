@@ -1,8 +1,11 @@
 import 'dart:convert';
 import 'dart:developer';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -22,6 +25,8 @@ class ApiHelper {
   String forgotPassword = "auth/forgot";
   String changePassword = "auth/change_password";
   String resetPassword = "auth/password_reset";
+  String createPolitician = "politicians";
+  String getPoliticiansListing = "politicians";
 
   ///function to get request URI
   ///
@@ -36,6 +41,8 @@ class ApiHelper {
       forgotPassword: Uri.parse("$testingUrl/$forgotPassword"),
       changePassword: Uri.parse("$testingUrl/$changePassword"),
       resetPassword: Uri.parse("$testingUrl/$resetPassword"),
+      createPolitician: Uri.parse("$testingUrl/$createPolitician"),
+      getPoliticiansListing: Uri.parse("$testingUrl/$getPoliticiansListing"),
     };
   }
 
@@ -50,13 +57,13 @@ class ApiHelper {
   ///function to get header with token
   ///
   Map<String, String> getAuthHeader() {
-    // String token = Get.find<AuthController>().token.value;
+    String token = Get.find<AuthApiController>().token.value;
     return <String, String>{
       "Content-Type": "application/json",
       "Accept": "application/json",
-      "Accept-Language": "en-US",
+      // "Accept-Language": "en-US",
       "charset": "UTF-8",
-      // "Authorization": "Bearer $token",
+      "Authorization": "Bearer $token",
     };
   }
 
@@ -86,6 +93,7 @@ class ApiHelper {
         }
       }
     } else {
+      Util.showErrorSnackBar(AppTexts.internetNotAvailable);
       return null;
     }
   }
@@ -152,6 +160,7 @@ class ApiHelper {
         }
       }
     } else {
+      Util.showErrorSnackBar(AppTexts.internetNotAvailable);
       return null;
     }
   }

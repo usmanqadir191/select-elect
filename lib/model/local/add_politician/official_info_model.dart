@@ -1,3 +1,5 @@
+import 'package:select_elect/helpers/app_text.dart';
+
 class OfficialInfoModel {
   String? about,
       email,
@@ -17,7 +19,7 @@ class OfficialInfoModel {
       this.dateOfBirth,
       this.phoneNumber,
       this.streetAddress,
-      this.gender,
+      this.gender = AppTexts.male,
       this.officialWebsite,
       this.facebookLink,
       this.twitterLink,

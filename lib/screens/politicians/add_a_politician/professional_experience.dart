@@ -51,28 +51,28 @@ class ProfessionalExperienceScreen extends StatelessWidget {
                 WidgetSpacer(
                   height: 12.h,
                 ),
-                if (politiciansController.addPolitician.value.isAddingProfessionalExp != true &&
-                    politiciansController
-                            .addPolitician.value.professionalExperiences !=
+                if (politiciansController.localPoliticianModel.value.isAddingProfessionalExp != true &&
+                    politiciansController.localPoliticianModel.value
+                            .professionalExperiences !=
                         null &&
-                    politiciansController.addPolitician.value
+                    politiciansController.localPoliticianModel.value
                             .professionalExperiences?.isEmpty !=
                         true)
                   ListView.builder(
-                      itemCount: (politiciansController.addPolitician.value
-                                  .professionalExperiences?.length ??
+                      itemCount: (politiciansController.localPoliticianModel
+                                  .value.professionalExperiences?.length ??
                               0) +
                           1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         if (index ==
-                            politiciansController.addPolitician.value
+                            politiciansController.localPoliticianModel.value
                                 .professionalExperiences?.length) {
                           return AddMoreWidget(
                             title: AppTexts.addExperience,
                             onPressed: () {
-                              politiciansController.addPolitician.value
+                              politiciansController.localPoliticianModel.value
                                   .isAddingProfessionalExp = true;
                               politiciansController.update();
                             },
@@ -82,8 +82,8 @@ class ProfessionalExperienceScreen extends StatelessWidget {
                             showActions: true,
                             details: null,
                             removeOnTap: () {
-                              politiciansController
-                                  .addPolitician.value.professionalExperiences
+                              politiciansController.localPoliticianModel.value
+                                  .professionalExperiences
                                   ?.removeAt(index);
                               politiciansController.update();
                             },
@@ -91,14 +91,14 @@ class ProfessionalExperienceScreen extends StatelessWidget {
                         }
                       })
                 else if (politiciansController
-                        .addPolitician.value.isAddingProfessionalExp ==
+                        .localPoliticianModel.value.isAddingProfessionalExp ==
                     true)
                   const AddProfessionalExperienceForm()
                 else
                   AddDetailPlaceHolder(
                     onPressed: () {
-                      politiciansController
-                          .addPolitician.value.isAddingProfessionalExp = true;
+                      politiciansController.localPoliticianModel.value
+                          .isAddingProfessionalExp = true;
                       politiciansController.update();
                     },
                     iconPath: AppAssets.add,

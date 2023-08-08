@@ -33,16 +33,16 @@ class AuthApiController extends GetxController implements GetxService {
         await authenticationRepository.signUpWithEmailRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
-
       Util.dismiss();
       Get.find<AuthenticationController>().resetUserLocalModel();
       Get.toNamed(routeLogin);
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true)) {
-      Util.showLoading(AppTexts.pleaseWait);
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
     } else {
-      Util.showLoading(AppTexts.pleaseWait);
+      Util.dismiss();
       Util.showToast(AppTexts.errorTryAGainLater);
     }
     return null;
@@ -61,7 +61,8 @@ class AuthApiController extends GetxController implements GetxService {
       Util.dismiss();
       Get.offAllNamed(routeLogin);
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true)) {
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
       Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
     } else {
@@ -85,10 +86,10 @@ class AuthApiController extends GetxController implements GetxService {
       Util.dismiss();
       Get.offAllNamed(routeDashboard);
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true)) {
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
       Util.dismiss();
-      Util.showToast(generalResponseModel?.status!.message! ??
-          AppTexts.errorTryAGainLater);
+      Util.showToast(generalResponseModel!.status!.message!);
     } else {
       Util.dismiss();
       Util.showToast(AppTexts.errorTryAGainLater);
@@ -111,7 +112,9 @@ class AuthApiController extends GetxController implements GetxService {
       Util.dismiss();
       Get.offAllNamed(routeDashboard);
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true)) {
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null &&
+        generalResponseModel?.status?.message != null) {
       Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
     } else {
@@ -137,7 +140,8 @@ class AuthApiController extends GetxController implements GetxService {
       Util.dismiss();
       Get.offAllNamed(routeDashboard);
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true)) {
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
       Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
     } else {
@@ -161,7 +165,8 @@ class AuthApiController extends GetxController implements GetxService {
       Util.dismiss();
       Get.offAllNamed(routeDashboard);
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true)) {
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
       Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
       return generalResponseModel;
@@ -186,7 +191,8 @@ class AuthApiController extends GetxController implements GetxService {
       Get.find<AuthenticationController>().resetUserLocalModel();
       Get.toNamed(routeLogin);
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true)) {
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
       Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
     } else {
@@ -209,7 +215,8 @@ class AuthApiController extends GetxController implements GetxService {
       Get.find<AuthenticationController>().resetUserLocalModel();
       Get.toNamed(routeLogin);
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true)) {
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
       Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
     } else {
@@ -232,7 +239,8 @@ class AuthApiController extends GetxController implements GetxService {
       Get.find<AuthenticationController>().resetUserLocalModel();
       Get.offAllNamed(routeSplash);
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true)) {
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
       Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
     } else {

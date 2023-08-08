@@ -1,6 +1,7 @@
 // ignore_for_file: no_leading_underscores_for_local_identifiers, unused_local_variable
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,10 +10,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/model/local/admin_model.dart';
 import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
@@ -638,7 +639,7 @@ class Util {
                     onChanged: (dynamic value) {
                       Get.find<PoliticianController>().isAdminSelect.value =
                           true;
-                      Get.find<PoliticianController>().selectAddmin(value);
+                      Get.find<PoliticianController>().selectAdmin(value);
                       Get.find<PoliticianController>().update();
                     },
                   ),

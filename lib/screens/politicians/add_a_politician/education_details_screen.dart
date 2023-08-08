@@ -51,30 +51,31 @@ class EducationDetailsScreen extends StatelessWidget {
                   height: 8.h,
                 ),
                 if (politiciansController
-                        .addPolitician.value.isAddingEducation ==
+                        .localPoliticianModel.value.isAddingEducation ==
                     true)
                   const AddEducationForm()
-                else if (politiciansController.addPolitician.value.educations !=
+                else if (politiciansController
+                            .localPoliticianModel.value.educations !=
                         null &&
                     politiciansController
-                            .addPolitician.value.educations?.isEmpty !=
+                            .localPoliticianModel.value.educations?.isEmpty !=
                         true)
                   ListView.builder(
-                      itemCount: (politiciansController
-                                  .addPolitician.value.educations?.length ??
+                      itemCount: (politiciansController.localPoliticianModel
+                                  .value.educations?.length ??
                               0) +
                           1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         if (index ==
-                            politiciansController
-                                .addPolitician.value.educations?.length) {
+                            politiciansController.localPoliticianModel.value
+                                .educations?.length) {
                           return AddMoreWidget(
                             title: AppTexts.addEducation,
                             onPressed: () {
-                              politiciansController
-                                  .addPolitician.value.isAddingEducation = true;
+                              politiciansController.localPoliticianModel.value
+                                  .isAddingEducation = true;
                               politiciansController.update();
                             },
                           );
@@ -83,7 +84,7 @@ class EducationDetailsScreen extends StatelessWidget {
                             showActions: true,
                             removeOnTap: () {
                               politiciansController
-                                  .addPolitician.value.educations
+                                  .localPoliticianModel.value.educations
                                   ?.removeAt(index);
                               politiciansController.update();
                             },
@@ -94,7 +95,7 @@ class EducationDetailsScreen extends StatelessWidget {
                   AddDetailPlaceHolder(
                     onPressed: () {
                       politiciansController
-                          .addPolitician.value.isAddingEducation = true;
+                          .localPoliticianModel.value.isAddingEducation = true;
                       politiciansController.update();
                     },
                     title: AppTexts.addYourEducation,

@@ -4,31 +4,49 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
+import 'package:select_elect/model/local/add_politician/official_info_model.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
+import 'package:select_elect/model/local/add_politician/politician_name_model.dart';
 import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model.dart';
 import 'package:select_elect/model/local/admin_model.dart';
+import 'package:select_elect/repositories/politician_repository.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
-class PoliticianController extends GetxController with GetSingleTickerProviderStateMixin {
+class PoliticianController extends GetxController
+    with GetSingleTickerProviderStateMixin
+    implements GetxService {
   TabController? tabController;
-  Rx<AddPoliticianMD> addPolitician = AddPoliticianMD().obs;
-  Rx<PoliticalExperienceModel> politicalExperience = PoliticalExperienceModel().obs;
-  Rx<ProfessionalExperienceModel> professionalExperience =
+
+  ///locale objects or variables list => that we only use to take inputs from user
+  Rx<AddPoliticianMD> localPoliticianModel = AddPoliticianMD().obs;
+  Rx<PoliticalExperienceModel> localPoliticalExperience =
+      PoliticalExperienceModel().obs;
+  Rx<ProfessionalExperienceModel> localProfessionalExperience =
       ProfessionalExperienceModel().obs;
-  Rx<VolunteerWorkExpModel> volunteerExperienceModel = VolunteerWorkExpModel().obs;
-  Rx<EducationModel> educationModel = EducationModel().obs;
-  Rx<VerificationModel> verificationModel = VerificationModel().obs;
+  Rx<VolunteerWorkExpModel> localVolunteerExperienceModel =
+      VolunteerWorkExpModel().obs;
+  Rx<EducationModel> localEducationModel = EducationModel().obs;
+  Rx<VerificationModel> localVerificationModel = VerificationModel().obs;
   RxInt currentStep = 1.obs;
   Rx<adminData> addAdmin = adminData(0, "", "").obs;
   RxBool isAdminSelect = false.obs;
   RxBool issueAdd = false.obs;
   RxString selectDateOfBirth = ''.obs;
   RxString gender = "Male".obs;
+  PoliticianRepository politicianRepository = PoliticianRepository();
+  GlobalKey<FormState> politicianNamesKey = GlobalKey();
+  GlobalKey<FormState> politicianOfficialKey = GlobalKey();
+  TextEditingController dobController = TextEditingController();
 
+  ///global models or variables list => that we use to hold server/APIs output
+  ///no object or variable yet
   @override
   void onInit() {
     tabController = TabController(length: 3, vsync: this);
@@ -51,41 +69,42 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     update();
   }
 
+  ///function to check the add politician button state
   ///
   String? checkForAddPoliticianButtonState() {
     if (currentStep.value == 1 || currentStep.value == 2) {
       return AppTexts.next;
     } else if (currentStep.value == 3) {
-      if (addPolitician.value.politicalExperiences == null ||
-          addPolitician.value.politicalExperiences?.isEmpty == true) {
+      if (localPoliticianModel.value.politicalExperiences == null ||
+          localPoliticianModel.value.politicalExperiences?.isEmpty == true) {
         return AppTexts.skip;
       } else {
         return AppTexts.next;
       }
     } else if (currentStep.value == 4) {
-      if (addPolitician.value.professionalExperiences == null ||
-          addPolitician.value.professionalExperiences?.isEmpty == true) {
+      if (localPoliticianModel.value.professionalExperiences == null ||
+          localPoliticianModel.value.professionalExperiences?.isEmpty == true) {
         return AppTexts.skip;
       } else {
         return AppTexts.next;
       }
     } else if (currentStep.value == 5) {
-      if (addPolitician.value.volunteerWorks == null ||
-          addPolitician.value.volunteerWorks?.isEmpty == true) {
+      if (localPoliticianModel.value.volunteerWorks == null ||
+          localPoliticianModel.value.volunteerWorks?.isEmpty == true) {
         return AppTexts.skip;
       } else {
         return AppTexts.next;
       }
     } else if (currentStep.value == 6) {
-      if (addPolitician.value.educations == null ||
-          addPolitician.value.educations?.isEmpty == true) {
+      if (localPoliticianModel.value.educations == null ||
+          localPoliticianModel.value.educations?.isEmpty == true) {
         return AppTexts.skip;
       } else {
         return AppTexts.next;
       }
     } else if (currentStep.value == 7) {
-      if (addPolitician.value.coverPhoto == null &&
-          addPolitician.value.profilePhoto == null) {
+      if (localPoliticianModel.value.coverPhoto == null &&
+          localPoliticianModel.value.profilePhoto == null) {
         return AppTexts.skip;
       } else {
         return AppTexts.next;
@@ -96,12 +115,13 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     return null;
   }
 
-  selectAddmin(adminData value) {
+  selectAdmin(adminData value) {
     addAdmin.value = value;
     update();
   }
 
   DateTime selectedDate = DateTime.now();
+
   Future<void> openCalender(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
         context: context,
@@ -119,14 +139,217 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
       log(parse.toString());
 
       selectDateOfBirth.value = formatDate(parse, [
-        M,
-        ' ',
-        dd,
-        ', ',
         yyyy,
+        '-',
+        mm,
+        '-',
+        dd,
       ]);
+      dobController.text = selectDateOfBirth.value;
       update();
+      addUpPoliticianOfficialInfo(
+          selectDateOfBirth.value, PoliticianOfficialInfoEnums.dateOfBirth);
       log(selectDateOfBirth.value);
+    }
+  }
+
+  /// update add politician model with names of politician
+  ///
+  updatePoliticianNames(dynamic value, PoliticianNameEnums parameterEnum) {
+    localPoliticianModel.value.politicianNames ??= PoliticianNameMD();
+    log("value => $value");
+    log("enum => $parameterEnum");
+    switch (parameterEnum) {
+      case PoliticianNameEnums.prefix:
+        localPoliticianModel.value.politicianNames?.prefix = value;
+        update();
+        break;
+      case PoliticianNameEnums.firstName:
+        localPoliticianModel.value.politicianNames?.firstName = value;
+        update();
+        break;
+      case PoliticianNameEnums.middleName:
+        localPoliticianModel.value.politicianNames?.middleName = value;
+        update();
+        break;
+      case PoliticianNameEnums.lastName:
+        localPoliticianModel.value.politicianNames?.lastName = value;
+        update();
+        break;
+      case PoliticianNameEnums.suffix:
+        log("in suffix");
+        localPoliticianModel.value.politicianNames?.suffix = value;
+        log("in suffix ${localPoliticianModel.value.politicianNames?.suffix}");
+        update();
+        break;
+    }
+  }
+
+  /// update add politician model with the official info of politician
+  ///
+  addUpPoliticianOfficialInfo(
+      dynamic value, PoliticianOfficialInfoEnums parameterEnum) {
+    log("value => $value");
+    log("enum => $parameterEnum");
+    localPoliticianModel.value.officialInfo ??= OfficialInfoModel();
+    switch (parameterEnum) {
+      case PoliticianOfficialInfoEnums.about:
+        localPoliticianModel.value.officialInfo?.about = value;
+        update();
+        break;
+      case PoliticianOfficialInfoEnums.email:
+        localPoliticianModel.value.officialInfo?.email = value;
+        update();
+        break;
+      case PoliticianOfficialInfoEnums.dateOfBirth:
+        log("value => $value");
+        localPoliticianModel.value.officialInfo?.dateOfBirth = value;
+        log("value from local model=> ${localPoliticianModel.value.officialInfo?.dateOfBirth}");
+        update();
+        break;
+      case PoliticianOfficialInfoEnums.phoneNumber:
+        localPoliticianModel.value.officialInfo?.phoneNumber = value;
+        update();
+        break;
+      case PoliticianOfficialInfoEnums.streetAddress:
+        localPoliticianModel.value.officialInfo?.streetAddress = value;
+        update();
+        break;
+      case PoliticianOfficialInfoEnums.gender:
+        localPoliticianModel.value.officialInfo?.gender = value;
+        update();
+        break;
+      case PoliticianOfficialInfoEnums.officialWebsite:
+        localPoliticianModel.value.officialInfo?.officialWebsite = value;
+        update();
+        break;
+      case PoliticianOfficialInfoEnums.facebookLink:
+        localPoliticianModel.value.officialInfo?.facebookLink = value;
+        update();
+        break;
+      case PoliticianOfficialInfoEnums.twitterLink:
+        localPoliticianModel.value.officialInfo?.twitterLink = value;
+        update();
+        break;
+      case PoliticianOfficialInfoEnums.linkedInLink:
+        localPoliticianModel.value.officialInfo?.linkedinLink = value;
+        update();
+        break;
+      case PoliticianOfficialInfoEnums.youtubeLink:
+        localPoliticianModel.value.officialInfo?.youtubeLink = value;
+        update();
+        break;
+      default:
+        {
+          log("we couldn't detect the type of $value");
+          break;
+        }
+    }
+  }
+
+  ///validate politician names form
+  ///
+  bool validatePoliticianNamesForm() {
+    if (politicianNamesKey.currentState!.validate()) {
+      politicianNamesKey.currentState?.save();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///validate politician official info form
+  ///
+  bool validatePoliticianOfficialInfoForm() {
+    if (politicianOfficialKey.currentState!.validate()) {
+      politicianOfficialKey.currentState?.save();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///dispose dob controller
+  ///
+  disposeBobController() {
+    dobController.dispose();
+  }
+
+/*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//----------------------------POLITICIAN REPO/API FUNCTIONS---------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///create politician
+  ///
+  Future<GeneralResponseModel?> createPoliticianRequest(
+      AddPoliticianMD addPoliticianMD) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel =
+        await politicianRepository.createPoliticianRepo(addPoliticianMD);
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+      localPoliticianModel.value.politicianNames = PoliticianNameMD();
+      localPoliticianModel.value.officialInfo = OfficialInfoModel();
+      localPoliticianModel.value.is18YearsOld = false;
+      localPoliticianModel.value.isAmericanCitizen = false;
+      Util.dismiss();
+      updateStep(currentStep.value + 1);
+      update();
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
+  }
+
+  ///get politicians listing
+  ///
+  getPoliticiansListing() async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel =
+        await politicianRepository.getPoliticiansRepo();
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+      Util.dismiss();
+      update();
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+  }
+
+  ///get politician detail
+  ///
+  getPoliticianDetailRequest() async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel =
+        await politicianRepository.getPoliticianDetailRepo();
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+      Util.dismiss();
+      update();
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
     }
   }
 }

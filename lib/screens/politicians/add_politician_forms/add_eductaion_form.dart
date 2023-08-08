@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
+
 import '../../../../constants/constants.dart';
 import '../../../../helpers/app_colors.dart';
 
@@ -39,8 +40,8 @@ class AddEducationForm extends StatelessWidget {
                     isRequired: true,
                     hintText: Text(
                       AppTexts.startYear,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: years
                         .map((String item) => DropdownMenuItem<String>(
@@ -66,8 +67,8 @@ class AddEducationForm extends StatelessWidget {
                     isRequired: true,
                     hintText: Text(
                       AppTexts.endYear,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: years
                         .map((String item) => DropdownMenuItem<String>(
@@ -96,8 +97,8 @@ class AddEducationForm extends StatelessWidget {
               isRequired: true,
               hintText: Text(
                 AppTexts.state,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: years
                   .map((String item) => DropdownMenuItem<String>(
@@ -126,7 +127,8 @@ class AddEducationForm extends StatelessWidget {
               fillColor: AppColors.background,
               minLines: 1,
               maxLines: 1,
-              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
               onSaved: (value) {
                 ///TODO of degree title on saved
               },
@@ -151,7 +153,8 @@ class AddEducationForm extends StatelessWidget {
               fillColor: AppColors.background,
               minLines: 1,
               maxLines: 1,
-              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
               onSaved: (value) {
                 ///TODO of school name on saved
               },
@@ -171,22 +174,26 @@ class AddEducationForm extends StatelessWidget {
                 Expanded(
                     child: MainButton(
                         onTap: () {
-                          politicianController.addPolitician.value.educations ??= [];
-                          politicianController.addPolitician.value.educations!
+                          politicianController
+                              .localPoliticianModel.value.educations ??= [];
+                          politicianController
+                              .localPoliticianModel.value.educations!
                               .add(EducationModel());
-                          politicianController.addPolitician.value.isAddingEducation =
-                              false;
+                          politicianController.localPoliticianModel.value
+                              .isAddingEducation = false;
                           politicianController.update();
                         },
                         isActive: true,
-                        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 20.w, vertical: 8.5.h),
                         title: AppTexts.addEducation)),
                 WidgetSpacer(
                   width: 8.w,
                 ),
                 CommonIconButton(
                   onTap: () {
-                    politicianController.addPolitician.value.isAddingEducation = false;
+                    politicianController
+                        .localPoliticianModel.value.isAddingEducation = false;
                     politicianController.update();
                   },
                   iconColor: AppColors.generalPrimary,

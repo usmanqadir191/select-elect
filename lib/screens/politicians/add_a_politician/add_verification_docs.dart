@@ -8,7 +8,6 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/home_politician_profile/component/political_experience.dart';
 import 'package:select_elect/screens/home_politician_profile/component/professional_experience.dart';
 import 'package:select_elect/screens/politicians/add_politician_forms/add_professional_experience_form.dart';
 import 'package:select_elect/screens/politicians/components/add_detail_placeholder.dart';
@@ -51,15 +50,15 @@ class AddVerifictionDocs extends StatelessWidget {
                 WidgetSpacer(
                   height: 12.h,
                 ),
-                if (politiciansController
-                            .addPolitician.value.professionalExperiences !=
+                if (politiciansController.localPoliticianModel.value
+                            .professionalExperiences !=
                         null &&
-                    politiciansController.addPolitician.value
+                    politiciansController.localPoliticianModel.value
                             .professionalExperiences?.isEmpty !=
                         true)
                   ListView.builder(
-                      itemCount: politiciansController.addPolitician.value
-                              .politicalExperiences?.length ??
+                      itemCount: politiciansController.localPoliticianModel
+                              .value.politicalExperiences?.length ??
                           0,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
@@ -70,14 +69,14 @@ class AddVerifictionDocs extends StatelessWidget {
                         );
                       }),
                 if (politiciansController
-                        .addPolitician.value.isAddingProfessionalExp ==
+                        .localPoliticianModel.value.isAddingProfessionalExp ==
                     true)
                   const AddProfessionalExperienceForm()
                 else
                   AddDetailPlaceHolder(
                     onPressed: () {
-                      politiciansController
-                          .addPolitician.value.isAddingProfessionalExp = true;
+                      politiciansController.localPoliticianModel.value
+                          .isAddingProfessionalExp = true;
                       politiciansController.update();
                     },
                     iconPath: AppAssets.add,

@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
+
 import '../../../../constants/constants.dart';
 import '../../../../helpers/app_colors.dart';
 
@@ -39,8 +40,8 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                     isRequired: true,
                     hintText: Text(
                       AppTexts.startYear,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: years
                         .map((String item) => DropdownMenuItem<String>(
@@ -66,8 +67,8 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                     isRequired: true,
                     hintText: Text(
                       AppTexts.endYear,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: years
                         .map((String item) => DropdownMenuItem<String>(
@@ -97,8 +98,8 @@ class AddProfessionalExperienceForm extends StatelessWidget {
               isRequired: true,
               hintText: Text(
                 AppTexts.state,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: stats
                   .map((String item) => DropdownMenuItem<String>(
@@ -127,7 +128,8 @@ class AddProfessionalExperienceForm extends StatelessWidget {
               fillColor: AppColors.background,
               minLines: 1,
               maxLines: 1,
-              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
               onSaved: (value) {
                 ///TODO of job title on saved
               },
@@ -152,7 +154,8 @@ class AddProfessionalExperienceForm extends StatelessWidget {
               fillColor: AppColors.background,
               minLines: 1,
               maxLines: 1,
-              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
               onSaved: (value) {
                 ///TODO of company name on saved
               },
@@ -177,7 +180,8 @@ class AddProfessionalExperienceForm extends StatelessWidget {
               fillColor: AppColors.background,
               minLines: 6,
               maxLines: 15,
-              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
               onSaved: (value) {
                 ///TODO of role description on saved
               },
@@ -197,31 +201,33 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                 Expanded(
                     child: MainButton(
                         onTap: () {
-                          politicianController
-                              .addPolitician.value.professionalExperiences ??= [];
-                          politicianController
-                              .addPolitician.value.professionalExperiences!
+                          politicianController.localPoliticianModel.value
+                              .professionalExperiences ??= [];
+                          politicianController.localPoliticianModel.value
+                              .professionalExperiences!
                               .add(ProfessionalExperienceModel());
-                          politicianController
-                              .addPolitician.value.isAddingProfessionalExp = false;
+                          politicianController.localPoliticianModel.value
+                              .isAddingProfessionalExp = false;
                           politicianController.update();
                         },
                         isActive: true,
-                        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 20.w, vertical: 8.5.h),
                         title: AppTexts.addExperience)),
                 WidgetSpacer(
                   width: 8.w,
                 ),
                 CommonIconButton(
                   onTap: () {
-                    politicianController.addPolitician.value.isAddingProfessionalExp =
-                        false;
+                    politicianController.localPoliticianModel.value
+                        .isAddingProfessionalExp = false;
                     politicianController.update();
                   },
                   iconColor: AppColors.generalPrimary,
                   fillColor: AppColors.background,
                   svg: AppAssets.delete,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                 )
               ],
             )

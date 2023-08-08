@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -39,13 +40,15 @@ class AuthenticationRepository extends ApiHelper {
   Future<GeneralResponseModel?> signUpWithPhoneRepo(
       UserLocalModel userModel) async {
     dynamic resultData = await super.post(
-        "register",
-        super.getApiUrls()[signUpWithPhone]!,
-        super.defaultHeader, <String, dynamic>{
-      "first_name": userModel.firstName,
-      "last_name": userModel.lastName,
-      "phone_number": userModel.phone,
-    });
+      "register",
+      super.getApiUrls()[signUpWithPhone]!,
+      super.defaultHeader,
+      <String, dynamic>{
+        "first_name": userModel.firstName,
+        "last_name": userModel.lastName,
+        "phone_number": userModel.phone,
+      },
+    );
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }

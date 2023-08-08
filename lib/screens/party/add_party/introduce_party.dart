@@ -30,8 +30,11 @@ class IntroduceParty extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
             children: [
               Text(
-                isParty == true ? AppTexts.introduceParty : AppTexts.introAnOrganization,
-                style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
+                isParty == true
+                    ? AppTexts.introduceParty
+                    : AppTexts.introAnOrganization,
+                style: AppTextStyle.headingsH5
+                    .copyWith(fontSize: 24.sp, height: 1.6),
               ),
               WidgetSpacer(
                 height: 8.h,
@@ -41,7 +44,9 @@ class IntroduceParty extends StatelessWidget {
                     ? AppTexts.partyIntroGuideLines
                     : AppTexts.organizationGuideLine,
                 style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 16.sp, color: AppColors.generalSecondary, height: 1.5),
+                    fontSize: 16.sp,
+                    color: AppColors.generalSecondary,
+                    height: 1.5),
               ),
               WidgetSpacer(
                 height: 24.h,
@@ -50,14 +55,16 @@ class IntroduceParty extends StatelessWidget {
                 children: [
                   CommonCheckboxButton(
                     onTap: () {
-                      partyController.addParty.value.is18YearsOld =
-                          !partyController.addParty.value.is18YearsOld!;
+                      partyController.localAddParty.value.is18YearsOld =
+                          !partyController.localAddParty.value.is18YearsOld!;
                       partyController.update();
                     },
                     svg: AppAssets.check,
                     showBorder:
-                        partyController.addParty.value.is18YearsOld! ? false : true,
-                    fillColor: partyController.addParty.value.is18YearsOld!
+                        partyController.localAddParty.value.is18YearsOld!
+                            ? false
+                            : true,
+                    fillColor: partyController.localAddParty.value.is18YearsOld!
                         ? AppColors.primary
                         : AppColors.background,
                     boxShape: BoxShape.circle,
@@ -70,13 +77,14 @@ class IntroduceParty extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      partyController.addParty.value.is18YearsOld =
-                          !partyController.addParty.value.is18YearsOld!;
+                      partyController.localAddParty.value.is18YearsOld =
+                          !partyController.localAddParty.value.is18YearsOld!;
                       partyController.update();
                     },
                     child: Text(
                       AppTexts.iAm18Years,
-                      style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                      style:
+                          AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
                     ),
                   ),
                 ],
@@ -88,16 +96,20 @@ class IntroduceParty extends StatelessWidget {
                 children: [
                   CommonCheckboxButton(
                     onTap: () {
-                      partyController.addParty.value.isAmericanCitizen =
-                          !partyController.addParty.value.isAmericanCitizen!;
+                      partyController.localAddParty.value.isAmericanCitizen =
+                          !partyController
+                              .localAddParty.value.isAmericanCitizen!;
                       partyController.update();
                     },
                     svg: AppAssets.check,
                     showBorder:
-                        partyController.addParty.value.isAmericanCitizen! ? false : true,
-                    fillColor: partyController.addParty.value.isAmericanCitizen!
-                        ? AppColors.primary
-                        : AppColors.background,
+                        partyController.localAddParty.value.isAmericanCitizen!
+                            ? false
+                            : true,
+                    fillColor:
+                        partyController.localAddParty.value.isAmericanCitizen!
+                            ? AppColors.primary
+                            : AppColors.background,
                     boxShape: BoxShape.circle,
                     splashRadius: 20,
                     height: 24.h,
@@ -108,13 +120,15 @@ class IntroduceParty extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      partyController.addParty.value.isAmericanCitizen =
-                          !partyController.addParty.value.isAmericanCitizen!;
+                      partyController.localAddParty.value.isAmericanCitizen =
+                          !partyController
+                              .localAddParty.value.isAmericanCitizen!;
                       partyController.update();
                     },
                     child: Text(
                       AppTexts.usaCitizen,
-                      style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                      style:
+                          AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
                     ),
                   ),
                 ],
@@ -126,8 +140,9 @@ class IntroduceParty extends StatelessWidget {
                 width: double.infinity,
                 child: MainButton(
                   onTap: () {
-                    if (partyController.addParty.value.is18YearsOld!) {
-                      if (partyController.addParty.value.isAmericanCitizen!) {
+                    if (partyController.localAddParty.value.is18YearsOld!) {
+                      if (partyController
+                          .localAddParty.value.isAmericanCitizen!) {
                         Get.toNamed(routeAddParty, arguments: isParty);
                         partyController.updateIsParty(isParty ?? true);
                       } else {

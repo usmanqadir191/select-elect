@@ -52,9 +52,9 @@ class UploadPartyImages extends StatelessWidget {
                     width: double.infinity,
                     height: 170.h,
                     margin: EdgeInsets.only(bottom: 42.h),
-                    child: partyCon.addParty.value.coverPhoto != null
+                    child: partyCon.localAddParty.value.coverPhoto != null
                         ? Image.file(
-                            partyCon.addParty.value.coverPhoto!,
+                            partyCon.localAddParty.value.coverPhoto!,
                             height: 170.h,
                             width: double.infinity,
                             fit: BoxFit.cover,
@@ -76,12 +76,14 @@ class UploadPartyImages extends StatelessWidget {
                           width: 100.h,
                           margin: EdgeInsets.all(4.h),
                           decoration: BoxDecoration(
-                              border: Border.all(color: AppColors.background, width: 1),
+                              border: Border.all(
+                                  color: AppColors.background, width: 1),
                               shape: BoxShape.circle),
                           child: ClipOval(
-                            child: partyCon.addParty.value.profilePhoto != null
+                            child: partyCon.localAddParty.value.profilePhoto !=
+                                    null
                                 ? Image.file(
-                                    partyCon.addParty.value.profilePhoto!,
+                                    partyCon.localAddParty.value.profilePhoto!,
                                     height: 100.h,
                                     width: 100.h,
                                     fit: BoxFit.cover,
@@ -94,10 +96,12 @@ class UploadPartyImages extends StatelessWidget {
                                         shape: BoxShape.circle),
                                     child: Center(
                                         child: Text(
-                                      partyCon.addParty.value.partyDetails?.partyName ??
+                                      partyCon.localAddParty.value.partyDetails
+                                              ?.partyName ??
                                           "PP",
                                       style: AppTextStyle.headingsH4.copyWith(
-                                          color: AppColors.secondary500, fontSize: 32.sp),
+                                          color: AppColors.secondary500,
+                                          fontSize: 32.sp),
                                     )),
                                   ),
                           ),
@@ -107,10 +111,10 @@ class UploadPartyImages extends StatelessWidget {
                             right: 1.w,
                             child: CommonIconButton(
                               onTap: () async {
-                                List<XFile>? images =
-                                    await Util.pickImage(source: ImageSource.camera);
+                                List<XFile>? images = await Util.pickImage(
+                                    source: ImageSource.camera);
                                 if (images != null && images.isNotEmpty) {
-                                  partyCon.addParty.value.profilePhoto =
+                                  partyCon.localAddParty.value.profilePhoto =
                                       File(images[0].path);
                                   partyCon.update();
                                 }
@@ -122,8 +126,8 @@ class UploadPartyImages extends StatelessWidget {
                               isCenterAligned: true,
                               fillColor: AppColors.primary,
                               iconColor: AppColors.white,
-                              padding:
-                                  EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w, vertical: 8.h),
                             ))
                       ],
                     ),
@@ -136,7 +140,8 @@ class UploadPartyImages extends StatelessWidget {
                           List<XFile>? images =
                               await Util.pickImage(source: ImageSource.camera);
                           if (images != null && images.isNotEmpty) {
-                            partyCon.addParty.value.coverPhoto = File(images[0].path);
+                            partyCon.localAddParty.value.coverPhoto =
+                                File(images[0].path);
                             partyCon.update();
                           }
                         },
@@ -147,7 +152,8 @@ class UploadPartyImages extends StatelessWidget {
                         isCenterAligned: true,
                         fillColor: AppColors.primary,
                         iconColor: AppColors.white,
-                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 8.w, vertical: 8.h),
                       ))
                 ],
               )

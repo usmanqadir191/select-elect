@@ -52,31 +52,31 @@ class PoliticalExperienceScreen extends StatelessWidget {
                 WidgetSpacer(
                   height: 8.h,
                 ),
-                if (politiciansController
-                        .addPolitician.value.isAddingPoliticalExperience ==
+                if (politiciansController.localPoliticianModel.value
+                        .isAddingPoliticalExperience ==
                     true)
                   const AddPoliticalExperienceForm()
                 else if (politiciansController
-                            .addPolitician.value.politicalExperiences !=
+                            .localPoliticianModel.value.politicalExperiences !=
                         null &&
-                    politiciansController.addPolitician.value
+                    politiciansController.localPoliticianModel.value
                             .politicalExperiences?.isEmpty !=
                         true)
                   ListView.builder(
-                      itemCount: (politiciansController.addPolitician.value
-                                  .politicalExperiences?.length ??
+                      itemCount: (politiciansController.localPoliticianModel
+                                  .value.politicalExperiences?.length ??
                               0) +
                           1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         if (index ==
-                            politiciansController.addPolitician.value
+                            politiciansController.localPoliticianModel.value
                                 .politicalExperiences?.length) {
                           return AddMoreWidget(
                             title: AppTexts.addExperience,
                             onPressed: () {
-                              politiciansController.addPolitician.value
+                              politiciansController.localPoliticianModel.value
                                   .isAddingPoliticalExperience = true;
                               politiciansController.update();
                             },
@@ -90,8 +90,8 @@ class PoliticalExperienceScreen extends StatelessWidget {
                                     : null,
                             showActions: true,
                             removeOnTap: () {
-                              politiciansController
-                                  .addPolitician.value.politicalExperiences
+                              politiciansController.localPoliticianModel.value
+                                  .politicalExperiences
                                   ?.removeAt(index);
                               politiciansController.update();
                             },
@@ -101,7 +101,7 @@ class PoliticalExperienceScreen extends StatelessWidget {
                 else
                   AddDetailPlaceHolder(
                     onPressed: () {
-                      politiciansController.addPolitician.value
+                      politiciansController.localPoliticianModel.value
                           .isAddingPoliticalExperience = true;
                       politiciansController.update();
                     },

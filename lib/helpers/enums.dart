@@ -1,1 +1,40 @@
 enum UserDataEnums { fName, lName, email, phone, password, confirmPassword }
+
+enum PoliticianNameEnums { prefix, firstName, middleName, lastName, suffix }
+
+enum PoliticianOfficialInfoEnums {
+  about,
+  email,
+  dateOfBirth,
+  phoneNumber,
+  streetAddress,
+  gender,
+  officialWebsite,
+  facebookLink,
+  twitterLink,
+  linkedInLink,
+  youtubeLink
+}
+
+enum PartyDetailEnums {
+  name,
+  affiliation,
+  partyLevel,
+  stateName,
+  countryName,
+  about,
+  partyPosition,
+  ideology,
+  spectrum,
+  missionStatement
+}
+
+enum PartyContactInfoEnums {
+  officialWebsite,
+  facebookLink,
+  twitterLink,
+  linkedInLink,
+  youtubeLink,
+  email,
+  phone,
+}

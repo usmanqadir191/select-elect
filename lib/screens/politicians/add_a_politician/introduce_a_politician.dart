@@ -50,20 +50,21 @@ class IntroduceAPoliticianGuidelines extends StatelessWidget {
                 children: [
                   CommonCheckboxButton(
                     onTap: () {
-                      politicianController.addPolitician.value.is18YearsOld =
+                      politicianController
+                              .localPoliticianModel.value.is18YearsOld =
                           !politicianController
-                              .addPolitician.value.is18YearsOld!;
+                              .localPoliticianModel.value.is18YearsOld!;
                       politicianController.update();
                     },
                     svg: AppAssets.check,
-                    showBorder:
-                        politicianController.addPolitician.value.is18YearsOld!
-                            ? false
-                            : true,
-                    fillColor:
-                        politicianController.addPolitician.value.is18YearsOld!
-                            ? AppColors.primary
-                            : AppColors.background,
+                    showBorder: politicianController
+                            .localPoliticianModel.value.is18YearsOld!
+                        ? false
+                        : true,
+                    fillColor: politicianController
+                            .localPoliticianModel.value.is18YearsOld!
+                        ? AppColors.primary
+                        : AppColors.background,
                     boxShape: BoxShape.circle,
                     splashRadius: 20,
                     height: 24.h,
@@ -74,9 +75,10 @@ class IntroduceAPoliticianGuidelines extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      politicianController.addPolitician.value.is18YearsOld =
+                      politicianController
+                              .localPoliticianModel.value.is18YearsOld =
                           !politicianController
-                              .addPolitician.value.is18YearsOld!;
+                              .localPoliticianModel.value.is18YearsOld!;
                       politicianController.update();
                     },
                     child: Text(
@@ -95,18 +97,18 @@ class IntroduceAPoliticianGuidelines extends StatelessWidget {
                   CommonCheckboxButton(
                     onTap: () {
                       politicianController
-                              .addPolitician.value.isAmericanCitizen =
+                              .localPoliticianModel.value.isAmericanCitizen =
                           !politicianController
-                              .addPolitician.value.isAmericanCitizen!;
+                              .localPoliticianModel.value.isAmericanCitizen!;
                       politicianController.update();
                     },
                     svg: AppAssets.check,
                     showBorder: politicianController
-                            .addPolitician.value.isAmericanCitizen!
+                            .localPoliticianModel.value.isAmericanCitizen!
                         ? false
                         : true,
                     fillColor: politicianController
-                            .addPolitician.value.isAmericanCitizen!
+                            .localPoliticianModel.value.isAmericanCitizen!
                         ? AppColors.primary
                         : AppColors.background,
                     boxShape: BoxShape.circle,
@@ -120,9 +122,9 @@ class IntroduceAPoliticianGuidelines extends StatelessWidget {
                   GestureDetector(
                     onTap: () {
                       politicianController
-                              .addPolitician.value.isAmericanCitizen =
+                              .localPoliticianModel.value.isAmericanCitizen =
                           !politicianController
-                              .addPolitician.value.isAmericanCitizen!;
+                              .localPoliticianModel.value.isAmericanCitizen!;
                       politicianController.update();
                     },
                     child: Text(
@@ -141,9 +143,9 @@ class IntroduceAPoliticianGuidelines extends StatelessWidget {
                 child: MainButton(
                   onTap: () {
                     if (politicianController
-                        .addPolitician.value.is18YearsOld!) {
+                        .localPoliticianModel.value.is18YearsOld!) {
                       if (politicianController
-                          .addPolitician.value.isAmericanCitizen!) {
+                          .localPoliticianModel.value.isAmericanCitizen!) {
                         Get.toNamed(routeAddPolitician);
                       } else {
                         Util.showToast(AppTexts.citizenCheckMark);

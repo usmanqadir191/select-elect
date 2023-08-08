@@ -50,19 +50,20 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 ),
                 CommonRadioTile(
                   height: 28.h,
-                  selectedValue:
-                      politiciansController.verificationModel.value.value ?? "",
+                  selectedValue: politiciansController
+                          .localVerificationModel.value.value ??
+                      "",
                   radioButtonValue: AppTexts.passport,
                   isImageRequired: false,
                   onPressed: () {
-                    politiciansController.verificationModel.value.type =
+                    politiciansController.localVerificationModel.value.type =
                         AppTexts.passport;
-                    politiciansController.verificationModel.value.value =
+                    politiciansController.localVerificationModel.value.value =
                         AppTexts.passport;
                     politiciansController.update();
                   },
                 ),
-                if (politiciansController.verificationModel.value.value ==
+                if (politiciansController.localVerificationModel.value.value ==
                     AppTexts.passport)
                   Column(
                     children: [
@@ -91,19 +92,20 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 ),
                 CommonRadioTile(
                   height: 28.h,
-                  selectedValue:
-                      politiciansController.verificationModel.value.value ?? "",
+                  selectedValue: politiciansController
+                          .localVerificationModel.value.value ??
+                      "",
                   radioButtonValue: AppTexts.drivingLicense,
                   isImageRequired: false,
                   onPressed: () {
-                    politiciansController.verificationModel.value.type =
+                    politiciansController.localVerificationModel.value.type =
                         AppTexts.drivingLicense;
-                    politiciansController.verificationModel.value.value =
+                    politiciansController.localVerificationModel.value.value =
                         AppTexts.drivingLicense;
                     politiciansController.update();
                   },
                 ),
-                if (politiciansController.verificationModel.value.value ==
+                if (politiciansController.localVerificationModel.value.value ==
                     AppTexts.drivingLicense)
                   Column(
                     children: [
@@ -132,19 +134,20 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 ),
                 CommonRadioTile(
                   height: 28.h,
-                  selectedValue:
-                      politiciansController.verificationModel.value.value ?? "",
+                  selectedValue: politiciansController
+                          .localVerificationModel.value.value ??
+                      "",
                   radioButtonValue: AppTexts.stateID,
                   isImageRequired: false,
                   onPressed: () {
-                    politiciansController.verificationModel.value.type =
+                    politiciansController.localVerificationModel.value.type =
                         AppTexts.stateID;
-                    politiciansController.verificationModel.value.value =
+                    politiciansController.localVerificationModel.value.value =
                         AppTexts.stateID;
                     politiciansController.update();
                   },
                 ),
-                if (politiciansController.verificationModel.value.value ==
+                if (politiciansController.localVerificationModel.value.value ==
                     AppTexts.stateID)
                   Column(
                     children: [
@@ -173,14 +176,15 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 ),
                 CommonRadioTile(
                   height: 28.h,
-                  selectedValue:
-                      politiciansController.verificationModel.value.value ?? "",
+                  selectedValue: politiciansController
+                          .localVerificationModel.value.value ??
+                      "",
                   radioButtonValue: AppTexts.skip,
                   isImageRequired: false,
                   onPressed: () {
-                    politiciansController.verificationModel.value.type =
+                    politiciansController.localVerificationModel.value.type =
                         AppTexts.skip;
-                    politiciansController.verificationModel.value.value =
+                    politiciansController.localVerificationModel.value.value =
                         AppTexts.skip;
                     politiciansController.update();
                   },

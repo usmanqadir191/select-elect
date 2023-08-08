@@ -11,6 +11,7 @@ import '../helpers/enums.dart';
 
 class AuthenticationController extends GetxController implements GetxService {
   Rx<UserLocalModel> userLocaleModel = UserLocalModel().obs;
+
   AuthenticationRepository authenticationRepository =
       AuthenticationRepository();
   RxBool isEmailSelected = true.obs;

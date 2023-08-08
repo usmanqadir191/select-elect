@@ -44,8 +44,8 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.uploadPictures,
-                      style:
-                          AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
+                      style: AppTextStyle.headingsH5
+                          .copyWith(fontSize: 24.sp, height: 1.6),
                     ),
                   ],
                 ),
@@ -59,9 +59,12 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                     width: double.infinity,
                     height: 170.h,
                     margin: EdgeInsets.only(bottom: 42.h),
-                    child: politiciansController.addPolitician.value.coverPhoto != null
+                    child: politiciansController
+                                .localPoliticianModel.value.coverPhoto !=
+                            null
                         ? Image.file(
-                            politiciansController.addPolitician.value.coverPhoto!,
+                            politiciansController
+                                .localPoliticianModel.value.coverPhoto!,
                             height: 170.h,
                             width: double.infinity,
                             fit: BoxFit.cover,
@@ -83,25 +86,26 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                           width: 100.h,
                           margin: EdgeInsets.all(4.h),
                           decoration: BoxDecoration(
-                              border: Border.all(color: AppColors.background, width: 1),
+                              border: Border.all(
+                                  color: AppColors.background, width: 1),
                               shape: BoxShape.circle),
                           child: ClipOval(
-                            child:
-                                politiciansController.addPolitician.value.profilePhoto !=
-                                        null
-                                    ? Image.file(
-                                        politiciansController
-                                            .addPolitician.value.profilePhoto!,
-                                        height: 100.h,
-                                        width: 100.h,
-                                        fit: BoxFit.cover,
-                                      )
-                                    : Image.asset(
-                                        AppAssets.candidate,
-                                        height: 100.h,
-                                        width: 100.h,
-                                        fit: BoxFit.cover,
-                                      ),
+                            child: politiciansController.localPoliticianModel
+                                        .value.profilePhoto !=
+                                    null
+                                ? Image.file(
+                                    politiciansController.localPoliticianModel
+                                        .value.profilePhoto!,
+                                    height: 100.h,
+                                    width: 100.h,
+                                    fit: BoxFit.cover,
+                                  )
+                                : Image.asset(
+                                    AppAssets.candidate,
+                                    height: 100.h,
+                                    width: 100.h,
+                                    fit: BoxFit.cover,
+                                  ),
                           ),
                         ),
                         Positioned(
@@ -109,11 +113,13 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                             right: 1.w,
                             child: CommonIconButton(
                               onTap: () async {
-                                List<XFile>? images =
-                                    await Util.pickImage(source: ImageSource.camera);
+                                List<XFile>? images = await Util.pickImage(
+                                    source: ImageSource.camera);
                                 if (images != null && images.isNotEmpty) {
-                                  politiciansController.addPolitician.value.profilePhoto =
-                                      File(images[0].path);
+                                  politiciansController
+                                      .localPoliticianModel
+                                      .value
+                                      .profilePhoto = File(images[0].path);
                                   politiciansController.update();
                                 }
                               },
@@ -124,7 +130,8 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                               isCenterAligned: true,
                               fillColor: AppColors.primary,
                               iconColor: AppColors.white,
-                              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w, vertical: 8.h),
                             ))
                       ],
                     ),
@@ -137,8 +144,8 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                           List<XFile>? images =
                               await Util.pickImage(source: ImageSource.camera);
                           if (images != null && images.isNotEmpty) {
-                            politiciansController.addPolitician.value.coverPhoto =
-                                File(images[0].path);
+                            politiciansController.localPoliticianModel.value
+                                .coverPhoto = File(images[0].path);
                             politiciansController.update();
                           }
                         },
@@ -149,7 +156,8 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                         isCenterAligned: true,
                         fillColor: AppColors.primary,
                         iconColor: AppColors.white,
-                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 8.w, vertical: 8.h),
                       ))
                 ],
               )

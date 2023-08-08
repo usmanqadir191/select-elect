@@ -29,7 +29,9 @@ class AddPolitician extends StatelessWidget {
           backgroundColor: AppColors.background,
           appBar: customAppBar(
               onLeadingTap: () {
-                if (politiciansController.currentStep.value == 1) {
+                if (politiciansController.currentStep.value == 1 ||
+                    politiciansController.currentStep.value == 3) {
+                  politiciansController.updateStep(1);
                   Get.back();
                 } else {
                   politiciansController
@@ -46,22 +48,44 @@ class AddPolitician extends StatelessWidget {
                     ),
                     child: MainButton(
                         onTap: () {
-                          if (politiciansController.checkForAddPoliticianButtonState() ==
+                          if (politiciansController
+                                      .checkForAddPoliticianButtonState() ==
                                   AppTexts.next ||
-                              politiciansController.checkForAddPoliticianButtonState() ==
+                              politiciansController
+                                      .checkForAddPoliticianButtonState() ==
                                   AppTexts.skip) {
-                            politiciansController
-                                .updateStep(politiciansController.currentStep.value + 1);
+                            if (politiciansController.currentStep.value == 1) {
+                              if (politiciansController
+                                  .validatePoliticianNamesForm()) {
+                                politiciansController.updateStep(
+                                    politiciansController.currentStep.value +
+                                        1);
+                              }
+                            } else if (politiciansController
+                                    .currentStep.value ==
+                                2) {
+                              if (politiciansController
+                                  .validatePoliticianOfficialInfoForm()) {
+                                politiciansController.createPoliticianRequest(
+                                    politiciansController
+                                        .localPoliticianModel.value);
+                              }
+                            } else {
+                              politiciansController.updateStep(
+                                  politiciansController.currentStep.value + 1);
+                            }
                           } else {
                             Get.toNamed(routeAddPoliticianRequestSubmitted);
                           }
                         },
-                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                        padding: EdgeInsets.symmetric(
+                            vertical: 6.h, horizontal: 12.w),
                         textColor: AppColors.white,
                         isActive: true,
-                        titleStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
-                        title: politiciansController.checkForAddPoliticianButtonState() ??
+                        titleStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.white),
+                        title: politiciansController
+                                .checkForAddPoliticianButtonState() ??
                             AppTexts.next),
                   ),
                 )
@@ -82,7 +106,7 @@ class AddPolitician extends StatelessWidget {
                       showAppBar: false,
                     ))
                   else if (politiciansController.currentStep.value == 2)
-                    Expanded(
+                    const Expanded(
                         child: PoliticianOfficialInfo(
                       showAppBar: false,
                     ))
