@@ -119,7 +119,9 @@ class ViewVendorScreen extends StatelessWidget {
                   likes: "50",
                   followOnTap: () {},
                   likeOnTap: () {},
-                  editProfileOnTap: () {},
+                  editProfileOnTap: () {
+                    Get.toNamed(routeEditVendorProfile);
+                  },
                   followerOnTap: () {
                     vendorController.updateStatInfoTab(0);
                     Get.toNamed(routeViewVendorStats);
