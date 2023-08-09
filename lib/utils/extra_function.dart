@@ -96,13 +96,11 @@ List<String>? splitFullNameToFirstAndLastName(String fullName) {
 Future<Uri?> generateDynamicLink(String email) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
-      link: Uri.parse(
-          "https://selectelectstagging.page.link/resetPassword?email=$email"),
+      link: Uri.parse("https://selectelectstagging.page.link/resetPassword?email=$email"),
       uriPrefix: "https://selectelectstagging.page.link",
       androidParameters:
           const AndroidParameters(packageName: "com.selectnelect.greelogix"),
-      iosParameters:
-          const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
+      iosParameters: const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
     );
     final dynamicLink =
         await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
@@ -141,8 +139,7 @@ String? handleLinkData(PendingDynamicLinkData? data) {
 ///
 Future<String?> getDynamicLink() async {
   String? email;
-  PendingDynamicLinkData? data =
-      await FirebaseDynamicLinks.instance.getInitialLink();
+  PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
   if (data != null) {
     final queryParams = data.link.queryParameters;
     if (queryParams.isNotEmpty) {
@@ -205,10 +202,7 @@ final calenderThemeData = ThemeData().copyWith(
   scaffoldBackgroundColor: AppColors.white,
   appBarTheme: ThemeData().appBarTheme.copyWith(
         backgroundColor: AppColors.primary,
-        iconTheme: ThemeData()
-            .appBarTheme
-            .iconTheme
-            ?.copyWith(color: AppColors.primary),
+        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
         toolbarHeight: Platform.isIOS ? 70.h : 55.h,
         toolbarTextStyle: const TextStyle(
           color: AppColors.primary,
@@ -227,9 +221,6 @@ const List<Tab> tabs = [
   ),
   Tab(
     child: Text(AppTexts.newsfeed),
-  ),
-  Tab(
-    child: Text(AppTexts.campaign),
   ),
 ];
 const List<Tab> positionIssues = [
