@@ -8,12 +8,12 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
 import 'package:select_elect/screens/components/common_info/common_info_tile.dart';
+import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/position_badges/elected.dart';
 import 'package:select_elect/screens/components/position_badges/running.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/education_accordion.dart';
 import 'package:select_elect/screens/home_politician_profile/component/educational_achievement.dart';
-import 'package:select_elect/screens/home_politician_profile/component/expandable_text.dart';
 import 'package:select_elect/screens/home_politician_profile/component/political_experience.dart';
 import 'package:select_elect/screens/home_politician_profile/component/professional_experience.dart';
 import 'package:select_elect/screens/home_politician_profile/component/social_media_accordion.dart';
@@ -35,11 +35,18 @@ class PoliticianDetails extends StatelessWidget {
             AppTexts.about,
             style: AppTextStyle.headingH6.copyWith(fontSize: 20.w, height: 1.6),
           ),
-          const ExpandableText(
+          GeneralExpandableText(
             max: 0.20,
             text:
                 "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president"
                 " from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009 Joseph Robinette Biden Jr. (/ˈbaɪdən/ (listen) BY-dən; born November 20, 1942) is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009.",
+            isExpanded: homeController.isSeeMore.value,
+            onTap: () {
+              homeController.updatePoliticianAboutSeeMore(true);
+            },
+            lessOnTap: () {
+              homeController.updatePoliticianAboutSeeMore(false);
+            },
           ),
           WidgetSpacer(
             height: 16.h,

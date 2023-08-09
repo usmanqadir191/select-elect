@@ -31,7 +31,11 @@ class HomeController extends GetxController
   );
   RxBool isSeeMore = false.obs;
   RxBool isSocialOpen = true.obs;
-  RxBool isUserEngageOpen = true.obs;
+  RxBool comparePoliticianDetailCo = true.obs;
+  RxBool positionOnIssueCo = true.obs;
+  RxBool politicalExperienceCo = true.obs;
+  RxBool volunteerWorkCo = true.obs;
+  RxBool educationCo = true.obs;
   RxBool isPositionOPen = true.obs;
   RxString selectType1 = "".obs;
   RxString selectType2 = "".obs;
@@ -46,13 +50,11 @@ class HomeController extends GetxController
     super.onInit();
     tabController = TabController(length: 5, vsync: this);
     scrollController!.addListener(() {
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.forward) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
         isProfileScroll.value = false;
         update();
       }
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.reverse) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
         isProfileScroll.value = true;
         update();
       }
@@ -89,8 +91,8 @@ class HomeController extends GetxController
     update();
   }
 
-  updatePoliticianAboutSeeMore() {
-    isSeeMore.value = !isSeeMore.value;
+  updatePoliticianAboutSeeMore(bool value) {
+    isSeeMore.value = value;
     update();
   }
 

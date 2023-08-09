@@ -69,7 +69,7 @@ class HomeBallotResult extends StatelessWidget {
                   borderRadius: 100.r,
                   textColor: AppColors.white,
                   iconPath: AppAssets.compare,
-                  padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
                   iconColor: AppColors.white,
                 ),
               )

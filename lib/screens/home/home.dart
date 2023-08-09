@@ -40,7 +40,7 @@ class HomeScreen extends StatelessWidget {
           // bottom:
         ),
         body: DefaultTabController(
-          length: 3,
+          length: 2,
           child: Column(
             children: [
               commonTabBar(
@@ -51,11 +51,7 @@ class HomeScreen extends StatelessWidget {
                   color: AppColors.background,
                   child: TabBarView(
                     // controller: homeController.tabController,
-                    children: [
-                      const HomeFindBallot(),
-                      const HomeNewsFeed(),
-                      Container(),
-                    ],
+                    children: [const HomeFindBallot(), const HomeNewsFeed()],
                   ),
                 ),
               ),
