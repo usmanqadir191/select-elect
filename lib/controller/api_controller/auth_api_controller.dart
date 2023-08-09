@@ -158,7 +158,6 @@ class AuthApiController extends GetxController implements GetxService {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.isPhoneRegisteredRepo(userModel);
-    print("general response => ${generalResponseModel?.toJson()}");
     if (generalResponseModel?.status?.success == true) {
       Util.dismiss();
       return generalResponseModel;
