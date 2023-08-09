@@ -6,6 +6,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 ///politicians listing
 ///
@@ -43,6 +44,12 @@ class PoliticiansListing extends StatelessWidget {
                             Get.toNamed(routeHomePoliticianProfile,
                                 arguments: true);
                           },
+                          errorImage: getFirstLetterOfNames(
+                              politicianController
+                                      .politicians![index].firstName ??
+                                  "",
+                              politicianController
+                                  .politicians![index].lastName!),
                           subTitle: politicianController
                               .politicians?[index].page?.address,
                           isPending: politicianController

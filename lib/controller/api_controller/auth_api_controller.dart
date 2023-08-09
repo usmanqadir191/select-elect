@@ -159,14 +159,14 @@ class AuthApiController extends GetxController implements GetxService {
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.isPhoneRegisteredRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
       Util.dismiss();
       return generalResponseModel;
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {
       Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
-      return null;
+      return generalResponseModel;
     } else {
       Util.dismiss();
       Util.showToast(AppTexts.errorTryAGainLater);
@@ -214,7 +214,6 @@ class AuthApiController extends GetxController implements GetxService {
       Get.find<AuthenticationController>().resetUserLocalModel();
       Get.toNamed(routeLogin);
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {
       Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);

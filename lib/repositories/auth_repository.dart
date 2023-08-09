@@ -183,9 +183,9 @@ class AuthenticationRepository extends ApiHelper {
           super.getApiUrls()[forgotPassword]!,
           super.defaultHeader,
           <String, dynamic>{"email": email, "app_link": link.toString()});
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
+      log(e.toString());
       return null;
     }
   }
@@ -351,14 +351,14 @@ class AuthenticationRepository extends ApiHelper {
           log("access token => ${googleKey.accessToken}");
           log("id token => ${googleKey.idToken}");
           List<String>? names =
-              splitFullNameToFirstAndLastName(result.displayName!);
+              splitFullNameToFirstAndLastName(result.displayName ?? "");
           return UserLocalModel(
             signUpBy: "google",
             email: result.email,
             accessId: result.id,
             accessToken: googleKey.accessToken,
             firstName: names?[0],
-            lastName: names!.length > 1 ? names[1] : null,
+            lastName: (names?.length ?? 0) > 1 ? names![1] : null,
           );
         }).catchError((authError) {
           log('-------------- Authentication Error ----------');

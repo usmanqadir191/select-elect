@@ -49,10 +49,16 @@ String? passwordValidator(String? value, String? validationError) {
 }
 
 String? phoneValidator(String? value, String? validationError) {
-  RegExp exp = RegExp(r"^\+(?:\d\s?){6,14}\d$");
+  RegExp exp = RegExp(r"^\+(?:\d\s?){10,15}\d$");
   value = value.toString().trim();
   if (value == 'null' || value.isEmpty) {
     return validationError ?? AppTexts.emptyField;
+  } else if (value.isNotEmpty) {
+    if (exp.hasMatch(value)) {
+      return null;
+    } else {
+      return AppTexts.invalidPhoneNumber;
+    }
   } else {
     return null;
   }
@@ -70,9 +76,7 @@ String? simpleValidator(String? value, String? validationMsg) {
 ///into first and last name
 List<String>? splitFullNameToFirstAndLastName(String fullName) {
   var names = fullName.split(" ");
-  if (names.length == 2) {
-    print("listOfNames");
-    print(names);
+  if (names.length <= 2) {
     return names;
   } else if (names.length > 2) {
     List<String> listOfNames = [];
@@ -91,16 +95,25 @@ List<String>? splitFullNameToFirstAndLastName(String fullName) {
   return null;
 }
 
+String? getFirstLetterOfNames(String firstName, String lastName) {
+  String shortName = "";
+  shortName = firstName[0];
+  shortName = shortName + lastName[0];
+  return shortName;
+}
+
 ///generate dynamic link for reset password
 ///
 Future<Uri?> generateDynamicLink(String email) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
-      link: Uri.parse("https://selectelectstagging.page.link/resetPassword?email=$email"),
+      link: Uri.parse(
+          "https://selectelectstagging.page.link/resetPassword?email=$email"),
       uriPrefix: "https://selectelectstagging.page.link",
       androidParameters:
           const AndroidParameters(packageName: "com.selectnelect.greelogix"),
-      iosParameters: const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
+      iosParameters:
+          const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
     );
     final dynamicLink =
         await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
@@ -127,7 +140,7 @@ String? handleLinkData(PendingDynamicLinkData? data) {
     if (queryParams.isNotEmpty) {
       String? userName = queryParams["email"];
       // verify the username is parsed correctly
-      print("My users username is: $userName");
+      log("My users username is: $userName");
       return userName;
     }
     return null;
@@ -138,14 +151,13 @@ String? handleLinkData(PendingDynamicLinkData? data) {
 ///get dynamic link
 ///
 Future<String?> getDynamicLink() async {
-  String? email;
-  PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
+  PendingDynamicLinkData? data =
+      await FirebaseDynamicLinks.instance.getInitialLink();
   if (data != null) {
     final queryParams = data.link.queryParameters;
     if (queryParams.isNotEmpty) {
       String? userName = queryParams["email"];
-      // verify the username is parsed correctly
-      print("My users username is: $userName");
+      log("My users username is: $userName");
       return userName;
     }
     return null;
@@ -184,12 +196,6 @@ void pickFile() async {
 
   // if no file is picked
   if (result == null) return;
-
-  // we will log the name, size and path of the
-  // first picked file (if multiple are selected)
-  print(result.files.first.name);
-  print(result.files.first.size);
-  print(result.files.first.path);
 }
 
 final calenderThemeData = ThemeData().copyWith(
@@ -202,7 +208,10 @@ final calenderThemeData = ThemeData().copyWith(
   scaffoldBackgroundColor: AppColors.white,
   appBarTheme: ThemeData().appBarTheme.copyWith(
         backgroundColor: AppColors.primary,
-        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
+        iconTheme: ThemeData()
+            .appBarTheme
+            .iconTheme
+            ?.copyWith(color: AppColors.primary),
         toolbarHeight: Platform.isIOS ? 70.h : 55.h,
         toolbarTextStyle: const TextStyle(
           color: AppColors.primary,

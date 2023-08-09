@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -202,12 +204,21 @@ class PhoneSignUpWidget extends StatelessWidget {
               width: double.infinity,
               child: MainButton(
                 isActive: authenticationController.isPhoneSignUpButtonActive(),
-                onTap: () {
+                onTap: () async {
                   if (phoneFormKey.currentState!.validate()) {
                     phoneFormKey.currentState!.save();
-                    authenticationController.sendOTPToPhone(
-                        authenticationController.userLocaleModel.value.phone!,
-                        isLogin: false);
+                    GeneralResponseModel? generalResponseModel =
+                        await Get.find<AuthApiController>().isPhoneSignedUp(
+                            authenticationController.userLocaleModel.value);
+                    if (generalResponseModel?.status?.success == true &&
+                        (generalResponseModel?.status?.message
+                                ?.contains("is registered") ??
+                            false)) {
+                    } else {
+                      authenticationController.sendOTPToPhone(
+                          authenticationController.userLocaleModel.value.phone!,
+                          isLogin: false);
+                    }
                   }
                 },
                 title: AppTexts.continueText,

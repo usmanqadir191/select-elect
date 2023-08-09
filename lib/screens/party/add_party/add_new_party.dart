@@ -20,7 +20,7 @@ import 'package:select_elect/screens/party/add_party/upload_party_image.dart';
 class AddNewParty extends StatelessWidget {
   final bool? isParty;
 
-  const AddNewParty({super.key, this.isParty});
+  const AddNewParty({super.key, this.isParty = false});
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +52,8 @@ class AddNewParty extends StatelessWidget {
                               partyController
                                       .checkForAddPoliticianButtonState() ==
                                   AppTexts.skip) {
-                            if (partyController.currentStep.value == 1) {
+                            if (partyController.currentStep.value == 1 &&
+                                (isParty ?? false)) {
                               if (partyController.validatePartyDetailsForm()) {
                                 partyController.updateStep(
                                     partyController.currentStep.value + 1);

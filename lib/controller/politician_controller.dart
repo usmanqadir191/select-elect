@@ -21,8 +21,7 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class PoliticianController extends GetxController
-    with GetSingleTickerProviderStateMixin
-    implements GetxService {
+    with GetSingleTickerProviderStateMixin {
   TabController? tabController;
 
   ///locale objects or variables list => that we only use to take inputs from user
@@ -320,24 +319,17 @@ class PoliticianController extends GetxController
   ///get politicians listing
   ///
   getPoliticiansListing() async {
-    Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await politicianRepository.getPoliticiansRepo();
     if (generalResponseModel?.status?.success == true) {
-      Util.showToast(generalResponseModel!.status!.message!);
-
-      politicians = List<GlobalPoliticianModel>.from(generalResponseModel.data
+      politicians = List<GlobalPoliticianModel>.from(generalResponseModel?.data
           .map((e) => GlobalPoliticianModel.fromJson(e))).toList();
-      print(politicians?.length ?? 0);
-      Util.dismiss();
       update();
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {
-      Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
     } else {
-      Util.dismiss();
       Util.showToast(AppTexts.errorTryAGainLater);
     }
   }
@@ -349,7 +341,6 @@ class PoliticianController extends GetxController
     GeneralResponseModel? generalResponseModel =
         await politicianRepository.getPoliticianDetailRepo();
     if (generalResponseModel?.status?.success == true) {
-      Util.showToast(generalResponseModel!.status!.message!);
       Util.dismiss();
       update();
     } else if (generalResponseModel?.status?.success == false &&

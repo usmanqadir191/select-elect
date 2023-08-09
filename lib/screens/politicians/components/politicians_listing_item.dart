@@ -9,6 +9,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PoliticiansListingItem extends StatelessWidget {
   final String? imagePath;
+  final String? errorImage;
   final String? title;
   final String? subTitle;
   final Function()? onPressed;
@@ -21,7 +22,8 @@ class PoliticiansListingItem extends StatelessWidget {
       this.subTitle,
       this.onPressed,
       this.isVerified,
-      this.isPending})
+      this.isPending,
+      this.errorImage})
       : super(key: key);
 
   @override
@@ -34,7 +36,7 @@ class PoliticiansListingItem extends StatelessWidget {
             imgUrl: imagePath!,
             width: 43.h,
             height: 43.h,
-            errorImg: "GP",
+            errorImg: errorImage,
             isPending: isPending,
           ),
         ),
