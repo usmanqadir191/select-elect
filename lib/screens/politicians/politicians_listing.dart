@@ -26,14 +26,15 @@ class PoliticiansListing extends StatelessWidget {
               height: 12.h,
             ),
             Expanded(
-              child: politicianController.politicians == null
+              child: politicianController.globalPoliticians == null
                   ? const Center(
                       child: CircularProgressIndicator(
                         color: AppColors.primary,
                       ),
                     )
                   : ListView.builder(
-                      itemCount: politicianController.politicians?.length ?? 0,
+                      itemCount:
+                          politicianController.globalPoliticians?.length ?? 0,
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       itemBuilder: (context, index) {
                         return PoliticiansListingItem(
@@ -44,23 +45,25 @@ class PoliticiansListing extends StatelessWidget {
                           },
                           imagePath: '',
                           title:
-                              "${politicianController.politicians![index].firstName} ${politicianController.politicians![index].lastName}",
+                              "${politicianController.globalPoliticians![index].firstName} ${politicianController.globalPoliticians![index].lastName}",
                           isImage: true,
                           errorImage: getFirstLetterOfNames(
                               politicianController
-                                      .politicians![index].firstName ??
+                                      .globalPoliticians![index].firstName ??
                                   "",
                               politicianController
-                                  .politicians![index].lastName!),
+                                  .globalPoliticians![index].lastName!),
                           subTitle: politicianController
-                              .politicians?[index].page?.address,
+                              .globalPoliticians?[index].page?.address,
                           isPending: politicianController
-                                      .politicians?[index].page?.status ==
+                                      .globalPoliticians?[index].page?.status ==
                                   "non_verified"
                               ? true
                               : false,
                           isVerified: politicianController
-                                      .politicians?[index].page?.isOfficial ==
+                                      .globalPoliticians?[index]
+                                      .page
+                                      ?.isOfficial ==
                                   1
                               ? true
                               : false,
