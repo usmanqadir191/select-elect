@@ -1,8 +1,11 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network_icon.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -13,7 +16,7 @@ class PoliticiansListingItem extends StatelessWidget {
   final String? title;
   final String? subTitle;
   final Function()? onPressed;
-  final bool? isVerified, isPending;
+  final bool? isVerified, isPending, isImage;
 
   const PoliticiansListingItem(
       {Key? key,
@@ -24,6 +27,8 @@ class PoliticiansListingItem extends StatelessWidget {
       this.isVerified,
       this.isPending,
       this.errorImage})
+      this.isPending,
+      this.isImage = true})
       : super(key: key);
 
   @override
@@ -31,15 +36,24 @@ class PoliticiansListingItem extends StatelessWidget {
     return ListTile(
         onTap: onPressed,
         contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 3.h),
-        leading: ClipOval(
-          child: CommonCacheNetworkLetter(
-            imgUrl: imagePath!,
-            width: 43.h,
-            height: 43.h,
-            errorImg: errorImage,
-            isPending: isPending,
-          ),
-        ),
+        leading: isImage == true
+            ? ClipOval(
+                child: CommonCacheNetworkLetter(
+                  imgUrl: imagePath!,
+                  width: 43.h,
+                  height: 43.h,
+                  errorImg: "GP",
+                  isPending: isPending,
+                ),
+              )
+            : CommonCacheNetworkIcon(
+                imgUrl: imagePath!,
+                height: 14.h,
+                width: 14.h,
+                boxFit: BoxFit.contain,
+                errorImg: "assets/images/doctor-stethoscope.png",
+                isPending: isPending,
+              ),
         title: Row(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,

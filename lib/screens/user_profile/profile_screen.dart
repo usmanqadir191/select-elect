@@ -81,7 +81,9 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   Expanded(
                       child: ProfileIconText(
-                          onTap: () {},
+                          onTap: () {
+                            Get.toNamed(routeIssuesScreen);
+                          },
                           svg: AppAssets.issuesSvg,
                           heading: AppTexts.issues)),
                   WidgetSpacer(

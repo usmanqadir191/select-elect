@@ -379,6 +379,14 @@ final List<String> items = [
 ];
 
 final List<String> geographicLevel = ['National', 'State', 'Local'];
+final List<String> politicalLevel = [
+  'Federal',
+  'State',
+  'County',
+  'City',
+  'Judicial',
+  'School Board'
+];
 final List<String> typeOfOrganization = ['PAC', 'VAP', 'CA'];
 final List<String> organizationPosition = ['Conservative', 'Local', 'Stat'];
 
@@ -506,4 +514,13 @@ final List<String> filters = [
   AppTexts.politicians,
   AppTexts.parties,
   AppTexts.organizations,
+];
+final List<String> filterIssues = [
+  AppTexts.all,
+  "Federal",
+  "State",
+  "County",
+  "City",
+  "Judicial",
+  "School Board",
 ];

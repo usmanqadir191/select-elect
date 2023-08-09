@@ -381,6 +381,7 @@ class AppTexts {
   static const String partisanship = "Partisanship";
   static const String makeYourPageOfficial = "Make your page official";
   static const String introVendor = "Introduce a Vendor";
+  static const String introIssues = "Introduce a Issue";
   static const String vendorGuideLine =
       "This form takes few minutes to fill. Please ensure you are providing correct information. Once the form is submitted, we’ll review it.\n\n"
       "You’ll be filling out following information\n\n"
@@ -389,11 +390,21 @@ class AppTexts {
       "3. Profile and cover photo\n"
       "4. Verify documents(Optional)";
   static const String vendorDetail = "Vendor Details";
+  static const String issueDetails = "Issue Details";
   static const String vendorName = "Vendor Name";
   static const String isUnionShop = "Is this a Union shop?";
   static const String goToVendor = "Go to Vendor";
+  static const String goToIssue = "Go to Issue";
   static const String vendorDetails = "Vendor Details";
+  static const String issueTitle = "Issue Title";
+  static const String politicalLevel = "Political Level";
+  static const String description = "Description";
   static const String deleteVendorPage = "Delete Vendor Page";
   static const String vendorDeleteWaning =
       "ABC Vendor will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
+  static const String issueGuideLine =
+      "This form takes few minutes to fill. Please ensure you are providing correct information. Once the form is submitted, we’ll review it.\n\n"
+      "You’ll be filling out following information\n\n"
+      "1. Vendor details\n"
+      "2. Profile and cover photo\n";
 }
