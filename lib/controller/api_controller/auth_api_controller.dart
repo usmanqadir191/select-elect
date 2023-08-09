@@ -151,6 +151,30 @@ class AuthApiController extends GetxController implements GetxService {
     return null;
   }
 
+  ///change password request
+  ///
+  Future<GeneralResponseModel?> isPhoneSignedUp(
+      UserLocalModel userModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel =
+        await authenticationRepository.isPhoneRegisteredRepo(userModel);
+    print("general response => ${generalResponseModel?.toJson()}");
+    if (generalResponseModel?.status?.success == true) {
+      Util.dismiss();
+      return generalResponseModel;
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+      return null;
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+      return null;
+    }
+  }
+
   ///login with google
   ///
   Future<GeneralResponseModel?> loginWithGoogle(
@@ -226,7 +250,7 @@ class AuthApiController extends GetxController implements GetxService {
     return null;
   }
 
-  ///change password request
+  ///reset password request
   ///
   Future<GeneralResponseModel?> resetPasswordRequest(
       UserLocalModel userModel) async {

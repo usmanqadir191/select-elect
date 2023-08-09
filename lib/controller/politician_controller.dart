@@ -50,6 +50,7 @@ class PoliticianController extends GetxController
   @override
   void onInit() {
     tabController = TabController(length: 3, vsync: this);
+    getPoliticiansListing();
     super.onInit();
   }
 

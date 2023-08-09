@@ -24,9 +24,10 @@ class ApiHelper {
   String loginWithGoogle = "auth/social_login";
   String forgotPassword = "auth/forgot";
   String changePassword = "auth/change_password";
+  String isPhoneSignedUp = "auth/verify_phone_number";
   String resetPassword = "auth/password_reset";
   String createPolitician = "politicians";
-  String getPoliticiansListing = "politicians";
+  String getPoliticiansListing = "politicians/";
 
   ///function to get request URI
   ///
@@ -43,6 +44,7 @@ class ApiHelper {
       resetPassword: Uri.parse("$testingUrl/$resetPassword"),
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
       getPoliticiansListing: Uri.parse("$testingUrl/$getPoliticiansListing"),
+      isPhoneSignedUp: Uri.parse("$testingUrl/$isPhoneSignedUp"),
     };
   }
 
@@ -82,6 +84,7 @@ class ApiHelper {
         log("API => Get => Link => ${uri.toString()}");
         bool responseGood = await responseIsGoodCheck(apiName, response);
         if (responseGood) {
+          print(response.body);
           return jsonDecode(response.body);
         } else {
           return null;

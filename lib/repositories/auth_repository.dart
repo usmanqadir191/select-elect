@@ -116,6 +116,23 @@ class AuthenticationRepository extends ApiHelper {
     }
   }
 
+  ///function to send change password request
+  ///
+  Future<GeneralResponseModel?> isPhoneRegisteredRepo(
+      UserLocalModel userLocalModel) async {
+    try {
+      dynamic resultData = await super.post(
+          "isPhoneSingedUp",
+          super.getApiUrls()[isPhoneSignedUp]!,
+          super.defaultHeader,
+          <String, dynamic>{"phone_number": userLocalModel.phone});
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      return null;
+    }
+  }
+
   ///Login with google function
   ///
   Future<GeneralResponseModel?> loginWithGoogleRepo(
