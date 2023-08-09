@@ -48,7 +48,8 @@ class CommonSearchTile extends StatelessWidget {
                           errorImg: "Ac",
                           boxFit: BoxFit.cover,
                           borderRadius: kBorderRadius8,
-                          isPending: false,
+                          // isPending: false,
+                          showPendingWidget: false,
                         ),
                       ),
                     )

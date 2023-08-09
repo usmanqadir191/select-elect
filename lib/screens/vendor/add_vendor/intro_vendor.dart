@@ -14,8 +14,9 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/util.dart';
 
 class IntroduceVendor extends StatelessWidget {
-  final bool? isParty;
-  const IntroduceVendor({super.key, this.isParty});
+  const IntroduceVendor({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

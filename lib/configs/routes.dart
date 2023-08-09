@@ -5,6 +5,7 @@ import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
@@ -30,6 +31,10 @@ import 'package:select_elect/screens/home_politician_profile/endorse/politician_
 import 'package:select_elect/screens/home_politician_profile/politician_compare/politician_profile_compare.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/politician_profile_states_user.dart';
+import 'package:select_elect/screens/issues/add_issue/add_new_issue.dart';
+import 'package:select_elect/screens/issues/add_issue/intro_issue.dart';
+import 'package:select_elect/screens/issues/add_issue/issue_submit_success.dart';
+import 'package:select_elect/screens/issues/issue_screen.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/organization/organization_detail.dart';
 import 'package:select_elect/screens/party/add_party/add_contact_info.dart';
@@ -130,6 +135,10 @@ const routeViewVendorStats = '/routeViewVendorStats';
 const routeEditVendorProfile = '/routeEditVendorProfile';
 const routeVendorDetailForm = '/routeVendorDetailForm';
 const routeVendorContactInfo = '/routeVendorContactInfo';
+const routeIssuesScreen = '/routeIssuesScreen';
+const routeIssuesIntroduction = '/routeIssuesIntroduction';
+const routeAddNewIssue = '/routeAddNewIssue';
+const routeAddNewIssueSuccess = '/routeAddNewIssueSuccess';
 
 class Routes {
   static final routes = [
@@ -418,7 +427,7 @@ class Routes {
     ),
     GetPage(
         name: routeVendorScreen,
-        page: () => TKDismiss(VendorScreen()),
+        page: () => const TKDismiss(VendorScreen()),
         binding: BindingsBuilder(() {
           Get.lazyPut<VendorController>(() => VendorController());
         })),
@@ -460,6 +469,24 @@ class Routes {
       page: () => TKDismiss(ViewVendorScreen(
         isPrivateView: Get.arguments as bool,
       )),
+    ),
+    GetPage(
+        name: routeIssuesScreen,
+        page: () => const TKDismiss(IssueScreen()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<IssuesController>(() => IssuesController());
+        })),
+    GetPage(
+      name: routeIssuesIntroduction,
+      page: () => const TKDismiss(IntroduceIssue()),
+    ),
+    GetPage(
+      name: routeAddNewIssue,
+      page: () => const TKDismiss(AddNewIssue()),
+    ),
+    GetPage(
+      name: routeAddNewIssueSuccess,
+      page: () => const TKDismiss(AddIssueSubmitSuccess()),
     ),
   ];
 }
