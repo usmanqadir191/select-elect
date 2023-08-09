@@ -11,11 +11,10 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
+import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
 import 'package:select_elect/screens/home/component/table_row.dart';
-import 'package:select_elect/screens/home_politician_profile/component/expandable_text.dart';
-import 'package:select_elect/screens/home_politician_profile/component/social_media_accordion.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class HomeBallotCompareResult extends StatelessWidget {
@@ -109,16 +108,17 @@ class HomeBallotCompareResult extends StatelessWidget {
                 children: [
                   CommonExpandable(
                       onExpand: () {
-                        homeController.isUserEngageOpen.value =
-                            !homeController.isUserEngageOpen.value;
+                        homeController.comparePoliticianDetailCo.value =
+                            !homeController.comparePoliticianDetailCo.value;
                         homeController.update();
                       },
-                      showBorder: homeController.isUserEngageOpen.isTrue ? false : true,
+                      showBorder:
+                          homeController.comparePoliticianDetailCo.isTrue ? false : true,
                       heading: AppTexts.details,
-                      svgImg: homeController.isUserEngageOpen.isTrue
+                      svgImg: homeController.comparePoliticianDetailCo.isTrue
                           ? AppAssets.angleUp
                           : AppAssets.angleDown,
-                      expandData: homeController.isUserEngageOpen.isTrue
+                      expandData: homeController.comparePoliticianDetailCo.isTrue
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
@@ -324,16 +324,16 @@ class HomeBallotCompareResult extends StatelessWidget {
                           : const SizedBox()),
                   CommonExpandable(
                       onExpand: () {
-                        homeController.isUserEngageOpen.value =
-                            !homeController.isUserEngageOpen.value;
+                        homeController.positionOnIssueCo.value =
+                            !homeController.positionOnIssueCo.value;
                         homeController.update();
                       },
-                      showBorder: homeController.isUserEngageOpen.isTrue ? false : true,
+                      showBorder: homeController.positionOnIssueCo.isTrue ? false : true,
                       heading: AppTexts.positionOnIssues,
-                      svgImg: homeController.isUserEngageOpen.isTrue
+                      svgImg: homeController.positionOnIssueCo.isTrue
                           ? AppAssets.angleUp
                           : AppAssets.angleDown,
-                      expandData: homeController.isUserEngageOpen.isTrue
+                      expandData: homeController.positionOnIssueCo.isTrue
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
@@ -360,16 +360,17 @@ class HomeBallotCompareResult extends StatelessWidget {
                           : const SizedBox()),
                   CommonExpandable(
                       onExpand: () {
-                        homeController.isUserEngageOpen.value =
-                            !homeController.isUserEngageOpen.value;
+                        homeController.politicalExperienceCo.value =
+                            !homeController.politicalExperienceCo.value;
                         homeController.update();
                       },
-                      showBorder: homeController.isUserEngageOpen.isTrue ? false : true,
+                      showBorder:
+                          homeController.politicalExperienceCo.isTrue ? false : true,
                       heading: AppTexts.politicalExperience,
-                      svgImg: homeController.isUserEngageOpen.isTrue
+                      svgImg: homeController.politicalExperienceCo.isTrue
                           ? AppAssets.angleUp
                           : AppAssets.angleDown,
-                      expandData: homeController.isUserEngageOpen.isTrue
+                      expandData: homeController.politicalExperienceCo.isTrue
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
@@ -429,7 +430,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                             "Lawyer – Lawrence Firm LLC",
                                             style: AppTextStyle.bodySmallBold,
                                           ),
-                                          const ExpandableText(
+                                          const GeneralExpandableText(
                                             max: 0.5,
                                             text:
                                                 "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
@@ -449,7 +450,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                           "Lawyer – Lawrence Firm LLC",
                                           style: AppTextStyle.bodySmallBold,
                                         ),
-                                        const ExpandableText(
+                                        const GeneralExpandableText(
                                           max: 0.5,
                                           text:
                                               "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
@@ -481,17 +482,17 @@ class HomeBallotCompareResult extends StatelessWidget {
                             )
                           : const SizedBox()),
                   CommonExpandable(
-                      showBorder: homeController.isPositionOPen.isTrue ? false : true,
+                      showBorder: homeController.volunteerWorkCo.isTrue ? false : true,
                       onExpand: () {
-                        homeController.isPositionOPen.value =
-                            !homeController.isPositionOPen.value;
+                        homeController.volunteerWorkCo.value =
+                            !homeController.volunteerWorkCo.value;
                         homeController.update();
                       },
                       heading: AppTexts.volunteerWork,
-                      svgImg: homeController.isPositionOPen.isTrue
+                      svgImg: homeController.volunteerWorkCo.isTrue
                           ? AppAssets.angleUp
                           : AppAssets.angleDown,
-                      expandData: homeController.isPositionOPen.isTrue
+                      expandData: homeController.volunteerWorkCo.isTrue
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
@@ -504,7 +505,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                             "Lawyer – Lawrence Firm LLC",
                                             style: AppTextStyle.bodySmallBold,
                                           ),
-                                          const ExpandableText(
+                                          const GeneralExpandableText(
                                             max: 0.5,
                                             text:
                                                 "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
@@ -524,7 +525,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                           "Lawyer – Lawrence Firm LLC",
                                           style: AppTextStyle.bodySmallBold,
                                         ),
-                                        const ExpandableText(
+                                        const GeneralExpandableText(
                                           max: 0.5,
                                           text:
                                               "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
@@ -544,16 +545,16 @@ class HomeBallotCompareResult extends StatelessWidget {
                           : const SizedBox()),
                   CommonExpandable(
                       onExpand: () {
-                        homeController.isUserEngageOpen.value =
-                            !homeController.isUserEngageOpen.value;
+                        homeController.educationCo.value =
+                            !homeController.educationCo.value;
                         homeController.update();
                       },
-                      showBorder: homeController.isUserEngageOpen.isTrue ? false : true,
+                      showBorder: homeController.educationCo.isTrue ? false : true,
                       heading: AppTexts.education,
-                      svgImg: homeController.isUserEngageOpen.isTrue
+                      svgImg: homeController.educationCo.isTrue
                           ? AppAssets.angleUp
                           : AppAssets.angleDown,
-                      expandData: homeController.isUserEngageOpen.isTrue
+                      expandData: homeController.educationCo.isTrue
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),

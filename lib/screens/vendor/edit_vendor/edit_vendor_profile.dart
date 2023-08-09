@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -127,15 +126,17 @@ class EditVendorProfile extends StatelessWidget {
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(
-                heading: "",
+                heading: AppTexts.vendorDetail,
                 items: AppTexts.nameAboutMission,
-                onTap: () {},
+                onTap: () {
+                  Get.toNamed(routeVendorDetailForm, arguments: true);
+                },
               ),
               EditProfileOfListItem(
                 heading: AppTexts.contactInfo,
                 items: AppTexts.emailPhoneLink,
                 onTap: () {
-                  Get.toNamed(routePartyContactInfo, arguments: true);
+                  Get.toNamed(routeVendorContactInfo, arguments: true);
                 },
               ),
               EditProfileOfListItem(
@@ -153,8 +154,8 @@ class EditVendorProfile extends StatelessWidget {
                 child: InkWell(
                   onTap: () {
                     Util.deletePoliticianPage(
-                      AppTexts.deletePoliticianPage,
-                      AppTexts.organizationDeleteWaning,
+                      AppTexts.deleteVendorPage,
+                      AppTexts.vendorDeleteWaning,
                       () {},
                     );
                   },
@@ -168,7 +169,7 @@ class EditVendorProfile extends StatelessWidget {
                         width: 8.w,
                       ),
                       Text(
-                        AppTexts.deletePoliticianPage,
+                        AppTexts.deleteVendorPage,
                         style: AppTextStyle.bodySmallBold
                             .copyWith(color: AppColors.statesError500),
                       )
