@@ -50,6 +50,7 @@ class PoliticianController extends GetxController
   ///no object or variable yet
   ///
   List<GlobalPoliticianModel>? politicians;
+
   @override
   void onInit() {
     tabController = TabController(length: 3, vsync: this);
@@ -300,6 +301,7 @@ class PoliticianController extends GetxController
       localPoliticianModel.value.officialInfo = OfficialInfoModel();
       localPoliticianModel.value.is18YearsOld = false;
       localPoliticianModel.value.isAmericanCitizen = false;
+      getPoliticiansListing();
       Util.dismiss();
       updateStep(currentStep.value + 1);
       update();
@@ -323,6 +325,10 @@ class PoliticianController extends GetxController
         await politicianRepository.getPoliticiansRepo();
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
+
+      politicians = List<GlobalPoliticianModel>.from(generalResponseModel.data
+          .map((e) => GlobalPoliticianModel.fromJson(e))).toList();
+      print(politicians?.length ?? 0);
       Util.dismiss();
       update();
     } else if (generalResponseModel?.status?.success == false &&
