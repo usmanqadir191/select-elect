@@ -197,7 +197,7 @@ class EditPartyDetail extends StatelessWidget {
                       Text(
                         partyController.isParty.isTrue
                             ? AppTexts.deletePartyPage
-                            : AppTexts.deletePoliticianPage,
+                            : AppTexts.deleteOrganizationPage,
                         style: AppTextStyle.bodySmallBold
                             .copyWith(color: AppColors.statesError500),
                       )

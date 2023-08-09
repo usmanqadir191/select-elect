@@ -67,9 +67,10 @@ class VendorDetails extends StatelessWidget {
                   style: AppTextStyle.bodySmallMedium,
                 ),
                 Container(
+                  height: 36.h,
                   decoration: BoxDecoration(
                       color: AppColors.primary,
-                      border: Border.all(color: AppColors.generalTertiary),
+                      border: Border.all(color: AppColors.generalTertiary, width: 1),
                       borderRadius: BorderRadius.circular(100.r)),
                   child: CustomSwitch(
                       value: true,
