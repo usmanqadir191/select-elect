@@ -1,0 +1,54 @@
+import 'Links.dart';
+
+class GlobalMetaModel {
+  GlobalMetaModel({
+    this.currentPage,
+    this.from,
+    this.lastPage,
+    this.links,
+    this.path,
+    this.perPage,
+    this.to,
+    this.total,
+  });
+
+  GlobalMetaModel.fromJson(dynamic json) {
+    currentPage = json['current_page'];
+    from = json['from'];
+    lastPage = json['last_page'];
+    if (json['links'] != null) {
+      links = [];
+      json['links'].forEach((v) {
+        links?.add(Links.fromJson(v));
+      });
+    }
+    path = json['path'];
+    perPage = json['per_page'];
+    to = json['to'];
+    total = json['total'];
+  }
+
+  int? currentPage;
+  int? from;
+  int? lastPage;
+  List<Links>? links;
+  String? path;
+  int? perPage;
+  int? to;
+  int? total;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['current_page'] = currentPage;
+    map['from'] = from;
+    map['last_page'] = lastPage;
+    if (links != null) {
+      map['links'] = links?.map((v) => v.toJson()).toList();
+    }
+    map['path'] = path;
+    map['per_page'] = perPage;
+    map['to'] = to;
+    map['total'] = total;
+    return map;
+  }
+}

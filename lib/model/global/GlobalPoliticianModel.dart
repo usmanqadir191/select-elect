@@ -30,6 +30,7 @@ class GlobalPoliticianModel {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }
+
   int? id;
   String? gender;
   String? firstName;
@@ -121,6 +122,7 @@ class Page {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }
+
   dynamic name;
   dynamic displayName;
   dynamic profileImage;
