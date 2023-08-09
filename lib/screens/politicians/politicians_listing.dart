@@ -37,13 +37,15 @@ class PoliticiansListing extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       itemBuilder: (context, index) {
                         return PoliticiansListingItem(
-                          imagePath: '',
-                          title:
-                              "${politicianController.politicians![index].firstName} ${politicianController.politicians![index].lastName}",
                           onPressed: () {
+                            ///TODO of go to politician profile's private view
                             Get.toNamed(routeHomePoliticianProfile,
                                 arguments: true);
                           },
+                          imagePath: '',
+                          title:
+                              "${politicianController.politicians![index].firstName} ${politicianController.politicians![index].lastName}",
+                          isImage: true,
                           errorImage: getFirstLetterOfNames(
                               politicianController
                                       .politicians![index].firstName ??

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -26,8 +24,7 @@ class PoliticiansListingItem extends StatelessWidget {
       this.onPressed,
       this.isVerified,
       this.isPending,
-      this.errorImage})
-      this.isPending,
+      this.errorImage,
       this.isImage = true})
       : super(key: key);
 
@@ -42,7 +39,7 @@ class PoliticiansListingItem extends StatelessWidget {
                   imgUrl: imagePath!,
                   width: 43.h,
                   height: 43.h,
-                  errorImg: "GP",
+                  errorImg: errorImage,
                   isPending: isPending,
                 ),
               )
