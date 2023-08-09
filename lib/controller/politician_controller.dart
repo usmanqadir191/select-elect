@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/GlobalPoliticianModel.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
@@ -47,6 +48,9 @@ class PoliticianController extends GetxController
 
   ///global models or variables list => that we use to hold server/APIs output
   ///no object or variable yet
+  ///
+  List<GlobalPoliticianModel>? politicians;
+
   @override
   void onInit() {
     tabController = TabController(length: 3, vsync: this);
@@ -297,6 +301,7 @@ class PoliticianController extends GetxController
       localPoliticianModel.value.officialInfo = OfficialInfoModel();
       localPoliticianModel.value.is18YearsOld = false;
       localPoliticianModel.value.isAmericanCitizen = false;
+      getPoliticiansListing();
       Util.dismiss();
       updateStep(currentStep.value + 1);
       update();
@@ -320,6 +325,10 @@ class PoliticianController extends GetxController
         await politicianRepository.getPoliticiansRepo();
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
+
+      politicians = List<GlobalPoliticianModel>.from(generalResponseModel.data
+          .map((e) => GlobalPoliticianModel.fromJson(e))).toList();
+      print(politicians?.length ?? 0);
       Util.dismiss();
       update();
     } else if (generalResponseModel?.status?.success == false &&
