@@ -1,5 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -39,6 +40,7 @@ class _CommonOTPState extends State<CommonOTP> {
       (Timer timer) {
         if (_start == 0) {
           setState(() {
+            isActive = true;
             timer.cancel();
           });
         } else {
@@ -112,6 +114,8 @@ class _CommonOTPState extends State<CommonOTP> {
           onCompleted: (pin) async {
             isActive = true;
             otp = pin;
+            Get.find<AuthenticationController>()
+                .verifyPhoneNumber(otp!, isLogin: widget.isLogin);
             setState(() {});
           },
           onChanged: (c) {
@@ -143,7 +147,9 @@ class _CommonOTPState extends State<CommonOTP> {
           child: MainButton(
             onTap: () {
               Get.find<AuthenticationController>()
-                  .verifyPhoneNumber(otp!, isLogin: widget.isLogin);
+                  .sendOTPToPhone(widget.phoneNumber, isResend: true);
+              isActive = false;
+              startTimer();
             },
             isActive: isActive,
             height: 55.h,

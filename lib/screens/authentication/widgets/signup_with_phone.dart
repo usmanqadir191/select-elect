@@ -90,7 +90,7 @@ class PhoneSignUpWidget extends StatelessWidget {
               inputFormatters: phoneInputFormatters(),
               decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
               validator: (value) {
-                return phoneValidator(value?.number, "");
+                return phoneValidator(value?.number, null);
               },
               onChanged: (value) {
                 authenticationController.updateUserLocaleModel(
@@ -206,7 +206,8 @@ class PhoneSignUpWidget extends StatelessWidget {
                   if (phoneFormKey.currentState!.validate()) {
                     phoneFormKey.currentState!.save();
                     authenticationController.sendOTPToPhone(
-                        authenticationController.userLocaleModel.value.phone!,isLogin: false);
+                        authenticationController.userLocaleModel.value.phone!,
+                        isLogin: false);
                   }
                 },
                 title: AppTexts.continueText,

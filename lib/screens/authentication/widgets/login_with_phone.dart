@@ -40,7 +40,7 @@ class PhoneLoginWidget extends StatelessWidget {
               inputFormatters: phoneInputFormatters(),
               dropdownDecoration: PhoneFieldWidgets.phoneFieldBoxDecoration(),
               validator: (value) {
-                return phoneValidator(value?.number, "");
+                return phoneValidator(value?.number, null);
               },
               onChanged: (value) {
                 authenticationController.updateUserLocaleModel(
