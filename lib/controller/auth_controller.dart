@@ -7,6 +7,7 @@ import 'package:select_elect/controller/api_controller/auth_api_controller.dart'
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/auth_repository.dart';
+
 import '../helpers/enums.dart';
 
 class AuthenticationController extends GetxController implements GetxService {
@@ -201,9 +202,10 @@ class AuthenticationController extends GetxController implements GetxService {
   }
 
   ///send otp to phone
-  sendOTPToPhone(String phoneNumber, {bool? isLogin = false}) async {
+  sendOTPToPhone(String phoneNumber,
+      {bool? isLogin = false, bool? isResend = false}) async {
     phoneReceivedId = await authenticationRepository.sendOTPToPhone(phoneNumber,
-        isLogin: isLogin);
+        isLogin: isLogin, isResend: isResend);
     update();
   }
 

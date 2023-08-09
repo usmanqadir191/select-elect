@@ -13,6 +13,8 @@ import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/utils/util.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
+import '../utils/extra_function.dart';
+
 class AuthenticationRepository extends ApiHelper {
   static final GoogleSignIn _googleSignIn = GoogleSignIn();
   static final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
@@ -238,7 +240,7 @@ class AuthenticationRepository extends ApiHelper {
   ///send OTP to phone number
   ///
   Future<String?> sendOTPToPhone(String phoneNumber,
-      {bool? isLogin = false}) async {
+      {bool? isLogin = false, bool? isResend = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     String receivedId = "";
     await firebaseAuth.verifyPhoneNumber(
@@ -246,9 +248,12 @@ class AuthenticationRepository extends ApiHelper {
         codeSent: (String verificationId, int? resendToken) {
           receivedId = verificationId;
           id = verificationId;
-          Util.showToast(AppTexts.verificationCodeSent);
+          Util.showToast("${AppTexts.verificationCodeSent} $phoneNumber");
           Util.dismiss();
-          Get.toNamed(routeOTP, arguments: isLogin);
+          if (isResend!) {
+          } else {
+            Get.toNamed(routeOTP, arguments: isLogin);
+          }
         },
         verificationCompleted: (PhoneAuthCredential phoneAuthCredential) {
           log("in verification completed");
@@ -282,25 +287,31 @@ class AuthenticationRepository extends ApiHelper {
   Future<bool?> verifyPhoneOTP(String receivedId, String otp,
       {bool? isLogin}) async {
     Util.showLoading(AppTexts.verifying);
-    bool? result = await firebaseAuth
-        .signInWithCredential(PhoneAuthProvider.credential(
-      verificationId: id!,
-      smsCode: otp,
-    ))
-        .then((value) {
-      Util.dismiss();
-      if (value.user != null) {
-        firebaseAuth.signOut();
-        Util.showErrorSnackBar(AppTexts.phoneVerified);
-        return true;
-      } else {
+    try {
+      bool? result = await firebaseAuth
+          .signInWithCredential(PhoneAuthProvider.credential(
+        verificationId: id!,
+        smsCode: otp,
+      ))
+          .then((value) {
         Util.dismiss();
-        Util.showErrorSnackBar('Verification failed');
-        return false;
-      }
-    });
-    Util.dismiss();
-    return result;
+        if (value.user != null) {
+          firebaseAuth.signOut();
+          Util.showErrorSnackBar(AppTexts.phoneVerified);
+          return true;
+        } else {
+          Util.dismiss();
+          Util.showErrorSnackBar('Verification failed');
+          return false;
+        }
+      });
+      Util.dismiss();
+      return result;
+    } catch (e) {
+      Util.dismiss();
+      Util.showErrorSnackBar('Verification failed');
+      return false;
+    }
   }
 
   ///sign in with google function
@@ -322,12 +333,16 @@ class AuthenticationRepository extends ApiHelper {
           log("in authenticity");
           log("access token => ${googleKey.accessToken}");
           log("id token => ${googleKey.idToken}");
+          List<String>? names =
+              splitFullNameToFirstAndLastName(result.displayName!);
           return UserLocalModel(
-              signUpBy: "google",
-              email: result.email,
-              accessId: result.id,
-              accessToken: googleKey.accessToken,
-              firstName: result.displayName);
+            signUpBy: "google",
+            email: result.email,
+            accessId: result.id,
+            accessToken: googleKey.accessToken,
+            firstName: names?[0],
+            lastName: names!.length > 1 ? names[1] : null,
+          );
         }).catchError((authError) {
           log('-------------- Authentication Error ----------');
           log('$authError');

@@ -44,7 +44,7 @@ class EmailSignUpWidget extends StatelessWidget {
                       value, UserDataEnums.fName);
                 },
                 validator: (value) {
-                  return simpleValidator(value, "");
+                  return simpleValidator(value, null);
                 },
                 onChanged: (value) {
                   authenticationController.updateUserLocaleModel(
@@ -65,7 +65,7 @@ class EmailSignUpWidget extends StatelessWidget {
                       value, UserDataEnums.lName);
                 },
                 validator: (value) {
-                  return simpleValidator(value!, "");
+                  return simpleValidator(value!, null);
                 },
                 onChanged: (value) {
                   authenticationController.updateUserLocaleModel(
@@ -110,7 +110,7 @@ class EmailSignUpWidget extends StatelessWidget {
                       value, UserDataEnums.password);
                 },
                 validator: (value) {
-                  return passwordValidator(value, "");
+                  return passwordValidator(value, null);
                 },
                 onChanged: (value) {
                   authenticationController.updateUserLocaleModel(
@@ -222,7 +222,6 @@ class EmailSignUpWidget extends StatelessWidget {
                     emailFormKey.currentState!.save();
                     Get.find<AuthApiController>().signUpWithEmail(
                         authenticationController.userLocaleModel.value);
-                    // Get.toNamed(routeDashboard);
                   }
                 },
                 title: AppTexts.createMyAccount,

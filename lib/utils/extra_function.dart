@@ -9,9 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:share_plus/share_plus.dart';
 
 String? emailValidator(String? value, String? validationError) {
@@ -71,8 +71,10 @@ String? simpleValidator(String? value, String? validationMsg) {
 List<String>? splitFullNameToFirstAndLastName(String fullName) {
   var names = fullName.split(" ");
   if (names.length == 2) {
+    print("listOfNames");
+    print(names);
     return names;
-  } else {
+  } else if (names.length > 2) {
     List<String> listOfNames = [];
     listOfNames.add(names[0]);
     for (int i = 1; i < names.length; i++) {
@@ -82,6 +84,8 @@ List<String>? splitFullNameToFirstAndLastName(String fullName) {
         listOfNames[1] = "${listOfNames[1]} ${names[i]}";
       }
     }
+    print("listOfNames");
+    print(listOfNames);
     return listOfNames;
   }
   return null;
@@ -92,11 +96,13 @@ List<String>? splitFullNameToFirstAndLastName(String fullName) {
 Future<Uri?> generateDynamicLink(String email) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
-      link: Uri.parse("https://selectelectstagging.page.link/resetPassword?email=$email"),
+      link: Uri.parse(
+          "https://selectelectstagging.page.link/resetPassword?email=$email"),
       uriPrefix: "https://selectelectstagging.page.link",
       androidParameters:
           const AndroidParameters(packageName: "com.selectnelect.greelogix"),
-      iosParameters: const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
+      iosParameters:
+          const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
     );
     final dynamicLink =
         await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
@@ -135,7 +141,8 @@ String? handleLinkData(PendingDynamicLinkData? data) {
 ///
 Future<String?> getDynamicLink() async {
   String? email;
-  PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
+  PendingDynamicLinkData? data =
+      await FirebaseDynamicLinks.instance.getInitialLink();
   if (data != null) {
     final queryParams = data.link.queryParameters;
     if (queryParams.isNotEmpty) {
@@ -198,7 +205,10 @@ final calenderThemeData = ThemeData().copyWith(
   scaffoldBackgroundColor: AppColors.white,
   appBarTheme: ThemeData().appBarTheme.copyWith(
         backgroundColor: AppColors.primary,
-        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
+        iconTheme: ThemeData()
+            .appBarTheme
+            .iconTheme
+            ?.copyWith(color: AppColors.primary),
         toolbarHeight: Platform.isIOS ? 70.h : 55.h,
         toolbarTextStyle: const TextStyle(
           color: AppColors.primary,
