@@ -1,7 +1,7 @@
-import 'Links.dart';
+import 'links.dart';
 
-class GlobalMetaModel {
-  GlobalMetaModel({
+class GlobalPaginationModel {
+  GlobalPaginationModel({
     this.currentPage,
     this.from,
     this.lastPage,
@@ -12,7 +12,7 @@ class GlobalMetaModel {
     this.total,
   });
 
-  GlobalMetaModel.fromJson(dynamic json) {
+  GlobalPaginationModel.fromJson(dynamic json) {
     currentPage = json['current_page'];
     from = json['from'];
     lastPage = json['last_page'];

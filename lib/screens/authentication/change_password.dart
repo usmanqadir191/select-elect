@@ -22,8 +22,10 @@ class ChangePassword extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
-      authenticationController.updateUserLocaleModel(email, UserDataEnums.email);
+    return GetBuilder<AuthenticationController>(
+        builder: (authenticationController) {
+      authenticationController.updateUserLocaleModel(
+          email, UserDataEnums.email);
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
@@ -56,10 +58,11 @@ class ChangePassword extends StatelessWidget {
                     outerLabelText: AppTexts.email,
                     isRequired: true,
                     initialText:
-                        authenticationController.userLocaleModel.value.email ?? "",
+                        authenticationController.userLocaleModel.value.email ??
+                            "",
                     capitalization: TextCapitalization.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                    contentPadding: EdgeInsets.symmetric(
+                        horizontal: 12.sp, vertical: 12.sp),
                     onSaved: (value) {
                       authenticationController.updateUserLocaleModel(
                           value, UserDataEnums.email);
@@ -78,10 +81,12 @@ class ChangePassword extends StatelessWidget {
                 ),
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.password,
-                    isRequired: authenticationController.checkPasswordEyeIconVisibility(),
+                    isRequired: true,
+                    obscure: authenticationController
+                        .checkPasswordEyeIconVisibility(),
                     capitalization: TextCapitalization.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                    contentPadding: EdgeInsets.symmetric(
+                        horizontal: 12.sp, vertical: 12.sp),
                     onSaved: (value) {
                       authenticationController.updateUserLocaleModel(
                           value, UserDataEnums.password);
@@ -100,17 +105,18 @@ class ChangePassword extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.confirmPassword,
                     isRequired: true,
-                    obscure:
-                        authenticationController.checkConfirmPasswordEyeIconVisibility(),
+                    obscure: authenticationController
+                        .checkConfirmPasswordEyeIconVisibility(),
                     capitalization: TextCapitalization.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
+                    contentPadding: EdgeInsets.symmetric(
+                        horizontal: 12.sp, vertical: 12.sp),
                     onSaved: (value) {
                       authenticationController.updateUserLocaleModel(
                           value, UserDataEnums.confirmPassword);
                     },
                     validator: (value) {
-                      if (authenticationController.userLocaleModel.value.password !=
+                      if (authenticationController
+                              .userLocaleModel.value.password !=
                           authenticationController
                               .userLocaleModel.value.confirmPassword) {
                         return AppTexts.notMatched;
@@ -136,7 +142,8 @@ class ChangePassword extends StatelessWidget {
                             authenticationController.userLocaleModel.value);
                       }
                     },
-                    isActive: authenticationController.isChangePasswordButtonActive(),
+                    isActive:
+                        authenticationController.isChangePasswordButtonActive(),
                     title: AppTexts.resetPassword,
                     textColor: AppColors.white,
                   ),

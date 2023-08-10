@@ -28,6 +28,10 @@ class ApiHelper {
   String resetPassword = "auth/password_reset";
   String createPolitician = "politicians";
   String getPoliticiansListing = "politicians/";
+  String getCounties = "counties/";
+  String getStates = "states";
+  String partyDetailsRelated = "parties/related";
+  String createParty = "parties";
 
   ///function to get request URI
   ///
@@ -45,6 +49,9 @@ class ApiHelper {
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
       getPoliticiansListing: Uri.parse("$testingUrl/$getPoliticiansListing"),
       isPhoneSignedUp: Uri.parse("$testingUrl/$isPhoneSignedUp"),
+      getCounties: Uri.parse("$testingUrl/$getCounties"),
+      partyDetailsRelated: Uri.parse("$testingUrl/$partyDetailsRelated"),
+      createParty: Uri.parse("$testingUrl/$createParty"),
     };
   }
 

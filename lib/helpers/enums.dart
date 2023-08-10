@@ -21,7 +21,7 @@ enum PartyDetailEnums {
   affiliation,
   partyLevel,
   stateName,
-  countryName,
+  county,
   about,
   partyPosition,
   ideology,

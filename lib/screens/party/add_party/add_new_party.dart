@@ -29,8 +29,14 @@ class AddNewParty extends StatelessWidget {
           backgroundColor: AppColors.background,
           appBar: customAppBar(
               onLeadingTap: () {
-                if (partyController.currentStep.value == 1) {
-                  Get.back();
+                if (partyController.currentStep.value == 1 ||
+                    partyController.currentStep.value == 2) {
+                  if (partyController.currentStep.value == 1) {
+                    Get.back();
+                  } else {
+                    Get.back();
+                    Get.back();
+                  }
                 } else {
                   partyController
                       .updateStep(partyController.currentStep.value - 1);
@@ -58,6 +64,18 @@ class AddNewParty extends StatelessWidget {
                                 partyController.updateStep(
                                     partyController.currentStep.value + 1);
                               }
+                            } else if (partyController.currentStep.value == 2 &&
+                                (isParty ?? false)) {
+                              if (partyController
+                                  .validatePartyContactInfoForm()) {
+                                partyController.createPartyRequest(
+                                    partyController.localAddParty.value);
+                              }
+                            } else if (partyController.currentStep.value == 3 &&
+                                (isParty ?? false)) {
+                              Get.back();
+                              Get.back();
+                              partyController.updateStep(1);
                             } else {
                               partyController.updateStep(
                                   partyController.currentStep.value + 1);

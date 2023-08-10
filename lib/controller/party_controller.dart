@@ -4,11 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_county_model.dart';
+import 'package:select_elect/model/global/global_party_level_model.dart';
+import 'package:select_elect/model/global/global_state_model.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
+import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_party/party_detail_model.dart';
+import 'package:select_elect/repositories/meta_data_repository.dart';
+import 'package:select_elect/repositories/party_repository.dart';
 import 'package:select_elect/screens/party/add_party/new_Email.dart';
 import 'package:select_elect/screens/party/add_party/new_phone_number.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
+import 'package:select_elect/utils/util.dart';
 
 class PartyController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -25,10 +33,18 @@ class PartyController extends GetxController
   RxnInt partyEndorsementIndex = RxnInt();
   RxBool isParty = true.obs;
 
+  Rx<int> currentStateId = 0.obs;
+
   ///form keys
   ///
   GlobalKey<FormState> partyDetailsFormKey = GlobalKey();
   GlobalKey<FormState> partyContactInfoFormKey = GlobalKey();
+
+  ///global objects or variables which holds data that we are getting from APIs
+  List<GlobalStateModel> states = [];
+  List<GlobalCountyModel> selectedStateCounties = [];
+  List<GlobalPartyLevelModel> partyLevels = [];
+  List<String> ideology = [];
 
   @override
   void onInit() {
@@ -36,9 +52,17 @@ class PartyController extends GetxController
     tabController = isParty.isTrue
         ? TabController(length: 5, vsync: this)
         : TabController(length: 4, vsync: this);
+    getPartyDetailsRelatedRequest();
     addNewEmailField();
     addNewPhoneField();
     super.onInit();
+  }
+
+  ///function to update selected state
+  ///
+  updateStateId(int stateId) {
+    currentStateId.value = stateId;
+    update();
   }
 
   String? checkForAddPoliticianButtonState() {
@@ -139,7 +163,7 @@ class PartyController extends GetxController
 
   ///save party details to locale model
   ///
-  addUpPartyDetailsToLocal(String? value, PartyDetailEnums partyDetailEnum) {
+  addUpPartyDetailsToLocal(dynamic value, PartyDetailEnums partyDetailEnum) {
     localAddParty.value.partyDetails ??= PartyDetailModel();
     log("value => $value");
     log("enum => $partyDetailEnum");
@@ -157,11 +181,11 @@ class PartyController extends GetxController
         update();
         break;
       case PartyDetailEnums.stateName:
-        localAddParty.value.partyDetails?.stateName = value;
+        localAddParty.value.partyDetails?.state = value;
         update();
         break;
-      case PartyDetailEnums.countryName:
-        localAddParty.value.partyDetails?.countryName = value;
+      case PartyDetailEnums.county:
+        localAddParty.value.partyDetails?.county = value;
         update();
         break;
       case PartyDetailEnums.about:
@@ -195,7 +219,7 @@ class PartyController extends GetxController
   ///save party contact info to locale model
   ///
   addUpPartyContactInfoToLocal(
-      String? value, PartyContactInfoEnums partyContactInfoEnum) {
+      dynamic value, PartyContactInfoEnums partyContactInfoEnum) {
     localAddParty.value.partyDetails ??= PartyDetailModel();
     log("value => $value");
     log("enum => $partyContactInfoEnum");
@@ -213,11 +237,11 @@ class PartyController extends GetxController
         update();
         break;
       case PartyContactInfoEnums.linkedInLink:
-        localAddParty.value.partyDetails?.stateName = value;
+        localAddParty.value.partyDetails?.state = value;
         update();
         break;
       case PartyContactInfoEnums.youtubeLink:
-        localAddParty.value.partyDetails?.countryName = value;
+        localAddParty.value.partyDetails?.county = value;
         update();
         break;
       case PartyContactInfoEnums.email:
@@ -256,5 +280,103 @@ class PartyController extends GetxController
     } else {
       return false;
     }
+  }
+
+  /*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//----------------------------PARTIES REPO/API FUNCTIONS---------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///API to get party detail related data
+  ///
+  getPartyDetailsRelatedRequest() async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await PartyRepository().getPartyDetailRelatedDataRepo();
+      if (generalResponseModel?.status?.success == true) {
+        ///parsing states data
+        ///
+        states = List<GlobalStateModel>.from(generalResponseModel
+            ?.data['states']
+            .map((e) => GlobalStateModel.fromJson(e))).toList();
+
+        ///parsing party levels data
+        ///
+        partyLevels = List<GlobalPartyLevelModel>.from(generalResponseModel
+            ?.data['levels']
+            .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+
+        ///parsing ideology data
+        ///
+        ideology = List<String>.from(
+            generalResponseModel?.data['ideology'].map((e) => e)).toList();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          (generalResponseModel?.error?.isEmpty ?? true) &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("Exception in party related => ${e.toString()}");
+    }
+  }
+
+  ///get counties from state id API request
+  ///
+  getCountiesOfAStateRequest(int stateId) async {
+    Map<String, dynamic> queryParams = {
+      "sortField": "created_at",
+      "sortOrder": "Desc",
+      "perPage": "100",
+      "state_id": "$stateId"
+    };
+    GeneralResponseModel? generalResponseModel = await MetaDataRepository()
+        .getCountiesOfAStateRepo(stateId.toString(), queryParams: queryParams);
+    if (generalResponseModel?.status?.success == true) {
+      selectedStateCounties = List<GlobalCountyModel>.from(generalResponseModel
+          ?.data
+          .map((e) => GlobalCountyModel.fromJson(e))).toList();
+      localAddParty.value.partyDetails?.county = selectedStateCounties.first;
+      update();
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+  }
+
+  ///create party request
+  ///
+  Future<GeneralResponseModel?> createPartyRequest(
+      AddPartyModel addPartyModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel =
+        await PartyRepository().createPartyRepo(addPartyModel);
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+      localAddParty.value.partyDetails = PartyDetailModel();
+      localAddParty.value.partyContactInfo = PartyContactInfoModel();
+      localAddParty.value.is18YearsOld = false;
+      localAddParty.value.isAmericanCitizen = false;
+      Util.dismiss();
+      updateStep(currentStep.value + 1);
+      update();
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
   }
 }

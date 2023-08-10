@@ -92,7 +92,7 @@ class PhoneSignUpWidget extends StatelessWidget {
               inputFormatters: phoneInputFormatters(),
               decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
               validator: (value) {
-                return phoneValidator(value?.number, null);
+                return phoneValidator(value?.completeNumber, null);
               },
               onChanged: (value) {
                 authenticationController.updateUserLocaleModel(
@@ -206,6 +206,7 @@ class PhoneSignUpWidget extends StatelessWidget {
                 isActive: authenticationController.isPhoneSignUpButtonActive(),
                 onTap: () async {
                   if (phoneFormKey.currentState!.validate()) {
+                    FocusScope.of(context).unfocus();
                     phoneFormKey.currentState!.save();
                     GeneralResponseModel? generalResponseModel =
                         await Get.find<AuthApiController>().isPhoneSignedUp(

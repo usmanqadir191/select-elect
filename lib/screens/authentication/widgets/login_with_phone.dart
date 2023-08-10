@@ -61,6 +61,7 @@ class PhoneLoginWidget extends StatelessWidget {
               child: MainButton(
                 isActive: authenticationController.isPhoneLoginButtonActive(),
                 onTap: () async {
+                  FocusScope.of(context).unfocus();
                   if (phoneFormKey.currentState!.validate()) {
                     phoneFormKey.currentState!.save();
                     GeneralResponseModel? generalResponseModel =

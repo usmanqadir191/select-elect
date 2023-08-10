@@ -88,8 +88,7 @@ List<String>? splitFullNameToFirstAndLastName(String fullName) {
         listOfNames[1] = "${listOfNames[1]} ${names[i]}";
       }
     }
-    print("listOfNames");
-    print(listOfNames);
+
     return listOfNames;
   }
   return null;
@@ -112,8 +111,10 @@ Future<Uri?> generateDynamicLink(String email) async {
       uriPrefix: "https://selectelectstagging.page.link",
       androidParameters:
           const AndroidParameters(packageName: "com.selectnelect.greelogix"),
-      iosParameters:
-          const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
+      iosParameters: const IOSParameters(
+          appStoreId: "6451142362",
+          bundleId: "com.greelogix.selectelectstagging",
+          minimumVersion: "1"),
     );
     final dynamicLink =
         await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);

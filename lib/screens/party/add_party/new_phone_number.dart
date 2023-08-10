@@ -10,7 +10,9 @@ import 'package:select_elect/utils/extra_function.dart';
 class AddNewPhoneNumber extends StatelessWidget {
   final Function(AddNewPhoneNumber) removeCard;
   final int index;
-  const AddNewPhoneNumber({super.key, required this.removeCard, required this.index});
+
+  const AddNewPhoneNumber(
+      {super.key, required this.removeCard, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -21,13 +23,14 @@ class AddNewPhoneNumber extends StatelessWidget {
         keyboardType: TextInputType.number,
         inputFormatters: phoneInputFormatters(),
         decoration: PhoneFieldWidgets.phoneFieldInputDecoration(
-            contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            contentPadding:
+                EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             suffixSvg: AppAssets.delete,
             suffixOnTap: () {
               partyController.removePhone(this);
             }),
         validator: (value) {
-          return phoneValidator(value?.number, null);
+          return phoneValidator(value?.completeNumber, null);
         },
         onChanged: (value) {
           ///TODO of phone number on changed
