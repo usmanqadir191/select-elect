@@ -10,6 +10,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/discover/discover_screen.dart';
 import 'package:select_elect/screens/home/home.dart';
 import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
+import 'package:select_elect/screens/notification/notification_screen.dart';
 import 'package:select_elect/screens/user_profile/profile_screen.dart';
 
 class BottomNavBar extends StatefulWidget {
@@ -22,7 +23,7 @@ class BottomNavBar extends StatefulWidget {
 class _BottomNavBarState extends State<BottomNavBar> {
   final List<Widget> buildScreens = [
     const HomeScreen(),
-    Container(),
+    const NotificationScreen(),
     const CreatePostScreen(),
     const DiscoverScreen(),
     const ProfileScreen(),

@@ -380,14 +380,6 @@ final List<String> items = [
 ];
 
 final List<String> geographicLevel = ['National', 'State', 'Local'];
-final List<String> politicalLevel = [
-  'Federal',
-  'State',
-  'County',
-  'City',
-  'Judicial',
-  'School Board'
-];
 final List<String> typeOfOrganization = ['PAC', 'VAP', 'CA'];
 final List<String> organizationPosition = ['Conservative', 'Local', 'Stat'];
 
@@ -524,4 +516,14 @@ final List<String> filterIssues = [
   "City",
   "Judicial",
   "School Board",
+];
+final List<String> notificationFilter = [
+  AppTexts.all,
+  AppTexts.unReadAll,
+];
+final List<String> pagesList = [
+  "Page",
+  "Page 1",
+  "Page 2",
+  "Page 3",
 ];

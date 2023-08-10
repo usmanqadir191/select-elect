@@ -49,7 +49,6 @@ class PoliticiansListingItem extends StatelessWidget {
                 width: 14.h,
                 boxFit: BoxFit.contain,
                 errorImg: "assets/images/doctor-stethoscope.png",
-                isPending: isPending,
               ),
         title: Row(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -57,8 +56,8 @@ class PoliticiansListingItem extends StatelessWidget {
           children: [
             Text(
               title!,
-              style: AppTextStyle.bodyNormalRegular
-                  .copyWith(fontSize: 16.sp, height: 1.6),
+              style:
+                  AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp, height: 1.6),
             ),
             WidgetSpacer(
               width: 4.w,
@@ -77,8 +76,8 @@ class PoliticiansListingItem extends StatelessWidget {
         subtitle: subTitle != null
             ? Text(
                 subTitle!,
-                style: AppTextStyle.bodySmallRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalSecondary),
+                style: AppTextStyle.bodySmallRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
               )
             : null,
         trailing: const SvgDisplayComponent(

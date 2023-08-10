@@ -110,6 +110,7 @@ class AppAssets {
   static const youtubeSvG = "${assetsIcon}youtube_svg.svg";
   static const dragIndicator = "${assetsIcon}drag_indicator.svg";
   static const pendingSvg = "${assetsIcon}pending.svg";
+  static const commentSvg = "${assetsIcon}comment_icon.svg";
 
   ///Discover
   static const recentSvg = "${assetsIcon}recent.svg";

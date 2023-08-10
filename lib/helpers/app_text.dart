@@ -102,6 +102,7 @@ class AppTexts {
   static const String createPost = "Create Post";
   static const String post = "Post";
   static const String whatIsOnYourMind = "What’s on your mind?";
+  static const String writeRelatedToIssue = "Write related to this issue";
   static const String createPage = "Create Page";
   static const String postHintText = "Write here...";
   static const String public = "Public";
@@ -425,4 +426,7 @@ class AppTexts {
       "You’ll be filling out following information\n\n"
       "1. Vendor details\n"
       "2. Profile and cover photo\n";
+  static const String notification = "Notifications";
+  static const String unReadAll = "Unread only";
+  static const String page = "Page";
 }

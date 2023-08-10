@@ -17,9 +17,16 @@ import 'package:select_elect/utils/util.dart';
 
 class NewsFeedWidget extends StatelessWidget {
   final bool? fromProfile;
-  final String? title;
+  final String? title, issueTxt;
+  final bool? isLocked, isIssue;
 
-  const NewsFeedWidget({Key? key, this.fromProfile, this.title})
+  const NewsFeedWidget(
+      {Key? key,
+      this.fromProfile,
+      this.title,
+      this.isLocked = true,
+      this.issueTxt,
+      this.isIssue})
       : super(key: key);
 
   @override
@@ -77,10 +84,9 @@ class NewsFeedWidget extends StatelessWidget {
                                       onTap: () {},
                                       child: Text(
                                         AppTexts.follow,
-                                        style: AppTextStyle.bodySmallBold
-                                            .copyWith(
-                                                color: AppColors.secondary500,
-                                                fontSize: 14.sp),
+                                        style: AppTextStyle.bodySmallBold.copyWith(
+                                            color: AppColors.secondary500,
+                                            fontSize: 14.sp),
                                       ),
                                     ),
                                   )
@@ -95,8 +101,7 @@ class NewsFeedWidget extends StatelessWidget {
                             Text(
                               "23m",
                               style: AppTextStyle.captionRegular.copyWith(
-                                  fontSize: 12.sp,
-                                  color: AppColors.generalSecondary),
+                                  fontSize: 12.sp, color: AppColors.generalSecondary),
                             ),
                             WidgetSpacer(
                               width: 4.w,
@@ -112,9 +117,11 @@ class NewsFeedWidget extends StatelessWidget {
                               width: 4.w,
                             ),
                             SvgDisplayComponent(
-                              iconPath: AppAssets.lock,
+                              iconPath:
+                                  isLocked == true ? AppAssets.lock : AppAssets.global,
                               height: 12.h,
                               width: 12.w,
+                              color: AppColors.generalSecondary,
                             )
                           ],
                         )
@@ -124,8 +131,7 @@ class NewsFeedWidget extends StatelessWidget {
                 ),
                 CommonIconButton(
                   onTap: () {
-                    Util.feedPostActionButtonSheet(context,
-                        fromProfile: fromProfile);
+                    Util.feedPostActionButtonSheet(context, fromProfile: fromProfile);
                   },
                   svg: AppAssets.menu,
                   showBorder: false,
@@ -136,7 +142,10 @@ class NewsFeedWidget extends StatelessWidget {
             WidgetSpacer(
               height: 12.h,
             ),
-            const PostCaptionWidget(),
+            PostCaptionWidget(
+              isIssue: isIssue,
+              issueText: issueTxt,
+            ),
             WidgetSpacer(
               height: 12.h,
             ),
