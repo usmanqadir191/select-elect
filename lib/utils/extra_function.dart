@@ -107,13 +107,11 @@ String? getFirstLetterOfNames(String firstName, String lastName) {
 Future<Uri?> generateDynamicLink(String email) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
-      link: Uri.parse(
-          "https://selectelectstagging.page.link/resetPassword?email=$email"),
+      link: Uri.parse("https://selectelectstagging.page.link/resetPassword?email=$email"),
       uriPrefix: "https://selectelectstagging.page.link",
       androidParameters:
           const AndroidParameters(packageName: "com.selectnelect.greelogix"),
-      iosParameters:
-          const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
+      iosParameters: const IOSParameters(bundleId: "com.greelogix.selectelectstagging"),
     );
     final dynamicLink =
         await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
@@ -151,8 +149,7 @@ String? handleLinkData(PendingDynamicLinkData? data) {
 ///get dynamic link
 ///
 Future<String?> getDynamicLink() async {
-  PendingDynamicLinkData? data =
-      await FirebaseDynamicLinks.instance.getInitialLink();
+  PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
   if (data != null) {
     final queryParams = data.link.queryParameters;
     if (queryParams.isNotEmpty) {
@@ -208,10 +205,7 @@ final calenderThemeData = ThemeData().copyWith(
   scaffoldBackgroundColor: AppColors.white,
   appBarTheme: ThemeData().appBarTheme.copyWith(
         backgroundColor: AppColors.primary,
-        iconTheme: ThemeData()
-            .appBarTheme
-            .iconTheme
-            ?.copyWith(color: AppColors.primary),
+        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
         toolbarHeight: Platform.isIOS ? 70.h : 55.h,
         toolbarTextStyle: const TextStyle(
           color: AppColors.primary,
@@ -379,14 +373,6 @@ final List<String> items = [
 ];
 
 final List<String> geographicLevel = ['National', 'State', 'Local'];
-final List<String> politicalLevel = [
-  'Federal',
-  'State',
-  'County',
-  'City',
-  'Judicial',
-  'School Board'
-];
 final List<String> typeOfOrganization = ['PAC', 'VAP', 'CA'];
 final List<String> organizationPosition = ['Conservative', 'Local', 'Stat'];
 
@@ -523,4 +509,14 @@ final List<String> filterIssues = [
   "City",
   "Judicial",
   "School Board",
+];
+final List<String> notificationFilter = [
+  AppTexts.all,
+  AppTexts.unReadAll,
+];
+final List<String> pagesList = [
+  "Page",
+  "Page 1",
+  "Page 2",
+  "Page 3",
 ];

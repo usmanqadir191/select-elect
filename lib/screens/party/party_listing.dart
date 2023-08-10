@@ -26,14 +26,17 @@ class PartyListing extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 itemBuilder: (context, index) {
                   return PoliticiansListingItem(
-                    imagePath: '',
+                    imagePath:
+                        'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGh1bWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60',
                     title: "Green Party",
                     onPressed: () {
                       Get.toNamed(routeViewPartyScreen, arguments: true);
                       Get.find<PartyController>().updateIsParty(false);
                     },
-                    subTitle: index == 0 ? "Pending Approval" : null,
+                    subTitle: "Address",
+                    isImage: true,
                     isVerified: index == 1 ? true : false,
+                    isPending: index == 0 ? true : false,
                   );
                 }),
           ),

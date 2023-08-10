@@ -25,10 +25,12 @@ class VendorListing extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 itemBuilder: (context, index) {
                   return PoliticiansListingItem(
-                    imagePath: '',
+                    imagePath:
+                        'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGh1bWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60',
                     title: "New Vendor",
+                    isImage: true,
                     onPressed: () {
-                      Get.toNamed(routeViewVendor, arguments: true);
+                      Get.toNamed(routeViewIssue, arguments: true);
                     },
                     subTitle: "Pending Approval",
                     isVerified: index == 1 ? true : false,

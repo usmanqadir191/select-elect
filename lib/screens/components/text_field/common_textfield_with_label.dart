@@ -219,7 +219,7 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
                             EdgeInsets.only(
                               top: 0.h,
                               bottom: 0.h,
-                              left: 16.w,
+                              left: 0.w,
                             ),
                         child: IconButton(
                           onPressed: widget.prefixOnTap,
@@ -232,11 +232,6 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
                             width:
                                 widget.prefixWidth != null ? widget.prefixWidth!.h : 24.h,
                             color: widget.prefixIconColor,
-                            //   color: widget.focusNode != null
-                            //       ? widget.focusNode!.hasFocus
-                            //           ? AppColors.mainPrimary90
-                            //           :AppColors.mainBlack60
-                            //       : widget.prefixIconColor??AppColors.mainBlack60,
                           ),
                         ),
                       )
