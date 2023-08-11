@@ -82,6 +82,8 @@ class SocialSignUpWidget extends StatelessWidget {
                     authenticationController.userLocaleModel.value.firstName ??
                         "",
                 isRequired: true,
+                autoFocused: true,
+                textInputAction: TextInputAction.next,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
@@ -106,6 +108,7 @@ class SocialSignUpWidget extends StatelessWidget {
                         "",
                 outerLabelText: AppTexts.lastName,
                 isRequired: true,
+                textInputAction: TextInputAction.done,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {

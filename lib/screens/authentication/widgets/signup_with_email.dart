@@ -37,6 +37,8 @@ class EmailSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.firstName,
                 isRequired: true,
+                autoFocused: true,
+                textInputAction: TextInputAction.next,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
@@ -58,6 +60,7 @@ class EmailSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.lastName,
                 isRequired: true,
+                textInputAction: TextInputAction.next,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
@@ -80,6 +83,7 @@ class EmailSignUpWidget extends StatelessWidget {
                 hintText: AppTexts.emailHintText,
                 capitalization: TextCapitalization.none,
                 isRequired: true,
+                textInputAction: TextInputAction.next,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
@@ -100,6 +104,7 @@ class EmailSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.password,
                 isRequired: true,
+                textInputAction: TextInputAction.done,
                 obscure:
                     authenticationController.checkPasswordEyeIconVisibility(),
                 capitalization: TextCapitalization.none,

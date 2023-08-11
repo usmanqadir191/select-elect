@@ -36,6 +36,8 @@ class EmailLoginWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.email,
                 hintText: AppTexts.emailHintText,
+                autoFocused: true,
+                textInputAction: TextInputAction.next,
                 capitalization: TextCapitalization.none,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
@@ -46,6 +48,7 @@ class EmailLoginWidget extends StatelessWidget {
                 validator: (value) {
                   return emailValidator(value, null);
                 },
+                onFieldSubmit: (_) => FocusScope.of(context).nextFocus(),
                 onChanged: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.email);
@@ -57,6 +60,7 @@ class EmailLoginWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.password,
                 capitalization: TextCapitalization.none,
+                textInputAction: TextInputAction.done,
                 obscure:
                     authenticationController.checkPasswordEyeIconVisibility(),
                 contentPadding:

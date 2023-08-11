@@ -114,6 +114,7 @@ Future<Uri?> generateDynamicLink(String email) async {
       iosParameters: const IOSParameters(
           appStoreId: "6451142362",
           bundleId: "com.greelogix.selectelectstagging",
+          customScheme: "https://selectelectstagging.page.link/resetPassword",
           minimumVersion: "1"),
     );
     final dynamicLink =

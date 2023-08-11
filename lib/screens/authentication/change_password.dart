@@ -82,6 +82,8 @@ class ChangePassword extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.password,
                     isRequired: true,
+                    autoFocused: true,
+                    textInputAction: TextInputAction.next,
                     obscure: authenticationController
                         .checkPasswordEyeIconVisibility(),
                     capitalization: TextCapitalization.none,
@@ -105,6 +107,7 @@ class ChangePassword extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.confirmPassword,
                     isRequired: true,
+                    textInputAction: TextInputAction.done,
                     obscure: authenticationController
                         .checkConfirmPasswordEyeIconVisibility(),
                     capitalization: TextCapitalization.none,

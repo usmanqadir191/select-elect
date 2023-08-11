@@ -37,6 +37,8 @@ class PhoneLoginWidget extends StatelessWidget {
             IntlPhoneField(
               disableLengthCheck: true,
               decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
+              autofocus: true,
+              textInputAction: TextInputAction.done,
               pickerDialogStyle:
                   PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
               inputFormatters: phoneInputFormatters(),

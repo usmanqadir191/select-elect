@@ -37,6 +37,8 @@ class PhoneSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.firstName,
                 isRequired: true,
+                autoFocused: true,
+                textInputAction: TextInputAction.next,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 onSaved: (value) {
@@ -59,6 +61,7 @@ class PhoneSignUpWidget extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.lastName,
                 isRequired: true,
+                textInputAction: TextInputAction.next,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 onSaved: (value) {
@@ -86,6 +89,7 @@ class PhoneSignUpWidget extends StatelessWidget {
             ),
             IntlPhoneField(
               disableLengthCheck: true,
+              textInputAction: TextInputAction.done,
               pickerDialogStyle:
                   PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
               keyboardType: TextInputType.number,

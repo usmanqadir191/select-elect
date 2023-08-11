@@ -75,6 +75,8 @@ class AuthenticationController extends GetxController implements GetxService {
     if ((userLocaleModel.value.firstName?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.lastName?.trim().isNotEmpty ?? false) &&
         (userLocaleModel.value.email?.trim().isNotEmpty ?? false) &&
+        (userLocaleModel.value.password?.trim().isNotEmpty ?? false) &&
+        (userLocaleModel.value.isTermsChecked == true) &&
         (userLocaleModel.value.isAgeFactorChecked == true)) {
       return true;
     } else {
