@@ -7,8 +7,8 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PopUpMenuItemRow extends StatelessWidget {
   final String svg, title;
-
-  const PopUpMenuItemRow({super.key, required this.svg, required this.title});
+  final double? width;
+  const PopUpMenuItemRow({super.key, required this.svg, required this.title, this.width});
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,7 @@ class PopUpMenuItemRow extends StatelessWidget {
           width: 16.w,
         ),
         SizedBox(
-          width: 120.w,
+          width: width ?? 120.w,
           child: Text(
             title,
             style: AppTextStyle.bodyNormalRegular

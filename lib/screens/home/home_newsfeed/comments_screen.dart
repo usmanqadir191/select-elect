@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/comment_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/utils/util.dart';
 
 class CommentsScreen extends StatelessWidget {
   const CommentsScreen({Key? key}) : super(key: key);
@@ -134,6 +135,10 @@ class CommentsScreen extends StatelessWidget {
                               contentPadding:
                                   EdgeInsets.symmetric(vertical: 8.5.h, horizontal: 16.w),
                               showLabel: false,
+                              suffixSvg: AppAssets.switchAccount,
+                              suffixOnTap: () {
+                                Util.chooseProfileToCommentFrom();
+                              },
                               onChanged: (value) {
                                 commentsCon.commentLocaleModel.value.text = value;
                                 commentsCon.update();
