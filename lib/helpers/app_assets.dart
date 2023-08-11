@@ -37,6 +37,7 @@ class AppAssets {
   static const angleRight = "${assetsIcon}angle_right.svg";
   static const globe = "${assetsIcon}globe.svg";
   static const envelope = "${assetsIcon}envelope.svg";
+  static const envelopeOpen = "${assetsIcon}envelope_open.svg";
   static const phoneSvg = "${assetsIcon}phone.svg";
   static const personSvg = "${assetsIcon}person.svg";
   static const shareSVG = "${assetsIcon}share.svg";
@@ -111,6 +112,12 @@ class AppAssets {
   static const dragIndicator = "${assetsIcon}drag_indicator.svg";
   static const pendingSvg = "${assetsIcon}pending.svg";
   static const commentSvg = "${assetsIcon}comment_icon.svg";
+  static const politicianIcon = "${assetsIcon}politician_icon.svg";
+  static const partyIcon = "${assetsIcon}party_icon.svg";
+  static const organizationIcon = "${assetsIcon}organization_icon.svg";
+  static const vendorIcon = "${assetsIcon}shop.svg";
+  static const crossCircle = "${assetsIcon}cross-circle.svg";
+  static const switchAccount = "${assetsIcon}switch.svg";
 
   ///Discover
   static const recentSvg = "${assetsIcon}recent.svg";

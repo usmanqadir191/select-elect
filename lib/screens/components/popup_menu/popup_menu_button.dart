@@ -12,8 +12,8 @@ import 'package:select_elect/utils/util.dart';
 class CommonPopUpMenuButton extends StatelessWidget {
   final List<dynamic>? items;
   final Function(int value)? onSelected;
-
-  const CommonPopUpMenuButton({super.key, this.items, this.onSelected});
+  final double? width;
+  const CommonPopUpMenuButton({super.key, this.items, this.onSelected, this.width});
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +21,8 @@ class CommonPopUpMenuButton extends StatelessWidget {
         color: Colors.black,
         padding: EdgeInsets.zero,
         icon: SvgPicture.asset(AppAssets.menu),
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: items != null
             ? (context) => List.generate(
                 items!.length,
@@ -30,6 +30,7 @@ class CommonPopUpMenuButton extends StatelessWidget {
                     value: index,
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: PopUpMenuItemRow(
+                      width: width,
                       svg: items![index][1],
                       title: items![index][0],
                     ))).toList()

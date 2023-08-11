@@ -1,10 +1,22 @@
 import 'package:get/get.dart';
 
 class NotificationController extends GetxController {
-  RxInt selectedNotificationFilter = 0.obs;
+  RxString selectedNotificationFilter = "".obs;
+  RxString selectedSortFilter = "".obs;
 
-  updateSelectedNotificationFilter(int value) {
+  updateSelectSortFilter(String value) {
+    selectedSortFilter.value = value;
+    update();
+  }
+
+  updateSelectedNotificationFilter(String value) {
     selectedNotificationFilter.value = value;
+    update();
+  }
+
+  clearAllFilter() {
+    selectedNotificationFilter.value = "";
+    selectedSortFilter.value = "";
     update();
   }
 }

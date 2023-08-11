@@ -3,14 +3,17 @@ import 'dart:io';
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/filter_chip/common_filter_chip.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -46,9 +49,10 @@ class NotificationScreen extends StatelessWidget {
             ),
             CommonPopUpMenuButton(
               items: const [
-                [AppTexts.share, AppAssets.share1],
-                [AppTexts.copyLink, AppAssets.copyLinkWhite],
+                [AppTexts.markAllAsRead, AppAssets.envelopeOpen],
+                [AppTexts.markAllAsUnread, AppAssets.envelope],
               ],
+              width: 150.w,
               onSelected: (value) async {
                 if (value == 0) {
                   await shareIndent("Joseph R.Biden", "text");
@@ -70,16 +74,26 @@ class NotificationScreen extends StatelessWidget {
             WidgetSpacer(
               height: 12.h,
             ),
-            SizedBox(
-              height: 30.h,
-              child: ListView.builder(
-                itemCount: notificationFilter.length,
-                shrinkWrap: true,
-                scrollDirection: Axis.horizontal,
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.only(left: 16.w, right: 16.w),
-                itemBuilder: (context, index) {
-                  return Material(
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                children: [
+                  if (notificationCon.selectedNotificationFilter.value.isNotEmpty ||
+                      notificationCon.selectedSortFilter.value.isNotEmpty)
+                    InkWell(
+                      onTap: () {
+                        notificationCon.clearAllFilter();
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.only(right: 8.w),
+                        child: SvgPicture.asset(
+                          AppAssets.crossCircle,
+                          width: 16.w,
+                          height: 16.w,
+                        ),
+                      ),
+                    ),
+                  Material(
                     color: AppColors.white,
                     borderRadius: BorderRadius.circular(5.r),
                     child: InkWell(
@@ -87,26 +101,63 @@ class NotificationScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(40.r),
                       ),
                       onTap: () {
-                        notificationCon.updateSelectedNotificationFilter(index);
+                        notificationCon
+                            .updateSelectedNotificationFilter(AppTexts.unReadAll);
                       },
                       child: Container(
                         margin: EdgeInsets.only(right: 8.h),
                         child: CommonFilterChip(
-                          showDropDown: index == 1 ? true : false,
-                          text: notificationFilter[index],
+                          text: AppTexts.unReadAll,
                           bgColor:
-                              notificationCon.selectedNotificationFilter.value == index
-                                  ? AppColors.primary
-                                  : AppColors.white,
-                          textColor:
-                              notificationCon.selectedNotificationFilter.value == index
+                              notificationCon.selectedNotificationFilter.value.isEmpty
                                   ? AppColors.white
-                                  : AppColors.generalPrimary,
+                                  : AppColors.primary,
+                          textColor:
+                              notificationCon.selectedNotificationFilter.value.isEmpty
+                                  ? AppColors.generalPrimary
+                                  : AppColors.white,
                         ),
                       ),
                     ),
-                  );
-                },
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Util.notificationPagesSort();
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+                      decoration: BoxDecoration(
+                          color: notificationCon.selectedSortFilter.value.isEmpty
+                              ? AppColors.white
+                              : AppColors.primary,
+                          borderRadius: BorderRadius.circular(50.r),
+                          border: Border.all(color: AppColors.generalTertiary)),
+                      child: Row(
+                        children: [
+                          Text(
+                            notificationCon.selectedSortFilter.value.isEmpty
+                                ? AppTexts.sort
+                                : notificationCon.selectedSortFilter.value,
+                            style: AppTextStyle.captionMedium.copyWith(
+                              color: notificationCon.selectedSortFilter.value.isEmpty
+                                  ? AppColors.generalPrimary
+                                  : AppColors.white,
+                            ),
+                          ),
+                          WidgetSpacer(
+                            width: 4.w,
+                          ),
+                          Icon(
+                            Icons.arrow_drop_down,
+                            color: notificationCon.selectedSortFilter.value.isEmpty
+                                ? AppColors.generalPrimary
+                                : AppColors.white,
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             WidgetSpacer(
