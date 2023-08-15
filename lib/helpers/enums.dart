@@ -38,3 +38,15 @@ enum PartyContactInfoEnums {
   email,
   phone,
 }
+
+enum VendorContactInfoEnums {
+  officialWebsite,
+  facebookLink,
+  twitterLink,
+  linkedInLink,
+  youtubeLink,
+  email,
+  phone,
+}
+
+enum VendorDetailEnums { name, address, about, unionShop }

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -68,6 +67,10 @@ class AddNewParty extends StatelessWidget {
                                 (isParty ?? false)) {
                               if (partyController
                                   .validatePartyContactInfoForm()) {
+                                print(
+                                    " emails of party => ${partyController.localAddParty.value.partyContactInfo?.emails}");
+                                print(
+                                    "phones of party => ${partyController.localAddParty.value.partyContactInfo?.phone}");
                                 partyController.createPartyRequest(
                                     partyController.localAddParty.value);
                               }
@@ -96,47 +99,19 @@ class AddNewParty extends StatelessWidget {
                   ),
                 )
               ]),
-          body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
-            return SafeArea(
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: 10.h,
-                  ),
-                  CustomStepper(
-                      totalSteps: partyController.isParty.isTrue ? 5 : 4,
-                      currentStep: partyController.currentStep.value),
-                  if (partyController.isParty.isTrue)
-                    if (partyController.currentStep.value == 1)
-                      const Expanded(
-                          child: AddPartyDetailScreen(
-                        showAppBar: false,
-                      ))
-                    else if (partyController.currentStep.value == 2)
-                      const Expanded(
-                          child: AddContactInfoScreen(
-                        showAppBar: false,
-                      ))
-                    else if (partyController.currentStep.value == 3)
-                      const Expanded(
-                          child: AddPartyManifesto(
-                        showAppBar: false,
-                      ))
-                    else if (partyController.currentStep.value == 4)
-                      const Expanded(
-                          child: UploadPartyImages(
-                        showAppBar: false,
-                      ))
-                    else if (partyController.currentStep.value == 5)
-                      const Expanded(
-                          child: PartyVerifyDocument(
-                        showAppBar: false,
-                      ))
-                    else
-                      const SizedBox()
-                  else if (partyController.currentStep.value == 1)
+          body: SafeArea(
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 10.h,
+                ),
+                CustomStepper(
+                    totalSteps: partyController.isParty.isTrue ? 5 : 4,
+                    currentStep: partyController.currentStep.value),
+                if (partyController.isParty.isTrue)
+                  if (partyController.currentStep.value == 1)
                     const Expanded(
-                        child: OrganizationDetailPage(
+                        child: AddPartyDetailScreen(
                       showAppBar: false,
                     ))
                   else if (partyController.currentStep.value == 2)
@@ -146,18 +121,44 @@ class AddNewParty extends StatelessWidget {
                     ))
                   else if (partyController.currentStep.value == 3)
                     const Expanded(
-                        child: UploadPartyImages(
+                        child: AddPartyManifesto(
                       showAppBar: false,
                     ))
                   else if (partyController.currentStep.value == 4)
                     const Expanded(
+                        child: UploadPartyImages(
+                      showAppBar: false,
+                    ))
+                  else if (partyController.currentStep.value == 5)
+                    const Expanded(
                         child: PartyVerifyDocument(
                       showAppBar: false,
                     ))
-                ],
-              ),
-            );
-          }));
+                  else
+                    const SizedBox()
+                else if (partyController.currentStep.value == 1)
+                  const Expanded(
+                      child: OrganizationDetailPage(
+                    showAppBar: false,
+                  ))
+                else if (partyController.currentStep.value == 2)
+                  const Expanded(
+                      child: AddContactInfoScreen(
+                    showAppBar: false,
+                  ))
+                else if (partyController.currentStep.value == 3)
+                  const Expanded(
+                      child: UploadPartyImages(
+                    showAppBar: false,
+                  ))
+                else if (partyController.currentStep.value == 4)
+                  const Expanded(
+                      child: PartyVerifyDocument(
+                    showAppBar: false,
+                  ))
+              ],
+            ),
+          ));
     });
   }
 }

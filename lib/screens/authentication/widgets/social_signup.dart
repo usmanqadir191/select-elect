@@ -196,12 +196,62 @@ class SocialSignUpWidget extends StatelessWidget {
               ],
             ),
             WidgetSpacer(
+              height: 16.h,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                CommonCheckboxButton(
+                  onTap: () {
+                    authenticationController.toggleTermsChecked();
+                  },
+                  svg: AppAssets.check,
+                  showBorder: authenticationController
+                              .userLocaleModel.value.isTermsChecked ==
+                          true
+                      ? false
+                      : true,
+                  fillColor: authenticationController
+                              .userLocaleModel.value.isTermsChecked ==
+                          true
+                      ? AppColors.primary
+                      : Colors.transparent,
+                  boxShape: BoxShape.circle,
+                  splashRadius: 20,
+                  height: 24.h,
+                  width: 24.w,
+                ),
+                WidgetSpacer(
+                  width: 8.w,
+                ),
+                GestureDetector(
+                  onTap: () {
+                    authenticationController.toggleTermsChecked();
+                  },
+                  child: RichText(
+                      text: TextSpan(
+                          text: "${AppTexts.iAgreeTo}  ",
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 16.sp),
+                          children: [
+                        TextSpan(
+                          text: AppTexts.termsAndConditions,
+                          style: AppTextStyle.bodyNormalRegular.copyWith(
+                              fontSize: 16.sp,
+                              decoration: TextDecoration.underline),
+                        )
+                      ])),
+                ),
+              ],
+            ),
+            WidgetSpacer(
               height: 24.h,
             ),
             SizedBox(
               width: double.infinity,
               child: MainButton(
-                isActive: authenticationController.isEmailSignUpButtonActive(),
+                isActive: authenticationController.isSocialSignUpButtonActive(),
                 onTap: () {
                   FocusScope.of(context).unfocus();
                   if (emailFormKey.currentState!.validate()) {

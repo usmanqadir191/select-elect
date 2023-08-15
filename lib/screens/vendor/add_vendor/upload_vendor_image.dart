@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -53,9 +52,9 @@ class UploadVendorImages extends StatelessWidget {
                     width: double.infinity,
                     height: 170.h,
                     margin: EdgeInsets.only(bottom: 42.h),
-                    child: vendorCon.addVendor.value.coverPhoto != null
+                    child: vendorCon.localAddVendor.value.coverPhoto != null
                         ? Image.file(
-                            vendorCon.addVendor.value.coverPhoto!,
+                            vendorCon.localAddVendor.value.coverPhoto!,
                             height: 170.h,
                             width: double.infinity,
                             fit: BoxFit.cover,
@@ -77,12 +76,16 @@ class UploadVendorImages extends StatelessWidget {
                           width: 100.h,
                           margin: EdgeInsets.all(4.h),
                           decoration: BoxDecoration(
-                              border: Border.all(color: AppColors.background, width: 1),
+                              border: Border.all(
+                                  color: AppColors.background, width: 1),
                               shape: BoxShape.circle),
                           child: ClipOval(
-                            child: vendorCon.addVendor.value.profilePhoto != null
+                            child: vendorCon
+                                        .localAddVendor.value.profilePhoto !=
+                                    null
                                 ? Image.file(
-                                    vendorCon.addVendor.value.profilePhoto!,
+                                    vendorCon
+                                        .localAddVendor.value.profilePhoto!,
                                     height: 100.h,
                                     width: 100.h,
                                     fit: BoxFit.cover,
@@ -95,11 +98,12 @@ class UploadVendorImages extends StatelessWidget {
                                         shape: BoxShape.circle),
                                     child: Center(
                                         child: Text(
-                                      vendorCon.addVendor.value.vendorDetailModel
-                                              ?.partyName ??
+                                      vendorCon.localAddVendor.value
+                                              .vendorDetailModel?.vendorName ??
                                           "PP",
                                       style: AppTextStyle.headingsH4.copyWith(
-                                          color: AppColors.secondary500, fontSize: 32.sp),
+                                          color: AppColors.secondary500,
+                                          fontSize: 32.sp),
                                     )),
                                   ),
                           ),
@@ -109,10 +113,10 @@ class UploadVendorImages extends StatelessWidget {
                             right: 1.w,
                             child: CommonIconButton(
                               onTap: () async {
-                                List<XFile>? images =
-                                    await Util.pickImage(source: ImageSource.camera);
+                                List<XFile>? images = await Util.pickImage(
+                                    source: ImageSource.camera);
                                 if (images != null && images.isNotEmpty) {
-                                  vendorCon.addVendor.value.profilePhoto =
+                                  vendorCon.localAddVendor.value.profilePhoto =
                                       File(images[0].path);
                                   vendorCon.update();
                                 }
@@ -124,8 +128,8 @@ class UploadVendorImages extends StatelessWidget {
                               isCenterAligned: true,
                               fillColor: AppColors.primary,
                               iconColor: AppColors.white,
-                              padding:
-                                  EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w, vertical: 8.h),
                             ))
                       ],
                     ),
@@ -138,7 +142,8 @@ class UploadVendorImages extends StatelessWidget {
                           List<XFile>? images =
                               await Util.pickImage(source: ImageSource.camera);
                           if (images != null && images.isNotEmpty) {
-                            vendorCon.addVendor.value.coverPhoto = File(images[0].path);
+                            vendorCon.localAddVendor.value.coverPhoto =
+                                File(images[0].path);
                             vendorCon.update();
                           }
                         },
@@ -149,7 +154,8 @@ class UploadVendorImages extends StatelessWidget {
                         isCenterAligned: true,
                         fillColor: AppColors.primary,
                         iconColor: AppColors.white,
-                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 8.w, vertical: 8.h),
                       ))
                 ],
               )

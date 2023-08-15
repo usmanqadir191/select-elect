@@ -1,0 +1,46 @@
+import 'dart:developer';
+
+import 'package:select_elect/helpers/api.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
+
+class VendorRepository extends ApiHelper {
+  ///add vendor api function
+  ///
+  Future<GeneralResponseModel?> createVendorRepo(
+      AddVendorModel addVendorModel) async {
+    dynamic resultData = await super.post(
+        "create vendor",
+        super.getApiUrls()[createVendor]!,
+        super.getAuthHeader(), <String, dynamic>{
+      "name": addVendorModel.vendorDetailModel?.vendorName,
+      "is_union_shop": addVendorModel.vendorDetailModel?.isUnionShop.toString(),
+      "about": addVendorModel.vendorDetailModel?.about,
+      "email": addVendorModel.vendorContactInfo?.emails?.isNotEmpty == true
+          ? addVendorModel.vendorContactInfo?.emails![0]
+          : null,
+      "phone_number":
+          addVendorModel.vendorContactInfo?.phone?.isNotEmpty == true
+              ? addVendorModel.vendorContactInfo?.phone![0]
+              : null,
+      "address": addVendorModel.vendorDetailModel?.address,
+      "website_link": addVendorModel.vendorContactInfo?.officialWebsite,
+      "facebook_link": addVendorModel.vendorContactInfo?.fbLink,
+      "twitter_link": addVendorModel.vendorContactInfo?.twitterLink,
+      "linked_in_link": addVendorModel.vendorContactInfo?.linkedinLink,
+      "youtube_link": addVendorModel.vendorContactInfo?.ytLink,
+      "page_type": "Vendor"
+    });
+    log(resultData.toString());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+
+  ///add politicians listing api function
+  ///
+  Future<GeneralResponseModel?> getMyVendorsRepo() async {
+    dynamic resultData = await super.get("get my vendors",
+        super.getApiUrls()[myVendorsListing]!, super.getAuthHeader());
+    log(resultData.toString());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+}

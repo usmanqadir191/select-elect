@@ -14,6 +14,7 @@ import 'package:select_elect/utils/extra_function.dart';
 
 class PartyScreen extends StatelessWidget {
   final bool? isParty;
+
   const PartyScreen({super.key, this.isParty});
 
   @override
@@ -42,7 +43,8 @@ class PartyScreen extends StatelessWidget {
             children: [
               commonTabBar(politiciansTab,
                   // controller: partyController.tabController,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
               Expanded(
                 child: Container(
                   color: AppColors.background,

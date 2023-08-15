@@ -5,13 +5,9 @@ import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
-import 'package:select_elect/model/global/global_county_model.dart';
-import 'package:select_elect/model/global/global_party_level_model.dart';
-import 'package:select_elect/model/global/global_state_model.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_party/party_detail_model.dart';
-import 'package:select_elect/repositories/meta_data_repository.dart';
 import 'package:select_elect/repositories/party_repository.dart';
 import 'package:select_elect/screens/party/add_party/new_Email.dart';
 import 'package:select_elect/screens/party/add_party/new_phone_number.dart';
@@ -40,19 +36,12 @@ class PartyController extends GetxController
   GlobalKey<FormState> partyDetailsFormKey = GlobalKey();
   GlobalKey<FormState> partyContactInfoFormKey = GlobalKey();
 
-  ///global objects or variables which holds data that we are getting from APIs
-  List<GlobalStateModel> states = [];
-  List<GlobalCountyModel> selectedStateCounties = [];
-  List<GlobalPartyLevelModel> partyLevels = [];
-  List<String> ideology = [];
-
   @override
   void onInit() {
     // tabController = TabController(length: 3, vsync: this);
     tabController = isParty.isTrue
         ? TabController(length: 5, vsync: this)
         : TabController(length: 4, vsync: this);
-    getPartyDetailsRelatedRequest();
     addNewEmailField();
     addNewPhoneField();
     super.onInit();
@@ -181,6 +170,7 @@ class PartyController extends GetxController
         update();
         break;
       case PartyDetailEnums.stateName:
+        localAddParty.value.partyDetails?.county = null;
         localAddParty.value.partyDetails?.state = value;
         update();
         break;
@@ -225,31 +215,31 @@ class PartyController extends GetxController
     log("enum => $partyContactInfoEnum");
     switch (partyContactInfoEnum) {
       case PartyContactInfoEnums.officialWebsite:
-        localAddParty.value.partyDetails?.partyName = value;
+        localAddParty.value.partyContactInfo?.officialWebsite = value;
         update();
         break;
       case PartyContactInfoEnums.facebookLink:
-        localAddParty.value.partyDetails?.partyLevel = value;
+        localAddParty.value.partyContactInfo?.fbLink = value;
         update();
         break;
       case PartyContactInfoEnums.twitterLink:
-        localAddParty.value.partyDetails?.affiliation = value;
+        localAddParty.value.partyContactInfo?.twitterLink = value;
         update();
         break;
       case PartyContactInfoEnums.linkedInLink:
-        localAddParty.value.partyDetails?.state = value;
+        localAddParty.value.partyContactInfo?.linkedinLink = value;
         update();
         break;
       case PartyContactInfoEnums.youtubeLink:
-        localAddParty.value.partyDetails?.county = value;
+        localAddParty.value.partyContactInfo?.ytLink = value;
         update();
         break;
       case PartyContactInfoEnums.email:
-        localAddParty.value.partyDetails?.about = value;
+        localAddParty.value.partyContactInfo?.emails = value;
         update();
         break;
       case PartyContactInfoEnums.phone:
-        localAddParty.value.partyDetails?.partyPosition = value;
+        localAddParty.value.partyContactInfo?.phone = value;
         update();
         break;
       default:
@@ -290,93 +280,36 @@ class PartyController extends GetxController
 
 */
 
-  ///API to get party detail related data
-  ///
-  getPartyDetailsRelatedRequest() async {
-    try {
-      GeneralResponseModel? generalResponseModel =
-          await PartyRepository().getPartyDetailRelatedDataRepo();
-      if (generalResponseModel?.status?.success == true) {
-        ///parsing states data
-        ///
-        states = List<GlobalStateModel>.from(generalResponseModel
-            ?.data['states']
-            .map((e) => GlobalStateModel.fromJson(e))).toList();
-
-        ///parsing party levels data
-        ///
-        partyLevels = List<GlobalPartyLevelModel>.from(generalResponseModel
-            ?.data['levels']
-            .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
-
-        ///parsing ideology data
-        ///
-        ideology = List<String>.from(
-            generalResponseModel?.data['ideology'].map((e) => e)).toList();
-        update();
-      } else if (generalResponseModel?.status?.success == false &&
-          (generalResponseModel?.error?.isEmpty ?? true) &&
-          generalResponseModel?.status?.message != null) {
-        Util.showToast(generalResponseModel!.status!.message!);
-      } else {
-        Util.showToast(AppTexts.errorTryAGainLater);
-      }
-    } catch (e) {
-      log("Exception in party related => ${e.toString()}");
-    }
-  }
-
-  ///get counties from state id API request
-  ///
-  getCountiesOfAStateRequest(int stateId) async {
-    Map<String, dynamic> queryParams = {
-      "sortField": "created_at",
-      "sortOrder": "Desc",
-      "perPage": "100",
-      "state_id": "$stateId"
-    };
-    GeneralResponseModel? generalResponseModel = await MetaDataRepository()
-        .getCountiesOfAStateRepo(stateId.toString(), queryParams: queryParams);
-    if (generalResponseModel?.status?.success == true) {
-      selectedStateCounties = List<GlobalCountyModel>.from(generalResponseModel
-          ?.data
-          .map((e) => GlobalCountyModel.fromJson(e))).toList();
-      localAddParty.value.partyDetails?.county = selectedStateCounties.first;
-      update();
-    } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true) &&
-        generalResponseModel?.status?.message != null) {
-      Util.showToast(generalResponseModel!.status!.message!);
-    } else {
-      Util.showToast(AppTexts.errorTryAGainLater);
-    }
-  }
-
   ///create party request
   ///
   Future<GeneralResponseModel?> createPartyRequest(
       AddPartyModel addPartyModel) async {
     Util.showLoading(AppTexts.pleaseWait);
-    GeneralResponseModel? generalResponseModel =
-        await PartyRepository().createPartyRepo(addPartyModel);
-    if (generalResponseModel?.status?.success == true) {
-      Util.showToast(generalResponseModel!.status!.message!);
-      localAddParty.value.partyDetails = PartyDetailModel();
-      localAddParty.value.partyContactInfo = PartyContactInfoModel();
-      localAddParty.value.is18YearsOld = false;
-      localAddParty.value.isAmericanCitizen = false;
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await PartyRepository().createPartyRepo(addPartyModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        localAddParty.value.partyDetails = PartyDetailModel();
+        localAddParty.value.partyContactInfo = PartyContactInfoModel();
+        localAddParty.value.is18YearsOld = false;
+        localAddParty.value.isAmericanCitizen = false;
+        Util.dismiss();
+        updateStep(currentStep.value + 1);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          (generalResponseModel?.error?.isEmpty ?? true) &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
       Util.dismiss();
-      updateStep(currentStep.value + 1);
-      update();
-    } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true) &&
-        generalResponseModel?.status?.message != null) {
-      Util.dismiss();
-      Util.showToast(generalResponseModel!.status!.message!);
-    } else {
-      Util.dismiss();
-      Util.showToast(AppTexts.errorTryAGainLater);
+      return null;
     }
-    return null;
   }
 }

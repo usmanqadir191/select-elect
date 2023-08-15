@@ -36,11 +36,11 @@ class PoliticianRepository extends ApiHelper {
     return GeneralResponseModel.fromJson(resultData);
   }
 
-  ///add politicians listing api function
+  ///get politicians listing api function
   ///
   Future<GeneralResponseModel?> getPoliticiansRepo() async {
     dynamic resultData = await super.get("get politician",
-        super.getApiUrls()[createPolitician]!, super.getAuthHeader());
+        super.getApiUrls()[getPoliticiansListing]!, super.getAuthHeader());
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }

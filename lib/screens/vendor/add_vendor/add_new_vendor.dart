@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -25,10 +24,18 @@ class AddNewVendor extends StatelessWidget {
           backgroundColor: AppColors.background,
           appBar: customAppBar(
               onLeadingTap: () {
-                if (vendorController.currentStep.value == 1) {
-                  Get.back();
+                if (vendorController.currentStep.value == 1 ||
+                    vendorController.currentStep.value == 3) {
+                  if (vendorController.currentStep.value == 3) {
+                    Get.back();
+                    Get.back();
+                  } else {
+                    Get.back();
+                  }
+                  vendorController.updateStep(1);
                 } else {
-                  vendorController.updateStep(vendorController.currentStep.value - 1);
+                  vendorController
+                      .updateStep(vendorController.currentStep.value - 1);
                 }
               },
               showBackButton: true,
@@ -45,57 +52,77 @@ class AddNewVendor extends StatelessWidget {
                                   AppTexts.next ||
                               vendorController.checkForAddVendorState() ==
                                   AppTexts.skip) {
-                            vendorController
-                                .updateStep(vendorController.currentStep.value + 1);
+                            if (vendorController.currentStep.value == 1 ||
+                                vendorController.currentStep.value == 2) {
+                              if (vendorController.currentStep.value == 1) {
+                                if (vendorController
+                                    .validateVendorDetailsForm()) {
+                                  vendorController.updateStep(
+                                      vendorController.currentStep.value + 1);
+                                }
+                              } else {
+                                if (vendorController
+                                    .validateVendorContactInfoForm()) {
+                                  if (vendorController
+                                      .validateVendorContactInfoForm()) {
+                                    vendorController.createVendorRequest(
+                                        vendorController.localAddVendor.value);
+                                  }
+                                }
+                              }
+                            } else {
+                              vendorController.updateStep(
+                                  vendorController.currentStep.value + 1);
+                            }
                           } else {
                             Get.toNamed(routeVendorSuccess);
                           }
                         },
-                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                        padding: EdgeInsets.symmetric(
+                            vertical: 6.h, horizontal: 12.w),
                         textColor: AppColors.white,
                         isActive: true,
-                        titleStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
-                        title:
-                            vendorController.checkForAddVendorState() ?? AppTexts.next),
+                        titleStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.white),
+                        title: vendorController.checkForAddVendorState() ??
+                            AppTexts.next),
                   ),
                 )
               ]),
-          body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
-            return SafeArea(
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: 10.h,
-                  ),
-                  CustomStepper(
-                      totalSteps: 4, currentStep: vendorController.currentStep.value),
-                  if (vendorController.currentStep.value == 1)
-                    const Expanded(
-                        child: VendorDetails(
-                      showAppBar: false,
-                    ))
-                  else if (vendorController.currentStep.value == 2)
-                    const Expanded(
-                        child: AddVendorContactInfoScreen(
-                      showAppBar: false,
-                    ))
-                  else if (vendorController.currentStep.value == 3)
-                    const Expanded(
-                        child: UploadVendorImages(
-                      showAppBar: false,
-                    ))
-                  else if (vendorController.currentStep.value == 4)
-                    const Expanded(
-                        child: VendorVerifyDocument(
-                      showAppBar: false,
-                    ))
-                  else
-                    const SizedBox()
-                ],
-              ),
-            );
-          }));
+          body: SafeArea(
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 10.h,
+                ),
+                CustomStepper(
+                    totalSteps: 4,
+                    currentStep: vendorController.currentStep.value),
+                if (vendorController.currentStep.value == 1)
+                  const Expanded(
+                      child: VendorDetails(
+                    showAppBar: false,
+                  ))
+                else if (vendorController.currentStep.value == 2)
+                  const Expanded(
+                      child: AddVendorContactInfoScreen(
+                    showAppBar: false,
+                  ))
+                else if (vendorController.currentStep.value == 3)
+                  const Expanded(
+                      child: UploadVendorImages(
+                    showAppBar: false,
+                  ))
+                else if (vendorController.currentStep.value == 4)
+                  const Expanded(
+                      child: VendorVerifyDocument(
+                    showAppBar: false,
+                  ))
+                else
+                  const SizedBox()
+              ],
+            ),
+          ));
     });
   }
 }

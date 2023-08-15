@@ -8,7 +8,9 @@ import 'package:select_elect/screens/components/text_field/common_textfield_with
 class AddNewEmailField extends StatelessWidget {
   final Function(AddNewEmailField) removeCard;
   final int index;
-  const AddNewEmailField({super.key, required this.removeCard, required this.index});
+
+  const AddNewEmailField(
+      {super.key, required this.removeCard, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -21,9 +23,19 @@ class AddNewEmailField extends StatelessWidget {
           suffixOnTap: () {
             partyController.removeEmail(this);
           },
-          contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+          contentPadding:
+              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
           onSaved: (value) {
-            ///TODO of politician prefix on saved
+            if (value != null &&
+                !(partyController.localAddParty.value.partyContactInfo?.emails
+                        ?.contains(value) ??
+                    false)) {
+              partyController.localAddParty.value.partyContactInfo?.emails ??=
+                  [];
+              partyController.localAddParty.value.partyContactInfo?.emails
+                  ?.add(value);
+              partyController.update();
+            }
           },
           validator: (value) {
             ///TODO of politician prefix validator

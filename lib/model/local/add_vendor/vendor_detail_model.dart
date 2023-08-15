@@ -1,10 +1,11 @@
 class VendorDetailModel {
-  String? partyName, address, about;
-  bool? isUnionShop;
+  String? vendorName, address, about;
+  int? isUnionShop = 0;
+
   VendorDetailModel({
-    this.partyName,
+    this.vendorName,
     this.about,
     this.address,
-    this.isUnionShop,
+    this.isUnionShop = 0,
   });
 }

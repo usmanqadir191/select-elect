@@ -1,4 +1,4 @@
-import 'global_state_model.dart';
+import 'package:select_elect/model/global/global_state_model.dart';
 
 class GlobalCountyModel {
   GlobalCountyModel({

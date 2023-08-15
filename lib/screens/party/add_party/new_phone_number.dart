@@ -36,7 +36,15 @@ class AddNewPhoneNumber extends StatelessWidget {
           ///TODO of phone number on changed
         },
         onSaved: (value) {
-          ///TODO fo phone number on saved
+          if (value != null &&
+              !(partyController.localAddParty.value.partyContactInfo?.phone
+                      ?.contains(value.completeNumber) ??
+                  false)) {
+            partyController.localAddParty.value.partyContactInfo?.phone ??= [];
+            partyController.localAddParty.value.partyContactInfo?.phone
+                ?.add(value.completeNumber);
+            partyController.update();
+          }
         },
       );
     });

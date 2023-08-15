@@ -1,0 +1,97 @@
+class Page {
+  Page({
+    this.name,
+    this.displayName,
+    this.profileImage,
+    this.bannerImage,
+    this.slug,
+    this.email,
+    this.phoneNumber,
+    this.websiteLink,
+    this.address,
+    this.partyAffiliationId,
+    this.pageTypeId,
+    this.about,
+    this.status,
+    this.isOfficial,
+    this.creationDate,
+    this.pageableType,
+    this.pageableId,
+    this.followersCount,
+    this.endorsementsCount,
+    this.likesCount,
+    this.volunteersCount,
+  });
+
+  Page.fromJson(dynamic json) {
+    name = json['name'];
+    displayName = json['display_name'];
+    profileImage = json['profile_image'];
+    bannerImage = json['banner_image'];
+    slug = json['slug'];
+    email = json['email'];
+    phoneNumber = json['phone_number'];
+    websiteLink = json['website_link'];
+    address = json['address'];
+    partyAffiliationId = json['party_affiliation_id'];
+    pageTypeId = json['page_type_id'];
+    about = json['about'];
+    status = json['status'];
+    isOfficial = json['is_official'];
+    creationDate = json['creation_date'];
+    pageableType = json['pageable_type'];
+    pageableId = json['pageable_id'];
+    followersCount = json['followers_count'];
+    endorsementsCount = json['endorsements_count'];
+    likesCount = json['likes_count'];
+    volunteersCount = json['volunteers_count'];
+  }
+
+  dynamic name;
+  dynamic displayName;
+  dynamic profileImage;
+  dynamic bannerImage;
+  dynamic slug;
+  dynamic email;
+  dynamic phoneNumber;
+  dynamic websiteLink;
+  String? address;
+  dynamic partyAffiliationId;
+  dynamic pageTypeId;
+  dynamic about;
+  String? status;
+  int? isOfficial;
+  String? creationDate;
+  String? pageableType;
+  int? pageableId;
+  dynamic followersCount;
+  dynamic endorsementsCount;
+  dynamic likesCount;
+  dynamic volunteersCount;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['name'] = name;
+    map['display_name'] = displayName;
+    map['profile_image'] = profileImage;
+    map['banner_image'] = bannerImage;
+    map['slug'] = slug;
+    map['email'] = email;
+    map['phone_number'] = phoneNumber;
+    map['website_link'] = websiteLink;
+    map['address'] = address;
+    map['party_affiliation_id'] = partyAffiliationId;
+    map['page_type_id'] = pageTypeId;
+    map['about'] = about;
+    map['status'] = status;
+    map['is_official'] = isOfficial;
+    map['creation_date'] = creationDate;
+    map['pageable_type'] = pageableType;
+    map['pageable_id'] = pageableId;
+    map['followers_count'] = followersCount;
+    map['endorsements_count'] = endorsementsCount;
+    map['likes_count'] = likesCount;
+    map['volunteers_count'] = volunteersCount;
+    return map;
+  }
+}

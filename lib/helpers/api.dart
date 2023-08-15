@@ -32,6 +32,10 @@ class ApiHelper {
   String getStates = "states";
   String partyDetailsRelated = "parties/related";
   String createParty = "parties";
+  String appConfig = "app-config";
+  String createVendor = "vendors";
+  String myVendorsListing = "vendors/";
+  String createOrganization = "organizations";
 
   ///function to get request URI
   ///
@@ -52,6 +56,10 @@ class ApiHelper {
       getCounties: Uri.parse("$testingUrl/$getCounties"),
       partyDetailsRelated: Uri.parse("$testingUrl/$partyDetailsRelated"),
       createParty: Uri.parse("$testingUrl/$createParty"),
+      appConfig: Uri.parse("$testingUrl/$appConfig"),
+      createVendor: Uri.parse("$testingUrl/$createVendor"),
+      myVendorsListing: Uri.parse("$testingUrl/$myVendorsListing"),
+      createOrganization: Uri.parse("$testingUrl/$createOrganization"),
     };
   }
 
@@ -91,7 +99,7 @@ class ApiHelper {
         log("API => Get => Link => ${uri.toString()}");
         bool responseGood = await responseIsGoodCheck(apiName, response);
         if (responseGood) {
-          print(response.body);
+          log(response.body);
           return jsonDecode(response.body);
         } else {
           return null;

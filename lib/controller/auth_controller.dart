@@ -84,6 +84,19 @@ class AuthenticationController extends GetxController implements GetxService {
     }
   }
 
+  ///check social signup  button state
+  isSocialSignUpButtonActive() {
+    if ((userLocaleModel.value.firstName?.trim().isNotEmpty ?? false) &&
+        (userLocaleModel.value.lastName?.trim().isNotEmpty ?? false) &&
+        (userLocaleModel.value.email?.trim().isNotEmpty ?? false) &&
+        (userLocaleModel.value.isTermsChecked == true) &&
+        (userLocaleModel.value.isAgeFactorChecked == true)) {
+      return true;
+    } else {
+      false;
+    }
+  }
+
   ///check signup with phone button state
   isPhoneSignUpButtonActive() {
     if ((userLocaleModel.value.firstName?.trim().isNotEmpty ?? false) &&

@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
-
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 
 class CommonCacheNetworkIcon extends StatelessWidget {
-  final String imgUrl;
+  final String? imgUrl;
   final double height, width;
   final double? bgHeight, bgWidth;
   final double? borderRadius;
@@ -15,7 +14,7 @@ class CommonCacheNetworkIcon extends StatelessWidget {
 
   const CommonCacheNetworkIcon({
     Key? key,
-    required this.imgUrl,
+    this.imgUrl,
     required this.height,
     required this.width,
     this.borderRadius,
@@ -32,9 +31,10 @@ class CommonCacheNetworkIcon extends StatelessWidget {
       width: bgWidth ?? 40.w,
       height: bgHeight ?? 40.w,
       margin: EdgeInsets.all(5.sp),
-      decoration: BoxDecoration(color: AppColors.primary100, shape: BoxShape.circle),
+      decoration: const BoxDecoration(
+          color: AppColors.primary100, shape: BoxShape.circle),
       child: CachedNetworkImage(
-        imageUrl: imgUrl,
+        imageUrl: imgUrl.toString(),
         height: height,
         width: width,
         fit: boxFit ?? BoxFit.cover,

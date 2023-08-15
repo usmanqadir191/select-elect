@@ -1,12 +1,21 @@
+import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/links.dart';
+
 class GeneralResponseModel {
   GeneralResponseModel({
     this.status,
     this.error,
     this.data,
+    this.links,
+    this.globalPaginationModel,
   });
 
   GeneralResponseModel.fromJson(dynamic json) {
     status = json['status'] != null ? Status.fromJson(json['status']) : null;
+    links = json['links'] != null ? Links.fromJson(json['links']) : null;
+    globalPaginationModel = json['meta'] != null
+        ? GlobalPaginationModel.fromJson(json['meta'])
+        : null;
     data = json['data'];
     if (json.containsKey("error") && json['error'] != null) {
       error = [];
@@ -19,16 +28,23 @@ class GeneralResponseModel {
   Status? status;
   List<dynamic>? error;
   dynamic data;
+  Links? links;
+  GlobalPaginationModel? globalPaginationModel;
 
   GeneralResponseModel copyWith({
     Status? status,
     List<dynamic>? error,
     dynamic data,
+    Links? links,
+    GlobalPaginationModel? globalPaginationModel,
   }) =>
       GeneralResponseModel(
         status: status ?? this.status,
         error: error ?? this.error,
         data: data ?? this.data,
+        links: links ?? this.links,
+        globalPaginationModel:
+            globalPaginationModel ?? this.globalPaginationModel,
       );
 
   Map<String, dynamic> toJson() {

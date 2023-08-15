@@ -32,7 +32,8 @@ class IntroduceVendor extends StatelessWidget {
             children: [
               Text(
                 AppTexts.introVendor,
-                style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
+                style: AppTextStyle.headingsH5
+                    .copyWith(fontSize: 24.sp, height: 1.6),
               ),
               WidgetSpacer(
                 height: 8.h,
@@ -40,7 +41,9 @@ class IntroduceVendor extends StatelessWidget {
               Text(
                 AppTexts.vendorGuideLine,
                 style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 16.sp, color: AppColors.generalSecondary, height: 1.5),
+                    fontSize: 16.sp,
+                    color: AppColors.generalSecondary,
+                    height: 1.5),
               ),
               WidgetSpacer(
                 height: 24.h,
@@ -49,16 +52,19 @@ class IntroduceVendor extends StatelessWidget {
                 children: [
                   CommonCheckboxButton(
                     onTap: () {
-                      vendorController.addVendor.value.is18YearsOld =
-                          !vendorController.addVendor.value.is18YearsOld!;
+                      vendorController.localAddVendor.value.is18YearsOld =
+                          !vendorController.localAddVendor.value.is18YearsOld!;
                       vendorController.update();
                     },
                     svg: AppAssets.check,
                     showBorder:
-                        vendorController.addVendor.value.is18YearsOld! ? false : true,
-                    fillColor: vendorController.addVendor.value.is18YearsOld!
-                        ? AppColors.primary
-                        : AppColors.background,
+                        vendorController.localAddVendor.value.is18YearsOld!
+                            ? false
+                            : true,
+                    fillColor:
+                        vendorController.localAddVendor.value.is18YearsOld!
+                            ? AppColors.primary
+                            : AppColors.background,
                     boxShape: BoxShape.circle,
                     splashRadius: 20,
                     height: 24.h,
@@ -69,13 +75,14 @@ class IntroduceVendor extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      vendorController.addVendor.value.is18YearsOld =
-                          !vendorController.addVendor.value.is18YearsOld!;
+                      vendorController.localAddVendor.value.is18YearsOld =
+                          !vendorController.localAddVendor.value.is18YearsOld!;
                       vendorController.update();
                     },
                     child: Text(
                       AppTexts.iAm18Years,
-                      style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                      style:
+                          AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
                     ),
                   ),
                 ],
@@ -87,17 +94,20 @@ class IntroduceVendor extends StatelessWidget {
                 children: [
                   CommonCheckboxButton(
                     onTap: () {
-                      vendorController.addVendor.value.isAmericanCitizen =
-                          !vendorController.addVendor.value.isAmericanCitizen!;
+                      vendorController.localAddVendor.value.isAmericanCitizen =
+                          !vendorController
+                              .localAddVendor.value.isAmericanCitizen!;
                       vendorController.update();
                     },
                     svg: AppAssets.check,
-                    showBorder: vendorController.addVendor.value.isAmericanCitizen!
-                        ? false
-                        : true,
-                    fillColor: vendorController.addVendor.value.isAmericanCitizen!
-                        ? AppColors.primary
-                        : AppColors.background,
+                    showBorder:
+                        vendorController.localAddVendor.value.isAmericanCitizen!
+                            ? false
+                            : true,
+                    fillColor:
+                        vendorController.localAddVendor.value.isAmericanCitizen!
+                            ? AppColors.primary
+                            : AppColors.background,
                     boxShape: BoxShape.circle,
                     splashRadius: 20,
                     height: 24.h,
@@ -108,13 +118,15 @@ class IntroduceVendor extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      vendorController.addVendor.value.isAmericanCitizen =
-                          !vendorController.addVendor.value.isAmericanCitizen!;
+                      vendorController.localAddVendor.value.isAmericanCitizen =
+                          !vendorController
+                              .localAddVendor.value.isAmericanCitizen!;
                       vendorController.update();
                     },
                     child: Text(
                       AppTexts.usaCitizen,
-                      style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                      style:
+                          AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
                     ),
                   ),
                 ],
@@ -126,8 +138,9 @@ class IntroduceVendor extends StatelessWidget {
                 width: double.infinity,
                 child: MainButton(
                   onTap: () {
-                    if (vendorController.addVendor.value.is18YearsOld!) {
-                      if (vendorController.addVendor.value.isAmericanCitizen!) {
+                    if (vendorController.localAddVendor.value.is18YearsOld!) {
+                      if (vendorController
+                          .localAddVendor.value.isAmericanCitizen!) {
                         Get.toNamed(routeAddAnVendor);
                       } else {
                         Util.showToast(AppTexts.citizenCheckMark);

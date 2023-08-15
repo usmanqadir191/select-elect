@@ -1,11 +1,12 @@
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
-import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/user_global.dart';
+
 import '../controller/dashboard_controller.dart';
 
 Future<void> init() async {
@@ -15,6 +16,7 @@ Future<void> init() async {
   Get.lazyPut(() => AuthApiController());
   Get.lazyPut(() => SplashController());
   Get.lazyPut(() => NotificationController());
+  Get.lazyPut(() => AppConfigController());
 
   await Hive.initFlutter();
   Hive.registerAdapter<UserGlobal>(UserGlobalAdapter());
@@ -23,4 +25,5 @@ Future<void> init() async {
   await Hive.openBox(AppTexts.hiveIsLogin);
   await Hive.openBox(AppTexts.hiveIsGuest);
   await Hive.openBox(AppTexts.hiveToken);
+  await Hive.openBox(AppTexts.appConfig);
 }

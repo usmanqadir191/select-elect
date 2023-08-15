@@ -1,20 +1,46 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/global_vendor_model.dart';
+import 'package:select_elect/model/global/links.dart';
+import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
+import 'package:select_elect/model/local/add_vendor/vendor_detail_model.dart';
+import 'package:select_elect/repositories/vendor_repository.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
+import 'package:select_elect/utils/util.dart';
 
-class VendorController extends GetxController with GetSingleTickerProviderStateMixin {
+class VendorController extends GetxController
+    with GetSingleTickerProviderStateMixin {
   TabController? tabController;
   RxInt currentStep = 1.obs;
   Rx<VerificationModel> verificationModel = VerificationModel().obs;
-  Rx<AddVendorModel> addVendor = AddVendorModel().obs;
+  Rx<AddVendorModel> localAddVendor = AddVendorModel().obs;
   ScrollController? scrollController = ScrollController();
   RxBool isAboutShowMore = false.obs;
+
+  ///form keys
+  ///
+  GlobalKey<FormState> vendorDetailsFormKey = GlobalKey();
+  GlobalKey<FormState> vendorContactInfoFormKey = GlobalKey();
+
+  ///global variables and objects to hold data that
+  ///we are getting from APIs or using or multiple screens
+  List<GlobalVendorModel>? myVendors;
+
+  ///my vendors pagination objects
+  GlobalPaginationModel? myVendorPagination;
+  Links? myVendorPaginationLinks;
+
   @override
   void onInit() {
     tabController = TabController(length: 2, vsync: this);
-
+    getVendorsListingRequest();
     super.onInit();
   }
 
@@ -29,7 +55,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     if (currentStep.value == 1 || currentStep.value == 2) {
       return AppTexts.next;
     } else if (currentStep.value == 3) {
-      if (addVendor.value.coverPhoto == null && addVendor.value.profilePhoto == null) {
+      if (localAddVendor.value.coverPhoto == null &&
+          localAddVendor.value.profilePhoto == null) {
         return AppTexts.skip;
       } else {
         return AppTexts.next;
@@ -49,5 +76,173 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   updateStatInfoTab(int index) {
     tabController!.index = index;
     update();
+  }
+
+  ///update vendor details to locale model
+  ///save party contact info to locale model
+  ///
+  addUpVendorDetailToLocal(dynamic value, VendorDetailEnums vendorDetailEnums) {
+    localAddVendor.value.vendorDetailModel ??= VendorDetailModel();
+    log("value => $value");
+    log("enum => $vendorDetailEnums");
+    switch (vendorDetailEnums) {
+      case VendorDetailEnums.name:
+        localAddVendor.value.vendorDetailModel?.vendorName = value;
+        update();
+        break;
+      case VendorDetailEnums.address:
+        localAddVendor.value.vendorDetailModel?.address = value;
+        update();
+        break;
+      case VendorDetailEnums.unionShop:
+        localAddVendor.value.vendorDetailModel?.isUnionShop = value;
+        update();
+        break;
+      case VendorDetailEnums.about:
+        localAddVendor.value.vendorDetailModel?.about = value;
+        update();
+        break;
+      default:
+        {
+          log("<-----in default section----->");
+          log("<-----Invalid enum type => $vendorDetailEnums----->");
+        }
+    }
+  }
+
+  ///update vendor details to locale model
+  ///save party contact info to locale model
+  ///
+  addUpVendorContactInfoToLocal(
+      dynamic value, VendorContactInfoEnums vendorContactInfoEnums) {
+    localAddVendor.value.vendorContactInfo ??= PartyContactInfoModel();
+    log("value => $value");
+    log("enum => $vendorContactInfoEnums");
+    switch (vendorContactInfoEnums) {
+      case VendorContactInfoEnums.officialWebsite:
+        localAddVendor.value.vendorContactInfo?.officialWebsite = value;
+        update();
+        break;
+      case VendorContactInfoEnums.facebookLink:
+        localAddVendor.value.vendorContactInfo?.fbLink = value;
+        update();
+        break;
+      case VendorContactInfoEnums.twitterLink:
+        localAddVendor.value.vendorContactInfo?.twitterLink = value;
+        update();
+        break;
+      case VendorContactInfoEnums.linkedInLink:
+        localAddVendor.value.vendorContactInfo?.linkedinLink = value;
+        update();
+        break;
+      case VendorContactInfoEnums.youtubeLink:
+        localAddVendor.value.vendorContactInfo?.ytLink = value;
+        update();
+        break;
+      case VendorContactInfoEnums.email:
+        if (value != null && value.isNotEmpty) {
+          localAddVendor.value.vendorContactInfo?.emails ??= [];
+          localAddVendor.value.vendorContactInfo?.emails = [value];
+          update();
+        }
+        break;
+      case VendorContactInfoEnums.phone:
+        if (value != null && value.isNotEmpty) {
+          localAddVendor.value.vendorContactInfo?.phone ??= [];
+          localAddVendor.value.vendorContactInfo?.phone = [value];
+          update();
+        }
+        break;
+      default:
+        {
+          log("<-----in default section----->");
+          log("<-----Invalid enum type => $vendorContactInfoEnums¬----->");
+        }
+    }
+  }
+
+  ///validate party details form
+  ///
+  bool validateVendorDetailsForm() {
+    if (vendorDetailsFormKey.currentState!.validate()) {
+      vendorDetailsFormKey.currentState!.save();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///validate party contact form
+  ///
+  bool validateVendorContactInfoForm() {
+    if (vendorContactInfoFormKey.currentState!.validate()) {
+      vendorContactInfoFormKey.currentState!.save();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  /*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//----------------------------VENDORS REPO/API FUNCTIONS---------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///create party request
+  ///
+  Future<GeneralResponseModel?> createVendorRequest(
+      AddVendorModel addVendorModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await VendorRepository().createVendorRepo(addVendorModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        localAddVendor.value.vendorDetailModel = VendorDetailModel();
+        localAddVendor.value.vendorContactInfo = PartyContactInfoModel();
+        localAddVendor.value.is18YearsOld = false;
+        localAddVendor.value.isAmericanCitizen = false;
+        Util.dismiss();
+        updateStep(currentStep.value + 1);
+        getVendorsListingRequest();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          (generalResponseModel?.error?.isEmpty ?? true) &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+        return null;
+      }
+      return null;
+    } catch (e) {
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///get politicians listing
+  ///
+  getVendorsListingRequest() async {
+    GeneralResponseModel? generalResponseModel =
+        await VendorRepository().getMyVendorsRepo();
+    if (generalResponseModel?.status?.success == true) {
+      myVendors = List<GlobalVendorModel>.from(generalResponseModel?.data
+          .map((e) => GlobalVendorModel.fromJson(e))).toList();
+      myVendorPaginationLinks = generalResponseModel?.links;
+      myVendorPagination = generalResponseModel?.globalPaginationModel;
+      update();
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
   }
 }

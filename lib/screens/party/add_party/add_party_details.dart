@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -87,7 +88,8 @@ class AddPartyDetailScreen extends StatelessWidget {
                     style: AppTextStyle.bodyNormalRegular.copyWith(
                         fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
-                  items: partyController.partyLevels
+                  items: Get.find<AppConfigController>()
+                      .levels
                       .map((GlobalPartyLevelModel item) =>
                           DropdownMenuItem<GlobalPartyLevelModel>(
                             value: item,
@@ -148,7 +150,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                   selected: "Right",
                   leftOnTap: () {
                     partyController.addUpPartyDetailsToLocal(
-                        AppTexts.left, PartyDetailEnums.partyLevel);
+                        AppTexts.left, PartyDetailEnums.ideology);
                   },
                 ),
                 WidgetSpacer(
@@ -157,6 +159,8 @@ class AddPartyDetailScreen extends StatelessWidget {
 
                 ///state name dropdown
                 CommonDropdownFormField(
+                  value:
+                      partyController.localAddParty.value.partyDetails?.state,
                   label: AppTexts.stateName,
                   isRequired: true,
                   hintText: Text(
@@ -164,7 +168,8 @@ class AddPartyDetailScreen extends StatelessWidget {
                     style: AppTextStyle.bodyNormalRegular.copyWith(
                         fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
-                  items: partyController.states
+                  items: Get.find<AppConfigController>()
+                      .states
                       .map((GlobalStateModel item) =>
                           DropdownMenuItem<GlobalStateModel>(
                             value: item,
@@ -185,14 +190,8 @@ class AddPartyDetailScreen extends StatelessWidget {
                   },
                   onChanged: (dynamic value) {
                     if (value != null) {
-                      partyController.selectedStateCounties = [];
-                      partyController.update();
                       partyController.addUpPartyDetailsToLocal(
                           value, PartyDetailEnums.stateName);
-                      partyController.addUpPartyDetailsToLocal(
-                          null, PartyDetailEnums.stateName);
-                      partyController.updateStateId(value.id!);
-                      partyController.getCountiesOfAStateRequest(value.id!);
                     }
                     return null;
                   },
@@ -200,44 +199,51 @@ class AddPartyDetailScreen extends StatelessWidget {
                 WidgetSpacer(
                   height: 16.h,
                 ),
-                if (partyController.selectedStateCounties.isNotEmpty)
 
-                  ///election year dropdown
-                  CommonDropdownFormField(
-                    label: AppTexts.countyName,
-                    isRequired: true,
-                    hintText: Text(
-                      AppTexts.countyName,
-                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-                    ),
-                    items: (partyController.selectedStateCounties)
-                        .map((GlobalCountyModel item) =>
-                            DropdownMenuItem<GlobalCountyModel>(
-                              value: item,
-                              child: Text(
-                                item.countyName!,
-                                style: AppTextStyle.bodyNormalRegular,
-                                // overflow: TextOverflow.ellipsis,
-                              ),
-                            ))
-                        .toList(),
-                    validator: (value) {
-                      return simpleValidator(value?.countyName, null);
-                    },
-                    onSaved: (value) {
-                      partyController.addUpPartyDetailsToLocal(
-                          value, PartyDetailEnums.county);
-                      return null;
-                    },
-                    onChanged: (dynamic value) {
-                      if (value != null) {
-                        partyController.addUpPartyDetailsToLocal(
-                            value, PartyDetailEnums.county);
-                      }
-                      return null;
-                    },
+                ///county name dropdown
+                CommonDropdownFormField(
+                  value:
+                      partyController.localAddParty.value.partyDetails?.county,
+                  label: AppTexts.countyName,
+                  isRequired: true,
+                  hintText: Text(
+                    AppTexts.countyName,
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
+                  items: (partyController.localAddParty.value.partyDetails
+                              ?.state?.stateCounties ??
+                          [])
+                      .map((GlobalCountyModel item) =>
+                          DropdownMenuItem<GlobalCountyModel>(
+                            value: item,
+                            child: Text(
+                              item.countyName ?? "",
+                              style: AppTextStyle.bodyNormalRegular,
+                              // overflow: TextOverflow.ellipsis,
+                            ),
+                          ))
+                      .toList(),
+                  validator: (value) {
+                    return simpleValidator(value?.countyName, null);
+                  },
+                  onSaved: (value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.county);
+                    return null;
+                  },
+                  onChanged: (partyController.localAddParty.value.partyDetails
+                              ?.state?.stateCounties?.isNotEmpty ??
+                          false)
+                      ? (dynamic value) {
+                          if (value != null) {
+                            partyController.addUpPartyDetailsToLocal(
+                                value, PartyDetailEnums.county);
+                          }
+                          return null;
+                        }
+                      : null,
+                ),
                 WidgetSpacer(
                   height: 16.h,
                 ),

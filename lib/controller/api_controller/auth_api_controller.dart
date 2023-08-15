@@ -132,12 +132,12 @@ class AuthApiController extends GetxController implements GetxService {
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.signUpWithGoogleRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
-      Get.find<AuthenticationController>().resetUserLocalModel();
       Util.showToast(generalResponseModel!.status!.message!);
       await loginAsUserLocally(
           UserGlobal.fromJson(generalResponseModel.data!['user']),
           generalResponseModel.data!['token']);
       Util.dismiss();
+      Get.find<AuthenticationController>().resetUserLocalModel();
       Get.offAllNamed(routeDashboard);
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&

@@ -1,5 +1,6 @@
 class PartyContactInfoModel {
-  String? officialWebsite, fbLink, twitterLink, linkedinLink, ytLink, emails, phone;
+  String? officialWebsite, fbLink, twitterLink, linkedinLink, ytLink;
+  List<String>? emails, phone;
 
   PartyContactInfoModel(
       {this.officialWebsite,

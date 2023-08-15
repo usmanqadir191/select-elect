@@ -1,10 +1,14 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
@@ -14,6 +18,7 @@ import 'package:select_elect/utils/extra_function.dart';
 
 class OrganizationDetailPage extends StatelessWidget {
   final bool? showAppBar;
+
   const OrganizationDetailPage({super.key, this.showAppBar});
 
   @override
@@ -48,7 +53,8 @@ class OrganizationDetailPage extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.organizationName,
                 isRequired: true,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   ///TODO of politician prefix on saved
                 },
@@ -66,12 +72,15 @@ class OrganizationDetailPage extends StatelessWidget {
             CommonDropdownFormField(
               label: AppTexts.geographicLevel,
               isRequired: true,
-              items: geographicLevel
-                  .map((String item) => DropdownMenuItem<String>(
+              items: Get.find<AppConfigController>()
+                  .levels
+                  .map((GlobalPartyLevelModel item) =>
+                      DropdownMenuItem<GlobalPartyLevelModel>(
                         value: item,
                         child: Text(
-                          item,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                          item.name ?? "",
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 16.sp),
                           // overflow: TextOverflow.ellipsis,
                         ),
                       ))
@@ -121,7 +130,8 @@ class OrganizationDetailPage extends StatelessWidget {
                         value: item,
                         child: Text(
                           item,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 16.sp),
                           // overflow: TextOverflow.ellipsis,
                         ),
                       ))
@@ -135,17 +145,20 @@ class OrganizationDetailPage extends StatelessWidget {
             CommonDropdownFormField(
               label: AppTexts.typeOfOrganization,
               isRequired: true,
-              items: typeOfOrganization
-                  .map((String item) => DropdownMenuItem<String>(
+              items: Get.find<AppConfigController>()
+                  .organizationTypes
+                  .map((GlobalPartyLevelModel item) =>
+                      DropdownMenuItem<GlobalPartyLevelModel>(
                         value: item,
                         child: Text(
-                          item,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                          item.name ?? "",
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 16.sp),
                           // overflow: TextOverflow.ellipsis,
                         ),
                       ))
                   .toList(),
-              value: "PAC",
+              value: GlobalPartyLevelModel(name: "PAC"),
               onChanged: (dynamic value) {},
             ),
             WidgetSpacer(
@@ -167,7 +180,8 @@ class OrganizationDetailPage extends StatelessWidget {
                 isRequired: false,
                 minLines: 5,
                 maxLines: 5,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   ///TODO of politician prefix on saved
                 },
@@ -187,7 +201,8 @@ class OrganizationDetailPage extends StatelessWidget {
                 isRequired: false,
                 minLines: 5,
                 maxLines: 5,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   ///TODO of politician prefix on saved
                 },
