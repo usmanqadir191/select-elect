@@ -23,17 +23,18 @@ class PartyRepository extends ApiHelper {
         "create party",
         super.getApiUrls()[createParty]!,
         super.getAuthHeader(), <String, dynamic>{
-      "name": addPartyModel.partyDetails?.partyName,
-      "level_id": addPartyModel.partyDetails?.partyLevel?.id.toString(),
-      "party_affiliation_id": "",
-      "state_id": addPartyModel.partyDetails?.state?.id.toString(),
-      "county_id": addPartyModel.partyDetails?.county?.id.toString(),
-      "ideology": addPartyModel.partyDetails?.ideology,
-      "mission_statement": addPartyModel.partyDetails?.missionStatement,
+      "name": addPartyModel.partyDetails.partyName,
+      "level_id": addPartyModel.partyDetails.partyLevel?.id.toString(),
+      "party_affiliation_id":
+          addPartyModel.partyDetails.partyAffiliation?.id.toString(),
+      "state_id": addPartyModel.partyDetails.state?.id.toString(),
+      "county_id": addPartyModel.partyDetails.county?.id.toString(),
+      "ideology": addPartyModel.partyDetails.ideology,
+      "mission_statement": addPartyModel.partyDetails.missionStatement,
       "email": addPartyModel.partyContactInfo?.emails ?? [],
       "phone_number": addPartyModel.partyContactInfo?.phone ?? [],
       "address": "JoharTown, Lahore",
-      "about": addPartyModel.partyDetails?.about,
+      "about": addPartyModel.partyDetails.about,
       "website_link": addPartyModel.partyContactInfo?.officialWebsite,
       "facebook_link": addPartyModel.partyContactInfo?.fbLink,
       "twitter_link": addPartyModel.partyContactInfo?.twitterLink,
@@ -41,6 +42,15 @@ class PartyRepository extends ApiHelper {
       "youtube_link": addPartyModel.partyContactInfo?.ytLink,
       "page_type": "Political Party"
     });
+    log(resultData.toString());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+
+  ///get parties listing api function
+  ///
+  Future<GeneralResponseModel?> getMyPartiesRepo() async {
+    dynamic resultData = await super.get("get my parties",
+        super.getApiUrls()[getMyParties]!, super.getAuthHeader());
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }

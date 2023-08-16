@@ -10,10 +10,15 @@ class PartyDetailModel {
       partyPosition,
       ideology = AppTexts.left,
       spectrum,
-      missionStatement;
+      missionStatement,
+      address,
+      partisanship = "Partisan";
   GlobalStateModel? state;
   GlobalCountyModel? county;
   GlobalPartyLevelModel? partyLevel;
+  GlobalPartyLevelModel? partyAffiliation;
+  GlobalPartyLevelModel? organizationIdeology;
+  GlobalPartyLevelModel? organizationType;
 
   PartyDetailModel({
     this.partyName,
@@ -22,9 +27,14 @@ class PartyDetailModel {
     this.state,
     this.county,
     this.about,
+    this.address,
     this.partyPosition,
     this.ideology = AppTexts.left,
     this.spectrum,
     this.missionStatement,
+    this.partisanship = "Partisan",
+    this.organizationType,
+    this.organizationIdeology,
+    this.partyAffiliation,
   });
 }

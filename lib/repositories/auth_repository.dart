@@ -350,8 +350,9 @@ class AuthenticationRepository extends ApiHelper {
           log("in authenticity");
           log("access token => ${googleKey.accessToken}");
           log("id token => ${googleKey.idToken}");
-          List<String>? names =
-              splitFullNameToFirstAndLastName(result.displayName ?? "");
+          List<String>? names = splitFullNameToFirstAndLastName(
+              result.displayName ?? "",
+              isSplitOnly: true);
           return UserLocalModel(
             signUpBy: "google",
             email: result.email,

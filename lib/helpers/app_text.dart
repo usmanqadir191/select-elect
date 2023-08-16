@@ -157,8 +157,8 @@ class AppTexts {
   static const String organizations = "Organizations";
   static const String organization = "Organization";
   static const String parties = "Parties";
-  static const String vendors = "Vendors";
-  static const String vendor = "Vendor";
+  static const String vendors = "Businesses";
+  static const String vendor = "Business";
   static const String issues = "Issues";
   static const String setting = "Settings";
   static const String logout = "Logout";
@@ -398,35 +398,35 @@ class AppTexts {
   static const String address = "Address";
   static const String partisanship = "Partisanship";
   static const String makeYourPageOfficial = "Make your page official";
-  static const String introVendor = "Introduce a Vendor";
+  static const String introVendor = "Introduce a Business";
   static const String introIssues = "Introduce a Issue";
   static const String vendorGuideLine =
       "This form takes few minutes to fill. Please ensure you are providing correct information. Once the form is submitted, we’ll review it.\n\n"
       "You’ll be filling out following information\n\n"
-      "1. Vendor details\n"
+      "1. Business details\n"
       "2. Contact information\n"
       "3. Profile and cover photo\n"
       "4. Verify documents(Optional)";
-  static const String vendorDetail = "Vendor Details";
+  static const String vendorDetail = "Business Details";
   static const String issueDetails = "Issue Details";
-  static const String vendorName = "Vendor Name";
+  static const String vendorName = "Business Name";
   static const String isUnionShop = "Is this a Union shop?";
-  static const String goToVendor = "Go to Vendor";
+  static const String goToVendor = "Go to Business";
   static const String goToIssue = "Go to Issue";
-  static const String vendorDetails = "Vendor Details";
+  static const String vendorDetails = "Business Details";
   static const String issueTitle = "Issue Title";
   static const String politicalLevel = "Political Level";
   static const String description = "Description";
-  static const String deleteVendorPage = "Delete Vendor Page";
+  static const String deleteVendorPage = "Delete Business Page";
   static const String left = "Left";
   static const String center = "Center";
   static const String right = "Right";
   static const String vendorDeleteWaning =
-      "ABC Vendor will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
+      "ABC Business will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
   static const String issueGuideLine =
       "This form takes few minutes to fill. Please ensure you are providing correct information. Once the form is submitted, we’ll review it.\n\n"
       "You’ll be filling out following information\n\n"
-      "1. Vendor details\n"
+      "1. Business details\n"
       "2. Profile and cover photo\n";
   static const String notification = "Notifications";
   static const String unReadAll = "Unread only";
@@ -437,7 +437,10 @@ class AppTexts {
   static const String chooseProfileToCommentFrom =
       "Choose a profile to comment from";
   static const String appConfig = "AppConfig";
-  static const String noVendorsFound = "You don’t have any vendors";
+  static const String noVendorsFound = "You don’t have any businesses";
   static const String tapButtonToCreateVendors =
-      "Press the plus button on the top to introduce your own vendor";
+      "Press the plus button on the top to introduce your own business";
+  static const String noOrganizationFound = "You don’t have any organizations";
+  static const String addOrganization =
+      "Press the plus button on the top to introduce your own organization";
 }

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -90,60 +89,58 @@ class AddPolitician extends StatelessWidget {
                   ),
                 )
               ]),
-          body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
-            return SafeArea(
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: 10.h,
-                  ),
-                  CustomStepper(
-                      totalSteps: 8,
-                      currentStep: politiciansController.currentStep.value),
-                  if (politiciansController.currentStep.value == 1)
-                    const Expanded(
-                        child: PoliticianName(
-                      showAppBar: false,
-                    ))
-                  else if (politiciansController.currentStep.value == 2)
-                    const Expanded(
-                        child: PoliticianOfficialInfo(
-                      showAppBar: false,
-                    ))
-                  else if (politiciansController.currentStep.value == 3)
-                    const Expanded(
-                        child: PoliticalExperienceScreen(
-                      showAppBar: false,
-                    ))
-                  else if (politiciansController.currentStep.value == 4)
-                    const Expanded(
-                        child: ProfessionalExperienceScreen(
-                      showAppBar: false,
-                    ))
-                  else if (politiciansController.currentStep.value == 5)
-                    const Expanded(
-                        child: VolunteerExperienceScreen(
-                      showAppBar: false,
-                    ))
-                  else if (politiciansController.currentStep.value == 6)
-                    const Expanded(
-                        child: EducationDetailsScreen(
-                      showAppBar: false,
-                    ))
-                  else if (politiciansController.currentStep.value == 7)
-                    const Expanded(
-                        child: ProfileAndCoverPhoto(
-                      showAppBar: false,
-                    ))
-                  else
-                    const Expanded(
-                        child: VerificationDocumentsScreen(
-                      showAppBar: false,
-                    )),
-                ],
-              ),
-            );
-          }));
+          body: SafeArea(
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 10.h,
+                ),
+                CustomStepper(
+                    totalSteps: 8,
+                    currentStep: politiciansController.currentStep.value),
+                if (politiciansController.currentStep.value == 1)
+                  const Expanded(
+                      child: PoliticianName(
+                    showAppBar: false,
+                  ))
+                else if (politiciansController.currentStep.value == 2)
+                  const Expanded(
+                      child: PoliticianOfficialInfo(
+                    showAppBar: false,
+                  ))
+                else if (politiciansController.currentStep.value == 3)
+                  const Expanded(
+                      child: PoliticalExperienceScreen(
+                    showAppBar: false,
+                  ))
+                else if (politiciansController.currentStep.value == 4)
+                  const Expanded(
+                      child: ProfessionalExperienceScreen(
+                    showAppBar: false,
+                  ))
+                else if (politiciansController.currentStep.value == 5)
+                  const Expanded(
+                      child: VolunteerExperienceScreen(
+                    showAppBar: false,
+                  ))
+                else if (politiciansController.currentStep.value == 6)
+                  const Expanded(
+                      child: EducationDetailsScreen(
+                    showAppBar: false,
+                  ))
+                else if (politiciansController.currentStep.value == 7)
+                  const Expanded(
+                      child: ProfileAndCoverPhoto(
+                    showAppBar: false,
+                  ))
+                else
+                  const Expanded(
+                      child: VerificationDocumentsScreen(
+                    showAppBar: false,
+                  )),
+              ],
+            ),
+          ));
     });
   }
 }

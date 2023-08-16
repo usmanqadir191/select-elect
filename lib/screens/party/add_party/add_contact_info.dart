@@ -6,6 +6,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -52,17 +53,20 @@ class AddContactInfoScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.officialSite,
                     isRequired: false,
+                    capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      ///TODO of politician prefix on saved
+                      partyController.addUpPartyContactInfoToLocal(
+                          value, PartyContactInfoEnums.officialWebsite);
                     },
                     validator: (value) {
                       ///TODO of politician prefix validator
                       return null;
                     },
                     onChanged: (value) {
-                      ///TODO of politician prefix on changed
+                      partyController.addUpPartyContactInfoToLocal(
+                          value, PartyContactInfoEnums.officialWebsite);
                     },
                     filled: false),
                 WidgetSpacer(
@@ -72,17 +76,20 @@ class AddContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.facebookLink,
                     isRequired: false,
                     prefixSvg: AppAssets.fbIconWithoutCircle,
+                    capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      ///TODO of politician prefix on saved
+                      partyController.addUpPartyContactInfoToLocal(
+                          value, PartyContactInfoEnums.facebookLink);
                     },
                     validator: (value) {
                       ///TODO of politician prefix validator
                       return null;
                     },
                     onChanged: (value) {
-                      ///TODO of politician prefix on changed
+                      partyController.addUpPartyContactInfoToLocal(
+                          value, PartyContactInfoEnums.facebookLink);
                     },
                     filled: false),
                 WidgetSpacer(
@@ -92,17 +99,20 @@ class AddContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.twitterLink,
                     isRequired: false,
                     prefixSvg: AppAssets.twitterIcon,
+                    capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      ///TODO of politician prefix on saved
+                      partyController.addUpPartyContactInfoToLocal(
+                          value, PartyContactInfoEnums.twitterLink);
                     },
                     validator: (value) {
                       ///TODO of politician prefix validator
                       return null;
                     },
                     onChanged: (value) {
-                      ///TODO of politician prefix on changed
+                      partyController.addUpPartyContactInfoToLocal(
+                          value, PartyContactInfoEnums.twitterLink);
                     },
                     filled: false),
                 WidgetSpacer(
@@ -112,17 +122,20 @@ class AddContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.linkedInLink,
                     isRequired: false,
                     prefixSvg: AppAssets.linkedIcon,
+                    capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      ///TODO of politician prefix on saved
+                      partyController.addUpPartyContactInfoToLocal(
+                          value, PartyContactInfoEnums.linkedInLink);
                     },
                     validator: (value) {
                       ///TODO of politician prefix validator
                       return null;
                     },
                     onChanged: (value) {
-                      ///TODO of politician prefix on changed
+                      partyController.addUpPartyContactInfoToLocal(
+                          value, PartyContactInfoEnums.linkedInLink);
                     },
                     filled: false),
                 WidgetSpacer(
@@ -132,17 +145,20 @@ class AddContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.youTubeLink,
                     isRequired: false,
                     prefixSvg: AppAssets.youtubeSvG,
+                    capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      ///TODO of politician prefix on saved
+                      partyController.addUpPartyContactInfoToLocal(
+                          value, PartyContactInfoEnums.youtubeLink);
                     },
                     validator: (value) {
                       ///TODO of politician prefix validator
                       return null;
                     },
                     onChanged: (value) {
-                      ///TODO of politician prefix on changed
+                      partyController.addUpPartyContactInfoToLocal(
+                          value, PartyContactInfoEnums.youtubeLink);
                     },
                     filled: false),
                 WidgetSpacer(
@@ -177,7 +193,7 @@ class AddContactInfoScreen extends StatelessWidget {
                 ListView.builder(
                   itemCount: partyController.emailLists.length,
                   shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   padding: EdgeInsets.zero,
                   itemBuilder: (context, index) {
                     return Container(

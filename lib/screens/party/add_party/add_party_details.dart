@@ -17,6 +17,7 @@ import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/party_ideology_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/screens/components/text_field/phone_field_widgets.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class AddPartyDetailScreen extends StatelessWidget {
@@ -59,7 +60,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                     outerLabelText: AppTexts.partyName,
                     isRequired: true,
                     initialText: partyController
-                        .localAddParty.value.partyDetails?.partyName,
+                        .localAddParty.value.partyDetails.partyName,
                     inputType: TextInputType.name,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -82,6 +83,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                 ///party level dropdown
                 CommonDropdownFormField(
                   label: AppTexts.partyLevel,
+                  value: Get.find<AppConfigController>().levels.first,
                   isRequired: true,
                   hintText: Text(
                     AppTexts.partyLevel,
@@ -121,6 +123,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                 ///election year dropdown
                 CommonDropdownFormField(
                   label: AppTexts.addPartyAffiliation,
+                  value: party.first,
                   isRequired: true,
                   hintText: Text(
                     AppTexts.partyAffiliation,
@@ -146,6 +149,10 @@ class AddPartyDetailScreen extends StatelessWidget {
                 WidgetSpacer(
                   height: 16.h,
                 ),
+                PhoneFieldWidgets.phoneFieldLabel(labelText: AppTexts.ideology),
+                WidgetSpacer(
+                  height: 8.h,
+                ),
                 PartyIdeologyComponent(
                   selected: "Right",
                   leftOnTap: () {
@@ -159,8 +166,7 @@ class AddPartyDetailScreen extends StatelessWidget {
 
                 ///state name dropdown
                 CommonDropdownFormField(
-                  value:
-                      partyController.localAddParty.value.partyDetails?.state,
+                  value: Get.find<AppConfigController>().states.first,
                   label: AppTexts.stateName,
                   isRequired: true,
                   hintText: Text(
@@ -202,8 +208,8 @@ class AddPartyDetailScreen extends StatelessWidget {
 
                 ///county name dropdown
                 CommonDropdownFormField(
-                  value:
-                      partyController.localAddParty.value.partyDetails?.county,
+                  value: partyController.localAddParty.value.partyDetails.state
+                      ?.stateCounties?.first,
                   label: AppTexts.countyName,
                   isRequired: true,
                   hintText: Text(
@@ -211,8 +217,8 @@ class AddPartyDetailScreen extends StatelessWidget {
                     style: AppTextStyle.bodyNormalRegular.copyWith(
                         fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
-                  items: (partyController.localAddParty.value.partyDetails
-                              ?.state?.stateCounties ??
+                  items: (partyController.localAddParty.value.partyDetails.state
+                              ?.stateCounties ??
                           [])
                       .map((GlobalCountyModel item) =>
                           DropdownMenuItem<GlobalCountyModel>(
@@ -233,7 +239,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                     return null;
                   },
                   onChanged: (partyController.localAddParty.value.partyDetails
-                              ?.state?.stateCounties?.isNotEmpty ??
+                              .state?.stateCounties?.isNotEmpty ??
                           false)
                       ? (dynamic value) {
                           if (value != null) {
@@ -255,7 +261,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                     minLines: 5,
                     maxLines: 5,
                     initialText:
-                        partyController.localAddParty.value.partyDetails?.about,
+                        partyController.localAddParty.value.partyDetails.about,
                     onSaved: (value) {
                       partyController.addUpPartyDetailsToLocal(
                           value, PartyDetailEnums.about);
@@ -356,7 +362,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                     minLines: 5,
                     maxLines: 5,
                     initialText: partyController
-                        .localAddParty.value.partyDetails?.missionStatement,
+                        .localAddParty.value.partyDetails.missionStatement,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {

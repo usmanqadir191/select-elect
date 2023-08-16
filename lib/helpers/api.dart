@@ -32,10 +32,12 @@ class ApiHelper {
   String getStates = "states";
   String partyDetailsRelated = "parties/related";
   String createParty = "parties";
+  String getMyParties = "parties";
   String appConfig = "app-config";
   String createVendor = "vendors";
   String myVendorsListing = "vendors/";
   String createOrganization = "organizations";
+  String getOrganizations = "organizations";
 
   ///function to get request URI
   ///
@@ -56,10 +58,12 @@ class ApiHelper {
       getCounties: Uri.parse("$testingUrl/$getCounties"),
       partyDetailsRelated: Uri.parse("$testingUrl/$partyDetailsRelated"),
       createParty: Uri.parse("$testingUrl/$createParty"),
+      getMyParties: Uri.parse("$testingUrl/$getMyParties"),
       appConfig: Uri.parse("$testingUrl/$appConfig"),
       createVendor: Uri.parse("$testingUrl/$createVendor"),
       myVendorsListing: Uri.parse("$testingUrl/$myVendorsListing"),
       createOrganization: Uri.parse("$testingUrl/$createOrganization"),
+      getOrganizations: Uri.parse("$testingUrl/$getOrganizations"),
     };
   }
 

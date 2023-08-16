@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -36,10 +39,16 @@ class AddNewPhoneNumber extends StatelessWidget {
           ///TODO of phone number on changed
         },
         onSaved: (value) {
+          if (kDebugMode) {
+            print(
+                "added phones list => ${partyController.localAddParty.value.partyContactInfo?.phone}");
+            print("current phone number value => ${value?.completeNumber}");
+          }
           if (value != null &&
               !(partyController.localAddParty.value.partyContactInfo?.phone
                       ?.contains(value.completeNumber) ??
                   false)) {
+            log("in add phone number to list");
             partyController.localAddParty.value.partyContactInfo?.phone ??= [];
             partyController.localAddParty.value.partyContactInfo?.phone
                 ?.add(value.completeNumber);

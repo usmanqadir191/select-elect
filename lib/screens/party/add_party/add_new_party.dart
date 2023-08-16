@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -29,13 +30,14 @@ class AddNewParty extends StatelessWidget {
           appBar: customAppBar(
               onLeadingTap: () {
                 if (partyController.currentStep.value == 1 ||
-                    partyController.currentStep.value == 2) {
+                    partyController.currentStep.value == 3) {
                   if (partyController.currentStep.value == 1) {
                     Get.back();
                   } else {
                     Get.back();
                     Get.back();
                   }
+                  partyController.updateStep(1);
                 } else {
                   partyController
                       .updateStep(partyController.currentStep.value - 1);
@@ -57,28 +59,49 @@ class AddNewParty extends StatelessWidget {
                               partyController
                                       .checkForAddPoliticianButtonState() ==
                                   AppTexts.skip) {
-                            if (partyController.currentStep.value == 1 &&
-                                (isParty ?? false)) {
-                              if (partyController.validatePartyDetailsForm()) {
-                                partyController.updateStep(
-                                    partyController.currentStep.value + 1);
+                            if (partyController.currentStep.value == 1) {
+                              if (isParty ?? false) {
+                                if (partyController
+                                    .validatePartyDetailsForm()) {
+                                  partyController.updateStep(
+                                      partyController.currentStep.value + 1);
+                                }
+                              } else {
+                                if (partyController
+                                    .validatePartyDetailsForm()) {
+                                  partyController.updateStep(
+                                      partyController.currentStep.value + 1);
+                                }
                               }
-                            } else if (partyController.currentStep.value == 2 &&
-                                (isParty ?? false)) {
-                              if (partyController
-                                  .validatePartyContactInfoForm()) {
-                                print(
-                                    " emails of party => ${partyController.localAddParty.value.partyContactInfo?.emails}");
-                                print(
-                                    "phones of party => ${partyController.localAddParty.value.partyContactInfo?.phone}");
-                                partyController.createPartyRequest(
-                                    partyController.localAddParty.value);
+                            } else if (partyController.currentStep.value == 2) {
+                              if (isParty ?? false) {
+                                if (partyController
+                                    .validatePartyContactInfoForm()) {
+                                  if (kDebugMode) {
+                                    print(
+                                        " emails of party => ${partyController.localAddParty.value.partyContactInfo?.emails}");
+                                    print(
+                                        "phones of party => ${partyController.localAddParty.value.partyContactInfo?.phone}");
+                                  }
+
+                                  partyController.createPartyRequest(
+                                      partyController.localAddParty.value);
+                                }
+                              } else {
+                                if (partyController
+                                    .validatePartyContactInfoForm()) {
+                                  if (kDebugMode) {
+                                    print(
+                                        " emails of party => ${partyController.localAddParty.value.partyContactInfo?.emails}");
+                                  }
+                                  if (kDebugMode) {
+                                    print(
+                                        "phones of party => ${partyController.localAddParty.value.partyContactInfo?.phone}");
+                                  }
+                                  partyController.createOrganizationRequest(
+                                      partyController.localAddParty.value);
+                                }
                               }
-                            } else if (partyController.currentStep.value == 3 &&
-                                (isParty ?? false)) {
-                              Get.back();
-                              Get.back();
-                              partyController.updateStep(1);
                             } else {
                               partyController.updateStep(
                                   partyController.currentStep.value + 1);

@@ -226,7 +226,7 @@ class VendorController extends GetxController
     }
   }
 
-  ///get politicians listing
+  ///get vendors/businesses listing
   ///
   getVendorsListingRequest() async {
     GeneralResponseModel? generalResponseModel =

@@ -26,7 +26,13 @@ enum PartyDetailEnums {
   partyPosition,
   ideology,
   spectrum,
-  missionStatement
+  missionStatement,
+  geographicalLevel,
+  partisanship,
+  partyAffiliation,
+  organizationIdeology,
+  typeOfOrganization,
+  address,
 }
 
 enum PartyContactInfoEnums {

@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class VendorListing extends StatelessWidget {
   const VendorListing({super.key});
@@ -42,13 +43,13 @@ class VendorListing extends StatelessWidget {
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
                               imagePath: vendorController
-                                  .myVendors?[index].page?.profileImage,
+                                      .myVendors?[index].page?.profileImage ??
+                                  "",
                               title: vendorController.myVendors?[index].name,
-                              isImage: vendorController.myVendors?[index].page
-                                          ?.profileImage !=
-                                      null
-                                  ? true
-                                  : false,
+                              isImage: true,
+                              errorImage: splitFullNameToFirstAndLastName(
+                                  vendorController.myVendors?[index].name ??
+                                      ""),
                               onPressed: () {
                                 Get.toNamed(routeViewIssue, arguments: true);
                               },

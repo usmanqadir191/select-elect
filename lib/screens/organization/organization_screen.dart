@@ -9,13 +9,13 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
-import 'package:select_elect/screens/party/party_listing.dart';
+import 'package:select_elect/screens/organization/organizations_listing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class OrganizationsScreen extends StatelessWidget {
   final bool? isParty;
 
-  const OrganizationsScreen({super.key, this.isParty});
+  const OrganizationsScreen({super.key, this.isParty = false});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +50,11 @@ class OrganizationsScreen extends StatelessWidget {
                   color: AppColors.background,
                   child: TabBarView(
                     // controller: partyController.tabController,
-                    children: [const PartyListing(), Container(), Container()],
+                    children: [
+                      const OrganizationsListing(),
+                      Container(),
+                      Container()
+                    ],
                   ),
                 ),
               ),

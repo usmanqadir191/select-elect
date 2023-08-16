@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
@@ -23,203 +25,249 @@ class OrganizationDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: showAppBar == true
-          ? customAppBar(
-              showBackButton: true,
-            )
-          : null,
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            WidgetSpacer(
-              height: 8.h,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
+    return GetBuilder<PartyController>(builder: (partyController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: showAppBar == true
+            ? customAppBar(
+                showBackButton: true,
+              )
+            : null,
+        body: Form(
+          key: partyController.partyDetailsFormKey,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                WidgetSpacer(
+                  height: 8.h,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppTexts.organizationDetails,
+                      style: AppTextStyle.headingsH5,
+                    ),
+                  ],
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonTextFieldNewWithLabel(
+                    outerLabelText: AppTexts.organizationName,
+                    isRequired: true,
+                    contentPadding:
+                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    onSaved: (value) {
+                      partyController.addUpPartyDetailsToLocal(
+                          value, PartyDetailEnums.name);
+                    },
+                    validator: (value) {
+                      return simpleValidator(value, null);
+                    },
+                    onChanged: (value) {
+                      partyController.addUpPartyDetailsToLocal(
+                          value, PartyDetailEnums.name);
+                    },
+                    filled: false),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonDropdownFormField(
+                  label: AppTexts.geographicLevel,
+                  isRequired: true,
+                  items: Get.find<AppConfigController>()
+                      .levels
+                      .map((GlobalPartyLevelModel item) =>
+                          DropdownMenuItem<GlobalPartyLevelModel>(
+                            value: item,
+                            child: Text(
+                              item.name ?? "",
+                              style: AppTextStyle.bodyNormalRegular
+                                  .copyWith(fontSize: 16.sp),
+                              // overflow: TextOverflow.ellipsis,
+                            ),
+                          ))
+                      .toList(),
+                  value: Get.find<AppConfigController>().levels.first,
+                  onChanged: (dynamic value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.partyLevel);
+                    return null;
+                  },
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
                 Text(
-                  AppTexts.organizationDetails,
-                  style: AppTextStyle.headingsH5,
+                  AppTexts.partisanship,
+                  style: AppTextStyle.bodySmallMedium,
+                ),
+                WidgetSpacer(
+                  height: 8.h,
+                ),
+                ListView.builder(
+                  itemCount: partisanship.length,
+                  shrinkWrap: true,
+                  padding: EdgeInsets.zero,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return Column(
+                      children: [
+                        Container(
+                          margin: EdgeInsets.only(top: 8.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue: partyController.localAddParty.value
+                                    .partyDetails.partisanship ??
+                                "",
+                            radioButtonValue: partisanship[index],
+                            onPressed: () {
+                              partyController.addUpPartyDetailsToLocal(
+                                  partisanship[index],
+                                  PartyDetailEnums.partisanship);
+                            },
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonDropdownFormField(
+                  label: AppTexts.organizationPosition,
+                  isRequired: true,
+                  items: Get.find<AppConfigController>()
+                      .organizationIdeology
+                      .map((GlobalPartyLevelModel item) =>
+                          DropdownMenuItem<GlobalPartyLevelModel>(
+                            value: item,
+                            child: Text(
+                              item.name ?? "",
+                              style: AppTextStyle.bodyNormalRegular
+                                  .copyWith(fontSize: 16.sp),
+                              // overflow: TextOverflow.ellipsis,
+                            ),
+                          ))
+                      .toList(),
+                  value: Get.find<AppConfigController>()
+                      .organizationIdeology
+                      .first,
+                  onChanged: (dynamic value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.organizationIdeology);
+                    return null;
+                  },
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonDropdownFormField(
+                  label: AppTexts.typeOfOrganization,
+                  isRequired: true,
+                  items: Get.find<AppConfigController>()
+                      .organizationTypes
+                      .map((GlobalPartyLevelModel item) =>
+                          DropdownMenuItem<GlobalPartyLevelModel>(
+                            value: item,
+                            child: Text(
+                              item.name ?? "",
+                              style: AppTextStyle.bodyNormalRegular
+                                  .copyWith(fontSize: 16.sp),
+                              // overflow: TextOverflow.ellipsis,
+                            ),
+                          ))
+                      .toList(),
+                  value:
+                      Get.find<AppConfigController>().organizationTypes.first,
+                  onChanged: (dynamic value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.typeOfOrganization);
+                    return null;
+                  },
+                  onSaved: (dynamic value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.typeOfOrganization);
+                    return null;
+                  },
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonTextFieldNewWithLabel(
+                  isRequired: true,
+                  hintText: "Arizona,USA",
+                  outerLabelText: AppTexts.location,
+                  onSaved: (value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.address);
+                  },
+                  validator: (value) {
+                    return simpleValidator(value, null);
+                  },
+                  onChanged: (value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.address);
+                  },
+                  suffixSvg: AppAssets.marker,
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonTextFieldNewWithLabel(
+                    outerLabelText: AppTexts.about,
+                    isRequired: false,
+                    minLines: 5,
+                    maxLines: 5,
+                    contentPadding:
+                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    onSaved: (value) {
+                      partyController.addUpPartyDetailsToLocal(
+                          value, PartyDetailEnums.about);
+                    },
+                    validator: (value) {
+                      return null;
+                    },
+                    onChanged: (value) {
+                      partyController.addUpPartyDetailsToLocal(
+                          value, PartyDetailEnums.about);
+                    },
+                    filled: false),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonTextFieldNewWithLabel(
+                    outerLabelText: AppTexts.missionStatement,
+                    isRequired: false,
+                    minLines: 5,
+                    maxLines: 5,
+                    contentPadding:
+                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    onSaved: (value) {
+                      partyController.addUpPartyDetailsToLocal(
+                          value, PartyDetailEnums.missionStatement);
+                    },
+                    validator: (value) {
+                      ///TODO of politician prefix validator
+                      return null;
+                    },
+                    onChanged: (value) {
+                      partyController.addUpPartyDetailsToLocal(
+                          value, PartyDetailEnums.missionStatement);
+                    },
+                    filled: false),
+                WidgetSpacer(
+                  height: Platform.isIOS ? 42 : 16.h,
                 ),
               ],
             ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonTextFieldNewWithLabel(
-                outerLabelText: AppTexts.organizationName,
-                isRequired: true,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                onSaved: (value) {
-                  ///TODO of politician prefix on saved
-                },
-                validator: (value) {
-                  ///TODO of politician prefix validator
-                  return null;
-                },
-                onChanged: (value) {
-                  ///TODO of politician prefix on changed
-                },
-                filled: false),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonDropdownFormField(
-              label: AppTexts.geographicLevel,
-              isRequired: true,
-              items: Get.find<AppConfigController>()
-                  .levels
-                  .map((GlobalPartyLevelModel item) =>
-                      DropdownMenuItem<GlobalPartyLevelModel>(
-                        value: item,
-                        child: Text(
-                          item.name ?? "",
-                          style: AppTextStyle.bodyNormalRegular
-                              .copyWith(fontSize: 16.sp),
-                          // overflow: TextOverflow.ellipsis,
-                        ),
-                      ))
-                  .toList(),
-              value: "National",
-              onChanged: (dynamic value) {},
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            Text(
-              AppTexts.partisanship,
-              style: AppTextStyle.bodySmallMedium,
-            ),
-            WidgetSpacer(
-              height: 8.h,
-            ),
-            ListView.builder(
-              itemCount: partisanship.length,
-              shrinkWrap: true,
-              padding: EdgeInsets.zero,
-              physics: const NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) {
-                return Column(
-                  children: [
-                    Container(
-                      margin: EdgeInsets.only(top: 8.h),
-                      child: CommonRadioTile(
-                        isImageRequired: false,
-                        selectedValue: "Partisan",
-                        radioButtonValue: partisanship[index],
-                        onPressed: () {},
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonDropdownFormField(
-              label: AppTexts.organizationPosition,
-              isRequired: true,
-              items: organizationPosition
-                  .map((String item) => DropdownMenuItem<String>(
-                        value: item,
-                        child: Text(
-                          item,
-                          style: AppTextStyle.bodyNormalRegular
-                              .copyWith(fontSize: 16.sp),
-                          // overflow: TextOverflow.ellipsis,
-                        ),
-                      ))
-                  .toList(),
-              value: "Conservative",
-              onChanged: (dynamic value) {},
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonDropdownFormField(
-              label: AppTexts.typeOfOrganization,
-              isRequired: true,
-              items: Get.find<AppConfigController>()
-                  .organizationTypes
-                  .map((GlobalPartyLevelModel item) =>
-                      DropdownMenuItem<GlobalPartyLevelModel>(
-                        value: item,
-                        child: Text(
-                          item.name ?? "",
-                          style: AppTextStyle.bodyNormalRegular
-                              .copyWith(fontSize: 16.sp),
-                          // overflow: TextOverflow.ellipsis,
-                        ),
-                      ))
-                  .toList(),
-              value: GlobalPartyLevelModel(name: "PAC"),
-              onChanged: (dynamic value) {},
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonTextFieldNewWithLabel(
-              isRequired: true,
-              initialText: "Arizona,USA",
-              outerLabelText: AppTexts.location,
-              onSaved: (value) {},
-              validator: (value) {},
-              suffixSvg: AppAssets.marker,
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonTextFieldNewWithLabel(
-                outerLabelText: AppTexts.about,
-                isRequired: false,
-                minLines: 5,
-                maxLines: 5,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                onSaved: (value) {
-                  ///TODO of politician prefix on saved
-                },
-                validator: (value) {
-                  ///TODO of politician prefix validator
-                  return null;
-                },
-                onChanged: (value) {
-                  ///TODO of politician prefix on changed
-                },
-                filled: false),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonTextFieldNewWithLabel(
-                outerLabelText: AppTexts.missionStatement,
-                isRequired: false,
-                minLines: 5,
-                maxLines: 5,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                onSaved: (value) {
-                  ///TODO of politician prefix on saved
-                },
-                validator: (value) {
-                  ///TODO of politician prefix validator
-                  return null;
-                },
-                onChanged: (value) {
-                  ///TODO of politician prefix on changed
-                },
-                filled: false),
-            WidgetSpacer(
-              height: Platform.isIOS ? 42 : 16.h,
-            ),
-          ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

@@ -5,9 +5,13 @@ import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/global_vendor_model.dart';
+import 'package:select_elect/model/global/links.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_party/party_detail_model.dart';
+import 'package:select_elect/repositories/organization_repository.dart';
 import 'package:select_elect/repositories/party_repository.dart';
 import 'package:select_elect/screens/party/add_party/new_Email.dart';
 import 'package:select_elect/screens/party/add_party/new_phone_number.dart';
@@ -16,10 +20,15 @@ import 'package:select_elect/utils/util.dart';
 
 class PartyController extends GetxController
     with GetSingleTickerProviderStateMixin {
+  PartyController({
+    required this.isParty,
+  });
+
   ///locale objects and variables listing => we are using to handle user inputs and interactions with the system
   TabController? tabController;
   RxInt currentStep = 1.obs;
-  Rx<AddPartyModel> localAddParty = AddPartyModel().obs;
+  Rx<AddPartyModel> localAddParty =
+      AddPartyModel(partyDetails: PartyDetailModel()).obs;
   Rx<VerificationModel> verificationModel = VerificationModel().obs;
   List<AddNewEmailField> emailLists = [];
   List<AddNewPhoneNumber> phoneList = [];
@@ -36,12 +45,28 @@ class PartyController extends GetxController
   GlobalKey<FormState> partyDetailsFormKey = GlobalKey();
   GlobalKey<FormState> partyContactInfoFormKey = GlobalKey();
 
+  ///global models to hold data that we are getting from APIs
+  ///
+  List<GlobalVendorModel>? myOrganizations;
+  List<GlobalVendorModel>? myParties;
+
+  ///my parties and organizations pagination objects
+  GlobalPaginationModel? myOrganizationPaginationModel;
+  GlobalPaginationModel? myMyPartiesPaginationModel;
+  Links? myOrganizationPaginationLinks;
+  Links? myPartiesPaginationLinks;
+
   @override
   void onInit() {
     // tabController = TabController(length: 3, vsync: this);
     tabController = isParty.isTrue
         ? TabController(length: 5, vsync: this)
         : TabController(length: 4, vsync: this);
+    if (isParty.isTrue) {
+      getMyPartiesListingRequest();
+    } else {
+      getMyOrganizationsListingRequest();
+    }
     addNewEmailField();
     addNewPhoneField();
     super.onInit();
@@ -153,49 +178,72 @@ class PartyController extends GetxController
   ///save party details to locale model
   ///
   addUpPartyDetailsToLocal(dynamic value, PartyDetailEnums partyDetailEnum) {
-    localAddParty.value.partyDetails ??= PartyDetailModel();
     log("value => $value");
     log("enum => $partyDetailEnum");
     switch (partyDetailEnum) {
       case PartyDetailEnums.name:
-        localAddParty.value.partyDetails?.partyName = value;
+        localAddParty.value.partyDetails.partyName = value;
         update();
         break;
       case PartyDetailEnums.partyLevel:
-        localAddParty.value.partyDetails?.partyLevel = value;
+        localAddParty.value.partyDetails.partyLevel = value;
         update();
         break;
       case PartyDetailEnums.affiliation:
-        localAddParty.value.partyDetails?.affiliation = value;
+        localAddParty.value.partyDetails.affiliation = value;
         update();
         break;
       case PartyDetailEnums.stateName:
-        localAddParty.value.partyDetails?.county = null;
-        localAddParty.value.partyDetails?.state = value;
+        localAddParty.value.partyDetails.county = null;
+        localAddParty.value.partyDetails.state = value;
         update();
         break;
       case PartyDetailEnums.county:
-        localAddParty.value.partyDetails?.county = value;
+        localAddParty.value.partyDetails.county = value;
         update();
         break;
       case PartyDetailEnums.about:
-        localAddParty.value.partyDetails?.about = value;
+        localAddParty.value.partyDetails.about = value;
         update();
         break;
       case PartyDetailEnums.partyPosition:
-        localAddParty.value.partyDetails?.partyPosition = value;
+        localAddParty.value.partyDetails.partyPosition = value;
         update();
         break;
       case PartyDetailEnums.ideology:
-        localAddParty.value.partyDetails?.ideology = value;
+        localAddParty.value.partyDetails.ideology = value;
         update();
         break;
       case PartyDetailEnums.spectrum:
-        localAddParty.value.partyDetails?.spectrum = value;
+        localAddParty.value.partyDetails.spectrum = value;
         update();
         break;
       case PartyDetailEnums.missionStatement:
-        localAddParty.value.partyDetails?.missionStatement = value;
+        localAddParty.value.partyDetails.missionStatement = value;
+        update();
+        break;
+      case PartyDetailEnums.geographicalLevel:
+        localAddParty.value.partyDetails.partyLevel = value;
+        update();
+        break;
+      case PartyDetailEnums.partisanship:
+        localAddParty.value.partyDetails.partisanship = value;
+        update();
+        break;
+      case PartyDetailEnums.partyAffiliation:
+        localAddParty.value.partyDetails.partyAffiliation = value;
+        update();
+        break;
+      case PartyDetailEnums.organizationIdeology:
+        localAddParty.value.partyDetails.organizationIdeology = value;
+        update();
+        break;
+      case PartyDetailEnums.typeOfOrganization:
+        localAddParty.value.partyDetails.organizationType = value;
+        update();
+        break;
+      case PartyDetailEnums.address:
+        localAddParty.value.partyDetails.address = value;
         update();
         break;
       default:
@@ -210,7 +258,6 @@ class PartyController extends GetxController
   ///
   addUpPartyContactInfoToLocal(
       dynamic value, PartyContactInfoEnums partyContactInfoEnum) {
-    localAddParty.value.partyDetails ??= PartyDetailModel();
     log("value => $value");
     log("enum => $partyContactInfoEnum");
     switch (partyContactInfoEnum) {
@@ -295,6 +342,7 @@ class PartyController extends GetxController
         localAddParty.value.is18YearsOld = false;
         localAddParty.value.isAmericanCitizen = false;
         Util.dismiss();
+        getMyPartiesListingRequest();
         updateStep(currentStep.value + 1);
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -310,6 +358,87 @@ class PartyController extends GetxController
     } catch (e) {
       Util.dismiss();
       return null;
+    }
+  }
+
+  ///get parties listing added by me
+  ///
+  getMyPartiesListingRequest() async {
+    GeneralResponseModel? generalResponseModel =
+        await PartyRepository().getMyPartiesRepo();
+    if (generalResponseModel?.status?.success == true) {
+      myParties = List<GlobalVendorModel>.from(generalResponseModel?.data
+          .map((e) => GlobalVendorModel.fromJson(e))).toList();
+      myPartiesPaginationLinks = generalResponseModel?.links;
+      myMyPartiesPaginationModel = generalResponseModel?.globalPaginationModel;
+      update();
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+  }
+
+/*
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+  //---------------------------ORGANIZATION REPO/API FUNCTIONS--------------------------\\
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///create organization request
+  ///
+  Future<GeneralResponseModel?> createOrganizationRequest(
+      AddPartyModel addPartyModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await OrganizationRepository().createOrganizationRepo(addPartyModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        localAddParty.value.partyDetails = PartyDetailModel();
+        localAddParty.value.partyContactInfo = PartyContactInfoModel();
+        localAddParty.value.is18YearsOld = false;
+        localAddParty.value.isAmericanCitizen = false;
+        Util.dismiss();
+        updateStep(currentStep.value + 1);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          (generalResponseModel?.error?.isEmpty ?? true) &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///get organizations listing added by me
+  ///
+  getMyOrganizationsListingRequest() async {
+    GeneralResponseModel? generalResponseModel =
+        await OrganizationRepository().getMyOrganizationsRepo();
+    if (generalResponseModel?.status?.success == true) {
+      myOrganizations = List<GlobalVendorModel>.from(generalResponseModel?.data
+          .map((e) => GlobalVendorModel.fromJson(e))).toList();
+      myOrganizationPaginationLinks = generalResponseModel?.links;
+      myOrganizationPaginationModel =
+          generalResponseModel?.globalPaginationModel;
+      update();
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.showToast(AppTexts.errorTryAGainLater);
     }
   }
 }

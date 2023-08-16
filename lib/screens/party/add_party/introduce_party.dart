@@ -7,6 +7,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_party/party_detail_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
@@ -15,6 +16,7 @@ import 'package:select_elect/utils/util.dart';
 
 class IntroduceParty extends StatelessWidget {
   final bool? isParty;
+
   const IntroduceParty({super.key, this.isParty});
 
   @override
@@ -57,6 +59,8 @@ class IntroduceParty extends StatelessWidget {
                     onTap: () {
                       partyController.localAddParty.value.is18YearsOld =
                           !partyController.localAddParty.value.is18YearsOld!;
+                      partyController.localAddParty.value.partyDetails =
+                          PartyDetailModel();
                       partyController.update();
                     },
                     svg: AppAssets.check,

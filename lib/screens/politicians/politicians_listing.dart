@@ -39,13 +39,12 @@ class PoliticiansListing extends StatelessWidget {
 
                       ///no politician
                       ///found widget
-                      const Expanded(
-                          child: Align(
-                              alignment: Alignment.center,
-                              child: NoPoliticianExist(
-                                title: AppTexts.noPoliticianFound,
-                                subTitle: AppTexts.addPolitician,
-                              )))
+                      const Align(
+                          alignment: Alignment.center,
+                          child: NoPoliticianExist(
+                            title: AppTexts.noPoliticianFound,
+                            subTitle: AppTexts.addPolitician,
+                          ))
                       : ListView.builder(
                           itemCount:
                               politicianController.globalPoliticians?.length ??
@@ -58,7 +57,11 @@ class PoliticiansListing extends StatelessWidget {
                                 Get.toNamed(routeHomePoliticianProfile,
                                     arguments: true);
                               },
-                              imagePath: '',
+                              imagePath: politicianController
+                                      .globalPoliticians?[index]
+                                      .page
+                                      ?.profileImage ??
+                                  "",
                               title:
                                   "${politicianController.globalPoliticians![index].firstName} ${politicianController.globalPoliticians![index].lastName}",
                               isImage: true,
@@ -67,7 +70,8 @@ class PoliticiansListing extends StatelessWidget {
                                           .firstName ??
                                       "",
                                   politicianController
-                                      .globalPoliticians![index].lastName!),
+                                          .globalPoliticians![index].lastName ??
+                                      ""),
                               subTitle: politicianController
                                   .globalPoliticians?[index].page?.address,
                               isPending: politicianController

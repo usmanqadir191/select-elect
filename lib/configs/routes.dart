@@ -37,6 +37,7 @@ import 'package:select_elect/screens/issues/view_issue/issue_stats.dart';
 import 'package:select_elect/screens/issues/view_issue/view_issue_screen.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/organization/organization_detail.dart';
+import 'package:select_elect/screens/organization/organization_screen.dart';
 import 'package:select_elect/screens/party/add_party/add_contact_info.dart';
 import 'package:select_elect/screens/party/add_party/add_manifesto.dart';
 import 'package:select_elect/screens/party/add_party/add_new_party.dart';
@@ -141,6 +142,7 @@ const routeVendorContactInfo = '/routeVendorContactInfo';
 const routeIssuesScreen = '/routeIssuesScreen';
 const routeViewIssue = '/routeViewIssue';
 const routeViewIssueStats = '/routeViewIssueStats';
+const routeOrganizations = '/routeOrganizations';
 
 class Routes {
   static final routes = [
@@ -214,6 +216,7 @@ class Routes {
           Get.lazyPut<CommentsController>(() => CommentsController());
           Get.lazyPut<UserController>(() => UserController());
           Get.lazyPut<HomeController>(() => HomeController());
+          Get.lazyPut<NotificationController>(() => NotificationController());
           // Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
         })),
     GetPage(
@@ -310,9 +313,6 @@ class Routes {
     GetPage(
       name: routeAddPolitician,
       page: () => const TKDismiss(AddPolitician()),
-      binding: BindingsBuilder(() {
-        Get.lazyPut<PoliticianController>(() => PoliticianController());
-      }),
     ),
     GetPage(
       name: routeAddPoliticianRequestSubmitted,
@@ -374,7 +374,17 @@ class Routes {
               isParty: Get.arguments as bool,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<PartyController>(() => PartyController());
+          Get.lazyPut<PartyController>(
+              () => PartyController(isParty: RxBool(Get.arguments as bool)));
+        })),
+    GetPage(
+        name: routeOrganizations,
+        page: () => TKDismiss(OrganizationsScreen(
+              isParty: Get.arguments as bool,
+            )),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<PartyController>(
+              () => PartyController(isParty: RxBool(Get.arguments as bool)));
         })),
     GetPage(
       name: routeIntroParty,

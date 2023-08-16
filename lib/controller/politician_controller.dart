@@ -129,9 +129,21 @@ class PoliticianController extends GetxController
   Future<void> openCalender(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: DateTime.now(),
-        firstDate: DateTime.now(),
-        lastDate: DateTime(2200),
+        initialDate: DateTime(
+            DateTime.now().year - 18,
+            DateTime.now().month,
+            DateTime.now().day,
+            DateTime.now().minute,
+            DateTime.now().second,
+            DateTime.now().millisecond),
+        firstDate: DateTime(1930),
+        lastDate: DateTime(
+            DateTime.now().year - 18,
+            DateTime.now().month,
+            DateTime.now().day,
+            DateTime.now().minute,
+            DateTime.now().second,
+            DateTime.now().millisecond),
         builder: (context, Widget? child) => Theme(
               data: calenderThemeData,
               child: child!,

@@ -1,16 +1,12 @@
 // ignore_for_file: use_build_context_synchronously
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
-import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -74,10 +70,21 @@ String? simpleValidator(String? value, String? validationMsg) {
 
 ///function to split full name
 ///into first and last name
-List<String>? splitFullNameToFirstAndLastName(String fullName) {
+dynamic splitFullNameToFirstAndLastName(String fullName,
+    {bool? isSplitOnly = false}) {
   var names = fullName.split(" ");
   if (names.length <= 2) {
-    return names;
+    if (isSplitOnly!) {
+      return names;
+    } else {
+      if (names.isEmpty) {
+        return "";
+      } else if (names.length == 1) {
+        return getFirstLetterOfNames(names[0], " ");
+      } else {
+        return getFirstLetterOfNames(names[0], names[1]);
+      }
+    }
   } else if (names.length > 2) {
     List<String> listOfNames = [];
     listOfNames.add(names[0]);
@@ -88,16 +95,19 @@ List<String>? splitFullNameToFirstAndLastName(String fullName) {
         listOfNames[1] = "${listOfNames[1]} ${names[i]}";
       }
     }
-
-    return listOfNames;
+    if (isSplitOnly!) {
+      return listOfNames;
+    } else {
+      return getFirstLetterOfNames(listOfNames[0], listOfNames[1]);
+    }
   }
   return null;
 }
 
 String? getFirstLetterOfNames(String firstName, String lastName) {
   String shortName = "";
-  shortName = firstName[0];
-  shortName = shortName + lastName[0];
+  shortName = firstName[0].toUpperCase();
+  shortName = shortName + lastName[0].toUpperCase();
   return shortName;
 }
 
@@ -106,7 +116,8 @@ String? getFirstLetterOfNames(String firstName, String lastName) {
 Future<Uri?> generateDynamicLink(String email) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
-      link: Uri.parse("https://selectelectstagging.page.link/resetPassword?email=$email"),
+      link: Uri.parse(
+          "https://selectelectstagging.page.link/resetPassword?email=$email"),
       uriPrefix: "https://selectelectstagging.page.link",
       androidParameters:
           const AndroidParameters(packageName: "com.selectnelect.greelogix"),
@@ -152,7 +163,8 @@ String? handleLinkData(PendingDynamicLinkData? data) {
 ///get dynamic link
 ///
 Future<String?> getDynamicLink() async {
-  PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
+  PendingDynamicLinkData? data =
+      await FirebaseDynamicLinks.instance.getInitialLink();
   if (data != null) {
     final queryParams = data.link.queryParameters;
     if (queryParams.isNotEmpty) {
@@ -198,28 +210,7 @@ void pickFile() async {
   if (result == null) return;
 }
 
-final calenderThemeData = ThemeData().copyWith(
-  textTheme: const TextTheme(
-    bodyMedium: TextStyle(
-      color: AppColors.primary,
-      fontFamily: kRoboto,
-    ),
-  ),
-  scaffoldBackgroundColor: AppColors.white,
-  appBarTheme: ThemeData().appBarTheme.copyWith(
-        backgroundColor: AppColors.primary,
-        iconTheme: ThemeData().appBarTheme.iconTheme?.copyWith(color: AppColors.primary),
-        toolbarHeight: Platform.isIOS ? 70.h : 55.h,
-        toolbarTextStyle: const TextStyle(
-          color: AppColors.primary,
-          fontFamily: kRoboto,
-        ),
-      ),
-  colorScheme: const ColorScheme.light(
-    onPrimary: AppColors.white,
-    primary: AppColors.primary,
-  ),
-);
+final calenderThemeData = ThemeData().copyWith();
 
 const List<Tab> tabs = [
   Tab(

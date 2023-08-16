@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -44,7 +45,7 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            Get.toNamed(routeParties, arguments: false);
+                            Get.toNamed(routeOrganizations, arguments: false);
                           },
                           svg: AppAssets.organizationSvg,
                           heading: AppTexts.organizations)),
@@ -106,8 +107,10 @@ class ProfileScreen extends StatelessWidget {
                           ? ProfileIconText(
                               onTap: () async {
                                 Util.showLoading(AppTexts.pleaseWait);
-                                await Get.find<AuthApiController>().updateIsGuest(false);
-                                await Get.find<AuthApiController>().logoutLocally();
+                                await Get.find<AuthApiController>()
+                                    .updateIsGuest(false);
+                                await Get.find<AuthApiController>()
+                                    .logoutLocally();
                                 Get.offAllNamed(routeSplash);
                               },
                               svg: AppAssets.logoutSvg,
