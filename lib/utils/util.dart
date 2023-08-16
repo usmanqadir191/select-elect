@@ -21,6 +21,7 @@ import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
 import 'package:select_elect/screens/components/divider/common_divider.dart';
@@ -1565,39 +1566,107 @@ class Util {
                   height: 12.h,
                 ),
                 SizedBox(
-                  height: 60.h * 2,
+                  height: 68.h * 2,
                   width: Get.width,
                   child: ListView.builder(
                     physics: const ScrollPhysics(),
                     itemBuilder: (context, index) {
                       return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          ListTile(
-                            contentPadding: EdgeInsets.symmetric(vertical: 8.h),
-                            dense: true,
-                            onTap: () {
-                              ///TODO of account selection for post
-                            },
-                            leading: UserAvatar(
-                              radius: 20.w,
-                            ),
-                            title: Text(
-                              "Cory Skinner",
-                              style: AppTextStyle.bodyNormalRegular
-                                  .copyWith(fontSize: 16.sp),
-                            ),
-                            trailing: CommonCheckboxButton(
-                              onTap: null,
-                              svg: AppAssets.check,
-                              showBorder: false,
-                              fillColor:
-                                  index == 0 ? AppColors.primary : Colors.transparent,
-                              boxShape: BoxShape.circle,
-                              splashRadius: 20,
-                              height: 24.h,
-                              width: 24.w,
+                          // ListTile(
+                          //   contentPadding: EdgeInsets.symmetric(vertical: 8.h),
+                          //   dense: true,
+                          //   onTap: () {
+                          //     ///TODO of account selection for post
+                          //   },
+                          //   leading: CommonCacheNetworkLetter(
+                          //     imgUrl:
+                          //         "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGh1bWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+                          //     height: 40.w,
+                          //     width: 40.w,
+                          //     showPendingWidget: true,
+                          //     isPending: index == 1 ? true : false,
+                          //     secImage: index == 1 ? AppAssets.commentSvg : null,
+                          //   ),
+                          //   title: Column(
+                          //     crossAxisAlignment: CrossAxisAlignment.start,
+                          //     children: [
+                          //       Text(
+                          //         "Cory Skinner",
+                          //         style: AppTextStyle.bodyNormalRegular
+                          //             .copyWith(fontSize: 16.sp),
+                          //       ),
+                          //       Text(
+                          //         "Address",
+                          //         style: AppTextStyle.bodySmallRegular
+                          //             .copyWith(color: AppColors.generalSecondary),
+                          //       ),
+                          //     ],
+                          //   ),
+                          //   trailing: CommonCheckboxButton(
+                          //     onTap: null,
+                          //     svg: AppAssets.check,
+                          //     showBorder: false,
+                          //     fillColor:
+                          //         index == 0 ? AppColors.primary : Colors.transparent,
+                          //     boxShape: BoxShape.circle,
+                          //     splashRadius: 20,
+                          //     height: 24.h,
+                          //     width: 24.w,
+                          //   ),
+                          // ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(vertical: 12.h),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    CommonCacheNetworkLetter(
+                                      imgUrl:
+                                          "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGh1bWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+                                      height: 40.w,
+                                      width: 40.w,
+                                      showPendingWidget: true,
+                                      isPending: index == 1 ? true : false,
+                                      secImage: index == 1 ? AppAssets.commentSvg : null,
+                                    ),
+                                    WidgetSpacer(
+                                      width: 16.w,
+                                    ),
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "Cory Skinner",
+                                          style: AppTextStyle.bodyNormalRegular
+                                              .copyWith(fontSize: 16.sp),
+                                        ),
+                                        Text(
+                                          "Address",
+                                          style: AppTextStyle.bodySmallRegular.copyWith(
+                                              color: AppColors.generalSecondary),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                CommonCheckboxButton(
+                                  onTap: null,
+                                  svg: AppAssets.check,
+                                  showBorder: false,
+                                  fillColor:
+                                      index == 0 ? AppColors.primary : Colors.transparent,
+                                  boxShape: BoxShape.circle,
+                                  splashRadius: 20,
+                                  height: 24.h,
+                                  width: 24.w,
+                                )
+                              ],
                             ),
                           ),
+
                           CommonDivider(),
                         ],
                       );
