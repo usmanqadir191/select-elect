@@ -28,16 +28,19 @@ class ApiHelper {
   String resetPassword = "auth/password_reset";
   String createPolitician = "politicians";
   String getPoliticiansListing = "politicians/";
+  String getPoliticianDetail = "politicians/";
   String getCounties = "counties/";
   String getStates = "states";
   String partyDetailsRelated = "parties/related";
   String createParty = "parties";
   String getMyParties = "parties";
+  String getPartyDetail = "parties/";
   String appConfig = "app-config";
   String createVendor = "vendors";
   String myVendorsListing = "vendors/";
   String createOrganization = "organizations";
   String getOrganizations = "organizations";
+  String getOrganizationDetail = "organizations/";
 
   ///function to get request URI
   ///
@@ -54,16 +57,19 @@ class ApiHelper {
       resetPassword: Uri.parse("$testingUrl/$resetPassword"),
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
       getPoliticiansListing: Uri.parse("$testingUrl/$getPoliticiansListing"),
+      getPoliticianDetail: Uri.parse("$testingUrl/$getPoliticianDetail"),
       isPhoneSignedUp: Uri.parse("$testingUrl/$isPhoneSignedUp"),
       getCounties: Uri.parse("$testingUrl/$getCounties"),
       partyDetailsRelated: Uri.parse("$testingUrl/$partyDetailsRelated"),
       createParty: Uri.parse("$testingUrl/$createParty"),
       getMyParties: Uri.parse("$testingUrl/$getMyParties"),
+      getPartyDetail: Uri.parse("$testingUrl/$getPartyDetail"),
       appConfig: Uri.parse("$testingUrl/$appConfig"),
       createVendor: Uri.parse("$testingUrl/$createVendor"),
       myVendorsListing: Uri.parse("$testingUrl/$myVendorsListing"),
       createOrganization: Uri.parse("$testingUrl/$createOrganization"),
       getOrganizations: Uri.parse("$testingUrl/$getOrganizations"),
+      getOrganizationDetail: Uri.parse("$testingUrl/$getOrganizationDetail"),
     };
   }
 

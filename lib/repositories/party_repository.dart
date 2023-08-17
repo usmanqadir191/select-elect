@@ -54,4 +54,15 @@ class PartyRepository extends ApiHelper {
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
+
+  ///get party detail api function
+  ///
+  Future<GeneralResponseModel?> getPartyDetailRepo(int id) async {
+    dynamic resultData = await super.get(
+        "get party detail",
+        Uri.parse("${super.getApiUrls()[getPartyDetail]!}$id"),
+        super.getAuthHeader());
+    log(resultData.toString());
+    return GeneralResponseModel.fromJson(resultData);
+  }
 }

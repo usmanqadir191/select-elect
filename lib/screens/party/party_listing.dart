@@ -49,10 +49,13 @@ class PartyListing extends StatelessWidget {
                                   "",
                               title: partyController.myParties?[index].name,
                               onPressed: () {
+                                partyController.partyDetail = null;
+                                partyController.update();
+                                partyController.getPartyDetailRequest(
+                                    partyController.myParties![index].id!);
                                 Get.toNamed(routeViewPartyScreen,
                                     arguments: true);
-                                Get.find<PartyController>()
-                                    .updateIsParty(false);
+                                Get.find<PartyController>().updateIsParty(true);
                               },
                               subTitle: partyController
                                   .myParties?[index].page?.address,

@@ -53,6 +53,10 @@ class PoliticiansListing extends StatelessWidget {
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
                               onPressed: () {
+                                politicianController.getPoliticianDetailRequest(
+                                    politicianController
+                                        .globalPoliticians![index].id!);
+
                                 ///TODO of go to politician profile's private view
                                 Get.toNamed(routeHomePoliticianProfile,
                                     arguments: true);

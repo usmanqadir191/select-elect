@@ -1,18 +1,16 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/divider/common_divider.dart';
@@ -41,7 +39,9 @@ class HomeBallotResult extends StatelessWidget {
               Get.back();
             }
           },
-          title: homeController.showCompare.isFalse ? 'Arizona, 2020' : AppTexts.compare,
+          title: homeController.showCompare.isFalse
+              ? 'Arizona, 2020'
+              : AppTexts.compare,
           centerTitle: false,
         ),
         floatingActionButton: homeController.showCompare.isFalse
@@ -69,7 +69,8 @@ class HomeBallotResult extends StatelessWidget {
                   borderRadius: 100.r,
                   textColor: AppColors.white,
                   iconPath: AppAssets.compare,
-                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
                   iconColor: AppColors.white,
                 ),
               )
@@ -77,7 +78,8 @@ class HomeBallotResult extends StatelessWidget {
         body: Column(
           children: [
             Container(
-              decoration: BoxDecoration(color: AppColors.background, boxShadow: [
+              decoration:
+                  BoxDecoration(color: AppColors.background, boxShadow: [
                 BoxShadow(
                   color: AppColors.primary700.withOpacity(0.04),
                   blurRadius: 4,
@@ -115,23 +117,27 @@ class HomeBallotResult extends StatelessWidget {
                           if (index != 0) const CommonDivider(),
                           GestureDetector(
                             onTap: () {
-                              homeController.updateBallotResultSelectedIndex(index);
-
-                              if (index == homeController.ballotResultSelectIndex.value &&
+                              homeController
+                                  .updateBallotResultSelectedIndex(index);
+                              if (index ==
+                                      homeController
+                                          .ballotResultSelectIndex.value &&
                                   resultList[index].isOpen == false) {
                                 homeController.updateIsOpen(true, index);
                               } else if (index ==
-                                      homeController.ballotResultSelectIndex.value &&
+                                      homeController
+                                          .ballotResultSelectIndex.value &&
                                   resultList[index].isOpen == true) {
                                 homeController.updateIsOpen(false, index);
                               }
                             },
                             child: Container(
                               color: AppColors.generalBG,
-                              padding:
-                                  EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 16.w, vertical: 16.h),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Expanded(
                                     child: Text(
@@ -142,11 +148,14 @@ class HomeBallotResult extends StatelessWidget {
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
-                                  SvgPicture.asset(resultList[index].isOpen == true &&
-                                          homeController.ballotResultSelectIndex.value ==
-                                              index
-                                      ? AppAssets.angleUp
-                                      : AppAssets.angleDown)
+                                  SvgPicture.asset(
+                                      resultList[index].isOpen == true &&
+                                              homeController
+                                                      .ballotResultSelectIndex
+                                                      .value ==
+                                                  index
+                                          ? AppAssets.angleUp
+                                          : AppAssets.angleDown)
                                 ],
                               ),
                             ),
@@ -158,74 +167,101 @@ class HomeBallotResult extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Expanded(
-                                  child: Container(
-                                    child: ListView.builder(
-                                      itemCount: resultList[index].image.length > 1
-                                          ? 1
-                                          : resultList[index].image.length,
-                                      shrinkWrap: true,
-                                      padding: EdgeInsets.zero,
-                                      physics: const NeverScrollableScrollPhysics(),
-                                      itemBuilder: (context, cindex) {
-                                        return Stack(
-                                          children: [
-                                            GestureDetector(
-                                              onTap: () {
-                                                if (homeController.showCompare.isFalse) {
-                                                  Get.toNamed(routeHomePoliticianProfile,
-                                                      arguments: false);
+                                  child: ListView.builder(
+                                    itemCount:
+                                        resultList[index].image.length > 1
+                                            ? 1
+                                            : resultList[index].image.length,
+                                    shrinkWrap: true,
+                                    padding: EdgeInsets.zero,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    itemBuilder: (context, cindex) {
+                                      return Stack(
+                                        children: [
+                                          GestureDetector(
+                                            onTap: () {
+                                              if (homeController
+                                                  .showCompare.isFalse) {
+                                                Get.put(PoliticianController(
+                                                    isPrivateView: false.obs));
+                                                Get.find<PoliticianController>()
+                                                    .getPoliticianDetailRequest(
+                                                        0);
+                                                Get.put(PoliticianController(
+                                                    isPrivateView: false.obs));
+                                                Get.find<PoliticianController>()
+                                                    .getPoliticianDetailRequest(
+                                                        0);
+                                                Get.toNamed(
+                                                    routeHomePoliticianProfile,
+                                                    arguments: false);
+                                              } else {
+                                                homeController
+                                                    .updateBallotCompareIndexOne(
+                                                        cindex);
+
+                                                if (homeController
+                                                        .compareList.length <
+                                                    2) {
+                                                  homeController.compareList
+                                                      .insert(
+                                                          0,
+                                                          resultList[index]
+                                                              .heading);
                                                 } else {
-                                                  homeController
-                                                      .updateBallotCompareIndexOne(
-                                                          cindex);
-
-                                                  if (homeController.compareList.length <
-                                                      2) {
-                                                    homeController.compareList.insert(
-                                                        0, resultList[index].heading);
-                                                  } else {
-                                                    homeController.compareList
-                                                        .removeAt(0);
-                                                    homeController.compareList.insert(
-                                                        0, resultList[index].heading);
-                                                  }
+                                                  homeController.compareList
+                                                      .removeAt(0);
+                                                  homeController.compareList
+                                                      .insert(
+                                                          0,
+                                                          resultList[index]
+                                                              .heading);
                                                 }
-                                              },
-                                              child: CommonCandidateImage(
-                                                  image: resultList[index].image[0]),
-                                            ),
-                                            if (homeController.showCompare.isTrue)
-                                              Positioned(
-                                                  right: 30.w,
-                                                  top: 23.h,
-                                                  child: GestureDetector(
-                                                    onTap: () {
-                                                      homeController
-                                                          .updateBallotCompareIndexOne(
-                                                              cindex);
+                                              }
+                                            },
+                                            child: CommonCandidateImage(
+                                                image:
+                                                    resultList[index].image[0]),
+                                          ),
+                                          if (homeController.showCompare.isTrue)
+                                            Positioned(
+                                                right: 30.w,
+                                                top: 23.h,
+                                                child: GestureDetector(
+                                                  onTap: () {
+                                                    homeController
+                                                        .updateBallotCompareIndexOne(
+                                                            cindex);
 
-                                                      if (homeController
-                                                              .compareList.length <
-                                                          2) {
-                                                        homeController.compareList.insert(
-                                                            0, resultList[index].heading);
-                                                      } else {
-                                                        homeController.compareList
-                                                            .removeAt(0);
-                                                        homeController.compareList.insert(
-                                                            0, resultList[index].heading);
-                                                      }
-                                                    },
-                                                    child: SvgPicture.asset(cindex ==
-                                                            homeController
-                                                                .ballotResultCompareIndexOne
-                                                        ? AppAssets.checkedRadio
-                                                        : AppAssets.unchecked),
-                                                  )),
-                                          ],
-                                        );
-                                      },
-                                    ),
+                                                    if (homeController
+                                                            .compareList
+                                                            .length <
+                                                        2) {
+                                                      homeController.compareList
+                                                          .insert(
+                                                              0,
+                                                              resultList[index]
+                                                                  .heading);
+                                                    } else {
+                                                      homeController.compareList
+                                                          .removeAt(0);
+                                                      homeController.compareList
+                                                          .insert(
+                                                              0,
+                                                              resultList[index]
+                                                                  .heading);
+                                                    }
+                                                  },
+                                                  child: SvgPicture.asset(cindex ==
+                                                          homeController
+                                                              .ballotResultCompareIndexOne
+                                                      ? AppAssets.checkedRadio
+                                                      : AppAssets.unchecked),
+                                                )),
+                                        ],
+                                      );
+                                    },
                                   ),
                                 ),
                                 const WidgetSpacer(
@@ -237,43 +273,63 @@ class HomeBallotResult extends StatelessWidget {
                                     decoration: const BoxDecoration(
                                         border: Border(
                                             left: BorderSide(
-                                                color: AppColors.generalTertiary,
+                                                color:
+                                                    AppColors.generalTertiary,
                                                 width: 1))),
                                     child: ListView.builder(
                                       itemCount: resultList[index].image.length,
                                       shrinkWrap: true,
                                       padding: EdgeInsets.zero,
-                                      physics: const NeverScrollableScrollPhysics(),
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
                                       itemBuilder: (context, dindex) {
                                         return Stack(
                                           children: [
                                             GestureDetector(
                                               onTap: () {
-                                                if (homeController.showCompare.isFalse) {
-                                                  Get.toNamed(routeHomePoliticianProfile,
+                                                if (homeController
+                                                    .showCompare.isFalse) {
+                                                  Get.put(PoliticianController(
+                                                      isPrivateView:
+                                                          false.obs));
+                                                  Get.find<
+                                                          PoliticianController>()
+                                                      .getPoliticianDetailRequest(
+                                                          0);
+                                                  Get.toNamed(
+                                                      routeHomePoliticianProfile,
                                                       arguments: false);
                                                 } else {
                                                   homeController
                                                       .updateBallotCompareIndexTwo(
                                                           dindex);
-                                                  if (homeController.compareList.length <
+                                                  if (homeController
+                                                          .compareList.length <
                                                       2) {
-                                                    homeController.compareList.insert(
-                                                        1, resultList[index].heading);
+                                                    homeController.compareList
+                                                        .insert(
+                                                            1,
+                                                            resultList[index]
+                                                                .heading);
                                                   } else {
                                                     homeController.compareList
                                                         .removeAt(1);
-                                                    homeController.compareList.insert(
-                                                        1, resultList[index].heading);
+                                                    homeController.compareList
+                                                        .insert(
+                                                            1,
+                                                            resultList[index]
+                                                                .heading);
                                                   }
                                                 }
                                               },
                                               child: CommonCandidateImage(
-                                                image: resultList[index].image[dindex],
+                                                image: resultList[index]
+                                                    .image[dindex],
                                                 index: dindex,
                                               ),
                                             ),
-                                            if (homeController.showCompare.isTrue)
+                                            if (homeController
+                                                .showCompare.isTrue)
                                               Positioned(
                                                   right: 30.w,
                                                   top: 23.h,
@@ -283,22 +339,37 @@ class HomeBallotResult extends StatelessWidget {
                                                           .updateBallotCompareIndexTwo(
                                                               dindex);
                                                       if (homeController
-                                                              .compareList.length <
+                                                              .compareList
+                                                              .length <
                                                           2) {
-                                                        homeController.compareList.insert(
-                                                            1, resultList[index].heading);
+                                                        homeController
+                                                            .compareList
+                                                            .insert(
+                                                                1,
+                                                                resultList[
+                                                                        index]
+                                                                    .heading);
                                                       } else {
-                                                        homeController.compareList
+                                                        homeController
+                                                            .compareList
                                                             .removeAt(1);
-                                                        homeController.compareList.insert(
-                                                            1, resultList[index].heading);
+                                                        homeController
+                                                            .compareList
+                                                            .insert(
+                                                                1,
+                                                                resultList[
+                                                                        index]
+                                                                    .heading);
                                                       }
                                                     },
-                                                    child: SvgPicture.asset(dindex ==
-                                                            homeController
-                                                                .ballotResultCompareIndexTwo
-                                                        ? AppAssets.checkedRadio
-                                                        : AppAssets.unchecked),
+                                                    child: SvgPicture.asset(
+                                                        dindex ==
+                                                                homeController
+                                                                    .ballotResultCompareIndexTwo
+                                                            ? AppAssets
+                                                                .checkedRadio
+                                                            : AppAssets
+                                                                .unchecked),
                                                   ))
                                           ],
                                         );
@@ -327,7 +398,8 @@ class HomeBallotResult extends StatelessWidget {
                 child: Column(
                   children: [
                     Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
+                      padding:
+                          EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
@@ -357,7 +429,9 @@ class HomeBallotResult extends StatelessWidget {
                             : homeController.compareList.length == 2
                                 ? AppTexts.compare
                                 : "",
-                        isActive: homeController.compareList.length == 2 ? true : false,
+                        isActive: homeController.compareList.length == 2
+                            ? true
+                            : false,
                         onTap: () {
                           Get.toNamed(routeHomeBallotCompareResult);
                         },

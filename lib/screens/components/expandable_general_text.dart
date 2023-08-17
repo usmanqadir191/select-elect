@@ -43,7 +43,8 @@ class GeneralExpandableText extends StatelessWidget {
                     text: text,
                     style: mainTextStyle ??
                         AppTextStyle.bodySmallRegular.copyWith(
-                            color: expandableTextColor ?? AppColors.generalPrimary,
+                            color:
+                                expandableTextColor ?? AppColors.generalPrimary,
                             fontSize: 14.sp,
                             height: lineHeight),
                     children: [
@@ -60,19 +61,19 @@ class GeneralExpandableText extends StatelessWidget {
               ),
             ),
           )
-        : Align(
-            alignment: Alignment.topRight,
-            child: RichText(
-              textAlign: TextAlign.start,
-              text: TextSpan(
-                  text:
-                      "${text!.substring(0, int.parse("${(text!.length * max).toInt()}"))}  ",
-                  style: mainTextStyle ??
-                      AppTextStyle.bodySmallRegular.copyWith(
-                          color: expandableTextColor ?? AppColors.generalPrimary,
-                          fontSize: 14.sp,
-                          height: lineHeight),
-                  children: [
+        : RichText(
+            textAlign: TextAlign.start,
+            text: TextSpan(
+                text:
+                    "${text!.substring(0, int.parse("${(text!.length * max).toInt()}"))}  ",
+                style: mainTextStyle ??
+                    AppTextStyle.bodySmallRegular.copyWith(
+                      color: expandableTextColor ?? AppColors.generalPrimary,
+                      fontSize: 14.sp,
+                      height: lineHeight,
+                    ),
+                children: [
+                  if ((text?.length ?? 0) > 150)
                     TextSpan(
                       recognizer: TapGestureRecognizer()..onTap = onTap,
                       text: expandTextName ?? "See more",
@@ -81,8 +82,7 @@ class GeneralExpandableText extends StatelessWidget {
                               color: actionTextColor ?? AppColors.secondary500,
                               fontSize: 14.sp),
                     ),
-                  ]),
-            ),
+                ]),
           );
   }
 }

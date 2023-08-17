@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -20,12 +22,13 @@ import 'package:select_elect/screens/home_politician_profile/component/politicia
 import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
 import 'package:select_elect/screens/organization/organization_states.dart';
 import 'package:select_elect/screens/party/view_party/view_party_detail_tab.dart';
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
-import 'dart:math' as math;
 
 class ViewPartyScreen extends StatelessWidget {
   final bool? isPrivateView;
+
   const ViewPartyScreen({super.key, this.isPrivateView});
 
   @override
@@ -35,7 +38,9 @@ class ViewPartyScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: customAppBar(
           showBackButton: true,
-          title: "",
+          title: partyController.isProfileScroll.isTrue
+              ? partyController.partyDetail?.name ?? ""
+              : "",
           centerTitle: false,
           scrollUnderElevation: 0.0,
           actions: [
@@ -67,9 +72,11 @@ class ViewPartyScreen extends StatelessWidget {
                   : null,
               onSelected: (value) async {
                 if (value == 0) {
-                  await shareIndent("Joseph R.Biden", "text");
+                  await shareIndent(
+                      partyController.partyDetail?.name ?? "", "text");
                 } else if (value == 1) {
-                  FlutterClipboard.copy('Joseph R.Biden').then((value) {
+                  FlutterClipboard.copy(partyController.partyDetail?.name ?? "")
+                      .then((value) {
                     Util.showToast("Copied");
                   });
                 } else if (value == 2) {
@@ -84,162 +91,206 @@ class ViewPartyScreen extends StatelessWidget {
             ),
           ],
         ),
-        body: DefaultTabController(
-          length: 2,
-          child: NestedScrollView(
-            controller: partyController.scrollController,
-            floatHeaderSlivers: false,
-            headerSliverBuilder: (context, innerBoxIsScrolled) {
-              return [
-                SliverToBoxAdapter(
-                  child: Container(
-                    color: AppColors.primary100,
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(AppAssets.info),
-                        WidgetSpacer(
-                          width: 12.w,
+        body: partyController.partyDetail == null
+            ? const Center(
+                child: CircularProgressIndicator(
+                  color: AppColors.primary,
+                ),
+              )
+            : partyController.partyDetail?.name == null
+                ? const NoPoliticianExist(
+                    title: "No detail found", subTitle: "detail not found")
+                : DefaultTabController(
+                    length: 2,
+                    child: NestedScrollView(
+                      controller: partyController.scrollController,
+                      floatHeaderSlivers: false,
+                      headerSliverBuilder: (context, innerBoxIsScrolled) {
+                        return [
+                          if (partyController.partyDetail?.page?.status ==
+                              "non_verified")
+                            SliverToBoxAdapter(
+                              child: Container(
+                                color: AppColors.primary100,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16.w, vertical: 12.h),
+                                child: Row(
+                                  children: [
+                                    SvgPicture.asset(AppAssets.info),
+                                    WidgetSpacer(
+                                      width: 12.w,
+                                    ),
+                                    Text(
+                                      AppTexts.thisProfileUnderReview,
+                                      style: AppTextStyle.bodyNormalBold
+                                          .copyWith(color: AppColors.primary),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          const SliverToBoxAdapter(
+                            child: PoliticianProfileImage(
+                              coverImage: AppAssets.coverImage,
+                              profile: AppAssets.candidate,
+                            ),
+                          ),
+                          SliverToBoxAdapter(
+                            child: WidgetSpacer(
+                              height: 7.h,
+                            ),
+                          ),
+                          SliverToBoxAdapter(
+                            child: partyController.isParty.isTrue
+                                ? PoliticianStats(
+                                    partyName: "Democrat Party",
+                                    politicianName: partyController
+                                            .partyDetail?.page?.displayName ??
+                                        "",
+                                    position:
+                                        "${partyController.partyDetail?.level?.name}",
+                                    positionDate: "(Jan 20, 2021 – Present)",
+                                    followers:
+                                        "${partyController.partyDetail?.page?.followersCount}",
+                                    endorsements:
+                                        "${partyController.partyDetail?.page?.endorsementsCount}",
+                                    likes:
+                                        "${partyController.partyDetail?.page?.likesCount}",
+                                    showRunningNote: false,
+                                    isPosition: false,
+                                    isPolitician: false,
+                                    volunteers:
+                                        "${partyController.partyDetail?.page?.volunteersCount}",
+                                    isPrivateView: isPrivateView,
+                                    state: partyController
+                                        .partyDetail?.state?.state,
+                                    county: partyController
+                                        .partyDetail?.county?.countyName,
+                                    followerOnTap: () {
+                                      partyController.updateStatInfoTab(0);
+                                      Get.toNamed(routeViewPartyStat,
+                                          arguments: isPrivateView!);
+                                    },
+                                    endorseByOnTap: () {
+                                      partyController.updateStatInfoTab(2);
+                                      Get.toNamed(routeViewPartyStat,
+                                          arguments: isPrivateView!);
+                                    },
+                                    endorsementOnTap: () {
+                                      partyController.updateStatInfoTab(1);
+                                      Get.toNamed(routeViewPartyStat,
+                                          arguments: isPrivateView!);
+                                    },
+                                    likesOnTap: () {
+                                      partyController.updateStatInfoTab(3);
+                                      Get.toNamed(routeViewPartyStat,
+                                          arguments: isPrivateView!);
+                                    },
+                                    volunteerOnTap: () {
+                                      partyController.updateStatInfoTab(4);
+                                      Get.toNamed(routeViewPartyStat,
+                                          arguments: isPrivateView!);
+                                    },
+                                    followOnTap: () {
+                                      Util().createAccountToContinue();
+                                    },
+                                    endorseOnTap: () {
+                                      Get.toNamed(routeEndorse);
+                                    },
+                                    likeOnTap: () {},
+                                    becomeVolunteerOnTap: () {
+                                      Get.toNamed(routeBecomeVolunteer);
+                                    },
+                                    editProfileOnTap: () {
+                                      Get.toNamed(routeEditPartyProfile);
+                                    },
+                                  )
+                                : OrganizationStats(
+                                    politicianName:
+                                        partyController.partyDetail?.name ?? "",
+                                    position: partyController
+                                            .partyDetail?.level?.name ??
+                                        "",
+                                    followers:
+                                        "${partyController.partyDetail?.page?.followersCount}",
+                                    endorsements:
+                                        "${partyController.partyDetail?.page?.endorsementsCount}",
+                                    likes:
+                                        "${partyController.partyDetail?.page?.likesCount}",
+                                    volunteers:
+                                        "${partyController.partyDetail?.page?.volunteersCount}",
+                                    state: partyController
+                                        .partyDetail?.state?.state,
+                                    county: partyController
+                                        .partyDetail?.county?.countyName,
+                                    followOnTap: () {
+                                      Util().createAccountToContinue();
+                                    },
+                                    endorseOnTap: () {
+                                      Get.toNamed(routeEndorse);
+                                    },
+                                    likesOnTap: () {
+                                      partyController.updateIsParty(false);
+                                      partyController.updateStatInfoTab(2);
+                                      Get.toNamed(routeViewPartyStat,
+                                          arguments: isPrivateView!);
+                                    },
+                                    likeOnTap: () {},
+                                    followerOnTap: () {
+                                      partyController.updateStatInfoTab(0);
+                                      Get.toNamed(routeViewPartyStat,
+                                          arguments: isPrivateView!);
+                                    },
+                                    endorsedOnTap: () {
+                                      partyController.updateStatInfoTab(1);
+                                      Get.toNamed(routeViewPartyStat,
+                                          arguments: isPrivateView!);
+                                    },
+                                    volunteerOnTap: () {
+                                      partyController.updateStatInfoTab(3);
+                                      Get.toNamed(routeViewPartyStat,
+                                          arguments: isPrivateView!);
+                                    },
+                                    becomeVolunteerOnTap: () {
+                                      Get.toNamed(routeBecomeVolunteer);
+                                    },
+                                    editProfileOnTap: () {
+                                      partyController.updateIsParty(false);
+                                      Get.toNamed(routeEditPartyProfile);
+                                    }),
+                          ),
+                          SliverPersistentHeader(
+                            pinned: true,
+                            floating: false,
+                            delegate: _SliverAppBarDelegate(
+                                maxHeight: 60.h,
+                                minHeight: 60.h,
+                                child: commonTabBar(homePoliticianProfile)),
+                          ),
+                        ];
+                      },
+                      body: Container(
+                        color: AppColors.background,
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: TabBarView(
+                                children: [
+                                  const ViewPartyDetailTab(),
+                                  Container(
+                                      color: AppColors.generalBG1,
+                                      child: PoliticianTimeLine(
+                                        fromProfile:
+                                            isPrivateView! ? true : false,
+                                      )),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
-                        Text(
-                          AppTexts.thisProfileUnderReview,
-                          style: AppTextStyle.bodyNormalBold
-                              .copyWith(color: AppColors.primary),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-                const SliverToBoxAdapter(
-                  child: PoliticianProfileImage(
-                    coverImage: AppAssets.coverImage,
-                    profile: AppAssets.candidate,
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: WidgetSpacer(
-                    height: 7.h,
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: partyController.isParty.isTrue
-                      ? PoliticianStats(
-                          partyName: "DEMOCRATS",
-                          politicianName: "New Party",
-                          position: "National Level Party",
-                          positionDate: "(Jan 20, 2021 – Present)",
-                          followers: "235k",
-                          endorsements: "56",
-                          likes: "1.5M",
-                          showRunningNote: false,
-                          isPosition: false,
-                          isPolitician: false,
-                          volunteers: "1.2k",
-                          isPrivateView: isPrivateView,
-                          followerOnTap: () {
-                            partyController.updateStatInfoTab(0);
-                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                          },
-                          endorseByOnTap: () {
-                            partyController.updateStatInfoTab(2);
-                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                          },
-                          endorsementOnTap: () {
-                            partyController.updateStatInfoTab(1);
-                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                          },
-                          likesOnTap: () {
-                            partyController.updateStatInfoTab(3);
-                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                          },
-                          volunteerOnTap: () {
-                            partyController.updateStatInfoTab(4);
-                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                          },
-                          followOnTap: () {
-                            Util().createAccountToContinue();
-                          },
-                          endorseOnTap: () {
-                            Get.toNamed(routeEndorse);
-                          },
-                          likeOnTap: () {},
-                          becomeVolunteerOnTap: () {
-                            Get.toNamed(routeBecomeVolunteer);
-                          },
-                          editProfileOnTap: () {
-                            Get.toNamed(routeEditPartyProfile);
-                          },
-                        )
-                      : OrganizationStats(
-                          politicianName: "Oragnization",
-                          position: "National Party",
-                          followers: "100",
-                          endorsements: "300",
-                          likes: "100",
-                          volunteers: "100",
-                          followOnTap: () {
-                            Util().createAccountToContinue();
-                          },
-                          endorseOnTap: () {
-                            Get.toNamed(routeEndorse);
-                          },
-                          likesOnTap: () {
-                            partyController.updateIsParty(false);
-                            partyController.updateStatInfoTab(2);
-                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                          },
-                          likeOnTap: () {},
-                          followerOnTap: () {
-                            partyController.updateStatInfoTab(0);
-                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                          },
-                          endorsedOnTap: () {
-                            partyController.updateStatInfoTab(1);
-                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                          },
-                          volunteerOnTap: () {
-                            partyController.updateStatInfoTab(3);
-                            Get.toNamed(routeViewPartyStat, arguments: isPrivateView!);
-                          },
-                          becomeVolunteerOnTap: () {
-                            Get.toNamed(routeBecomeVolunteer);
-                          },
-                          editProfileOnTap: () {
-                            partyController.updateIsParty(false);
-                            Get.toNamed(routeEditPartyProfile);
-                          }),
-                ),
-                SliverPersistentHeader(
-                  pinned: true,
-                  floating: false,
-                  delegate: _SliverAppBarDelegate(
-                      maxHeight: 60.h,
-                      minHeight: 60.h,
-                      child: commonTabBar(homePoliticianProfile)),
-                ),
-              ];
-            },
-            body: Container(
-              color: AppColors.background,
-              child: Column(
-                children: [
-                  Expanded(
-                    child: TabBarView(
-                      children: [
-                        const ViewPartyDetailTab(),
-                        Container(
-                            color: AppColors.generalBG1,
-                            child: PoliticianTimeLine(
-                              fromProfile: isPrivateView! ? true : false,
-                            )),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
       );
     });
   }
@@ -263,7 +314,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

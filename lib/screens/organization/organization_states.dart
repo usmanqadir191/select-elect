@@ -13,6 +13,7 @@ class OrganizationStats extends StatelessWidget {
   final String politicianName, position;
   final String followers, endorsements, likes, volunteers;
   final bool? isPrivateView, showRunningNote, isPosition;
+  final String? state, county;
   final Function() followOnTap,
       endorseOnTap,
       likeOnTap,
@@ -40,6 +41,8 @@ class OrganizationStats extends StatelessWidget {
     this.likesOnTap,
     this.volunteerOnTap,
     this.endorsedOnTap,
+    this.state,
+    this.county,
   });
 
   @override
@@ -70,34 +73,31 @@ class OrganizationStats extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              RichText(
-                text: TextSpan(
-                  text: 'Idaho ',
-                  style: AppTextStyle.captionRegular
-                      .copyWith(color: AppColors.generalPrimary),
-                  children: <TextSpan>[
-                    TextSpan(
-                        text: '·',
-                        style: AppTextStyle.captionRegular
-                            .copyWith(color: AppColors.generalPrimary)),
-                    TextSpan(
-                        text: ' Ada County',
-                        style: AppTextStyle.captionRegular
-                            .copyWith(color: AppColors.generalPrimary)),
-                  ],
+              if (state != null || county != null)
+                RichText(
+                  textAlign: TextAlign.center,
+                  text: TextSpan(
+                    text: state ?? "",
+                    style: AppTextStyle.captionRegular
+                        .copyWith(color: AppColors.generalPrimary),
+                    children: <TextSpan>[
+                      TextSpan(
+                          text: ' · ',
+                          style: AppTextStyle.captionRegular
+                              .copyWith(color: AppColors.generalPrimary)),
+                      TextSpan(
+                          text: county ?? "",
+                          style: AppTextStyle.captionRegular
+                              .copyWith(color: AppColors.generalPrimary)),
+                    ],
+                  ),
                 ),
-              ),
             ],
           ),
         ),
         WidgetSpacer(
           height: 8.h,
         ),
-
-        //if (!isPrivateView!)
-
-        // ),
-
         Padding(
           padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
           child: Row(
@@ -136,7 +136,6 @@ class OrganizationStats extends StatelessWidget {
             ],
           ),
         ),
-
         if (!isPrivateView!)
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
@@ -176,7 +175,6 @@ class OrganizationStats extends StatelessWidget {
               ],
             ),
           ),
-
         if (!isPrivateView!)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
@@ -188,7 +186,8 @@ class OrganizationStats extends StatelessWidget {
                   height: 40.h,
                   isOutlined: false,
                   color: AppColors.secondary500,
-                  titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                  titleStyle: AppTextStyle.bodySmallBold
+                      .copyWith(color: AppColors.white),
                   onTap: becomeVolunteerOnTap),
             ),
           )
@@ -222,7 +221,8 @@ class OrganizationStats extends StatelessWidget {
         ),
         Text(
           title,
-          style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
+          style: AppTextStyle.captionRegular
+              .copyWith(color: AppColors.generalSecondary),
         ),
       ],
     );

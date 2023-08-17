@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -6,9 +8,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
-import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
@@ -18,7 +22,7 @@ import 'package:select_elect/screens/home_politician_profile/component/politicia
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_stats.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
-import 'dart:math' as math;
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -30,135 +34,191 @@ class PoliticianProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
-      return Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: customAppBar(
-          showBackButton: true,
-          title: homeController.isProfileScroll.isTrue ? "Joseph R.Biden" : "",
-          centerTitle: false,
-          actions: [
-            AppBarActionButton(
-                onTap: () {
-                  Get.toNamed(routeProfileCompare);
-                  homeController.compareList.insert(0, "joe Biden");
-                  homeController.updateBallotCompareIndexOne(0);
-                  homeController.update();
-                },
-                backgroundColor: Colors.transparent,
-                svg: AppAssets.compare),
-            WidgetSpacer(
-              width: 8.w,
-            ),
-            SvgPicture.asset(
-              AppAssets.search,
-            ),
-            WidgetSpacer(
-              width: 4.w,
-            ),
-            CommonPopUpMenuButton(
-              items: isPrivateView!
-                  ? [
-                      [AppTexts.share, AppAssets.share1],
-                      [AppTexts.copyLink, AppAssets.copyLinkWhite],
-                      [AppTexts.editProfile, AppAssets.editPencilWhite]
-                    ]
-                  : null,
-              onSelected: (value) async {
-                if (value == 0) {
-                  await shareIndent("Joseph R.Biden", "text");
-                } else if (value == 1) {
-                  FlutterClipboard.copy('Joseph R.Biden').then((value) {
-                    Util.showToast("Copied");
-                  });
-                } else if (value == 2) {
-                  if (kDebugMode) {
-                    Get.toNamed(routeEditPoliticianProfile);
-                  }
-                }
-              },
-            ),
-            WidgetSpacer(
-              width: 8.w,
-            ),
-          ],
-        ),
-        body: DefaultTabController(
-          length: 2,
-          child: NestedScrollView(
-            controller: homeController.scrollController,
-            floatHeaderSlivers: false,
-            headerSliverBuilder: (context, innerBoxIsScrolled) {
-              return [
-                const SliverToBoxAdapter(
-                  child: PoliticianProfileImage(
-                    coverImage: AppAssets.coverImage,
-                    profile: AppAssets.candidate,
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: WidgetSpacer(
-                    height: 7.h,
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: PoliticianStats(
-                    partyName: "DEMOCRATS",
-                    politicianName: "Joseph R. Biden",
-                    position: "President of the United States",
-                    positionDate: "(Jan 20, 2021 – Present)",
-                    followers: "235k",
-                    endorsements: "56",
-                    likes: "1.5M",
-                    volunteers: "1.2k",
-                    isPrivateView: isPrivateView,
-                    followOnTap: () {
-                      Util().createAccountToContinue();
-                    },
-                    endorseOnTap: () {
-                      Get.toNamed(routeEndorse);
-                    },
-                    likeOnTap: () {},
-                    becomeVolunteerOnTap: () {
-                      // Util().volunteeringDialog();
-                      Get.toNamed(routeBecomeVolunteer);
-                    },
-                    editProfileOnTap: () {
-                      Get.toNamed(routeEditPoliticianProfile);
-                    },
-                  ),
-                ),
-                SliverPersistentHeader(
-                  pinned: true,
-                  floating: false,
-                  delegate: _SliverAppBarDelegate(
-                      maxHeight: 60.h,
-                      minHeight: 60.h,
-                      child: commonTabBar(homePoliticianProfile)),
-                ),
-              ];
-            },
-            body: Container(
-              color: AppColors.background,
-              child: Column(
-                children: [
-                  Expanded(
-                    child: TabBarView(
-                      children: [
-                        const PoliticianDetails(),
-                        Container(
-                            color: AppColors.generalBG1,
-                            child: PoliticianTimeLine(
-                              fromProfile: isPrivateView! ? true : false,
-                            )),
-                      ],
-                    ),
-                  ),
-                ],
+      return GetBuilder<PoliticianController>(builder: (politicianController) {
+        return Scaffold(
+          backgroundColor: AppColors.background,
+          appBar: customAppBar(
+            showBackButton: true,
+            title: homeController.isProfileScroll.isTrue &&
+                    politicianController.politicianDetail?.firstName != null
+                ? "${politicianController.politicianDetail?.page?.displayName}"
+                : "",
+            centerTitle: false,
+            actions: [
+              AppBarActionButton(
+                  onTap: () {
+                    Get.toNamed(routeProfileCompare);
+                    homeController.compareList.insert(0,
+                        "${politicianController.politicianDetail?.page?.displayName}");
+                    homeController.updateBallotCompareIndexOne(0);
+                    homeController.update();
+                  },
+                  backgroundColor: Colors.transparent,
+                  svg: AppAssets.compare),
+              WidgetSpacer(
+                width: 8.w,
               ),
-            ),
+              SvgPicture.asset(
+                AppAssets.search,
+              ),
+              WidgetSpacer(
+                width: 4.w,
+              ),
+              CommonPopUpMenuButton(
+                items: isPrivateView!
+                    ? [
+                        [AppTexts.share, AppAssets.share1],
+                        [AppTexts.copyLink, AppAssets.copyLinkWhite],
+                        [AppTexts.editProfile, AppAssets.editPencilWhite]
+                      ]
+                    : null,
+                onSelected: (value) async {
+                  if (value == 0) {
+                    await shareIndent(
+                        "${politicianController.politicianDetail?.page?.displayName}",
+                        "text");
+                  } else if (value == 1) {
+                    FlutterClipboard.copy(
+                            "${politicianController.politicianDetail?.page?.displayName}")
+                        .then((value) {
+                      Util.showToast("Copied");
+                    });
+                  } else if (value == 2) {
+                    if (kDebugMode) {
+                      Get.toNamed(routeEditPoliticianProfile);
+                    }
+                  }
+                },
+              ),
+              WidgetSpacer(
+                width: 8.w,
+              ),
+            ],
           ),
-        ),
-      );
+          body: politicianController.politicianDetail == null
+              ? const Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.primary,
+                  ),
+                )
+              : politicianController.politicianDetail != null &&
+                      politicianController.politicianDetail?.firstName == null
+                  ? const Center(
+                      child: NoPoliticianExist(
+                          title: "No Data Found",
+                          subTitle: "Profile detail not found"),
+                    )
+                  : DefaultTabController(
+                      length: 2,
+                      child: NestedScrollView(
+                        controller: homeController.scrollController,
+                        floatHeaderSlivers: false,
+                        headerSliverBuilder: (context, innerBoxIsScrolled) {
+                          return [
+                            if (politicianController
+                                    .politicianDetail?.page?.status ==
+                                "non_verified")
+                              SliverToBoxAdapter(
+                                child: Container(
+                                  color: AppColors.primary100,
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 16.w, vertical: 12.h),
+                                  child: Row(
+                                    children: [
+                                      SvgPicture.asset(AppAssets.info),
+                                      WidgetSpacer(
+                                        width: 12.w,
+                                      ),
+                                      Text(
+                                        AppTexts.thisProfileUnderReview,
+                                        style: AppTextStyle.bodyNormalBold
+                                            .copyWith(color: AppColors.primary),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            const SliverToBoxAdapter(
+                              child: PoliticianProfileImage(
+                                coverImage: AppAssets.coverImage,
+                                profile: AppAssets.candidate,
+                              ),
+                            ),
+                            SliverToBoxAdapter(
+                              child: WidgetSpacer(
+                                height: 7.h,
+                              ),
+                            ),
+                            SliverToBoxAdapter(
+                              child: PoliticianStats(
+                                partyName: "DEMOCRATS",
+                                politicianName:
+                                    "${politicianController.politicianDetail?.page?.displayName}",
+                                position: "President of the United States",
+                                positionDate: "(Jan 20, 2021 – Present)",
+                                followers: politicianController
+                                    .politicianDetail!.page!.followersCount
+                                    .toString(),
+                                endorsements: politicianController
+                                    .politicianDetail!.page!.endorsementsCount
+                                    .toString(),
+                                likes: politicianController
+                                    .politicianDetail!.page!.likesCount
+                                    .toString(),
+                                volunteers: politicianController
+                                    .politicianDetail!.page!.volunteersCount
+                                    .toString(),
+                                isPrivateView: isPrivateView,
+                                followOnTap: () {
+                                  Util().createAccountToContinue();
+                                },
+                                endorseOnTap: () {
+                                  Get.toNamed(routeEndorse);
+                                },
+                                likeOnTap: () {},
+                                becomeVolunteerOnTap: () {
+                                  // Util().volunteeringDialog();
+                                  Get.toNamed(routeBecomeVolunteer);
+                                },
+                                editProfileOnTap: () {
+                                  Get.toNamed(routeEditPoliticianProfile);
+                                },
+                              ),
+                            ),
+                            SliverPersistentHeader(
+                              pinned: true,
+                              floating: false,
+                              delegate: _SliverAppBarDelegate(
+                                  maxHeight: 60.h,
+                                  minHeight: 60.h,
+                                  child: commonTabBar(homePoliticianProfile)),
+                            ),
+                          ];
+                        },
+                        body: Container(
+                          color: AppColors.background,
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: TabBarView(
+                                  children: [
+                                    const PoliticianDetails(),
+                                    Container(
+                                        color: AppColors.generalBG1,
+                                        child: PoliticianTimeLine(
+                                          fromProfile:
+                                              isPrivateView! ? true : false,
+                                        )),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+        );
+      });
     });
   }
 }
@@ -181,7 +241,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

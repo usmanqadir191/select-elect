@@ -1,7 +1,7 @@
 // Radius
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-const baseUrl = "http://selectnelect.themeheap.com/api";
+const baseUrl = "http://selectnelect.themeheap.com/api/v1";
 
 const kManRope = "manrope";
 const kRoboto = "roboto";

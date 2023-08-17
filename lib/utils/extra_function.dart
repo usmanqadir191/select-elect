@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -210,7 +211,8 @@ void pickFile() async {
   if (result == null) return;
 }
 
-final calenderThemeData = ThemeData().copyWith();
+final calenderThemeData = ThemeData()
+    .copyWith(colorScheme: const ColorScheme.dark(primary: AppColors.primary));
 
 const List<Tab> tabs = [
   Tab(

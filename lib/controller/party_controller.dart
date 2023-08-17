@@ -1,11 +1,13 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/global_party_detail_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/links.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
@@ -27,6 +29,7 @@ class PartyController extends GetxController
   ///locale objects and variables listing => we are using to handle user inputs and interactions with the system
   TabController? tabController;
   RxInt currentStep = 1.obs;
+  RxBool isProfileScroll = false.obs;
   Rx<AddPartyModel> localAddParty =
       AddPartyModel(partyDetails: PartyDetailModel()).obs;
   Rx<VerificationModel> verificationModel = VerificationModel().obs;
@@ -49,6 +52,8 @@ class PartyController extends GetxController
   ///
   List<GlobalVendorModel>? myOrganizations;
   List<GlobalVendorModel>? myParties;
+  GlobalPartyDetailModel? partyDetail;
+  List<List<String>> detailList = [];
 
   ///my parties and organizations pagination objects
   GlobalPaginationModel? myOrganizationPaginationModel;
@@ -62,6 +67,19 @@ class PartyController extends GetxController
     tabController = isParty.isTrue
         ? TabController(length: 5, vsync: this)
         : TabController(length: 4, vsync: this);
+    scrollController!.addListener(() {
+      if (scrollController!.position.userScrollDirection ==
+          ScrollDirection.forward) {
+        isProfileScroll.value = false;
+        update();
+      }
+      if (scrollController!.position.userScrollDirection ==
+          ScrollDirection.reverse) {
+        isProfileScroll.value = true;
+        update();
+      }
+    });
+    log(isParty.value.toString());
     if (isParty.isTrue) {
       getMyPartiesListingRequest();
     } else {
@@ -381,6 +399,33 @@ class PartyController extends GetxController
     }
   }
 
+  ///get party detail request
+  ///
+  getPartyDetailRequest(int id) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await PartyRepository().getPartyDetailRepo(id);
+      if (generalResponseModel?.status?.success == true) {
+        partyDetail =
+            GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
+        checkForDetailList(partyDetail);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        partyDetail = GlobalPartyDetailModel();
+
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        partyDetail = GlobalPartyDetailModel();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      partyDetail = GlobalPartyDetailModel();
+      log("party detail exception => ${e.toString()}");
+    }
+    update();
+  }
+
 /*
   \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
   //---------------------------ORGANIZATION REPO/API FUNCTIONS--------------------------\\
@@ -439,6 +484,48 @@ class PartyController extends GetxController
       Util.showToast(generalResponseModel!.status!.message!);
     } else {
       Util.showToast(AppTexts.errorTryAGainLater);
+    }
+  }
+
+  ///get organization detail request
+  ///
+  getOrganizationDetailRequest(int id) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await OrganizationRepository().getOrganizationDetailRepo(id);
+      if (generalResponseModel?.status?.success == true) {
+        partyDetail =
+            GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
+        checkForDetailList(partyDetail);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        partyDetail = GlobalPartyDetailModel();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        partyDetail = GlobalPartyDetailModel();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      partyDetail = GlobalPartyDetailModel();
+      log("organization detail exception => ${e.toString()}");
+    }
+    update();
+  }
+
+  ///function to check for detail list
+  ///
+  checkForDetailList(GlobalPartyDetailModel? partyDetailModel) {
+    detailList = [];
+    if (partyDetailModel?.page?.about != null) {
+      detailList.add([AppTexts.about, partyDetail!.page!.about!]);
+    }
+    if (partyDetailModel?.ideology != null) {
+      detailList.add([AppTexts.ideology, partyDetailModel!.ideology!]);
+    }
+    if (partyDetailModel?.missionStatement != null) {
+      detailList
+          .add([AppTexts.missionStatement, partyDetail!.missionStatement]);
     }
   }
 }

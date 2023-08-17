@@ -50,13 +50,6 @@ class MyApp extends StatelessWidget {
                   child: child,
                 );
               },
-              theme: ThemeData(
-                colorScheme: ColorScheme.fromSeed(
-                    surface: AppColors.primary,
-                    seedColor: AppColors.primary,
-                    primary: AppColors.primary),
-                //  useMaterial3: true,
-              ),
               getPages: Routes.routes,
               initialRoute: routeSplash,
               defaultTransition: Transition.rightToLeft,

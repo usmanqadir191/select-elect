@@ -156,14 +156,18 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       return phoneValidator(value?.completeNumber, null);
                     },
                     onChanged: (value) {
-                      politiciansController.addUpPoliticianOfficialInfo(
-                          value.completeNumber,
-                          PoliticianOfficialInfoEnums.phoneNumber);
+                      if (value.number.isNotEmpty) {
+                        politiciansController.addUpPoliticianOfficialInfo(
+                            value.completeNumber,
+                            PoliticianOfficialInfoEnums.phoneNumber);
+                      }
                     },
                     onSaved: (value) {
-                      politiciansController.addUpPoliticianOfficialInfo(
-                          value?.completeNumber,
-                          PoliticianOfficialInfoEnums.phoneNumber);
+                      if (value?.number.isNotEmpty ?? false) {
+                        politiciansController.addUpPoliticianOfficialInfo(
+                            value?.completeNumber,
+                            PoliticianOfficialInfoEnums.phoneNumber);
+                      }
                     },
                   ),
                   WidgetSpacer(

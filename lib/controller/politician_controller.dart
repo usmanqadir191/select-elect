@@ -22,6 +22,10 @@ import 'package:select_elect/utils/util.dart';
 
 class PoliticianController extends GetxController
     with GetSingleTickerProviderStateMixin {
+  PoliticianController({required this.isPrivateView});
+
+  RxBool isPrivateView = true.obs;
+  RxInt politicianId = 0.obs;
   TabController? tabController;
 
   ///locale objects or variables list => that we only use to take inputs from user
@@ -49,11 +53,15 @@ class PoliticianController extends GetxController
   ///no object or variable yet
   ///
   List<GlobalPoliticianModel>? globalPoliticians;
+  GlobalPoliticianModel? politicianDetail;
 
   @override
   void onInit() {
     tabController = TabController(length: 3, vsync: this);
-    getPoliticiansListingRequest();
+    if (isPrivateView.isTrue) {
+      getPoliticiansListingRequest();
+    }
+
     super.onInit();
   }
 
@@ -349,21 +357,31 @@ class PoliticianController extends GetxController
 
   ///get politician detail
   ///
-  getPoliticianDetailRequest() async {
-    Util.showLoading(AppTexts.pleaseWait);
-    GeneralResponseModel? generalResponseModel =
-        await politicianRepository.getPoliticianDetailRepo();
-    if (generalResponseModel?.status?.success == true) {
+  getPoliticianDetailRequest(int id) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel =
+          await politicianRepository.getPoliticianDetailRepo(id);
+      if (generalResponseModel?.status?.success == true) {
+        politicianDetail =
+            GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
+        Util.dismiss();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        politicianDetail = GlobalPoliticianModel();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        politicianDetail = GlobalPoliticianModel();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in politician detail request => ${e.toString()}");
       Util.dismiss();
-      update();
-    } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true) &&
-        generalResponseModel?.status?.message != null) {
-      Util.dismiss();
-      Util.showToast(generalResponseModel!.status!.message!);
-    } else {
-      Util.dismiss();
-      Util.showToast(AppTexts.errorTryAGainLater);
+      politicianDetail = GlobalPoliticianModel();
     }
+    update();
   }
 }

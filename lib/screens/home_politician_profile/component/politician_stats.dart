@@ -3,10 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
@@ -15,7 +15,7 @@ import 'package:select_elect/screens/components/icon_image_component/svg_compone
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PoliticianStats extends StatelessWidget {
-  final String? partyName;
+  final String? partyName, state, county;
   final String politicianName, position, positionDate;
   final String followers, endorsements, likes, volunteers;
   final bool? isPrivateView, showRunningNote, isPosition, isPolitician;
@@ -33,6 +33,8 @@ class PoliticianStats extends StatelessWidget {
   const PoliticianStats({
     super.key,
     this.partyName,
+    this.state,
+    this.county,
     required this.politicianName,
     required this.position,
     required this.positionDate,
@@ -89,23 +91,23 @@ class PoliticianStats extends StatelessWidget {
               isPolitician == true
                   ? Text(
                       "Alabama  General Elections 2024",
-                      style: AppTextStyle.captionRegular
-                          .copyWith(color: AppColors.generalSecondary, fontSize: 12.sp),
+                      style: AppTextStyle.captionRegular.copyWith(
+                          color: AppColors.generalSecondary, fontSize: 12.sp),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     )
                   : RichText(
                       text: TextSpan(
-                        text: 'Idaho ',
+                        text: state ?? "",
                         style: AppTextStyle.captionRegular
                             .copyWith(color: AppColors.generalPrimary),
                         children: <TextSpan>[
                           TextSpan(
-                              text: '·',
+                              text: ' · ',
                               style: AppTextStyle.captionRegular
                                   .copyWith(color: AppColors.generalPrimary)),
                           TextSpan(
-                              text: ' Ada County',
+                              text: county ?? "",
                               style: AppTextStyle.captionRegular
                                   .copyWith(color: AppColors.generalPrimary)),
                         ],
@@ -122,7 +124,8 @@ class PoliticianStats extends StatelessWidget {
           CommonInfoNote(
             imagePath: AppAssets.info,
             title: "Running in 2024 Elections",
-            description: "This candidate is running for President of the United States",
+            description:
+                "This candidate is running for President of the United States",
             trailing: SvgDisplayComponent(
               iconPath: AppAssets.arrowForward,
               height: 11.67.h,
@@ -164,7 +167,8 @@ class PoliticianStats extends StatelessWidget {
                               Get.toNamed(routePoliticianProfileStats,
                                   arguments: isPrivateView!);
                             },
-                        child: commonStateCount(AppTexts.endorsements, endorsements)),
+                        child: commonStateCount(
+                            AppTexts.endorsements, endorsements)),
                   ),
 
                   ///endorsed count and on tap
@@ -176,7 +180,8 @@ class PoliticianStats extends StatelessWidget {
                               Get.toNamed(routePoliticianProfileStats,
                                   arguments: isPrivateView!);
                             },
-                        child: commonStateCount(AppTexts.endorsed, endorsements)),
+                        child:
+                            commonStateCount(AppTexts.endorsed, endorsements)),
                   ),
                 ],
               ),
@@ -200,7 +205,8 @@ class PoliticianStats extends StatelessWidget {
                           onTap: likeOnTap ??
                               () {
                                 if (isPrivateView!) {
-                                  Get.find<HomeController>().updateStatInfoTab(3);
+                                  Get.find<HomeController>()
+                                      .updateStatInfoTab(3);
                                   Get.toNamed(routePoliticianProfileStats,
                                       arguments: isPrivateView!);
                                 }
@@ -215,12 +221,14 @@ class PoliticianStats extends StatelessWidget {
                           onTap: volunteerOnTap ??
                               () {
                                 if (isPrivateView!) {
-                                  Get.find<HomeController>().updateStatInfoTab(4);
+                                  Get.find<HomeController>()
+                                      .updateStatInfoTab(4);
                                   Get.toNamed(routePoliticianProfileStats,
                                       arguments: isPrivateView!);
                                 }
                               },
-                          child: commonStateCount(AppTexts.volunteers, volunteers)),
+                          child: commonStateCount(
+                              AppTexts.volunteers, volunteers)),
                     ),
                     const Expanded(child: SizedBox(width: double.maxFinite))
                   ],
@@ -321,7 +329,8 @@ class PoliticianStats extends StatelessWidget {
                   height: 40.h,
                   isOutlined: false,
                   color: AppColors.secondary500,
-                  titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                  titleStyle: AppTextStyle.bodySmallBold
+                      .copyWith(color: AppColors.white),
                   onTap: becomeVolunteerOnTap),
             ),
           )
@@ -355,7 +364,8 @@ class PoliticianStats extends StatelessWidget {
         ),
         Text(
           title,
-          style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
+          style: AppTextStyle.captionRegular
+              .copyWith(color: AppColors.generalSecondary),
         ),
       ],
     );

@@ -5,7 +5,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
 
 class OrganizationRepository extends ApiHelper {
-  ///add organization api function
+  ///add/create organization api function
   ///
   Future<GeneralResponseModel?> createOrganizationRepo(
       AddPartyModel addOrganizationModel) async {
@@ -41,12 +41,33 @@ class OrganizationRepository extends ApiHelper {
     return GeneralResponseModel.fromJson(resultData);
   }
 
-  ///get politicians listing api function
+  ///get organizations listing api function
   ///
   Future<GeneralResponseModel?> getMyOrganizationsRepo() async {
-    dynamic resultData = await super.get("get my organizations",
-        super.getApiUrls()[getOrganizations]!, super.getAuthHeader());
-    log(resultData.toString());
-    return GeneralResponseModel.fromJson(resultData);
+    try {
+      dynamic resultData = await super.get("get my organizations",
+          super.getApiUrls()[getOrganizations]!, super.getAuthHeader());
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("get organizations listing exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///get organization detail api function
+  ///
+  Future<GeneralResponseModel?> getOrganizationDetailRepo(int id) async {
+    try {
+      dynamic resultData = await super.get(
+          "get organization detail",
+          Uri.parse("${super.getApiUrls()[getOrganizationDetail]!}$id"),
+          super.getAuthHeader());
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("get organization detail exception => ${e.toString()}");
+      return null;
+    }
   }
 }

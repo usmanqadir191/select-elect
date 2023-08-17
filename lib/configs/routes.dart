@@ -189,11 +189,19 @@ class Routes {
       page: () => const TKDismiss(HomeBallotResult()),
     ),
     GetPage(
-      name: routeHomePoliticianProfile,
-      page: () => TKDismiss(PoliticianProfile(
-        isPrivateView: Get.arguments as bool,
-      )),
-    ),
+        name: routeHomePoliticianProfile,
+        page: () => TKDismiss(
+              PoliticianProfile(
+                isPrivateView: Get.arguments as bool,
+              ),
+            ),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<PoliticianController>(
+            () => PoliticianController(
+              isPrivateView: RxBool(Get.arguments as bool),
+            ),
+          );
+        })),
     GetPage(
       name: routePoliticianProfileStats,
       page: () => TKDismiss(PoliticianProfileStatesUser(
@@ -304,7 +312,8 @@ class Routes {
         name: routePoliticiansScreen,
         page: () => const TKDismiss(PoliticiansScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<PoliticianController>(() => PoliticianController());
+          Get.lazyPut<PoliticianController>(
+              () => PoliticianController(isPrivateView: RxBool(true)));
         })),
     GetPage(
       name: routeIntroducePolitician,
