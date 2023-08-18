@@ -11,7 +11,11 @@ class GeneralResponseModel {
   });
 
   GeneralResponseModel.fromJson(dynamic json) {
-    status = json['status'] != null ? Status.fromJson(json['status']) : null;
+    status = json['status'] != null
+        ? Status.fromJson(json['status'])
+        : json['message'] != null && json['errors'] != null
+            ? Status(success: false, message: json['message'])
+            : null;
     links = json['links'] != null ? Links.fromJson(json['links']) : null;
     globalPaginationModel = json['meta'] != null
         ? GlobalPaginationModel.fromJson(json['meta'])

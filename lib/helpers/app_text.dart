@@ -443,4 +443,5 @@ class AppTexts {
   static const String noOrganizationFound = "You don’t have any organizations";
   static const String addOrganization =
       "Press the plus button on the top to introduce your own organization";
+  static const String present = "Present";
 }

@@ -110,33 +110,38 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   WidgetSpacer(
                     height: 16.h,
                   ),
-                  CommonTextFieldNewWithLabel(
-                    controller: politiciansController.dobController,
-                    outerLabelText: AppTexts.dateOfBirth,
-                    capitalization: TextCapitalization.none,
-                    isRequired: true,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                    onSaved: (value) {
-                      politiciansController.addUpPoliticianOfficialInfo(
-                          value, PoliticianOfficialInfoEnums.dateOfBirth);
-                    },
-                    onChanged: (value) {
-                      politiciansController.addUpPoliticianOfficialInfo(
-                          value, PoliticianOfficialInfoEnums.dateOfBirth);
-                    },
-                    validator: (value) {
-                      return simpleValidator(
-                          politiciansController.localPoliticianModel.value
-                              .officialInfo?.dateOfBirth,
-                          null);
-                    },
-                    suffixOnTap: () {
+                  GestureDetector(
+                    onTap: () {
                       politiciansController.openCalender(context);
                     },
-                    filled: false,
-                    enabled: true,
-                    suffixSvg: AppAssets.calender,
+                    child: CommonTextFieldNewWithLabel(
+                      controller: politiciansController.dobController,
+                      outerLabelText: AppTexts.dateOfBirth,
+                      capitalization: TextCapitalization.none,
+                      isRequired: true,
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
+                      onSaved: (value) {
+                        politiciansController.addUpPoliticianOfficialInfo(
+                            value, PoliticianOfficialInfoEnums.dateOfBirth);
+                      },
+                      onChanged: (value) {
+                        politiciansController.addUpPoliticianOfficialInfo(
+                            value, PoliticianOfficialInfoEnums.dateOfBirth);
+                      },
+                      validator: (value) {
+                        return simpleValidator(
+                            politiciansController.localPoliticianModel.value
+                                .officialInfo?.dateOfBirth,
+                            null);
+                      },
+                      suffixOnTap: () {
+                        politiciansController.openCalender(context);
+                      },
+                      filled: false,
+                      enabled: false,
+                      suffixSvg: AppAssets.calender,
+                    ),
                   ),
                   WidgetSpacer(
                     height: 16.h,
@@ -147,6 +152,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   ),
                   IntlPhoneField(
                     disableLengthCheck: true,
+                    languageCode: "en",
                     pickerDialogStyle:
                         PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                     keyboardType: TextInputType.number,

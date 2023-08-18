@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_politician/education_model.dart';
 import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
@@ -10,11 +13,16 @@ import '../../../constants/constants.dart';
 
 class EducationAchievement extends StatelessWidget {
   final bool? showActions;
+  final EducationModel? educationModel;
   final Function()? removeOnTap;
   final Function()? editOnTap;
 
   const EducationAchievement(
-      {super.key, this.showActions, this.removeOnTap, this.editOnTap});
+      {super.key,
+      this.showActions,
+      this.removeOnTap,
+      this.editOnTap,
+      this.educationModel});
 
   @override
   Widget build(BuildContext context) {
@@ -34,20 +42,24 @@ class EducationAchievement extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      "Lawyer – New York University",
-                      style: AppTextStyle.bodyNormalMedium.copyWith(fontSize: 16.sp),
-                    ),
+                    if (educationModel?.degreeTitle != null)
+                      Text(
+                        "${educationModel?.degreeTitle} – ${educationModel?.schoolOrInstitute}",
+                        style: AppTextStyle.bodyNormalMedium
+                            .copyWith(fontSize: 16.sp),
+                      ),
                     WidgetSpacer(
                       height: 4.h,
                     ),
-                    Text(
-                      "New York · 2018 – Present",
-                      style: AppTextStyle.captionRegular
-                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    if (educationModel?.state != null ||
+                        educationModel?.startYear != null)
+                      Text(
+                        "${Get.find<AppConfigController>().getStateNameFromId(int.parse(educationModel!.stateId.toString()))} · ${educationModel?.startYear} – ${Get.find<AppConfigController>().checkForIsContinue(educationModel?.endYear)}",
+                        style: AppTextStyle.captionRegular.copyWith(
+                            fontSize: 12.sp, color: AppColors.generalSecondary),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                   ],
                 ),
               ),

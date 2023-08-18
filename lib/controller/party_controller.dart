@@ -448,6 +448,7 @@ class PartyController extends GetxController
         localAddParty.value.is18YearsOld = false;
         localAddParty.value.isAmericanCitizen = false;
         Util.dismiss();
+        getMyOrganizationsListingRequest();
         updateStep(currentStep.value + 1);
         update();
       } else if (generalResponseModel?.status?.success == false &&

@@ -3,6 +3,9 @@ import 'dart:developer';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
+import 'package:select_elect/model/local/add_politician/education_model.dart';
+import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
+import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model.dart';
 
 class PoliticianRepository extends ApiHelper {
   ///add politician api function
@@ -36,7 +39,7 @@ class PoliticianRepository extends ApiHelper {
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("create/add politician exception => {e.toString()}");
+      log("create/add politician exception => ${e.toString()}");
       return null;
     }
   }
@@ -50,7 +53,7 @@ class PoliticianRepository extends ApiHelper {
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("get politicians exception => {e.toString()}");
+      log("get politicians exception => ${e.toString()}");
       return null;
     }
   }
@@ -66,7 +69,81 @@ class PoliticianRepository extends ApiHelper {
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("get politician detail exception => {e.toString()}");
+      log("get politician detail exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///add politician professional experience api function
+  ///
+  Future<GeneralResponseModel?> addProfessionalExperienceRepo(
+      ProfessionalExperienceModel professionalExperienceModel) async {
+    try {
+      dynamic resultData = await super.post(
+          "addProfessionalExperience",
+          super.getApiUrls()[addProfessionalExperience]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "user_id": professionalExperienceModel.userId,
+        "job_title": professionalExperienceModel.jobTitle,
+        "company_name": professionalExperienceModel.company,
+        "state_id": professionalExperienceModel.state?.id.toString(),
+        "start_year": professionalExperienceModel.startYear,
+        "end_year": professionalExperienceModel.endYear,
+        "role_description": professionalExperienceModel.roleDescription
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("add professional experience exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///add politician educational achievements api function
+  ///
+  Future<GeneralResponseModel?> addEducationalAchievementsRepo(
+      EducationModel educationModel) async {
+    try {
+      dynamic resultData = await super.post(
+          "addEducationalDetails",
+          super.getApiUrls()[addEducation]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "user_id": educationModel.userId,
+        "degree_title": educationModel.degreeTitle,
+        "school": educationModel.schoolOrInstitute,
+        "state_id": educationModel.state?.id.toString(),
+        "start_year": educationModel.startYear,
+        "end_year": educationModel.endYear
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("add educational details exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///add politician volunteer detail api function
+  ///
+  Future<GeneralResponseModel?> addVolunteerDetailRepo(
+      VolunteerWorkExpModel volunteerWorkExpModel) async {
+    try {
+      dynamic resultData = await super.post(
+          "addVolunteerDetails",
+          super.getApiUrls()[addVolunteerExperience]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "user_id": volunteerWorkExpModel.userId,
+        "volunteer_title": volunteerWorkExpModel.volunteerTitle,
+        "organization_name": volunteerWorkExpModel.partyOrCandidate,
+        "state_id": volunteerWorkExpModel.stateId,
+        "start_year": volunteerWorkExpModel.startYear,
+        "end_year": volunteerWorkExpModel.endYear,
+        "role_description": volunteerWorkExpModel.roleDescription
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("add educational details exception => ${e.toString()}");
       return null;
     }
   }

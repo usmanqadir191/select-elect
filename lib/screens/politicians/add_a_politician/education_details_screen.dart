@@ -81,6 +81,8 @@ class EducationDetailsScreen extends StatelessWidget {
                           );
                         } else {
                           return EducationAchievement(
+                            educationModel: politiciansController
+                                .localPoliticianModel.value.educations?[index],
                             showActions: true,
                             removeOnTap: () {
                               politiciansController

@@ -46,7 +46,9 @@ class PoliticiansListing extends StatelessWidget {
                             subTitle: AppTexts.addPolitician,
                           ))
                       : ListView.builder(
-                          itemCount: politicianController.globalPoliticians?.length ?? 0,
+                          itemCount:
+                              politicianController.globalPoliticians?.length ??
+                                  0,
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
@@ -56,17 +58,20 @@ class PoliticiansListing extends StatelessWidget {
                                         .globalPoliticians![index].id!);
 
                                 ///TODO of go to politician profile's private view
-                                Get.toNamed(routeHomePoliticianProfile, arguments: true);
+                                Get.toNamed(routeHomePoliticianProfile,
+                                    arguments: true);
                               },
                               imagePath: politicianController
-                                      .globalPoliticians?[index].page?.profileImage ??
+                                      .globalPoliticians?[index]
+                                      .page
+                                      ?.profileImage ??
                                   "",
                               title:
                                   "${politicianController.globalPoliticians![index].firstName} ${politicianController.globalPoliticians![index].lastName}",
                               isImage: true,
                               errorImage: getFirstLetterOfNames(
-                                  politicianController
-                                          .globalPoliticians![index].firstName ??
+                                  politicianController.globalPoliticians![index]
+                                          .firstName ??
                                       "",
                                   politicianController
                                           .globalPoliticians![index].lastName ??
@@ -74,17 +79,24 @@ class PoliticiansListing extends StatelessWidget {
                               subTitle: politicianController
                                   .globalPoliticians?[index].page?.address,
                               isPending: politicianController
-                                          .globalPoliticians?[index].page?.status ==
+                                          .globalPoliticians?[index]
+                                          .page
+                                          ?.status ==
                                       "non_verified"
                                   ? true
                                   : false,
                               isVerified: politicianController
-                                          .globalPoliticians?[index].page?.isOfficial ==
+                                          .globalPoliticians?[index]
+                                          .page
+                                          ?.isOfficial ==
                                       1
                                   ? true
                                   : false,
                             );
                           }),
+            ),
+            WidgetSpacer(
+              height: 20.h,
             ),
           ],
         ),

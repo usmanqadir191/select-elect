@@ -30,6 +30,7 @@ class PoliticianDetails extends StatelessWidget {
       return GetBuilder<PoliticianController>(builder: (politicianController) {
         return ListView(
           shrinkWrap: true,
+          addSemanticIndexes: false,
           clipBehavior: Clip.none,
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           children: [
@@ -64,10 +65,15 @@ class PoliticianDetails extends StatelessWidget {
                   style: AppTextStyle.headingH6
                       .copyWith(fontSize: 20.sp, height: 1.6),
                 ),
-                if (politicianController.politicianDetail?.page?.email != null)
+                if ((politicianController
+                            .politicianDetail?.page?.email?.isNotEmpty ??
+                        false) &&
+                    politicianController
+                        .politicianDetail!.page!.email[0].isNotEmpty)
                   CommonInfoTile(
                       svg: AppAssets.envelope,
-                      data: politicianController.politicianDetail!.page!.email),
+                      data: politicianController
+                          .politicianDetail!.page!.email[0]),
                 if (politicianController.politicianDetail?.page?.phoneNumber !=
                     null)
                   CommonInfoTile(
@@ -183,7 +189,7 @@ class PoliticianDetails extends StatelessWidget {
                     .politicianDetail?.professionalExperiences?.isNotEmpty ??
                 false)
               Padding(
-                padding: EdgeInsets.symmetric(vertical: 12.0.h),
+                padding: EdgeInsets.symmetric(vertical: 12.h),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -203,7 +209,11 @@ class PoliticianDetails extends StatelessWidget {
                       shrinkWrap: true,
                       physics: const ClampingScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return const ProfessionalExperienceAccordion();
+                        return ProfessionalExperienceAccordion(
+                          professionalExperience: politicianController
+                              .politicianDetail!
+                              .professionalExperiences![index],
+                        );
                       },
                     ),
                   ],
@@ -237,7 +247,7 @@ class PoliticianDetails extends StatelessWidget {
             if (politicianController.politicianDetail?.educations?.isNotEmpty ??
                 false)
               Padding(
-                padding: EdgeInsets.symmetric(vertical: 12.0.h),
+                padding: EdgeInsets.symmetric(vertical: 12.h),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -258,7 +268,10 @@ class PoliticianDetails extends StatelessWidget {
                       shrinkWrap: true,
                       physics: const ClampingScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return const EducationAchievement();
+                        return EducationAchievement(
+                          educationModel: politicianController
+                              .politicianDetail!.educations![index],
+                        );
                       },
                     ),
                   ],

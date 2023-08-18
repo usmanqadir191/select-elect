@@ -1,9 +1,12 @@
+import 'package:select_elect/model/global/global_state_model.dart';
+
 class ProfessionalExperienceModel {
   int? id;
   int? userId;
   dynamic startYear;
   dynamic endYear;
-  String? state;
+  dynamic stateId;
+  GlobalStateModel? state;
   String? jobTitle;
   String? company;
   String? roleDescription;
@@ -15,6 +18,7 @@ class ProfessionalExperienceModel {
       this.userId,
       this.startYear,
       this.endYear,
+      this.stateId,
       this.state,
       this.jobTitle,
       this.company,
@@ -25,8 +29,9 @@ class ProfessionalExperienceModel {
   ProfessionalExperienceModel.fromJson(dynamic json) {
     id = json['id'];
     userId = json['user_id'];
-    startYear = json['start_date'];
-    endYear = json['end_date'];
+    startYear = json['start_year'];
+    endYear = json['end_year'];
+    stateId = json['state_id'];
     jobTitle = json['job_title'];
     company = json['company_name'];
     roleDescription = json['role_description'];
@@ -38,8 +43,9 @@ class ProfessionalExperienceModel {
     final map = <String, dynamic>{};
     map['id'] = id;
     map['user_id'] = userId;
-    map['start_date'] = startYear;
-    map['end_date'] = endYear;
+    map['start_year'] = startYear;
+    map['end_year'] = endYear;
+    map['state_id'] = stateId;
     map['job_title'] = jobTitle;
     map['company_name'] = company;
     map['role_description'] = roleDescription;

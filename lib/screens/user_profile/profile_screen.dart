@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -18,7 +16,6 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    log(Get.find<AuthApiController>().isGuest.toString());
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -35,7 +32,14 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            Get.toNamed(routePoliticiansScreen);
+                            if (Get.find<AuthApiController>().isGuest.isTrue) {
+                              Util.showErrorSnackBar(
+                                  "Please login or create an account first to proceed");
+                            } else if (Get.find<AuthApiController>()
+                                .isLogin
+                                .isTrue) {
+                              Get.toNamed(routePoliticiansScreen);
+                            }
                           },
                           svg: AppAssets.candidateSvg,
                           heading: AppTexts.politicians)),
@@ -45,7 +49,14 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            Get.toNamed(routeOrganizations, arguments: false);
+                            if (Get.find<AuthApiController>().isGuest.isTrue) {
+                              Util.showErrorSnackBar(
+                                  "Please login or create an account first to proceed");
+                            } else if (Get.find<AuthApiController>()
+                                .isLogin
+                                .isTrue) {
+                              Get.toNamed(routeOrganizations, arguments: false);
+                            }
                           },
                           svg: AppAssets.organizationSvg,
                           heading: AppTexts.organizations)),
@@ -59,7 +70,14 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            Get.toNamed(routeParties, arguments: true);
+                            if (Get.find<AuthApiController>().isGuest.isTrue) {
+                              Util.showErrorSnackBar(
+                                  "Please login or create an account first to proceed");
+                            } else if (Get.find<AuthApiController>()
+                                .isLogin
+                                .isTrue) {
+                              Get.toNamed(routeParties, arguments: true);
+                            }
                           },
                           svg: AppAssets.partiesSvg,
                           heading: AppTexts.parties)),
@@ -69,7 +87,14 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            Get.toNamed(routeVendorScreen);
+                            if (Get.find<AuthApiController>().isGuest.isTrue) {
+                              Util.showErrorSnackBar(
+                                  "Please login or create an account first to proceed");
+                            } else if (Get.find<AuthApiController>()
+                                .isLogin
+                                .isTrue) {
+                              Get.toNamed(routeVendorScreen);
+                            }
                           },
                           svg: AppAssets.vendorSvg,
                           heading: AppTexts.vendors)),
@@ -83,7 +108,14 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            Get.toNamed(routeIssuesScreen);
+                            if (Get.find<AuthApiController>().isGuest.isTrue) {
+                              Util.showErrorSnackBar(
+                                  "Please login or create an account first to proceed");
+                            } else if (Get.find<AuthApiController>()
+                                .isLogin
+                                .isTrue) {
+                              Get.toNamed(routeIssuesScreen);
+                            }
                           },
                           svg: AppAssets.issuesSvg,
                           heading: AppTexts.issues)),

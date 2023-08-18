@@ -30,8 +30,14 @@ class AddPolitician extends StatelessWidget {
               onLeadingTap: () {
                 if (politiciansController.currentStep.value == 1 ||
                     politiciansController.currentStep.value == 3) {
-                  politiciansController.updateStep(1);
-                  Get.back();
+                  if (politiciansController.currentStep.value == 1) {
+                    politiciansController.updateStep(1);
+                    Get.back();
+                  } else {
+                    politiciansController.updateStep(1);
+                    Get.back();
+                    Get.back();
+                  }
                 } else {
                   politiciansController
                       .updateStep(politiciansController.currentStep.value - 1);

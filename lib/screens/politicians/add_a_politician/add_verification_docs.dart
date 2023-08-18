@@ -65,7 +65,7 @@ class AddVerifictionDocs extends StatelessWidget {
                       itemBuilder: (context, index) {
                         return const ProfessionalExperienceAccordion(
                           showActions: true,
-                          details: null,
+                          professionalExperience: null,
                         );
                       }),
                 if (politiciansController

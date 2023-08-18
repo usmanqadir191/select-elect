@@ -55,13 +55,14 @@ class PoliticianController extends GetxController
   List<GlobalPoliticianModel>? globalPoliticians;
   GlobalPoliticianModel? politicianDetail;
 
+  RxInt currentPoliticianId = 0.obs;
+
   @override
   void onInit() {
     tabController = TabController(length: 3, vsync: this);
     if (isPrivateView.isTrue) {
       getPoliticiansListingRequest();
     }
-
     super.onInit();
   }
 
@@ -201,9 +202,7 @@ class PoliticianController extends GetxController
         update();
         break;
       case PoliticianNameEnums.suffix:
-        log("in suffix");
         localPoliticianModel.value.politicianNames?.suffix = value;
-        log("in suffix ${localPoliticianModel.value.politicianNames?.suffix}");
         update();
         break;
     }
@@ -226,9 +225,7 @@ class PoliticianController extends GetxController
         update();
         break;
       case PoliticianOfficialInfoEnums.dateOfBirth:
-        log("value => $value");
         localPoliticianModel.value.officialInfo?.dateOfBirth = value;
-        log("value from local model=> ${localPoliticianModel.value.officialInfo?.dateOfBirth}");
         update();
         break;
       case PoliticianOfficialInfoEnums.phoneNumber:
@@ -293,6 +290,55 @@ class PoliticianController extends GetxController
     }
   }
 
+  ///check for add professional experience button's state
+  ///
+  bool checkProfessionalExperienceFormButtonState() {
+    if (localProfessionalExperience.value.startYear != null &&
+        localProfessionalExperience.value.endYear != null &&
+        localProfessionalExperience.value.jobTitle != null &&
+        localProfessionalExperience.value.company != null &&
+        localProfessionalExperience.value.state != null) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///validate politician professional experience form
+  ///
+  bool validateProfessionalExperienceForm() {
+    if (politicianOfficialKey.currentState!.validate()) {
+      politicianOfficialKey.currentState?.save();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///validate politician education form
+  ///
+  bool validateEducationForm() {
+    if (politicianOfficialKey.currentState!.validate()) {
+      politicianOfficialKey.currentState?.save();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///check for add professional experience button's state
+  ///
+  bool checkAddEducationFormButtonState() {
+    if (localEducationModel.value.startYear != null &&
+        localEducationModel.value.endYear != null &&
+        localEducationModel.value.degreeTitle != null &&
+        localEducationModel.value.schoolOrInstitute != null) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   ///dispose dob controller
   ///
   disposeBobController() {
@@ -316,6 +362,7 @@ class PoliticianController extends GetxController
         await politicianRepository.createPoliticianRepo(addPoliticianMD);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
+      currentPoliticianId.value = generalResponseModel.data['id'];
       localPoliticianModel.value.politicianNames = PoliticianNameMD();
       localPoliticianModel.value.officialInfo = OfficialInfoModel();
       localPoliticianModel.value.is18YearsOld = false;
@@ -359,28 +406,115 @@ class PoliticianController extends GetxController
   ///
   getPoliticianDetailRequest(int id) async {
     try {
-      Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
           await politicianRepository.getPoliticianDetailRepo(id);
       if (generalResponseModel?.status?.success == true) {
         politicianDetail =
             GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
-        Util.dismiss();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
-        Util.dismiss();
         politicianDetail = GlobalPoliticianModel();
         Util.showToast(generalResponseModel!.status!.message!);
       } else {
-        Util.dismiss();
         politicianDetail = GlobalPoliticianModel();
         Util.showToast(AppTexts.errorTryAGainLater);
       }
     } catch (e) {
       log("exception in politician detail request => ${e.toString()}");
-      Util.dismiss();
       politicianDetail = GlobalPoliticianModel();
+    }
+    update();
+  }
+
+  ///add professional experience
+  ///
+  addProfessionalExperienceRequest(
+      ProfessionalExperienceModel professionalExperienceModel) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel = await politicianRepository
+          .addProfessionalExperienceRepo(professionalExperienceModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        localPoliticianModel.value.isAddingProfessionalExp = false;
+        localPoliticianModel.value.professionalExperiences ??= [];
+        localPoliticianModel.value.professionalExperiences?.add(
+            ProfessionalExperienceModel.fromJson(generalResponseModel.data));
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in add professional experience request => ${e.toString()}");
+      Util.dismiss();
+    }
+    update();
+  }
+
+  ///add educational details
+  ///
+  addEducationRequest(EducationModel educationModel) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel = await politicianRepository
+          .addEducationalAchievementsRepo(educationModel);
+      if (generalResponseModel?.status?.success == true) {
+        localPoliticianModel.value.isAddingEducation = false;
+        localPoliticianModel.value.educations ??= [];
+        localPoliticianModel.value.educations
+            ?.add(EducationModel.fromJson(generalResponseModel?.data));
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in add professional experience request => ${e.toString()}");
+      Util.dismiss();
+    }
+    update();
+  }
+
+  ///add volunteer detail of a politician
+  ///
+
+  addVolunteerDetailRequest(EducationModel educationModel) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel = await politicianRepository
+          .addEducationalAchievementsRepo(educationModel);
+      if (generalResponseModel?.status?.success == true) {
+        localPoliticianModel.value.isAddingEducation = false;
+        localPoliticianModel.value.educations ??= [];
+        localPoliticianModel.value.educations
+            ?.add(EducationModel.fromJson(generalResponseModel?.data));
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in add professional experience request => ${e.toString()}");
+      Util.dismiss();
     }
     update();
   }

@@ -51,7 +51,7 @@ class VendorListing extends StatelessWidget {
                                   vendorController.myVendors?[index].name ??
                                       ""),
                               onPressed: () {
-                                Get.toNamed(routeViewIssue, arguments: true);
+                                Get.toNamed(routeViewVendor, arguments: true);
                               },
                               subTitle: vendorController
                                   .myVendors?[index].page?.address,

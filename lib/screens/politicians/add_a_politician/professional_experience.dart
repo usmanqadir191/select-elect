@@ -80,7 +80,10 @@ class ProfessionalExperienceScreen extends StatelessWidget {
                         } else {
                           return ProfessionalExperienceAccordion(
                             showActions: true,
-                            details: null,
+                            professionalExperience: politiciansController
+                                .localPoliticianModel
+                                .value
+                                .professionalExperiences?[index],
                             removeOnTap: () {
                               politiciansController.localPoliticianModel.value
                                   .professionalExperiences

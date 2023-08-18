@@ -211,8 +211,17 @@ void pickFile() async {
   if (result == null) return;
 }
 
-final calenderThemeData = ThemeData()
-    .copyWith(colorScheme: const ColorScheme.dark(primary: AppColors.primary));
+final calenderThemeData = ThemeData().copyWith(
+    unselectedWidgetColor: AppColors.generalDisabled,
+    colorScheme: const ColorScheme.dark(
+        primary: AppColors.primary,
+        surface: AppColors.primary,
+        onSurface: AppColors.generalPrimary,
+        onPrimary: AppColors.white,
+        secondary: AppColors.generalPrimary,
+        onSecondary: AppColors.generalPrimary,
+        background: AppColors.primary,
+        onBackground: AppColors.white));
 
 const List<Tab> tabs = [
   Tab(

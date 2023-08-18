@@ -1,22 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
 import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class ProfessionalExperienceAccordion extends StatelessWidget {
   final bool? showActions;
-  final String? details;
+  final ProfessionalExperienceModel? professionalExperience;
   final Function()? removeOnTap;
   final Function()? editOnTap;
 
   const ProfessionalExperienceAccordion(
       {super.key,
       this.showActions = false,
-      this.details,
+      this.professionalExperience,
       this.removeOnTap,
       this.editOnTap});
 
@@ -38,23 +41,26 @@ class ProfessionalExperienceAccordion extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      "Lawyer – Lawrence Firm LLC",
-                      style: AppTextStyle.bodyNormalMedium
-                          .copyWith(fontSize: 16.sp, height: 1.5),
-                    ),
+                    if (professionalExperience?.jobTitle != null)
+                      Text(
+                        "${professionalExperience?.jobTitle} – ${professionalExperience?.company}",
+                        style: AppTextStyle.bodyNormalMedium
+                            .copyWith(fontSize: 16.sp, height: 1.5),
+                      ),
                     WidgetSpacer(
                       height: 4.h,
                     ),
-                    Text(
-                      "Alabama · 2018 – 2020",
-                      style: AppTextStyle.captionRegular
-                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
-                    ),
-                    if (details != null)
+                    if (professionalExperience?.stateId != null)
                       Text(
-                        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus rhoncus fringilla elit, ut lobortis mauris luctus eget. Fusce id scelerisque orci, eget fermentum felis",
-                        style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
+                        "${Get.find<AppConfigController>().getStateNameFromId(int.parse(professionalExperience!.stateId!.toString()))} · ${professionalExperience?.startYear} – ${Get.find<AppConfigController>().checkForIsContinue(professionalExperience?.endYear)}",
+                        style: AppTextStyle.captionRegular.copyWith(
+                            fontSize: 12.sp, color: AppColors.generalSecondary),
+                      ),
+                    if (professionalExperience?.roleDescription != null)
+                      Text(
+                        "${professionalExperience?.roleDescription}",
+                        style: AppTextStyle.bodySmallRegular
+                            .copyWith(fontSize: 14.sp),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),

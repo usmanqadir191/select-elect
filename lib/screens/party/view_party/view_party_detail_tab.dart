@@ -50,7 +50,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                             .copyWith(fontSize: 20.w, height: 1.6),
                       ),
                       Padding(
-                        padding: EdgeInsets.only(top: 12.h, bottom: 6.h),
+                        padding: EdgeInsets.only(top: 4.h),
                         child: GeneralExpandableText(
                           max: partyController.detailList[index][1].length > 190
                               ? 0.24
@@ -89,10 +89,11 @@ class ViewPartyDetailTab extends StatelessWidget {
                       .copyWith(fontSize: 20.sp, height: 1.6),
                 ),
                 if (partyController.partyDetail?.page?.email?.isNotEmpty ==
-                    true)
+                        true &&
+                    partyController.partyDetail?.page?.email[0].isNotEmpty)
                   CommonInfoTile(
                       svg: AppAssets.envelope,
-                      data: partyController.partyDetail!.page!.email),
+                      data: partyController.partyDetail!.page!.email[0]),
                 const CommonInfoTile(
                     svg: AppAssets.envelope, data: "abc@gmail.com"),
                 if (partyController

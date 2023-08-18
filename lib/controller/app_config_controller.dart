@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:developer';
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
@@ -16,14 +18,56 @@ class AppConfigController extends GetxController implements GetxService {
   ///global objects or variables which holds get that we are getting from server
   List<GlobalPartyLevelModel> organizationIdeology = [];
   List<GlobalStateModel> states = [];
+  List<String> years = [];
+  List<String> endYears = [];
   List<GlobalPartyLevelModel> organizationTypes = [];
   List<GlobalPartyLevelModel> levels = [];
+
+  ///load countries data from assets
+  loadCountriesJsonFile(BuildContext context) async {
+    String data = await DefaultAssetBundle.of(context)
+        .loadString("assets/countries_list/countries.json");
+    final jsonResult = jsonDecode(data);
+    years = List<String>.from(jsonResult['countries'].map((e) => e)).toList();
+    print("countries => $jsonResult");
+  }
 
   ///function to update selected state
   ///
   updateStateId(int stateId) {
     currentStateId.value = stateId;
     update();
+  }
+
+  getEndYearList(int startYear) {
+    endYears = [];
+    for (int i = 0; i < years.length; i++) {
+      if (int.parse(years[i]) >= startYear) {
+        endYears.add(years[i]);
+      }
+    }
+    update();
+  }
+
+  ///function to get state name from state id
+  ///
+  getStateNameFromId(int id) {
+    for (GlobalStateModel state in states) {
+      if (state.id == id) {
+        return state.state;
+      }
+    }
+    return "";
+  }
+
+  ///check for is continue or completed
+  ///
+  checkForIsContinue(String year) {
+    if (int.parse(year) >= DateTime.now().year) {
+      return "Present";
+    } else {
+      return year;
+    }
   }
 
   ///get counties from state id API request

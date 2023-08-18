@@ -29,6 +29,10 @@ class ApiHelper {
   String createPolitician = "politicians";
   String getPoliticiansListing = "politicians/";
   String getPoliticianDetail = "politicians/";
+  String addProfessionalExperience = "professional-details";
+  String updateProfessionalExperience = "professional-details";
+  String addEducation = "education-details";
+  String updateEducationDetail = "professional-details";
   String getCounties = "counties/";
   String getStates = "states";
   String partyDetailsRelated = "parties/related";
@@ -41,6 +45,7 @@ class ApiHelper {
   String createOrganization = "organizations";
   String getOrganizations = "organizations";
   String getOrganizationDetail = "organizations/";
+  String addVolunteerExperience = "volunteer-details";
 
   ///function to get request URI
   ///
@@ -58,6 +63,13 @@ class ApiHelper {
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
       getPoliticiansListing: Uri.parse("$testingUrl/$getPoliticiansListing"),
       getPoliticianDetail: Uri.parse("$testingUrl/$getPoliticianDetail"),
+      addProfessionalExperience:
+          Uri.parse("$testingUrl/$addProfessionalExperience"),
+      updateProfessionalExperience:
+          Uri.parse("$testingUrl/$updateProfessionalExperience"),
+      addEducation: Uri.parse("$testingUrl/$addEducation"),
+      updateEducationDetail: Uri.parse("$testingUrl/$updateEducationDetail"),
+      addVolunteerExperience: Uri.parse("$testingUrl/$addVolunteerExperience"),
       isPhoneSignedUp: Uri.parse("$testingUrl/$isPhoneSignedUp"),
       getCounties: Uri.parse("$testingUrl/$getCounties"),
       partyDetailsRelated: Uri.parse("$testingUrl/$partyDetailsRelated"),
