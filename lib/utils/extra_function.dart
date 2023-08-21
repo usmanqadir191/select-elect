@@ -71,8 +71,7 @@ String? simpleValidator(String? value, String? validationMsg) {
 
 ///function to split full name
 ///into first and last name
-dynamic splitFullNameToFirstAndLastName(String fullName,
-    {bool? isSplitOnly = false}) {
+dynamic splitFullNameToFirstAndLastName(String fullName, {bool? isSplitOnly = false}) {
   var names = fullName.split(" ");
   if (names.length <= 2) {
     if (isSplitOnly!) {
@@ -117,8 +116,7 @@ String? getFirstLetterOfNames(String firstName, String lastName) {
 Future<Uri?> generateDynamicLink(String email) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
-      link: Uri.parse(
-          "https://selectelectstagging.page.link/resetPassword?email=$email"),
+      link: Uri.parse("https://selectelectstagging.page.link/resetPassword?email=$email"),
       uriPrefix: "https://selectelectstagging.page.link",
       androidParameters:
           const AndroidParameters(packageName: "com.selectnelect.greelogix"),
@@ -164,8 +162,7 @@ String? handleLinkData(PendingDynamicLinkData? data) {
 ///get dynamic link
 ///
 Future<String?> getDynamicLink() async {
-  PendingDynamicLinkData? data =
-      await FirebaseDynamicLinks.instance.getInitialLink();
+  PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
   if (data != null) {
     final queryParams = data.link.queryParameters;
     if (queryParams.isNotEmpty) {
@@ -366,6 +363,18 @@ const List<Tab> searchTabs = [
   Tab(
     child: Text(AppTexts.issues),
   )
+];
+
+const List<Tab> compareTAbs = [
+  Tab(
+    child: Text(AppTexts.generalElection),
+  ),
+  Tab(
+    child: Text(AppTexts.primaryElection),
+  ),
+  Tab(
+    child: Text(AppTexts.presidentialElection),
+  ),
 ];
 
 final List<String> items = [
