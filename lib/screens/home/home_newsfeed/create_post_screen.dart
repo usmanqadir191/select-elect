@@ -95,9 +95,11 @@ class CreatePostScreen extends StatelessWidget {
                               padding:
                                   EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
                               decoration: BoxDecoration(
-                                color: AppColors.primary100,
-                                borderRadius: BorderRadius.circular(kBorderRadius8),
-                              ),
+                                  // color: AppColors.primary100,
+                                  borderRadius: BorderRadius.circular(kBorderRadius8),
+                                  border: Border.all(
+                                    color: AppColors.generalTertiary,
+                                  )),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.center,

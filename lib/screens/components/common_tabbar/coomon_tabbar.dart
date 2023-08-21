@@ -8,6 +8,7 @@ Widget commonTabBar(
   EdgeInsetsGeometry? padding,
   bool? isScrollable,
   TabController? controller,
+  bool? showShadow = true,
 }) {
   return Container(
     width: double.infinity,
@@ -18,14 +19,16 @@ Widget commonTabBar(
         border: Border(
           bottom: BorderSide(width: 2, color: AppColors.primary.withOpacity(0.04)),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withOpacity(0.04),
-            blurRadius: 4,
-            spreadRadius: 0,
-            offset: const Offset(0, 4),
-          )
-        ]),
+        boxShadow: showShadow == true
+            ? [
+                BoxShadow(
+                  color: AppColors.primary.withOpacity(0.04),
+                  blurRadius: 4,
+                  spreadRadius: 0,
+                  offset: const Offset(0, 4),
+                )
+              ]
+            : []),
     child: TabBar(
       controller: controller,
       indicatorWeight: 2,
