@@ -13,6 +13,12 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
+import 'package:select_elect/screens/Report/notification_appeal_details.dart';
+import 'package:select_elect/screens/Report/notification_report_detail.dart';
+import 'package:select_elect/screens/Report/report_screen.dart';
+import 'package:select_elect/screens/Report/report_success.dart';
+import 'package:select_elect/screens/Report/reported_blocked_access.dart';
+import 'package:select_elect/screens/Report/send_appeal.dart';
 import 'package:select_elect/screens/authentication/change_password.dart';
 import 'package:select_elect/screens/authentication/forgot_password.dart';
 import 'package:select_elect/screens/authentication/login_screen.dart';
@@ -107,16 +113,13 @@ const routeSearch = '/routeSearch';
 const routePoliticiansScreen = '/routePoliticiansScreen';
 const routeIntroducePolitician = '/routeIntroducePolitician';
 const routeAddPolitician = '/routeAddPolitician';
-const routeAddPoliticianRequestSubmitted =
-    '/routeAddPoliticianRequestSubmitted';
+const routeAddPoliticianRequestSubmitted = '/routeAddPoliticianRequestSubmitted';
 const routeEditPoliticianProfile = '/routeEditPoliticianProfile';
 const routePoliticianName = '/routePoliticianName';
 const routePoliticianOfficialInfo = '/routePoliticianOfficialInfo';
 const routePoliticianExperience = '/routePoliticianExperience';
-const routePoliticianProfessionalExperience =
-    '/routePoliticianProfessionalExperience';
-const routePoliticianVolunteerExperience =
-    '/routePoliticianVolunteerExperience';
+const routePoliticianProfessionalExperience = '/routePoliticianProfessionalExperience';
+const routePoliticianVolunteerExperience = '/routePoliticianVolunteerExperience';
 const routePoliticianEducation = '/routePoliticianEducation';
 const routePoliticianPositionIssues = '/routePoliticianPositionIssues';
 const routeParties = '/routeParties';
@@ -143,6 +146,12 @@ const routeIssuesScreen = '/routeIssuesScreen';
 const routeViewIssue = '/routeViewIssue';
 const routeViewIssueStats = '/routeViewIssueStats';
 const routeOrganizations = '/routeOrganizations';
+const routeReport = '/routeReport';
+const routeReportSuccess = '/routeReportSuccess';
+const routeNotificationReportDetail = '/routeNotificationReportDetail';
+const routeNotificationSendAppeal = '/routeNotificationSendAppeal';
+const routeNotificationAppealDetails = '/routeNotificationAppealDetails';
+const routeAccountAccessBlock = '/routeAccountAccessBlock';
 
 class Routes {
   static final routes = [
@@ -154,15 +163,13 @@ class Routes {
         name: routeOnBoarding,
         page: () => const TKDismiss(OnBoarding()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeLogin,
         page: () => TKDismiss(LoginScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHome,
@@ -174,15 +181,13 @@ class Routes {
               isLogin: Get.arguments as bool?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeSignUp,
         page: () => TKDismiss(SignUpScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHomeBallotResult,
@@ -242,8 +247,7 @@ class Routes {
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeChangePassword,
@@ -251,8 +255,7 @@ class Routes {
               email: Get.arguments as String?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeEndorse,
@@ -305,8 +308,7 @@ class Routes {
         name: routeSearch,
         page: () => const TKDismiss(SearchScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<DiscoverSearchController>(
-              () => DiscoverSearchController());
+          Get.lazyPut<DiscoverSearchController>(() => DiscoverSearchController());
         })),
     GetPage(
         name: routePoliticiansScreen,
@@ -509,6 +511,30 @@ class Routes {
     GetPage(
       name: routeViewIssueStats,
       page: () => const TKDismiss(IssueStats()),
+    ),
+    GetPage(
+      name: routeReport,
+      page: () => const TKDismiss(ReportScreen()),
+    ),
+    GetPage(
+      name: routeReportSuccess,
+      page: () => const TKDismiss(ReportSuccess()),
+    ),
+    GetPage(
+      name: routeNotificationReportDetail,
+      page: () => const TKDismiss(NotificationReportDetail()),
+    ),
+    GetPage(
+      name: routeNotificationSendAppeal,
+      page: () => const TKDismiss(NotificationSendAppeal()),
+    ),
+    GetPage(
+      name: routeNotificationAppealDetails,
+      page: () => const TKDismiss(NotificationAppealDetails()),
+    ),
+    GetPage(
+      name: routeAccountAccessBlock,
+      page: () => const TKDismiss(AccountBlocked()),
     ),
   ];
 }

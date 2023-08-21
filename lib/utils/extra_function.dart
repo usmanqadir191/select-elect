@@ -533,3 +533,5 @@ final List<String> notificationPageFilter = [
   "Donald Trump",
   "Politician Name",
 ];
+
+final List<String> natureOfIssue = ["Issue 1", "Issue 2", "Issue 3", "Issue 4", "Other"];

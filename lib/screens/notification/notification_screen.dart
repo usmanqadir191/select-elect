@@ -77,8 +77,7 @@ class NotificationScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Row(
                 children: [
-                  if (notificationCon
-                          .selectedNotificationFilter.value.isNotEmpty ||
+                  if (notificationCon.selectedNotificationFilter.value.isNotEmpty ||
                       notificationCon.selectedSortFilter.value.isNotEmpty)
                     InkWell(
                       onTap: () {
@@ -101,21 +100,21 @@ class NotificationScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(40.r),
                       ),
                       onTap: () {
-                        notificationCon.updateSelectedNotificationFilter(
-                            AppTexts.unReadAll);
+                        notificationCon
+                            .updateSelectedNotificationFilter(AppTexts.unReadAll);
                       },
                       child: Container(
                         margin: EdgeInsets.only(right: 8.h),
                         child: CommonFilterChip(
                           text: AppTexts.unReadAll,
-                          bgColor: notificationCon
-                                  .selectedNotificationFilter.value.isEmpty
-                              ? AppColors.white
-                              : AppColors.primary,
-                          textColor: notificationCon
-                                  .selectedNotificationFilter.value.isEmpty
-                              ? AppColors.generalPrimary
-                              : AppColors.white,
+                          bgColor:
+                              notificationCon.selectedNotificationFilter.value.isEmpty
+                                  ? AppColors.white
+                                  : AppColors.primary,
+                          textColor:
+                              notificationCon.selectedNotificationFilter.value.isEmpty
+                                  ? AppColors.generalPrimary
+                                  : AppColors.white,
                         ),
                       ),
                     ),
@@ -125,13 +124,11 @@ class NotificationScreen extends StatelessWidget {
                       Util.notificationPagesSort();
                     },
                     child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
                       decoration: BoxDecoration(
-                          color:
-                              notificationCon.selectedSortFilter.value.isEmpty
-                                  ? AppColors.white
-                                  : AppColors.primary,
+                          color: notificationCon.selectedSortFilter.value.isEmpty
+                              ? AppColors.white
+                              : AppColors.primary,
                           borderRadius: BorderRadius.circular(50.r),
                           border: Border.all(color: AppColors.generalTertiary)),
                       child: Row(
@@ -141,8 +138,7 @@ class NotificationScreen extends StatelessWidget {
                                 ? AppTexts.sort
                                 : notificationCon.selectedSortFilter.value,
                             style: AppTextStyle.captionMedium.copyWith(
-                              color: notificationCon
-                                      .selectedSortFilter.value.isEmpty
+                              color: notificationCon.selectedSortFilter.value.isEmpty
                                   ? AppColors.generalPrimary
                                   : AppColors.white,
                             ),
@@ -152,10 +148,9 @@ class NotificationScreen extends StatelessWidget {
                           ),
                           Icon(
                             Icons.arrow_drop_down,
-                            color:
-                                notificationCon.selectedSortFilter.value.isEmpty
-                                    ? AppColors.generalPrimary
-                                    : AppColors.white,
+                            color: notificationCon.selectedSortFilter.value.isEmpty
+                                ? AppColors.generalPrimary
+                                : AppColors.white,
                           )
                         ],
                       ),
@@ -174,8 +169,13 @@ class NotificationScreen extends StatelessWidget {
                 physics: const ScrollPhysics(),
                 padding: EdgeInsets.only(bottom: Platform.isIOS ? 32.h : 16.h),
                 itemBuilder: (context, index) {
-                  return NotificationWidget(
-                    unRead: index == 0 || index == 1 || index == 2,
+                  return GestureDetector(
+                    onTap: () {
+                      Get.toNamed(routeAccountAccessBlock);
+                    },
+                    child: NotificationWidget(
+                      unRead: index == 0 || index == 1 || index == 2,
+                    ),
                   );
                 },
               ),

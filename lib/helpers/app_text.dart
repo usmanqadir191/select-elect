@@ -432,4 +432,17 @@ class AppTexts {
   static const String generalElection = "General Election";
   static const String primaryElection = "Primary Election";
   static const String presidentialElection = "Presidential Election";
+  static const String natureOfIssue = "Nature of Issue";
+  static const String writeYourComplainHere = "Write your complaint here...";
+  static const String writeYourAppealHere = "Write your appeal here...";
+  static const String reportSubmitted = "Report submitted";
+  static const String goBack = "Go Back";
+  static const String sendAppeal = "Send Appeal";
+  static const String appeal = "Appeal";
+  static const String temporarilyBlock = "Temporarily blocked";
+  static const String thisProfileHasBeenBlock =
+      "This profile has been blocked for 7 days. If you want, you can appeal against this decision or go back";
+  static const String yourProfileWasReported = "Your profile was reported";
+  static const String reportSuccessfullySubmitted =
+      "Your report has been submitted successfully";
 }

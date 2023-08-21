@@ -119,6 +119,7 @@ class AppAssets {
   static const crossCircle = "${assetsIcon}cross-circle.svg";
   static const switchAccount = "${assetsIcon}switch.svg";
   static const compareFilter = "${assetsIcon}compare_filter.svg";
+  static const blockAccess = "${assetsIcon}block_access.svg";
 
   ///Discover
   static const recentSvg = "${assetsIcon}recent.svg";
