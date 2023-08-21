@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
 import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class ProfessionalExperienceAccordion extends StatelessWidget {
   final bool? showActions;
@@ -52,7 +53,7 @@ class ProfessionalExperienceAccordion extends StatelessWidget {
                     ),
                     if (professionalExperience?.stateId != null)
                       Text(
-                        "${Get.find<AppConfigController>().getStateNameFromId(int.parse(professionalExperience!.stateId!.toString()))} · ${professionalExperience?.startYear} – ${Get.find<AppConfigController>().checkForIsContinue(professionalExperience?.endYear)}",
+                        "${Get.find<AppConfigController>().getStateNameFromId(int.parse(professionalExperience!.stateId!.toString()))} · ${professionalExperience?.startYear} – ${checkForIsContinue(professionalExperience?.endYear)}",
                         style: AppTextStyle.captionRegular.copyWith(
                             fontSize: 12.sp, color: AppColors.generalSecondary),
                       ),

@@ -77,11 +77,20 @@ class VendorDetails extends StatelessWidget {
                       style: AppTextStyle.bodySmallMedium,
                     ),
                     Container(
-                      height: 36.h,
+                      height: 40.h,
                       decoration: BoxDecoration(
-                          color: AppColors.primary,
+                          color: vendorController.localAddVendor.value
+                                      .vendorDetailModel?.isUnionShop ==
+                                  1
+                              ? AppColors.primary
+                              : AppColors.white,
                           border: Border.all(
-                              color: AppColors.generalTertiary, width: 1),
+                              color: vendorController.localAddVendor.value
+                                          .vendorDetailModel?.isUnionShop ==
+                                      1
+                                  ? AppColors.primary
+                                  : AppColors.generalTertiary,
+                              width: 1),
                           borderRadius: BorderRadius.circular(100.r)),
                       child: CustomSwitch(
                           value: vendorController.localAddVendor.value

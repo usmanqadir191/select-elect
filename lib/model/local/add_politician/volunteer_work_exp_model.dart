@@ -1,12 +1,14 @@
+import 'package:select_elect/model/global/global_state_model.dart';
+
 class VolunteerWorkExpModel {
   int? id;
   int? userId;
-  int? startYear;
-  int? endYear;
+  String? startYear;
+  String? endYear;
   dynamic stateId;
-  String? state;
+  GlobalStateModel? state;
   String? volunteerTitle;
-  String? partyOrCandidate;
+  String? organization;
   String? roleDescription;
   int? createdBy;
   int? updatedBy;
@@ -19,7 +21,7 @@ class VolunteerWorkExpModel {
       this.stateId,
       this.state,
       this.volunteerTitle,
-      this.partyOrCandidate,
+      this.organization,
       this.roleDescription,
       this.createdBy,
       this.updatedBy});
@@ -31,7 +33,7 @@ class VolunteerWorkExpModel {
     endYear = json['end_year'];
     stateId = json['state_id'];
     volunteerTitle = json['volunteer_title'];
-    partyOrCandidate = json['organization_name'];
+    organization = json['organization_name'];
     roleDescription = json['role_description'];
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
@@ -45,7 +47,7 @@ class VolunteerWorkExpModel {
     map['end_year'] = endYear;
     map['state_id'] = stateId;
     map['volunteer_title'] = volunteerTitle;
-    map['organization_name'] = partyOrCandidate;
+    map['organization_name'] = organization;
     map['role_description'] = roleDescription;
     map['created_by'] = createdBy;
     map['updated_by'] = updatedBy;

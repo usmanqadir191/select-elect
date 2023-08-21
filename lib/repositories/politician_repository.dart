@@ -4,11 +4,12 @@ import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
+import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model.dart';
 
 class PoliticianRepository extends ApiHelper {
-  ///add politician api function
+  ///add/create politician api function
   ///
   Future<GeneralResponseModel?> createPoliticianRepo(
       AddPoliticianMD addPoliticianMD) async {
@@ -134,8 +135,8 @@ class PoliticianRepository extends ApiHelper {
           super.getAuthHeader(), <String, dynamic>{
         "user_id": volunteerWorkExpModel.userId,
         "volunteer_title": volunteerWorkExpModel.volunteerTitle,
-        "organization_name": volunteerWorkExpModel.partyOrCandidate,
-        "state_id": volunteerWorkExpModel.stateId,
+        "organization_name": volunteerWorkExpModel.organization,
+        "state_id": volunteerWorkExpModel.state?.id.toString(),
         "start_year": volunteerWorkExpModel.startYear,
         "end_year": volunteerWorkExpModel.endYear,
         "role_description": volunteerWorkExpModel.roleDescription
@@ -143,7 +144,35 @@ class PoliticianRepository extends ApiHelper {
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("add educational details exception => ${e.toString()}");
+      log("add volunteer experience exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///add politician political experience api function
+  ///
+  Future<GeneralResponseModel?> addPoliticalExperienceRepo(
+      PoliticalExperienceModel politicalExperienceModel) async {
+    try {
+      dynamic resultData = await super.post(
+          "addPoliticalExperience",
+          super.getApiUrls()[addPoliticalExperience]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "user_id": politicalExperienceModel.userId,
+        "is_elected": politicalExperienceModel.wasElected == true ? "1" : "0",
+        "position_name": politicalExperienceModel.position,
+        "state_id": politicalExperienceModel.state?.id.toString(),
+        "start_year": politicalExperienceModel.startYear,
+        "end_year": politicalExperienceModel.endYear,
+        "election_type_id":
+            politicalExperienceModel.typeOfElection?.id.toString(),
+        "party_affiliation_id":
+            politicalExperienceModel.partyAffiliation?.id.toString(),
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("add political experience exception => ${e.toString()}");
       return null;
     }
   }

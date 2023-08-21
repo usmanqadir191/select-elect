@@ -53,6 +53,9 @@ class PoliticiansListing extends StatelessWidget {
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
                               onPressed: () {
+                                politicianController.politicianDetail = null;
+                                politicianController
+                                    .clearLocaleExperiencesFormsAndListing();
                                 politicianController.getPoliticianDetailRequest(
                                     politicianController
                                         .globalPoliticians![index].id!);

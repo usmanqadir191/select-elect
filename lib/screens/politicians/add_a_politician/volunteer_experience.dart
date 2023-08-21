@@ -82,6 +82,10 @@ class VolunteerExperienceScreen extends StatelessWidget {
                         } else {
                           return AddedVolunteerExperienceItem(
                             showActions: true,
+                            volunteerWorkExpModel: politiciansController
+                                .localPoliticianModel
+                                .value
+                                .volunteerWorks![index],
                             removeOnTap: () {
                               politiciansController
                                   .localPoliticianModel.value.volunteerWorks

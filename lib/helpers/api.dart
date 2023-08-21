@@ -14,7 +14,7 @@ class ApiHelper {
   ///
   String testingUrl = baseUrl;
 
-  ///API's end points
+  ///Authentication API's end points
   ///
   String loginWithEmail = "auth/login";
   String loginWithPhone = "auth/login/phone_number";
@@ -26,6 +26,9 @@ class ApiHelper {
   String changePassword = "auth/change_password";
   String isPhoneSignedUp = "auth/verify_phone_number";
   String resetPassword = "auth/password_reset";
+
+  ///politician related end points
+  ///
   String createPolitician = "politicians";
   String getPoliticiansListing = "politicians/";
   String getPoliticianDetail = "politicians/";
@@ -33,24 +36,41 @@ class ApiHelper {
   String updateProfessionalExperience = "professional-details";
   String addEducation = "education-details";
   String updateEducationDetail = "professional-details";
+  String addVolunteerExperience = "volunteer-details";
+  String addPoliticalExperience = "political-details";
+
+  ///counties and state related apis end points
+  ///
   String getCounties = "counties/";
   String getStates = "states";
   String partyDetailsRelated = "parties/related";
+
+  ///party related end points
+  ///
   String createParty = "parties";
   String getMyParties = "parties";
   String getPartyDetail = "parties/";
+
+  ///app config end point
+  ///
   String appConfig = "app-config";
+
+  ///vendor related end points
+  ///
   String createVendor = "vendors";
   String myVendorsListing = "vendors/";
+
+  ///organization related end points
+  ///
   String createOrganization = "organizations";
   String getOrganizations = "organizations";
   String getOrganizationDetail = "organizations/";
-  String addVolunteerExperience = "volunteer-details";
 
   ///function to get request URI
   ///
   Map<String, Uri> getApiUrls() {
     return <String, Uri>{
+      ///authentication URIs
       loginWithEmail: Uri.parse("$testingUrl/$loginWithEmail"),
       signUpWithEmail: Uri.parse("$testingUrl/$signUpWithEmail"),
       signUpWithGoogle: Uri.parse("$testingUrl/$signUpWithGoogle"),
@@ -60,6 +80,9 @@ class ApiHelper {
       forgotPassword: Uri.parse("$testingUrl/$forgotPassword"),
       changePassword: Uri.parse("$testingUrl/$changePassword"),
       resetPassword: Uri.parse("$testingUrl/$resetPassword"),
+      isPhoneSignedUp: Uri.parse("$testingUrl/$isPhoneSignedUp"),
+
+      ///politician URIs
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
       getPoliticiansListing: Uri.parse("$testingUrl/$getPoliticiansListing"),
       getPoliticianDetail: Uri.parse("$testingUrl/$getPoliticianDetail"),
@@ -70,15 +93,24 @@ class ApiHelper {
       addEducation: Uri.parse("$testingUrl/$addEducation"),
       updateEducationDetail: Uri.parse("$testingUrl/$updateEducationDetail"),
       addVolunteerExperience: Uri.parse("$testingUrl/$addVolunteerExperience"),
-      isPhoneSignedUp: Uri.parse("$testingUrl/$isPhoneSignedUp"),
+      addPoliticalExperience: Uri.parse("$testingUrl/$addPoliticalExperience"),
+
+      ///App config URIs
+      ///
+      appConfig: Uri.parse("$testingUrl/$appConfig"),
       getCounties: Uri.parse("$testingUrl/$getCounties"),
       partyDetailsRelated: Uri.parse("$testingUrl/$partyDetailsRelated"),
+
+      ///party related URIs
       createParty: Uri.parse("$testingUrl/$createParty"),
       getMyParties: Uri.parse("$testingUrl/$getMyParties"),
       getPartyDetail: Uri.parse("$testingUrl/$getPartyDetail"),
-      appConfig: Uri.parse("$testingUrl/$appConfig"),
+
+      ///Vendors(businesses) related URIs
       createVendor: Uri.parse("$testingUrl/$createVendor"),
       myVendorsListing: Uri.parse("$testingUrl/$myVendorsListing"),
+
+      ///organization related URIs
       createOrganization: Uri.parse("$testingUrl/$createOrganization"),
       getOrganizations: Uri.parse("$testingUrl/$getOrganizations"),
       getOrganizationDetail: Uri.parse("$testingUrl/$getOrganizationDetail"),
@@ -261,6 +293,7 @@ class ApiHelper {
     var connectivityResult = await (Connectivity().checkConnectivity());
     if (connectivityResult == ConnectivityResult.mobile ||
         connectivityResult == ConnectivityResult.ethernet ||
+        connectivityResult == ConnectivityResult.other ||
         connectivityResult == ConnectivityResult.wifi) {
       return true;
     } else {

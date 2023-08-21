@@ -40,6 +40,8 @@ class AddEducationForm extends StatelessWidget {
                   Expanded(
                     child: CommonDropdownFormField(
                       label: AppTexts.startYear,
+                      value: politicianController
+                          .localEducationModel.value.startYear,
                       isRequired: true,
                       hintText: Text(
                         AppTexts.startYear,
@@ -48,7 +50,7 @@ class AddEducationForm extends StatelessWidget {
                             color: AppColors.generalPlaceHolder),
                       ),
                       items: Get.find<AppConfigController>()
-                          .years
+                          .getStartYearsTillCurrentYear()
                           .map((String item) => DropdownMenuItem<String>(
                                 value: item,
                                 child: Text(
@@ -65,6 +67,12 @@ class AddEducationForm extends StatelessWidget {
                             null;
                         Get.find<AppConfigController>()
                             .getEndYearList(int.parse(value));
+                        politicianController.update();
+                        return null;
+                      },
+                      onSaved: (dynamic value) {
+                        politicianController
+                            .localEducationModel.value.startYear = value;
                         politicianController.update();
                         return null;
                       },
@@ -105,6 +113,12 @@ class AddEducationForm extends StatelessWidget {
                         politicianController.update();
                         return null;
                       },
+                      onSaved: (dynamic value) {
+                        politicianController.localEducationModel.value.endYear =
+                            value;
+                        politicianController.update();
+                        return null;
+                      },
                       validator: (value) {
                         return simpleValidator(value, null);
                       },
@@ -139,6 +153,11 @@ class AddEducationForm extends StatelessWidget {
                         ))
                     .toList(),
                 onChanged: (dynamic value) {
+                  politicianController.localEducationModel.value.state = value;
+                  politicianController.update();
+                  return null;
+                },
+                onSaved: (dynamic value) {
                   politicianController.localEducationModel.value.state = value;
                   politicianController.update();
                   return null;

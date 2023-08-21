@@ -48,7 +48,7 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                             color: AppColors.generalPlaceHolder),
                       ),
                       items: Get.find<AppConfigController>()
-                          .years
+                          .getStartYearsTillCurrentYear()
                           .map((String item) => DropdownMenuItem<String>(
                                 value: item,
                                 child: Text(
@@ -63,6 +63,7 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                             .startYear = value;
                         politicianController
                             .localProfessionalExperience.value.endYear = null;
+                        politicianController.update();
                         Get.find<AppConfigController>()
                             .getEndYearList(int.parse(value));
                         politicianController.update();

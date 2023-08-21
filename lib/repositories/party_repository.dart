@@ -29,7 +29,7 @@ class PartyRepository extends ApiHelper {
           addPartyModel.partyDetails.partyAffiliation?.id.toString(),
       "state_id": addPartyModel.partyDetails.state?.id.toString(),
       "county_id": addPartyModel.partyDetails.county?.id.toString(),
-      "ideology": addPartyModel.partyDetails.ideology,
+      "ideology": addPartyModel.partyDetails.ideology?.id.toString(),
       "mission_statement": addPartyModel.partyDetails.missionStatement,
       "email": addPartyModel.partyContactInfo?.emails ?? [],
       "phone_number": addPartyModel.partyContactInfo?.phone ?? [],

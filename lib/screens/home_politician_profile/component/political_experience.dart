@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PoliticalExperienceAccordion extends StatelessWidget {
   final Widget? badge;
+  final PoliticalExperienceModel? politicalExperienceModel;
   final bool? showActions;
   final Function()? removeOnTap;
   final Function()? editOnTap;
@@ -18,7 +22,8 @@ class PoliticalExperienceAccordion extends StatelessWidget {
       this.badge,
       this.showActions = false,
       this.removeOnTap,
-      this.editOnTap});
+      this.editOnTap,
+      this.politicalExperienceModel});
 
   @override
   Widget build(BuildContext context) {
@@ -38,15 +43,17 @@ class PoliticalExperienceAccordion extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "DEMOCRATS",
-                    style: AppTextStyle.captionBold
-                        .copyWith(color: AppColors.generalSecondary, fontSize: 12.sp),
+                    Get.find<AppConfigController>().getPartyNameFromId(
+                            politicalExperienceModel!.partyAffiliationId!) ??
+                        "",
+                    style: AppTextStyle.captionBold.copyWith(
+                        color: AppColors.generalSecondary, fontSize: 12.sp),
                   ),
                   WidgetSpacer(
                     height: 4.h,
                   ),
                   Text(
-                    "President of the United States",
+                    politicalExperienceModel?.position ?? "",
                     style: AppTextStyle.bodyNormalBold
                         .copyWith(fontSize: 16.sp, height: 1.5),
                   ),
@@ -54,9 +61,9 @@ class PoliticalExperienceAccordion extends StatelessWidget {
                     height: 2.h,
                   ),
                   Text(
-                    "Alabama · General Elections 2024",
-                    style: AppTextStyle.captionRegular
-                        .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
+                    "${Get.find<AppConfigController>().getStateNameFromId(int.parse(politicalExperienceModel!.stateId!.toString()))} · ${Get.find<AppConfigController>().getElectionNameFromId(politicalExperienceModel!.electionTypeId!)} ${politicalExperienceModel?.startYear}",
+                    style: AppTextStyle.captionRegular.copyWith(
+                        fontSize: 12.sp, color: AppColors.generalSecondary),
                   ),
                 ],
               ),

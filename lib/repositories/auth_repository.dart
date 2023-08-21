@@ -314,7 +314,6 @@ class AuthenticationRepository extends ApiHelper {
         Util.dismiss();
         if (value.user != null) {
           firebaseAuth.signOut();
-          Util.showErrorSnackBar(AppTexts.phoneVerified);
           return true;
         } else {
           Util.dismiss();

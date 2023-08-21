@@ -1,6 +1,8 @@
 import 'package:select_elect/model/global/page.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
+import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
+import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model.dart';
 
 class GlobalPoliticianModel {
   GlobalPoliticianModel({
@@ -13,6 +15,9 @@ class GlobalPoliticianModel {
     this.prefix,
     this.dob,
     this.page,
+    this.politicalExperiences,
+    this.professionalExperiences,
+    this.educations,
     this.createdBy,
     this.updatedBy,
     this.createdAt,
@@ -33,10 +38,20 @@ class GlobalPoliticianModel {
       educations = List<EducationModel>.from(json['educational_details']
           .map((e) => EducationModel.fromJson(e))).toList();
     }
+    if (json['political_details'] != null) {
+      politicalExperiences = List<PoliticalExperienceModel>.from(
+          json['political_details']
+              .map((e) => PoliticalExperienceModel.fromJson(e))).toList();
+    }
     if (json['professional_details'] != null) {
       professionalExperiences = List<ProfessionalExperienceModel>.from(
           json['professional_details']
               .map((e) => ProfessionalExperienceModel.fromJson(e))).toList();
+    }
+    if (json['volunteer_details'] != null) {
+      volunteerWorks = List<VolunteerWorkExpModel>.from(
+          json['volunteer_details']
+              .map((e) => VolunteerWorkExpModel.fromJson(e))).toList();
     }
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
@@ -53,8 +68,10 @@ class GlobalPoliticianModel {
   dynamic prefix;
   String? dob;
   Page? page;
+  List<PoliticalExperienceModel>? politicalExperiences;
   List<ProfessionalExperienceModel>? professionalExperiences;
   List<EducationModel>? educations;
+  List<VolunteerWorkExpModel>? volunteerWorks;
   int? createdBy;
   int? updatedBy;
   String? createdAt;
@@ -76,8 +93,16 @@ class GlobalPoliticianModel {
     if (educations != null) {
       map['educational_details'] = educations?.map((e) => e.toJson()).toList();
     }
+    if (volunteerWorks != null) {
+      map['volunteer_details'] =
+          volunteerWorks?.map((e) => e.toJson()).toList();
+    }
+    if (politicalExperiences != null) {
+      map['political_details'] =
+          politicalExperiences?.map((e) => e.toJson()).toList();
+    }
     if (professionalExperiences != null) {
-      map['educational_details'] =
+      map['professional_details'] =
           professionalExperiences?.map((e) => e.toJson()).toList();
     }
     map['created_by'] = createdBy;

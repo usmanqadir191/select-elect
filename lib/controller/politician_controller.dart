@@ -326,7 +326,28 @@ class PoliticianController extends GetxController
     }
   }
 
-  ///check for add professional experience button's state
+  ///validate politician volunteer work form
+  ///
+  bool validateVolunteerForm() {
+    if (politicianOfficialKey.currentState!.validate()) {
+      politicianOfficialKey.currentState?.save();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  /// validate political experience
+  bool validatePoliticalExperienceForm() {
+    if (politicianOfficialKey.currentState!.validate()) {
+      politicianOfficialKey.currentState?.save();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///check for add education details button's state
   ///
   bool checkAddEducationFormButtonState() {
     if (localEducationModel.value.startYear != null &&
@@ -337,6 +358,48 @@ class PoliticianController extends GetxController
     } else {
       return false;
     }
+  }
+
+  ///check for add volunteer experience button's state
+  ///
+  bool checkAddVolunteerExperienceFormButtonState() {
+    if (localVolunteerExperienceModel.value.startYear != null &&
+        localVolunteerExperienceModel.value.endYear != null &&
+        localVolunteerExperienceModel.value.state != null &&
+        localVolunteerExperienceModel.value.volunteerTitle != null) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///check for add political experience button's state
+  ///
+  bool checkAddPoliticalExperienceFormButtonState() {
+    if (localPoliticalExperience.value.startYear != null &&
+        localPoliticalExperience.value.endYear != null &&
+        localPoliticalExperience.value.typeOfElection != null &&
+        localPoliticalExperience.value.state != null &&
+        localPoliticalExperience.value.position != null &&
+        localPoliticalExperience.value.partyAffiliation != null) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///function to clear locale forms and listing
+  ///of politician education and experiences
+  ///
+  clearLocaleExperiencesFormsAndListing() {
+    currentPoliticianId.value = 0;
+    localPoliticianModel.value = AddPoliticianMD();
+    localPoliticalExperience.value = PoliticalExperienceModel();
+    localVolunteerExperienceModel.value = VolunteerWorkExpModel();
+    localProfessionalExperience.value = ProfessionalExperienceModel();
+    localEducationModel.value = EducationModel();
+    localVerificationModel.value = VerificationModel();
+    update();
   }
 
   ///dispose dob controller
@@ -365,6 +428,7 @@ class PoliticianController extends GetxController
       currentPoliticianId.value = generalResponseModel.data['id'];
       localPoliticianModel.value.politicianNames = PoliticianNameMD();
       localPoliticianModel.value.officialInfo = OfficialInfoModel();
+      dobController.clear();
       localPoliticianModel.value.is18YearsOld = false;
       localPoliticianModel.value.isAmericanCitizen = false;
       getPoliticiansListingRequest();
@@ -405,6 +469,7 @@ class PoliticianController extends GetxController
   ///get politician detail
   ///
   getPoliticianDetailRequest(int id) async {
+    currentPoliticianId.value = id;
     try {
       GeneralResponseModel? generalResponseModel =
           await politicianRepository.getPoliticianDetailRepo(id);
@@ -482,7 +547,7 @@ class PoliticianController extends GetxController
         Util.showToast(AppTexts.errorTryAGainLater);
       }
     } catch (e) {
-      log("exception in add professional experience request => ${e.toString()}");
+      log("exception in add education details request => ${e.toString()}");
       Util.dismiss();
     }
     update();
@@ -490,17 +555,17 @@ class PoliticianController extends GetxController
 
   ///add volunteer detail of a politician
   ///
-
-  addVolunteerDetailRequest(EducationModel educationModel) async {
+  addVolunteerDetailRequest(VolunteerWorkExpModel volunteerWorkExpModel) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel = await politicianRepository
-          .addEducationalAchievementsRepo(educationModel);
+          .addVolunteerDetailRepo(volunteerWorkExpModel);
       if (generalResponseModel?.status?.success == true) {
-        localPoliticianModel.value.isAddingEducation = false;
-        localPoliticianModel.value.educations ??= [];
-        localPoliticianModel.value.educations
-            ?.add(EducationModel.fromJson(generalResponseModel?.data));
+        localPoliticianModel.value.isAddingVolunteerExp = false;
+        localVolunteerExperienceModel.value = VolunteerWorkExpModel();
+        localPoliticianModel.value.volunteerWorks ??= [];
+        localPoliticianModel.value.volunteerWorks
+            ?.add(VolunteerWorkExpModel.fromJson(generalResponseModel?.data));
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
         update();
@@ -513,7 +578,39 @@ class PoliticianController extends GetxController
         Util.showToast(AppTexts.errorTryAGainLater);
       }
     } catch (e) {
-      log("exception in add professional experience request => ${e.toString()}");
+      log("exception in add volunteer experience request => ${e.toString()}");
+      Util.dismiss();
+    }
+    update();
+  }
+
+  ///add volunteer detail of a politician
+  ///
+  addPoliticalExperienceRequest(
+      PoliticalExperienceModel politicalExperienceModel) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel = await politicianRepository
+          .addPoliticalExperienceRepo(politicalExperienceModel);
+      if (generalResponseModel?.status?.success == true) {
+        localPoliticianModel.value.isAddingPoliticalExperience = false;
+        localPoliticalExperience.value = PoliticalExperienceModel();
+        localPoliticianModel.value.politicalExperiences ??= [];
+        localPoliticianModel.value.politicalExperiences?.add(
+            PoliticalExperienceModel.fromJson(generalResponseModel?.data));
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in add political experience request => ${e.toString()}");
       Util.dismiss();
     }
     update();

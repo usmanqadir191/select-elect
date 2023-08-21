@@ -14,10 +14,8 @@ import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
-import 'package:select_elect/screens/components/party_ideology_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
-import 'package:select_elect/screens/components/text_field/phone_field_widgets.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class AddPartyDetailScreen extends StatelessWidget {
@@ -120,21 +118,24 @@ class AddPartyDetailScreen extends StatelessWidget {
                   height: 16.h,
                 ),
 
-                ///election year dropdown
+                ///party affiliation dropdown
                 CommonDropdownFormField(
                   label: AppTexts.addPartyAffiliation,
-                  value: party.first,
+                  value: partyController
+                      .localAddParty.value.partyDetails.partyAffiliation,
                   isRequired: true,
                   hintText: Text(
                     AppTexts.partyAffiliation,
                     style: AppTextStyle.bodyNormalRegular.copyWith(
                         fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
-                  items: party
-                      .map((String item) => DropdownMenuItem<String>(
+                  items: Get.find<AppConfigController>()
+                      .partyAffiliations
+                      .map((GlobalPartyLevelModel item) =>
+                          DropdownMenuItem<GlobalPartyLevelModel>(
                             value: item,
                             child: Text(
-                              item,
+                              item.name ?? "",
                               style: AppTextStyle.bodyNormalRegular,
                               // overflow: TextOverflow.ellipsis,
                             ),
@@ -149,15 +150,38 @@ class AddPartyDetailScreen extends StatelessWidget {
                 WidgetSpacer(
                   height: 16.h,
                 ),
-                PhoneFieldWidgets.phoneFieldLabel(labelText: AppTexts.ideology),
-                WidgetSpacer(
-                  height: 8.h,
-                ),
-                PartyIdeologyComponent(
-                  selected: "Right",
-                  leftOnTap: () {
+                CommonDropdownFormField(
+                  label: AppTexts.ideology,
+                  value: Get.find<AppConfigController>()
+                      .organizationIdeology
+                      .first,
+                  isRequired: true,
+                  hintText: Text(
+                    AppTexts.ideology,
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                  ),
+                  items: Get.find<AppConfigController>()
+                      .organizationIdeology
+                      .map((GlobalPartyLevelModel item) =>
+                          DropdownMenuItem<GlobalPartyLevelModel>(
+                            value: item,
+                            child: Text(
+                              item.name ?? "",
+                              style: AppTextStyle.bodyNormalRegular,
+                              // overflow: TextOverflow.ellipsis,
+                            ),
+                          ))
+                      .toList(),
+                  onChanged: (dynamic value) {
                     partyController.addUpPartyDetailsToLocal(
-                        AppTexts.left, PartyDetailEnums.ideology);
+                        value, PartyDetailEnums.ideology);
+                    return null;
+                  },
+                  onSaved: (value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.ideology);
+                    return null;
                   },
                 ),
                 WidgetSpacer(

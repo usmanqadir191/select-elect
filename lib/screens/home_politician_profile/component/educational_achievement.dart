@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
 import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 import '../../../constants/constants.dart';
 
@@ -54,7 +55,7 @@ class EducationAchievement extends StatelessWidget {
                     if (educationModel?.state != null ||
                         educationModel?.startYear != null)
                       Text(
-                        "${Get.find<AppConfigController>().getStateNameFromId(int.parse(educationModel!.stateId.toString()))} · ${educationModel?.startYear} – ${Get.find<AppConfigController>().checkForIsContinue(educationModel?.endYear)}",
+                        "${Get.find<AppConfigController>().getStateNameFromId(int.parse(educationModel!.stateId.toString()))} · ${educationModel?.startYear} – ${checkForIsContinue(educationModel?.endYear)}",
                         style: AppTextStyle.captionRegular.copyWith(
                             fontSize: 12.sp, color: AppColors.generalSecondary),
                         maxLines: 2,

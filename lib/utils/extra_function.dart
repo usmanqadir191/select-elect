@@ -189,6 +189,16 @@ List<TextInputFormatter> phoneInputFormatters() {
   ];
 }
 
+///check for is continue or completed
+///
+checkForIsContinue(String year) {
+  if (int.parse(year) >= DateTime.now().year) {
+    return "Present";
+  } else {
+    return year;
+  }
+}
+
 Future shareIndent(String? subject, String text) async {
   await Share.share(text, subject: subject);
 }

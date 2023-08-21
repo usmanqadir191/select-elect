@@ -13,6 +13,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/political_experience.dart';
 import 'package:select_elect/screens/politicians/add_politician_forms/add_political_experience_form.dart';
 import 'package:select_elect/screens/politicians/components/add_detail_placeholder.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class PoliticalExperienceScreen extends StatelessWidget {
   final bool? showAppBar;
@@ -83,12 +84,26 @@ class PoliticalExperienceScreen extends StatelessWidget {
                           );
                         } else {
                           return PoliticalExperienceAccordion(
-                            badge: index == 0
+                            badge: checkForIsContinue(politiciansController
+                                        .localPoliticianModel
+                                        .value
+                                        .politicalExperiences![index]
+                                        .endYear!) ==
+                                    "Present"
                                 ? const PositionRunningBadge()
-                                : index == 1
+                                : politiciansController
+                                            .localPoliticianModel
+                                            .value
+                                            .politicalExperiences![index]
+                                            .wasElected ==
+                                        true
                                     ? const PositionElectedBadge()
                                     : null,
                             showActions: true,
+                            politicalExperienceModel: politiciansController
+                                .localPoliticianModel
+                                .value
+                                .politicalExperiences![index],
                             removeOnTap: () {
                               politiciansController.localPoliticianModel.value
                                   .politicalExperiences

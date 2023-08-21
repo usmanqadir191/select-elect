@@ -56,6 +56,8 @@ class OrganizationDetailPage extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonTextFieldNewWithLabel(
+                    initialText: partyController
+                        .localAddParty.value.partyDetails.partyName,
                     outerLabelText: AppTexts.organizationName,
                     isRequired: true,
                     contentPadding:
@@ -93,6 +95,11 @@ class OrganizationDetailPage extends StatelessWidget {
                       .toList(),
                   value: Get.find<AppConfigController>().levels.first,
                   onChanged: (dynamic value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.partyLevel);
+                    return null;
+                  },
+                  onSaved: (dynamic value) {
                     partyController.addUpPartyDetailsToLocal(
                         value, PartyDetailEnums.partyLevel);
                     return null;
@@ -139,7 +146,7 @@ class OrganizationDetailPage extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonDropdownFormField(
-                  label: AppTexts.organizationPosition,
+                  label: AppTexts.organizationIdeology,
                   isRequired: true,
                   items: Get.find<AppConfigController>()
                       .organizationIdeology
@@ -158,6 +165,14 @@ class OrganizationDetailPage extends StatelessWidget {
                       .organizationIdeology
                       .first,
                   onChanged: (dynamic value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.organizationIdeology);
+                    return null;
+                  },
+                  validator: (dynamic value) {
+                    return simpleValidator(value?.name, null);
+                  },
+                  onSaved: (dynamic value) {
                     partyController.addUpPartyDetailsToLocal(
                         value, PartyDetailEnums.organizationIdeology);
                     return null;
@@ -194,14 +209,19 @@ class OrganizationDetailPage extends StatelessWidget {
                         value, PartyDetailEnums.typeOfOrganization);
                     return null;
                   },
+                  validator: (value) {
+                    return simpleValidator(value?.name, null);
+                  },
                 ),
                 WidgetSpacer(
                   height: 16.h,
                 ),
                 CommonTextFieldNewWithLabel(
+                  initialText:
+                      partyController.localAddParty.value.partyDetails.address,
                   isRequired: true,
                   hintText: "Arizona,USA",
-                  outerLabelText: AppTexts.location,
+                  outerLabelText: AppTexts.address,
                   onSaved: (value) {
                     partyController.addUpPartyDetailsToLocal(
                         value, PartyDetailEnums.address);
