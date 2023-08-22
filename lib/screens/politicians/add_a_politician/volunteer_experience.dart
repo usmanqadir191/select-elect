@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -11,6 +14,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/politicians/add_politician_forms/add_volunteer_experience_form.dart';
 import 'package:select_elect/screens/politicians/components/add_detail_placeholder.dart';
 import 'package:select_elect/screens/politicians/experiences_listing_items/added_volunteer_exp_item.dart';
+import 'package:select_elect/utils/util.dart';
 
 class VolunteerExperienceScreen extends StatelessWidget {
   final bool? showAppBar;
@@ -25,7 +29,10 @@ class VolunteerExperienceScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                centerTitle: false,
+                title: showAppBar == true
+                    ? politiciansController.politicianDetail?.page?.displayName
+                    : null)
             : null,
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -87,10 +94,27 @@ class VolunteerExperienceScreen extends StatelessWidget {
                                 .value
                                 .volunteerWorks![index],
                             removeOnTap: () {
+                              Util.deletePoliticianPage(
+                                  AppTexts.recordDeleteWaningHeading,
+                                  "${politiciansController.localPoliticianModel.value.volunteerWorks![index].volunteerTitle} ${AppTexts.recordDeleteWaningDetail}",
+                                  () {
+                                politiciansController
+                                    .localPoliticianModel.value.volunteerWorks
+                                    ?.removeAt(index);
+                                Get.back();
+                                politiciansController.update();
+                              });
+                            },
+                            editOnTap: () {
+                              log(jsonEncode(politiciansController
+                                  .localPoliticianModel
+                                  .value
+                                  .volunteerWorks![index]
+                                  .toJson()));
                               politiciansController
-                                  .localPoliticianModel.value.volunteerWorks
-                                  ?.removeAt(index);
-                              politiciansController.update();
+                                  .dataAssignmentToEditUpdateVolunteerExperience(
+                                      politiciansController.localPoliticianModel
+                                          .value.volunteerWorks![index]);
                             },
                           );
                         }

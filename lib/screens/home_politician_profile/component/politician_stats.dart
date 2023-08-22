@@ -349,6 +349,22 @@ class PoliticianStats extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
             ),
           ),
+        if (isPrivateView ?? false)
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+            child: SizedBox(
+              height: 52.h,
+              width: double.infinity,
+              child: MainButton(
+                  onTap: () {
+                    Get.toNamed(routeAnnounceCandidacy, arguments: true);
+                  },
+                  isActive: true,
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
+                  title: AppTexts.announceCandidacy),
+            ),
+          ),
       ],
     );
   }

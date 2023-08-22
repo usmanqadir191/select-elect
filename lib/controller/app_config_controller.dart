@@ -41,6 +41,72 @@ class AppConfigController extends GetxController implements GetxService {
     update();
   }
 
+  ///function to get organization ideology object from ideology id
+  ///
+  GlobalPartyLevelModel? getOrganizationIdeologyFromId(int id) {
+    for (GlobalPartyLevelModel ideology in organizationIdeology) {
+      if (ideology.id == id) {
+        return ideology;
+      }
+    }
+    return null;
+  }
+
+  ///function to get state object from state id
+  ///
+  GlobalStateModel? getStateObjectFromId(int id) {
+    for (GlobalStateModel state in states) {
+      if (state.id == id) {
+        return state;
+      }
+    }
+    return null;
+  }
+
+  ///function to get organization type object from type id
+  ///
+  GlobalPartyLevelModel? getOrganizationTypeFromId(int id) {
+    for (GlobalPartyLevelModel type in organizationTypes) {
+      if (type.id == id) {
+        return type;
+      }
+    }
+    return null;
+  }
+
+  ///function to get object of level from level id
+  ///
+  GlobalPartyLevelModel? getLevelObjectFromId(int id) {
+    for (GlobalPartyLevelModel level in levels) {
+      if (level.id == id) {
+        return level;
+      }
+    }
+    return null;
+  }
+
+  ///function to get object of party affiliation from id
+  ///
+  GlobalPartyLevelModel? getAffiliationObjectFromId(int id) {
+    for (GlobalPartyLevelModel affiliation in partyAffiliations) {
+      if (affiliation.id == id) {
+        return affiliation;
+      }
+    }
+    return null;
+  }
+
+  ///function to get object of election type from id
+  ///
+  GlobalPartyLevelModel? getElectionTypeObjectFromId(int id) {
+    for (GlobalPartyLevelModel electionType in electionTypes) {
+      if (electionType.id == id) {
+        return electionType;
+      }
+    }
+    return null;
+  }
+
   getEndYearList(int startYear) {
     endYears = [];
     for (int i = 0; i < years.length; i++) {
@@ -94,6 +160,19 @@ class AppConfigController extends GetxController implements GetxService {
       }
     }
     return startYears;
+  }
+
+  ///function to get future years from start
+  ///year to announce a candidate
+  ///
+  List<String> getFutureYearsStartingFromCurrentYear() {
+    List<String> futureYears = [];
+    for (String year in years) {
+      if (int.parse(year) >= DateTime.now().year) {
+        futureYears.add(year);
+      }
+    }
+    return futureYears;
   }
 
   ///get counties from state id API request

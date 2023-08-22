@@ -7,6 +7,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -24,7 +25,10 @@ class PoliticianName extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                centerTitle: false,
+                title: showAppBar == true
+                    ? politicianController.politicianDetail?.page?.displayName
+                    : null)
             : null,
         body: Form(
           key: politicianController.politicianNamesKey,
@@ -54,9 +58,8 @@ class PoliticianName extends StatelessWidget {
                   CommonTextFieldNewWithLabel(
                       outerLabelText: AppTexts.prefix,
                       isRequired: false,
-                      initialText: politicianController.localPoliticianModel
-                              .value.politicianNames?.prefix ??
-                          "",
+                      initialText: politicianController
+                          .localPoliticianModel.value.politicianNames?.prefix,
                       capitalization: TextCapitalization.words,
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 12.h),
@@ -86,8 +89,7 @@ class PoliticianName extends StatelessWidget {
                       isRequired: true,
                       capitalization: TextCapitalization.words,
                       initialText: politicianController.localPoliticianModel
-                              .value.politicianNames?.firstName ??
-                          "",
+                          .value.politicianNames?.firstName,
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 12.h),
                       inputType: TextInputType.name,
@@ -112,8 +114,7 @@ class PoliticianName extends StatelessWidget {
                       isRequired: false,
                       inputType: TextInputType.name,
                       initialText: politicianController.localPoliticianModel
-                              .value.politicianNames?.middleName ??
-                          "",
+                          .value.politicianNames?.middleName,
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
@@ -140,9 +141,8 @@ class PoliticianName extends StatelessWidget {
                       isRequired: true,
                       capitalization: TextCapitalization.none,
                       inputType: TextInputType.name,
-                      initialText: politicianController.localPoliticianModel
-                              .value.politicianNames?.lastName ??
-                          "",
+                      initialText: politicianController
+                          .localPoliticianModel.value.politicianNames?.lastName,
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
@@ -165,9 +165,8 @@ class PoliticianName extends StatelessWidget {
                       isRequired: false,
                       capitalization: TextCapitalization.none,
                       inputType: TextInputType.name,
-                      initialText: politicianController.localPoliticianModel
-                              .value.politicianNames?.suffix ??
-                          "",
+                      initialText: politicianController
+                          .localPoliticianModel.value.politicianNames?.suffix,
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
@@ -186,6 +185,30 @@ class PoliticianName extends StatelessWidget {
                             value, PoliticianNameEnums.suffix);
                       },
                       filled: false),
+                  if (showAppBar == true)
+                    WidgetSpacer(
+                      height: 24.h,
+                    ),
+                  if (showAppBar == true)
+                    SizedBox(
+                      width: double.infinity,
+                      child: MainButton(
+                          onTap: () {
+                            if (politicianController
+                                .validatePoliticianNamesForm()) {
+                              if (politicianController.localPoliticianModel
+                                      .value.politicianNames?.isUpdate ??
+                                  false) {
+                                ///TODO of update politician names detail
+                              }
+                            }
+                          },
+                          isActive: politicianController
+                              .checkForPoliticianNamesUpdateButtonState(),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 20.w, vertical: 8.5.h),
+                          title: AppTexts.update),
+                    ),
                   WidgetSpacer(
                     height: 40.h,
                   ),

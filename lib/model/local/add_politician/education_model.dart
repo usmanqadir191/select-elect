@@ -3,6 +3,7 @@ import 'package:select_elect/model/global/global_state_model.dart';
 class EducationModel {
   int? id;
   int? userId;
+  bool? isUpdate;
   dynamic startYear;
   dynamic endYear;
   dynamic stateId;

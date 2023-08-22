@@ -9,7 +9,10 @@ import 'package:flutter/services.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/screens/components/position_badges/elected.dart';
+import 'package:select_elect/screens/components/position_badges/running.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 String? emailValidator(String? value, String? validationError) {
   value = value.toString().trim();
@@ -71,7 +74,8 @@ String? simpleValidator(String? value, String? validationMsg) {
 
 ///function to split full name
 ///into first and last name
-dynamic splitFullNameToFirstAndLastName(String fullName, {bool? isSplitOnly = false}) {
+dynamic splitFullNameToFirstAndLastName(String fullName,
+    {bool? isSplitOnly = false}) {
   var names = fullName.split(" ");
   if (names.length <= 2) {
     if (isSplitOnly!) {
@@ -116,7 +120,8 @@ String? getFirstLetterOfNames(String firstName, String lastName) {
 Future<Uri?> generateDynamicLink(String email) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
-      link: Uri.parse("https://selectelectstagging.page.link/resetPassword?email=$email"),
+      link: Uri.parse(
+          "https://selectelectstagging.page.link/resetPassword?email=$email"),
       uriPrefix: "https://selectelectstagging.page.link",
       androidParameters:
           const AndroidParameters(packageName: "com.selectnelect.greelogix"),
@@ -162,7 +167,8 @@ String? handleLinkData(PendingDynamicLinkData? data) {
 ///get dynamic link
 ///
 Future<String?> getDynamicLink() async {
-  PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
+  PendingDynamicLinkData? data =
+      await FirebaseDynamicLinks.instance.getInitialLink();
   if (data != null) {
     final queryParams = data.link.queryParameters;
     if (queryParams.isNotEmpty) {
@@ -196,6 +202,19 @@ checkForIsContinue(String year) {
   }
 }
 
+///check for correct badge according to the
+///elected and end year of term
+///
+Widget? getBadge(String year, bool wasElected) {
+  if (wasElected && checkForIsContinue(year) == "Present") {
+    return const PositionRunningBadge();
+  } else if (wasElected) {
+    return const PositionElectedBadge();
+  } else {
+    return null;
+  }
+}
+
 Future shareIndent(String? subject, String text) async {
   await Share.share(text, subject: subject);
 }
@@ -208,6 +227,17 @@ String formatTheDuration(Duration duration) {
     return '$mm:$ss';
   } else {
     return '$hh:$mm:$ss';
+  }
+}
+
+///launch url
+///
+launchUrl(String url) async {
+  final uri = Uri.parse(url); //Twitter's URL
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(url);
+  } else {
+    throw 'Could not launch $url';
   }
 }
 
@@ -544,4 +574,10 @@ final List<String> notificationPageFilter = [
   "Politician Name",
 ];
 
-final List<String> natureOfIssue = ["Issue 1", "Issue 2", "Issue 3", "Issue 4", "Other"];
+final List<String> natureOfIssue = [
+  "Issue 1",
+  "Issue 2",
+  "Issue 3",
+  "Issue 4",
+  "Other"
+];

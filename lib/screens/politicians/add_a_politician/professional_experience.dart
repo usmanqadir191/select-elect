@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/professional_experience.dart';
 import 'package:select_elect/screens/politicians/add_politician_forms/add_professional_experience_form.dart';
 import 'package:select_elect/screens/politicians/components/add_detail_placeholder.dart';
+import 'package:select_elect/utils/util.dart';
 
 class ProfessionalExperienceScreen extends StatelessWidget {
   final bool? showAppBar;
@@ -26,7 +27,10 @@ class ProfessionalExperienceScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                centerTitle: false,
+                title: showAppBar == true
+                    ? politiciansController.politicianDetail?.page?.displayName
+                    : null)
             : null,
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -85,9 +89,24 @@ class ProfessionalExperienceScreen extends StatelessWidget {
                                 .value
                                 .professionalExperiences?[index],
                             removeOnTap: () {
-                              politiciansController.localPoliticianModel.value
-                                  .professionalExperiences
-                                  ?.removeAt(index);
+                              Util.deletePoliticianPage(
+                                  AppTexts.recordDeleteWaningHeading,
+                                  "${politiciansController.localPoliticianModel.value.professionalExperiences![index].jobTitle!} ${AppTexts.recordDeleteWaningDetail}",
+                                  () {
+                                politiciansController.localPoliticianModel.value
+                                    .professionalExperiences
+                                    ?.removeAt(index);
+                                Get.back();
+                                politiciansController.update();
+                              });
+                            },
+                            editOnTap: () {
+                              politiciansController
+                                  .dataAssignmentToEditUpdateProfessionalExperience(
+                                      politiciansController
+                                          .localPoliticianModel
+                                          .value
+                                          .professionalExperiences![index]);
                               politiciansController.update();
                             },
                           );

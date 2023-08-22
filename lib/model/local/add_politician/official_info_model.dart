@@ -12,6 +12,7 @@ class OfficialInfoModel {
       twitterLink,
       linkedinLink,
       youtubeLink;
+  bool? isUpdate;
 
   OfficialInfoModel(
       {this.about,
@@ -24,5 +25,6 @@ class OfficialInfoModel {
       this.facebookLink,
       this.twitterLink,
       this.linkedinLink,
-      this.youtubeLink});
+      this.youtubeLink,
+      this.isUpdate = false});
 }

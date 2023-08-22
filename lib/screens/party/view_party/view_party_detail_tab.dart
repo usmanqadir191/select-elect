@@ -90,22 +90,26 @@ class ViewPartyDetailTab extends StatelessWidget {
                 ),
                 if (partyController.partyDetail?.page?.email?.isNotEmpty ==
                         true &&
-                    partyController.partyDetail?.page?.email[0].isNotEmpty)
+                    (partyController.partyDetail?.page?.email?[0].isNotEmpty ??
+                        false))
                   CommonInfoTile(
                       svg: AppAssets.envelope,
-                      data: partyController.partyDetail!.page!.email[0]),
+                      data: partyController.partyDetail!.page!.email![0]),
                 const CommonInfoTile(
                     svg: AppAssets.envelope, data: "abc@gmail.com"),
                 if (partyController
-                        .partyDetail?.page?.phoneNumber?.isNotEmpty ==
-                    true)
+                            .partyDetail?.page?.phoneNumber?.isNotEmpty ==
+                        true &&
+                    (partyController
+                            .partyDetail?.page?.phoneNumber?[0].isNotEmpty ??
+                        false))
                   CommonInfoTile(
                       svg: AppAssets.phoneSvg,
-                      data: partyController.partyDetail!.page!.phoneNumber!),
+                      data: partyController.partyDetail!.page!.phoneNumber![0]),
                 if (partyController.partyDetail?.page?.websiteLink != null)
                   CommonInfoTile(
                       svg: AppAssets.globe,
-                      data: partyController.partyDetail!.page!.websiteLink),
+                      data: partyController.partyDetail!.page!.websiteLink!),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
                   child: const SocialMediaAccordion(),

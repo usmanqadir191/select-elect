@@ -167,6 +167,8 @@ class AddPoliticalExperienceForm extends StatelessWidget {
               ///type of elections dropdown
               CommonDropdownFormField(
                 label: AppTexts.typeOfElections,
+                value: politicianController
+                    .localPoliticalExperience.value.typeOfElection,
                 isRequired: true,
                 hintText: Text(
                   AppTexts.typeOfElections,
@@ -208,6 +210,8 @@ class AddPoliticalExperienceForm extends StatelessWidget {
               ///state dropdown
               CommonDropdownFormField(
                 label: AppTexts.state,
+                value:
+                    politicianController.localPoliticalExperience.value.state,
                 isRequired: true,
                 hintText: Text(
                   AppTexts.state,
@@ -327,14 +331,20 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                           onTap: () {
                             if (politicianController
                                 .validatePoliticalExperienceForm()) {
-                              politicianController
-                                      .localPoliticalExperience.value.userId =
-                                  politicianController
-                                      .currentPoliticianId.value;
-                              politicianController
-                                  .addPoliticalExperienceRequest(
-                                      politicianController
-                                          .localPoliticalExperience.value);
+                              if (politicianController.localPoliticalExperience
+                                      .value.isUpdate ??
+                                  false) {
+                                ///TODO of update political experience
+                              } else {
+                                politicianController
+                                        .localPoliticalExperience.value.userId =
+                                    politicianController
+                                        .currentPoliticianId.value;
+                                politicianController
+                                    .addPoliticalExperienceRequest(
+                                        politicianController
+                                            .localPoliticalExperience.value);
+                              }
                             }
                           },
                           isActive: politicianController

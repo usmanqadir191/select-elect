@@ -121,13 +121,15 @@ class EditPoliticianProfile extends StatelessWidget {
                 height: 16.h,
               ),
               Text(
-                "${AppTexts.editProfileOf}Joseph R. Biden",
+                "${AppTexts.editProfileOf} ${politicianController.politicianDetail?.page?.displayName}",
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(
                 heading: AppTexts.politicianName,
                 items: AppTexts.prefixFirstLastMiddle,
                 onTap: () {
+                  politicianController.dataAssignmentToEditUpdateNames(
+                      politicianController.politicianDetail!);
                   Get.toNamed(routePoliticianName, arguments: true);
                 },
               ),
@@ -135,6 +137,8 @@ class EditPoliticianProfile extends StatelessWidget {
                 heading: AppTexts.officialInformation,
                 items: AppTexts.aboutEmailPhoneLink,
                 onTap: () {
+                  politicianController.dataAssignmentToEditUpdateOfficialInfo(
+                      politicianController.politicianDetail!);
                   Get.toNamed(routePoliticianOfficialInfo, arguments: true);
                 },
               ),
@@ -149,6 +153,11 @@ class EditPoliticianProfile extends StatelessWidget {
                 heading: AppTexts.politicalExperience,
                 items: AppTexts.youRanOnRunningElection,
                 onTap: () {
+                  politicianController
+                          .localPoliticianModel.value.politicalExperiences =
+                      politicianController
+                          .politicianDetail?.politicalExperiences;
+                  politicianController.update();
                   Get.toNamed(routePoliticianExperience, arguments: true);
                 },
               ),

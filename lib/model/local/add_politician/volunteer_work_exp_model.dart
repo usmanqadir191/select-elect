@@ -3,6 +3,7 @@ import 'package:select_elect/model/global/global_state_model.dart';
 class VolunteerWorkExpModel {
   int? id;
   int? userId;
+  bool? isUpdate;
   String? startYear;
   String? endYear;
   dynamic stateId;
@@ -16,6 +17,7 @@ class VolunteerWorkExpModel {
   VolunteerWorkExpModel(
       {this.id,
       this.userId,
+      this.isUpdate,
       this.startYear,
       this.endYear,
       this.stateId,

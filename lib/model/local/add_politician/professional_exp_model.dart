@@ -3,6 +3,7 @@ import 'package:select_elect/model/global/global_state_model.dart';
 class ProfessionalExperienceModel {
   int? id;
   int? userId;
+  bool? isUpdate;
   dynamic startYear;
   dynamic endYear;
   dynamic stateId;
@@ -16,6 +17,7 @@ class ProfessionalExperienceModel {
   ProfessionalExperienceModel(
       {this.id,
       this.userId,
+      this.isUpdate,
       this.startYear,
       this.endYear,
       this.stateId,

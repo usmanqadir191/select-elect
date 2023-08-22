@@ -10,6 +10,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_stepper.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/education_details_screen.dart';
+import 'package:select_elect/screens/politicians/add_a_politician/introduce_a_cnadidate.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/political_experience.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/politician_name.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/politician_official_info.dart';
@@ -102,7 +103,7 @@ class AddPolitician extends StatelessWidget {
                   height: 10.h,
                 ),
                 CustomStepper(
-                    totalSteps: 8,
+                    totalSteps: 9,
                     currentStep: politiciansController.currentStep.value),
                 if (politiciansController.currentStep.value == 1)
                   const Expanded(
@@ -121,20 +122,25 @@ class AddPolitician extends StatelessWidget {
                   ))
                 else if (politiciansController.currentStep.value == 4)
                   const Expanded(
-                      child: ProfessionalExperienceScreen(
+                      child: IntroduceACandidate(
                     showAppBar: false,
                   ))
                 else if (politiciansController.currentStep.value == 5)
                   const Expanded(
-                      child: VolunteerExperienceScreen(
+                      child: ProfessionalExperienceScreen(
                     showAppBar: false,
                   ))
                 else if (politiciansController.currentStep.value == 6)
                   const Expanded(
-                      child: EducationDetailsScreen(
+                      child: VolunteerExperienceScreen(
                     showAppBar: false,
                   ))
                 else if (politiciansController.currentStep.value == 7)
+                  const Expanded(
+                      child: EducationDetailsScreen(
+                    showAppBar: false,
+                  ))
+                else if (politiciansController.currentStep.value == 8)
                   const Expanded(
                       child: ProfileAndCoverPhoto(
                     showAppBar: false,

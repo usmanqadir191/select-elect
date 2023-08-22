@@ -69,17 +69,21 @@ class PoliticianDetails extends StatelessWidget {
                             .politicianDetail?.page?.email?.isNotEmpty ??
                         false) &&
                     politicianController
-                        .politicianDetail!.page!.email[0].isNotEmpty)
+                        .politicianDetail!.page!.email![0].isNotEmpty)
                   CommonInfoTile(
                       svg: AppAssets.envelope,
                       data: politicianController
-                          .politicianDetail!.page!.email[0]),
-                if (politicianController.politicianDetail?.page?.phoneNumber !=
-                    null)
+                          .politicianDetail!.page!.email![0]),
+                if (politicianController
+                            .politicianDetail?.page?.phoneNumber?.isNotEmpty ==
+                        true &&
+                    (politicianController.politicianDetail?.page
+                            ?.phoneNumber?[0].isNotEmpty ??
+                        false))
                   CommonInfoTile(
                       svg: AppAssets.phoneSvg,
                       data: politicianController
-                          .politicianDetail?.page?.phoneNumber),
+                          .politicianDetail!.page!.phoneNumber![0]),
                 if (politicianController.politicianDetail?.page?.address !=
                     null)
                   CommonInfoTile(
@@ -97,10 +101,19 @@ class PoliticianDetails extends StatelessWidget {
                   CommonInfoTile(
                       svg: AppAssets.globe,
                       data: politicianController
-                          .politicianDetail!.page!.websiteLink),
+                          .politicianDetail!.page!.websiteLink!),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
-                  child: const SocialMediaAccordion(),
+                  child: SocialMediaAccordion(
+                    facebookLink: politicianController
+                        .politicianDetail?.page?.facebookLink,
+                    linkedInLink: politicianController
+                        .politicianDetail?.page?.linkedInLink,
+                    twitterLink: politicianController
+                        .politicianDetail?.page?.twitterLink,
+                    youtubeLink: politicianController
+                        .politicianDetail?.page?.youtubeLink,
+                  ),
                 )
               ],
             ),

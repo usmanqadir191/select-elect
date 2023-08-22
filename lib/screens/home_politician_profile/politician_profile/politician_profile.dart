@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:clipboard/clipboard.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -48,8 +47,8 @@ class PoliticianProfile extends StatelessWidget {
               AppBarActionButton(
                   onTap: () {
                     Get.toNamed(routeProfileCompare);
-                    homeController.compareList.insert(
-                        0, "${politicianController.politicianDetail?.page?.displayName}");
+                    homeController.compareList.insert(0,
+                        "${politicianController.politicianDetail?.page?.displayName}");
                     homeController.updateBallotCompareIndexOne(0);
                     homeController.update();
                   },
@@ -84,7 +83,8 @@ class PoliticianProfile extends StatelessWidget {
                       Util.showToast("Copied");
                     });
                   } else if (value == 2) {
-                    Get.toNamed(routeReport, arguments: {"reportFrom": "Politician"});
+                    Get.toNamed(routeReport,
+                        arguments: {"reportFrom": "Politician"});
                   }
                 },
               ),
@@ -103,7 +103,8 @@ class PoliticianProfile extends StatelessWidget {
                       politicianController.politicianDetail?.firstName == null
                   ? const Center(
                       child: NoPoliticianExist(
-                          title: "No Data Found", subTitle: "Profile detail not found"),
+                          title: "No Data Found",
+                          subTitle: "Profile detail not found"),
                     )
                   : DefaultTabController(
                       length: 2,
@@ -112,7 +113,8 @@ class PoliticianProfile extends StatelessWidget {
                         floatHeaderSlivers: false,
                         headerSliverBuilder: (context, innerBoxIsScrolled) {
                           return [
-                            if (politicianController.politicianDetail?.page?.status ==
+                            if (politicianController
+                                    .politicianDetail?.page?.status ==
                                 "non_verified")
                               SliverToBoxAdapter(
                                 child: Container(
@@ -202,7 +204,8 @@ class PoliticianProfile extends StatelessWidget {
                                     Container(
                                         color: AppColors.generalBG1,
                                         child: PoliticianTimeLine(
-                                          fromProfile: isPrivateView! ? true : false,
+                                          fromProfile:
+                                              isPrivateView! ? true : false,
                                         )),
                                   ],
                                 ),
@@ -236,7 +239,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

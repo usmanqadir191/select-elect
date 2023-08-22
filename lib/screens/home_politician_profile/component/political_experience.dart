@@ -39,33 +39,35 @@ class PoliticalExperienceAccordion extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    Get.find<AppConfigController>().getPartyNameFromId(
-                            politicalExperienceModel!.partyAffiliationId!) ??
-                        "",
-                    style: AppTextStyle.captionBold.copyWith(
-                        color: AppColors.generalSecondary, fontSize: 12.sp),
-                  ),
-                  WidgetSpacer(
-                    height: 4.h,
-                  ),
-                  Text(
-                    politicalExperienceModel?.position ?? "",
-                    style: AppTextStyle.bodyNormalBold
-                        .copyWith(fontSize: 16.sp, height: 1.5),
-                  ),
-                  WidgetSpacer(
-                    height: 2.h,
-                  ),
-                  Text(
-                    "${Get.find<AppConfigController>().getStateNameFromId(int.parse(politicalExperienceModel!.stateId!.toString()))} · ${Get.find<AppConfigController>().getElectionNameFromId(politicalExperienceModel!.electionTypeId!)} ${politicalExperienceModel?.startYear}",
-                    style: AppTextStyle.captionRegular.copyWith(
-                        fontSize: 12.sp, color: AppColors.generalSecondary),
-                  ),
-                ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      Get.find<AppConfigController>().getPartyNameFromId(
+                              politicalExperienceModel!.partyAffiliationId!) ??
+                          "",
+                      style: AppTextStyle.captionBold.copyWith(
+                          color: AppColors.generalSecondary, fontSize: 12.sp),
+                    ),
+                    WidgetSpacer(
+                      height: 4.h,
+                    ),
+                    Text(
+                      politicalExperienceModel?.position ?? "",
+                      style: AppTextStyle.bodyNormalBold
+                          .copyWith(fontSize: 16.sp, height: 1.5),
+                    ),
+                    WidgetSpacer(
+                      height: 2.h,
+                    ),
+                    Text(
+                      "${Get.find<AppConfigController>().getStateNameFromId(int.parse(politicalExperienceModel!.stateId!.toString()))} · ${Get.find<AppConfigController>().getElectionNameFromId(politicalExperienceModel!.electionTypeId!)} ${politicalExperienceModel?.startYear}",
+                      style: AppTextStyle.captionRegular.copyWith(
+                          fontSize: 12.sp, color: AppColors.generalSecondary),
+                    ),
+                  ],
+                ),
               ),
               if (badge != null) badge!
             ],

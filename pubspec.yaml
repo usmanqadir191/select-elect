@@ -53,6 +53,7 @@ dependencies:
   connectivity_plus: ^4.0.1
   file_picker: ^5.3.3
   shimmer: ^3.0.0
+  url_launcher: ^6.1.12
 
   #social auth packages
   google_sign_in: ^6.1.4

@@ -6,6 +6,8 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/model/local/add_politician/add_politician.dart';
+import 'package:select_elect/model/local/add_politician/politician_name_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
@@ -27,6 +29,10 @@ class PoliticiansScreen extends StatelessWidget {
             actions: [
               CommonIconButton(
                 onTap: () {
+                  politiciansCon.localPoliticianModel.value =
+                      AddPoliticianMD(politicianNames: PoliticianNameMD());
+                  politiciansCon.dobController.clear();
+                  politiciansCon.update();
                   Get.toNamed(routeIntroducePolitician);
                 },
                 svg: AppAssets.add,

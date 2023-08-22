@@ -11,6 +11,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/educational_achievement.dart';
 import 'package:select_elect/screens/politicians/add_politician_forms/add_eductaion_form.dart';
 import 'package:select_elect/screens/politicians/components/add_detail_placeholder.dart';
+import 'package:select_elect/utils/util.dart';
 
 class EducationDetailsScreen extends StatelessWidget {
   final bool? showAppBar;
@@ -25,7 +26,10 @@ class EducationDetailsScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                centerTitle: false,
+                title: showAppBar == true
+                    ? politiciansController.politicianDetail?.page?.displayName
+                    : null)
             : null,
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -85,9 +89,22 @@ class EducationDetailsScreen extends StatelessWidget {
                                 .localPoliticianModel.value.educations?[index],
                             showActions: true,
                             removeOnTap: () {
+                              Util.deletePoliticianPage(
+                                  AppTexts.recordDeleteWaningHeading,
+                                  "${politiciansController.localPoliticianModel.value.educations![index].degreeTitle} ${AppTexts.recordDeleteWaningDetail}",
+                                  () {
+                                politiciansController
+                                    .localPoliticianModel.value.educations
+                                    ?.removeAt(index);
+                                Get.back();
+                                politiciansController.update();
+                              });
+                            },
+                            editOnTap: () {
                               politiciansController
-                                  .localPoliticianModel.value.educations
-                                  ?.removeAt(index);
+                                  .dataAssignmentToEditUpdateEducationalRecord(
+                                      politiciansController.localPoliticianModel
+                                          .value.educations![index]);
                               politiciansController.update();
                             },
                           );

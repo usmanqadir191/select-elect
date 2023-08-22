@@ -8,6 +8,10 @@ class Page {
     this.email,
     this.phoneNumber,
     this.websiteLink,
+    this.facebookLink,
+    this.linkedInLink,
+    this.twitterLink,
+    this.youtubeLink,
     this.address,
     this.partyAffiliationId,
     this.pageTypeId,
@@ -29,9 +33,23 @@ class Page {
     profileImage = json['profile_image'];
     bannerImage = json['banner_image'];
     slug = json['slug'];
-    email = json['email'];
-    phoneNumber = json['phone_number'];
+    if (json['email'] != null) {
+      email = List<String>.from(json['email'].map((e) => e)).toList();
+    }
+    if (json['phone_number'] != null) {
+      if (json['phone_number'].runtimeType == String) {
+        phoneNumber ??= [];
+        phoneNumber?.add(json['phone_number']);
+      } else {
+        phoneNumber =
+            List<String>.from(json['phone_number'].map((e) => e)).toList();
+      }
+    }
     websiteLink = json['website_link'];
+    facebookLink = json['facebook_link'];
+    linkedInLink = json['linked_in_link'];
+    twitterLink = json['youtube_link'];
+    youtubeLink = json['youtube_link'];
     address = json['address'];
     partyAffiliationId = json['party_affiliation_id'];
     pageTypeId = json['page_type_id'];
@@ -47,14 +65,18 @@ class Page {
     volunteersCount = json['volunteers_count'];
   }
 
-  dynamic name;
-  dynamic displayName;
-  dynamic profileImage;
-  dynamic bannerImage;
-  dynamic slug;
-  dynamic email;
-  dynamic phoneNumber;
-  dynamic websiteLink;
+  String? name;
+  String? displayName;
+  String? profileImage;
+  String? bannerImage;
+  String? slug;
+  List<String>? email;
+  List<String>? phoneNumber;
+  String? websiteLink;
+  String? facebookLink;
+  String? linkedInLink;
+  String? twitterLink;
+  String? youtubeLink;
   String? address;
   dynamic partyAffiliationId;
   dynamic pageTypeId;
@@ -79,6 +101,10 @@ class Page {
     map['email'] = email;
     map['phone_number'] = phoneNumber;
     map['website_link'] = websiteLink;
+    map['facebook_link'] = facebookLink;
+    map['linked_in_link'] = linkedInLink;
+    map['website_link'] = websiteLink;
+    map['youtube_link'] = youtubeLink;
     map['address'] = address;
     map['party_affiliation_id'] = partyAffiliationId;
     map['page_type_id'] = pageTypeId;

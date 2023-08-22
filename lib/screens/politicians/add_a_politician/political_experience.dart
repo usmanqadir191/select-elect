@@ -7,13 +7,12 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/add_more_widget.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/components/position_badges/elected.dart';
-import 'package:select_elect/screens/components/position_badges/running.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/political_experience.dart';
 import 'package:select_elect/screens/politicians/add_politician_forms/add_political_experience_form.dart';
 import 'package:select_elect/screens/politicians/components/add_detail_placeholder.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class PoliticalExperienceScreen extends StatelessWidget {
   final bool? showAppBar;
@@ -28,7 +27,10 @@ class PoliticalExperienceScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                centerTitle: false,
+                title: showAppBar == true
+                    ? politiciansController.politicianDetail?.page?.displayName
+                    : null)
             : null,
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -84,31 +86,37 @@ class PoliticalExperienceScreen extends StatelessWidget {
                           );
                         } else {
                           return PoliticalExperienceAccordion(
-                            badge: checkForIsContinue(politiciansController
+                            badge: getBadge(
+                                politiciansController.localPoliticianModel.value
+                                    .politicalExperiences![index].endYear!,
+                                politiciansController
                                         .localPoliticianModel
                                         .value
                                         .politicalExperiences![index]
-                                        .endYear!) ==
-                                    "Present"
-                                ? const PositionRunningBadge()
-                                : politiciansController
-                                            .localPoliticianModel
-                                            .value
-                                            .politicalExperiences![index]
-                                            .wasElected ==
-                                        true
-                                    ? const PositionElectedBadge()
-                                    : null,
+                                        .wasElected ??
+                                    false),
                             showActions: true,
                             politicalExperienceModel: politiciansController
                                 .localPoliticianModel
                                 .value
                                 .politicalExperiences![index],
                             removeOnTap: () {
-                              politiciansController.localPoliticianModel.value
-                                  .politicalExperiences
-                                  ?.removeAt(index);
-                              politiciansController.update();
+                              Util.deletePoliticianPage(
+                                  AppTexts.recordDeleteWaningHeading,
+                                  "${politiciansController.localPoliticianModel.value.politicalExperiences![index].position} ${AppTexts.recordDeleteWaningDetail}",
+                                  () {
+                                politiciansController.localPoliticianModel.value
+                                    .politicalExperiences
+                                    ?.removeAt(index);
+                                Get.back();
+                                politiciansController.update();
+                              });
+                            },
+                            editOnTap: () {
+                              politiciansController
+                                  .dataAssignmentToEditUpdatePoliticalExperience(
+                                      politiciansController.localPoliticianModel
+                                          .value.politicalExperiences![index]);
                             },
                           );
                         }

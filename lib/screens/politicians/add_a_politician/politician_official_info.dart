@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -29,7 +30,10 @@ class PoliticianOfficialInfo extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                centerTitle: false,
+                title: showAppBar == true
+                    ? politiciansController.politicianDetail?.page?.displayName
+                    : null)
             : null,
         body: Form(
           key: politiciansController.politicianOfficialKey,
@@ -391,6 +395,32 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       ),
                     ),
                   ),
+
+                  if (showAppBar == true)
+                    WidgetSpacer(
+                      height: 24.h,
+                    ),
+                  if (showAppBar == true)
+                    SizedBox(
+                      height: 52.h,
+                      width: double.infinity,
+                      child: MainButton(
+                          onTap: () {
+                            if (politiciansController
+                                .validatePoliticianNamesForm()) {
+                              if (politiciansController.localPoliticianModel
+                                      .value.officialInfo?.isUpdate ??
+                                  false) {
+                                ///TODO of update politician names detail
+                              }
+                            }
+                          },
+                          isActive: politiciansController
+                              .checkForPoliticianOfficialInfoUpdateButtonState(),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 20.w, vertical: 8.5.h),
+                          title: AppTexts.update),
+                    ),
                   WidgetSpacer(
                     height: 40.h,
                   ),

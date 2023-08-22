@@ -3,11 +3,13 @@ import 'dart:developer';
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
+import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
 import 'package:select_elect/model/local/add_politician/official_info_model.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
@@ -38,6 +40,8 @@ class PoliticianController extends GetxController
       VolunteerWorkExpModel().obs;
   Rx<EducationModel> localEducationModel = EducationModel().obs;
   Rx<VerificationModel> localVerificationModel = VerificationModel().obs;
+  Rx<AnnounceCandidacyModel> localAnnounceCandidacy =
+      AnnounceCandidacyModel().obs;
   RxInt currentStep = 1.obs;
   Rx<adminData> addAdmin = adminData(0, "", "").obs;
   RxBool isAdminSelect = false.obs;
@@ -69,7 +73,7 @@ class PoliticianController extends GetxController
   ///update current step
   ///
   updateStep(int step) {
-    if (step > 0 && step <= 8) {
+    if (step > 0 && step <= 9) {
       currentStep.value = step;
       update();
     }
@@ -95,34 +99,37 @@ class PoliticianController extends GetxController
         return AppTexts.next;
       }
     } else if (currentStep.value == 4) {
+      ///TODO fo show relative text for announce candidacy
+      return AppTexts.skip;
+    } else if (currentStep.value == 5) {
       if (localPoliticianModel.value.professionalExperiences == null ||
           localPoliticianModel.value.professionalExperiences?.isEmpty == true) {
         return AppTexts.skip;
       } else {
         return AppTexts.next;
       }
-    } else if (currentStep.value == 5) {
+    } else if (currentStep.value == 6) {
       if (localPoliticianModel.value.volunteerWorks == null ||
           localPoliticianModel.value.volunteerWorks?.isEmpty == true) {
         return AppTexts.skip;
       } else {
         return AppTexts.next;
       }
-    } else if (currentStep.value == 6) {
+    } else if (currentStep.value == 7) {
       if (localPoliticianModel.value.educations == null ||
           localPoliticianModel.value.educations?.isEmpty == true) {
         return AppTexts.skip;
       } else {
         return AppTexts.next;
       }
-    } else if (currentStep.value == 7) {
+    } else if (currentStep.value == 8) {
       if (localPoliticianModel.value.coverPhoto == null &&
           localPoliticianModel.value.profilePhoto == null) {
         return AppTexts.skip;
       } else {
         return AppTexts.next;
       }
-    } else if (currentStep.value == 8) {
+    } else if (currentStep.value == 9) {
       return AppTexts.submit;
     }
     return null;
@@ -279,6 +286,38 @@ class PoliticianController extends GetxController
     }
   }
 
+  ///validate politician names form
+  ///
+  bool checkForPoliticianNamesUpdateButtonState() {
+    if ((localPoliticianModel.value.politicianNames?.firstName
+                ?.trim()
+                .isNotEmpty ??
+            false) &&
+        (localPoliticianModel.value.politicianNames?.lastName
+                ?.trim()
+                .isNotEmpty ??
+            false)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  ///validate politician names form
+  ///
+  bool checkForPoliticianOfficialInfoUpdateButtonState() {
+    if ((localPoliticianModel.value.officialInfo?.about?.trim().isNotEmpty ??
+            false) &&
+        (localPoliticianModel.value.officialInfo?.dateOfBirth
+                ?.trim()
+                .isNotEmpty ??
+            false)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   ///validate politician official info form
   ///
   bool validatePoliticianOfficialInfoForm() {
@@ -347,6 +386,17 @@ class PoliticianController extends GetxController
     }
   }
 
+  ///validate announce candidacy form
+  ///
+  bool validateAnnounceCandidacyForm() {
+    if (politicianOfficialKey.currentState!.validate()) {
+      politicianOfficialKey.currentState?.save();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   ///check for add education details button's state
   ///
   bool checkAddEducationFormButtonState() {
@@ -388,6 +438,21 @@ class PoliticianController extends GetxController
     }
   }
 
+  ///check for add political experience button's state
+  ///
+  bool checkAnnounceCandidacyFormButtonState() {
+    if (localAnnounceCandidacy.value.electionYear != null &&
+        localAnnounceCandidacy.value.electionType != null &&
+        localAnnounceCandidacy.value.state != null &&
+        localAnnounceCandidacy.value.county != null &&
+        localAnnounceCandidacy.value.positionName != null &&
+        localAnnounceCandidacy.value.partyAffiliation != null) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   ///function to clear locale forms and listing
   ///of politician education and experiences
   ///
@@ -406,6 +471,145 @@ class PoliticianController extends GetxController
   ///
   disposeBobController() {
     dobController.dispose();
+  }
+
+  /*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//--------------------Data assignments to edit/update politician profile---------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///political experience data assignment to edit
+  ///political experience
+  ///
+  dataAssignmentToEditUpdatePoliticalExperience(
+      PoliticalExperienceModel politicalExperienceModel) {
+    localPoliticalExperience.value = politicalExperienceModel;
+    localPoliticalExperience.value.state = Get.find<AppConfigController>()
+        .getStateObjectFromId(localPoliticalExperience.value.stateId);
+    localPoliticalExperience.value.partyAffiliation =
+        Get.find<AppConfigController>().getAffiliationObjectFromId(
+            localPoliticalExperience.value.partyAffiliationId!);
+    localPoliticalExperience.value.typeOfElection =
+        Get.find<AppConfigController>().getElectionTypeObjectFromId(
+            localPoliticalExperience.value.electionTypeId!);
+    Get.find<AppConfigController>()
+        .getEndYearList(int.parse(localPoliticalExperience.value.startYear!));
+    localPoliticianModel.value.isAddingPoliticalExperience = true;
+    localPoliticalExperience.value.isUpdate = true;
+    update();
+  }
+
+  ///professional experience data assignment to edit
+  ///professional experience
+  ///
+  dataAssignmentToEditUpdateProfessionalExperience(
+      ProfessionalExperienceModel professionalExperienceModel) {
+    localProfessionalExperience.value = professionalExperienceModel;
+    localProfessionalExperience.value.state = Get.find<AppConfigController>()
+        .getStateObjectFromId(
+            int.parse(localProfessionalExperience.value.stateId.toString()));
+    Get.find<AppConfigController>().getEndYearList(
+        int.parse(localProfessionalExperience.value.startYear!));
+    localPoliticianModel.value.isAddingProfessionalExp = true;
+    localProfessionalExperience.value.isUpdate = true;
+    update();
+  }
+
+  ///Volunteer experience data assignment to edit
+  ///volunteer experience
+  ///
+  dataAssignmentToEditUpdateVolunteerExperience(
+      VolunteerWorkExpModel volunteerExperienceModel) {
+    localVolunteerExperienceModel.value = volunteerExperienceModel;
+    localVolunteerExperienceModel.value.state = Get.find<AppConfigController>()
+        .getStateObjectFromId(
+            int.parse(volunteerExperienceModel.stateId.toString()));
+    Get.find<AppConfigController>().getEndYearList(
+        int.parse(localVolunteerExperienceModel.value.startYear!));
+    localPoliticianModel.value.isAddingVolunteerExp = true;
+    localVolunteerExperienceModel.value.isUpdate = true;
+    update();
+  }
+
+  ///Educational record data assignment to edit
+  ///educational record
+  ///
+  dataAssignmentToEditUpdateEducationalRecord(EducationModel educationModel) {
+    localEducationModel.value = educationModel;
+    localEducationModel.value.state = Get.find<AppConfigController>()
+        .getStateObjectFromId(int.parse(educationModel.stateId.toString()));
+    Get.find<AppConfigController>()
+        .getEndYearList(int.parse(localEducationModel.value.startYear!));
+    localPoliticianModel.value.isAddingEducation = true;
+    localEducationModel.value.isUpdate = true;
+    update();
+  }
+
+  ///Politician names data assignment to update the names info
+  ///
+  dataAssignmentToEditUpdateNames(GlobalPoliticianModel globalPoliticianModel) {
+    try {
+      localPoliticianModel.value = AddPoliticianMD();
+      localPoliticianModel.value.politicianNames = PoliticianNameMD();
+      localPoliticianModel.value.politicianNames?.prefix =
+          globalPoliticianModel.prefix;
+      localPoliticianModel.value.politicianNames?.firstName =
+          globalPoliticianModel.firstName;
+      localPoliticianModel.value.politicianNames?.middleName =
+          globalPoliticianModel.middleName;
+      localPoliticianModel.value.politicianNames?.lastName =
+          globalPoliticianModel.lastName;
+      localPoliticianModel.value.politicianNames?.suffix =
+          globalPoliticianModel.suffix;
+      localPoliticianModel.value.politicianNames?.isUpdate = true;
+    } catch (e) {
+      log(e.toString());
+    }
+    update();
+  }
+
+  ///Politician official ifno data assignment to update the official info
+  ///
+  dataAssignmentToEditUpdateOfficialInfo(
+      GlobalPoliticianModel globalPoliticianModel) {
+    try {
+      localPoliticianModel.value = AddPoliticianMD();
+      localPoliticianModel.value.officialInfo = OfficialInfoModel();
+      localPoliticianModel.value.officialInfo?.about =
+          globalPoliticianModel.page?.about;
+      localPoliticianModel.value.officialInfo?.email =
+          (globalPoliticianModel.page?.email?.isNotEmpty ?? false)
+              ? globalPoliticianModel.page?.email![0]
+              : null;
+      localPoliticianModel.value.officialInfo?.phoneNumber =
+          (globalPoliticianModel.page?.phoneNumber?.isNotEmpty ?? false)
+              ? globalPoliticianModel.page?.phoneNumber![0]
+              : null;
+      localPoliticianModel.value.officialInfo?.dateOfBirth =
+          globalPoliticianModel.dob;
+      dobController.text = globalPoliticianModel.dob ?? "";
+      localPoliticianModel.value.officialInfo?.streetAddress =
+          globalPoliticianModel.page?.address;
+      localPoliticianModel.value.officialInfo?.gender =
+          globalPoliticianModel.gender;
+      localPoliticianModel.value.officialInfo?.officialWebsite =
+          globalPoliticianModel.page?.websiteLink;
+      localPoliticianModel.value.officialInfo?.facebookLink =
+          globalPoliticianModel.page?.facebookLink;
+      localPoliticianModel.value.officialInfo?.linkedinLink =
+          globalPoliticianModel.page?.linkedInLink;
+      localPoliticianModel.value.officialInfo?.twitterLink =
+          globalPoliticianModel.page?.twitterLink;
+      localPoliticianModel.value.officialInfo?.youtubeLink =
+          globalPoliticianModel.page?.youtubeLink;
+      localPoliticianModel.value.officialInfo?.isUpdate = true;
+    } catch (e) {
+      log(e.toString());
+    }
+    update();
   }
 
 /*
@@ -611,6 +815,38 @@ class PoliticianController extends GetxController
       }
     } catch (e) {
       log("exception in add political experience request => ${e.toString()}");
+      Util.dismiss();
+    }
+    update();
+  }
+
+  ///API request to announce candidacy
+  ///
+  announceCandidacyRequest(
+      PoliticalExperienceModel politicalExperienceModel) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel = await politicianRepository
+          .addPoliticalExperienceRepo(politicalExperienceModel);
+      if (generalResponseModel?.status?.success == true) {
+        localPoliticianModel.value.isAddingPoliticalExperience = false;
+        localPoliticalExperience.value = PoliticalExperienceModel();
+        localPoliticianModel.value.politicalExperiences ??= [];
+        localPoliticianModel.value.politicalExperiences?.add(
+            PoliticalExperienceModel.fromJson(generalResponseModel?.data));
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in announce candidacy request => ${e.toString()}");
       Util.dismiss();
     }
     update();

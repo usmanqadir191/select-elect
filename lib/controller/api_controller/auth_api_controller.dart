@@ -35,6 +35,7 @@ class AuthApiController extends GetxController implements GetxService {
       Util.showToast(generalResponseModel!.status!.message!);
       Util.dismiss();
       Get.find<AuthenticationController>().resetUserLocalModel();
+      Get.back();
       Get.toNamed(routeLogin);
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&
@@ -59,6 +60,7 @@ class AuthApiController extends GetxController implements GetxService {
       Util.showToast(generalResponseModel!.status!.message!);
       Get.find<AuthenticationController>().resetUserLocalModel();
       Util.dismiss();
+      Get.back();
       Get.offAllNamed(routeLogin);
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&

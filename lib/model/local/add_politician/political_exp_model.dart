@@ -4,6 +4,7 @@ import 'package:select_elect/model/global/global_state_model.dart';
 class PoliticalExperienceModel {
   int? id;
   int? userId;
+  bool? isUpdate;
   String? startYear;
   String? endYear;
   int? electionYear;
@@ -19,6 +20,7 @@ class PoliticalExperienceModel {
   PoliticalExperienceModel(
       {this.id,
       this.userId,
+      this.isUpdate,
       this.startYear,
       this.endYear,
       this.electionYear,

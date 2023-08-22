@@ -285,13 +285,24 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                       child: MainButton(
                           onTap: () {
                             if (politicianController.validateVolunteerForm()) {
-                              politicianController.localVolunteerExperienceModel
-                                      .value.userId =
-                                  politicianController
-                                      .currentPoliticianId.value;
-                              politicianController.addVolunteerDetailRequest(
-                                  politicianController
-                                      .localVolunteerExperienceModel.value);
+                              if (politicianController
+                                      .localVolunteerExperienceModel
+                                      .value
+                                      .isUpdate ??
+                                  false) {
+                                ///TODO of update the volunteer work
+                                ///
+                              } else {
+                                politicianController
+                                        .localVolunteerExperienceModel
+                                        .value
+                                        .userId =
+                                    politicianController
+                                        .currentPoliticianId.value;
+                                politicianController.addVolunteerDetailRequest(
+                                    politicianController
+                                        .localVolunteerExperienceModel.value);
+                              }
                             }
                           },
                           isActive: true,
@@ -310,8 +321,8 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                     iconColor: AppColors.generalPrimary,
                     fillColor: AppColors.background,
                     svg: AppAssets.delete,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    padding: EdgeInsets.symmetric(
+                        horizontal: 11.5.w, vertical: 11.5.h),
                   )
                 ],
               )

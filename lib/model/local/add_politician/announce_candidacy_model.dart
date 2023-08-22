@@ -1,0 +1,59 @@
+import 'package:select_elect/model/global/global_county_model.dart';
+import 'package:select_elect/model/global/global_party_level_model.dart';
+import 'package:select_elect/model/global/global_state_model.dart';
+
+class AnnounceCandidacyModel {
+  AnnounceCandidacyModel({
+    this.id,
+    this.userId,
+    this.electionYear,
+    this.electionTypeId,
+    this.electionType,
+    this.stateId,
+    this.state,
+    this.countyId,
+    this.county,
+    this.positionName,
+    this.position,
+    this.partyAffiliationId,
+    this.partyAffiliation,
+  });
+
+  AnnounceCandidacyModel.fromJson(dynamic json) {
+    id = json['id'];
+    userId = json['user_id'];
+    electionYear = json['election_year'];
+    electionTypeId = json['election_type_id'];
+    stateId = json['state_id'];
+    countyId = json['county_id'];
+    positionName = json['position_name'];
+    partyAffiliationId = json['party_affiliation_id'];
+  }
+
+  int? id;
+  int? userId;
+  String? electionYear;
+  String? electionTypeId;
+  GlobalPartyLevelModel? electionType;
+  String? stateId;
+  GlobalStateModel? state;
+  String? countyId;
+  GlobalCountyModel? county;
+  String? positionName;
+  GlobalPartyLevelModel? position;
+  String? partyAffiliationId;
+  GlobalPartyLevelModel? partyAffiliation;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['id'] = id;
+    map['user_id'] = userId;
+    map['election_year'] = electionYear;
+    map['election_type_id'] = electionTypeId;
+    map['state_id'] = stateId;
+    map['county_id'] = countyId;
+    map['position_name'] = positionName;
+    map['party_affiliation_id'] = partyAffiliationId;
+    return map;
+  }
+}

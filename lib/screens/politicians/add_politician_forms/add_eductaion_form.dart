@@ -7,6 +7,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
+import 'package:select_elect/model/local/add_politician/education_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
@@ -179,6 +180,8 @@ class AddEducationForm extends StatelessWidget {
                 fillColor: AppColors.background,
                 minLines: 1,
                 maxLines: 1,
+                initialText:
+                    politicianController.localEducationModel.value.degreeTitle,
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
@@ -205,6 +208,8 @@ class AddEducationForm extends StatelessWidget {
                 hintText: AppTexts.school,
                 isRequired: true,
                 filled: true,
+                initialText: politicianController
+                    .localEducationModel.value.schoolOrInstitute,
                 fillColor: AppColors.background,
                 minLines: 1,
                 maxLines: 1,
@@ -232,14 +237,20 @@ class AddEducationForm extends StatelessWidget {
                       child: MainButton(
                           onTap: () {
                             if (politicianController.validateEducationForm()) {
-                              politicianController
-                                      .localEducationModel.value.userId =
-                                  politicianController
-                                      .currentPoliticianId.value;
-                              politicianController.addEducationRequest(
-                                  politicianController
-                                      .localEducationModel.value);
-                            } else {}
+                              if (politicianController
+                                      .localEducationModel.value.isUpdate ??
+                                  false) {
+                                ///TODO of update educational record
+                              } else {
+                                politicianController
+                                        .localEducationModel.value.userId =
+                                    politicianController
+                                        .currentPoliticianId.value;
+                                politicianController.addEducationRequest(
+                                    politicianController
+                                        .localEducationModel.value);
+                              }
+                            }
                           },
                           isActive: politicianController
                               .checkAddEducationFormButtonState(),
@@ -251,6 +262,8 @@ class AddEducationForm extends StatelessWidget {
                   ),
                   CommonIconButton(
                     onTap: () {
+                      politicianController.localEducationModel.value =
+                          EducationModel();
                       politicianController
                           .localPoliticianModel.value.isAddingEducation = false;
                       politicianController.update();
@@ -258,6 +271,8 @@ class AddEducationForm extends StatelessWidget {
                     iconColor: AppColors.generalPrimary,
                     fillColor: AppColors.background,
                     svg: AppAssets.delete,
+                    padding: EdgeInsets.symmetric(
+                        horizontal: 11.5.w, vertical: 11.5.h),
                   )
                 ],
               )
