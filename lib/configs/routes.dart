@@ -71,6 +71,9 @@ import 'package:select_elect/screens/splash/splash_screen.dart';
 import 'package:select_elect/screens/user_profile/components/image_post_preview.dart';
 import 'package:select_elect/screens/user_profile/components/my_info.dart';
 import 'package:select_elect/screens/user_profile/components/video_post_preview.dart';
+import 'package:select_elect/screens/user_profile/edit_user_profile/edit_user_about.dart';
+import 'package:select_elect/screens/user_profile/edit_user_profile/edit_user_details.dart';
+import 'package:select_elect/screens/user_profile/edit_user_profile/edit_user_profile.dart';
 import 'package:select_elect/screens/user_profile/user_profile.dart';
 import 'package:select_elect/screens/vendor/add_vendor/add_new_vendor.dart';
 import 'package:select_elect/screens/vendor/add_vendor/contact_info.dart';
@@ -114,16 +117,13 @@ const routeSearch = '/routeSearch';
 const routePoliticiansScreen = '/routePoliticiansScreen';
 const routeIntroducePolitician = '/routeIntroducePolitician';
 const routeAddPolitician = '/routeAddPolitician';
-const routeAddPoliticianRequestSubmitted =
-    '/routeAddPoliticianRequestSubmitted';
+const routeAddPoliticianRequestSubmitted = '/routeAddPoliticianRequestSubmitted';
 const routeEditPoliticianProfile = '/routeEditPoliticianProfile';
 const routePoliticianName = '/routePoliticianName';
 const routePoliticianOfficialInfo = '/routePoliticianOfficialInfo';
 const routePoliticianExperience = '/routePoliticianExperience';
-const routePoliticianProfessionalExperience =
-    '/routePoliticianProfessionalExperience';
-const routePoliticianVolunteerExperience =
-    '/routePoliticianVolunteerExperience';
+const routePoliticianProfessionalExperience = '/routePoliticianProfessionalExperience';
+const routePoliticianVolunteerExperience = '/routePoliticianVolunteerExperience';
 const routePoliticianEducation = '/routePoliticianEducation';
 const routePoliticianPositionIssues = '/routePoliticianPositionIssues';
 const routeParties = '/routeParties';
@@ -157,6 +157,9 @@ const routeNotificationSendAppeal = '/routeNotificationSendAppeal';
 const routeNotificationAppealDetails = '/routeNotificationAppealDetails';
 const routeAccountAccessBlock = '/routeAccountAccessBlock';
 const routeAnnounceCandidacy = '/routeAnnounceCandidacy';
+const routeEditUserProfile = '/routeEditUserProfile';
+const routeEditUserAbout = '/routeEditUserAbout';
+const routeEditUserDetail = '/routeEditUserDetail';
 
 class Routes {
   static final routes = [
@@ -168,15 +171,13 @@ class Routes {
         name: routeOnBoarding,
         page: () => const TKDismiss(OnBoarding()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeLogin,
         page: () => TKDismiss(LoginScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHome,
@@ -188,15 +189,13 @@ class Routes {
               isLogin: Get.arguments as bool?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeSignUp,
         page: () => TKDismiss(SignUpScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHomeBallotResult,
@@ -256,8 +255,7 @@ class Routes {
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeChangePassword,
@@ -265,8 +263,7 @@ class Routes {
               email: Get.arguments as String?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeEndorse,
@@ -319,8 +316,7 @@ class Routes {
         name: routeSearch,
         page: () => const TKDismiss(SearchScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<DiscoverSearchController>(
-              () => DiscoverSearchController());
+          Get.lazyPut<DiscoverSearchController>(() => DiscoverSearchController());
         })),
     GetPage(
         name: routePoliticiansScreen,
@@ -546,6 +542,18 @@ class Routes {
     GetPage(
       name: routeAccountAccessBlock,
       page: () => const TKDismiss(AccountBlocked()),
+    ),
+    GetPage(
+      name: routeEditUserProfile,
+      page: () => const TKDismiss(EditUserProfile()),
+    ),
+    GetPage(
+      name: routeEditUserAbout,
+      page: () => const TKDismiss(EditUserAbout()),
+    ),
+    GetPage(
+      name: routeEditUserDetail,
+      page: () => const TKDismiss(EditUserDetail()),
     ),
   ];
 }

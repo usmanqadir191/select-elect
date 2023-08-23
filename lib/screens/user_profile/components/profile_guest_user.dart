@@ -60,8 +60,8 @@ class ProfileGuestUser extends StatelessWidget {
                               title: AppTexts.viewProfile,
                               isActive: true,
                               padding: EdgeInsets.symmetric(vertical: 10.h),
-                              titleStyle: AppTextStyle.bodyNormalBold.copyWith(
-                                  fontSize: 16.sp, color: AppColors.background),
+                              titleStyle: AppTextStyle.bodyNormalBold
+                                  .copyWith(fontSize: 16.sp, color: AppColors.background),
                               onTap: () {
                                 Get.toNamed(routesUserProfile);
                               },
@@ -72,9 +72,9 @@ class ProfileGuestUser extends StatelessWidget {
                           ),
                           CommonIconButton(
                             svg: AppAssets.editSvg,
-                            // height: ,
-
-                            onTap: () {},
+                            onTap: () {
+                              Get.toNamed(routeEditUserProfile);
+                            },
                             fillColor: AppColors.white,
                           ),
                         ],
