@@ -120,6 +120,8 @@ class AppAssets {
   static const switchAccount = "${assetsIcon}switch.svg";
   static const compareFilter = "${assetsIcon}compare_filter.svg";
   static const blockAccess = "${assetsIcon}block_access.svg";
+  static const cakeSvg = "${assetsIcon}cake.svg";
+  static const gallerySvg = "${assetsIcon}gallery.svg";
 
   ///Discover
   static const recentSvg = "${assetsIcon}recent.svg";

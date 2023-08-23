@@ -97,7 +97,7 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
             fillColor: AppColors.background,
             filled: true,
             contentPadding: widget.contentPadding ??
-                EdgeInsets.only(top: 12.h, bottom: 12.h, right: 16.w, left: 0.w),
+                EdgeInsets.only(top: 14.h, bottom: 14.h, right: 16.w, left: 0.w),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(15),
             ),
