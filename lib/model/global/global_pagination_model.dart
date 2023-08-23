@@ -2,12 +2,12 @@ import 'links.dart';
 
 class GlobalPaginationModel {
   GlobalPaginationModel({
-    this.currentPage,
+    this.currentPage = 1,
     this.from,
     this.lastPage,
     this.links,
     this.path,
-    this.perPage,
+    this.perPage = 10,
     this.to,
     this.total,
   });

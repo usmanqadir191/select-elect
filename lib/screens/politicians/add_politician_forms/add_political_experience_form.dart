@@ -286,6 +286,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                 value: politicianController
                     .localPoliticalExperience.value.partyAffiliation,
                 label: AppTexts.partyAffiliation,
+                dropdownMaxHeight: 130.h,
                 isRequired: true,
                 hintText: Text(
                   AppTexts.partyAffiliation,

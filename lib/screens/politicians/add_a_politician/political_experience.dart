@@ -131,7 +131,11 @@ class PoliticalExperienceScreen extends StatelessWidget {
                     title: AppTexts.addPositions,
                   ),
                 WidgetSpacer(
-                  height: 40.h,
+                  height: politiciansController.localPoliticianModel.value
+                              .isAddingPoliticalExperience ==
+                          true
+                      ? 70.h
+                      : 40.h,
                 ),
               ],
             ),

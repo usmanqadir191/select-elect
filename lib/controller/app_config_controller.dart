@@ -52,6 +52,17 @@ class AppConfigController extends GetxController implements GetxService {
     return null;
   }
 
+  ///function to get ideology name from ideology id
+  ///
+  String? getIdeologyNameFromId(int id) {
+    for (GlobalPartyLevelModel ideology in organizationIdeology) {
+      if (ideology.id == id) {
+        return ideology.name;
+      }
+    }
+    return null;
+  }
+
   ///function to get state object from state id
   ///
   GlobalStateModel? getStateObjectFromId(int id) {
@@ -177,12 +188,12 @@ class AppConfigController extends GetxController implements GetxService {
 
   ///get counties from state id API request
   ///
-  getConfigDataRequest() async {
+  getConfigDataRequest({bool? getFromServer = false}) async {
     log("in config function");
     try {
       GeneralResponseModel? generalResponseModel;
       Map<dynamic, dynamic>? configData = await getAppConfigs();
-      if (configData != null) {
+      if (configData != null && getFromServer == false) {
         generalResponseModel = GeneralResponseModel(
             status: Status(success: true), data: configData);
       } else {

@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
+import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
@@ -47,10 +48,16 @@ class PoliticianRepository extends ApiHelper {
 
   ///get politicians listing api function
   ///
-  Future<GeneralResponseModel?> getPoliticiansRepo() async {
+  Future<GeneralResponseModel?> getPoliticiansRepo(
+      {Map<String, dynamic>? queryParams =
+          ApiHelper.defaultQueryParams}) async {
     try {
-      dynamic resultData = await super.get("get politician",
-          super.getApiUrls()[getPoliticiansListing]!, super.getAuthHeader());
+      dynamic resultData = await super.get(
+          "getPoliticiansListing",
+          super
+              .getApiUrls()[getPoliticiansListing]!
+              .replace(queryParameters: queryParams),
+          super.getAuthHeader());
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -173,6 +180,32 @@ class PoliticianRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("add political experience exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///announce politician candidacy api function
+  ///
+  Future<GeneralResponseModel?> announceCandidacyRepo(
+      AnnounceCandidacyModel announceCandidacyModel) async {
+    try {
+      dynamic resultData = await super.post(
+          "announceCandidacy",
+          super.getApiUrls()[announceCandidacy]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "user_id": announceCandidacyModel.userId.toString(),
+        "election_year": announceCandidacyModel.electionYear,
+        "election_type_id": announceCandidacyModel.electionType?.id.toString(),
+        "state_id": announceCandidacyModel.state?.id.toString(),
+        "county_id": announceCandidacyModel.county?.id.toString(),
+        "position_name": announceCandidacyModel.positionName,
+        "party_affiliation_id":
+            announceCandidacyModel.partyAffiliation?.id.toString()
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("announce candidacy exception => ${e.toString()}");
       return null;
     }
   }

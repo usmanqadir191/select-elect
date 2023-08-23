@@ -339,8 +339,13 @@ class IntroduceACandidate extends StatelessWidget {
                               onTap: () {
                                 if (politicianController
                                     .validateAnnounceCandidacyForm()) {
-                                  Util.showErrorSnackBar(
-                                      "Candidacy form validated");
+                                  politicianController
+                                          .localAnnounceCandidacy.value.userId =
+                                      politicianController
+                                          .currentPoliticianId.value;
+                                  politicianController.announceCandidacyRequest(
+                                      politicianController
+                                          .localAnnounceCandidacy.value);
                                 } else {
                                   Util.showErrorSnackBar(
                                       "Candidacy form contains validation issues");

@@ -349,7 +349,7 @@ class PoliticianStats extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
             ),
           ),
-        if (isPrivateView ?? false)
+        if ((isPrivateView ?? false) && isPolitician == true)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
             child: SizedBox(

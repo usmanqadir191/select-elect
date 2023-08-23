@@ -37,9 +37,15 @@ class VendorRepository extends ApiHelper {
 
   ///add politicians listing api function
   ///
-  Future<GeneralResponseModel?> getMyVendorsRepo() async {
-    dynamic resultData = await super.get("get my vendors",
-        super.getApiUrls()[myVendorsListing]!, super.getAuthHeader());
+  Future<GeneralResponseModel?> getMyVendorsRepo(
+      {Map<String, dynamic>? queryParams =
+          ApiHelper.defaultQueryParams}) async {
+    dynamic resultData = await super.get(
+        "get my vendors",
+        super
+            .getApiUrls()[myVendorsListing]!
+            .replace(queryParameters: queryParams),
+        super.getAuthHeader());
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }

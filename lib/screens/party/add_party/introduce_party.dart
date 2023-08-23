@@ -147,6 +147,14 @@ class IntroduceParty extends StatelessWidget {
                     if (partyController.localAddParty.value.is18YearsOld!) {
                       if (partyController
                           .localAddParty.value.isAmericanCitizen!) {
+                        if (isParty == true) {
+                          partyController
+                              .prefillPartyDetailFormDropdownFields();
+                        } else {
+                          partyController
+                              .prefillOrganizationDetailFromDropdownFields();
+                        }
+                        partyController.prefillPartyDetailFormDropdownFields();
                         Get.toNamed(routeAddParty, arguments: isParty);
                         partyController.updateIsParty(isParty ?? true);
                       } else {

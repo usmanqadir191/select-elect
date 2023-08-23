@@ -43,10 +43,16 @@ class OrganizationRepository extends ApiHelper {
 
   ///get organizations listing api function
   ///
-  Future<GeneralResponseModel?> getMyOrganizationsRepo() async {
+  Future<GeneralResponseModel?> getMyOrganizationsRepo(
+      {Map<String, dynamic>? queryParams =
+          ApiHelper.defaultQueryParams}) async {
     try {
-      dynamic resultData = await super.get("get my organizations",
-          super.getApiUrls()[getOrganizations]!, super.getAuthHeader());
+      dynamic resultData = await super.get(
+          "get my organizations",
+          super
+              .getApiUrls()[getOrganizations]!
+              .replace(queryParameters: queryParams),
+          super.getAuthHeader());
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {

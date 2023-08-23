@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
@@ -33,7 +32,7 @@ class PartyRepository extends ApiHelper {
       "mission_statement": addPartyModel.partyDetails.missionStatement,
       "email": addPartyModel.partyContactInfo?.emails ?? [],
       "phone_number": addPartyModel.partyContactInfo?.phone ?? [],
-      "address": "JoharTown, Lahore",
+      "address": "Johar Town, Lahore",
       "about": addPartyModel.partyDetails.about,
       "website_link": addPartyModel.partyContactInfo?.officialWebsite,
       "facebook_link": addPartyModel.partyContactInfo?.fbLink,
@@ -48,9 +47,13 @@ class PartyRepository extends ApiHelper {
 
   ///get parties listing api function
   ///
-  Future<GeneralResponseModel?> getMyPartiesRepo() async {
-    dynamic resultData = await super.get("get my parties",
-        super.getApiUrls()[getMyParties]!, super.getAuthHeader());
+  Future<GeneralResponseModel?> getMyPartiesRepo(
+      {Map<String, dynamic>? queryParams =
+          ApiHelper.defaultQueryParams}) async {
+    dynamic resultData = await super.get(
+        "get my parties",
+        super.getApiUrls()[getMyParties]!.replace(queryParameters: queryParams),
+        super.getAuthHeader());
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }

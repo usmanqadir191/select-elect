@@ -21,10 +21,10 @@ class Page {
     this.creationDate,
     this.pageableType,
     this.pageableId,
-    this.followersCount,
-    this.endorsementsCount,
-    this.likesCount,
-    this.volunteersCount,
+    this.followersCount = 0,
+    this.endorsementsCount = 0,
+    this.likesCount = 0,
+    this.volunteersCount = 0,
   });
 
   Page.fromJson(dynamic json) {

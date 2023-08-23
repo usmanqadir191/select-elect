@@ -38,6 +38,7 @@ class ApiHelper {
   String updateEducationDetail = "professional-details";
   String addVolunteerExperience = "volunteer-details";
   String addPoliticalExperience = "political-details";
+  String announceCandidacy = "candidate-details";
 
   ///counties and state related apis end points
   ///
@@ -94,6 +95,7 @@ class ApiHelper {
       updateEducationDetail: Uri.parse("$testingUrl/$updateEducationDetail"),
       addVolunteerExperience: Uri.parse("$testingUrl/$addVolunteerExperience"),
       addPoliticalExperience: Uri.parse("$testingUrl/$addPoliticalExperience"),
+      announceCandidacy: Uri.parse("$testingUrl/$announceCandidacy"),
 
       ///App config URIs
       ///
@@ -136,6 +138,28 @@ class ApiHelper {
       "charset": "UTF-8",
       "Authorization": "Bearer $token",
     };
+  }
+
+  ///default query params for listing/index apis
+  ///
+  static const Map<String, dynamic> defaultQueryParams = {
+    "sortField": "created_at",
+    "sortOrder": "Desc",
+    "perPage": "10",
+    "current_page": "1"
+  };
+
+  static getQueryParamsWithCustomPage(int pageNumber) {
+    Map<String, dynamic> params = {};
+    params.addAll(defaultQueryParams);
+    params.update("current_page", (value) => pageNumber.toString());
+    return params;
+  }
+
+  ///get customQueryParams For listing pagination
+  ///
+  getCustomQueryParams({Map<String, dynamic>? customQueryParams}) {
+    defaultQueryParams.addAll(customQueryParams ?? {});
   }
 
   ///get type request

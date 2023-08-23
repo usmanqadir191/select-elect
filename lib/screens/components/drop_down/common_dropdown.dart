@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonDropdownFormField extends StatefulWidget {
@@ -17,12 +17,12 @@ class CommonDropdownFormField extends StatefulWidget {
   final String? Function(dynamic)? validator;
   final String? Function(dynamic)? onChanged;
   final String? Function(dynamic)? onSaved;
-  dynamic value;
-  final double? itemHeight, buttonHeight;
+  final dynamic value;
+  final double? itemHeight, buttonHeight, dropdownMaxHeight;
   final Widget? selectedItemBuilder;
   final EdgeInsetsGeometry? padding, contentPadding;
 
-  CommonDropdownFormField({
+  const CommonDropdownFormField({
     Key? key,
     this.hintText,
     required this.items,
@@ -38,13 +38,17 @@ class CommonDropdownFormField extends StatefulWidget {
     this.contentPadding,
     this.buttonHeight,
     this.selectedItemBuilder,
+    this.dropdownMaxHeight = 250,
   }) : super(key: key);
 
   @override
-  State<CommonDropdownFormField> createState() => _CommonDropdownFormFieldState();
+  State<CommonDropdownFormField> createState() =>
+      _CommonDropdownFormFieldState();
 }
 
 class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
+  TextEditingController searchController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -74,6 +78,8 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
           ),
         DropdownButtonFormField2(
           alignment: Alignment.centerLeft,
+          scrollbarAlwaysShow: true,
+          dropdownOverButton: false,
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
               borderSide: const BorderSide(
@@ -97,7 +103,8 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
             fillColor: AppColors.background,
             filled: true,
             contentPadding: widget.contentPadding ??
-                EdgeInsets.only(top: 12.h, bottom: 12.h, right: 16.w, left: 0.w),
+                EdgeInsets.only(
+                    top: 12.h, bottom: 12.h, right: 16.w, left: 0.w),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(15),
             ),
@@ -108,9 +115,8 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
           iconEnabledColor: AppColors.generalPrimary,
           itemHeight: widget.itemHeight ?? kMinInteractiveDimension,
           dropdownPadding: widget.padding ?? EdgeInsets.zero,
-          //iconSize: 3,
           buttonHeight: widget.buttonHeight,
-          // buttonPadding: EdgeInsets.only(left: 20.w, right: 10.w),
+          dropdownMaxHeight: widget.dropdownMaxHeight,
           dropdownDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
           ),

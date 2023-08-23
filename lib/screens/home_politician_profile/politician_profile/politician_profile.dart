@@ -16,12 +16,12 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
+import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_details.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_stats.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -94,18 +94,13 @@ class PoliticianProfile extends StatelessWidget {
             ],
           ),
           body: politicianController.politicianDetail == null
-              ? const Center(
-                  child: CircularProgressIndicator(
-                    color: AppColors.primary,
-                  ),
-                )
+              ? const Center(child: ProfileShimmer())
               : politicianController.politicianDetail != null &&
                       politicianController.politicianDetail?.firstName == null
                   ? const Center(
-                      child: NoPoliticianExist(
-                          title: "No Data Found",
-                          subTitle: "Profile detail not found"),
-                    )
+                      child: ProfileShimmer(
+                      showDataNotFound: true,
+                    ))
                   : DefaultTabController(
                       length: 2,
                       child: NestedScrollView(
@@ -149,6 +144,9 @@ class PoliticianProfile extends StatelessWidget {
                             ),
                             SliverToBoxAdapter(
                               child: PoliticianStats(
+                                isPolitician: politicianController
+                                    .politicianDetail?.page?.pageableType
+                                    ?.contains("politician"),
                                 partyName: "DEMOCRATS",
                                 politicianName:
                                     "${politicianController.politicianDetail?.page?.displayName}",

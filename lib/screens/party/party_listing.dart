@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/party_controller.dart';
-import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
@@ -28,10 +28,9 @@ class PartyListing extends StatelessWidget {
             Expanded(
               child: partyController.myParties == null
                   ? const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primary,
-                      ),
-                    )
+                      child: ListViewShimmer(
+                      totalItems: 8,
+                    ))
                   : partyController.myParties!.isEmpty
                       ? const Align(
                           alignment: Alignment.center,
@@ -40,6 +39,8 @@ class PartyListing extends StatelessWidget {
                             subTitle: AppTexts.addParty,
                           ))
                       : ListView.builder(
+                          controller:
+                              partyController.partyListingScrollController,
                           itemCount: partyController.myParties?.length ?? 0,
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           itemBuilder: (context, index) {

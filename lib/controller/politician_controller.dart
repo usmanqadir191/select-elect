@@ -99,7 +99,7 @@ class PoliticianController extends GetxController
         return AppTexts.next;
       }
     } else if (currentStep.value == 4) {
-      ///TODO fo show relative text for announce candidacy
+      ///TODO to show relative text for announce candidacy
       return AppTexts.skip;
     } else if (currentStep.value == 5) {
       if (localPoliticianModel.value.professionalExperiences == null ||
@@ -823,17 +823,13 @@ class PoliticianController extends GetxController
   ///API request to announce candidacy
   ///
   announceCandidacyRequest(
-      PoliticalExperienceModel politicalExperienceModel) async {
+      AnnounceCandidacyModel announceCandidacyModel) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel = await politicianRepository
-          .addPoliticalExperienceRepo(politicalExperienceModel);
+          .announceCandidacyRepo(announceCandidacyModel);
       if (generalResponseModel?.status?.success == true) {
-        localPoliticianModel.value.isAddingPoliticalExperience = false;
-        localPoliticalExperience.value = PoliticalExperienceModel();
-        localPoliticianModel.value.politicalExperiences ??= [];
-        localPoliticianModel.value.politicalExperiences?.add(
-            PoliticalExperienceModel.fromJson(generalResponseModel?.data));
+        localAnnounceCandidacy.value = AnnounceCandidacyModel();
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
         update();

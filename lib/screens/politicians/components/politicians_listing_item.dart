@@ -54,10 +54,14 @@ class PoliticiansListingItem extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              title!,
-              style: AppTextStyle.bodyNormalRegular
-                  .copyWith(fontSize: 16.sp, height: 1.6),
+            Expanded(
+              child: Text(
+                title!,
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 16.sp, height: 1.6),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
             WidgetSpacer(
               width: 4.w,

@@ -470,4 +470,6 @@ class AppTexts {
   static const String candidateDetailsDescription =
       "Only add this info if you are running for an election. This will help voters find candidates near them";
   static const String announceCandidacy = "Announce Candidacy";
+  static const notFound = "Detail not Found";
+  static const detailNotFound = "We couldn't find the detail of this account";
 }

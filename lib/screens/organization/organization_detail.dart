@@ -145,6 +145,44 @@ class OrganizationDetailPage extends StatelessWidget {
                 WidgetSpacer(
                   height: 16.h,
                 ),
+
+                ///party affiliation dropdown
+                CommonDropdownFormField(
+                  label: AppTexts.partyAffiliation,
+                  value: partyController
+                      .localAddParty.value.partyDetails.partyAffiliation,
+                  isRequired: true,
+                  hintText: Text(
+                    AppTexts.partyAffiliation,
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                  ),
+                  items: Get.find<AppConfigController>()
+                      .partyAffiliations
+                      .map((GlobalPartyLevelModel item) =>
+                          DropdownMenuItem<GlobalPartyLevelModel>(
+                            value: item,
+                            child: Text(
+                              item.name ?? "",
+                              style: AppTextStyle.bodyNormalRegular,
+                              // overflow: TextOverflow.ellipsis,
+                            ),
+                          ))
+                      .toList(),
+                  onChanged: (dynamic value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.affiliation);
+                    return null;
+                  },
+                  onSaved: (dynamic value) {
+                    partyController.addUpPartyDetailsToLocal(
+                        value, PartyDetailEnums.affiliation);
+                    return null;
+                  },
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
                 CommonDropdownFormField(
                   label: AppTexts.organizationIdeology,
                   isRequired: true,

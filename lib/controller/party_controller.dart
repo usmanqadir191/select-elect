@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
@@ -26,7 +28,7 @@ class PartyController extends GetxController
     required this.isParty,
   });
 
-  ///locale objects and variables listing => we are using to handle user inputs and interactions with the system
+  ///locale objects and variables listing => we are using local things to handle user inputs and interactions with the system
   TabController? tabController;
   RxInt currentStep = 1.obs;
   RxBool isProfileScroll = false.obs;
@@ -36,7 +38,8 @@ class PartyController extends GetxController
   List<AddNewEmailField> emailLists = [];
   List<AddNewPhoneNumber> phoneList = [];
   RxBool partyISPublic = true.obs;
-  ScrollController? scrollController = ScrollController();
+  ScrollController? partyProfileScrollController = ScrollController();
+  ScrollController? partyListingScrollController = ScrollController();
   RxnInt selectIndex = RxnInt();
   RxnInt partyEndorsementIndex = RxnInt();
   RxBool isParty = true.obs;
@@ -56,10 +59,10 @@ class PartyController extends GetxController
   List<List<String>> detailList = [];
 
   ///my parties and organizations pagination objects
-  GlobalPaginationModel? myOrganizationPaginationModel;
-  GlobalPaginationModel? myMyPartiesPaginationModel;
-  Links? myOrganizationPaginationLinks;
-  Links? myPartiesPaginationLinks;
+  GlobalPaginationModel myOrganizationPaginationModel = GlobalPaginationModel();
+  GlobalPaginationModel myPartiesPaginationModel = GlobalPaginationModel();
+  Links myOrganizationPaginationLinks = Links();
+  Links myPartiesPaginationLinks = Links();
 
   @override
   void onInit() {
@@ -67,18 +70,8 @@ class PartyController extends GetxController
     tabController = isParty.isTrue
         ? TabController(length: 5, vsync: this)
         : TabController(length: 4, vsync: this);
-    scrollController!.addListener(() {
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.forward) {
-        isProfileScroll.value = false;
-        update();
-      }
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.reverse) {
-        isProfileScroll.value = true;
-        update();
-      }
-    });
+    addListenerToPartyProfileScrolling();
+    addListenerToPartiesScrolling();
     log(isParty.value.toString());
     if (isParty.isTrue) {
       getMyPartiesListingRequest();
@@ -88,6 +81,23 @@ class PartyController extends GetxController
     addNewEmailField();
     addNewPhoneField();
     super.onInit();
+  }
+
+  ///add listener to profile scrolling controller
+  ///
+  addListenerToPartyProfileScrolling() {
+    partyProfileScrollController!.addListener(() {
+      if (partyProfileScrollController!.position.userScrollDirection ==
+          ScrollDirection.forward) {
+        isProfileScroll.value = false;
+        update();
+      }
+      if (partyProfileScrollController!.position.userScrollDirection ==
+          ScrollDirection.reverse) {
+        isProfileScroll.value = true;
+        update();
+      }
+    });
   }
 
   ///function to update selected state
@@ -191,6 +201,21 @@ class PartyController extends GetxController
   updateIsParty(bool value) {
     isParty.value = value;
     update();
+  }
+
+  ///add listener to parties
+  ///scrolling controller
+  ///
+  addListenerToPartiesScrolling() {
+    partyListingScrollController!.addListener(() {
+      if (partyListingScrollController!.position.maxScrollExtent ==
+          partyListingScrollController!.position.pixels) {
+        if (myPartiesPaginationModel.currentPage! <
+            myPartiesPaginationModel.lastPage!) {
+          getMyPartiesListingRequest(updatePage: true);
+        }
+      }
+    });
   }
 
   ///save party details to locale model
@@ -337,6 +362,36 @@ class PartyController extends GetxController
     }
   }
 
+  ///prefill dropdown fields to avoid selection
+  ///if user don't want to change for organization details
+  ///
+  prefillOrganizationDetailFromDropdownFields() {
+    localAddParty.value.partyDetails.partyAffiliation =
+        Get.find<AppConfigController>().partyAffiliations.first;
+    localAddParty.value.partyDetails.partyLevel =
+        Get.find<AppConfigController>().levels.first;
+    localAddParty.value.partyDetails.organizationIdeology =
+        Get.find<AppConfigController>().organizationIdeology.first;
+    localAddParty.value.partyDetails.organizationType =
+        Get.find<AppConfigController>().organizationTypes.first;
+  }
+
+  ///prefill dropdown fields to avoid selection
+  ///if user don't want to change for party details
+  ///
+  prefillPartyDetailFormDropdownFields() {
+    localAddParty.value.partyDetails.partyLevel =
+        Get.find<AppConfigController>().levels.first;
+    localAddParty.value.partyDetails.partyAffiliation =
+        Get.find<AppConfigController>().partyAffiliations.first;
+    localAddParty.value.partyDetails.organizationIdeology =
+        Get.find<AppConfigController>().organizationIdeology.first;
+    localAddParty.value.partyDetails.state =
+        Get.find<AppConfigController>().states.first;
+    localAddParty.value.partyDetails.county =
+        localAddParty.value.partyDetails.state?.stateCounties?.first;
+  }
+
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -360,6 +415,8 @@ class PartyController extends GetxController
         localAddParty.value.is18YearsOld = false;
         localAddParty.value.isAmericanCitizen = false;
         Util.dismiss();
+        Get.find<AppConfigController>()
+            .getConfigDataRequest(getFromServer: true);
         getMyPartiesListingRequest();
         updateStep(currentStep.value + 1);
         update();
@@ -381,22 +438,43 @@ class PartyController extends GetxController
 
   ///get parties listing added by me
   ///
-  getMyPartiesListingRequest() async {
-    GeneralResponseModel? generalResponseModel =
-        await PartyRepository().getMyPartiesRepo();
+  getMyPartiesListingRequest({bool? updatePage = false}) async {
+    if (updatePage == true) {
+      myPartiesPaginationModel.currentPage =
+          myPartiesPaginationModel.currentPage! + 1;
+    }
+    GeneralResponseModel? generalResponseModel = await PartyRepository()
+        .getMyPartiesRepo(
+            queryParams: ApiHelper.getQueryParamsWithCustomPage(
+                myPartiesPaginationModel.currentPage!));
     if (generalResponseModel?.status?.success == true) {
-      myParties = List<GlobalVendorModel>.from(generalResponseModel?.data
-          .map((e) => GlobalVendorModel.fromJson(e))).toList();
-      myPartiesPaginationLinks = generalResponseModel?.links;
-      myMyPartiesPaginationModel = generalResponseModel?.globalPaginationModel;
-      update();
+      if (myPartiesPaginationModel.currentPage == 1) {
+        myParties = List<GlobalVendorModel>.from(generalResponseModel?.data
+            .map((e) => GlobalVendorModel.fromJson(e))).toList();
+      } else {
+        myParties ??= [];
+        myParties!.addAll(List<GlobalVendorModel>.from(generalResponseModel
+            ?.data
+            .map((e) => GlobalVendorModel.fromJson(e))).toList());
+      }
+      if (generalResponseModel?.links != null && updatePage == true) {
+        myPartiesPaginationLinks = generalResponseModel!.links!;
+      }
+      if (generalResponseModel?.globalPaginationModel != null &&
+          updatePage == true) {
+        myPartiesPaginationModel = generalResponseModel!.globalPaginationModel!;
+      } else {
+        myPartiesPaginationModel.currentPage =
+            myPartiesPaginationModel.currentPage! + 1;
+      }
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {
       Util.showToast(generalResponseModel!.status!.message!);
     } else {
       Util.showToast(AppTexts.errorTryAGainLater);
     }
+    myParties ??= [];
+    update();
   }
 
   ///get party detail request
@@ -475,9 +553,13 @@ class PartyController extends GetxController
     if (generalResponseModel?.status?.success == true) {
       myOrganizations = List<GlobalVendorModel>.from(generalResponseModel?.data
           .map((e) => GlobalVendorModel.fromJson(e))).toList();
-      myOrganizationPaginationLinks = generalResponseModel?.links;
-      myOrganizationPaginationModel =
-          generalResponseModel?.globalPaginationModel;
+      if (generalResponseModel?.links != null) {
+        myOrganizationPaginationLinks = generalResponseModel!.links!;
+      }
+      if (generalResponseModel?.globalPaginationModel != null) {
+        myOrganizationPaginationModel =
+            generalResponseModel!.globalPaginationModel!;
+      }
       update();
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&
@@ -522,7 +604,12 @@ class PartyController extends GetxController
       detailList.add([AppTexts.about, partyDetail!.page!.about!]);
     }
     if (partyDetailModel?.ideology != null) {
-      detailList.add([AppTexts.ideology, partyDetailModel!.ideology!]);
+      detailList.add([
+        AppTexts.ideology,
+        Get.find<AppConfigController>().getIdeologyNameFromId(
+                int.parse(partyDetailModel!.ideology!)) ??
+            ""
+      ]);
     }
     if (partyDetailModel?.missionStatement != null) {
       detailList
