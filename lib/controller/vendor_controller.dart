@@ -2,12 +2,12 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
-import 'package:select_elect/model/global/links.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
 import 'package:select_elect/model/local/add_vendor/vendor_detail_model.dart';
@@ -21,8 +21,12 @@ class VendorController extends GetxController
   RxInt currentStep = 1.obs;
   Rx<VerificationModel> verificationModel = VerificationModel().obs;
   Rx<AddVendorModel> localAddVendor = AddVendorModel().obs;
-  ScrollController? scrollController = ScrollController();
   RxBool isAboutShowMore = false.obs;
+
+  ///scrolling controllers
+  ///
+  ScrollController? scrollController = ScrollController();
+  ScrollController? myVendorsScrollController = ScrollController();
 
   ///form keys
   ///
@@ -34,14 +38,36 @@ class VendorController extends GetxController
   List<GlobalVendorModel>? myVendors;
 
   ///my vendors pagination objects
-  GlobalPaginationModel? myVendorPagination;
-  Links? myVendorPaginationLinks;
+  GlobalPaginationModel myVendorPagination = GlobalPaginationModel();
 
   @override
   void onInit() {
     tabController = TabController(length: 2, vsync: this);
     getVendorsListingRequest();
+    addListenerToMyVendorsScrolling();
     super.onInit();
+  }
+
+  onDispose() {}
+
+  ///add listener to scrolling controllers
+  ///
+
+  ///add listener to my vendors
+  ///scrolling controller
+  ///
+  addListenerToMyVendorsScrolling() {
+    myVendorsScrollController!.addListener(() {
+      log("in listener");
+      if (myVendorsScrollController!.position.maxScrollExtent ==
+          myVendorsScrollController!.position.pixels) {
+        log("in if");
+        if (myVendorPagination.currentPage! < myVendorPagination.lastPage!) {
+          log("in inner if");
+          getVendorsListingRequest(updatePage: true);
+        }
+      }
+    });
   }
 
   updateStep(int step) {
@@ -83,8 +109,6 @@ class VendorController extends GetxController
   ///
   addUpVendorDetailToLocal(dynamic value, VendorDetailEnums vendorDetailEnums) {
     localAddVendor.value.vendorDetailModel ??= VendorDetailModel();
-    log("value => $value");
-    log("enum => $vendorDetailEnums");
     switch (vendorDetailEnums) {
       case VendorDetailEnums.name:
         localAddVendor.value.vendorDetailModel?.vendorName = value;
@@ -116,8 +140,6 @@ class VendorController extends GetxController
   addUpVendorContactInfoToLocal(
       dynamic value, VendorContactInfoEnums vendorContactInfoEnums) {
     localAddVendor.value.vendorContactInfo ??= PartyContactInfoModel();
-    log("value => $value");
-    log("enum => $vendorContactInfoEnums");
     switch (vendorContactInfoEnums) {
       case VendorContactInfoEnums.officialWebsite:
         localAddVendor.value.vendorContactInfo?.officialWebsite = value;
@@ -186,6 +208,16 @@ class VendorController extends GetxController
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//--------------------------DATA ASSIGNMENTS TO EDIT DETAILS--------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  dataAssignmentsToEditVendorOrBusinessDetails() {}
+
+  /*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 //----------------------------VENDORS REPO/API FUNCTIONS---------------------------\\
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 
@@ -210,7 +242,6 @@ class VendorController extends GetxController
         getVendorsListingRequest();
         update();
       } else if (generalResponseModel?.status?.success == false &&
-          (generalResponseModel?.error?.isEmpty ?? true) &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -228,21 +259,38 @@ class VendorController extends GetxController
 
   ///get vendors/businesses listing
   ///
-  getVendorsListingRequest() async {
-    GeneralResponseModel? generalResponseModel =
-        await VendorRepository().getMyVendorsRepo();
-    if (generalResponseModel?.status?.success == true) {
-      myVendors = List<GlobalVendorModel>.from(generalResponseModel?.data
-          .map((e) => GlobalVendorModel.fromJson(e))).toList();
-      myVendorPaginationLinks = generalResponseModel?.links;
-      myVendorPagination = generalResponseModel?.globalPaginationModel;
-      update();
-    } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true) &&
-        generalResponseModel?.status?.message != null) {
-      Util.showToast(generalResponseModel!.status!.message!);
-    } else {
-      Util.showToast(AppTexts.errorTryAGainLater);
+  getVendorsListingRequest({bool updatePage = false}) async {
+    try {
+      if (updatePage == true) {
+        myVendorPagination.currentPage = myVendorPagination.currentPage! + 1;
+      }
+      GeneralResponseModel? generalResponseModel = await VendorRepository()
+          .getMyVendorsRepo(
+              queryParams: ApiHelper.getQueryParamsWithCustomPage(
+                  myVendorPagination.currentPage!));
+      if (generalResponseModel?.status?.success == true) {
+        if (myVendorPagination.currentPage != 1) {
+          myVendors?.addAll(List<GlobalVendorModel>.from(generalResponseModel
+              ?.data
+              .map((e) => GlobalVendorModel.fromJson(e))).toList());
+        } else {
+          myVendors = List<GlobalVendorModel>.from(generalResponseModel?.data
+              .map((e) => GlobalVendorModel.fromJson(e))).toList();
+        }
+        if (generalResponseModel?.globalPaginationModel != null) {
+          myVendorPagination = generalResponseModel!.globalPaginationModel!;
+        }
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get vendors => ${e.toString()}");
     }
+    myVendors ??= [];
+    update();
   }
 }

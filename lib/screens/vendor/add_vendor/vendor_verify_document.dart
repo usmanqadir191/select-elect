@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -13,6 +12,7 @@ import 'package:select_elect/screens/components/text_field/common_textfield_with
 
 class VendorVerifyDocument extends StatelessWidget {
   final bool? showAppBar;
+
   const VendorVerifyDocument({super.key, this.showAppBar});
 
   @override
@@ -71,8 +71,8 @@ class VendorVerifyDocument extends StatelessWidget {
                       isRequired: false,
                       hintText: AppTexts.passportId,
                       capitalization: TextCapitalization.none,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {},
                       validator: (value) {
                         return null;
@@ -91,12 +91,15 @@ class VendorVerifyDocument extends StatelessWidget {
                 radioButtonValue: AppTexts.drivingLicense,
                 isImageRequired: false,
                 onPressed: () {
-                  vendorCon.verificationModel.value.type = AppTexts.drivingLicense;
-                  vendorCon.verificationModel.value.value = AppTexts.drivingLicense;
+                  vendorCon.verificationModel.value.type =
+                      AppTexts.drivingLicense;
+                  vendorCon.verificationModel.value.value =
+                      AppTexts.drivingLicense;
                   vendorCon.update();
                 },
               ),
-              if (vendorCon.verificationModel.value.value == AppTexts.drivingLicense)
+              if (vendorCon.verificationModel.value.value ==
+                  AppTexts.drivingLicense)
                 Column(
                   children: [
                     WidgetSpacer(
@@ -108,8 +111,8 @@ class VendorVerifyDocument extends StatelessWidget {
                       isRequired: false,
                       hintText: AppTexts.drivingLicenceId,
                       capitalization: TextCapitalization.none,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {},
                       validator: (value) {
                         return null;
@@ -145,8 +148,8 @@ class VendorVerifyDocument extends StatelessWidget {
                       isRequired: false,
                       hintText: AppTexts.stateID,
                       capitalization: TextCapitalization.none,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {},
                       validator: (value) {
                         return null;

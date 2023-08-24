@@ -16,6 +16,7 @@ import 'package:select_elect/utils/util.dart';
 
 class UploadPartyImages extends StatelessWidget {
   final bool? showAppBar;
+
   const UploadPartyImages({super.key, this.showAppBar});
 
   @override
@@ -91,13 +92,13 @@ class UploadPartyImages extends StatelessWidget {
                                 : Container(
                                     width: 100.w,
                                     height: 100.w,
-                                    decoration: BoxDecoration(
+                                    decoration: const BoxDecoration(
                                         color: AppColors.secondary100,
                                         shape: BoxShape.circle),
                                     child: Center(
                                         child: Text(
                                       partyCon.localAddParty.value.partyDetails
-                                              ?.partyName ??
+                                              .partyName ??
                                           "PP",
                                       style: AppTextStyle.headingsH4.copyWith(
                                           color: AppColors.secondary500,

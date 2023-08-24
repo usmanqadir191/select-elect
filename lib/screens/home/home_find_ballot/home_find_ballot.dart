@@ -3,10 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -52,7 +52,10 @@ class HomeFindBallot extends StatelessWidget {
                       initialText: "Arizona,USA",
                       outerLabelText: AppTexts.location,
                       onSaved: (value) {},
-                      validator: (value) {},
+                      validator: (value) {
+                        ///TODO of address field validator
+                        return null;
+                      },
                       suffixSvg: AppAssets.marker,
                     ),
                     WidgetSpacer(
@@ -75,7 +78,9 @@ class HomeFindBallot extends StatelessWidget {
                               ))
                           .toList(),
                       value: "2020",
-                      onChanged: (dynamic value) {},
+                      onChanged: (dynamic value) {
+                        return null;
+                      },
                     ),
                     WidgetSpacer(
                       height: 24.h,
@@ -85,8 +90,8 @@ class HomeFindBallot extends StatelessWidget {
                       child: MainButton(
                         title: "Search",
                         isActive: true,
-                        titleStyle: AppTextStyle.bodyNormalBold
-                            .copyWith(fontSize: 16.sp, color: AppColors.background),
+                        titleStyle: AppTextStyle.bodyNormalBold.copyWith(
+                            fontSize: 16.sp, color: AppColors.background),
                         onTap: () {
                           Get.toNamed(routeHomeBallotResult);
                         },

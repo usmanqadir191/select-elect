@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/user_profile/components/user_likes_listing.dart';

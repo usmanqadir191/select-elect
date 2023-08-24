@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:hive_flutter/adapters.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -12,7 +11,6 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/warning_message/warning_msg.dart';
-import 'package:select_elect/screens/home/component/home_warning_msg.dart';
 import 'package:select_elect/screens/politicians/components/position_comment.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -77,7 +75,8 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                               color: AppColors.white,
                               child: InkWell(
                                 onTap: () {
-                                  Util.addGeneralPositionComment(accordionHeading[index]);
+                                  Util.addGeneralPositionComment(
+                                      accordionHeading[index]);
                                 },
                                 child: Padding(
                                   padding: EdgeInsets.only(bottom: 16.h),
@@ -89,8 +88,9 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                                 ),
                               ),
                             )
-                      : SizedBox(),
-                  showBorder: index == accordionHeading.length - 1 ? false : true,
+                      : const SizedBox(),
+                  showBorder:
+                      index == accordionHeading.length - 1 ? false : true,
                 );
               },
               onReorder: (newIndex, oldIndex) {
@@ -102,7 +102,7 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                 // accordionHeading.insert(newIndex, item);
                 homeController.reorderItem(oldIndex, newIndex);
               },
-              onReorderEnd: (int) {},
+              onReorderEnd: (value) {},
             ),
           ),
 

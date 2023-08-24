@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:hive_flutter/adapters.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
@@ -53,7 +52,8 @@ class WarningMessage extends StatelessWidget {
                         Text(
                           heading ?? "",
                           style: AppTextStyle.bodyNormalBold.copyWith(
-                              fontSize: 16.sp, color: headTextColor ?? AppColors.primary),
+                              fontSize: 16.sp,
+                              color: headTextColor ?? AppColors.primary),
                         ),
                         WidgetSpacer(
                           height: 1.h,

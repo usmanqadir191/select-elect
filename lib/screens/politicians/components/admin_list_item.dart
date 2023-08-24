@@ -6,7 +6,6 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
-import 'package:select_elect/screens/components/divider/common_divider.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class AdminListItem extends StatelessWidget {
@@ -40,7 +39,8 @@ class AdminListItem extends StatelessWidget {
             : EdgeInsets.zero,
         decoration: BoxDecoration(
             border: Border.all(
-                color: showBorder ? AppColors.generalTertiary : Colors.transparent,
+                color:
+                    showBorder ? AppColors.generalTertiary : Colors.transparent,
                 width: 1),
             borderRadius: BorderRadius.circular(8.r)),
         child: Row(
@@ -78,7 +78,8 @@ class AdminListItem extends StatelessWidget {
               ],
             ),
             if (showIcon)
-              AppBarActionButton(onTap: onTap ?? () {}, svg: AppAssets.horizontalDots)
+              AppBarActionButton(
+                  onTap: onTap ?? () {}, svg: AppAssets.horizontalDots)
             else if (selectIndex == true)
               SvgPicture.asset(AppAssets.checkRadioFilled),
           ],

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -5,9 +7,9 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
@@ -19,8 +21,8 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/user_profile/components/user_profile_image.dart';
 import 'package:select_elect/screens/user_profile/components/user_states.dart';
 import 'package:select_elect/screens/user_profile/components/user_timeline.dart';
-import 'dart:math' as math;
 import 'package:select_elect/utils/extra_function.dart';
+
 import 'components/user_media.dart';
 
 class UserProfile extends StatelessWidget {
@@ -33,7 +35,9 @@ class UserProfile extends StatelessWidget {
           backgroundColor: AppColors.background,
           appBar: customAppBar(
             showBackButton: true,
-            title: profileViewCon.isPublicView.value == true ? "" : AppTexts.myProfile,
+            title: profileViewCon.isPublicView.value == true
+                ? ""
+                : AppTexts.myProfile,
             centerTitle: false,
             scrollUnderElevation: 0.0,
             actions: [
@@ -117,7 +121,8 @@ class UserProfile extends StatelessWidget {
                     ),
                 ];
               },
-              body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
+              body: GetBuilder<MediaPreviewController>(
+                  builder: (mediaPreviewCon) {
                 if (profileViewCon.isProfileLocked.value == false) {
                   return Container(
                     color: AppColors.background,
@@ -139,12 +144,13 @@ class UserProfile extends StatelessWidget {
               }),
             ),
           ),
-          floatingActionButton: profileViewCon.isPublicView == false
+          floatingActionButton: profileViewCon.isPublicView.value == false
               ? Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Container(
-                      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      decoration:
+                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
                         CustomBoxShadow.boxShadow(
                             color: AppColors.primary700.withOpacity(
                               0.32,
@@ -191,7 +197,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

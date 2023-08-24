@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -13,7 +12,6 @@ import 'package:select_elect/screens/components/buttons/main_button_with_icon.da
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/politicians/components/position_comment.dart';
-import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class PositionIssuesCustoms extends StatelessWidget {
@@ -56,8 +54,8 @@ class PositionIssuesCustoms extends StatelessWidget {
                   MainButton(
                     title: AppTexts.addIssue,
                     isActive: true,
-                    titleStyle:
-                        AppTextStyle.bodyNormalBold.copyWith(color: AppColors.background),
+                    titleStyle: AppTextStyle.bodyNormalBold
+                        .copyWith(color: AppColors.background),
                     onTap: () {
                       Util.addNewPositionOnIssue();
                     },
@@ -70,8 +68,10 @@ class PositionIssuesCustoms extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  margin: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  margin:
+                      EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                   decoration: BoxDecoration(
                     border: Border.all(color: AppColors.generalTertiary),
                     borderRadius: BorderRadius.circular(8),
@@ -92,17 +92,19 @@ class PositionIssuesCustoms extends StatelessWidget {
                           svgImg: Get.find<HomeController>().isSocialOpen.isTrue
                               ? AppAssets.angleUp
                               : AppAssets.angleDown,
-                          expandData: Get.find<HomeController>().isSocialOpen.isTrue
-                              ? PositionComment(
-                                  comment:
-                                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus pulvinar nisl a felis scelerisque, vitae rhoncus magna ultrices. Vestibulum ullamcorper elementum lectus.",
-                                  editOnTap: () {},
-                                  removeOnTap: () {
-                                    policiticianController.issueAdd.value = false;
-                                    policiticianController.update();
-                                  },
-                                )
-                              : SizedBox(),
+                          expandData:
+                              Get.find<HomeController>().isSocialOpen.isTrue
+                                  ? PositionComment(
+                                      comment:
+                                          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus pulvinar nisl a felis scelerisque, vitae rhoncus magna ultrices. Vestibulum ullamcorper elementum lectus.",
+                                      editOnTap: () {},
+                                      removeOnTap: () {
+                                        policiticianController.issueAdd.value =
+                                            false;
+                                        policiticianController.update();
+                                      },
+                                    )
+                                  : const SizedBox(),
                           showBorder: index == 2 - 1 ? false : true,
                         ),
                       );
@@ -127,7 +129,8 @@ class PositionIssuesCustoms extends StatelessWidget {
                       Util.addNewPositionOnIssue();
                     },
                     isActive: true,
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                   ),
                 )
               ],

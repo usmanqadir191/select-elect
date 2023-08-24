@@ -240,10 +240,19 @@ class AuthenticationRepository extends ApiHelper {
           AppleIDAuthorizationScopes.fullName,
         ],
       );
+
+      final oauthCredential = OAuthProvider("apple.com").credential(
+          idToken: credential.identityToken,
+          accessToken: credential.authorizationCode);
+      // Sign in the user with Firebase. If the nonce we generated earlier does
+      // not match the nonce in `appleCredential.identityToken`, sign in will fail.
+      final user =
+          await FirebaseAuth.instance.signInWithCredential(oauthCredential);
       if (kDebugMode) {
         print(credential);
       }
     } catch (e) {
+      log("in exception => ${e.toString()}");
       if (kDebugMode) {
         print(e.toString());
       }

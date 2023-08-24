@@ -5,7 +5,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonCacheNetworkLetter extends StatelessWidget {
   final String imgUrl;
@@ -45,15 +44,17 @@ class CommonCacheNetworkLetter extends StatelessWidget {
                     fit: boxFit ?? BoxFit.cover,
                     // maxHeightDiskCache: int.tryParse(height.toString()),
                     // maxWidthDiskCache: int.tryParse(width.toString()),
-                    progressIndicatorBuilder: (context, url, downloadProgress) =>
-                        const CircularProgressIndicator.adaptive(),
+                    progressIndicatorBuilder:
+                        (context, url, downloadProgress) =>
+                            const CircularProgressIndicator.adaptive(),
                     errorWidget: (context, url, error) => ClipRRect(
                       borderRadius: BorderRadius.circular(2),
                       child: Container(
                         width: 90.w,
                         height: 80.w,
                         decoration: const BoxDecoration(
-                            color: AppColors.secondary100, shape: BoxShape.circle),
+                            color: AppColors.secondary100,
+                            shape: BoxShape.circle),
                         child: Center(
                             child: Text(
                           imgUrl.isEmpty ? errorImg.toString() : "",

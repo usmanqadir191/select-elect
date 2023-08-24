@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/users_listing_widget.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 
 class PartyVolunteers extends StatelessWidget {

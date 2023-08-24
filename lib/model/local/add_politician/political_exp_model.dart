@@ -51,7 +51,6 @@ class PoliticalExperienceModel {
     partyAffiliationId = json['party_affiliation_id'] != null
         ? int.parse(json['party_affiliation_id'].toString())
         : null;
-    ;
   }
 
   Map<String, dynamic> toJson() {

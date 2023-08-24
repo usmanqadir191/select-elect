@@ -1,15 +1,15 @@
 import 'package:select_elect/helpers/app_assets.dart';
 
-class adminData {
+class AdminData {
   int? id;
   String? name;
   String? images;
 
-  adminData(this.id, this.name, this.images);
+  AdminData(this.id, this.name, this.images);
 
-  static List<adminData> allAdminData = [
-    adminData(1, 'Cory Skinner (You)', AppAssets.userImage),
-    adminData(2, 'Emma Watson', AppAssets.userImage),
-    adminData(3, 'Lara Croft', AppAssets.userImage),
+  static List<AdminData> allAdminData = [
+    AdminData(1, 'Cory Skinner (You)', AppAssets.userImage),
+    AdminData(2, 'Emma Watson', AppAssets.userImage),
+    AdminData(3, 'Lara Croft', AppAssets.userImage),
   ];
 }

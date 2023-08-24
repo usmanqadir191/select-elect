@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
@@ -49,9 +49,9 @@ class HomeScreen extends StatelessWidget {
               Expanded(
                 child: Container(
                   color: AppColors.background,
-                  child: TabBarView(
+                  child: const TabBarView(
                     // controller: homeController.tabController,
-                    children: [const HomeFindBallot(), const HomeNewsFeed()],
+                    children: [HomeFindBallot(), HomeNewsFeed()],
                   ),
                 ),
               ),

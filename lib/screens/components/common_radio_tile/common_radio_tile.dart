@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonRadioTile extends StatelessWidget {
-  String selectedValue;
+  final String selectedValue;
   final String radioButtonValue;
   final bool isImageRequired;
   final void Function() onPressed;
   final double? height;
 
-  CommonRadioTile({
+  const CommonRadioTile({
     super.key,
     required this.selectedValue,
     required this.radioButtonValue,

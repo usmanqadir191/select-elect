@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -37,12 +38,14 @@ class EditUserDetail extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.firstName,
                 hintText: "",
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   ///TODO of email on saved
                 },
                 validator: (value) {
-                  //  return simpleValidator(value, null);
+                  ///TODO fo edit user first name
+                  return null;
                 },
                 filled: false),
             WidgetSpacer(
@@ -51,12 +54,14 @@ class EditUserDetail extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.lastName,
                 hintText: "",
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   ///TODO of email on saved
                 },
                 validator: (value) {
-                  //  return simpleValidator(value, null);
+                  ///TODO of edit user last name
+                  return null;
                 },
                 filled: false),
             WidgetSpacer(
@@ -65,13 +70,16 @@ class EditUserDetail extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.dateOfBirth,
                 hintText: "",
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   ///TODO of email on saved
                 },
                 suffixSvg: AppAssets.calender,
                 validator: (value) {
-                  //  return simpleValidator(value, null);
+                  ///TODO fo edit user DOB
+                  return null;
+                  // return simpleValidator(value, null);
                 },
                 filled: false),
             WidgetSpacer(
@@ -80,13 +88,15 @@ class EditUserDetail extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.streetAddress,
                 hintText: "",
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   ///TODO of email on saved
                 },
                 suffixSvg: AppAssets.marker,
                 validator: (value) {
-                  //  return simpleValidator(value, null);
+                  ///TODO of edit user's street address validator
+                  return null;
                 },
                 filled: false),
             WidgetSpacer(
@@ -100,13 +110,16 @@ class EditUserDetail extends StatelessWidget {
                         value: item,
                         child: Text(
                           item,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 16.sp),
                           // overflow: TextOverflow.ellipsis,
                         ),
                       ))
                   .toList(),
               value: "2020",
-              onChanged: (dynamic value) {},
+              onChanged: (dynamic value) {
+                return null;
+              },
             ),
             PhoneFieldWidgets.phoneFieldLabel(labelText: AppTexts.gender),
             WidgetSpacer(

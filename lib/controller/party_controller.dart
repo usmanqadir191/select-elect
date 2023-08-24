@@ -11,13 +11,12 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_party_detail_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
-import 'package:select_elect/model/global/links.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_party/party_detail_model.dart';
 import 'package:select_elect/repositories/organization_repository.dart';
 import 'package:select_elect/repositories/party_repository.dart';
-import 'package:select_elect/screens/party/add_party/new_Email.dart';
+import 'package:select_elect/screens/party/add_party/new_email.dart';
 import 'package:select_elect/screens/party/add_party/new_phone_number.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
 import 'package:select_elect/utils/util.dart';
@@ -61,8 +60,6 @@ class PartyController extends GetxController
   ///my parties and organizations pagination objects
   GlobalPaginationModel myOrganizationPaginationModel = GlobalPaginationModel();
   GlobalPaginationModel myPartiesPaginationModel = GlobalPaginationModel();
-  Links myOrganizationPaginationLinks = Links();
-  Links myPartiesPaginationLinks = Links();
 
   @override
   void onInit() {
@@ -393,6 +390,62 @@ class PartyController extends GetxController
   }
 
   /*
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//--------------------------DATA ASSIGNMENTS TO EDIT/UPDATE --------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///Data Assignments to edit/update details
+  ///
+  dataAssignmentToEditUpdatePartyDetail() {
+    localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
+    localAddParty.value.partyDetails.partyName = partyDetail?.name;
+    localAddParty.value.partyDetails.partyLevel =
+        Get.find<AppConfigController>()
+            .getLevelObjectFromId(partyDetail!.level!.id!);
+    localAddParty.value.partyDetails.state = partyDetail?.state;
+    localAddParty.value.partyDetails.state = Get.find<AppConfigController>()
+        .getStateObjectFromId(partyDetail!.state!.id!);
+    localAddParty.value.partyDetails.county = Get.find<AppConfigController>()
+        .getCountyObjectFromStateAndCountyId(
+            partyDetail!.state!.id!, partyDetail!.county!.id!);
+    localAddParty.value.partyDetails.about = partyDetail?.page?.about;
+    localAddParty.value.partyDetails.missionStatement =
+        partyDetail?.missionStatement;
+    localAddParty.value.partyDetails.ideology = Get.find<AppConfigController>()
+        .getOrganizationIdeologyFromId(int.parse(partyDetail!.ideology!));
+    if (partyDetail?.partyAffiliationId != null) {
+      localAddParty.value.partyDetails.partyAffiliation =
+          Get.find<AppConfigController>().getAffiliationObjectFromId(
+              int.parse(partyDetail!.partyAffiliationId.toString()));
+    } else {
+      localAddParty.value.partyDetails.partyAffiliation =
+          Get.find<AppConfigController>().partyAffiliations.first;
+    }
+    update();
+  }
+
+  ///Data Assignments to edit/update contact info of party or organization
+  ///
+  dataAssignmentToEditUpdateContactInfo() {
+    localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
+    localAddParty.value.partyContactInfo?.fbLink =
+        partyDetail?.page?.facebookLink;
+    localAddParty.value.partyContactInfo?.twitterLink =
+        partyDetail?.page?.twitterLink;
+    localAddParty.value.partyContactInfo?.linkedinLink =
+        partyDetail?.page?.linkedInLink;
+    localAddParty.value.partyContactInfo?.ytLink =
+        partyDetail?.page?.youtubeLink;
+    localAddParty.value.partyContactInfo?.emails =
+        partyDetail?.page?.email ?? [];
+    localAddParty.value.partyContactInfo?.phone =
+        partyDetail?.page?.phoneNumber ?? [];
+    update();
+  }
+
+  /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 //----------------------------PARTIES REPO/API FUNCTIONS---------------------------\\
@@ -457,16 +510,7 @@ class PartyController extends GetxController
             ?.data
             .map((e) => GlobalVendorModel.fromJson(e))).toList());
       }
-      if (generalResponseModel?.links != null && updatePage == true) {
-        myPartiesPaginationLinks = generalResponseModel!.links!;
-      }
-      if (generalResponseModel?.globalPaginationModel != null &&
-          updatePage == true) {
-        myPartiesPaginationModel = generalResponseModel!.globalPaginationModel!;
-      } else {
-        myPartiesPaginationModel.currentPage =
-            myPartiesPaginationModel.currentPage! + 1;
-      }
+      myPartiesPaginationModel = generalResponseModel!.globalPaginationModel!;
     } else if (generalResponseModel?.status?.success == false &&
         generalResponseModel?.status?.message != null) {
       Util.showToast(generalResponseModel!.status!.message!);
@@ -547,15 +591,12 @@ class PartyController extends GetxController
 
   ///get organizations listing added by me
   ///
-  getMyOrganizationsListingRequest() async {
+  getMyOrganizationsListingRequest({bool updatePage = false}) async {
     GeneralResponseModel? generalResponseModel =
         await OrganizationRepository().getMyOrganizationsRepo();
     if (generalResponseModel?.status?.success == true) {
       myOrganizations = List<GlobalVendorModel>.from(generalResponseModel?.data
           .map((e) => GlobalVendorModel.fromJson(e))).toList();
-      if (generalResponseModel?.links != null) {
-        myOrganizationPaginationLinks = generalResponseModel!.links!;
-      }
       if (generalResponseModel?.globalPaginationModel != null) {
         myOrganizationPaginationModel =
             generalResponseModel!.globalPaginationModel!;

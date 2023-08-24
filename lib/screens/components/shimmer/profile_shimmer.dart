@@ -190,7 +190,7 @@ class ProfileShimmer extends StatelessWidget {
                           Container(
                             width: 40.w,
                             height: 40.h,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                                 color: AppColors.white, shape: BoxShape.circle),
                           ),
                           WidgetSpacer(
@@ -199,7 +199,7 @@ class ProfileShimmer extends StatelessWidget {
                           Container(
                             width: 40.w,
                             height: 40.h,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                                 color: AppColors.white, shape: BoxShape.circle),
                           ),
                           WidgetSpacer(
@@ -208,7 +208,7 @@ class ProfileShimmer extends StatelessWidget {
                           Container(
                             width: 40.w,
                             height: 40.h,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                                 color: AppColors.white, shape: BoxShape.circle),
                           ),
                         ],

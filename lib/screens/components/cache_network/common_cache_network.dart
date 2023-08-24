@@ -1,7 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomCachedNetworkImage extends StatelessWidget {
   final String imgUrl;
@@ -10,10 +9,10 @@ class CustomCachedNetworkImage extends StatelessWidget {
   final BoxFit? boxFit;
   final String? errorImg;
   final Color? errorImgColor;
-  Widget? errorImageName;
+  final Widget? errorImageName;
   final BorderRadiusGeometry? imageBorder;
 
-  CustomCachedNetworkImage({
+  const CustomCachedNetworkImage({
     Key? key,
     required this.imgUrl,
     required this.height,

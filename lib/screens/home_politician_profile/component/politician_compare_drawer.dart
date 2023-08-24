@@ -54,6 +54,7 @@ class PoliticianCompareDrawer extends StatelessWidget {
               onChanged: (dynamic value) {
                 homeController.filterState.value = value;
                 homeController.update();
+                return null;
               },
             ),
             WidgetSpacer(
@@ -89,7 +90,9 @@ class PoliticianCompareDrawer extends StatelessWidget {
               outerLabelText: AppTexts.name,
               hintText: "",
               onSaved: (value) {},
-              validator: (value) {},
+              validator: (value) {
+                return null;
+              },
             ),
             WidgetSpacer(
               height: 16.h,
@@ -113,7 +116,9 @@ class PoliticianCompareDrawer extends StatelessWidget {
                         ),
                       ))
                   .toList(),
-              onChanged: (dynamic value) {},
+              onChanged: (dynamic value) {
+                return null;
+              },
             ),
             WidgetSpacer(
               height: 16.h,
@@ -137,7 +142,9 @@ class PoliticianCompareDrawer extends StatelessWidget {
                         ),
                       ))
                   .toList(),
-              onChanged: (dynamic value) {},
+              onChanged: (dynamic value) {
+                return null;
+              },
             ),
             WidgetSpacer(
               height: 24.h,

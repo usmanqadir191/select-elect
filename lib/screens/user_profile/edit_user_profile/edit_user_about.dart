@@ -32,12 +32,15 @@ class EditUserAbout extends StatelessWidget {
                 outerLabelText: "",
                 showLabel: false,
                 hintText: "",
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   ///TODO of email on saved
                 },
                 validator: (value) {
+                  ///TODO of validator
                   //  return simpleValidator(value, null);
+                  return null;
                 },
                 maxLines: 6,
                 minLines: 5,

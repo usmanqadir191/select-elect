@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'dart:math' as math;
 
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -21,7 +22,6 @@ import 'package:select_elect/screens/vendor/view_vendor_profile/component/vendor
 import 'package:select_elect/screens/vendor/view_vendor_profile/vendor_view_detail.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
-import 'dart:math' as math;
 
 class ViewVendorScreen extends StatelessWidget {
   final bool? isPrivateView;
@@ -84,7 +84,8 @@ class ViewVendorScreen extends StatelessWidget {
                 SliverToBoxAdapter(
                   child: Container(
                     color: AppColors.primary100,
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                     child: Row(
                       children: [
                         SvgPicture.asset(AppAssets.info),
@@ -149,7 +150,7 @@ class ViewVendorScreen extends StatelessWidget {
                   Expanded(
                     child: TabBarView(
                       children: [
-                        VendorViewDetailTab(),
+                        const VendorViewDetailTab(),
                         Container(
                             color: AppColors.generalBG1,
                             child: PoliticianTimeLine(
@@ -186,7 +187,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

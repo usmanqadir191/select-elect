@@ -93,7 +93,7 @@ class UploadVendorImages extends StatelessWidget {
                                 : Container(
                                     width: 100.w,
                                     height: 100.w,
-                                    decoration: BoxDecoration(
+                                    decoration: const BoxDecoration(
                                         color: AppColors.secondary100,
                                         shape: BoxShape.circle),
                                     child: Center(

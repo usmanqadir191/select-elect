@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:hive_flutter/adapters.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -68,15 +67,17 @@ class ViewIssueScreen extends StatelessWidget {
         floatingActionButton: Container(
           height: 56.w,
           width: 56.w,
-          decoration:
-              BoxDecoration(color: AppColors.primary, shape: BoxShape.circle, boxShadow: [
-            BoxShadow(
-              color: AppColors.primary700.withOpacity(0.3),
-              offset: Offset(0, 12),
-              blurRadius: 40,
-              spreadRadius: 0,
-            )
-          ]),
+          decoration: BoxDecoration(
+              color: AppColors.primary,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primary700.withOpacity(0.3),
+                  offset: const Offset(0, 12),
+                  blurRadius: 40,
+                  spreadRadius: 0,
+                )
+              ]),
           child: SvgPicture.asset(
             AppAssets.add,
             height: 20.h,
@@ -91,7 +92,8 @@ class ViewIssueScreen extends StatelessWidget {
               children: [
                 Container(
                   color: AppColors.background,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
                   child: Row(
                     children: [
                       CommonCacheNetworkIcon(
@@ -125,7 +127,8 @@ class ViewIssueScreen extends StatelessWidget {
                 ),
                 Container(
                   color: AppColors.background,
-                  padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                  padding:
+                      EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
                   child: Row(
                     children: [
                       Expanded(
@@ -139,12 +142,14 @@ class ViewIssueScreen extends StatelessWidget {
                               Text(
                                 "100",
                                 style: AppTextStyle.bodyNormalBold.copyWith(
-                                    fontSize: 16.sp, color: AppColors.generalPrimary),
+                                    fontSize: 16.sp,
+                                    color: AppColors.generalPrimary),
                               ),
                               Text(
                                 AppTexts.follower,
                                 style: AppTextStyle.captionRegular.copyWith(
-                                    fontSize: 12.sp, color: AppColors.generalSecondary),
+                                    fontSize: 12.sp,
+                                    color: AppColors.generalSecondary),
                               ),
                             ],
                           ),
@@ -161,12 +166,14 @@ class ViewIssueScreen extends StatelessWidget {
                               Text(
                                 "100",
                                 style: AppTextStyle.bodyNormalBold.copyWith(
-                                    fontSize: 16.sp, color: AppColors.generalPrimary),
+                                    fontSize: 16.sp,
+                                    color: AppColors.generalPrimary),
                               ),
                               Text(
                                 AppTexts.likes,
                                 style: AppTextStyle.captionRegular.copyWith(
-                                    fontSize: 12.sp, color: AppColors.generalSecondary),
+                                    fontSize: 12.sp,
+                                    color: AppColors.generalSecondary),
                               ),
                             ],
                           ),
@@ -177,7 +184,8 @@ class ViewIssueScreen extends StatelessWidget {
                 ),
                 Container(
                   color: AppColors.background,
-                  padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                  padding:
+                      EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
                   child: Row(
                     children: [
                       Expanded(
@@ -197,7 +205,8 @@ class ViewIssueScreen extends StatelessWidget {
                 ),
                 Container(
                   color: AppColors.background,
-                  padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
+                  padding:
+                      EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
                   child: Text(
                     "issue is about American healthcare and lorem ipsum dolor sit amet",
                     style: AppTextStyle.bodyNormalRegular,
@@ -209,7 +218,8 @@ class ViewIssueScreen extends StatelessWidget {
                 Container(
                   color: AppColors.background,
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
@@ -238,7 +248,8 @@ class ViewIssueScreen extends StatelessWidget {
                                 ///TODO of search on saved
                               },
                               validator: (value) {
-                                ///TODO of search field validator
+                                ///TODO of write related to issue validator
+                                return null;
                               },
                               outerLabelText: '',
                             ),

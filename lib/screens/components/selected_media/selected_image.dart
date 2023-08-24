@@ -1,13 +1,14 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/home_controller.dart';
-import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+
 import '../buttons/icon_button.dart';
 
 class ImageSelectedWidget extends StatelessWidget {
@@ -39,8 +40,8 @@ class ImageSelectedWidget extends StatelessWidget {
             width: width ?? 175.w,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(kBorderRadius8),
-              image:
-                  DecorationImage(image: FileImage(File(image.path)), fit: BoxFit.cover),
+              image: DecorationImage(
+                  image: FileImage(File(image.path)), fit: BoxFit.cover),
             ),
           ),
         ),

@@ -66,6 +66,7 @@ class ReportScreen extends StatelessWidget {
               onChanged: (dynamic value) {
                 // homeController.filterState.value = value;
                 // homeController.update();
+                return null;
               },
             ),
             WidgetSpacer(
@@ -75,7 +76,8 @@ class ReportScreen extends StatelessWidget {
                 outerLabelText: '',
                 showLabel: false,
                 hintText: AppTexts.writeYourComplainHere,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   ///TODO of email on saved
                 },

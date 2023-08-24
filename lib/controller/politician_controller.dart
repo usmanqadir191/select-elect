@@ -4,9 +4,11 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
 import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
@@ -43,7 +45,7 @@ class PoliticianController extends GetxController
   Rx<AnnounceCandidacyModel> localAnnounceCandidacy =
       AnnounceCandidacyModel().obs;
   RxInt currentStep = 1.obs;
-  Rx<adminData> addAdmin = adminData(0, "", "").obs;
+  Rx<AdminData> addAdmin = AdminData(0, "", "").obs;
   RxBool isAdminSelect = false.obs;
   RxBool issueAdd = false.obs;
   RxString selectDateOfBirth = ''.obs;
@@ -52,6 +54,12 @@ class PoliticianController extends GetxController
   GlobalKey<FormState> politicianNamesKey = GlobalKey();
   GlobalKey<FormState> politicianOfficialKey = GlobalKey();
   TextEditingController dobController = TextEditingController();
+  GlobalPaginationModel myPoliticiansListingPagination =
+      GlobalPaginationModel();
+
+  ///listing scroll controllers
+  ///
+  ScrollController myPoliticiansScrollController = ScrollController();
 
   ///global models or variables list => that we use to hold server/APIs output
   ///no object or variable yet
@@ -68,6 +76,24 @@ class PoliticianController extends GetxController
       getPoliticiansListingRequest();
     }
     super.onInit();
+  }
+
+  ///adding listeners to listings
+  ///
+
+  ///adding scrolling listener to my py politicians
+  ///listing scroll controller
+  ///
+  addListenerToPartiesScrolling() {
+    myPoliticiansScrollController.addListener(() {
+      if (myPoliticiansScrollController.position.maxScrollExtent ==
+          myPoliticiansScrollController.position.pixels) {
+        if (myPoliticiansListingPagination.currentPage! <
+            myPoliticiansListingPagination.lastPage!) {
+          getPoliticiansListingRequest(updatePage: true);
+        }
+      }
+    });
   }
 
   ///update current step
@@ -135,7 +161,7 @@ class PoliticianController extends GetxController
     return null;
   }
 
-  selectAdmin(adminData value) {
+  selectAdmin(AdminData value) {
     addAdmin.value = value;
     update();
   }
@@ -653,21 +679,46 @@ class PoliticianController extends GetxController
 
   ///get politicians listing
   ///
-  getPoliticiansListingRequest() async {
-    GeneralResponseModel? generalResponseModel =
-        await politicianRepository.getPoliticiansRepo();
-    if (generalResponseModel?.status?.success == true) {
-      globalPoliticians = List<GlobalPoliticianModel>.from(generalResponseModel
-          ?.data
-          .map((e) => GlobalPoliticianModel.fromJson(e))).toList();
-      update();
-    } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true) &&
-        generalResponseModel?.status?.message != null) {
-      Util.showToast(generalResponseModel!.status!.message!);
-    } else {
-      Util.showToast(AppTexts.errorTryAGainLater);
+  getPoliticiansListingRequest({bool updatePage = false}) async {
+    try {
+      if (updatePage == true &&
+          myPoliticiansListingPagination.currentPage! <=
+              myPoliticiansListingPagination.lastPage!) {
+        myPoliticiansListingPagination.currentPage =
+            myPoliticiansListingPagination.currentPage! + 1;
+      }
+      GeneralResponseModel? generalResponseModel =
+          await politicianRepository.getPoliticiansRepo(
+              queryParams: ApiHelper.getQueryParamsWithCustomPage(
+                  myPoliticiansListingPagination.currentPage!));
+      if (generalResponseModel?.status?.success == true) {
+        if (myPoliticiansListingPagination.currentPage == 1) {
+          globalPoliticians = List<GlobalPoliticianModel>.from(
+              generalResponseModel?.data
+                  .map((e) => GlobalPoliticianModel.fromJson(e))).toList();
+        } else {
+          globalPoliticians ??= [];
+          globalPoliticians!.addAll(List<GlobalPoliticianModel>.from(
+              generalResponseModel?.data
+                  .map((e) => GlobalPoliticianModel.fromJson(e))).toList());
+        }
+        if (generalResponseModel?.globalPaginationModel != null) {
+          myPoliticiansListingPagination =
+              generalResponseModel!.globalPaginationModel!;
+        }
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          (generalResponseModel?.error?.isEmpty ?? true) &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get my politicians => ${e.toString()}");
     }
+    globalPoliticians ??= [];
+    update();
   }
 
   ///get politician detail

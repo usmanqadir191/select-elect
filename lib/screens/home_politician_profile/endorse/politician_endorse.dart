@@ -6,10 +6,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
@@ -37,7 +37,8 @@ class PoliticianEndorse extends StatelessWidget {
               child: MainButton(
                 title: AppTexts.submit,
                 isActive: true,
-                titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                titleStyle:
+                    AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                 padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                 textColor: AppColors.background,
                 onTap: () {},
@@ -91,7 +92,7 @@ class PoliticianEndorse extends StatelessWidget {
                   itemCount: whoIsEndorsing.length,
                   shrinkWrap: true,
                   padding: EdgeInsets.zero,
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     return Column(
                       children: [
@@ -99,33 +100,38 @@ class PoliticianEndorse extends StatelessWidget {
                           margin: EdgeInsets.only(top: 8.h),
                           child: CommonRadioTile(
                             isImageRequired: false,
-                            selectedValue:
-                                homeController.selectedEndorseType.value.isNotEmpty
-                                    ? homeController.selectedEndorseType.value
-                                    : "",
+                            selectedValue: homeController
+                                    .selectedEndorseType.value.isNotEmpty
+                                ? homeController.selectedEndorseType.value
+                                : "",
                             radioButtonValue: whoIsEndorsing[index],
                             onPressed: () {
-                              homeController
-                                  .updateSelectEndorsingType(whoIsEndorsing[index]);
+                              homeController.updateSelectEndorsingType(
+                                  whoIsEndorsing[index]);
                               homeController.updateEndorseSelectedIndex(index);
 
-                              log(homeController.selectedEndorseIndex.toString());
+                              log(homeController.selectedEndorseIndex
+                                  .toString());
                             },
                           ),
                         ),
                         if (index != 0 &&
                             index == homeController.selectedEndorseIndex.value)
-                          if (homeController.selectedEndorseType.value == "My Page" ||
-                              homeController.selectedEndorseType.value == "My Parties" ||
+                          if (homeController.selectedEndorseType.value ==
+                                  "My Page" ||
+                              homeController.selectedEndorseType.value ==
+                                  "My Parties" ||
                               homeController.selectedEndorseType.value ==
                                   "My Organizations")
                             Container(
                               margin: EdgeInsets.only(top: 8.h),
-                              padding:
-                                  EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 12.h, horizontal: 16.w),
                               decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(kBorderRadius8),
-                                  border: Border.all(color: AppColors.generalTertiary)),
+                                  borderRadius:
+                                      BorderRadius.circular(kBorderRadius8),
+                                  border: Border.all(
+                                      color: AppColors.generalTertiary)),
                               child: ListView.builder(
                                 itemCount: whoIsEndorsingGroups.length,
                                 shrinkWrap: true,
@@ -138,16 +144,23 @@ class PoliticianEndorse extends StatelessWidget {
                                         CommonRadioTile(
                                           isImageRequired: true,
                                           selectedValue: homeController
-                                                  .selectedEndorseGroup.value.isNotEmpty
-                                              ? homeController.selectedEndorseGroup.value
+                                                  .selectedEndorseGroup
+                                                  .value
+                                                  .isNotEmpty
+                                              ? homeController
+                                                  .selectedEndorseGroup.value
                                               : "",
-                                          radioButtonValue: whoIsEndorsingGroups[index],
+                                          radioButtonValue:
+                                              whoIsEndorsingGroups[index],
                                           onPressed: () {
-                                            homeController.updateSelectEndorsingTypeGroup(
-                                                whoIsEndorsingGroups[index]);
+                                            homeController
+                                                .updateSelectEndorsingTypeGroup(
+                                                    whoIsEndorsingGroups[
+                                                        index]);
                                           },
                                         ),
-                                        if (index != whoIsEndorsingGroups.length - 1)
+                                        if (index !=
+                                            whoIsEndorsingGroups.length - 1)
                                           WidgetSpacer(
                                             height: 12.h,
                                           ),

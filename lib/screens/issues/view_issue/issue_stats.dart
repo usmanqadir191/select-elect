@@ -27,11 +27,12 @@ class IssueStats extends StatelessWidget {
                 children: [
                   commonTabBar(vendorTab,
                       controller: issueController.tabController,
-                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 8.h)),
                   Expanded(
                     child: TabBarView(
                       controller: issueController.tabController,
-                      children: [
+                      children: const [
                         PartyFollowers(),
                         PartyLikes(),
                       ],

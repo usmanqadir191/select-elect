@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -74,26 +72,26 @@ class CommonTextFieldNewWithLabel extends StatefulWidget {
   final int? maxLines;
   final int? minLines;
   final bool? showLabel;
-  TextDirection? hintDirection;
+  final TextDirection? hintDirection;
   final TextStyle? textStyle, hintStyle;
   final List<TextInputFormatter>? inputFormatters;
-  bool? filled;
-  EdgeInsetsGeometry? contentPadding;
-  bool? readOnly,
+  final bool? filled;
+  final EdgeInsetsGeometry? contentPadding;
+  final bool? readOnly,
       obscure,
       enabled,
       disableBorder,
       autoFocused,
       isDense,
       isRequired;
-  FormFieldValidator<String>? validator;
-  FormFieldSetter<String>? onSaved, onFieldSubmit;
-  VoidCallback? onTap;
+  final FormFieldValidator<String>? validator;
+  final FormFieldSetter<String>? onSaved, onFieldSubmit;
+  final VoidCallback? onTap;
   final VoidCallback? suffixOnTap, prefixOnTap;
   final EdgeInsets? suffixPadding, prefixPadding;
   final double? suffixHeight, suffixWidth, prefixHeight, prefixWidth;
-  TextEditingController? controller;
-  AutovalidateMode? autoValidateMode;
+  final TextEditingController? controller;
+  final AutovalidateMode? autoValidateMode;
   void Function(String? text)? onChanged;
   final Color? fillColor, cursorColor;
   final TextDirection? textDirection;

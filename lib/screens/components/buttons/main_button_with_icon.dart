@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:select_elect/configs/size_config.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -58,23 +57,28 @@ class MainButtonWithIcon extends StatelessWidget {
         child: Container(
           // height: height ?? 48.h,
           // width: width ?? SizeConfig.screenWidth,
-          padding: padding ?? EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+          padding:
+              padding ?? EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
           decoration: BoxDecoration(
-              color:
-                  color ?? (isOutlined == true ? Colors.transparent : AppColors.primary),
-              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              color: color ??
+                  (isOutlined == true ? Colors.transparent : AppColors.primary),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
               border: isOutlined == true
                   ? Border.all(color: AppColors.generalPrimary, width: 0.25)
                   : null),
           child: Row(
-            mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.spaceBetween,
+            mainAxisAlignment:
+                mainAxisAlignment ?? MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               if (isBefore ?? false)
                 SvgDisplayComponent(
                   iconPath: iconPath,
                   color: iconColor ??
-                      (isOutlined == true ? AppColors.generalPrimary : AppColors.white),
+                      (isOutlined == true
+                          ? AppColors.generalPrimary
+                          : AppColors.white),
                   height: iconHeight,
                   width: iconWidth,
                 )
@@ -98,7 +102,9 @@ class MainButtonWithIcon extends StatelessWidget {
                 SvgDisplayComponent(
                   iconPath: iconPath,
                   color: iconColor ??
-                      (isOutlined == true ? AppColors.generalPrimary : AppColors.white),
+                      (isOutlined == true
+                          ? AppColors.generalPrimary
+                          : AppColors.white),
                   height: iconHeight,
                   width: iconWidth,
                 )

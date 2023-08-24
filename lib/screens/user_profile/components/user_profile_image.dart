@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -69,7 +69,8 @@ class UserProfileImage extends StatelessWidget {
                       isCenterAligned: true,
                       fillColor: AppColors.primary,
                       iconColor: AppColors.white,
-                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                     ))
             ],
           ),
@@ -80,7 +81,8 @@ class UserProfileImage extends StatelessWidget {
               right: 12.w,
               child: CommonIconButton(
                 onTap: () async {
-                  List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
+                  List<XFile>? images =
+                      await Util.pickImage(source: ImageSource.camera);
                 },
                 svg: AppAssets.camera,
                 boxShape: BoxShape.circle,

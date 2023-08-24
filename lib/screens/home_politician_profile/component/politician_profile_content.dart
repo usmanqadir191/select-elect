@@ -27,7 +27,7 @@ class PoliticianProfileContents extends StatelessWidget {
           borderRadius: BorderRadius.circular(kBorderRadius8)),
       child: Column(
         children: [
-          Container(
+          SizedBox(
             height: 100.h,
             width: 100.h,
             child: ClipOval(

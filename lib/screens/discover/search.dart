@@ -30,7 +30,8 @@ class SearchScreen extends StatelessWidget {
               controller: searchController.searchController,
               hintText: "Search....",
               fillColor: AppColors.generalBG1,
-              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
               onSaved: (value) {
                 ///TODO of email on saved
               },
@@ -43,7 +44,9 @@ class SearchScreen extends StatelessWidget {
                 searchController.searchController.clear();
                 searchController.update();
               },
-              validator: (value) {},
+              validator: (value) {
+                return null;
+              },
               onChanged: (value) {
                 if (value != null && value.isNotEmpty) {
                   searchController.updateShowSearchSuggestion(false);
@@ -70,8 +73,8 @@ class SearchScreen extends StatelessWidget {
                       height: 70.h,
                       child: commonTabBar(searchTabs,
                           isScrollable: true,
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h)),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 16.w, vertical: 12.h)),
                     ),
                     Expanded(
                       child: Container(
@@ -80,9 +83,9 @@ class SearchScreen extends StatelessWidget {
                         height: MediaQuery.of(context).size.height,
                         child: TabBarView(
                           children: [
-                            SearchPost(),
-                            SearchCandidate(),
-                            SearchPeople(),
+                            const SearchPost(),
+                            const SearchCandidate(),
+                            const SearchPeople(),
                             Container(),
                             Container(),
                             Container(),

@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_county_model.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
 import 'package:select_elect/repositories/app_config_repository.dart';
@@ -113,6 +114,22 @@ class AppConfigController extends GetxController implements GetxService {
     for (GlobalPartyLevelModel electionType in electionTypes) {
       if (electionType.id == id) {
         return electionType;
+      }
+    }
+    return null;
+  }
+
+  ///function to get county object from state and county id
+  ///
+  GlobalCountyModel? getCountyObjectFromStateAndCountyId(
+      int stateId, int countyId) {
+    for (GlobalStateModel stateModel in states) {
+      if (stateModel.id == stateId) {
+        for (GlobalCountyModel countyModel in stateModel.stateCounties ?? []) {
+          if (countyModel.id == countyId) {
+            return countyModel;
+          }
+        }
       }
     }
     return null;

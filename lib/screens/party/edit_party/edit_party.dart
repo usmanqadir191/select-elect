@@ -87,7 +87,8 @@ class EditPartyDetail extends StatelessWidget {
                       // Util.addNewAdmin();
                     },
                     isActive: true,
-                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                   )
                 ],
               ),
@@ -122,7 +123,7 @@ class EditPartyDetail extends StatelessWidget {
                 height: 16.h,
               ),
               Text(
-                "${AppTexts.editProfileOf}",
+                "${AppTexts.editProfileOf} ${partyController.partyDetail?.page?.displayName}",
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(
@@ -132,8 +133,10 @@ class EditPartyDetail extends StatelessWidget {
                 items: AppTexts.nameAboutMission,
                 onTap: () {
                   if (partyController.isParty.isTrue) {
+                    partyController.dataAssignmentToEditUpdatePartyDetail();
                     Get.toNamed(routePartyDetail, arguments: true);
                   } else {
+                    partyController.dataAssignmentToEditUpdatePartyDetail();
                     Get.toNamed(routeOrganizationDetail, arguments: true);
                   }
                 },
@@ -142,6 +145,7 @@ class EditPartyDetail extends StatelessWidget {
                 heading: AppTexts.contactInfo,
                 items: AppTexts.emailPhoneLink,
                 onTap: () {
+                  partyController.dataAssignmentToEditUpdateContactInfo();
                   Get.toNamed(routePartyContactInfo, arguments: true);
                 },
               ),

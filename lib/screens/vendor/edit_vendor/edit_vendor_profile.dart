@@ -87,7 +87,8 @@ class EditVendorProfile extends StatelessWidget {
                       // Util.addNewAdmin();
                     },
                     isActive: true,
-                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                   )
                 ],
               ),
@@ -122,7 +123,7 @@ class EditVendorProfile extends StatelessWidget {
                 height: 16.h,
               ),
               Text(
-                "${AppTexts.editProfileOf}",
+                AppTexts.editProfileOf,
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(

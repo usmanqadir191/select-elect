@@ -71,7 +71,7 @@ class CommonDiscoverCard extends StatelessWidget {
                           maxLines: 1,
                         ),
                         Text(
-                          followers + " followers",
+                          "$followers followers",
                           style: AppTextStyle.bodySmallRegular
                               .copyWith(color: AppColors.generalSecondary),
                         ),
@@ -84,8 +84,8 @@ class CommonDiscoverCard extends StatelessWidget {
                 title: AppTexts.follow,
                 isActive: true,
                 padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                titleStyle:
-                    AppTextStyle.bodySmallBold.copyWith(color: AppColors.background),
+                titleStyle: AppTextStyle.bodySmallBold
+                    .copyWith(color: AppColors.background),
                 onTap: () {
                   //  Get.toNamed(routeHomeBallotResult);
                 },

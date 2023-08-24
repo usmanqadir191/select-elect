@@ -4,20 +4,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
-import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
-import 'package:select_elect/screens/components/divider/common_divider.dart';
-import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/home/component/ballow_result_text.dart';
-import 'package:select_elect/screens/home/component/common_candidate_image.dart';
 import 'package:select_elect/screens/home/home_find_ballot/compare_data.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -44,8 +38,9 @@ class HomeBallotResult extends StatelessWidget {
                 Get.back();
               }
             },
-            title:
-                homeController.showCompare.isFalse ? 'Arizona, 2020' : AppTexts.compare,
+            title: homeController.showCompare.isFalse
+                ? 'Arizona, 2020'
+                : AppTexts.compare,
             centerTitle: false,
             actions: [
               GestureDetector(
@@ -83,7 +78,8 @@ class HomeBallotResult extends StatelessWidget {
                     borderRadius: 100.r,
                     textColor: AppColors.white,
                     iconPath: AppAssets.compare,
-                    padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
                     iconColor: AppColors.white,
                   ),
                 )
@@ -98,8 +94,8 @@ class HomeBallotResult extends StatelessWidget {
 
               Expanded(
                 child: TabBarView(children: [
-                  CompareData(),
-                  CompareData(),
+                  const CompareData(),
+                  const CompareData(),
                   Container(),
                 ]),
               )
@@ -115,7 +111,8 @@ class HomeBallotResult extends StatelessWidget {
                   child: Column(
                     children: [
                       Padding(
-                        padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
+                        padding: EdgeInsets.symmetric(
+                            vertical: 8.h, horizontal: 12.w),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
@@ -145,7 +142,9 @@ class HomeBallotResult extends StatelessWidget {
                               : homeController.compareList.length == 2
                                   ? AppTexts.compare
                                   : "",
-                          isActive: homeController.compareList.length == 2 ? true : false,
+                          isActive: homeController.compareList.length == 2
+                              ? true
+                              : false,
                           onTap: () {
                             Get.toNamed(routeHomeBallotCompareResult);
                           },

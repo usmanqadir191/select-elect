@@ -37,6 +37,8 @@ class VendorListing extends StatelessWidget {
                           subTitle: AppTexts.tapButtonToCreateVendors,
                         )
                       : ListView.builder(
+                          controller:
+                              vendorController.myVendorsScrollController,
                           itemCount: vendorController.myVendors!.length,
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           itemBuilder: (context, index) {

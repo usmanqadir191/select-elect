@@ -38,7 +38,8 @@ class PartyEndorsement extends StatelessWidget {
                       borderRadius: BorderRadius.circular(40.r),
                     ),
                     onTap: () {
-                      Get.find<PartyController>().updateSelectedIndexOnEndorse(index);
+                      Get.find<PartyController>()
+                          .updateSelectedIndexOnEndorse(index);
                       // filter = bookingsFilter[index];
                       // if (filter.isEmpty || filter == "All") {
                       //   foundList = bookingController.bookingListing;
@@ -50,16 +51,18 @@ class PartyEndorsement extends StatelessWidget {
                       margin: EdgeInsets.only(right: 8.h),
                       child: CommonFilterChip(
                         text: filters[index],
-                        bgColor:
-                            Get.find<PartyController>().partyEndorsementIndex.value ==
-                                    index
-                                ? AppColors.primary
-                                : AppColors.white,
-                        textColor:
-                            Get.find<PartyController>().partyEndorsementIndex.value ==
-                                    index
-                                ? AppColors.white
-                                : AppColors.generalPrimary,
+                        bgColor: Get.find<PartyController>()
+                                    .partyEndorsementIndex
+                                    .value ==
+                                index
+                            ? AppColors.primary
+                            : AppColors.white,
+                        textColor: Get.find<PartyController>()
+                                    .partyEndorsementIndex
+                                    .value ==
+                                index
+                            ? AppColors.white
+                            : AppColors.generalPrimary,
                       ),
                     ),
                   ),
@@ -87,7 +90,7 @@ class PartyEndorsement extends StatelessWidget {
             child: ListView.builder(
               itemCount: 7,
               shrinkWrap: false,
-              physics: ScrollPhysics(),
+              physics: const ScrollPhysics(),
               itemBuilder: (context, index) {
                 return Container(
                     width: double.infinity,

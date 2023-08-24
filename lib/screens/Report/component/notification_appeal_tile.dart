@@ -7,10 +7,10 @@ import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class NotificationAppealTile extends StatelessWidget {
-  bool? showButton;
+  final bool? showButton;
   final String heading, details, date;
 
-  NotificationAppealTile(
+  const NotificationAppealTile(
       {super.key,
       this.showButton,
       required this.heading,

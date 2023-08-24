@@ -60,7 +60,8 @@ class CommonUserCard extends StatelessWidget {
                 if (isPolitician)
                   Text(
                     partyName ?? "",
-                    style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
+                    style: AppTextStyle.captionBold
+                        .copyWith(color: AppColors.primary),
                     maxLines: 1,
                   ),
                 Text(
@@ -70,7 +71,7 @@ class CommonUserCard extends StatelessWidget {
                   maxLines: 1,
                 ),
                 Text(
-                  followers + " followers",
+                  "$followers followers",
                   style: AppTextStyle.bodySmallRegular
                       .copyWith(color: AppColors.generalSecondary),
                 ),

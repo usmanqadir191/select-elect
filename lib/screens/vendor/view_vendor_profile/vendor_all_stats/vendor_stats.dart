@@ -30,13 +30,14 @@ class VendorStatTab extends StatelessWidget {
                   commonTabBar(vendorTab,
                       controller: vendorController.tabController,
                       isScrollable: true,
-                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 8.h)),
                   Expanded(
                     child: TabBarView(
                       controller: vendorController.tabController,
-                      children: [
-                        const PartyFollowers(),
-                        const PartyLikes(),
+                      children: const [
+                        PartyFollowers(),
+                        PartyLikes(),
                       ],
                     ),
                   ),

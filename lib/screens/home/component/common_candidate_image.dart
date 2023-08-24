@@ -31,7 +31,8 @@ class CommonCandidateImage extends StatelessWidget {
             borderRadius: BorderRadius.circular(kBorderRadius8),
             border: border ??
                 Border.all(
-                    color: index == 1 ? AppColors.secondary : AppColors.primary700,
+                    color:
+                        index == 1 ? AppColors.secondary : AppColors.primary700,
                     width: 2.w),
           ),
           child: Container(
@@ -73,7 +74,7 @@ class CommonCandidateImage extends StatelessWidget {
                   ),
                 ),
               )
-            : SizedBox(),
+            : const SizedBox(),
         showName == true
             ? Positioned(
                 bottom: 15.h,
@@ -84,7 +85,7 @@ class CommonCandidateImage extends StatelessWidget {
                       .copyWith(color: AppColors.background, fontSize: 14.sp),
                 ),
               )
-            : SizedBox()
+            : const SizedBox()
       ],
     );
   }

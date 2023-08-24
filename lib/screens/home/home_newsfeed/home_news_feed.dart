@@ -11,7 +11,6 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
 import 'package:select_elect/screens/home/component/home_warning_msg.dart';
-import 'package:select_elect/utils/util.dart';
 
 import '../../../configs/routes.dart';
 
@@ -65,6 +64,7 @@ class HomeNewsFeed extends StatelessWidget {
                                   },
                                   validator: (value) {
                                     ///TODO of search field validator
+                                    return null;
                                   },
                                   outerLabelText: '',
                                 ),

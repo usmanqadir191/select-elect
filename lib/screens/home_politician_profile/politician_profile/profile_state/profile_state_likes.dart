@@ -27,7 +27,7 @@ class ProfileStateLikes extends StatelessWidget {
           ListView.builder(
             itemCount: 7,
             shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
+            physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (context, index) {
               return Container(
                 margin: EdgeInsets.only(bottom: 22.h),

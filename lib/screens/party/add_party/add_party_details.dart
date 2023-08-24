@@ -81,7 +81,8 @@ class AddPartyDetailScreen extends StatelessWidget {
                 ///party level dropdown
                 CommonDropdownFormField(
                   label: AppTexts.partyLevel,
-                  value: Get.find<AppConfigController>().levels.first,
+                  value: partyController
+                      .localAddParty.value.partyDetails.partyLevel,
                   isRequired: true,
                   hintText: Text(
                     AppTexts.partyLevel,
@@ -156,9 +157,8 @@ class AddPartyDetailScreen extends StatelessWidget {
                 ),
                 CommonDropdownFormField(
                   label: AppTexts.ideology,
-                  value: Get.find<AppConfigController>()
-                      .organizationIdeology
-                      .first,
+                  value:
+                      partyController.localAddParty.value.partyDetails.ideology,
                   isRequired: true,
                   hintText: Text(
                     AppTexts.ideology,
@@ -197,7 +197,7 @@ class AddPartyDetailScreen extends StatelessWidget {
 
                 ///state name dropdown
                 CommonDropdownFormField(
-                  value: Get.find<AppConfigController>().states.first,
+                  value: partyController.localAddParty.value.partyDetails.state,
                   label: AppTexts.stateName,
                   isRequired: true,
                   hintText: Text(
@@ -239,8 +239,8 @@ class AddPartyDetailScreen extends StatelessWidget {
 
                 ///county name dropdown
                 CommonDropdownFormField(
-                  value: partyController.localAddParty.value.partyDetails.state
-                      ?.stateCounties?.first,
+                  value:
+                      partyController.localAddParty.value.partyDetails.county,
                   label: AppTexts.countyName,
                   isRequired: true,
                   hintText: Text(
@@ -269,17 +269,13 @@ class AddPartyDetailScreen extends StatelessWidget {
                         value, PartyDetailEnums.county);
                     return null;
                   },
-                  onChanged: (partyController.localAddParty.value.partyDetails
-                              .state?.stateCounties?.isNotEmpty ??
-                          false)
-                      ? (dynamic value) {
-                          if (value != null) {
-                            partyController.addUpPartyDetailsToLocal(
-                                value, PartyDetailEnums.county);
-                          }
-                          return null;
-                        }
-                      : null,
+                  onChanged: (dynamic value) {
+                    if (value != null) {
+                      partyController.addUpPartyDetailsToLocal(
+                          value, PartyDetailEnums.county);
+                    }
+                    return null;
+                  },
                 ),
                 WidgetSpacer(
                   height: 16.h,
