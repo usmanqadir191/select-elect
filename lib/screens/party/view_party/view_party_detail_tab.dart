@@ -24,6 +24,22 @@ class ViewPartyDetailTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PartyController>(builder: (partyController) {
+      String? emails() {
+        if (partyController.partyDetail?.page?.email?.isNotEmpty ?? false) {
+          String emails = '';
+          partyController.partyDetail?.page?.email?.map((e) {
+            if (emails == "") {
+              emails = e;
+            } else {
+              emails = "$emails, $e";
+            }
+          }).toList();
+          return emails;
+        } else {
+          return null;
+        }
+      }
+
       return ListView(
         shrinkWrap: true,
         clipBehavior: Clip.none,
@@ -92,11 +108,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                         true &&
                     (partyController.partyDetail?.page?.email?[0].isNotEmpty ??
                         false))
-                  CommonInfoTile(
-                      svg: AppAssets.envelope,
-                      data: partyController.partyDetail!.page!.email![0]),
-                const CommonInfoTile(
-                    svg: AppAssets.envelope, data: "abc@gmail.com"),
+                  CommonInfoTile(svg: AppAssets.envelope, data: emails() ?? ""),
                 if (partyController
                             .partyDetail?.page?.phoneNumber?.isNotEmpty ==
                         true &&
@@ -112,7 +124,14 @@ class ViewPartyDetailTab extends StatelessWidget {
                       data: partyController.partyDetail!.page!.websiteLink!),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
-                  child: const SocialMediaAccordion(),
+                  child: SocialMediaAccordion(
+                    facebookLink:
+                        partyController.partyDetail?.page?.facebookLink,
+                    twitterLink: partyController.partyDetail?.page?.twitterLink,
+                    linkedInLink:
+                        partyController.partyDetail?.page?.linkedInLink,
+                    youtubeLink: partyController.partyDetail?.page?.youtubeLink,
+                  ),
                 )
               ],
             ),

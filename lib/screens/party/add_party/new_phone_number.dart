@@ -1,26 +1,29 @@
-import 'dart:developer';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/screens/components/text_field/phone_field_widgets.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class AddNewPhoneNumber extends StatelessWidget {
   final Function(AddNewPhoneNumber) removeCard;
   final int index;
+  final String? initialValue;
 
   const AddNewPhoneNumber(
-      {super.key, required this.removeCard, required this.index});
+      {super.key,
+      required this.removeCard,
+      required this.index,
+      this.initialValue});
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PartyController>(builder: (partyController) {
       return IntlPhoneField(
+        initialValue: initialValue,
         disableLengthCheck: true,
         pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
         keyboardType: TextInputType.number,
@@ -39,17 +42,14 @@ class AddNewPhoneNumber extends StatelessWidget {
           ///TODO of phone number on changed
         },
         onSaved: (value) {
-          if (kDebugMode) {
-            print(
-                "added phones list => ${partyController.localAddParty.value.partyContactInfo?.phone}");
-            print("current phone number value => ${value?.completeNumber}");
-          }
+          partyController.localAddParty.value.partyContactInfo ??=
+              PartyContactInfoModel();
+          partyController.localAddParty.value.partyContactInfo?.phone ??= [];
           if (value != null &&
               !(partyController.localAddParty.value.partyContactInfo?.phone
                       ?.contains(value.completeNumber) ??
-                  false)) {
-            log("in add phone number to list");
-            partyController.localAddParty.value.partyContactInfo?.phone ??= [];
+                  false) &&
+              value.number.isNotEmpty) {
             partyController.localAddParty.value.partyContactInfo?.phone
                 ?.add(value.completeNumber);
             partyController.update();

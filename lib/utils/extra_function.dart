@@ -232,12 +232,17 @@ String formatTheDuration(Duration duration) {
 
 ///launch url
 ///
-launchUrl(String url) async {
-  final uri = Uri.parse(url); //Twitter's URL
-  if (await canLaunchUrl(uri)) {
-    await launchUrl(url);
+functionToLaunchURL(String url) async {
+  String validUrl = url;
+  if (url.contains("http") || url.contains("https")) {
   } else {
-    throw 'Could not launch $url';
+    validUrl = "https://$validUrl";
+  }
+  final uri = Uri.parse(validUrl); //Twitter's URL
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri);
+  } else {
+    throw 'Could not launch $validUrl';
   }
 }
 

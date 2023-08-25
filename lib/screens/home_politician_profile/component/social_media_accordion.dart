@@ -26,7 +26,7 @@ class SocialMediaAccordion extends StatelessWidget {
         if (facebookLink?.isNotEmpty ?? false)
           GestureDetector(
             onTap: () {
-              launchUrl("https://www.google.com");
+              functionToLaunchURL("https://www.google.com");
             },
             child: CircleBorderedBox(
                 child: Center(
@@ -47,7 +47,7 @@ class SocialMediaAccordion extends StatelessWidget {
         if (twitterLink?.isNotEmpty ?? false)
           GestureDetector(
             onTap: () {
-              launchUrl(twitterLink!);
+              functionToLaunchURL(twitterLink!);
             },
             child: CircleBorderedBox(
                 child: Center(
@@ -68,7 +68,7 @@ class SocialMediaAccordion extends StatelessWidget {
         if (youtubeLink?.isNotEmpty ?? false)
           GestureDetector(
             onTap: () {
-              launchUrl(youtubeLink!);
+              functionToLaunchURL(youtubeLink!);
             },
             child: CircleBorderedBox(
                 child: Center(
@@ -89,7 +89,7 @@ class SocialMediaAccordion extends StatelessWidget {
         if (linkedInLink?.isNotEmpty ?? false)
           GestureDetector(
             onTap: () {
-              launchUrl(linkedInLink!);
+              functionToLaunchURL(linkedInLink!);
             },
             child: CircleBorderedBox(
                 child: Center(

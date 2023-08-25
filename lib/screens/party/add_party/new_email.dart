@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -10,9 +9,13 @@ import 'package:select_elect/utils/extra_function.dart';
 class AddNewEmailField extends StatelessWidget {
   final Function(AddNewEmailField) removeCard;
   final int index;
+  final String? initialText;
 
   const AddNewEmailField(
-      {super.key, required this.removeCard, required this.index});
+      {super.key,
+      required this.removeCard,
+      required this.index,
+      this.initialText});
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +23,7 @@ class AddNewEmailField extends StatelessWidget {
       return CommonTextFieldNewWithLabel(
           outerLabelText: "",
           showLabel: false,
+          initialText: initialText,
           isRequired: false,
           suffixSvg: AppAssets.delete,
           capitalization: TextCapitalization.none,
@@ -29,17 +33,11 @@ class AddNewEmailField extends StatelessWidget {
           contentPadding:
               EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
           onSaved: (value) {
-            if (kDebugMode) {
-              print(
-                  "added phones list => ${partyController.localAddParty.value.partyContactInfo?.emails}");
-              print("current phone number value => $value");
-            }
+            partyController.localAddParty.value.partyContactInfo?.emails ??= [];
             if (value != null &&
                 !(partyController.localAddParty.value.partyContactInfo?.emails
                         ?.contains(value) ??
                     false)) {
-              partyController.localAddParty.value.partyContactInfo?.emails ??=
-                  [];
               partyController.localAddParty.value.partyContactInfo?.emails
                   ?.add(value);
               partyController.update();

@@ -31,8 +31,10 @@ class PartyController extends GetxController
   TabController? tabController;
   RxInt currentStep = 1.obs;
   RxBool isProfileScroll = false.obs;
-  Rx<AddPartyModel> localAddParty =
-      AddPartyModel(partyDetails: PartyDetailModel()).obs;
+  Rx<AddPartyModel> localAddParty = AddPartyModel(
+          partyDetails: PartyDetailModel(),
+          partyContactInfo: PartyContactInfoModel())
+      .obs;
   Rx<VerificationModel> verificationModel = VerificationModel().obs;
   List<AddNewEmailField> emailLists = [];
   List<AddNewPhoneNumber> phoneList = [];
@@ -154,10 +156,11 @@ class PartyController extends GetxController
     update();
   }
 
-  void addNewEmailField() {
+  void addNewEmailField({String? initialText}) {
     emailLists.add(AddNewEmailField(
       index: emailLists.length,
       removeCard: removeEmail,
+      initialText: initialText,
     ));
     update();
   }
@@ -167,10 +170,11 @@ class PartyController extends GetxController
     update();
   }
 
-  void addNewPhoneField() {
+  void addNewPhoneField({String? initialText}) {
     phoneList.add(AddNewPhoneNumber(
       index: phoneList.length,
       removeCard: removePhone,
+      initialValue: initialText,
     ));
     update();
   }
@@ -404,17 +408,27 @@ class PartyController extends GetxController
     localAddParty.value.partyDetails.partyLevel =
         Get.find<AppConfigController>()
             .getLevelObjectFromId(partyDetail!.level!.id!);
-    localAddParty.value.partyDetails.state = partyDetail?.state;
-    localAddParty.value.partyDetails.state = Get.find<AppConfigController>()
-        .getStateObjectFromId(partyDetail!.state!.id!);
-    localAddParty.value.partyDetails.county = Get.find<AppConfigController>()
-        .getCountyObjectFromStateAndCountyId(
-            partyDetail!.state!.id!, partyDetail!.county!.id!);
+    if (partyDetail?.state != null) {
+      localAddParty.value.partyDetails.state = Get.find<AppConfigController>()
+          .getStateObjectFromId(partyDetail!.state!.id!);
+    }
+    if (partyDetail?.state != null && partyDetail?.county != null) {
+      localAddParty.value.partyDetails.county = Get.find<AppConfigController>()
+          .getCountyObjectFromStateAndCountyId(
+              partyDetail!.state!.id!, partyDetail!.county!.id!);
+    }
     localAddParty.value.partyDetails.about = partyDetail?.page?.about;
     localAddParty.value.partyDetails.missionStatement =
         partyDetail?.missionStatement;
-    localAddParty.value.partyDetails.ideology = Get.find<AppConfigController>()
-        .getOrganizationIdeologyFromId(int.parse(partyDetail!.ideology!));
+    if (localAddParty.value.partyDetails.ideology != null) {
+      localAddParty.value.partyDetails.ideology =
+          Get.find<AppConfigController>().getOrganizationIdeologyFromId(
+              int.parse(partyDetail!.ideology!.id!.toString()));
+    } else if (partyDetail?.ideologyId != null) {
+      localAddParty.value.partyDetails.ideology =
+          Get.find<AppConfigController>().getOrganizationIdeologyFromId(
+              int.parse(partyDetail!.ideologyId.toString()));
+    }
     if (partyDetail?.partyAffiliationId != null) {
       localAddParty.value.partyDetails.partyAffiliation =
           Get.find<AppConfigController>().getAffiliationObjectFromId(
@@ -429,7 +443,9 @@ class PartyController extends GetxController
   ///Data Assignments to edit/update contact info of party or organization
   ///
   dataAssignmentToEditUpdateContactInfo() {
-    localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
+    localAddParty.value = AddPartyModel(
+        partyDetails: PartyDetailModel(),
+        partyContactInfo: PartyContactInfoModel());
     localAddParty.value.partyContactInfo?.fbLink =
         partyDetail?.page?.facebookLink;
     localAddParty.value.partyContactInfo?.twitterLink =
@@ -442,7 +458,34 @@ class PartyController extends GetxController
         partyDetail?.page?.email ?? [];
     localAddParty.value.partyContactInfo?.phone =
         partyDetail?.page?.phoneNumber ?? [];
+    dataAssignmentToEmailFields(partyDetail?.page?.email ?? []);
+    dataAssignmentToPhoneFields(partyDetail?.page?.phoneNumber ?? []);
     update();
+  }
+
+  ///data assignments to update party/organization emails or phone numbers
+  ///
+  dataAssignmentToEmailFields(List<String> emails) {
+    emailLists = [];
+    for (String email in emails) {
+      addNewEmailField(initialText: email);
+    }
+  }
+
+  ///data assignments to update party/organization emails or phone numbers
+  ///
+  dataAssignmentToPhoneFields(List<String> phones) {
+    phoneList = [];
+    List<String> varPhones = [];
+    if (phones.length == 1) {
+      varPhones = phones[0].split(",");
+    } else {
+      varPhones = phones;
+    }
+    for (String phone in varPhones) {
+      log(phone);
+      addNewPhoneField(initialText: phone);
+    }
   }
 
   /*
@@ -465,6 +508,10 @@ class PartyController extends GetxController
         Util.showToast(generalResponseModel!.status!.message!);
         localAddParty.value.partyDetails = PartyDetailModel();
         localAddParty.value.partyContactInfo = PartyContactInfoModel();
+        phoneList = [];
+        addNewPhoneField();
+        emailLists = [];
+        addNewEmailField();
         localAddParty.value.is18YearsOld = false;
         localAddParty.value.isAmericanCitizen = false;
         Util.dismiss();
@@ -644,11 +691,11 @@ class PartyController extends GetxController
     if (partyDetailModel?.page?.about != null) {
       detailList.add([AppTexts.about, partyDetail!.page!.about!]);
     }
-    if (partyDetailModel?.ideology != null) {
+    if (partyDetailModel?.ideologyId != null) {
       detailList.add([
         AppTexts.ideology,
         Get.find<AppConfigController>().getIdeologyNameFromId(
-                int.parse(partyDetailModel!.ideology!)) ??
+                int.parse(partyDetailModel!.ideologyId!)) ??
             ""
       ]);
     }

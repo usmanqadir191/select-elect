@@ -11,7 +11,7 @@ class GlobalPartyDetailModel {
     this.partyAffiliationId,
     this.state,
     this.county,
-    this.ideology,
+    this.ideologyId,
     this.missionStatement,
     this.manifesto,
     this.page,
@@ -30,7 +30,13 @@ class GlobalPartyDetailModel {
     county = json['county_id'] != null
         ? GlobalCountyModel.fromJson(json['county_id'])
         : null;
-    ideology = json['ideology'];
+    ideologyId = json['ideology'];
+    if (json['organization_ideology_id'] != null) {
+      ideology =
+          GlobalPartyLevelModel.fromJson(json['organization_ideology_id']);
+    } else {
+      ideology = null;
+    }
     missionStatement = json['mission_statement'];
     manifesto = json['manifesto'];
     page = json['page'] != null ? Page.fromJson(json['page']) : null;
@@ -42,7 +48,8 @@ class GlobalPartyDetailModel {
   dynamic partyAffiliationId;
   GlobalStateModel? state;
   GlobalCountyModel? county;
-  String? ideology;
+  String? ideologyId;
+  GlobalPartyLevelModel? ideology;
   dynamic missionStatement;
   dynamic manifesto;
   Page? page;
@@ -61,7 +68,8 @@ class GlobalPartyDetailModel {
     if (county != null) {
       map['county_id'] = county?.toJson();
     }
-    map['ideology'] = ideology;
+    map['ideology'] = ideologyId;
+    map['organization_ideology_id'] = ideology?.toJson();
     map['mission_statement'] = missionStatement;
     map['manifesto'] = manifesto;
     if (page != null) {
