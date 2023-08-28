@@ -1,14 +1,19 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 
 class PoliticianProfileImage extends StatelessWidget {
-  final String coverImage, profile;
+  final String? coverImage, profile;
+  final String? errorImage;
 
   const PoliticianProfileImage({
     super.key,
     required this.coverImage,
     required this.profile,
+    this.errorImage,
   });
 
   @override
@@ -19,11 +24,19 @@ class PoliticianProfileImage extends StatelessWidget {
           width: double.infinity,
           height: 160.h,
           margin: EdgeInsets.only(bottom: 29.h),
-          child: Image.asset(
-            coverImage,
-            height: 160.h,
-            width: double.infinity,
+          child: CachedNetworkImage(
+            imageUrl: coverImage ?? "",
             fit: BoxFit.cover,
+            // maxHeightDiskCache: int.tryParse(height.toString()),
+            // maxWidthDiskCache: int.tryParse(width.toString()),
+            progressIndicatorBuilder: (context, url, downloadProgress) =>
+                const CircularProgressIndicator.adaptive(),
+            errorWidget: (context, url, error) => Image.asset(
+              AppAssets.coverImage,
+              height: 160.h,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
           ),
         ),
         Positioned(
@@ -38,13 +51,14 @@ class PoliticianProfileImage extends StatelessWidget {
                     border: Border.all(color: AppColors.background, width: 1),
                     shape: BoxShape.circle),
                 child: ClipOval(
-                  child: Image.asset(
-                    profile,
-                    height: 100.h,
-                    width: 100.h,
-                    fit: BoxFit.cover,
-                  ),
-                ),
+                    child: CommonCacheNetworkLetter(
+                  imgUrl: profile ?? "",
+                  height: 100.h,
+                  width: 100.w,
+                  errorImg: errorImage,
+                  errorImageSize: 30.sp,
+                  showPadding: false,
+                )),
               ),
             ],
           ),

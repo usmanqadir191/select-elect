@@ -475,6 +475,7 @@ class AppTexts {
   static const String camera = "Camera";
   static const String gallery = "Gallery";
   static const String editProfilePicture = "Edit Profile Picture";
+  static const String editCoverPicture = "Edit Cover Picture";
   static const String deleteYourAccount = "Delete your account";
   static const String profilePrivacyPublic = "Profile Privacy: Public";
   static const String turnOffToMakeYourProfilePrivate =

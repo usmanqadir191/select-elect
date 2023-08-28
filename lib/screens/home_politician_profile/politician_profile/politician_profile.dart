@@ -131,10 +131,16 @@ class PoliticianProfile extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                            const SliverToBoxAdapter(
+                            SliverToBoxAdapter(
                               child: PoliticianProfileImage(
-                                coverImage: AppAssets.coverImage,
-                                profile: AppAssets.candidate,
+                                coverImage: politicianController
+                                    .politicianDetail?.page?.profileImage,
+                                profile: politicianController
+                                    .politicianDetail?.page?.bannerImage,
+                                errorImage: splitFullNameToFirstAndLastName(
+                                    politicianController.politicianDetail?.page
+                                            ?.displayName ??
+                                        ""),
                               ),
                             ),
                             SliverToBoxAdapter(

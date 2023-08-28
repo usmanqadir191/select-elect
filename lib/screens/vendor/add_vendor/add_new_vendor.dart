@@ -25,8 +25,10 @@ class AddNewVendor extends StatelessWidget {
           appBar: customAppBar(
               onLeadingTap: () {
                 if (vendorController.currentStep.value == 1 ||
-                    vendorController.currentStep.value == 3) {
-                  if (vendorController.currentStep.value == 3) {
+                    vendorController.currentStep.value == 3 ||
+                    vendorController.currentStep.value == 4) {
+                  if (vendorController.currentStep.value == 3 ||
+                      vendorController.currentStep.value == 4) {
                     Get.back();
                     Get.back();
                   } else {
@@ -69,6 +71,22 @@ class AddNewVendor extends StatelessWidget {
                                         vendorController.localAddVendor.value);
                                   }
                                 }
+                              }
+                            } else if (vendorController.currentStep.value ==
+                                3) {
+                              if (vendorController
+                                          .localAddVendor.value.profilePhoto !=
+                                      null ||
+                                  vendorController
+                                          .localAddVendor.value.coverPhoto !=
+                                      null) {
+                                vendorController
+                                    .uploadProfileAndBannerImagesRequest(
+                                        vendorController.localAddVendor.value,
+                                        type: "Vendor");
+                              } else {
+                                vendorController.updateStep(
+                                    vendorController.currentStep.value + 1);
                               }
                             } else {
                               vendorController.updateStep(

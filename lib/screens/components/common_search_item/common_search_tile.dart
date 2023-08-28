@@ -12,6 +12,7 @@ class CommonSearchTile extends StatelessWidget {
   final String searchText;
   final String? imageUrl;
   final Function() onTap;
+
   const CommonSearchTile({
     super.key,
     this.isRecent,
@@ -49,7 +50,6 @@ class CommonSearchTile extends StatelessWidget {
                           boxFit: BoxFit.cover,
                           borderRadius: kBorderRadius8,
                           // isPending: false,
-                          showPendingWidget: false,
                         ),
                       ),
                     )

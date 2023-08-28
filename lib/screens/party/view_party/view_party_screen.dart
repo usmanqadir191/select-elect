@@ -127,10 +127,14 @@ class ViewPartyScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
-                          const SliverToBoxAdapter(
+                          SliverToBoxAdapter(
                             child: PoliticianProfileImage(
-                              coverImage: AppAssets.coverImage,
-                              profile: AppAssets.candidate,
+                              coverImage: partyController
+                                  .partyDetail?.page?.bannerImage,
+                              profile: partyController
+                                  .partyDetail?.page?.profileImage,
+                              errorImage: splitFullNameToFirstAndLastName(
+                                  partyController.partyDetail?.name ?? ""),
                             ),
                           ),
                           SliverToBoxAdapter(

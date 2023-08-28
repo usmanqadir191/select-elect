@@ -7,10 +7,12 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/global_party_detail_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
 import 'package:select_elect/model/local/add_vendor/vendor_detail_model.dart';
+import 'package:select_elect/repositories/media_upload_repository.dart';
 import 'package:select_elect/repositories/vendor_repository.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
 import 'package:select_elect/utils/util.dart';
@@ -36,6 +38,8 @@ class VendorController extends GetxController
   ///global variables and objects to hold data that
   ///we are getting from APIs or using or multiple screens
   List<GlobalVendorModel>? myVendors;
+  GlobalPartyDetailModel? vendorOrBusinessDetail;
+  RxInt? currentVendorId = 0.obs;
 
   ///my vendors pagination objects
   GlobalPaginationModel myVendorPagination = GlobalPaginationModel();
@@ -237,6 +241,8 @@ class VendorController extends GetxController
         localAddVendor.value.vendorContactInfo = PartyContactInfoModel();
         localAddVendor.value.is18YearsOld = false;
         localAddVendor.value.isAmericanCitizen = false;
+        localAddVendor.value.selectedVendorId = generalResponseModel.data['id'];
+        currentVendorId?.value = generalResponseModel.data['id'];
         Util.dismiss();
         updateStep(currentStep.value + 1);
         getVendorsListingRequest();
@@ -292,5 +298,67 @@ class VendorController extends GetxController
     }
     myVendors ??= [];
     update();
+  }
+
+  ///get vendor/business detail request
+  ///
+  getVendorOrBusinessDetailRequest(int id) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await VendorRepository().getVendorOrBusinessDetailRepo(id);
+      if (generalResponseModel?.status?.success == true) {
+        vendorOrBusinessDetail =
+            GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
+        //checkForDetailList(partyDetail);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        vendorOrBusinessDetail = GlobalPartyDetailModel();
+
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        vendorOrBusinessDetail = GlobalPartyDetailModel();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      vendorOrBusinessDetail = GlobalPartyDetailModel();
+      log("vendor or business detail exception => ${e.toString()}");
+    }
+    update();
+  }
+
+  ///upload vendor profile and banner images
+  ///
+  Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(
+      AddVendorModel addVendorModel,
+      {String type = "Vendor"}) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await MediaUploadRepository()
+          .uploadProfileOrBannerImagesRepo(
+              addVendorModel.selectedVendorId!.toString(),
+              addVendorModel.profilePhoto,
+              addVendorModel.coverPhoto,
+              type);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        updateStep(currentStep.value + 1);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          (generalResponseModel?.error?.isEmpty ?? true) &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
+    }
   }
 }

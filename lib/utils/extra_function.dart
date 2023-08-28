@@ -85,20 +85,14 @@ dynamic splitFullNameToFirstAndLastName(String fullName,
         return "";
       } else if (names.length == 1) {
         return getFirstLetterOfNames(names[0], " ");
-      } else {
+      } else if (names.length == 2) {
         return getFirstLetterOfNames(names[0], names[1]);
       }
     }
   } else if (names.length > 2) {
     List<String> listOfNames = [];
     listOfNames.add(names[0]);
-    for (int i = 1; i < names.length; i++) {
-      if (i == 1) {
-        listOfNames.add(names[1]);
-      } else {
-        listOfNames[1] = "${listOfNames[1]} ${names[i]}";
-      }
-    }
+    listOfNames.add(names.last);
     if (isSplitOnly!) {
       return listOfNames;
     } else {

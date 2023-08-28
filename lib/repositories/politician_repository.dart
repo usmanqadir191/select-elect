@@ -32,7 +32,7 @@ class PoliticianRepository extends ApiHelper {
         "address": addPoliticianMD.officialInfo!.streetAddress,
         "website_link": addPoliticianMD.officialInfo!.officialWebsite,
         "facebook_link": addPoliticianMD.officialInfo!.facebookLink,
-        "twitter_link": addPoliticianMD.officialInfo!.twitterLink,
+        // "twitter_link": addPoliticianMD.officialInfo!.twitterLink,
         "linked_in_link": addPoliticianMD.officialInfo!.linkedinLink,
         "youtube_link": addPoliticianMD.officialInfo!.youtubeLink,
         "page_type": "Politician",

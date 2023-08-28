@@ -52,6 +52,11 @@ class VendorListing extends StatelessWidget {
                                   vendorController.myVendors?[index].name ??
                                       ""),
                               onPressed: () {
+                                vendorController.vendorOrBusinessDetail = null;
+                                vendorController.update();
+                                vendorController
+                                    .getVendorOrBusinessDetailRequest(
+                                        vendorController.myVendors![index].id!);
                                 Get.toNamed(routeViewVendor, arguments: true);
                               },
                               subTitle: vendorController

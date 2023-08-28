@@ -111,14 +111,37 @@ class UploadPartyImages extends StatelessWidget {
                             bottom: 6.h,
                             right: 1.w,
                             child: CommonIconButton(
-                              onTap: () async {
-                                List<XFile>? images = await Util.pickImage(
-                                    source: ImageSource.camera);
-                                if (images != null && images.isNotEmpty) {
-                                  partyCon.localAddParty.value.profilePhoto =
-                                      File(images[0].path);
-                                  partyCon.update();
-                                }
+                              onTap: () {
+                                Util.editProfilePicture(
+                                    AppTexts.editProfilePicture, () async {
+                                  List<XFile>? images = await Util.pickImage(
+                                      source: ImageSource.camera);
+                                  Get.back();
+                                  if (images != null && images.isNotEmpty) {
+                                    partyCon.localAddParty.value.profilePhoto =
+                                        File(images[0].path);
+                                    partyCon.update();
+                                  }
+                                }, () async {
+                                  List<XFile>? images = await Util.pickImage(
+                                      source: ImageSource.gallery);
+                                  Get.back();
+                                  if (images != null && images.isNotEmpty) {
+                                    partyCon.localAddParty.value.profilePhoto =
+                                        File(images[0].path);
+                                    partyCon.update();
+                                  }
+                                },
+                                    removeOnTap: partyCon.localAddParty.value
+                                                .profilePhoto !=
+                                            null
+                                        ? () {
+                                            partyCon.localAddParty.value
+                                                .profilePhoto = null;
+                                            Get.back();
+                                            partyCon.update();
+                                          }
+                                        : null);
                               },
                               svg: AppAssets.camera,
                               boxShape: BoxShape.circle,
@@ -137,14 +160,37 @@ class UploadPartyImages extends StatelessWidget {
                       bottom: 56.h,
                       right: 12.w,
                       child: CommonIconButton(
-                        onTap: () async {
-                          List<XFile>? images =
-                              await Util.pickImage(source: ImageSource.camera);
-                          if (images != null && images.isNotEmpty) {
-                            partyCon.localAddParty.value.coverPhoto =
-                                File(images[0].path);
-                            partyCon.update();
-                          }
+                        onTap: () {
+                          Util.editProfilePicture(AppTexts.editProfilePicture,
+                              () async {
+                            List<XFile>? images = await Util.pickImage(
+                                source: ImageSource.camera);
+                            Get.back();
+                            if (images != null && images.isNotEmpty) {
+                              partyCon.localAddParty.value.coverPhoto =
+                                  File(images[0].path);
+                              partyCon.update();
+                            }
+                          }, () async {
+                            List<XFile>? images = await Util.pickImage(
+                                source: ImageSource.gallery);
+                            Get.back();
+                            if (images != null && images.isNotEmpty) {
+                              partyCon.localAddParty.value.coverPhoto =
+                                  File(images[0].path);
+                              partyCon.update();
+                            }
+                          },
+                              removeOnTap: partyCon
+                                          .localAddParty.value.coverPhoto !=
+                                      null
+                                  ? () {
+                                      partyCon.localAddParty.value.coverPhoto =
+                                          null;
+                                      Get.back();
+                                      partyCon.update();
+                                    }
+                                  : null);
                         },
                         svg: AppAssets.camera,
                         boxShape: BoxShape.circle,

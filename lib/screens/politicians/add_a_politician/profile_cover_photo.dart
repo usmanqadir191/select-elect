@@ -112,16 +112,45 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                             bottom: 6.h,
                             right: 1.w,
                             child: CommonIconButton(
-                              onTap: () async {
-                                List<XFile>? images = await Util.pickImage(
-                                    source: ImageSource.camera);
-                                if (images != null && images.isNotEmpty) {
-                                  politiciansController
-                                      .localPoliticianModel
-                                      .value
-                                      .profilePhoto = File(images[0].path);
-                                  politiciansController.update();
-                                }
+                              onTap: () {
+                                Util.editProfilePicture(
+                                    AppTexts.editProfilePicture, () async {
+                                  List<XFile>? images = await Util.pickImage(
+                                      source: ImageSource.camera);
+                                  Get.back();
+                                  if (images != null && images.isNotEmpty) {
+                                    politiciansController
+                                        .localPoliticianModel
+                                        .value
+                                        .coverPhoto = File(images[0].path);
+                                    politiciansController.update();
+                                  }
+                                }, () async {
+                                  List<XFile>? images = await Util.pickImage(
+                                      source: ImageSource.gallery);
+                                  Get.back();
+                                  if (images != null && images.isNotEmpty) {
+                                    politiciansController
+                                        .localPoliticianModel
+                                        .value
+                                        .profilePhoto = File(images[0].path);
+                                    politiciansController.update();
+                                  }
+                                },
+                                    removeOnTap: politiciansController
+                                                .localPoliticianModel
+                                                .value
+                                                .profilePhoto !=
+                                            null
+                                        ? () {
+                                            politiciansController
+                                                .localPoliticianModel
+                                                .value
+                                                .profilePhoto = null;
+                                            Get.back();
+                                            politiciansController.update();
+                                          }
+                                        : null);
                               },
                               svg: AppAssets.camera,
                               boxShape: BoxShape.circle,
@@ -140,14 +169,39 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                       bottom: 56.h,
                       right: 12.w,
                       child: CommonIconButton(
-                        onTap: () async {
-                          List<XFile>? images =
-                              await Util.pickImage(source: ImageSource.camera);
-                          if (images != null && images.isNotEmpty) {
-                            politiciansController.localPoliticianModel.value
-                                .coverPhoto = File(images[0].path);
-                            politiciansController.update();
-                          }
+                        onTap: () {
+                          Util.editProfilePicture(AppTexts.editProfilePicture,
+                              () async {
+                            List<XFile>? images = await Util.pickImage(
+                                source: ImageSource.camera);
+                            Get.back();
+                            if (images != null && images.isNotEmpty) {
+                              politiciansController.localPoliticianModel.value
+                                  .coverPhoto = File(images[0].path);
+                              politiciansController.update();
+                            }
+                          }, () async {
+                            List<XFile>? images = await Util.pickImage(
+                                source: ImageSource.gallery);
+                            Get.back();
+                            if (images != null && images.isNotEmpty) {
+                              politiciansController.localPoliticianModel.value
+                                  .coverPhoto = File(images[0].path);
+                              politiciansController.update();
+                            }
+                          },
+                              removeOnTap: politiciansController
+                                          .localPoliticianModel
+                                          .value
+                                          .coverPhoto !=
+                                      null
+                                  ? () {
+                                      politiciansController.localPoliticianModel
+                                          .value.coverPhoto = null;
+                                      Get.back();
+                                      politiciansController.update();
+                                    }
+                                  : null);
                         },
                         svg: AppAssets.camera,
                         boxShape: BoxShape.circle,

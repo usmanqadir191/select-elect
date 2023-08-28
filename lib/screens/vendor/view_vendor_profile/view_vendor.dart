@@ -15,6 +15,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
+import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
@@ -25,6 +26,7 @@ import 'package:select_elect/utils/util.dart';
 
 class ViewVendorScreen extends StatelessWidget {
   final bool? isPrivateView;
+
   const ViewVendorScreen({super.key, this.isPrivateView});
 
   @override
@@ -57,9 +59,13 @@ class ViewVendorScreen extends StatelessWidget {
                   : null,
               onSelected: (value) async {
                 if (value == 0) {
-                  await shareIndent("Joseph R.Biden", "text");
+                  await shareIndent(
+                      vendorController.vendorOrBusinessDetail?.name ?? " ",
+                      "text");
                 } else if (value == 1) {
-                  FlutterClipboard.copy('Joseph R.Biden').then((value) {
+                  FlutterClipboard.copy(
+                          vendorController.vendorOrBusinessDetail?.name ?? " ")
+                      .then((value) {
                     Util.showToast("Copied");
                   });
                 } else if (value == 2) {
@@ -74,96 +80,124 @@ class ViewVendorScreen extends StatelessWidget {
             ),
           ],
         ),
-        body: DefaultTabController(
-          length: 2,
-          child: NestedScrollView(
-            controller: vendorController.scrollController,
-            floatHeaderSlivers: false,
-            headerSliverBuilder: (context, innerBoxIsScrolled) {
-              return [
-                SliverToBoxAdapter(
-                  child: Container(
-                    color: AppColors.primary100,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(AppAssets.info),
-                        WidgetSpacer(
-                          width: 12.w,
+        body: vendorController.vendorOrBusinessDetail == null
+            ? const ProfileShimmer()
+            : vendorController.vendorOrBusinessDetail?.name == null
+                ? const ProfileShimmer(
+                    showDataNotFound: true,
+                  )
+                : DefaultTabController(
+                    length: 2,
+                    child: NestedScrollView(
+                      controller: vendorController.scrollController,
+                      floatHeaderSlivers: false,
+                      headerSliverBuilder: (context, innerBoxIsScrolled) {
+                        return [
+                          if (vendorController
+                                  .vendorOrBusinessDetail?.page?.status ==
+                              "non_verified")
+                            SliverToBoxAdapter(
+                              child: Container(
+                                color: AppColors.primary100,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16.w, vertical: 12.h),
+                                child: Row(
+                                  children: [
+                                    SvgPicture.asset(AppAssets.info),
+                                    WidgetSpacer(
+                                      width: 12.w,
+                                    ),
+                                    Text(
+                                      AppTexts.thisProfileUnderReview,
+                                      style: AppTextStyle.bodyNormalBold
+                                          .copyWith(color: AppColors.primary),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          SliverToBoxAdapter(
+                            child: PoliticianProfileImage(
+                              coverImage: vendorController
+                                  .vendorOrBusinessDetail?.page?.bannerImage,
+                              profile: vendorController
+                                  .vendorOrBusinessDetail?.page?.profileImage,
+                              errorImage: splitFullNameToFirstAndLastName(
+                                  vendorController.vendorOrBusinessDetail?.page
+                                          ?.displayName ??
+                                      ""),
+                            ),
+                          ),
+                          SliverToBoxAdapter(
+                            child: WidgetSpacer(
+                              height: 7.h,
+                            ),
+                          ),
+                          SliverToBoxAdapter(
+                              child: VendorStats(
+                            vendorName:
+                                vendorController.vendorOrBusinessDetail?.name ??
+                                    "",
+                            position: vendorController
+                                        .vendorOrBusinessDetail?.isUnionShop ==
+                                    1
+                                ? "Union shop"
+                                : "",
+                            followers: vendorController.vendorOrBusinessDetail
+                                    ?.page?.followersCount
+                                    .toString() ??
+                                "0",
+                            likes: vendorController
+                                    .vendorOrBusinessDetail?.page?.likesCount
+                                    .toString() ??
+                                "",
+                            followOnTap: () {},
+                            likeOnTap: () {},
+                            editProfileOnTap: () {
+                              Get.toNamed(routeEditVendorProfile);
+                            },
+                            followerOnTap: () {
+                              vendorController.updateStatInfoTab(0);
+                              Get.toNamed(routeViewVendorStats);
+                            },
+                            likesOnTap: () {
+                              vendorController.updateStatInfoTab(1);
+                              Get.toNamed(routeViewVendorStats);
+                            },
+                            isPrivateView: true,
+                          )),
+                          SliverPersistentHeader(
+                            pinned: true,
+                            floating: false,
+                            delegate: _SliverAppBarDelegate(
+                                maxHeight: 60.h,
+                                minHeight: 60.h,
+                                child: commonTabBar(homePoliticianProfile)),
+                          ),
+                        ];
+                      },
+                      body: Container(
+                        color: AppColors.background,
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: TabBarView(
+                                children: [
+                                  const VendorViewDetailTab(),
+                                  Container(
+                                      color: AppColors.generalBG1,
+                                      child: PoliticianTimeLine(
+                                        fromProfile:
+                                            isPrivateView! ? true : false,
+                                      )),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
-                        Text(
-                          AppTexts.thisProfileUnderReview,
-                          style: AppTextStyle.bodyNormalBold
-                              .copyWith(color: AppColors.primary),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-                const SliverToBoxAdapter(
-                  child: PoliticianProfileImage(
-                    coverImage: AppAssets.coverImage,
-                    profile: AppAssets.candidate,
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: WidgetSpacer(
-                    height: 7.h,
-                  ),
-                ),
-                SliverToBoxAdapter(
-                    child: VendorStats(
-                  vendorName: "New Vendor",
-                  position: "Union shop",
-                  followers: "100",
-                  likes: "50",
-                  followOnTap: () {},
-                  likeOnTap: () {},
-                  editProfileOnTap: () {
-                    Get.toNamed(routeEditVendorProfile);
-                  },
-                  followerOnTap: () {
-                    vendorController.updateStatInfoTab(0);
-                    Get.toNamed(routeViewVendorStats);
-                  },
-                  likesOnTap: () {
-                    vendorController.updateStatInfoTab(1);
-                    Get.toNamed(routeViewVendorStats);
-                  },
-                  isPrivateView: true,
-                )),
-                SliverPersistentHeader(
-                  pinned: true,
-                  floating: false,
-                  delegate: _SliverAppBarDelegate(
-                      maxHeight: 60.h,
-                      minHeight: 60.h,
-                      child: commonTabBar(homePoliticianProfile)),
-                ),
-              ];
-            },
-            body: Container(
-              color: AppColors.background,
-              child: Column(
-                children: [
-                  Expanded(
-                    child: TabBarView(
-                      children: [
-                        const VendorViewDetailTab(),
-                        Container(
-                            color: AppColors.generalBG1,
-                            child: PoliticianTimeLine(
-                              fromProfile: isPrivateView! ? true : false,
-                            )),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
       );
     });
   }

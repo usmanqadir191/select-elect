@@ -1,9 +1,13 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
+import 'package:path/path.dart' as p;
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -60,12 +64,14 @@ class ApiHelper {
   ///
   String createVendor = "vendors";
   String myVendorsListing = "vendors/";
+  String getVendorOrBusinessDetail = "vendors/";
 
   ///organization related end points
   ///
   String createOrganization = "organizations";
   String getOrganizations = "organizations";
   String getOrganizationDetail = "organizations/";
+  String uploadProfileOrBannerImage = "upload-image";
 
   ///function to get request URI
   ///
@@ -116,6 +122,8 @@ class ApiHelper {
       createOrganization: Uri.parse("$testingUrl/$createOrganization"),
       getOrganizations: Uri.parse("$testingUrl/$getOrganizations"),
       getOrganizationDetail: Uri.parse("$testingUrl/$getOrganizationDetail"),
+      uploadProfileOrBannerImage:
+          Uri.parse("$testingUrl/$uploadProfileOrBannerImage"),
     };
   }
 
@@ -134,6 +142,20 @@ class ApiHelper {
     return <String, String>{
       "Content-Type": "application/json",
       "Accept": "application/json",
+      // "Accept-Language": "en-US",
+      "charset": "UTF-8",
+      "Authorization": "Bearer $token",
+    };
+  }
+
+  ///function to get header with token
+  ///
+  Map<String, String> getImageHeaders() {
+    String token = Get.find<AuthApiController>().token.value;
+    return <String, String>{
+      "Content-Type":
+          "multipart/form-data; boundary=<calculated when request is sent>",
+      "Accept": "*/*",
       // "Accept-Language": "en-US",
       "charset": "UTF-8",
       "Authorization": "Bearer $token",
@@ -226,7 +248,8 @@ class ApiHelper {
   ///post type request
   ///
   Future<dynamic> post(String apiName, Uri uri, Map<String, String>? header,
-      Map<String, dynamic> body) async {
+      Map<String, dynamic> body,
+      {bool? isBodyEncodingNeeded = false}) async {
     log("Body = $body");
     log("Header = ${header ?? defaultHeader}");
     log("Url = $uri");
@@ -257,6 +280,72 @@ class ApiHelper {
       }
     } else {
       Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+      return null;
+    }
+  }
+
+  Future<dynamic> imageUpload(
+      Uri uri,
+      Map<String, String>? header,
+      File? profileImage,
+      File? bannerImage,
+      Map<String, String>? fieldsData) async {
+    bool internetAvailable = await internetAvailabilityCheck(false);
+    print(profileImage);
+    print(bannerImage);
+    if (internetAvailable) {
+      try {
+        http.MultipartRequest request = http.MultipartRequest("POST", uri);
+        if (profileImage != null) {
+          String temp = p.extension(profileImage.path).replaceAll(".", "");
+          http.MultipartFile multipartFile = await http.MultipartFile.fromPath(
+            'profile_image',
+            profileImage.path,
+            contentType: MediaType(
+              'image',
+              temp,
+            ),
+          );
+          print(multipartFile);
+          request.files.add(multipartFile);
+        }
+        if (bannerImage != null) {
+          String temp = p.extension(bannerImage.path).replaceAll(".", "");
+          http.MultipartFile multipartFile = await http.MultipartFile.fromPath(
+            'banner_image',
+            bannerImage.path,
+            contentType: MediaType(
+              'image',
+              temp,
+            ),
+          );
+          print(multipartFile);
+          request.files.add(multipartFile);
+        }
+        if (fieldsData != null) {
+          request.fields.addAll(fieldsData);
+        }
+        print(request.fields);
+        print(request.files.first.field);
+        print(request.files.first.filename);
+        print(request.files.last.field);
+        print(request.files.last.filename);
+        request.headers.addAll(header!);
+        http.StreamedResponse streamedResponse = await request.send();
+        var response = await http.Response.fromStream(streamedResponse);
+        if (kDebugMode) {
+          print(response.body);
+        }
+        return jsonDecode(response.body);
+      } catch (e) {
+        Util.dismiss();
+        print(e);
+        if (e.toString().contains("Failed host lookup")) {
+          Util.showErrorSnackBar("internet_not_available".tr);
+          return null;
+        }
+      }
+    } else {
       return null;
     }
   }

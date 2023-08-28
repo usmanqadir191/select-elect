@@ -26,7 +26,7 @@ class VendorRepository extends ApiHelper {
       "address": addVendorModel.vendorDetailModel?.address,
       "website_link": addVendorModel.vendorContactInfo?.officialWebsite,
       "facebook_link": addVendorModel.vendorContactInfo?.fbLink,
-      "twitter_link": addVendorModel.vendorContactInfo?.twitterLink,
+      // "twitter_link": addVendorModel.vendorContactInfo?.twitterLink,
       "linked_in_link": addVendorModel.vendorContactInfo?.linkedinLink,
       "youtube_link": addVendorModel.vendorContactInfo?.ytLink,
       "page_type": "Vendor"
@@ -45,6 +45,17 @@ class VendorRepository extends ApiHelper {
         super
             .getApiUrls()[myVendorsListing]!
             .replace(queryParameters: queryParams),
+        super.getAuthHeader());
+    log(resultData.toString());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+
+  ///get vendor or business detail api function
+  ///
+  Future<GeneralResponseModel?> getVendorOrBusinessDetailRepo(int id) async {
+    dynamic resultData = await super.get(
+        "get vendor/business detail",
+        Uri.parse("${super.getApiUrls()[getVendorOrBusinessDetail]!}$id"),
         super.getAuthHeader());
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);

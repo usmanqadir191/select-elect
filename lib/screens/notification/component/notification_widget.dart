@@ -13,7 +13,11 @@ class NotificationWidget extends StatelessWidget {
   final bool? unRead;
 
   const NotificationWidget(
-      {super.key, this.imageUrl, this.iconUrl, this.notificationText, this.unRead});
+      {super.key,
+      this.imageUrl,
+      this.iconUrl,
+      this.notificationText,
+      this.unRead});
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,6 @@ class NotificationWidget extends StatelessWidget {
                 "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGh1bWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
             height: 40.w,
             width: 40.w,
-            showPendingWidget: true,
             isPending: true,
             secImage: iconUrl ?? AppAssets.commentSvg,
           ),

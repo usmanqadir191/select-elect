@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -31,7 +32,8 @@ class EditUserProfile extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               decoration: BoxDecoration(
-                  color: AppColors.primary100, borderRadius: BorderRadius.circular(8.r)),
+                  color: AppColors.primary100,
+                  borderRadius: BorderRadius.circular(8.r)),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -67,7 +69,11 @@ class EditUserProfile extends StatelessWidget {
             EditProfileHeader(
                 header: AppTexts.profilePicture,
                 onTap: () {
-                  Util.editProfilePicture();
+                  Util.editProfilePicture(AppTexts.editProfilePicture, () {
+                    //TODO of edit profile photo camera on tap
+                  }, () {
+                    //TODO of edit profile photo gallery on tap
+                  });
                 }),
             Center(
               child: Padding(
@@ -85,18 +91,32 @@ class EditUserProfile extends StatelessWidget {
             EditProfileHeader(
                 header: AppTexts.coverPhoto,
                 onTap: () {
-                  Util.editProfilePicture();
+                  Util.editProfilePicture(AppTexts.editCoverPicture, () {
+                    //TODO of edit cover photo camera on tap
+                  }, () {
+                    //TODO of edit cover photo gallery on tap
+                  });
                 }),
             Padding(
               padding: EdgeInsets.symmetric(vertical: 12.h),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
-                child: CommonCacheNetworkLetter(
-                  showPendingWidget: false,
-                  imgUrl:
-                      "https://images.unsplash.com/photo-1575936123452-b67c3203c357?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                child: SizedBox(
+                  width: double.infinity,
                   height: 160.h,
-                  width: 358.w,
+                  child: CachedNetworkImage(
+                    imageUrl: "",
+                    fit: BoxFit.cover,
+                    progressIndicatorBuilder:
+                        (context, url, downloadProgress) =>
+                            const CircularProgressIndicator.adaptive(),
+                    errorWidget: (context, url, error) => Image.asset(
+                      AppAssets.coverImage,
+                      height: 160.h,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -129,7 +149,8 @@ class EditUserProfile extends StatelessWidget {
             ),
             const EditProfileDetail(
               iconUrl: AppAssets.marker,
-              mainText: "1600 Pennsylvania Avenue, Northwest, Washington, 20500",
+              mainText:
+                  "1600 Pennsylvania Avenue, Northwest, Washington, 20500",
             ),
             const EditProfileDetail(
               iconUrl: AppAssets.personSvg,

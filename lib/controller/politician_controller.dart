@@ -19,6 +19,7 @@ import 'package:select_elect/model/local/add_politician/politician_name_model.da
 import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model.dart';
 import 'package:select_elect/model/local/admin_model.dart';
+import 'package:select_elect/repositories/media_upload_repository.dart';
 import 'package:select_elect/repositories/politician_repository.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -897,5 +898,37 @@ class PoliticianController extends GetxController
       Util.dismiss();
     }
     update();
+  }
+
+  ///upload politician profile and banner images function
+  ///
+  Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(
+      AddPoliticianMD addPoliticianMD,
+      {String type = "Politician"}) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await MediaUploadRepository()
+          .uploadProfileOrBannerImagesRepo(currentPoliticianId.value.toString(),
+              addPoliticianMD.profilePhoto, addPoliticianMD.coverPhoto, type);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        updateStep(currentStep.value + 1);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          (generalResponseModel?.error?.isEmpty ?? true) &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
+    }
   }
 }

@@ -7,6 +7,7 @@ class GlobalPartyDetailModel {
   GlobalPartyDetailModel({
     this.id,
     this.name,
+    this.isUnionShop,
     this.level,
     this.partyAffiliationId,
     this.state,
@@ -19,6 +20,7 @@ class GlobalPartyDetailModel {
 
   GlobalPartyDetailModel.fromJson(dynamic json) {
     id = json['id'];
+    isUnionShop = json['is_union_shop'] ?? 0;
     name = json['name'];
     level = json['level_id'] != null
         ? GlobalPartyLevelModel.fromJson(json['level_id'])
@@ -44,6 +46,7 @@ class GlobalPartyDetailModel {
 
   int? id;
   String? name;
+  int? isUnionShop;
   GlobalPartyLevelModel? level;
   dynamic partyAffiliationId;
   GlobalStateModel? state;
@@ -57,6 +60,7 @@ class GlobalPartyDetailModel {
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['id'] = id;
+    map['is_union_shop'] = isUnionShop;
     map['name'] = name;
     if (level != null) {
       map['level_id'] = level?.toJson();

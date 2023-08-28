@@ -102,6 +102,28 @@ class AddNewParty extends StatelessWidget {
                                       partyController.localAddParty.value);
                                 }
                               }
+                            } else if (partyController.currentStep.value == 4) {
+                              if (partyController
+                                          .localAddParty.value.profilePhoto !=
+                                      null ||
+                                  partyController
+                                          .localAddParty.value.coverPhoto !=
+                                      null) {
+                                if (isParty ?? false) {
+                                  partyController
+                                      .uploadProfileAndBannerImagesRequest(
+                                          partyController.localAddParty.value,
+                                          type: "Political Party");
+                                } else {
+                                  partyController
+                                      .uploadProfileAndBannerImagesRequest(
+                                          partyController.localAddParty.value,
+                                          type: "Organization");
+                                }
+                              } else {
+                                partyController.updateStep(
+                                    partyController.currentStep.value + 1);
+                              }
                             } else {
                               partyController.updateStep(
                                   partyController.currentStep.value + 1);

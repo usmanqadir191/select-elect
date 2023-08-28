@@ -14,6 +14,7 @@ import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_party/party_detail_model.dart';
+import 'package:select_elect/repositories/media_upload_repository.dart';
 import 'package:select_elect/repositories/organization_repository.dart';
 import 'package:select_elect/repositories/party_repository.dart';
 import 'package:select_elect/screens/party/add_party/new_email.dart';
@@ -44,6 +45,7 @@ class PartyController extends GetxController
   RxnInt selectIndex = RxnInt();
   RxnInt partyEndorsementIndex = RxnInt();
   RxBool isParty = true.obs;
+  RxInt selectedPartyId = 0.obs;
 
   Rx<int> currentStateId = 0.obs;
 
@@ -505,7 +507,9 @@ class PartyController extends GetxController
       GeneralResponseModel? generalResponseModel =
           await PartyRepository().createPartyRepo(addPartyModel);
       if (generalResponseModel?.status?.success == true) {
-        Util.showToast(generalResponseModel!.status!.message!);
+        selectedPartyId.value = generalResponseModel!.data['id'];
+        localAddParty.value.currentPartyId = selectedPartyId.value;
+        Util.showToast(generalResponseModel.status!.message!);
         localAddParty.value.partyDetails = PartyDetailModel();
         localAddParty.value.partyContactInfo = PartyContactInfoModel();
         phoneList = [];
@@ -595,6 +599,41 @@ class PartyController extends GetxController
     update();
   }
 
+  ///upload party profile and banner images
+  ///
+  Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(
+      AddPartyModel addPartyModel,
+      {String type = "Party"}) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await MediaUploadRepository()
+          .uploadProfileOrBannerImagesRepo(
+              addPartyModel.currentPartyId!.toString(),
+              addPartyModel.profilePhoto,
+              addPartyModel.coverPhoto,
+              type);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        updateStep(currentStep.value + 1);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          (generalResponseModel?.error?.isEmpty ?? true) &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
+    }
+  }
+
 /*
   \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
   //---------------------------ORGANIZATION REPO/API FUNCTIONS--------------------------\\
@@ -611,7 +650,9 @@ class PartyController extends GetxController
       GeneralResponseModel? generalResponseModel =
           await OrganizationRepository().createOrganizationRepo(addPartyModel);
       if (generalResponseModel?.status?.success == true) {
-        Util.showToast(generalResponseModel!.status!.message!);
+        selectedPartyId.value = generalResponseModel!.data['id'];
+        localAddParty.value.currentPartyId = selectedPartyId.value;
+        Util.showToast(generalResponseModel.status!.message!);
         localAddParty.value.partyDetails = PartyDetailModel();
         localAddParty.value.partyContactInfo = PartyContactInfoModel();
         localAddParty.value.is18YearsOld = false;

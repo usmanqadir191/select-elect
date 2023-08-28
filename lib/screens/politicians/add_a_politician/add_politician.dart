@@ -76,6 +76,25 @@ class AddPolitician extends StatelessWidget {
                                     politiciansController
                                         .localPoliticianModel.value);
                               }
+                            } else if (politiciansController
+                                    .currentStep.value ==
+                                8) {
+                              if (politiciansController.localPoliticianModel
+                                          .value.profilePhoto !=
+                                      null ||
+                                  politiciansController.localPoliticianModel
+                                          .value.coverPhoto !=
+                                      null) {
+                                politiciansController
+                                    .uploadProfileAndBannerImagesRequest(
+                                        politiciansController
+                                            .localPoliticianModel.value,
+                                        type: "Politician");
+                              } else {
+                                politiciansController.updateStep(
+                                    politiciansController.currentStep.value +
+                                        1);
+                              }
                             } else {
                               politiciansController.updateStep(
                                   politiciansController.currentStep.value + 1);

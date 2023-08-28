@@ -16,6 +16,7 @@ import 'package:select_elect/utils/util.dart';
 
 class UploadVendorImages extends StatelessWidget {
   final bool? showAppBar;
+
   const UploadVendorImages({super.key, this.showAppBar});
 
   @override
@@ -112,14 +113,37 @@ class UploadVendorImages extends StatelessWidget {
                             bottom: 6.h,
                             right: 1.w,
                             child: CommonIconButton(
-                              onTap: () async {
-                                List<XFile>? images = await Util.pickImage(
-                                    source: ImageSource.camera);
-                                if (images != null && images.isNotEmpty) {
-                                  vendorCon.localAddVendor.value.profilePhoto =
-                                      File(images[0].path);
-                                  vendorCon.update();
-                                }
+                              onTap: () {
+                                Util.editProfilePicture(
+                                    AppTexts.editProfilePicture, () async {
+                                  List<XFile>? images = await Util.pickImage(
+                                      source: ImageSource.camera);
+                                  Get.back();
+                                  if (images != null && images.isNotEmpty) {
+                                    vendorCon.localAddVendor.value
+                                        .profilePhoto = File(images[0].path);
+                                    vendorCon.update();
+                                  }
+                                }, () async {
+                                  List<XFile>? images = await Util.pickImage(
+                                      source: ImageSource.gallery);
+                                  Get.back();
+                                  if (images != null && images.isNotEmpty) {
+                                    vendorCon.localAddVendor.value
+                                        .profilePhoto = File(images[0].path);
+                                    vendorCon.update();
+                                  }
+                                },
+                                    removeOnTap: vendorCon.localAddVendor.value
+                                                .profilePhoto !=
+                                            null
+                                        ? () {
+                                            vendorCon.localAddVendor.value
+                                                .profilePhoto = null;
+                                            Get.back();
+                                            vendorCon.update();
+                                          }
+                                        : null);
                               },
                               svg: AppAssets.camera,
                               boxShape: BoxShape.circle,
@@ -138,14 +162,37 @@ class UploadVendorImages extends StatelessWidget {
                       bottom: 56.h,
                       right: 12.w,
                       child: CommonIconButton(
-                        onTap: () async {
-                          List<XFile>? images =
-                              await Util.pickImage(source: ImageSource.camera);
-                          if (images != null && images.isNotEmpty) {
-                            vendorCon.localAddVendor.value.coverPhoto =
-                                File(images[0].path);
-                            vendorCon.update();
-                          }
+                        onTap: () {
+                          Util.editProfilePicture(AppTexts.editProfilePicture,
+                              () async {
+                            List<XFile>? images = await Util.pickImage(
+                                source: ImageSource.camera);
+                            Get.back();
+                            if (images != null && images.isNotEmpty) {
+                              vendorCon.localAddVendor.value.coverPhoto =
+                                  File(images[0].path);
+                              vendorCon.update();
+                            }
+                          }, () async {
+                            List<XFile>? images = await Util.pickImage(
+                                source: ImageSource.gallery);
+                            Get.back();
+                            if (images != null && images.isNotEmpty) {
+                              vendorCon.localAddVendor.value.coverPhoto =
+                                  File(images[0].path);
+                              vendorCon.update();
+                            }
+                          },
+                              removeOnTap:
+                                  vendorCon.localAddVendor.value.coverPhoto !=
+                                          null
+                                      ? () {
+                                          vendorCon.localAddVendor.value
+                                              .coverPhoto = null;
+                                          Get.back();
+                                          vendorCon.update();
+                                        }
+                                      : null);
                         },
                         svg: AppAssets.camera,
                         boxShape: BoxShape.circle,

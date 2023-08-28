@@ -5,6 +5,7 @@ import 'package:select_elect/model/local/add_party/party_detail_model.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
 
 class AddPartyModel {
+  int? currentPartyId;
   PartyDetailModel partyDetails = PartyDetailModel();
   PartyContactInfoModel? partyContactInfo;
   File? manifesto;

@@ -13,7 +13,9 @@ class CommonCacheNetworkLetter extends StatelessWidget {
   final BoxFit? boxFit;
   final String? errorImg, secImage;
   final Color? errorImgColor;
-  final bool? isPending, showPendingWidget;
+  final bool? isPending;
+  final bool? showPadding;
+  final double? errorImageSize;
 
   const CommonCacheNetworkLetter({
     Key? key,
@@ -25,84 +27,83 @@ class CommonCacheNetworkLetter extends StatelessWidget {
     this.errorImgColor,
     this.boxFit,
     this.isPending,
-    this.showPendingWidget = true,
     this.secImage,
+    this.showPadding = true,
+    this.errorImageSize,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return showPendingWidget == true
-        ? Stack(
-            children: [
-              Container(
-                margin: EdgeInsets.all(5.sp),
-                child: ClipOval(
-                  child: CachedNetworkImage(
-                    imageUrl: imgUrl,
-                    height: height,
-                    width: width,
-                    fit: boxFit ?? BoxFit.cover,
-                    // maxHeightDiskCache: int.tryParse(height.toString()),
-                    // maxWidthDiskCache: int.tryParse(width.toString()),
-                    progressIndicatorBuilder:
-                        (context, url, downloadProgress) =>
-                            const CircularProgressIndicator.adaptive(),
-                    errorWidget: (context, url, error) => ClipRRect(
-                      borderRadius: BorderRadius.circular(2),
-                      child: Container(
-                        width: 90.w,
-                        height: 80.w,
-                        decoration: const BoxDecoration(
-                            color: AppColors.secondary100,
-                            shape: BoxShape.circle),
-                        child: Center(
-                            child: Text(
-                          imgUrl.isEmpty ? errorImg.toString() : "",
-                          style: AppTextStyle.bodySmallBold.copyWith(
-                            color: AppColors.secondary500,
-                          ),
-                        )),
-                      ),
+    return Stack(
+      children: [
+        Container(
+          margin: EdgeInsets.all(showPadding == false ? 0 : 5.sp),
+          child: ClipOval(
+            child: CachedNetworkImage(
+              imageUrl: imgUrl,
+              height: height,
+              width: width,
+              fit: boxFit ?? BoxFit.cover,
+              progressIndicatorBuilder: (context, url, downloadProgress) =>
+                  const CircularProgressIndicator.adaptive(),
+              errorWidget: (context, url, error) => ClipRRect(
+                borderRadius: BorderRadius.circular(2),
+                child: Container(
+                  width: 90.w,
+                  height: 90.w,
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                      color: AppColors.secondary100, shape: BoxShape.circle),
+                  child: Text(
+                    errorImg?.toString() ?? "",
+                    textAlign: TextAlign.center,
+                    style: AppTextStyle.bodySmallBold.copyWith(
+                      fontSize: errorImageSize ?? 14.sp,
+                      color: AppColors.secondary500,
                     ),
                   ),
                 ),
               ),
-              // if (isPending == true)
-              //   WidgetSpacer(
-              //     width: 5.w,
-              //   ),
-              if (isPending == true)
-                Positioned(
-                    bottom: 7.h,
-                    right: 3.w,
-                    child: SvgPicture.asset(secImage ?? AppAssets.pendingSvg))
-            ],
-          )
-        : CachedNetworkImage(
-            imageUrl: imgUrl,
-            height: height,
-            width: width,
-            fit: boxFit ?? BoxFit.cover,
-            // maxHeightDiskCache: int.tryParse(height.toString()),
-            // maxWidthDiskCache: int.tryParse(width.toString()),
-            progressIndicatorBuilder: (context, url, downloadProgress) =>
-                const CircularProgressIndicator.adaptive(),
-            errorWidget: (context, url, error) => ClipRRect(
-              borderRadius: BorderRadius.circular(2),
-              child: Container(
-                width: 90.w,
-                height: 80.w,
-                decoration: const BoxDecoration(
-                    color: AppColors.secondary100, shape: BoxShape.circle),
-                child: Center(
-                    child: Text(
-                  imgUrl.isEmpty ? errorImg.toString() : "",
-                  style: AppTextStyle.bodySmallBold.copyWith(
-                    color: AppColors.secondary500,
-                  ),
-                )),
-              ),
             ),
-          );
+          ),
+        ),
+        // if (isPending == true)
+        //   WidgetSpacer(
+        //     width: 5.w,
+        //   ),
+        if (isPending == true)
+          Positioned(
+              bottom: 7.h,
+              right: 3.w,
+              child: SvgPicture.asset(secImage ?? AppAssets.pendingSvg))
+      ],
+    );
+    // : CachedNetworkImage(
+    //     imageUrl: imgUrl,
+    //     height: height,
+    //     width: width,
+    //     fit: boxFit ?? BoxFit.cover,
+    //     // maxHeightDiskCache: int.tryParse(height.toString()),
+    //     // maxWidthDiskCache: int.tryParse(width.toString()),
+    //     progressIndicatorBuilder: (context, url, downloadProgress) =>
+    //         const CircularProgressIndicator.adaptive(),
+    //     errorWidget: (context, url, error) => ClipRRect(
+    //       borderRadius: BorderRadius.circular(2),
+    //       child: Container(
+    //         width: 90.w,
+    //         height: 80.w,
+    //         decoration: const BoxDecoration(
+    //             color: AppColors.secondary100, shape: BoxShape.circle),
+    //         child: Center(
+    //             child: Text(
+    //           errorImg?.toString() ?? "",
+    //           style: AppTextStyle.bodySmallBold.copyWith(
+    //             fontSize: errorImageSize ?? 14.sp,
+    //             color: AppColors.secondary500,
+    //           ),
+    //         )),
+    //       ),
+    //     ),
+    //   );
   }
 }

@@ -767,7 +767,6 @@ class Util {
                                           "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGh1bWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
                                       height: 40.w,
                                       width: 40.w,
-                                      showPendingWidget: true,
                                       isPending: index == 1 ? true : false,
                                       secImage: index == 1
                                           ? AppAssets.commentSvg
@@ -1731,7 +1730,6 @@ class Util {
                                           "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGh1bWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
                                       height: 40.w,
                                       width: 40.w,
-                                      showPendingWidget: true,
                                       isPending: index == 1 ? true : false,
                                       secImage: index == 1
                                           ? AppAssets.commentSvg
@@ -1791,7 +1789,9 @@ class Util {
         barrierDismissible: true);
   }
 
-  static void editProfilePicture() {
+  static void editProfilePicture(
+      String title, Function() cameraOnTap, Function() galleryOnTap,
+      {Function()? removeOnTap}) {
     Get.bottomSheet(
       ignoreSafeArea: false,
       isDismissible: true,
@@ -1814,7 +1814,7 @@ class Util {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                AppTexts.editProfilePicture,
+                title,
                 style: AppTextStyle.headingH6,
               ),
               WidgetSpacer(
@@ -1826,17 +1826,20 @@ class Util {
                   EditProfilePic(
                     iconUrl: AppAssets.cross,
                     heading: AppTexts.remove,
-                    onTap: () {},
+                    onTap: removeOnTap ??
+                        () {
+                          Get.back();
+                        },
                   ),
                   EditProfilePic(
                     iconUrl: AppAssets.camera,
                     heading: AppTexts.camera,
-                    onTap: () {},
+                    onTap: cameraOnTap,
                   ),
                   EditProfilePic(
                     iconUrl: AppAssets.gallerySvg,
                     heading: AppTexts.gallery,
-                    onTap: () {},
+                    onTap: galleryOnTap,
                   ),
                 ],
               ),
