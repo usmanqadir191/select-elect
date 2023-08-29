@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_switch.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
@@ -26,7 +27,8 @@ class VendorDetails extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                title: vendorController.vendorOrBusinessDetail?.name,
+                centerTitle: false)
             : null,
         body: Form(
           key: vendorController.vendorDetailsFormKey,
@@ -52,6 +54,9 @@ class VendorDetails extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.vendorName,
                     isRequired: true,
+                    initialText: vendorController
+                        .localAddVendor.value.vendorDetailModel?.vendorName,
+                    enabled: showAppBar == true ? false : true,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -112,6 +117,8 @@ class VendorDetails extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.address,
                     isRequired: true,
+                    initialText: vendorController
+                        .localAddVendor.value.vendorDetailModel?.address,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     suffixSvg: AppAssets.marker,
@@ -135,6 +142,8 @@ class VendorDetails extends StatelessWidget {
                     isRequired: false,
                     minLines: 4,
                     maxLines: 4,
+                    initialText: vendorController
+                        .localAddVendor.value.vendorDetailModel?.about,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -150,6 +159,44 @@ class VendorDetails extends StatelessWidget {
                           value, VendorDetailEnums.about);
                     },
                     filled: false),
+                if (showAppBar == true)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: MainButton(
+                            onTap: () {
+                              if (vendorController
+                                  .validateVendorDetailsForm()) {
+                                if (showAppBar ?? false) {
+                                  if (vendorController
+                                      .vendorDetailsFormKey.currentState!
+                                      .validate()) {
+                                    vendorController
+                                        .vendorDetailsFormKey.currentState!
+                                        .save();
+                                    vendorController.localAddVendor.value
+                                            .selectedVendorId =
+                                        vendorController.currentVendorId?.value;
+                                    vendorController
+                                        .updateVendorPersonalInfoRequest(
+                                            vendorController
+                                                .localAddVendor.value);
+                                  }
+                                }
+                              }
+                            },
+                            isActive: true,
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 20.w, vertical: 8.5.h),
+                            title: AppTexts.update),
+                      ),
+                    ],
+                  ),
                 WidgetSpacer(
                   height: 16.h,
                 ),

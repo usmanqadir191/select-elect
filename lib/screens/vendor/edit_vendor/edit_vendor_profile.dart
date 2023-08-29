@@ -130,6 +130,8 @@ class EditVendorProfile extends StatelessWidget {
                 heading: AppTexts.vendorDetail,
                 items: AppTexts.nameAboutMission,
                 onTap: () {
+                  vendorController
+                      .dataAssignmentsToEditVendorOrBusinessDetails();
                   Get.toNamed(routeVendorDetailForm, arguments: true);
                 },
               ),
@@ -137,6 +139,8 @@ class EditVendorProfile extends StatelessWidget {
                 heading: AppTexts.contactInfo,
                 items: AppTexts.emailPhoneLink,
                 onTap: () {
+                  vendorController
+                      .dataAssignmentsToEditVendorOrBusinessContactInfo();
                   Get.toNamed(routeVendorContactInfo, arguments: true);
                 },
               ),

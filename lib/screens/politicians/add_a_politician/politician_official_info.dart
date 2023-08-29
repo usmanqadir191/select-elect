@@ -116,7 +116,10 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      politiciansController.openCalender(context);
+                      if (showAppBar == true) {
+                      } else {
+                        politiciansController.openCalender(context);
+                      }
                     },
                     child: CommonTextFieldNewWithLabel(
                       controller: politiciansController.dobController,
@@ -407,11 +410,25 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       child: MainButton(
                           onTap: () {
                             if (politiciansController
-                                .validatePoliticianNamesForm()) {
+                                .validatePoliticianOfficialInfoForm()) {
                               if (politiciansController.localPoliticianModel
                                       .value.officialInfo?.isUpdate ??
                                   false) {
-                                ///TODO of update politician names detail
+                                if (politiciansController
+                                    .politicianOfficialKey.currentState!
+                                    .validate()) {
+                                  politiciansController
+                                      .politicianOfficialKey.currentState!
+                                      .save();
+                                  politiciansController
+                                          .localPoliticianModel.value.id =
+                                      politiciansController
+                                          .currentPoliticianId.value;
+                                  politiciansController
+                                      .updatePoliticianOfficialInfoRequest(
+                                          politiciansController
+                                              .localPoliticianModel.value);
+                                }
                               }
                             }
                           },

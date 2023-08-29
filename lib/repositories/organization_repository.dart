@@ -76,4 +76,61 @@ class OrganizationRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///update organization's details api function
+  ///
+  Future<GeneralResponseModel?> updateOrganizationDetailsRequest(
+      AddPartyModel addOrganizationModel) async {
+    dynamic resultData = await super.put(
+        "updateOrganizationDetail",
+        Uri.parse(
+            "${super.getApiUrls()[updateOrganizationDetails]!}${addOrganizationModel.currentPartyId}"),
+        super.getAuthHeader(),
+        <String, dynamic>{
+          "name": addOrganizationModel.partyDetails.partyName,
+          "level_id": addOrganizationModel.partyDetails.partyLevel?.id,
+          "organization_type_id":
+              addOrganizationModel.partyDetails.organizationType?.id.toString(),
+          "partisanship":
+              addOrganizationModel.partyDetails.partisanship == "Partisan"
+                  ? "1"
+                  : "0",
+          "party_affiliation_id":
+              addOrganizationModel.partyDetails.partyAffiliation?.id.toString(),
+          "organization_ideology_id": addOrganizationModel
+              .partyDetails.organizationIdeology?.id
+              .toString(),
+          "address": addOrganizationModel.partyDetails.address,
+          "about": addOrganizationModel.partyDetails.about,
+          "mission_statement":
+              addOrganizationModel.partyDetails.missionStatement,
+          "page_type": "Organization"
+        });
+    log(resultData.toString());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+
+  ///update organization's contact info api function
+  ///
+  Future<GeneralResponseModel?> updateOrganizationContactInfoRequest(
+      AddPartyModel addOrganizationModel) async {
+    dynamic resultData = await super.put(
+        "updateOrganizationContactInfo",
+        Uri.parse(
+            "${super.getApiUrls()[updateOrganizationDetails]!}${addOrganizationModel.currentPartyId}"),
+        super.getAuthHeader(),
+        <String, dynamic>{
+          "email": addOrganizationModel.partyContactInfo?.emails ?? [],
+          "phone_number": addOrganizationModel.partyContactInfo?.phone ?? [],
+          "website_link":
+              addOrganizationModel.partyContactInfo?.officialWebsite,
+          "facebook_link": addOrganizationModel.partyContactInfo?.fbLink,
+          // "twitter_link": addOrganizationModel.partyContactInfo?.twitterLink,
+          "linked_in_link": addOrganizationModel.partyContactInfo?.linkedinLink,
+          "youtube_link": addOrganizationModel.partyContactInfo?.ytLink,
+          "page_type": "Organization"
+        });
+    log(resultData.toString());
+    return GeneralResponseModel.fromJson(resultData);
+  }
 }

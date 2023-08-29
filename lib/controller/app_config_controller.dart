@@ -25,6 +25,7 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalPartyLevelModel> levels = [];
   List<GlobalPartyLevelModel> partyAffiliations = [];
   List<GlobalPartyLevelModel> electionTypes = [];
+  List<GlobalPartyLevelModel> positions = [];
 
   ///load countries data from assets
   loadCountriesJsonFile(BuildContext context) async {
@@ -233,6 +234,9 @@ class AppConfigController extends GetxController implements GetxService {
                 .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
         electionTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
             .data['election_types']
+            .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+        positions = List<GlobalPartyLevelModel>.from(generalResponseModel
+            .data['positions']
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
         states = List<GlobalStateModel>.from(generalResponseModel.data['states']
             .map((e) => GlobalStateModel.fromJson(e))).toList();

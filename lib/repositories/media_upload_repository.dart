@@ -8,7 +8,7 @@ class MediaUploadRepository extends ApiHelper {
   Future<GeneralResponseModel?>? uploadProfileOrBannerImagesRepo(
       String userId, File? profileImage, File? bannerImage, String type) async {
     try {
-      dynamic resultData = await super.imageUpload(
+      dynamic resultData = await super.profileBannerImageUpload(
           super.getApiUrls()[uploadProfileOrBannerImage]!,
           super.getAuthHeader(),
           profileImage,

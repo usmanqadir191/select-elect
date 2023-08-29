@@ -11,6 +11,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/text_field/phone_field_widgets.dart';
@@ -56,6 +57,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.officialSite,
                     isRequired: false,
+                    capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -78,6 +80,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.facebookLink,
                     isRequired: false,
                     prefixSvg: AppAssets.fbIconWithoutCircle,
+                    capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -100,6 +103,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.twitterLink,
                     isRequired: false,
                     prefixSvg: AppAssets.twitterIcon,
+                    capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -122,6 +126,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.linkedInLink,
                     isRequired: false,
                     prefixSvg: AppAssets.linkedIcon,
+                    capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -144,6 +149,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.youTubeLink,
                     isRequired: false,
                     prefixSvg: AppAssets.youtubeSvG,
+                    capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -165,6 +171,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.email,
                     isRequired: false,
+                    capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -202,7 +209,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                           horizontal: 16.w, vertical: 16.h)),
                   validator: (value) {
                     if (value != null) {
-                      return null; //phoneValidator(value.number, null);
+                      return phoneValidator(value.number, null);
                     } else {
                       return null;
                     }
@@ -214,12 +221,51 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     }
                   },
                   onSaved: (value) {
-                    if (value?.number != null) {
+                    if (value?.number != null &&
+                        value?.number.isNotEmpty == true) {
                       vendorController.addUpVendorContactInfoToLocal(
                           value?.completeNumber, VendorContactInfoEnums.phone);
                     }
                   },
                 ),
+                if (showAppBar == true)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: MainButton(
+                            onTap: () {
+                              if (vendorController
+                                  .validateVendorContactInfoForm()) {
+                                if (showAppBar ?? false) {
+                                  if (vendorController
+                                      .vendorContactInfoFormKey.currentState!
+                                      .validate()) {
+                                    vendorController
+                                        .vendorContactInfoFormKey.currentState!
+                                        .save();
+                                    vendorController.localAddVendor.value
+                                            .selectedVendorId =
+                                        vendorController.currentVendorId?.value;
+                                    vendorController
+                                        .updateVendorContactInfoRequest(
+                                            vendorController
+                                                .localAddVendor.value);
+                                  }
+                                }
+                              }
+                            },
+                            isActive: true,
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 20.w, vertical: 8.5.h),
+                            title: AppTexts.update),
+                      ),
+                    ],
+                  ),
                 WidgetSpacer(
                   height: Platform.isIOS ? 32 : 16.h,
                 ),

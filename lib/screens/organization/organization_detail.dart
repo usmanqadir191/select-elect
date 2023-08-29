@@ -12,6 +12,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -21,7 +22,7 @@ import 'package:select_elect/utils/extra_function.dart';
 class OrganizationDetailPage extends StatelessWidget {
   final bool? showAppBar;
 
-  const OrganizationDetailPage({super.key, this.showAppBar});
+  const OrganizationDetailPage({super.key, this.showAppBar = false});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,8 @@ class OrganizationDetailPage extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                title: partyController.partyDetail?.name,
+                centerTitle: false)
             : null,
         body: Form(
           key: partyController.partyDetailsFormKey,
@@ -60,6 +62,7 @@ class OrganizationDetailPage extends StatelessWidget {
                         .localAddParty.value.partyDetails.partyName,
                     outerLabelText: AppTexts.organizationName,
                     isRequired: true,
+                    enabled: showAppBar! ? false : true,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -281,6 +284,8 @@ class OrganizationDetailPage extends StatelessWidget {
                     isRequired: false,
                     minLines: 5,
                     maxLines: 5,
+                    initialText:
+                        partyController.localAddParty.value.partyDetails.about,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -303,6 +308,8 @@ class OrganizationDetailPage extends StatelessWidget {
                     isRequired: false,
                     minLines: 5,
                     maxLines: 5,
+                    initialText: partyController
+                        .localAddParty.value.partyDetails.missionStatement,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -310,7 +317,6 @@ class OrganizationDetailPage extends StatelessWidget {
                           value, PartyDetailEnums.missionStatement);
                     },
                     validator: (value) {
-                      ///TODO of politician prefix validator
                       return null;
                     },
                     onChanged: (value) {
@@ -318,6 +324,43 @@ class OrganizationDetailPage extends StatelessWidget {
                           value, PartyDetailEnums.missionStatement);
                     },
                     filled: false),
+                if (showAppBar == true)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: MainButton(
+                            onTap: () {
+                              if (partyController.validatePartyDetailsForm()) {
+                                if (showAppBar ?? false) {
+                                  if (partyController
+                                      .partyDetailsFormKey.currentState!
+                                      .validate()) {
+                                    partyController
+                                        .partyDetailsFormKey.currentState!
+                                        .save();
+                                    partyController.localAddParty.value
+                                            .currentPartyId =
+                                        partyController.selectedPartyId.value;
+                                    partyController
+                                        .updateOrganizationDetailsRequest(
+                                            partyController
+                                                .localAddParty.value);
+                                  }
+                                }
+                              }
+                            },
+                            isActive: true,
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 20.w, vertical: 8.5.h),
+                            title: AppTexts.update),
+                      ),
+                    ],
+                  ),
                 WidgetSpacer(
                   height: Platform.isIOS ? 42 : 16.h,
                 ),

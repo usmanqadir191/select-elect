@@ -209,4 +209,58 @@ class PoliticianRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///update politician names api function
+  ///
+  Future<GeneralResponseModel?> updatePoliticianNamesRepo(
+      AddPoliticianMD addPoliticianMD) async {
+    try {
+      dynamic resultData = await super.put(
+          "updatePoliticianNames",
+          Uri.parse(
+              "${super.getApiUrls()[updatePoliticianDetail]!}${addPoliticianMD.id}"),
+          super.getAuthHeader(),
+          <String, dynamic>{
+            "middle_name": addPoliticianMD.politicianNames!.middleName,
+            "suffix": addPoliticianMD.politicianNames!.suffix,
+            "prefix": addPoliticianMD.politicianNames!.prefix,
+          });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("update personal info likes names politician exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///update politician names api function
+  ///
+  Future<GeneralResponseModel?> updatePoliticianOfficialInfoRepo(
+      AddPoliticianMD addPoliticianMD) async {
+    try {
+      dynamic resultData = await super.put(
+          "updatePoliticianOfficialInfo",
+          Uri.parse(
+              "${super.getApiUrls()[updatePoliticianDetail]!}${addPoliticianMD.id}"),
+          super.getAuthHeader(),
+          <String, dynamic>{
+            "about": addPoliticianMD.officialInfo!.about,
+            "email": addPoliticianMD.officialInfo!.email,
+            "gender": addPoliticianMD.officialInfo!.gender,
+            "phone_number": addPoliticianMD.officialInfo!.phoneNumber,
+            "address": addPoliticianMD.officialInfo!.streetAddress,
+            "website_link": addPoliticianMD.officialInfo!.officialWebsite,
+            "facebook_link": addPoliticianMD.officialInfo!.facebookLink,
+            // "twitter_link": addPoliticianMD.officialInfo!.twitterLink,
+            "linked_in_link": addPoliticianMD.officialInfo!.linkedinLink,
+            "youtube_link": addPoliticianMD.officialInfo!.youtubeLink,
+            "page_type": "Politician",
+          });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("update official politician exception => ${e.toString()}");
+      return null;
+    }
+  }
 }

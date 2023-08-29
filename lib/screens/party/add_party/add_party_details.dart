@@ -31,7 +31,8 @@ class AddPartyDetailScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                title: partyController.partyDetail?.name,
+                centerTitle: false)
             : null,
         body: Form(
           key: partyController.partyDetailsFormKey,
@@ -305,84 +306,6 @@ class AddPartyDetailScreen extends StatelessWidget {
                 WidgetSpacer(
                   height: 16.h,
                 ),
-                // CommonTextFieldNewWithLabel(
-                //     outerLabelText: AppTexts.partyPosition,
-                //     isRequired: false,
-                //     minLines: 4,
-                //     maxLines: 4,
-                //     initialText: partyController
-                //         .localAddParty.value.partyDetails?.partyPosition,
-                //     contentPadding:
-                //         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                //     onSaved: (value) {
-                //       partyController.addUpPartyDetailsToLocal(
-                //           value, PartyDetailEnums.partyPosition);
-                //     },
-                //     validator: (value) {
-                //       ///TODO of politician prefix validator
-                //       return null;
-                //     },
-                //     onChanged: (value) {
-                //       partyController.addUpPartyDetailsToLocal(
-                //           value, PartyDetailEnums.partyPosition);
-                //     },
-                //     filled: false),
-                // WidgetSpacer(
-                //   height: 16.h,
-                // ),
-                // const PartyIdeologyComponent(
-                //   selected: "Right",
-                // ),
-                // CommonTextFieldNewWithLabel(
-                //     outerLabelText: AppTexts.ideology,
-                //     isRequired: false,
-                //     minLines: 5,
-                //     maxLines: 5,
-                //     initialText: partyController
-                //         .localAddParty.value.partyDetails?.ideology,
-                //     contentPadding:
-                //         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                //     onSaved: (value) {
-                //       partyController.addUpPartyDetailsToLocal(
-                //           value, PartyDetailEnums.ideology);
-                //     },
-                //     validator: (value) {
-                //       ///TODO of politician prefix validator
-                //       return null;
-                //     },
-                //     onChanged: (value) {
-                //       partyController.addUpPartyDetailsToLocal(
-                //           value, PartyDetailEnums.ideology);
-                //     },
-                //     filled: false),
-                // WidgetSpacer(
-                //   height: 16.h,
-                // ),
-                // CommonTextFieldNewWithLabel(
-                //     outerLabelText: AppTexts.spectrum,
-                //     isRequired: false,
-                //     minLines: 5,
-                //     maxLines: 5,
-                //     initialText: partyController
-                //         .localAddParty.value.partyDetails?.spectrum,
-                //     contentPadding:
-                //         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                //     onSaved: (value) {
-                //       partyController.addUpPartyDetailsToLocal(
-                //           value, PartyDetailEnums.spectrum);
-                //     },
-                //     validator: (value) {
-                //       ///TODO of politician prefix validator
-                //       return null;
-                //     },
-                //     onChanged: (value) {
-                //       partyController.addUpPartyDetailsToLocal(
-                //           value, PartyDetailEnums.spectrum);
-                //     },
-                //     filled: false),
-                // WidgetSpacer(
-                //   height: 16.h,
-                // ),
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.missionStatement,
                     isRequired: false,

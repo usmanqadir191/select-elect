@@ -407,6 +407,7 @@ class PartyController extends GetxController
   dataAssignmentToEditUpdatePartyDetail() {
     localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
     localAddParty.value.partyDetails.partyName = partyDetail?.name;
+    localAddParty.value.partyDetails.address = partyDetail?.page?.address;
     localAddParty.value.partyDetails.partyLevel =
         Get.find<AppConfigController>()
             .getLevelObjectFromId(partyDetail!.level!.id!);
@@ -521,11 +522,12 @@ class PartyController extends GetxController
         Util.dismiss();
         Get.find<AppConfigController>()
             .getConfigDataRequest(getFromServer: true);
-        getMyPartiesListingRequest();
+        myParties ??= [];
+        myParties!
+            .insert(0, GlobalVendorModel.fromJson(generalResponseModel.data));
         updateStep(currentStep.value + 1);
         update();
       } else if (generalResponseModel?.status?.success == false &&
-          (generalResponseModel?.error?.isEmpty ?? true) &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -581,6 +583,7 @@ class PartyController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         partyDetail =
             GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
+        selectedPartyId.value = partyDetail!.id!;
         checkForDetailList(partyDetail);
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -618,7 +621,6 @@ class PartyController extends GetxController
         updateStep(currentStep.value + 1);
         update();
       } else if (generalResponseModel?.status?.success == false &&
-          (generalResponseModel?.error?.isEmpty ?? true) &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -658,11 +660,12 @@ class PartyController extends GetxController
         localAddParty.value.is18YearsOld = false;
         localAddParty.value.isAmericanCitizen = false;
         Util.dismiss();
-        getMyOrganizationsListingRequest();
+        myOrganizations ??= [];
+        myOrganizations!
+            .insert(0, GlobalVendorModel.fromJson(generalResponseModel.data));
         updateStep(currentStep.value + 1);
         update();
       } else if (generalResponseModel?.status?.success == false &&
-          (generalResponseModel?.error?.isEmpty ?? true) &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -691,7 +694,6 @@ class PartyController extends GetxController
       }
       update();
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {
       Util.showToast(generalResponseModel!.status!.message!);
     } else {
@@ -708,6 +710,7 @@ class PartyController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         partyDetail =
             GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
+        selectedPartyId.value = partyDetail!.id!;
         checkForDetailList(partyDetail);
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -743,6 +746,68 @@ class PartyController extends GetxController
     if (partyDetailModel?.missionStatement != null) {
       detailList
           .add([AppTexts.missionStatement, partyDetail!.missionStatement]);
+    }
+  }
+
+  ///update organization detail request
+  ///
+  Future<GeneralResponseModel?> updateOrganizationDetailsRequest(
+      AddPartyModel addPartyModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await OrganizationRepository()
+              .updateOrganizationDetailsRequest(addPartyModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        localAddParty.value.partyDetails = PartyDetailModel();
+        getOrganizationDetailRequest(selectedPartyId.value);
+        Util.dismiss();
+        update();
+        Get.back();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///update organization contacts info request
+  ///
+  Future<GeneralResponseModel?> updateOrganizationContactsInfoRequest(
+      AddPartyModel addPartyModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await OrganizationRepository()
+              .updateOrganizationContactInfoRequest(addPartyModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        localAddParty.value.partyContactInfo = PartyContactInfoModel();
+        getOrganizationDetailRequest(selectedPartyId.value);
+        Util.dismiss();
+        update();
+        Get.back();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      Util.dismiss();
+      return null;
     }
   }
 }

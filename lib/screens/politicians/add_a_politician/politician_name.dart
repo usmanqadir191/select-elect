@@ -87,6 +87,7 @@ class PoliticianName extends StatelessWidget {
                   CommonTextFieldNewWithLabel(
                       outerLabelText: AppTexts.firstName,
                       isRequired: true,
+                      enabled: showAppBar == true ? false : true,
                       capitalization: TextCapitalization.words,
                       initialText: politicianController.localPoliticianModel
                           .value.politicianNames?.firstName,
@@ -139,6 +140,7 @@ class PoliticianName extends StatelessWidget {
                   CommonTextFieldNewWithLabel(
                       outerLabelText: AppTexts.lastName,
                       isRequired: true,
+                      enabled: showAppBar == true ? false : true,
                       capitalization: TextCapitalization.none,
                       inputType: TextInputType.name,
                       initialText: politicianController
@@ -199,7 +201,21 @@ class PoliticianName extends StatelessWidget {
                               if (politicianController.localPoliticianModel
                                       .value.politicianNames?.isUpdate ??
                                   false) {
-                                ///TODO of update politician names detail
+                                if (politicianController
+                                    .politicianNamesKey.currentState!
+                                    .validate()) {
+                                  politicianController
+                                      .politicianNamesKey.currentState!
+                                      .save();
+                                  politicianController
+                                          .localPoliticianModel.value.id =
+                                      politicianController
+                                          .currentPoliticianId.value;
+                                  politicianController
+                                      .updatePoliticianNamesRequest(
+                                          politicianController
+                                              .localPoliticianModel.value);
+                                }
                               }
                             }
                           },

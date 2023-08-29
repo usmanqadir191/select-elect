@@ -662,12 +662,13 @@ class PoliticianController extends GetxController
       dobController.clear();
       localPoliticianModel.value.is18YearsOld = false;
       localPoliticianModel.value.isAmericanCitizen = false;
-      getPoliticiansListingRequest();
+      globalPoliticians ??= [];
+      globalPoliticians!
+          .insert(0, GlobalPoliticianModel.fromJson(generalResponseModel.data));
       Util.dismiss();
       updateStep(currentStep.value + 1);
       update();
     } else if (generalResponseModel?.status?.success == false &&
-        (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {
       Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
@@ -709,7 +710,6 @@ class PoliticianController extends GetxController
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
-          (generalResponseModel?.error?.isEmpty ?? true) &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);
       } else {
@@ -916,7 +916,6 @@ class PoliticianController extends GetxController
         updateStep(currentStep.value + 1);
         update();
       } else if (generalResponseModel?.status?.success == false &&
-          (generalResponseModel?.error?.isEmpty ?? true) &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -930,5 +929,57 @@ class PoliticianController extends GetxController
       Util.dismiss();
       return null;
     }
+  }
+
+  ///update politician personal info like middle name,
+  ///prefix, or suffix api function
+  ///
+  Future<GeneralResponseModel?> updatePoliticianNamesRequest(
+      AddPoliticianMD addPoliticianMD) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel =
+        await politicianRepository.updatePoliticianNamesRepo(addPoliticianMD);
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+      localPoliticianModel.value.politicianNames = PoliticianNameMD();
+      getPoliticianDetailRequest(currentPoliticianId.value);
+      Util.dismiss();
+      update();
+      Get.back();
+    } else if (generalResponseModel?.status?.success == false &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
+  }
+
+  ///update politician official info like website name,
+  ///about, or social links etc api
+  ///
+  Future<GeneralResponseModel?> updatePoliticianOfficialInfoRequest(
+      AddPoliticianMD addPoliticianMD) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel = await politicianRepository
+        .updatePoliticianOfficialInfoRepo(addPoliticianMD);
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+      localPoliticianModel.value.officialInfo = OfficialInfoModel();
+      getPoliticianDetailRequest(currentPoliticianId.value);
+      Util.dismiss();
+      update();
+      Get.back();
+    } else if (generalResponseModel?.status?.success == false &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
   }
 }

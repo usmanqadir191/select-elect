@@ -217,7 +217,47 @@ class VendorController extends GetxController
 
 */
 
-  dataAssignmentsToEditVendorOrBusinessDetails() {}
+  ///previous data assignment to to update the vendor or business details
+  dataAssignmentsToEditVendorOrBusinessDetails() {
+    try {
+      localAddVendor.value.vendorDetailModel = VendorDetailModel();
+      localAddVendor.value.vendorDetailModel?.isUnionShop =
+          vendorOrBusinessDetail?.isUnionShop ?? 0;
+      localAddVendor.value.vendorDetailModel?.vendorName =
+          vendorOrBusinessDetail?.name;
+      localAddVendor.value.vendorDetailModel?.address =
+          vendorOrBusinessDetail?.page?.address;
+      localAddVendor.value.vendorDetailModel?.about =
+          vendorOrBusinessDetail?.page?.about;
+    } catch (e) {
+      log("exception in vendor details data assignment => ${e.toString()}");
+    }
+    update();
+  }
+
+  ///data assignment to update the vendor contact info
+  dataAssignmentsToEditVendorOrBusinessContactInfo() {
+    try {
+      localAddVendor.value.vendorContactInfo = PartyContactInfoModel();
+      localAddVendor.value.vendorContactInfo?.officialWebsite =
+          vendorOrBusinessDetail?.page?.websiteLink;
+      localAddVendor.value.vendorContactInfo?.fbLink =
+          vendorOrBusinessDetail?.page?.facebookLink;
+      localAddVendor.value.vendorContactInfo?.twitterLink =
+          vendorOrBusinessDetail?.page?.twitterLink;
+      localAddVendor.value.vendorContactInfo?.linkedinLink =
+          vendorOrBusinessDetail?.page?.linkedInLink;
+      localAddVendor.value.vendorContactInfo?.ytLink =
+          vendorOrBusinessDetail?.page?.youtubeLink;
+      localAddVendor.value.vendorContactInfo?.emails =
+          vendorOrBusinessDetail?.page?.email;
+      localAddVendor.value.vendorContactInfo?.phone =
+          vendorOrBusinessDetail?.page?.phoneNumber;
+    } catch (e) {
+      log("exception in vendor contact info data assignment => ${e.toString()}");
+    }
+    update();
+  }
 
   /*
 
@@ -227,7 +267,7 @@ class VendorController extends GetxController
 
 */
 
-  ///create party request
+  ///create vendor or business request
   ///
   Future<GeneralResponseModel?> createVendorRequest(
       AddVendorModel addVendorModel) async {
@@ -245,7 +285,9 @@ class VendorController extends GetxController
         currentVendorId?.value = generalResponseModel.data['id'];
         Util.dismiss();
         updateStep(currentStep.value + 1);
-        getVendorsListingRequest();
+        myVendors ??= [];
+        myVendors!
+            .insert(0, GlobalVendorModel.fromJson(generalResponseModel.data));
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -309,6 +351,7 @@ class VendorController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         vendorOrBusinessDetail =
             GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
+        currentVendorId?.value = vendorOrBusinessDetail!.id!;
         //checkForDetailList(partyDetail);
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -346,7 +389,6 @@ class VendorController extends GetxController
         updateStep(currentStep.value + 1);
         update();
       } else if (generalResponseModel?.status?.success == false &&
-          (generalResponseModel?.error?.isEmpty ?? true) &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -357,6 +399,68 @@ class VendorController extends GetxController
       return null;
     } catch (e) {
       log(e.toString());
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///update vendor personal info request
+  ///
+  Future<GeneralResponseModel?> updateVendorPersonalInfoRequest(
+      AddVendorModel addVendorModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await VendorRepository().updateVendorPersonalInfoRepo(addVendorModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        localAddVendor.value.vendorDetailModel = VendorDetailModel();
+        getVendorOrBusinessDetailRequest(currentVendorId!.value);
+        update();
+        Util.dismiss();
+        Get.back();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+        return null;
+      }
+      return null;
+    } catch (e) {
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///Update vendor or business contact info request
+  ///
+  Future<GeneralResponseModel?> updateVendorContactInfoRequest(
+      AddVendorModel addVendorModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await VendorRepository()
+          .updateVendorBusinessContactInfoRepo(addVendorModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        localAddVendor.value.vendorContactInfo = PartyContactInfoModel();
+        getVendorOrBusinessDetailRequest(currentVendorId!.value);
+        Util.dismiss();
+        update();
+        Get.back();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+        return null;
+      }
+      return null;
+    } catch (e) {
       Util.dismiss();
       return null;
     }

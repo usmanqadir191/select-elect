@@ -36,6 +36,7 @@ class ApiHelper {
   String createPolitician = "politicians";
   String getPoliticiansListing = "politicians/";
   String getPoliticianDetail = "politicians/";
+  String updatePoliticianDetail = "politicians/";
   String addProfessionalExperience = "professional-details";
   String updateProfessionalExperience = "professional-details";
   String addEducation = "education-details";
@@ -65,6 +66,7 @@ class ApiHelper {
   String createVendor = "vendors";
   String myVendorsListing = "vendors/";
   String getVendorOrBusinessDetail = "vendors/";
+  String updateVendorOrBusinessDetail = "vendors/";
 
   ///organization related end points
   ///
@@ -72,6 +74,7 @@ class ApiHelper {
   String getOrganizations = "organizations";
   String getOrganizationDetail = "organizations/";
   String uploadProfileOrBannerImage = "upload-image";
+  String updateOrganizationDetails = "organizations/";
 
   ///function to get request URI
   ///
@@ -93,6 +96,7 @@ class ApiHelper {
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
       getPoliticiansListing: Uri.parse("$testingUrl/$getPoliticiansListing"),
       getPoliticianDetail: Uri.parse("$testingUrl/$getPoliticianDetail"),
+      updatePoliticianDetail: Uri.parse("$testingUrl/$updatePoliticianDetail"),
       addProfessionalExperience:
           Uri.parse("$testingUrl/$addProfessionalExperience"),
       updateProfessionalExperience:
@@ -225,8 +229,8 @@ class ApiHelper {
     if (internetAvailable) {
       try {
         log(body.toString());
-        http.Response response =
-            await http.put(uri, headers: header ?? defaultHeader, body: body);
+        http.Response response = await http.put(uri,
+            headers: header ?? defaultHeader, body: jsonEncode(body));
         log("API => Put => Link => ${uri.toString()}");
         bool responseGood = await responseIsGoodCheck(apiName, response);
         if (responseGood) {
@@ -235,6 +239,7 @@ class ApiHelper {
           return null;
         }
       } catch (e) {
+        log("exception in putt => ${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
           Util.showErrorSnackBar(AppTexts.internetNotAvailable);
           return null;
@@ -284,15 +289,13 @@ class ApiHelper {
     }
   }
 
-  Future<dynamic> imageUpload(
+  Future<dynamic> profileBannerImageUpload(
       Uri uri,
       Map<String, String>? header,
       File? profileImage,
       File? bannerImage,
       Map<String, String>? fieldsData) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
-    print(profileImage);
-    print(bannerImage);
     if (internetAvailable) {
       try {
         http.MultipartRequest request = http.MultipartRequest("POST", uri);
@@ -306,7 +309,6 @@ class ApiHelper {
               temp,
             ),
           );
-          print(multipartFile);
           request.files.add(multipartFile);
         }
         if (bannerImage != null) {
@@ -319,27 +321,22 @@ class ApiHelper {
               temp,
             ),
           );
-          print(multipartFile);
           request.files.add(multipartFile);
         }
         if (fieldsData != null) {
           request.fields.addAll(fieldsData);
         }
-        print(request.fields);
-        print(request.files.first.field);
-        print(request.files.first.filename);
-        print(request.files.last.field);
-        print(request.files.last.filename);
         request.headers.addAll(header!);
         http.StreamedResponse streamedResponse = await request.send();
         var response = await http.Response.fromStream(streamedResponse);
         if (kDebugMode) {
           print(response.body);
+          print(response.statusCode);
         }
         return jsonDecode(response.body);
       } catch (e) {
         Util.dismiss();
-        print(e);
+        log("Exception in upload profile and banner images${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
           Util.showErrorSnackBar("internet_not_available".tr);
           return null;
