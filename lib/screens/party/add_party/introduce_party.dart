@@ -147,6 +147,10 @@ class IntroduceParty extends StatelessWidget {
                     if (partyController.localAddParty.value.is18YearsOld!) {
                       if (partyController
                           .localAddParty.value.isAmericanCitizen!) {
+                        partyController.localAddParty.value.profilePhoto = null;
+                        partyController.localAddParty.value.coverPhoto = null;
+                        partyController.localAddParty.value.currentPartyId =
+                            null;
                         if (isParty == true) {
                           partyController
                               .prefillPartyDetailFormDropdownFields();

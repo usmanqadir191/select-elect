@@ -1,7 +1,9 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -9,6 +11,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_party_detail_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
+import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
 import 'package:select_elect/model/local/add_vendor/vendor_detail_model.dart';
@@ -209,6 +212,132 @@ class VendorController extends GetxController
     }
   }
 
+  ///change cover picture on tap
+  ///
+  pickCoverPicture() {
+    localAddVendor.value = AddVendorModel();
+    localAddVendor.value.selectedVendorId = currentVendorId!.value;
+    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localAddVendor.value.coverPhoto = File(value[0].path);
+          uploadProfileAndBannerImagesRequest(localAddVendor.value,
+              fromProfile: true);
+        }
+        Get.back();
+      });
+    }, () async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localAddVendor.value.coverPhoto = File(value[0].path);
+          uploadProfileAndBannerImagesRequest(localAddVendor.value,
+              fromProfile: true);
+        }
+        Get.back();
+        return null;
+      });
+    });
+  }
+
+  ///change profile picture on tap
+  ///
+  pickProfilePicture() {
+    localAddVendor.value = AddVendorModel();
+    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localAddVendor.value.profilePhoto = File(value[0].path);
+          localAddVendor.value.selectedVendorId = currentVendorId!.value;
+          uploadProfileAndBannerImagesRequest(localAddVendor.value,
+              fromProfile: true);
+        }
+        Get.back();
+      });
+    }, () async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localAddVendor.value.profilePhoto = File(value[0].path);
+          localAddVendor.value.selectedVendorId = currentVendorId!.value;
+          uploadProfileAndBannerImagesRequest(localAddVendor.value,
+              fromProfile: true);
+        }
+        Get.back();
+        return null;
+      });
+    });
+  }
+
+  ///update profile image of a vendor/business
+  ///
+  addUpProfileImageVendor(int userId, String profileImageUrl) {
+    try {
+      int? index = myVendors?.indexWhere((element) => element.id == userId);
+      if (index != null) {
+        GlobalVendorModel? organization = myVendors![index];
+        organization.page ??= page.Page();
+        organization.page?.profileImage = profileImageUrl;
+        myVendors?.removeAt(index);
+        myVendors?.insert(index, organization);
+      }
+    } catch (e) {
+      log("exception in add up profile image for vendor/business");
+    }
+
+    update();
+  }
+
+  ///update banner image of a organization
+  ///
+  addUpBannerImageVendor(int userId, String bannerImageUrl) {
+    try {
+      int? index = myVendors?.indexWhere((element) => element.id == userId);
+      if (index != null) {
+        GlobalVendorModel? organization = myVendors![index];
+        organization.page ??= page.Page();
+        organization.page?.bannerImage = bannerImageUrl;
+        myVendors?.removeAt(index);
+        myVendors?.insert(index, organization);
+      }
+    } catch (e) {
+      log("exception in add up banner image for vendor/business");
+    }
+    update();
+  }
+
+  ///add up profile or banner images for vendor/business
+  ///
+  addUpProfileOrBannerImagesForPartyOrOrganization(
+      GeneralResponseModel generalResponseModel, bool fromProfile) {
+    try {
+      if (generalResponseModel.data['profile_image_full_url'] != null) {
+        if (fromProfile) {
+          vendorOrBusinessDetail?.page?.profileImage =
+              generalResponseModel.data['profile_image_full_url'];
+        } else if (generalResponseModel.data['banner_image_full_url'] == null) {
+          updateStep(currentStep.value + 1);
+        }
+        addUpProfileImageVendor(generalResponseModel.data['user_id'],
+            generalResponseModel.data['profile_image_full_url']);
+      }
+      if (generalResponseModel.data['banner_image_full_url'] != null) {
+        if (fromProfile) {
+          vendorOrBusinessDetail?.page?.bannerImage =
+              generalResponseModel.data['banner_image_full_url'];
+        } else {
+          updateStep(currentStep.value + 1);
+        }
+        addUpBannerImageVendor(generalResponseModel.data['user_id'],
+            generalResponseModel.data['banner_image_full_url']);
+      }
+    } catch (e) {
+      log("exception in adding up images => ${e.toString()}");
+    }
+  }
+
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -277,10 +406,7 @@ class VendorController extends GetxController
           await VendorRepository().createVendorRepo(addVendorModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        localAddVendor.value.vendorDetailModel = VendorDetailModel();
-        localAddVendor.value.vendorContactInfo = PartyContactInfoModel();
-        localAddVendor.value.is18YearsOld = false;
-        localAddVendor.value.isAmericanCitizen = false;
+        localAddVendor.value = AddVendorModel();
         localAddVendor.value.selectedVendorId = generalResponseModel.data['id'];
         currentVendorId?.value = generalResponseModel.data['id'];
         Util.dismiss();
@@ -300,6 +426,7 @@ class VendorController extends GetxController
       }
       return null;
     } catch (e) {
+      log("exception in creating vendor => ${e.toString()}");
       Util.dismiss();
       return null;
     }
@@ -374,7 +501,8 @@ class VendorController extends GetxController
   ///
   Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(
       AddVendorModel addVendorModel,
-      {String type = "Vendor"}) async {
+      {String type = "Vendor",
+      bool? fromProfile = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await MediaUploadRepository()
@@ -385,8 +513,9 @@ class VendorController extends GetxController
               type);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
+        addUpProfileOrBannerImagesForPartyOrOrganization(
+            generalResponseModel, fromProfile!);
         Util.dismiss();
-        updateStep(currentStep.value + 1);
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

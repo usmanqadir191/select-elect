@@ -53,6 +53,8 @@ class VendorListing extends StatelessWidget {
                                       ""),
                               onPressed: () {
                                 vendorController.vendorOrBusinessDetail = null;
+                                vendorController.currentVendorId?.value =
+                                    vendorController.myVendors![index].id!;
                                 vendorController.update();
                                 vendorController
                                     .getVendorOrBusinessDetailRequest(

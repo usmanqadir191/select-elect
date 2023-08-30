@@ -6,6 +6,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_stepper.dart';
@@ -89,7 +90,7 @@ class AddPolitician extends StatelessWidget {
                                     .uploadProfileAndBannerImagesRequest(
                                         politiciansController
                                             .localPoliticianModel.value,
-                                        type: "Politician");
+                                        type: PageTypeEnums.Politician.name);
                               } else {
                                 politiciansController.updateStep(
                                     politiciansController.currentStep.value +

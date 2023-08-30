@@ -126,6 +126,10 @@ class ViewVendorScreen extends StatelessWidget {
                                   vendorController.vendorOrBusinessDetail?.page
                                           ?.displayName ??
                                       ""),
+                              profilePicOnTap:
+                                  vendorController.pickProfilePicture,
+                              coverPicOnTap: vendorController.pickCoverPicture,
+                              isPublicView: !(isPrivateView!),
                             ),
                           ),
                           SliverToBoxAdapter(

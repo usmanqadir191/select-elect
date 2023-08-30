@@ -183,7 +183,7 @@ class EditUserProfile extends StatelessWidget {
               ),
             ),
             WidgetSpacer(
-              height: 16.h,
+              height: 30.h,
             ),
           ],
         ),

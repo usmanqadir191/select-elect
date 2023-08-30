@@ -51,6 +51,8 @@ class PartyListing extends StatelessWidget {
                               title: partyController.myParties?[index].name,
                               onPressed: () {
                                 partyController.partyDetail = null;
+                                partyController.selectedPartyId.value =
+                                    partyController.myParties![index].id!;
                                 partyController.update();
                                 partyController.getPartyDetailRequest(
                                     partyController.myParties![index].id!);

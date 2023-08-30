@@ -57,6 +57,8 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.officialSite,
                     isRequired: false,
+                    initialText: vendorController
+                        .vendorOrBusinessDetail?.page?.websiteLink,
                     capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -65,7 +67,6 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                           value, VendorContactInfoEnums.officialWebsite);
                     },
                     validator: (value) {
-                      ///TODO of politician prefix validator
                       return null;
                     },
                     onChanged: (value) {
@@ -79,6 +80,8 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.facebookLink,
                     isRequired: false,
+                    initialText: vendorController
+                        .vendorOrBusinessDetail?.page?.facebookLink,
                     prefixSvg: AppAssets.fbIconWithoutCircle,
                     capitalization: TextCapitalization.none,
                     contentPadding:
@@ -88,7 +91,6 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                           value, VendorContactInfoEnums.facebookLink);
                     },
                     validator: (value) {
-                      ///TODO of politician prefix validator
                       return null;
                     },
                     onChanged: (value) {
@@ -103,6 +105,8 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.twitterLink,
                     isRequired: false,
                     prefixSvg: AppAssets.twitterIcon,
+                    initialText: vendorController
+                        .vendorOrBusinessDetail?.page?.twitterLink,
                     capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -111,7 +115,6 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                           value, VendorContactInfoEnums.twitterLink);
                     },
                     validator: (value) {
-                      ///TODO of politician prefix validator
                       return null;
                     },
                     onChanged: (value) {
@@ -126,6 +129,8 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.linkedInLink,
                     isRequired: false,
                     prefixSvg: AppAssets.linkedIcon,
+                    initialText: vendorController
+                        .vendorOrBusinessDetail?.page?.linkedInLink,
                     capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -134,7 +139,6 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                           value, VendorContactInfoEnums.linkedInLink);
                     },
                     validator: (value) {
-                      ///TODO of politician prefix validator
                       return null;
                     },
                     onChanged: (value) {
@@ -149,6 +153,8 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.youTubeLink,
                     isRequired: false,
                     prefixSvg: AppAssets.youtubeSvG,
+                    initialText: vendorController
+                        .vendorOrBusinessDetail?.page?.youtubeLink,
                     capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -157,7 +163,6 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                           value, VendorContactInfoEnums.youtubeLink);
                     },
                     validator: (value) {
-                      ///TODO of politician prefix validator
                       return null;
                     },
                     onChanged: (value) {
@@ -171,6 +176,12 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.email,
                     isRequired: false,
+                    initialText: (vendorController.localAddVendor.value
+                                .vendorContactInfo?.emails?.isNotEmpty ??
+                            false)
+                        ? vendorController
+                            .localAddVendor.value.vendorContactInfo!.emails![0]
+                        : null,
                     capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -200,6 +211,12 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                 ),
                 IntlPhoneField(
                   disableLengthCheck: true,
+                  initialValue: (vendorController.localAddVendor.value
+                              .vendorContactInfo?.phone?.isNotEmpty ??
+                          false)
+                      ? vendorController
+                          .localAddVendor.value.vendorContactInfo!.phone![0]
+                      : null,
                   pickerDialogStyle:
                       PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                   keyboardType: TextInputType.number,
@@ -208,8 +225,8 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 16.w, vertical: 16.h)),
                   validator: (value) {
-                    if (value != null) {
-                      return phoneValidator(value.number, null);
+                    if (value != null && value.number.isNotEmpty) {
+                      return phoneValidator(value.completeNumber, null);
                     } else {
                       return null;
                     }

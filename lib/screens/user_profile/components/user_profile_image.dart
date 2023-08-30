@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
-import 'package:select_elect/utils/util.dart';
 
 class UserProfileImage extends StatelessWidget {
   final String coverImage, profile;
   final bool? isPublicView;
+  final Function()? profilePicOnTap;
+  final Function()? coverPicOnTap;
 
   const UserProfileImage({
     super.key,
     required this.coverImage,
     required this.profile,
     this.isPublicView = false,
+    this.profilePicOnTap,
+    this.coverPicOnTap,
   });
 
   @override
@@ -34,8 +36,10 @@ class UserProfileImage extends StatelessWidget {
         ),
         Positioned(
           bottom: 0.sp,
-          left: 145.w,
+          left: 0,
+          right: 0,
           child: Stack(
+            alignment: Alignment.center,
             children: [
               Container(
                 height: 100.h,
@@ -56,12 +60,10 @@ class UserProfileImage extends StatelessWidget {
               if (isPublicView == false)
                 Positioned(
                     bottom: 6.h,
-                    right: 1.w,
+                    right: 0,
+                    left: 62.w,
                     child: CommonIconButton(
-                      onTap: () async {
-                        List<XFile>? images =
-                            await Util.pickImage(source: ImageSource.camera);
-                      },
+                      onTap: profilePicOnTap ?? () {},
                       svg: AppAssets.camera,
                       boxShape: BoxShape.circle,
                       showBorder: false,
@@ -80,10 +82,7 @@ class UserProfileImage extends StatelessWidget {
               bottom: 58.h,
               right: 12.w,
               child: CommonIconButton(
-                onTap: () async {
-                  List<XFile>? images =
-                      await Util.pickImage(source: ImageSource.camera);
-                },
+                onTap: coverPicOnTap ?? () {},
                 svg: AppAssets.camera,
                 boxShape: BoxShape.circle,
                 showBorder: false,

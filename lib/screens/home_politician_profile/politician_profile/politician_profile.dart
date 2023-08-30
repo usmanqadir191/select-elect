@@ -134,13 +134,19 @@ class PoliticianProfile extends StatelessWidget {
                             SliverToBoxAdapter(
                               child: PoliticianProfileImage(
                                 coverImage: politicianController
-                                    .politicianDetail?.page?.profileImage,
-                                profile: politicianController
                                     .politicianDetail?.page?.bannerImage,
+                                profile: politicianController
+                                    .politicianDetail?.page?.profileImage,
                                 errorImage: splitFullNameToFirstAndLastName(
-                                    politicianController.politicianDetail?.page
-                                            ?.displayName ??
-                                        ""),
+                                  politicianController.politicianDetail?.page
+                                          ?.displayName ??
+                                      "",
+                                ),
+                                isPublicView: false,
+                                profilePicOnTap:
+                                    politicianController.pickProfilePicture,
+                                coverPicOnTap:
+                                    politicianController.pickCoverPicture,
                               ),
                             ),
                             SliverToBoxAdapter(
@@ -152,7 +158,8 @@ class PoliticianProfile extends StatelessWidget {
                               child: PoliticianStats(
                                 isPolitician: politicianController
                                     .politicianDetail?.page?.pageableType
-                                    ?.contains("politician"),
+                                    ?.toLowerCase()
+                                    .contains("politician"),
                                 partyName: "DEMOCRATS",
                                 politicianName:
                                     "${politicianController.politicianDetail?.page?.displayName}",

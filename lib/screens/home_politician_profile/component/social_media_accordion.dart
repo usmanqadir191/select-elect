@@ -26,7 +26,7 @@ class SocialMediaAccordion extends StatelessWidget {
         if (facebookLink?.isNotEmpty ?? false)
           GestureDetector(
             onTap: () {
-              functionToLaunchURL("https://www.google.com");
+              functionToLaunchURL(facebookLink!);
             },
             child: CircleBorderedBox(
                 child: Center(

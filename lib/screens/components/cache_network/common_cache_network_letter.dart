@@ -45,7 +45,9 @@ class CommonCacheNetworkLetter extends StatelessWidget {
               width: width,
               fit: boxFit ?? BoxFit.cover,
               progressIndicatorBuilder: (context, url, downloadProgress) =>
-                  const CircularProgressIndicator.adaptive(),
+                  Container(
+                      color: AppColors.generalPlaceHolder,
+                      child: const CircularProgressIndicator.adaptive()),
               errorWidget: (context, url, error) => ClipRRect(
                 borderRadius: BorderRadius.circular(2),
                 child: Container(

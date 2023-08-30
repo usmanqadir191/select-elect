@@ -56,3 +56,6 @@ enum VendorContactInfoEnums {
 }
 
 enum VendorDetailEnums { name, address, about, unionShop }
+
+// ignore: constant_identifier_names
+enum PageTypeEnums { Political_Party, Politician, Organization, Vendor }

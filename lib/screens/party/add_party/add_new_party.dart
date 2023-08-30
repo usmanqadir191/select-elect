@@ -7,6 +7,7 @@ import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_stepper.dart';
@@ -113,16 +114,25 @@ class AddNewParty extends StatelessWidget {
                                   partyController
                                       .uploadProfileAndBannerImagesRequest(
                                           partyController.localAddParty.value,
-                                          type: "Political Party");
+                                          type: PageTypeEnums
+                                              .Political_Party.name
+                                              .replaceAll("_", " "));
                                 } else {
-                                  partyController
-                                      .uploadProfileAndBannerImagesRequest(
-                                          partyController.localAddParty.value,
-                                          type: "Organization");
+                                  ///TODO of documents upload for organization
                                 }
                               } else {
                                 partyController.updateStep(
                                     partyController.currentStep.value + 1);
+                              }
+                            } else if (partyController.currentStep.value == 3) {
+                              if (isParty ?? false) {
+                                partyController.updateStep(
+                                    partyController.currentStep.value + 1);
+                              } else {
+                                partyController
+                                    .uploadProfileAndBannerImagesRequest(
+                                        partyController.localAddParty.value,
+                                        type: PageTypeEnums.Organization.name);
                               }
                             } else {
                               partyController.updateStep(

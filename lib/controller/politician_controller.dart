@@ -1,8 +1,10 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -10,6 +12,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
+import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
 import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
@@ -500,6 +503,102 @@ class PoliticianController extends GetxController
     dobController.dispose();
   }
 
+  ///change cover picture on tap
+  ///
+  pickCoverPicture() {
+    localPoliticianModel.value = AddPoliticianMD();
+    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localPoliticianModel.value.coverPhoto = File(value[0].path);
+          uploadProfileAndBannerImagesRequest(localPoliticianModel.value,
+              fromProfile: true);
+        }
+        Get.back();
+      });
+    }, () async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localPoliticianModel.value.coverPhoto = File(value[0].path);
+          uploadProfileAndBannerImagesRequest(localPoliticianModel.value,
+              fromProfile: true);
+        }
+        Get.back();
+        return null;
+      });
+    });
+  }
+
+  ///change profile picture on tap
+  ///
+  pickProfilePicture() {
+    localPoliticianModel.value = AddPoliticianMD();
+    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localPoliticianModel.value.profilePhoto = File(value[0].path);
+          uploadProfileAndBannerImagesRequest(localPoliticianModel.value,
+              fromProfile: true);
+        }
+        Get.back();
+      });
+    }, () async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localPoliticianModel.value.profilePhoto = File(value[0].path);
+          uploadProfileAndBannerImagesRequest(localPoliticianModel.value,
+              fromProfile: true);
+        }
+        Get.back();
+        return null;
+      });
+    });
+  }
+
+  ///update profile image of a politician
+  ///
+  addUpProfileImage(int userId, String profileImageUrl) {
+    try {
+      int? index =
+          globalPoliticians?.indexWhere((element) => element.id == userId);
+      if (index != null) {
+        GlobalPoliticianModel? globalPoliticianModel =
+            globalPoliticians![index];
+        globalPoliticianModel.page ??= page.Page();
+        globalPoliticianModel.page?.profileImage = profileImageUrl;
+        globalPoliticians?.removeAt(index);
+        globalPoliticians?.insert(index, globalPoliticianModel);
+      }
+    } catch (e) {
+      log("Exception in adding profile image to listing index ${e.toString()}");
+    }
+    update();
+  }
+
+  ///update banner image of a politician
+  ///
+  addUpBannerImage(int userId, String bannerImageUrl) {
+    try {
+      int? index =
+          globalPoliticians?.indexWhere((element) => element.id == userId);
+      if (index != null) {
+        GlobalPoliticianModel? globalPoliticianModel =
+            globalPoliticians![index];
+        globalPoliticianModel.page ??= page.Page();
+        globalPoliticianModel.page?.bannerImage = bannerImageUrl;
+        globalPoliticians?.removeAt(index);
+        globalPoliticians?.insert(index, globalPoliticianModel);
+      }
+    } catch (e) {
+      log("Exception in adding banner image to listing index ${e.toString()}");
+    }
+    update();
+  }
+
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -904,7 +1003,8 @@ class PoliticianController extends GetxController
   ///
   Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(
       AddPoliticianMD addPoliticianMD,
-      {String type = "Politician"}) async {
+      {String type = "Politician",
+      bool? fromProfile = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await MediaUploadRepository()
@@ -912,8 +1012,36 @@ class PoliticianController extends GetxController
               addPoliticianMD.profilePhoto, addPoliticianMD.coverPhoto, type);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
+        if (generalResponseModel.data["profile_image_full_url"] != null) {
+          log("in profile updating");
+          if (fromProfile!) {
+            politicianDetail?.page?.profileImage =
+                generalResponseModel.data["profile_image_full_url"];
+            addUpProfileImage(generalResponseModel.data["user_id"],
+                generalResponseModel.data["profile_image_full_url"]);
+          } else {
+            addUpProfileImage(generalResponseModel.data["user_id"],
+                generalResponseModel.data["profile_image_full_url"]);
+            if (generalResponseModel.data["banner_image_full_url"] == null) {
+              updateStep(currentStep.value + 1);
+            }
+          }
+        }
+        if (generalResponseModel.data["banner_image_full_url"] != null) {
+          log("in banner updating");
+          if (fromProfile!) {
+            log("in from profile for banner");
+            politicianDetail?.page?.bannerImage =
+                generalResponseModel.data["banner_image_full_url"];
+            addUpBannerImage(generalResponseModel.data["user_id"],
+                generalResponseModel.data["banner_image_full_url"]);
+          } else {
+            addUpBannerImage(generalResponseModel.data["user_id"],
+                generalResponseModel.data["banner_image_full_url"]);
+            updateStep(currentStep.value + 1);
+          }
+        }
         Util.dismiss();
-        updateStep(currentStep.value + 1);
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

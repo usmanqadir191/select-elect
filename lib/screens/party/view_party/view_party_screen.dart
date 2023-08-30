@@ -12,6 +12,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
@@ -129,13 +130,27 @@ class ViewPartyScreen extends StatelessWidget {
                             ),
                           SliverToBoxAdapter(
                             child: PoliticianProfileImage(
-                              coverImage: partyController
-                                  .partyDetail?.page?.bannerImage,
-                              profile: partyController
-                                  .partyDetail?.page?.profileImage,
-                              errorImage: splitFullNameToFirstAndLastName(
-                                  partyController.partyDetail?.name ?? ""),
-                            ),
+                                coverImage: partyController
+                                    .partyDetail?.page?.bannerImage,
+                                profile: partyController
+                                    .partyDetail?.page?.profileImage,
+                                errorImage: splitFullNameToFirstAndLastName(
+                                    partyController.partyDetail?.name ?? ""),
+                                isPublicView: !(isPrivateView ?? false),
+                                profilePicOnTap: () {
+                                  partyController.pickProfilePicture(
+                                      partyController.isParty.isTrue
+                                          ? PageTypeEnums.Political_Party.name
+                                              .replaceAll("_", " ")
+                                          : PageTypeEnums.Organization.name);
+                                },
+                                coverPicOnTap: () {
+                                  partyController.pickCoverPicture(
+                                      partyController.isParty.isTrue
+                                          ? PageTypeEnums.Political_Party.name
+                                              .replaceAll("_", " ")
+                                          : PageTypeEnums.Organization.name);
+                                }),
                           ),
                           SliverToBoxAdapter(
                             child: WidgetSpacer(

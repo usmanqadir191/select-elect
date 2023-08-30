@@ -6,6 +6,7 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_stepper.dart';
@@ -83,7 +84,7 @@ class AddNewVendor extends StatelessWidget {
                                 vendorController
                                     .uploadProfileAndBannerImagesRequest(
                                         vendorController.localAddVendor.value,
-                                        type: "Vendor");
+                                        type: PageTypeEnums.Vendor.name);
                               } else {
                                 vendorController.updateStep(
                                     vendorController.currentStep.value + 1);

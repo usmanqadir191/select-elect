@@ -3,17 +3,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 
 class PoliticianProfileImage extends StatelessWidget {
   final String? coverImage, profile;
   final String? errorImage;
+  final bool? isPublicView;
+  final Function()? profilePicOnTap;
+  final Function()? coverPicOnTap;
 
   const PoliticianProfileImage({
     super.key,
     required this.coverImage,
     required this.profile,
     this.errorImage,
+    this.isPublicView,
+    this.profilePicOnTap,
+    this.coverPicOnTap,
   });
 
   @override
@@ -27,10 +34,10 @@ class PoliticianProfileImage extends StatelessWidget {
           child: CachedNetworkImage(
             imageUrl: coverImage ?? "",
             fit: BoxFit.cover,
-            // maxHeightDiskCache: int.tryParse(height.toString()),
-            // maxWidthDiskCache: int.tryParse(width.toString()),
             progressIndicatorBuilder: (context, url, downloadProgress) =>
-                const CircularProgressIndicator.adaptive(),
+                Container(
+                    color: AppColors.generalPlaceHolder,
+                    child: const CircularProgressIndicator.adaptive()),
             errorWidget: (context, url, error) => Image.asset(
               AppAssets.coverImage,
               height: 160.h,
@@ -60,9 +67,41 @@ class PoliticianProfileImage extends StatelessWidget {
                   showPadding: false,
                 )),
               ),
+              if (isPublicView == false)
+                Positioned(
+                    bottom: 6.h,
+                    right: 0,
+                    left: 62.w,
+                    child: CommonIconButton(
+                      onTap: profilePicOnTap ?? () {},
+                      svg: AppAssets.camera,
+                      boxShape: BoxShape.circle,
+                      showBorder: false,
+                      iconSize: 16.h,
+                      isCenterAligned: true,
+                      fillColor: AppColors.primary,
+                      iconColor: AppColors.white,
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                    ))
             ],
           ),
         ),
+        if (isPublicView == false)
+          Positioned(
+              bottom: 40.w,
+              right: 12.w,
+              child: CommonIconButton(
+                onTap: coverPicOnTap ?? () {},
+                svg: AppAssets.camera,
+                boxShape: BoxShape.circle,
+                showBorder: false,
+                iconSize: 16.h,
+                isCenterAligned: true,
+                fillColor: AppColors.primary,
+                iconColor: AppColors.white,
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+              ))
       ],
     );
   }

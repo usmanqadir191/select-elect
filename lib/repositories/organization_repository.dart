@@ -32,7 +32,7 @@ class OrganizationRepository extends ApiHelper {
       "mission_statement": addOrganizationModel.partyDetails.missionStatement,
       "website_link": addOrganizationModel.partyContactInfo?.officialWebsite,
       "facebook_link": addOrganizationModel.partyContactInfo?.fbLink,
-      "twitter_link": addOrganizationModel.partyContactInfo?.twitterLink,
+      // "twitter_link": addOrganizationModel.partyContactInfo?.twitterLink,
       "linked_in_link": addOrganizationModel.partyContactInfo?.linkedinLink,
       "youtube_link": addOrganizationModel.partyContactInfo?.ytLink,
       "page_type": "Organization"
@@ -125,7 +125,7 @@ class OrganizationRepository extends ApiHelper {
           "website_link":
               addOrganizationModel.partyContactInfo?.officialWebsite,
           "facebook_link": addOrganizationModel.partyContactInfo?.fbLink,
-          // "twitter_link": addOrganizationModel.partyContactInfo?.twitterLink,
+          "twitter_link": addOrganizationModel.partyContactInfo?.twitterLink,
           "linked_in_link": addOrganizationModel.partyContactInfo?.linkedinLink,
           "youtube_link": addOrganizationModel.partyContactInfo?.ytLink,
           "page_type": "Organization"

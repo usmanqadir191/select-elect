@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
@@ -26,7 +27,8 @@ class AddContactInfoScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                title: partyController.partyDetail?.name ?? "",
+                centerTitle: false)
             : null,
         body: Form(
           key: partyController.partyContactInfoFormKey,
@@ -283,6 +285,49 @@ class AddContactInfoScreen extends StatelessWidget {
                         EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                   ),
                 ),
+
+                if (showAppBar == true)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: MainButton(
+                            onTap: () {
+                              if (partyController
+                                  .validatePartyContactInfoForm()) {
+                                if (showAppBar ?? false) {
+                                  if (partyController
+                                      .partyContactInfoFormKey.currentState!
+                                      .validate()) {
+                                    partyController
+                                        .partyContactInfoFormKey.currentState!
+                                        .save();
+                                    partyController.localAddParty.value
+                                            .currentPartyId =
+                                        partyController.selectedPartyId.value;
+                                    if (partyController.isParty.isTrue) {
+                                      ///TODO of update party contact info
+                                    } else {
+                                      partyController
+                                          .updateOrganizationContactsInfoRequest(
+                                              partyController
+                                                  .localAddParty.value);
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            isActive: true,
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 20.w, vertical: 8.5.h),
+                            title: AppTexts.update),
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),

@@ -41,6 +41,8 @@ class OrganizationsListing extends StatelessWidget {
                       : ListView.builder(
                           itemCount:
                               partyController.myOrganizations?.length ?? 0,
+                          controller: partyController
+                              .organizationsListingScrollController,
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(

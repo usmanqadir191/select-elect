@@ -1,8 +1,10 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -11,6 +13,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_party_detail_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
+import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_party/party_detail_model.dart';
@@ -42,6 +45,7 @@ class PartyController extends GetxController
   RxBool partyISPublic = true.obs;
   ScrollController? partyProfileScrollController = ScrollController();
   ScrollController? partyListingScrollController = ScrollController();
+  ScrollController? organizationsListingScrollController = ScrollController();
   RxnInt selectIndex = RxnInt();
   RxnInt partyEndorsementIndex = RxnInt();
   RxBool isParty = true.obs;
@@ -73,6 +77,7 @@ class PartyController extends GetxController
         : TabController(length: 4, vsync: this);
     addListenerToPartyProfileScrolling();
     addListenerToPartiesScrolling();
+    addListenerToOrganizationsScrolling();
     log(isParty.value.toString());
     if (isParty.isTrue) {
       getMyPartiesListingRequest();
@@ -216,6 +221,21 @@ class PartyController extends GetxController
         if (myPartiesPaginationModel.currentPage! <
             myPartiesPaginationModel.lastPage!) {
           getMyPartiesListingRequest(updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///add listener to parties
+  ///scrolling controller
+  ///
+  addListenerToOrganizationsScrolling() {
+    organizationsListingScrollController!.addListener(() {
+      if (organizationsListingScrollController!.position.maxScrollExtent ==
+          organizationsListingScrollController!.position.pixels) {
+        if (myOrganizationPaginationModel.currentPage! <
+            myOrganizationPaginationModel.lastPage!) {
+          getMyOrganizationsListingRequest(updatePage: true);
         }
       }
     });
@@ -395,6 +415,186 @@ class PartyController extends GetxController
         localAddParty.value.partyDetails.state?.stateCounties?.first;
   }
 
+  ///change cover picture on tap
+  ///
+  pickCoverPicture(String type) {
+    localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
+    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localAddParty.value.coverPhoto = File(value[0].path);
+          localAddParty.value.currentPartyId = selectedPartyId.value;
+          uploadProfileAndBannerImagesRequest(localAddParty.value,
+              fromProfile: true, type: type);
+        }
+        Get.back();
+      });
+    }, () async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localAddParty.value.coverPhoto = File(value[0].path);
+          localAddParty.value.currentPartyId = selectedPartyId.value;
+          uploadProfileAndBannerImagesRequest(localAddParty.value,
+              fromProfile: true, type: type);
+        }
+        Get.back();
+        return null;
+      });
+    });
+  }
+
+  ///change profile picture on tap
+  ///
+  pickProfilePicture(String type) {
+    localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
+    Util.editProfilePicture(AppTexts.editProfilePicture, () async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localAddParty.value.profilePhoto = File(value[0].path);
+          localAddParty.value.currentPartyId = selectedPartyId.value;
+          uploadProfileAndBannerImagesRequest(localAddParty.value,
+              fromProfile: true, type: type);
+        }
+        Get.back();
+      });
+    }, () async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          localAddParty.value.profilePhoto = File(value[0].path);
+          localAddParty.value.currentPartyId = selectedPartyId.value;
+          uploadProfileAndBannerImagesRequest(localAddParty.value,
+              fromProfile: true);
+        }
+        Get.back();
+        return null;
+      });
+    });
+  }
+
+  ///update profile image of a party
+  ///
+  addUpProfileImage(int userId, String profileImageUrl) {
+    try {
+      int? index = myParties?.indexWhere((element) => element.id == userId);
+      if (index != null) {
+        GlobalVendorModel? partyModel = myParties![index];
+        partyModel.page ??= page.Page();
+        partyModel.page?.profileImage = profileImageUrl;
+        myParties?.removeAt(index);
+        myParties?.insert(index, partyModel);
+      }
+    } catch (e) {
+      log("exception in add up profile image for party");
+    }
+    update();
+  }
+
+  ///update banner image of a party
+  ///
+  addUpBannerImage(int userId, String bannerImageUrl) {
+    try {
+      int? index = myParties?.indexWhere((element) => element.id == userId);
+
+      if (index != null) {
+        GlobalVendorModel? partyModel = myParties![index];
+        partyModel.page ??= page.Page();
+        partyModel.page?.bannerImage = bannerImageUrl;
+        myParties?.removeAt(index);
+        myParties?.insert(index, partyModel);
+      }
+    } catch (e) {
+      log("exception in add up banner image for party");
+    }
+    update();
+  }
+
+  ///update profile image of a organization
+  ///
+  addUpProfileImageOrganization(int userId, String profileImageUrl) {
+    try {
+      int? index =
+          myOrganizations?.indexWhere((element) => element.id == userId);
+
+      if (index != null) {
+        GlobalVendorModel? organization = myOrganizations![index];
+        organization.page ??= page.Page();
+        organization.page?.profileImage = profileImageUrl;
+        myOrganizations?.removeAt(index);
+        myOrganizations?.insert(index, organization);
+      }
+    } catch (e) {
+      log("exception in add up profile image for organization");
+    }
+
+    update();
+  }
+
+  ///update banner image of a organization
+  ///
+  addUpBannerImageOrganization(int userId, String bannerImageUrl) {
+    try {
+      int? index =
+          myOrganizations?.indexWhere((element) => element.id == userId);
+
+      if (index != null) {
+        GlobalVendorModel? organization = myOrganizations![index];
+        organization.page ??= page.Page();
+        organization.page?.bannerImage = bannerImageUrl;
+        myOrganizations?.removeAt(index);
+        myOrganizations?.insert(index, organization);
+      }
+    } catch (e) {
+      log("exception in add up banner image for organization");
+    }
+    update();
+  }
+
+  ///add up profile or banner images for party or organization
+  ///
+  addUpProfileOrBannerImagesForPartyOrOrganization(
+      GeneralResponseModel generalResponseModel,
+      String type,
+      bool fromProfile) {
+    try {
+      if (generalResponseModel.data['profile_image_full_url'] != null) {
+        if (fromProfile) {
+          partyDetail?.page?.profileImage =
+              generalResponseModel.data['profile_image_full_url'];
+        } else if (generalResponseModel.data['banner_image_full_url'] == null) {
+          updateStep(currentStep.value + 1);
+        }
+        if (type == "Political Party") {
+          addUpProfileImage(generalResponseModel.data['user_id'],
+              generalResponseModel.data['profile_image_full_url']);
+        } else {
+          addUpProfileImageOrganization(generalResponseModel.data['user_id'],
+              generalResponseModel.data['profile_image_full_url']);
+        }
+      }
+      if (generalResponseModel.data['banner_image_full_url'] != null) {
+        if (fromProfile) {
+          partyDetail?.page?.bannerImage =
+              generalResponseModel.data['banner_image_full_url'];
+        } else {
+          updateStep(currentStep.value + 1);
+        }
+        if (type == "Political Party") {
+          addUpBannerImage(generalResponseModel.data['user_id'],
+              generalResponseModel.data['banner_image_full_url']);
+        } else {
+          addUpBannerImageOrganization(generalResponseModel.data['user_id'],
+              generalResponseModel.data['banner_image_full_url']);
+        }
+      }
+    } catch (e) {
+      log("exception in adding up images => ${e.toString()}");
+    }
+  }
+
   /*
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 //--------------------------DATA ASSIGNMENTS TO EDIT/UPDATE --------------------------\\
@@ -537,6 +737,7 @@ class PartyController extends GetxController
       }
       return null;
     } catch (e) {
+      log("Exception in create party => ${e.toString()}");
       Util.dismiss();
       return null;
     }
@@ -606,7 +807,8 @@ class PartyController extends GetxController
   ///
   Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(
       AddPartyModel addPartyModel,
-      {String type = "Party"}) async {
+      {String type = "Political Party",
+      bool? fromProfile = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await MediaUploadRepository()
@@ -617,8 +819,9 @@ class PartyController extends GetxController
               type);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
+        addUpProfileOrBannerImagesForPartyOrOrganization(
+            generalResponseModel, type, fromProfile!);
         Util.dismiss();
-        updateStep(currentStep.value + 1);
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -675,6 +878,7 @@ class PartyController extends GetxController
       }
       return null;
     } catch (e) {
+      log("Exception in create party => ${e.toString()}");
       Util.dismiss();
       return null;
     }
@@ -683,15 +887,27 @@ class PartyController extends GetxController
   ///get organizations listing added by me
   ///
   getMyOrganizationsListingRequest({bool updatePage = false}) async {
-    GeneralResponseModel? generalResponseModel =
-        await OrganizationRepository().getMyOrganizationsRepo();
+    if (updatePage == true) {
+      myOrganizationPaginationModel.currentPage =
+          myOrganizationPaginationModel.currentPage! + 1;
+    }
+    GeneralResponseModel? generalResponseModel = await OrganizationRepository()
+        .getMyOrganizationsRepo(
+            queryParams: ApiHelper.getQueryParamsWithCustomPage(
+                myOrganizationPaginationModel.currentPage!));
     if (generalResponseModel?.status?.success == true) {
-      myOrganizations = List<GlobalVendorModel>.from(generalResponseModel?.data
-          .map((e) => GlobalVendorModel.fromJson(e))).toList();
-      if (generalResponseModel?.globalPaginationModel != null) {
-        myOrganizationPaginationModel =
-            generalResponseModel!.globalPaginationModel!;
+      if (myOrganizationPaginationModel.currentPage == 1) {
+        myOrganizations = List<GlobalVendorModel>.from(generalResponseModel
+            ?.data
+            .map((e) => GlobalVendorModel.fromJson(e))).toList();
+      } else {
+        myOrganizations ??= [];
+        myOrganizations!.addAll(List<GlobalVendorModel>.from(
+            generalResponseModel?.data
+                .map((e) => GlobalVendorModel.fromJson(e))).toList());
       }
+      myOrganizationPaginationModel =
+          generalResponseModel!.globalPaginationModel!;
       update();
     } else if (generalResponseModel?.status?.success == false &&
         generalResponseModel?.status?.message != null) {
