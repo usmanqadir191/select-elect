@@ -265,29 +265,32 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                           onTap: () {
                             if (politicianController
                                 .validateProfessionalExperienceForm()) {
-                              if (politicianController
-                                      .localProfessionalExperience
-                                      .value
-                                      .isUpdate ??
-                                  false) {
-                                ///TODO of update the professional experience
-                              } else {
-                                politicianController.localProfessionalExperience
-                                        .value.userId =
-                                    politicianController
-                                        .currentPoliticianId.value;
-                                politicianController
-                                    .addProfessionalExperienceRequest(
-                                        politicianController
-                                            .localProfessionalExperience.value);
-                              }
+                              politicianController.localProfessionalExperience
+                                      .value.userId =
+                                  politicianController
+                                      .currentPoliticianId.value;
+                              politicianController
+                                  .addProfessionalExperienceRequest(
+                                      politicianController
+                                          .localProfessionalExperience.value,
+                                      isUpdate: politicianController
+                                              .localProfessionalExperience
+                                              .value
+                                              .isUpdate ??
+                                          false);
                             } else {}
                           },
                           isActive: politicianController
                               .checkProfessionalExperienceFormButtonState(),
                           padding: EdgeInsets.symmetric(
                               horizontal: 20.w, vertical: 8.5.h),
-                          title: AppTexts.addExperience)),
+                          title: (politicianController
+                                      .localProfessionalExperience
+                                      .value
+                                      .isUpdate ??
+                                  false)
+                              ? AppTexts.update
+                              : AppTexts.addExperience)),
                   WidgetSpacer(
                     width: 8.w,
                   ),

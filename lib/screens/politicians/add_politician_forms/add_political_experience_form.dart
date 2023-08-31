@@ -332,27 +332,30 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                           onTap: () {
                             if (politicianController
                                 .validatePoliticalExperienceForm()) {
-                              if (politicianController.localPoliticalExperience
-                                      .value.isUpdate ??
-                                  false) {
-                                ///TODO of update political experience
-                              } else {
-                                politicianController
-                                        .localPoliticalExperience.value.userId =
-                                    politicianController
-                                        .currentPoliticianId.value;
-                                politicianController
-                                    .addPoliticalExperienceRequest(
-                                        politicianController
-                                            .localPoliticalExperience.value);
-                              }
+                              politicianController
+                                      .localPoliticalExperience.value.userId =
+                                  politicianController
+                                      .currentPoliticianId.value;
+                              politicianController
+                                  .addPoliticalExperienceRequest(
+                                      politicianController
+                                          .localPoliticalExperience.value,
+                                      isUpdate: politicianController
+                                              .localPoliticalExperience
+                                              .value
+                                              .isUpdate ??
+                                          false);
                             }
                           },
                           isActive: politicianController
                               .checkAddPoliticalExperienceFormButtonState(),
                           padding: EdgeInsets.symmetric(
                               horizontal: 20.w, vertical: 8.5.h),
-                          title: AppTexts.addExperience)),
+                          title: (politicianController.localPoliticalExperience
+                                      .value.isUpdate ??
+                                  false)
+                              ? AppTexts.update
+                              : AppTexts.addExperience)),
                   WidgetSpacer(
                     width: 8.w,
                   ),

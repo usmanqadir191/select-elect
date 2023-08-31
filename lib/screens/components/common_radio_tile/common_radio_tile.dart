@@ -7,6 +7,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonRadioTile extends StatelessWidget {
   final String selectedValue;
+  final String? title;
   final String radioButtonValue;
   final bool isImageRequired;
   final void Function() onPressed;
@@ -19,6 +20,7 @@ class CommonRadioTile extends StatelessWidget {
     required this.isImageRequired,
     required this.onPressed,
     this.height,
+    this.title,
   });
 
   @override
@@ -58,7 +60,7 @@ class CommonRadioTile extends StatelessWidget {
                               width: 16.w,
                             ),
                           Text(
-                            radioButtonValue,
+                            title ?? radioButtonValue,
                             style: AppTextStyle.bodyNormalRegular,
                           ),
                         ],

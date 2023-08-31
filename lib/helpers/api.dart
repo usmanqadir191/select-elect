@@ -38,11 +38,17 @@ class ApiHelper {
   String getPoliticianDetail = "politicians/";
   String updatePoliticianDetail = "politicians/";
   String addProfessionalExperience = "professional-details";
-  String updateProfessionalExperience = "professional-details";
+  String updateProfessionalExperience = "professional-details/";
+  String deleteProfessionalExperience = "professional-details/";
   String addEducation = "education-details";
-  String updateEducationDetail = "professional-details";
+  String updateEducationDetail = "education-details/";
+  String deleteEducationDetail = "education-details/";
   String addVolunteerExperience = "volunteer-details";
+  String updateVolunteer = "volunteer-details/";
+  String deleteVolunteerExperience = "volunteer-details/";
   String addPoliticalExperience = "political-details";
+  String updatePoliticalExperience = "political-details/";
+  String deletePoliticalExperience = "political-details/";
   String announceCandidacy = "candidate-details";
 
   ///counties and state related apis end points
@@ -73,8 +79,13 @@ class ApiHelper {
   String createOrganization = "organizations";
   String getOrganizations = "organizations";
   String getOrganizationDetail = "organizations/";
-  String uploadProfileOrBannerImage = "upload-image";
+
   String updateOrganizationDetails = "organizations/";
+
+  ///common end points
+  ///
+  String uploadProfileOrBannerImage = "upload-image";
+  String uploadVerificationDocument = "upload-document";
 
   ///function to get request URI
   ///
@@ -104,7 +115,10 @@ class ApiHelper {
       addEducation: Uri.parse("$testingUrl/$addEducation"),
       updateEducationDetail: Uri.parse("$testingUrl/$updateEducationDetail"),
       addVolunteerExperience: Uri.parse("$testingUrl/$addVolunteerExperience"),
+      updateVolunteer: Uri.parse("$testingUrl/$updateVolunteer"),
       addPoliticalExperience: Uri.parse("$testingUrl/$addPoliticalExperience"),
+      updatePoliticalExperience:
+          Uri.parse("$testingUrl/$updatePoliticalExperience"),
       announceCandidacy: Uri.parse("$testingUrl/$announceCandidacy"),
 
       ///App config URIs
@@ -126,8 +140,13 @@ class ApiHelper {
       createOrganization: Uri.parse("$testingUrl/$createOrganization"),
       getOrganizations: Uri.parse("$testingUrl/$getOrganizations"),
       getOrganizationDetail: Uri.parse("$testingUrl/$getOrganizationDetail"),
+
+      ///common end point uris
+      ///
       uploadProfileOrBannerImage:
           Uri.parse("$testingUrl/$uploadProfileOrBannerImage"),
+      uploadVerificationDocument:
+          Uri.parse("$testingUrl/$uploadVerificationDocument"),
     };
   }
 
@@ -175,10 +194,11 @@ class ApiHelper {
     "current_page": "1"
   };
 
-  static getQueryParamsWithCustomPage(int pageNumber) {
+  static getQueryParamsWithCustomPage(int pageNumber, {int? perPage = 10}) {
     Map<String, dynamic> params = {};
     params.addAll(defaultQueryParams);
     params.update("current_page", (value) => pageNumber.toString());
+    params.update("perPage", (value) => perPage.toString());
     return params;
   }
 
@@ -228,10 +248,11 @@ class ApiHelper {
 
     if (internetAvailable) {
       try {
-        log(body.toString());
+        log("body data => ${body.toString()}");
         http.Response response = await http.put(uri,
             headers: header ?? defaultHeader, body: jsonEncode(body));
         log("API => Put => Link => ${uri.toString()}");
+        log("API => Put => data => ${response.body}");
         bool responseGood = await responseIsGoodCheck(apiName, response);
         if (responseGood) {
           return jsonDecode(response.body);
@@ -285,6 +306,41 @@ class ApiHelper {
       }
     } else {
       Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+      return null;
+    }
+  }
+
+  ///delete type request
+  ///
+  Future<dynamic> delete(
+    String apiName,
+    Uri uri,
+    Map<String, String>? header,
+  ) async {
+    bool internetAvailable = await internetAvailabilityCheck(false);
+
+    if (internetAvailable) {
+      try {
+        http.Response response = await http.delete(
+          uri,
+          headers: header ?? defaultHeader,
+        );
+        log("API => Put => Link => ${uri.toString()}");
+        log("API => Put => data => ${response.body}");
+        bool responseGood = await responseIsGoodCheck(apiName, response);
+        if (responseGood) {
+          return jsonDecode(response.body);
+        } else {
+          return null;
+        }
+      } catch (e) {
+        log("exception in putt => ${e.toString()}");
+        if (e.toString().contains("Failed host lookup")) {
+          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          return null;
+        }
+      }
+    } else {
       return null;
     }
   }

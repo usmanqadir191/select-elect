@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
+import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/add_vendor/vendor_detail_model.dart';
-import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
 
 class AddVendorModel {
   int? selectedVendorId;

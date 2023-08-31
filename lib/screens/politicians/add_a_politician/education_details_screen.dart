@@ -5,6 +5,8 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_politician/add_politician.dart';
+import 'package:select_elect/model/local/add_politician/education_model.dart';
 import 'package:select_elect/screens/components/add_more_widget.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -25,6 +27,14 @@ class EducationDetailsScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: showAppBar == true
             ? customAppBar(
+                onLeadingTap: () {
+                  politiciansController.localPoliticianModel.value =
+                      AddPoliticianMD();
+                  politiciansController.localEducationModel.value =
+                      EducationModel();
+                  politiciansController.update();
+                  Get.back();
+                },
                 showBackButton: true,
                 centerTitle: false,
                 title: showAppBar == true
@@ -93,11 +103,11 @@ class EducationDetailsScreen extends StatelessWidget {
                                   AppTexts.recordDeleteWaningHeading,
                                   "${politiciansController.localPoliticianModel.value.educations![index].degreeTitle} ${AppTexts.recordDeleteWaningDetail}",
                                   () {
-                                politiciansController
-                                    .localPoliticianModel.value.educations
-                                    ?.removeAt(index);
                                 Get.back();
-                                politiciansController.update();
+                                politiciansController.deleteExperiencesRequest(
+                                    "education",
+                                    politiciansController.localPoliticianModel
+                                        .value.educations![index].id!);
                               });
                             },
                             editOnTap: () {

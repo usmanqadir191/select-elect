@@ -50,16 +50,20 @@ class VendorVerifyDocument extends StatelessWidget {
               ),
               CommonRadioTile(
                 height: 28.h,
-                selectedValue: vendorCon.verificationModel.value.value ?? "",
+                selectedValue:
+                    vendorCon.localVerificationModel.value.documentValue ?? "",
                 radioButtonValue: AppTexts.passport,
                 isImageRequired: false,
                 onPressed: () {
-                  vendorCon.verificationModel.value.type = AppTexts.passport;
-                  vendorCon.verificationModel.value.value = AppTexts.passport;
+                  vendorCon.localVerificationModel.value.documentType =
+                      AppTexts.passport;
+                  vendorCon.localVerificationModel.value.documentValue =
+                      AppTexts.passport;
                   vendorCon.update();
                 },
               ),
-              if (vendorCon.verificationModel.value.value == AppTexts.passport)
+              if (vendorCon.localVerificationModel.value.documentValue ==
+                  AppTexts.passport)
                 Column(
                   children: [
                     WidgetSpacer(
@@ -87,18 +91,19 @@ class VendorVerifyDocument extends StatelessWidget {
               ),
               CommonRadioTile(
                 height: 28.h,
-                selectedValue: vendorCon.verificationModel.value.value ?? "",
+                selectedValue:
+                    vendorCon.localVerificationModel.value.documentValue ?? "",
                 radioButtonValue: AppTexts.drivingLicense,
                 isImageRequired: false,
                 onPressed: () {
-                  vendorCon.verificationModel.value.type =
+                  vendorCon.localVerificationModel.value.documentType =
                       AppTexts.drivingLicense;
-                  vendorCon.verificationModel.value.value =
+                  vendorCon.localVerificationModel.value.documentValue =
                       AppTexts.drivingLicense;
                   vendorCon.update();
                 },
               ),
-              if (vendorCon.verificationModel.value.value ==
+              if (vendorCon.localVerificationModel.value.documentValue ==
                   AppTexts.drivingLicense)
                 Column(
                   children: [
@@ -127,16 +132,20 @@ class VendorVerifyDocument extends StatelessWidget {
               ),
               CommonRadioTile(
                 height: 28.h,
-                selectedValue: vendorCon.verificationModel.value.value ?? "",
+                selectedValue:
+                    vendorCon.localVerificationModel.value.documentValue ?? "",
                 radioButtonValue: AppTexts.stateID,
                 isImageRequired: false,
                 onPressed: () {
-                  vendorCon.verificationModel.value.type = AppTexts.stateID;
-                  vendorCon.verificationModel.value.value = AppTexts.stateID;
+                  vendorCon.localVerificationModel.value.documentType =
+                      AppTexts.stateID;
+                  vendorCon.localVerificationModel.value.documentValue =
+                      AppTexts.stateID;
                   vendorCon.update();
                 },
               ),
-              if (vendorCon.verificationModel.value.value == AppTexts.stateID)
+              if (vendorCon.localVerificationModel.value.documentValue ==
+                  AppTexts.stateID)
                 Column(
                   children: [
                     WidgetSpacer(
@@ -164,12 +173,15 @@ class VendorVerifyDocument extends StatelessWidget {
               ),
               CommonRadioTile(
                 height: 28.h,
-                selectedValue: vendorCon.verificationModel.value.value ?? "",
+                selectedValue:
+                    vendorCon.localVerificationModel.value.documentValue ?? "",
                 radioButtonValue: AppTexts.skip,
                 isImageRequired: false,
                 onPressed: () {
-                  vendorCon.verificationModel.value.type = AppTexts.skip;
-                  vendorCon.verificationModel.value.value = AppTexts.skip;
+                  vendorCon.localVerificationModel.value.documentType =
+                      AppTexts.skip;
+                  vendorCon.localVerificationModel.value.documentValue =
+                      AppTexts.skip;
                   vendorCon.update();
                 },
               ),

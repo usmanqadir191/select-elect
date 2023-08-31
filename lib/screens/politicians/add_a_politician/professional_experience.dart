@@ -6,6 +6,8 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_politician/add_politician.dart';
+import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
 import 'package:select_elect/screens/components/add_more_widget.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -26,6 +28,14 @@ class ProfessionalExperienceScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: showAppBar == true
             ? customAppBar(
+                onLeadingTap: () {
+                  politiciansController.localPoliticianModel.value =
+                      AddPoliticianMD();
+                  politiciansController.localProfessionalExperience.value =
+                      ProfessionalExperienceModel();
+                  politiciansController.update();
+                  Get.back();
+                },
                 showBackButton: true,
                 centerTitle: false,
                 title: showAppBar == true
@@ -93,11 +103,14 @@ class ProfessionalExperienceScreen extends StatelessWidget {
                                   AppTexts.recordDeleteWaningHeading,
                                   "${politiciansController.localPoliticianModel.value.professionalExperiences![index].jobTitle!} ${AppTexts.recordDeleteWaningDetail}",
                                   () {
-                                politiciansController.localPoliticianModel.value
-                                    .professionalExperiences
-                                    ?.removeAt(index);
                                 Get.back();
-                                politiciansController.update();
+                                politiciansController.deleteExperiencesRequest(
+                                    "professional",
+                                    politiciansController
+                                        .localPoliticianModel
+                                        .value
+                                        .professionalExperiences![index]
+                                        .id!);
                               });
                             },
                             editOnTap: () {

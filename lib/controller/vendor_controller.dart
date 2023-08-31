@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -13,18 +14,20 @@ import 'package:select_elect/model/global/global_party_detail_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
+import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
 import 'package:select_elect/model/local/add_vendor/vendor_detail_model.dart';
-import 'package:select_elect/repositories/media_upload_repository.dart';
+import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/vendor_repository.dart';
-import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
 import 'package:select_elect/utils/util.dart';
 
 class VendorController extends GetxController
     with GetSingleTickerProviderStateMixin {
   TabController? tabController;
   RxInt currentStep = 1.obs;
-  Rx<VerificationModel> verificationModel = VerificationModel().obs;
+  Rx<VerificationModel> localVerificationModel = VerificationModel(
+          documentType: VerificationDocumentsEnums.passport_id.name)
+      .obs;
   Rx<AddVendorModel> localAddVendor = AddVendorModel().obs;
   RxBool isAboutShowMore = false.obs;
 
@@ -406,14 +409,19 @@ class VendorController extends GetxController
           await VendorRepository().createVendorRepo(addVendorModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        localAddVendor.value = AddVendorModel();
+
         localAddVendor.value.selectedVendorId = generalResponseModel.data['id'];
         currentVendorId?.value = generalResponseModel.data['id'];
         Util.dismiss();
         updateStep(currentStep.value + 1);
+        GlobalVendorModel? globalVendorModel =
+            GlobalVendorModel.fromJson(generalResponseModel.data);
+        globalVendorModel.page ??= page.Page();
+        globalVendorModel.page?.address =
+            addVendorModel.vendorDetailModel?.address;
         myVendors ??= [];
-        myVendors!
-            .insert(0, GlobalVendorModel.fromJson(generalResponseModel.data));
+        myVendors!.insert(0, globalVendorModel);
+        localAddVendor.value = AddVendorModel();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -505,7 +513,7 @@ class VendorController extends GetxController
       bool? fromProfile = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      GeneralResponseModel? generalResponseModel = await MediaUploadRepository()
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
           .uploadProfileOrBannerImagesRepo(
               addVendorModel.selectedVendorId!.toString(),
               addVendorModel.profilePhoto,
@@ -593,5 +601,30 @@ class VendorController extends GetxController
       Util.dismiss();
       return null;
     }
+  }
+
+  /// add/update verification documents
+  ///
+  Future<GeneralResponseModel?> addUpdateVerificationDocumentsRepo(
+      VerificationModel verificationModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel = await CommonRepository()
+        .addUpdateVerificationDocumentsRepo(verificationModel);
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+      localVerificationModel.value = VerificationModel(
+          documentType: VerificationDocumentsEnums.passport_id.name);
+      Util.dismiss();
+      update();
+      Get.toNamed(routeVendorSuccess);
+    } else if (generalResponseModel?.status?.success == false &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
   }
 }

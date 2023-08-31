@@ -237,26 +237,27 @@ class AddEducationForm extends StatelessWidget {
                       child: MainButton(
                           onTap: () {
                             if (politicianController.validateEducationForm()) {
-                              if (politicianController
-                                      .localEducationModel.value.isUpdate ??
-                                  false) {
-                                ///TODO of update educational record
-                              } else {
-                                politicianController
-                                        .localEducationModel.value.userId =
-                                    politicianController
-                                        .currentPoliticianId.value;
-                                politicianController.addEducationRequest(
-                                    politicianController
-                                        .localEducationModel.value);
-                              }
+                              politicianController
+                                      .localEducationModel.value.userId =
+                                  politicianController
+                                      .currentPoliticianId.value;
+                              politicianController.addEducationRequest(
+                                  politicianController
+                                      .localEducationModel.value,
+                                  isUpdate: politicianController
+                                          .localEducationModel.value.isUpdate ??
+                                      false);
                             }
                           },
                           isActive: politicianController
                               .checkAddEducationFormButtonState(),
                           padding: EdgeInsets.symmetric(
                               horizontal: 20.w, vertical: 8.5.h),
-                          title: AppTexts.addEducation)),
+                          title: (politicianController
+                                      .localEducationModel.value.isUpdate ??
+                                  false)
+                              ? AppTexts.update
+                              : AppTexts.addEducation)),
                   WidgetSpacer(
                     width: 8.w,
                   ),

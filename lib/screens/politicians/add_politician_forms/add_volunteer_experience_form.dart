@@ -285,30 +285,30 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                       child: MainButton(
                           onTap: () {
                             if (politicianController.validateVolunteerForm()) {
-                              if (politicianController
-                                      .localVolunteerExperienceModel
-                                      .value
-                                      .isUpdate ??
-                                  false) {
-                                ///TODO of update the volunteer work
-                                ///
-                              } else {
-                                politicianController
-                                        .localVolunteerExperienceModel
-                                        .value
-                                        .userId =
-                                    politicianController
-                                        .currentPoliticianId.value;
-                                politicianController.addVolunteerDetailRequest(
-                                    politicianController
-                                        .localVolunteerExperienceModel.value);
-                              }
+                              politicianController.localVolunteerExperienceModel
+                                      .value.userId =
+                                  politicianController
+                                      .currentPoliticianId.value;
+                              politicianController.addVolunteerDetailRequest(
+                                  politicianController
+                                      .localVolunteerExperienceModel.value,
+                                  isUpdate: politicianController
+                                          .localVolunteerExperienceModel
+                                          .value
+                                          .isUpdate ??
+                                      false);
                             }
                           },
                           isActive: true,
                           padding: EdgeInsets.symmetric(
                               horizontal: 20.w, vertical: 8.5.h),
-                          title: AppTexts.addExperience)),
+                          title: (politicianController
+                                      .localVolunteerExperienceModel
+                                      .value
+                                      .isUpdate ??
+                                  false)
+                              ? AppTexts.update
+                              : AppTexts.addExperience)),
                   WidgetSpacer(
                     width: 8.w,
                   ),

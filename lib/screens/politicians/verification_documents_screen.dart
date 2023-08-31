@@ -5,6 +5,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -51,20 +52,21 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 CommonRadioTile(
                   height: 28.h,
                   selectedValue: politiciansController
-                          .localVerificationModel.value.value ??
+                          .localVerificationModel.value.documentType ??
                       "",
-                  radioButtonValue: AppTexts.passport,
+                  title: AppTexts.passportId,
+                  radioButtonValue: VerificationDocumentsEnums.passport_id.name,
                   isImageRequired: false,
                   onPressed: () {
-                    politiciansController.localVerificationModel.value.type =
-                        AppTexts.passport;
-                    politiciansController.localVerificationModel.value.value =
-                        AppTexts.passport;
+                    politiciansController
+                            .localVerificationModel.value.documentType =
+                        VerificationDocumentsEnums.passport_id.name;
                     politiciansController.update();
                   },
                 ),
-                if (politiciansController.localVerificationModel.value.value ==
-                    AppTexts.passport)
+                if (politiciansController
+                        .localVerificationModel.value.documentType ==
+                    VerificationDocumentsEnums.passport_id.name)
                   Column(
                     children: [
                       WidgetSpacer(
@@ -78,11 +80,17 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         capitalization: TextCapitalization.none,
                         contentPadding: EdgeInsets.symmetric(
                             horizontal: 12.w, vertical: 12.h),
-                        onSaved: (value) {},
+                        onSaved: (value) {
+                          politiciansController.localVerificationModel.value
+                              .documentValue = value?.trim();
+                        },
                         validator: (value) {
                           return null;
                         },
-                        onChanged: (value) {},
+                        onChanged: (value) {
+                          politiciansController.localVerificationModel.value
+                              .documentValue = value?.trim();
+                        },
                         filled: false,
                       ),
                     ],
@@ -93,20 +101,22 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 CommonRadioTile(
                   height: 28.h,
                   selectedValue: politiciansController
-                          .localVerificationModel.value.value ??
+                          .localVerificationModel.value.documentType ??
                       "",
-                  radioButtonValue: AppTexts.drivingLicense,
+                  title: AppTexts.drivingLicense,
+                  radioButtonValue:
+                      VerificationDocumentsEnums.driving_license_id.name,
                   isImageRequired: false,
                   onPressed: () {
-                    politiciansController.localVerificationModel.value.type =
-                        AppTexts.drivingLicense;
-                    politiciansController.localVerificationModel.value.value =
-                        AppTexts.drivingLicense;
+                    politiciansController
+                            .localVerificationModel.value.documentType =
+                        VerificationDocumentsEnums.driving_license_id.name;
                     politiciansController.update();
                   },
                 ),
-                if (politiciansController.localVerificationModel.value.value ==
-                    AppTexts.drivingLicense)
+                if (politiciansController
+                        .localVerificationModel.value.documentType ==
+                    VerificationDocumentsEnums.driving_license_id.name)
                   Column(
                     children: [
                       WidgetSpacer(
@@ -120,11 +130,17 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         capitalization: TextCapitalization.none,
                         contentPadding: EdgeInsets.symmetric(
                             horizontal: 12.w, vertical: 12.h),
-                        onSaved: (value) {},
+                        onSaved: (value) {
+                          politiciansController.localVerificationModel.value
+                              .documentValue = value?.trim();
+                        },
                         validator: (value) {
                           return null;
                         },
-                        onChanged: (value) {},
+                        onChanged: (value) {
+                          politiciansController.localVerificationModel.value
+                              .documentValue = value?.trim();
+                        },
                         filled: false,
                       ),
                     ],
@@ -135,20 +151,21 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 CommonRadioTile(
                   height: 28.h,
                   selectedValue: politiciansController
-                          .localVerificationModel.value.value ??
+                          .localVerificationModel.value.documentType ??
                       "",
-                  radioButtonValue: AppTexts.stateID,
+                  title: AppTexts.stateID,
+                  radioButtonValue: VerificationDocumentsEnums.state_id.name,
                   isImageRequired: false,
                   onPressed: () {
-                    politiciansController.localVerificationModel.value.type =
-                        AppTexts.stateID;
-                    politiciansController.localVerificationModel.value.value =
-                        AppTexts.stateID;
+                    politiciansController
+                            .localVerificationModel.value.documentType =
+                        VerificationDocumentsEnums.state_id.name;
                     politiciansController.update();
                   },
                 ),
-                if (politiciansController.localVerificationModel.value.value ==
-                    AppTexts.stateID)
+                if (politiciansController
+                        .localVerificationModel.value.documentType ==
+                    VerificationDocumentsEnums.state_id.name)
                   Column(
                     children: [
                       WidgetSpacer(
@@ -162,11 +179,17 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         capitalization: TextCapitalization.none,
                         contentPadding: EdgeInsets.symmetric(
                             horizontal: 12.w, vertical: 12.h),
-                        onSaved: (value) {},
+                        onSaved: (value) {
+                          politiciansController.localVerificationModel.value
+                              .documentValue = value?.trim();
+                        },
                         validator: (value) {
                           return null;
                         },
-                        onChanged: (value) {},
+                        onChanged: (value) {
+                          politiciansController.localVerificationModel.value
+                              .documentValue = value?.trim();
+                        },
                         filled: false,
                       ),
                     ],
@@ -177,15 +200,15 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 CommonRadioTile(
                   height: 28.h,
                   selectedValue: politiciansController
-                          .localVerificationModel.value.value ??
+                          .localVerificationModel.value.documentType ??
                       "",
                   radioButtonValue: AppTexts.skip,
                   isImageRequired: false,
                   onPressed: () {
-                    politiciansController.localVerificationModel.value.type =
-                        AppTexts.skip;
-                    politiciansController.localVerificationModel.value.value =
-                        AppTexts.skip;
+                    politiciansController.localVerificationModel.value
+                        .documentType = AppTexts.skip;
+                    politiciansController.localVerificationModel.value
+                        .documentValue = AppTexts.skip;
                     politiciansController.update();
                   },
                 ),

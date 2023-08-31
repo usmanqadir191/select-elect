@@ -44,6 +44,8 @@ class PoliticiansListing extends StatelessWidget {
                             subTitle: AppTexts.addPolitician,
                           ))
                       : ListView.builder(
+                          controller: politicianController
+                              .myPoliticiansScrollController,
                           itemCount:
                               politicianController.globalPoliticians?.length ??
                                   0,

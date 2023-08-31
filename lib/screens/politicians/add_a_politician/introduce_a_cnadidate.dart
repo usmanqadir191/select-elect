@@ -14,7 +14,6 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -258,32 +257,46 @@ class IntroduceACandidate extends StatelessWidget {
                         ),
 
                         ///position name text field
-                        CommonTextFieldNewWithLabel(
-                          initialText: politicianController
-                              .localPoliticalExperience.value.position,
-                          outerLabelText: AppTexts.position,
-                          hintText: AppTexts.position,
+                        CommonDropdownFormField(
+                          label: AppTexts.position,
+                          value: politicianController
+                              .localAnnounceCandidacy.value.position,
                           isRequired: true,
-                          filled: true,
-                          fillColor: AppColors.background,
-                          minLines: 1,
-                          maxLines: 1,
-                          contentPadding: EdgeInsets.symmetric(
-                              horizontal: 12.w, vertical: 12.h),
-                          onSaved: (value) {
-                            politicianController.localAnnounceCandidacy.value
-                                .positionName = value;
-                            politicianController.update();
-                          },
+                          hintText: Text(
+                            AppTexts.countyName,
+                            style: AppTextStyle.bodyNormalRegular.copyWith(
+                                fontSize: 14.sp,
+                                color: AppColors.generalPlaceHolder),
+                          ),
+                          items: Get.find<AppConfigController>()
+                              .positions
+                              .map((GlobalPartyLevelModel item) =>
+                                  DropdownMenuItem<GlobalPartyLevelModel>(
+                                    value: item,
+                                    child: Text(
+                                      item.name ?? "",
+                                      style: AppTextStyle.bodyNormalRegular,
+                                      // overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ))
+                              .toList(),
                           validator: (value) {
-                            return simpleValidator(value, null);
+                            return simpleValidator(value?.name, null);
                           },
-                          onChanged: (value) {
-                            politicianController.localAnnounceCandidacy.value
-                                .positionName = value;
+                          onChanged: (dynamic value) {
+                            politicianController
+                                .localAnnounceCandidacy.value.position = value;
                             politicianController.update();
+                            return null;
+                          },
+                          onSaved: (value) {
+                            politicianController
+                                .localAnnounceCandidacy.value.position = value;
+                            politicianController.update();
+                            return null;
                           },
                         ),
+
                         WidgetSpacer(
                           height: 16.h,
                         ),

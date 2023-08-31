@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -17,12 +18,12 @@ import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_party/party_detail_model.dart';
-import 'package:select_elect/repositories/media_upload_repository.dart';
+import 'package:select_elect/model/local/add_politician/verification_model.dart';
+import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/organization_repository.dart';
 import 'package:select_elect/repositories/party_repository.dart';
 import 'package:select_elect/screens/party/add_party/new_email.dart';
 import 'package:select_elect/screens/party/add_party/new_phone_number.dart';
-import 'package:select_elect/screens/politicians/add_a_politician/verification_model.dart';
 import 'package:select_elect/utils/util.dart';
 
 class PartyController extends GetxController
@@ -39,7 +40,9 @@ class PartyController extends GetxController
           partyDetails: PartyDetailModel(),
           partyContactInfo: PartyContactInfoModel())
       .obs;
-  Rx<VerificationModel> verificationModel = VerificationModel().obs;
+  Rx<VerificationModel> localVerificationModel = VerificationModel(
+          documentType: VerificationDocumentsEnums.passport_id.name)
+      .obs;
   List<AddNewEmailField> emailLists = [];
   List<AddNewPhoneNumber> phoneList = [];
   RxBool partyISPublic = true.obs;
@@ -231,8 +234,9 @@ class PartyController extends GetxController
   ///
   addListenerToOrganizationsScrolling() {
     organizationsListingScrollController!.addListener(() {
-      if (organizationsListingScrollController!.position.maxScrollExtent ==
-          organizationsListingScrollController!.position.pixels) {
+      if (organizationsListingScrollController!.hasClients &&
+          organizationsListingScrollController!.position.maxScrollExtent ==
+              organizationsListingScrollController!.position.pixels) {
         if (myOrganizationPaginationModel.currentPage! <
             myOrganizationPaginationModel.lastPage!) {
           getMyOrganizationsListingRequest(updatePage: true);
@@ -811,7 +815,7 @@ class PartyController extends GetxController
       bool? fromProfile = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      GeneralResponseModel? generalResponseModel = await MediaUploadRepository()
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
           .uploadProfileOrBannerImagesRepo(
               addPartyModel.currentPartyId!.toString(),
               addPartyModel.profilePhoto,
@@ -858,14 +862,19 @@ class PartyController extends GetxController
         selectedPartyId.value = generalResponseModel!.data['id'];
         localAddParty.value.currentPartyId = selectedPartyId.value;
         Util.showToast(generalResponseModel.status!.message!);
-        localAddParty.value.partyDetails = PartyDetailModel();
         localAddParty.value.partyContactInfo = PartyContactInfoModel();
         localAddParty.value.is18YearsOld = false;
         localAddParty.value.isAmericanCitizen = false;
         Util.dismiss();
         myOrganizations ??= [];
-        myOrganizations!
-            .insert(0, GlobalVendorModel.fromJson(generalResponseModel.data));
+        GlobalVendorModel? organization =
+            GlobalVendorModel.fromJson(generalResponseModel.data);
+        organization.page ??= page.Page();
+        organization.page?.address = addPartyModel.partyDetails.address;
+        print("address value => ${addPartyModel.partyDetails.address}");
+        print("organizations details => ${organization.page?.toJson()}");
+        localAddParty.value.partyDetails = PartyDetailModel();
+        myOrganizations!.insert(0, organization);
         updateStep(currentStep.value + 1);
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -1025,5 +1034,30 @@ class PartyController extends GetxController
       Util.dismiss();
       return null;
     }
+  }
+
+  /// add/update verification documents
+  ///
+  Future<GeneralResponseModel?> addUpdateVerificationDocumentsRequest(
+      VerificationModel verificationModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel = await CommonRepository()
+        .addUpdateVerificationDocumentsRepo(verificationModel);
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+      localVerificationModel.value = VerificationModel(
+          documentType: VerificationDocumentsEnums.passport_id.name);
+      Util.dismiss();
+      update();
+      Get.toNamed(routeAddPartySubmit);
+    } else if (generalResponseModel?.status?.success == false &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
   }
 }

@@ -6,7 +6,7 @@ class GlobalPartyLevelModel {
 
   GlobalPartyLevelModel.fromJson(dynamic json) {
     id = json['id'];
-    name = json['name'];
+    name = json['name'] ?? (json['position_name']);
   }
 
   int? id;

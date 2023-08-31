@@ -101,7 +101,31 @@ class AddPolitician extends StatelessWidget {
                                   politiciansController.currentStep.value + 1);
                             }
                           } else {
-                            Get.toNamed(routeAddPoliticianRequestSubmitted);
+                            if (politiciansController.localVerificationModel
+                                    .value.documentValue !=
+                                null) {
+                              if (politiciansController.localVerificationModel
+                                          .value.documentType !=
+                                      null ||
+                                  politiciansController.localVerificationModel
+                                          .value.documentValue !=
+                                      null) {
+                                politiciansController
+                                        .localVerificationModel.value.pageId =
+                                    politiciansController
+                                        .currentPoliticianId.value;
+                                politiciansController
+                                    .addUpdateVerificationDocumentsRepo(
+                                        politiciansController
+                                            .localVerificationModel.value);
+                              } else {
+                                politiciansController.updateStep(
+                                    politiciansController.currentStep.value +
+                                        1);
+                              }
+                            } else {
+                              Get.toNamed(routeAddPoliticianRequestSubmitted);
+                            }
                           }
                         },
                         padding: EdgeInsets.symmetric(

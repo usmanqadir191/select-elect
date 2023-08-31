@@ -129,17 +129,40 @@ class AddNewParty extends StatelessWidget {
                                 partyController.updateStep(
                                     partyController.currentStep.value + 1);
                               } else {
-                                partyController
-                                    .uploadProfileAndBannerImagesRequest(
-                                        partyController.localAddParty.value,
-                                        type: PageTypeEnums.Organization.name);
+                                if (partyController
+                                            .localAddParty.value.profilePhoto !=
+                                        null ||
+                                    partyController
+                                            .localAddParty.value.coverPhoto !=
+                                        null) {
+                                  partyController
+                                      .uploadProfileAndBannerImagesRequest(
+                                          partyController.localAddParty.value,
+                                          type:
+                                              PageTypeEnums.Organization.name);
+                                } else {
+                                  partyController.updateStep(
+                                      partyController.currentStep.value + 1);
+                                }
                               }
                             } else {
                               partyController.updateStep(
                                   partyController.currentStep.value + 1);
                             }
                           } else {
-                            Get.toNamed(routeAddPartySubmit);
+                            if (partyController.localVerificationModel.value
+                                    .documentValue !=
+                                null) {
+                              partyController
+                                      .localVerificationModel.value.pageId =
+                                  partyController.selectedPartyId.value;
+                              partyController
+                                  .addUpdateVerificationDocumentsRequest(
+                                      partyController
+                                          .localVerificationModel.value);
+                            } else {
+                              Get.toNamed(routeAddPartySubmit);
+                            }
                           }
                         },
                         padding: EdgeInsets.symmetric(

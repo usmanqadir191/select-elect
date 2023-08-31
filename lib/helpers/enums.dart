@@ -1,3 +1,4 @@
+// ignore_for_file: constant_identifier_names
 enum UserDataEnums { fName, lName, email, phone, password, confirmPassword }
 
 enum PoliticianNameEnums { prefix, firstName, middleName, lastName, suffix }
@@ -57,5 +58,12 @@ enum VendorContactInfoEnums {
 
 enum VendorDetailEnums { name, address, about, unionShop }
 
-// ignore: constant_identifier_names
 enum PageTypeEnums { Political_Party, Politician, Organization, Vendor }
+
+///verification documents enums
+///
+enum VerificationDocumentsEnums {
+  state_id,
+  passport_id,
+  driving_license_id,
+}

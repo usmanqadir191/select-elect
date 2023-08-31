@@ -5,6 +5,7 @@ import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -12,6 +13,7 @@ import 'package:select_elect/screens/components/text_field/common_textfield_with
 
 class PartyVerifyDocument extends StatelessWidget {
   final bool? showAppBar;
+
   const PartyVerifyDocument({super.key, this.showAppBar});
 
   @override
@@ -49,16 +51,19 @@ class PartyVerifyDocument extends StatelessWidget {
               ),
               CommonRadioTile(
                 height: 28.h,
-                selectedValue: partyCon.verificationModel.value.value ?? "",
-                radioButtonValue: AppTexts.passport,
+                selectedValue:
+                    partyCon.localVerificationModel.value.documentType ?? "",
+                title: AppTexts.passport,
+                radioButtonValue: VerificationDocumentsEnums.passport_id.name,
                 isImageRequired: false,
                 onPressed: () {
-                  partyCon.verificationModel.value.type = AppTexts.passport;
-                  partyCon.verificationModel.value.value = AppTexts.passport;
+                  partyCon.localVerificationModel.value.documentType =
+                      VerificationDocumentsEnums.passport_id.name;
                   partyCon.update();
                 },
               ),
-              if (partyCon.verificationModel.value.value == AppTexts.passport)
+              if (partyCon.localVerificationModel.value.documentType ==
+                  VerificationDocumentsEnums.passport_id.name)
                 Column(
                   children: [
                     WidgetSpacer(
@@ -70,13 +75,19 @@ class PartyVerifyDocument extends StatelessWidget {
                       isRequired: false,
                       hintText: AppTexts.passportId,
                       capitalization: TextCapitalization.none,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                      onSaved: (value) {},
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
+                      onSaved: (value) {
+                        partyCon.localVerificationModel.value.documentValue =
+                            value;
+                      },
                       validator: (value) {
                         return null;
                       },
-                      onChanged: (value) {},
+                      onChanged: (value) {
+                        partyCon.localVerificationModel.value.documentValue =
+                            value;
+                      },
                       filled: false,
                     ),
                   ],
@@ -86,16 +97,20 @@ class PartyVerifyDocument extends StatelessWidget {
               ),
               CommonRadioTile(
                 height: 28.h,
-                selectedValue: partyCon.verificationModel.value.value ?? "",
-                radioButtonValue: AppTexts.drivingLicense,
+                selectedValue:
+                    partyCon.localVerificationModel.value.documentType ?? "",
+                title: AppTexts.drivingLicense,
+                radioButtonValue:
+                    VerificationDocumentsEnums.driving_license_id.name,
                 isImageRequired: false,
                 onPressed: () {
-                  partyCon.verificationModel.value.type = AppTexts.drivingLicense;
-                  partyCon.verificationModel.value.value = AppTexts.drivingLicense;
+                  partyCon.localVerificationModel.value.documentType =
+                      VerificationDocumentsEnums.driving_license_id.name;
                   partyCon.update();
                 },
               ),
-              if (partyCon.verificationModel.value.value == AppTexts.drivingLicense)
+              if (partyCon.localVerificationModel.value.documentType ==
+                  VerificationDocumentsEnums.driving_license_id.name)
                 Column(
                   children: [
                     WidgetSpacer(
@@ -107,13 +122,19 @@ class PartyVerifyDocument extends StatelessWidget {
                       isRequired: false,
                       hintText: AppTexts.drivingLicenceId,
                       capitalization: TextCapitalization.none,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                      onSaved: (value) {},
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
+                      onSaved: (value) {
+                        partyCon.localVerificationModel.value.documentValue =
+                            value;
+                      },
                       validator: (value) {
                         return null;
                       },
-                      onChanged: (value) {},
+                      onChanged: (value) {
+                        partyCon.localVerificationModel.value.documentValue =
+                            value;
+                      },
                       filled: false,
                     ),
                   ],
@@ -123,16 +144,19 @@ class PartyVerifyDocument extends StatelessWidget {
               ),
               CommonRadioTile(
                 height: 28.h,
-                selectedValue: partyCon.verificationModel.value.value ?? "",
-                radioButtonValue: AppTexts.stateID,
+                selectedValue:
+                    partyCon.localVerificationModel.value.documentType ?? "",
+                title: AppTexts.stateID,
+                radioButtonValue: VerificationDocumentsEnums.state_id.name,
                 isImageRequired: false,
                 onPressed: () {
-                  partyCon.verificationModel.value.type = AppTexts.stateID;
-                  partyCon.verificationModel.value.value = AppTexts.stateID;
+                  partyCon.localVerificationModel.value.documentType =
+                      VerificationDocumentsEnums.state_id.name;
                   partyCon.update();
                 },
               ),
-              if (partyCon.verificationModel.value.value == AppTexts.stateID)
+              if (partyCon.localVerificationModel.value.documentType ==
+                  VerificationDocumentsEnums.state_id.name)
                 Column(
                   children: [
                     WidgetSpacer(
@@ -144,13 +168,21 @@ class PartyVerifyDocument extends StatelessWidget {
                       isRequired: false,
                       hintText: AppTexts.stateID,
                       capitalization: TextCapitalization.none,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                      onSaved: (value) {},
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
+                      onSaved: (value) {
+                        partyCon.localVerificationModel.value.documentValue =
+                            value;
+                        partyCon.update();
+                      },
                       validator: (value) {
                         return null;
                       },
-                      onChanged: (value) {},
+                      onChanged: (value) {
+                        partyCon.localVerificationModel.value.documentValue =
+                            value;
+                        partyCon.update();
+                      },
                       filled: false,
                     ),
                   ],
@@ -160,12 +192,15 @@ class PartyVerifyDocument extends StatelessWidget {
               ),
               CommonRadioTile(
                 height: 28.h,
-                selectedValue: partyCon.verificationModel.value.value ?? "",
+                selectedValue:
+                    partyCon.localVerificationModel.value.documentType ?? "",
                 radioButtonValue: AppTexts.skip,
                 isImageRequired: false,
                 onPressed: () {
-                  partyCon.verificationModel.value.type = AppTexts.skip;
-                  partyCon.verificationModel.value.value = AppTexts.skip;
+                  partyCon.localVerificationModel.value.documentType =
+                      AppTexts.skip;
+                  partyCon.localVerificationModel.value.documentValue =
+                      AppTexts.skip;
                   partyCon.update();
                 },
               ),
