@@ -50,6 +50,7 @@ import 'package:select_elect/screens/party/add_party/add_new_party.dart';
 import 'package:select_elect/screens/party/add_party/add_party_details.dart';
 import 'package:select_elect/screens/party/add_party/add_party_submit_success.dart';
 import 'package:select_elect/screens/party/add_party/introduce_party.dart';
+import 'package:select_elect/screens/party/add_party/party_verify_document.dart';
 import 'package:select_elect/screens/party/edit_party/edit_party.dart';
 import 'package:select_elect/screens/party/party_screen.dart';
 import 'package:select_elect/screens/party/view_party/party_state.dart';
@@ -80,6 +81,7 @@ import 'package:select_elect/screens/vendor/add_vendor/contact_info.dart';
 import 'package:select_elect/screens/vendor/add_vendor/intro_vendor.dart';
 import 'package:select_elect/screens/vendor/add_vendor/vendor_details.dart';
 import 'package:select_elect/screens/vendor/add_vendor/vendor_form_scucess.dart';
+import 'package:select_elect/screens/vendor/add_vendor/vendor_verify_document.dart';
 import 'package:select_elect/screens/vendor/edit_vendor/edit_vendor_profile.dart';
 import 'package:select_elect/screens/vendor/vendor_screen.dart';
 import 'package:select_elect/screens/vendor/view_vendor_profile/vendor_all_stats/vendor_stats.dart';
@@ -114,18 +116,26 @@ const routeImagePostPreview = '/routeImagePostPreview';
 const routeVideoPostPreview = '/routeVideoPostPreview';
 const routeDiscoverMore = '/routeDiscoverMore';
 const routeSearch = '/routeSearch';
+
+///politician routes
 const routePoliticiansScreen = '/routePoliticiansScreen';
 const routeIntroducePolitician = '/routeIntroducePolitician';
 const routeAddPolitician = '/routeAddPolitician';
-const routeAddPoliticianRequestSubmitted = '/routeAddPoliticianRequestSubmitted';
+const routeAddPoliticianRequestSubmitted =
+    '/routeAddPoliticianRequestSubmitted';
 const routeEditPoliticianProfile = '/routeEditPoliticianProfile';
 const routePoliticianName = '/routePoliticianName';
 const routePoliticianOfficialInfo = '/routePoliticianOfficialInfo';
 const routePoliticianExperience = '/routePoliticianExperience';
-const routePoliticianProfessionalExperience = '/routePoliticianProfessionalExperience';
-const routePoliticianVolunteerExperience = '/routePoliticianVolunteerExperience';
+const routePoliticianProfessionalExperience =
+    '/routePoliticianProfessionalExperience';
+const routePoliticianVolunteerExperience =
+    '/routePoliticianVolunteerExperience';
 const routePoliticianEducation = '/routePoliticianEducation';
 const routePoliticianPositionIssues = '/routePoliticianPositionIssues';
+const routeAnnounceCandidacy = '/routeAnnounceCandidacy';
+
+///party routes
 const routeParties = '/routeParties';
 const routeIntroParty = '/routeIntroParty';
 const routeAddParty = '/routeAddParty';
@@ -136,7 +146,13 @@ const routePartyContactInfo = '/routePartyContactInfo';
 const routePartyUploadManifesto = '/routePartyUploadManifesto';
 const routeViewPartyScreen = '/routeViewPartyScreen';
 const routeViewPartyStat = '/routeViewPartyStat';
+const routeVerifyPartyDocuments = '/PartyVerifyDocument';
+
+///organization routes
 const routeOrganizationDetail = '/routeOrganizationDetail';
+const routeOrganizations = '/routeOrganizations';
+
+///vendor routes
 const routeVendorScreen = '/routeVendorScreen';
 const routeIntroVendor = '/vendorController';
 const routeAddAnVendor = '/routeAddAnVendor';
@@ -146,17 +162,24 @@ const routeViewVendorStats = '/routeViewVendorStats';
 const routeEditVendorProfile = '/routeEditVendorProfile';
 const routeVendorDetailForm = '/routeVendorDetailForm';
 const routeVendorContactInfo = '/routeVendorContactInfo';
+const routeVendorVerificationDocs = '/routeVendorVerificationDocs';
+
+///issues routes
 const routeIssuesScreen = '/routeIssuesScreen';
 const routeViewIssue = '/routeViewIssue';
 const routeViewIssueStats = '/routeViewIssueStats';
-const routeOrganizations = '/routeOrganizations';
+
+///report routes
 const routeReport = '/routeReport';
 const routeReportSuccess = '/routeReportSuccess';
+
+///notification routes
 const routeNotificationReportDetail = '/routeNotificationReportDetail';
 const routeNotificationSendAppeal = '/routeNotificationSendAppeal';
 const routeNotificationAppealDetails = '/routeNotificationAppealDetails';
 const routeAccountAccessBlock = '/routeAccountAccessBlock';
-const routeAnnounceCandidacy = '/routeAnnounceCandidacy';
+
+///general user routes
 const routeEditUserProfile = '/routeEditUserProfile';
 const routeEditUserAbout = '/routeEditUserAbout';
 const routeEditUserDetail = '/routeEditUserDetail';
@@ -171,13 +194,15 @@ class Routes {
         name: routeOnBoarding,
         page: () => const TKDismiss(OnBoarding()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeLogin,
         page: () => TKDismiss(LoginScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeHome,
@@ -189,13 +214,15 @@ class Routes {
               isLogin: Get.arguments as bool?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeSignUp,
         page: () => TKDismiss(SignUpScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeHomeBallotResult,
@@ -255,7 +282,8 @@ class Routes {
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeChangePassword,
@@ -263,7 +291,8 @@ class Routes {
               email: Get.arguments as String?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeEndorse,
@@ -316,7 +345,8 @@ class Routes {
         name: routeSearch,
         page: () => const TKDismiss(SearchScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<DiscoverSearchController>(() => DiscoverSearchController());
+          Get.lazyPut<DiscoverSearchController>(
+              () => DiscoverSearchController());
         })),
     GetPage(
         name: routePoliticiansScreen,
@@ -450,6 +480,12 @@ class Routes {
       )),
     ),
     GetPage(
+      name: routeVerifyPartyDocuments,
+      page: () => TKDismiss(PartyVerifyDocument(
+        showAppBar: Get.arguments as bool,
+      )),
+    ),
+    GetPage(
       name: routeViewPartyStat,
       page: () => TKDismiss(PartyStates(
         isPrivateView: Get.arguments as bool,
@@ -503,6 +539,12 @@ class Routes {
       name: routeViewVendor,
       page: () => TKDismiss(ViewVendorScreen(
         isPrivateView: Get.arguments as bool,
+      )),
+    ),
+    GetPage(
+      name: routeVendorVerificationDocs,
+      page: () => TKDismiss(VendorVerifyDocument(
+        showAppBar: Get.arguments as bool,
       )),
     ),
     GetPage(

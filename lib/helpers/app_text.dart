@@ -5,6 +5,7 @@ class AppTexts {
   static const String hiveIsLogin = "isLogin";
   static const String hiveIsGuest = "isGuest";
   static const String hiveToken = "hiveToken";
+  static const String configGetTime = "configGetTime";
 
   ///splash and on boarding app texts
   ///
@@ -470,6 +471,7 @@ class AppTexts {
   static const String candidateDetailsDescription =
       "Only add this info if you are running for an election. This will help voters find candidates near them";
   static const String announceCandidacy = "Announce Candidacy";
+  static const String removeCandidacy = "Remove Candidacy";
   static const String profilePicture = "Profile Picture";
   static const String coverPhoto = "Cover Photo";
   static const String camera = "Camera";

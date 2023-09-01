@@ -1156,17 +1156,23 @@ class PoliticianController extends GetxController
 
   /// add/update verification documents
   ///
-  Future<GeneralResponseModel?> addUpdateVerificationDocumentsRepo(
-      VerificationModel verificationModel) async {
+  Future<GeneralResponseModel?> addUpdateVerificationDocumentsRequest(
+      VerificationModel verificationModel,
+      {bool? isUpdate = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .addUpdateVerificationDocumentsRepo(verificationModel);
+          .addUpdateVerificationDocumentsRepo(verificationModel,
+              isUpdate: isUpdate);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         localVerificationModel.value = VerificationModel();
         Util.dismiss();
-        Get.toNamed(routeAddPoliticianRequestSubmitted);
+        if (isUpdate!) {
+          Get.back();
+        } else {
+          Get.toNamed(routeAddPoliticianRequestSubmitted);
+        }
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

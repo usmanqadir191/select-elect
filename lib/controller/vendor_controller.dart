@@ -605,18 +605,24 @@ class VendorController extends GetxController
 
   /// add/update verification documents
   ///
-  Future<GeneralResponseModel?> addUpdateVerificationDocumentsRepo(
-      VerificationModel verificationModel) async {
+  Future<GeneralResponseModel?> addUpdateVerificationDocumentsRequest(
+      VerificationModel verificationModel,
+      {bool? isUpdate = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel = await CommonRepository()
-        .addUpdateVerificationDocumentsRepo(verificationModel);
+        .addUpdateVerificationDocumentsRepo(verificationModel,
+            isUpdate: isUpdate);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
       localVerificationModel.value = VerificationModel(
           documentType: VerificationDocumentsEnums.passport_id.name);
       Util.dismiss();
       update();
-      Get.toNamed(routeVendorSuccess);
+      if (isUpdate == false) {
+        Get.toNamed(routeVendorSuccess);
+      } else {
+        Get.back();
+      }
     } else if (generalResponseModel?.status?.success == false &&
         generalResponseModel?.status?.message != null) {
       Util.dismiss();

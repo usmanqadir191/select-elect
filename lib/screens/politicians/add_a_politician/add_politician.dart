@@ -115,7 +115,7 @@ class AddPolitician extends StatelessWidget {
                                     politiciansController
                                         .currentPoliticianId.value;
                                 politiciansController
-                                    .addUpdateVerificationDocumentsRepo(
+                                    .addUpdateVerificationDocumentsRequest(
                                         politiciansController
                                             .localVerificationModel.value);
                               } else {

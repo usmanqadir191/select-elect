@@ -1039,10 +1039,12 @@ class PartyController extends GetxController
   /// add/update verification documents
   ///
   Future<GeneralResponseModel?> addUpdateVerificationDocumentsRequest(
-      VerificationModel verificationModel) async {
+      VerificationModel verificationModel,
+      {bool? isUpdate = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel = await CommonRepository()
-        .addUpdateVerificationDocumentsRepo(verificationModel);
+        .addUpdateVerificationDocumentsRepo(verificationModel,
+            isUpdate: isUpdate);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
       localVerificationModel.value = VerificationModel(

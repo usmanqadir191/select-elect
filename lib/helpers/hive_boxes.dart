@@ -13,6 +13,7 @@ class Boxes {
   static Box getToken() => Hive.box(AppTexts.hiveToken);
 
   static Box getConfig() => Hive.box(AppTexts.appConfig);
+  static Box getConfigTime() => Hive.box(AppTexts.configGetTime);
 
 //Current Working Base Url
 // static Box getCurrentWorkingUrl() => Hive.box(AppTexts.hiveCurrentWorkingUrl);

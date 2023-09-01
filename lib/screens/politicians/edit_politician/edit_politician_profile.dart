@@ -196,6 +196,14 @@ class EditPoliticianProfile extends StatelessWidget {
                   Get.toNamed(routePoliticianEducation, arguments: true);
                 },
               ),
+              if (politicianController.politicianDetail?.page?.isOfficial != 1)
+                EditProfileOfListItem(
+                  heading: AppTexts.verifyDocument,
+                  items: AppTexts.makeYourPageOfficial,
+                  onTap: () {
+                    // Get.toNamed(routePoliticianPositionIssues, arguments: true);
+                  },
+                ),
               WidgetSpacer(
                 height: 16.h,
               ),

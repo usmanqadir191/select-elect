@@ -123,7 +123,7 @@ class EditVendorProfile extends StatelessWidget {
                 height: 16.h,
               ),
               Text(
-                AppTexts.editProfileOf,
+                "${AppTexts.editProfileOf} ${vendorController.vendorOrBusinessDetail?.name}",
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(
@@ -144,13 +144,15 @@ class EditVendorProfile extends StatelessWidget {
                   Get.toNamed(routeVendorContactInfo, arguments: true);
                 },
               ),
-              EditProfileOfListItem(
-                heading: AppTexts.verifyDocument,
-                items: AppTexts.makeYourPageOfficial,
-                onTap: () {
-                  // Get.toNamed(routePoliticianPositionIssues, arguments: true);
-                },
-              ),
+              if (vendorController.vendorOrBusinessDetail?.page?.isOfficial !=
+                  1)
+                EditProfileOfListItem(
+                  heading: AppTexts.verifyDocument,
+                  items: AppTexts.makeYourPageOfficial,
+                  onTap: () {
+                    Get.toNamed(routeVendorVerificationDocs, arguments: true);
+                  },
+                ),
               WidgetSpacer(
                 height: 16.h,
               ),

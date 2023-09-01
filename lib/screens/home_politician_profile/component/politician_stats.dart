@@ -18,7 +18,11 @@ class PoliticianStats extends StatelessWidget {
   final String? partyName, state, county;
   final String politicianName, position, positionDate;
   final String followers, endorsements, likes, volunteers;
-  final bool? isPrivateView, showRunningNote, isPosition, isPolitician;
+  final bool? isPrivateView,
+      showRunningNote,
+      isPosition,
+      isPolitician,
+      isOfficial;
   final Function() followOnTap,
       endorseOnTap,
       likeOnTap,
@@ -28,7 +32,8 @@ class PoliticianStats extends StatelessWidget {
       endorsementOnTap,
       likesOnTap,
       volunteerOnTap,
-      endorseByOnTap;
+      endorseByOnTap,
+      removeCandidacyOnTap;
 
   const PoliticianStats({
     super.key,
@@ -56,6 +61,8 @@ class PoliticianStats extends StatelessWidget {
     this.likesOnTap,
     this.volunteerOnTap,
     this.endorseByOnTap,
+    this.isOfficial,
+    this.removeCandidacyOnTap,
   });
 
   @override
@@ -349,20 +356,28 @@ class PoliticianStats extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
             ),
           ),
-        if ((isPrivateView ?? false) && isPolitician == true)
+        if ((isPrivateView ?? false) &&
+            isPolitician == true &&
+            isOfficial == false)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
             child: SizedBox(
               height: 52.h,
               width: double.infinity,
               child: MainButton(
-                  onTap: () {
-                    Get.toNamed(routeAnnounceCandidacy, arguments: true);
-                  },
+                  onTap: removeCandidacyOnTap ??
+                      () {
+                        Get.toNamed(routeAnnounceCandidacy, arguments: true);
+                      },
                   isActive: true,
+                  color: removeCandidacyOnTap != null
+                      ? AppColors.statesError500
+                      : AppColors.primary,
                   padding:
                       EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
-                  title: AppTexts.announceCandidacy),
+                  title: removeCandidacyOnTap != null
+                      ? AppTexts.removeCandidacy
+                      : AppTexts.announceCandidacy),
             ),
           ),
       ],

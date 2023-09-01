@@ -7,6 +7,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
@@ -24,7 +25,10 @@ class VerificationDocumentsScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                title:
+                    politiciansController.politicianDetail?.page?.displayName ??
+                        "",
+                centerTitle: false)
             : null,
         body: SingleChildScrollView(
           child: Padding(
@@ -212,6 +216,43 @@ class VerificationDocumentsScreen extends StatelessWidget {
                     politiciansController.update();
                   },
                 ),
+                if (showAppBar == true)
+                  WidgetSpacer(
+                    height: 24.h,
+                  ),
+                if (showAppBar == true)
+                  SizedBox(
+                    width: double.infinity,
+                    child: MainButton(
+                        onTap: () {
+                          if (politiciansController.localVerificationModel.value
+                                      .documentValue !=
+                                  null &&
+                              politiciansController.localVerificationModel.value
+                                      .documentValue !=
+                                  AppTexts.skip) {
+                            politiciansController
+                                    .localVerificationModel.value.pageId =
+                                politiciansController.currentPoliticianId.value;
+                            politiciansController
+                                    .localVerificationModel.value.id =
+                                politiciansController.currentPoliticianId.value;
+                            politiciansController
+                                .addUpdateVerificationDocumentsRequest(
+                                    politiciansController
+                                        .localVerificationModel.value,
+                                    isUpdate: true);
+                          }
+                        },
+                        isActive: politiciansController.localVerificationModel
+                                    .value.documentValue !=
+                                null
+                            ? true
+                            : false,
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 20.w, vertical: 8.5.h),
+                        title: AppTexts.update),
+                  ),
                 WidgetSpacer(
                   height: 40.h,
                 ),

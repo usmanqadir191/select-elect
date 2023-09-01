@@ -5,10 +5,13 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+
+import '../../components/buttons/main_button.dart';
 
 class VendorVerifyDocument extends StatelessWidget {
   final bool? showAppBar;
@@ -23,7 +26,8 @@ class VendorVerifyDocument extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                title: "${vendorCon.vendorOrBusinessDetail?.name}",
+                centerTitle: false)
             : null,
         body: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
@@ -51,19 +55,18 @@ class VendorVerifyDocument extends StatelessWidget {
               CommonRadioTile(
                 height: 28.h,
                 selectedValue:
-                    vendorCon.localVerificationModel.value.documentValue ?? "",
-                radioButtonValue: AppTexts.passport,
+                    vendorCon.localVerificationModel.value.documentType ?? "",
+                title: AppTexts.passportId,
+                radioButtonValue: VerificationDocumentsEnums.passport_id.name,
                 isImageRequired: false,
                 onPressed: () {
                   vendorCon.localVerificationModel.value.documentType =
-                      AppTexts.passport;
-                  vendorCon.localVerificationModel.value.documentValue =
-                      AppTexts.passport;
+                      VerificationDocumentsEnums.passport_id.name;
                   vendorCon.update();
                 },
               ),
-              if (vendorCon.localVerificationModel.value.documentValue ==
-                  AppTexts.passport)
+              if (vendorCon.localVerificationModel.value.documentType ==
+                  VerificationDocumentsEnums.passport_id.name)
                 Column(
                   children: [
                     WidgetSpacer(
@@ -77,11 +80,19 @@ class VendorVerifyDocument extends StatelessWidget {
                       capitalization: TextCapitalization.none,
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 12.h),
-                      onSaved: (value) {},
+                      onSaved: (value) {
+                        vendorCon.localVerificationModel.value.documentValue =
+                            value;
+                        vendorCon.update();
+                      },
                       validator: (value) {
                         return null;
                       },
-                      onChanged: (value) {},
+                      onChanged: (value) {
+                        vendorCon.localVerificationModel.value.documentValue =
+                            value;
+                        vendorCon.update();
+                      },
                       filled: false,
                     ),
                   ],
@@ -92,19 +103,19 @@ class VendorVerifyDocument extends StatelessWidget {
               CommonRadioTile(
                 height: 28.h,
                 selectedValue:
-                    vendorCon.localVerificationModel.value.documentValue ?? "",
-                radioButtonValue: AppTexts.drivingLicense,
+                    vendorCon.localVerificationModel.value.documentType ?? "",
+                title: AppTexts.drivingLicense,
+                radioButtonValue:
+                    VerificationDocumentsEnums.driving_license_id.name,
                 isImageRequired: false,
                 onPressed: () {
                   vendorCon.localVerificationModel.value.documentType =
-                      AppTexts.drivingLicense;
-                  vendorCon.localVerificationModel.value.documentValue =
-                      AppTexts.drivingLicense;
+                      VerificationDocumentsEnums.driving_license_id.name;
                   vendorCon.update();
                 },
               ),
-              if (vendorCon.localVerificationModel.value.documentValue ==
-                  AppTexts.drivingLicense)
+              if (vendorCon.localVerificationModel.value.documentType ==
+                  VerificationDocumentsEnums.driving_license_id.name)
                 Column(
                   children: [
                     WidgetSpacer(
@@ -118,11 +129,19 @@ class VendorVerifyDocument extends StatelessWidget {
                       capitalization: TextCapitalization.none,
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 12.h),
-                      onSaved: (value) {},
+                      onSaved: (value) {
+                        vendorCon.localVerificationModel.value.documentValue =
+                            value;
+                        vendorCon.update();
+                      },
                       validator: (value) {
                         return null;
                       },
-                      onChanged: (value) {},
+                      onChanged: (value) {
+                        vendorCon.localVerificationModel.value.documentValue =
+                            value;
+                        vendorCon.update();
+                      },
                       filled: false,
                     ),
                   ],
@@ -133,19 +152,18 @@ class VendorVerifyDocument extends StatelessWidget {
               CommonRadioTile(
                 height: 28.h,
                 selectedValue:
-                    vendorCon.localVerificationModel.value.documentValue ?? "",
-                radioButtonValue: AppTexts.stateID,
+                    vendorCon.localVerificationModel.value.documentType ?? "",
+                title: AppTexts.stateID,
+                radioButtonValue: VerificationDocumentsEnums.state_id.name,
                 isImageRequired: false,
                 onPressed: () {
                   vendorCon.localVerificationModel.value.documentType =
-                      AppTexts.stateID;
-                  vendorCon.localVerificationModel.value.documentValue =
-                      AppTexts.stateID;
+                      VerificationDocumentsEnums.state_id.name;
                   vendorCon.update();
                 },
               ),
-              if (vendorCon.localVerificationModel.value.documentValue ==
-                  AppTexts.stateID)
+              if (vendorCon.localVerificationModel.value.documentType ==
+                  VerificationDocumentsEnums.state_id.name)
                 Column(
                   children: [
                     WidgetSpacer(
@@ -159,11 +177,19 @@ class VendorVerifyDocument extends StatelessWidget {
                       capitalization: TextCapitalization.none,
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 12.h),
-                      onSaved: (value) {},
+                      onSaved: (value) {
+                        vendorCon.localVerificationModel.value.documentValue =
+                            value;
+                        vendorCon.update();
+                      },
                       validator: (value) {
                         return null;
                       },
-                      onChanged: (value) {},
+                      onChanged: (value) {
+                        vendorCon.localVerificationModel.value.documentValue =
+                            value;
+                        vendorCon.update();
+                      },
                       filled: false,
                     ),
                   ],
@@ -185,6 +211,39 @@ class VendorVerifyDocument extends StatelessWidget {
                   vendorCon.update();
                 },
               ),
+              if (showAppBar == true)
+                WidgetSpacer(
+                  height: 24.h,
+                ),
+              if (showAppBar == true)
+                SizedBox(
+                  width: double.infinity,
+                  child: MainButton(
+                      onTap: () {
+                        if (vendorCon.localVerificationModel.value
+                                    .documentValue !=
+                                null &&
+                            vendorCon.localVerificationModel.value
+                                    .documentValue !=
+                                AppTexts.skip) {
+                          vendorCon.localVerificationModel.value.pageId =
+                              vendorCon.currentVendorId!.value;
+                          vendorCon.localVerificationModel.value.id =
+                              vendorCon.currentVendorId!.value;
+                          vendorCon.addUpdateVerificationDocumentsRequest(
+                              vendorCon.localVerificationModel.value,
+                              isUpdate: true);
+                        }
+                      },
+                      isActive: vendorCon
+                                  .localVerificationModel.value.documentValue !=
+                              null
+                          ? true
+                          : false,
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 20.w, vertical: 8.5.h),
+                      title: AppTexts.update),
+                ),
               WidgetSpacer(
                 height: 40.h,
               ),

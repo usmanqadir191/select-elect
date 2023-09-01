@@ -1,4 +1,5 @@
 import 'package:select_elect/model/global/page.dart';
+import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/professional_exp_model.dart';
@@ -18,6 +19,8 @@ class GlobalPoliticianModel {
     this.politicalExperiences,
     this.professionalExperiences,
     this.educations,
+    this.volunteerWorks,
+    this.candidacyDetails,
     this.createdBy,
     this.updatedBy,
     this.createdAt,
@@ -53,6 +56,10 @@ class GlobalPoliticianModel {
           json['volunteer_details']
               .map((e) => VolunteerWorkExpModel.fromJson(e))).toList();
     }
+    if (json['candidate_detail'] != null) {
+      candidacyDetails =
+          AnnounceCandidacyModel.fromJson(json['candidate_detail']);
+    }
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
     createdAt = json['created_at'];
@@ -72,6 +79,7 @@ class GlobalPoliticianModel {
   List<ProfessionalExperienceModel>? professionalExperiences;
   List<EducationModel>? educations;
   List<VolunteerWorkExpModel>? volunteerWorks;
+  AnnounceCandidacyModel? candidacyDetails;
   int? createdBy;
   int? updatedBy;
   String? createdAt;

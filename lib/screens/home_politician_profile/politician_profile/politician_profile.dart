@@ -186,12 +186,26 @@ class PoliticianProfile extends StatelessWidget {
                                 },
                                 likeOnTap: () {},
                                 becomeVolunteerOnTap: () {
-                                  // Util().volunteeringDialog();
                                   Get.toNamed(routeBecomeVolunteer);
                                 },
                                 editProfileOnTap: () {
                                   Get.toNamed(routeEditPoliticianProfile);
                                 },
+                                removeCandidacyOnTap: politicianController
+                                            .politicianDetail
+                                            ?.candidacyDetails !=
+                                        null
+                                    ? () {
+                                        ///TODO fo remove candidacy
+                                      }
+                                    : null,
+                                isOfficial: politicianController
+                                            .politicianDetail
+                                            ?.page
+                                            ?.isOfficial ==
+                                        1
+                                    ? true
+                                    : false,
                               ),
                             ),
                             SliverPersistentHeader(

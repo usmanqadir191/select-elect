@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -94,7 +93,13 @@ class AddNewVendor extends StatelessWidget {
                                   vendorController.currentStep.value + 1);
                             }
                           } else {
-                            Get.toNamed(routeVendorSuccess);
+                            vendorController
+                                    .localVerificationModel.value.pageId =
+                                vendorController.currentVendorId!.value;
+                            vendorController
+                                .addUpdateVerificationDocumentsRequest(
+                                    vendorController
+                                        .localVerificationModel.value);
                           }
                         },
                         padding: EdgeInsets.symmetric(

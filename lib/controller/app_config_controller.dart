@@ -26,6 +26,7 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalPartyLevelModel> partyAffiliations = [];
   List<GlobalPartyLevelModel> electionTypes = [];
   List<GlobalPartyLevelModel> positions = [];
+  List<GlobalPartyLevelModel> pageTypes = [];
 
   ///load countries data from assets
   loadCountriesJsonFile(BuildContext context) async {
@@ -204,6 +205,9 @@ class AppConfigController extends GetxController implements GetxService {
     return futureYears;
   }
 
+  ///function to get actual page type
+  ///name from short name
+
   ///get counties from state id API request
   ///
   getConfigDataRequest({bool? getFromServer = false}) async {
@@ -211,11 +215,24 @@ class AppConfigController extends GetxController implements GetxService {
     try {
       GeneralResponseModel? generalResponseModel;
       Map<dynamic, dynamic>? configData = await getAppConfigs();
-      if (configData != null && getFromServer == false) {
+      final configTimeBox = Boxes.getConfigTime();
+      final DateTime? lastHitTime =
+          await configTimeBox.get(AppTexts.configGetTime);
+      if (configData != null &&
+          getFromServer == false &&
+          (lastHitTime != null &&
+              (DateTime.now()
+                      .toUtc()
+                      .toLocal()
+                      .difference(lastHitTime.toLocal())
+                      .inHours <=
+                  12))) {
         generalResponseModel = GeneralResponseModel(
             status: Status(success: true), data: configData);
       } else {
         generalResponseModel = await AppConfigRepository().getConfigDataRepo();
+        final appConfigTimeBox = Boxes.getConfigTime();
+        appConfigTimeBox.put(AppTexts.configGetTime, DateTime.now().toUtc());
       }
       if (generalResponseModel?.status?.success == true) {
         final appConfigBox = Boxes.getConfig();
@@ -237,6 +254,9 @@ class AppConfigController extends GetxController implements GetxService {
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
         positions = List<GlobalPartyLevelModel>.from(generalResponseModel
             .data['positions']
+            .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+        pageTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
+            .data['page_types']
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
         states = List<GlobalStateModel>.from(generalResponseModel.data['states']
             .map((e) => GlobalStateModel.fromJson(e))).toList();

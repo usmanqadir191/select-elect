@@ -7,6 +7,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
@@ -24,7 +25,8 @@ class PartyVerifyDocument extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-              )
+                title: partyCon.partyDetail?.name ?? "",
+                centerTitle: false)
             : null,
         body: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
@@ -80,6 +82,7 @@ class PartyVerifyDocument extends StatelessWidget {
                       onSaved: (value) {
                         partyCon.localVerificationModel.value.documentValue =
                             value;
+                        partyCon.update();
                       },
                       validator: (value) {
                         return null;
@@ -87,6 +90,7 @@ class PartyVerifyDocument extends StatelessWidget {
                       onChanged: (value) {
                         partyCon.localVerificationModel.value.documentValue =
                             value;
+                        partyCon.update();
                       },
                       filled: false,
                     ),
@@ -127,6 +131,7 @@ class PartyVerifyDocument extends StatelessWidget {
                       onSaved: (value) {
                         partyCon.localVerificationModel.value.documentValue =
                             value;
+                        partyCon.update();
                       },
                       validator: (value) {
                         return null;
@@ -134,6 +139,7 @@ class PartyVerifyDocument extends StatelessWidget {
                       onChanged: (value) {
                         partyCon.localVerificationModel.value.documentValue =
                             value;
+                        partyCon.update();
                       },
                       filled: false,
                     ),
@@ -204,6 +210,39 @@ class PartyVerifyDocument extends StatelessWidget {
                   partyCon.update();
                 },
               ),
+              if (showAppBar == true)
+                WidgetSpacer(
+                  height: 24.h,
+                ),
+              if (showAppBar == true)
+                SizedBox(
+                  width: double.infinity,
+                  child: MainButton(
+                      onTap: () {
+                        if (partyCon.localVerificationModel.value
+                                    .documentValue !=
+                                null &&
+                            partyCon.localVerificationModel.value
+                                    .documentValue !=
+                                AppTexts.skip) {
+                          partyCon.localVerificationModel.value.pageId =
+                              partyCon.selectedPartyId.value;
+                          partyCon.localVerificationModel.value.id =
+                              partyCon.selectedPartyId.value;
+                          partyCon.addUpdateVerificationDocumentsRequest(
+                              partyCon.localVerificationModel.value,
+                              isUpdate: true);
+                        }
+                      },
+                      isActive:
+                          partyCon.localVerificationModel.value.documentValue !=
+                                  null
+                              ? true
+                              : false,
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 20.w, vertical: 8.5.h),
+                      title: AppTexts.update),
+                ),
               WidgetSpacer(
                 height: 40.h,
               ),

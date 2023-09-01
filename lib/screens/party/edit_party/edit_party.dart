@@ -165,13 +165,14 @@ class EditPartyDetail extends StatelessWidget {
                     Get.toNamed(routePoliticianPositionIssues, arguments: true);
                   },
                 ),
-              EditProfileOfListItem(
-                heading: AppTexts.verifyDocument,
-                items: AppTexts.makeYourPageOfficial,
-                onTap: () {
-                  // Get.toNamed(routePoliticianPositionIssues, arguments: true);
-                },
-              ),
+              if (partyController.partyDetail?.page?.isOfficial != 1)
+                EditProfileOfListItem(
+                  heading: AppTexts.verifyDocument,
+                  items: AppTexts.makeYourPageOfficial,
+                  onTap: () {
+                    Get.toNamed(routeVerifyPartyDocuments, arguments: true);
+                  },
+                ),
               WidgetSpacer(
                 height: 16.h,
               ),

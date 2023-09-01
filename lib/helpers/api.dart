@@ -86,6 +86,7 @@ class ApiHelper {
   ///
   String uploadProfileOrBannerImage = "upload-image";
   String uploadVerificationDocument = "upload-document";
+  String updateVerificationDocument = "upload-document/";
 
   ///function to get request URI
   ///
@@ -147,6 +148,8 @@ class ApiHelper {
           Uri.parse("$testingUrl/$uploadProfileOrBannerImage"),
       uploadVerificationDocument:
           Uri.parse("$testingUrl/$uploadVerificationDocument"),
+      updateVerificationDocument:
+          Uri.parse("$testingUrl/$updateVerificationDocument"),
     };
   }
 
@@ -191,14 +194,19 @@ class ApiHelper {
     "sortField": "created_at",
     "sortOrder": "Desc",
     "perPage": "10",
-    "current_page": "1"
+    "page": "1"
   };
 
-  static getQueryParamsWithCustomPage(int pageNumber, {int? perPage = 10}) {
+  static getQueryParamsWithCustomPage(int pageNumber,
+      {int? perPage = 12,
+      String? sortingOrder = "Desc",
+      String? sortField = "created_at"}) {
     Map<String, dynamic> params = {};
     params.addAll(defaultQueryParams);
-    params.update("current_page", (value) => pageNumber.toString());
+    params.update("page", (value) => pageNumber.toString());
     params.update("perPage", (value) => perPage.toString());
+    params.update("sortField", (value) => sortField.toString());
+    params.update("sortOrder", (value) => sortingOrder.toString());
     return params;
   }
 

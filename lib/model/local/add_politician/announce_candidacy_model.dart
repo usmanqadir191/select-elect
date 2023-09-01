@@ -15,6 +15,7 @@ class AnnounceCandidacyModel {
     this.county,
     this.positionName,
     this.position,
+    this.positionId,
     this.partyAffiliationId,
     this.partyAffiliation,
   });
@@ -26,6 +27,7 @@ class AnnounceCandidacyModel {
     electionTypeId = json['election_type_id'];
     stateId = json['state_id'];
     countyId = json['county_id'];
+    positionId = json['position_id'];
     positionName = json['position_name'];
     partyAffiliationId = json['party_affiliation_id'];
   }
@@ -40,6 +42,7 @@ class AnnounceCandidacyModel {
   String? countyId;
   GlobalCountyModel? county;
   String? positionName;
+  int? positionId;
   GlobalPartyLevelModel? position;
   String? partyAffiliationId;
   GlobalPartyLevelModel? partyAffiliation;
@@ -53,6 +56,7 @@ class AnnounceCandidacyModel {
     map['state_id'] = stateId;
     map['county_id'] = countyId;
     map['position_name'] = positionName;
+    map['position_id'] = positionId;
     map['party_affiliation_id'] = partyAffiliationId;
     return map;
   }
