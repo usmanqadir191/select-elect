@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
@@ -53,6 +52,7 @@ class PartyController extends GetxController
   RxnInt partyEndorsementIndex = RxnInt();
   RxBool isParty = true.obs;
   RxInt selectedPartyId = 0.obs;
+  RxInt currentPageId = 0.obs;
 
   Rx<int> currentStateId = 0.obs;
 
@@ -695,6 +695,15 @@ class PartyController extends GetxController
     }
   }
 
+  ///verification document data assignment to edit
+  ///verification data
+  ///
+  dataAssignmentToEditUpdateVerificationDocument(
+      VerificationModel verificationModel) {
+    localVerificationModel.value = verificationModel;
+    update();
+  }
+
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -713,6 +722,7 @@ class PartyController extends GetxController
           await PartyRepository().createPartyRepo(addPartyModel);
       if (generalResponseModel?.status?.success == true) {
         selectedPartyId.value = generalResponseModel!.data['id'];
+        currentPageId.value = generalResponseModel.data['page']['id'];
         localAddParty.value.currentPartyId = selectedPartyId.value;
         Util.showToast(generalResponseModel.status!.message!);
         localAddParty.value.partyDetails = PartyDetailModel();
@@ -789,6 +799,7 @@ class PartyController extends GetxController
         partyDetail =
             GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
         selectedPartyId.value = partyDetail!.id!;
+        currentPageId.value = partyDetail!.page!.id!;
         checkForDetailList(partyDetail);
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -860,6 +871,7 @@ class PartyController extends GetxController
           await OrganizationRepository().createOrganizationRepo(addPartyModel);
       if (generalResponseModel?.status?.success == true) {
         selectedPartyId.value = generalResponseModel!.data['id'];
+        currentPageId.value = generalResponseModel.data['page']['id'];
         localAddParty.value.currentPartyId = selectedPartyId.value;
         Util.showToast(generalResponseModel.status!.message!);
         localAddParty.value.partyContactInfo = PartyContactInfoModel();
@@ -936,6 +948,7 @@ class PartyController extends GetxController
         partyDetail =
             GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
         selectedPartyId.value = partyDetail!.id!;
+        currentPageId.value = partyDetail!.page!.id!;
         checkForDetailList(partyDetail);
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -1051,7 +1064,11 @@ class PartyController extends GetxController
           documentType: VerificationDocumentsEnums.passport_id.name);
       Util.dismiss();
       update();
-      Get.toNamed(routeAddPartySubmit);
+      if (isUpdate!) {
+        Get.back();
+      } else {
+        Get.toNamed(routeAddPartySubmit);
+      }
     } else if (generalResponseModel?.status?.success == false &&
         generalResponseModel?.status?.message != null) {
       Util.dismiss();

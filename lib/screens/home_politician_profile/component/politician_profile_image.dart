@@ -37,7 +37,7 @@ class PoliticianProfileImage extends StatelessWidget {
             progressIndicatorBuilder: (context, url, downloadProgress) =>
                 Container(
                     color: AppColors.generalPlaceHolder,
-                    child: const CircularProgressIndicator.adaptive()),
+                    child: const Center(child: CircularProgressIndicator.adaptive())),
             errorWidget: (context, url, error) => Image.asset(
               AppAssets.coverImage,
               height: 160.h,

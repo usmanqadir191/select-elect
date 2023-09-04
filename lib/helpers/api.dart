@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -50,6 +49,7 @@ class ApiHelper {
   String updatePoliticalExperience = "political-details/";
   String deletePoliticalExperience = "political-details/";
   String announceCandidacy = "candidate-details";
+  String deleteCandidacy= "candidate-details/";
 
   ///counties and state related apis end points
   ///
@@ -121,6 +121,7 @@ class ApiHelper {
       updatePoliticalExperience:
           Uri.parse("$testingUrl/$updatePoliticalExperience"),
       announceCandidacy: Uri.parse("$testingUrl/$announceCandidacy"),
+      deleteCandidacy: Uri.parse("$testingUrl/$deleteCandidacy"),
 
       ///App config URIs
       ///

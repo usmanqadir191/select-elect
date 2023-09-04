@@ -196,7 +196,8 @@ class PoliticianProfile extends StatelessWidget {
                                             ?.candidacyDetails !=
                                         null
                                     ? () {
-                                        ///TODO fo remove candidacy
+                                        politicianController
+                                            .deletedCandidacyDetailsRequest(0);
                                       }
                                     : null,
                                 isOfficial: politicianController

@@ -113,7 +113,7 @@ class AddPolitician extends StatelessWidget {
                                 politiciansController
                                         .localVerificationModel.value.pageId =
                                     politiciansController
-                                        .currentPoliticianId.value;
+                                        .currentPageId.value;
                                 politiciansController
                                     .addUpdateVerificationDocumentsRequest(
                                         politiciansController

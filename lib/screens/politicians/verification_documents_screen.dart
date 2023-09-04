@@ -80,6 +80,14 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
+                        initialText: politiciansController
+                                    .localVerificationModel
+                                    .value
+                                    .documentType ==
+                                VerificationDocumentsEnums.passport_id.name
+                            ? politiciansController
+                                .localVerificationModel.value.documentValue!
+                            : null,
                         hintText: AppTexts.passportId,
                         capitalization: TextCapitalization.none,
                         contentPadding: EdgeInsets.symmetric(
@@ -130,6 +138,15 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
+                        initialText: politiciansController
+                                    .localVerificationModel
+                                    .value
+                                    .documentType ==
+                                VerificationDocumentsEnums
+                                    .driving_license_id.name
+                            ? politiciansController
+                                .localVerificationModel.value.documentValue!
+                            : null,
                         hintText: AppTexts.drivingLicenceId,
                         capitalization: TextCapitalization.none,
                         contentPadding: EdgeInsets.symmetric(
@@ -179,6 +196,14 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
+                        initialText: politiciansController
+                                    .localVerificationModel
+                                    .value
+                                    .documentType ==
+                                VerificationDocumentsEnums.state_id.name
+                            ? politiciansController
+                                .localVerificationModel.value.documentValue!
+                            : null,
                         hintText: AppTexts.stateID,
                         capitalization: TextCapitalization.none,
                         contentPadding: EdgeInsets.symmetric(
@@ -233,10 +258,9 @@ class VerificationDocumentsScreen extends StatelessWidget {
                                   AppTexts.skip) {
                             politiciansController
                                     .localVerificationModel.value.pageId =
-                                politiciansController.currentPoliticianId.value;
-                            politiciansController
-                                    .localVerificationModel.value.id =
-                                politiciansController.currentPoliticianId.value;
+                                politiciansController.currentPageId.value;
+                            print(
+                                "page id => ${politiciansController.currentPageId.value}");
                             politiciansController
                                 .addUpdateVerificationDocumentsRequest(
                                     politiciansController

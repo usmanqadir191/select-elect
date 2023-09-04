@@ -95,7 +95,7 @@ class AddNewVendor extends StatelessWidget {
                           } else {
                             vendorController
                                     .localVerificationModel.value.pageId =
-                                vendorController.currentVendorId!.value;
+                                vendorController.currentPageId!.value;
                             vendorController
                                 .addUpdateVerificationDocumentsRequest(
                                     vendorController

@@ -46,6 +46,7 @@ class VendorController extends GetxController
   List<GlobalVendorModel>? myVendors;
   GlobalPartyDetailModel? vendorOrBusinessDetail;
   RxInt? currentVendorId = 0.obs;
+  RxInt? currentPageId = 0.obs;
 
   ///my vendors pagination objects
   GlobalPaginationModel myVendorPagination = GlobalPaginationModel();
@@ -391,6 +392,21 @@ class VendorController extends GetxController
     update();
   }
 
+  ///verification document data assignment to edit
+  ///verification data
+  ///
+  dataAssignmentToEditUpdateVerificationDocument(
+      VerificationModel verificationModel) {
+    try {
+      localVerificationModel.value = verificationModel;
+      print(
+          "locale verification model => ${localVerificationModel.value.toJson()}");
+    } catch (e) {
+      print(e);
+    }
+    update();
+  }
+
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -412,6 +428,7 @@ class VendorController extends GetxController
 
         localAddVendor.value.selectedVendorId = generalResponseModel.data['id'];
         currentVendorId?.value = generalResponseModel.data['id'];
+        currentPageId?.value = generalResponseModel.data['page']['id'];
         Util.dismiss();
         updateStep(currentStep.value + 1);
         GlobalVendorModel? globalVendorModel =
@@ -487,6 +504,7 @@ class VendorController extends GetxController
         vendorOrBusinessDetail =
             GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
         currentVendorId?.value = vendorOrBusinessDetail!.id!;
+        currentPageId?.value = vendorOrBusinessDetail!.page!.id!;
         //checkForDetailList(partyDetail);
         update();
       } else if (generalResponseModel?.status?.success == false &&

@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
@@ -313,6 +312,22 @@ class PoliticianRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete experiences exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///delete candidacy repo function
+  ///
+  Future<GeneralResponseModel?> deleteCandidacyDetails(int id) async {
+    try {
+      dynamic resultData = await super.delete(
+          "",
+          Uri.parse("${super.getApiUrls()[deleteCandidacy]!}$id"),
+          super.getAuthHeader());
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("delete candidacy exception => ${e.toString()}");
       return null;
     }
   }

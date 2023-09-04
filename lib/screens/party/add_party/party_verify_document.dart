@@ -226,9 +226,7 @@ class PartyVerifyDocument extends StatelessWidget {
                                     .documentValue !=
                                 AppTexts.skip) {
                           partyCon.localVerificationModel.value.pageId =
-                              partyCon.selectedPartyId.value;
-                          partyCon.localVerificationModel.value.id =
-                              partyCon.selectedPartyId.value;
+                              partyCon.currentPageId.value;
                           partyCon.addUpdateVerificationDocumentsRequest(
                               partyCon.localVerificationModel.value,
                               isUpdate: true);

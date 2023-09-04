@@ -170,6 +170,12 @@ class EditPartyDetail extends StatelessWidget {
                   heading: AppTexts.verifyDocument,
                   items: AppTexts.makeYourPageOfficial,
                   onTap: () {
+                    if (partyController.partyDetail?.page?.pageDocument !=
+                        null) {
+                      partyController.localVerificationModel.value =
+                          partyController.partyDetail!.page!.pageDocument!;
+                      partyController.update();
+                    }
                     Get.toNamed(routeVerifyPartyDocuments, arguments: true);
                   },
                 ),

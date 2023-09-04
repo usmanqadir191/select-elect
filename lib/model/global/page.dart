@@ -1,5 +1,8 @@
+import 'package:select_elect/model/local/add_politician/verification_model.dart';
+
 class Page {
   Page({
+    this.id,
     this.name,
     this.displayName,
     this.profileImage,
@@ -21,6 +24,7 @@ class Page {
     this.creationDate,
     this.pageableType,
     this.pageableId,
+    this.pageDocument,
     this.followersCount = 0,
     this.endorsementsCount = 0,
     this.likesCount = 0,
@@ -28,6 +32,7 @@ class Page {
   });
 
   Page.fromJson(dynamic json) {
+    id = json['id'];
     name = json['name'];
     displayName = json['display_name'];
     profileImage = json['profile_image'];
@@ -44,6 +49,11 @@ class Page {
         phoneNumber =
             List<String>.from(json['phone_number'].map((e) => e)).toList();
       }
+    }
+    if (json['page_document'] != null) {
+      pageDocument = VerificationModel.fromJson(json['page_document']);
+    } else {
+      pageDocument = null;
     }
     websiteLink = json['website_link'];
     facebookLink = json['facebook_link'];
@@ -65,6 +75,7 @@ class Page {
     volunteersCount = json['volunteers_count'];
   }
 
+  int? id;
   String? name;
   String? displayName;
   String? profileImage;
@@ -86,6 +97,7 @@ class Page {
   String? creationDate;
   String? pageableType;
   int? pageableId;
+  VerificationModel? pageDocument;
   dynamic followersCount;
   dynamic endorsementsCount;
   dynamic likesCount;
@@ -93,6 +105,7 @@ class Page {
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
+    map['id'] = id;
     map['name'] = name;
     map['display_name'] = displayName;
     map['profile_image'] = profileImage;
@@ -114,6 +127,7 @@ class Page {
     map['creation_date'] = creationDate;
     map['pageable_type'] = pageableType;
     map['pageable_id'] = pageableId;
+    map['page_document'] = pageDocument?.toJson();
     map['followers_count'] = followersCount;
     map['endorsements_count'] = endorsementsCount;
     map['likes_count'] = likesCount;

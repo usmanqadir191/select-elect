@@ -76,6 +76,11 @@ class VendorVerifyDocument extends StatelessWidget {
                       outerLabelText: "",
                       showLabel: false,
                       isRequired: false,
+                      initialText: vendorCon
+                                  .localVerificationModel.value.documentType ==
+                              VerificationDocumentsEnums.passport_id.name
+                          ? vendorCon.localVerificationModel.value.documentValue
+                          : null,
                       hintText: AppTexts.passportId,
                       capitalization: TextCapitalization.none,
                       contentPadding: EdgeInsets.symmetric(
@@ -125,6 +130,11 @@ class VendorVerifyDocument extends StatelessWidget {
                       outerLabelText: "",
                       showLabel: false,
                       isRequired: false,
+                      initialText: vendorCon
+                                  .localVerificationModel.value.documentType ==
+                              VerificationDocumentsEnums.driving_license_id.name
+                          ? vendorCon.localVerificationModel.value.documentValue
+                          : null,
                       hintText: AppTexts.drivingLicenceId,
                       capitalization: TextCapitalization.none,
                       contentPadding: EdgeInsets.symmetric(
@@ -173,6 +183,11 @@ class VendorVerifyDocument extends StatelessWidget {
                       outerLabelText: "",
                       showLabel: false,
                       isRequired: false,
+                      initialText: vendorCon
+                                  .localVerificationModel.value.documentType ==
+                              VerificationDocumentsEnums.state_id.name
+                          ? vendorCon.localVerificationModel.value.documentValue
+                          : null,
                       hintText: AppTexts.stateID,
                       capitalization: TextCapitalization.none,
                       contentPadding: EdgeInsets.symmetric(
@@ -227,9 +242,7 @@ class VendorVerifyDocument extends StatelessWidget {
                                     .documentValue !=
                                 AppTexts.skip) {
                           vendorCon.localVerificationModel.value.pageId =
-                              vendorCon.currentVendorId!.value;
-                          vendorCon.localVerificationModel.value.id =
-                              vendorCon.currentVendorId!.value;
+                              vendorCon.currentPageId!.value;
                           vendorCon.addUpdateVerificationDocumentsRequest(
                               vendorCon.localVerificationModel.value,
                               isUpdate: true);

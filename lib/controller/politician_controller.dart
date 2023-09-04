@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -35,6 +34,7 @@ class PoliticianController extends GetxController
 
   RxBool isPrivateView = true.obs;
   RxInt politicianId = 0.obs;
+  RxInt currentPageId = 0.obs;
   TabController? tabController;
 
   ///locale objects or variables list => that we only use to take inputs from user
@@ -492,6 +492,7 @@ class PoliticianController extends GetxController
   ///
   clearLocaleExperiencesFormsAndListing() {
     currentPoliticianId.value = 0;
+    currentPageId.value = 0;
     localPoliticianModel.value = AddPoliticianMD();
     localPoliticalExperience.value = PoliticalExperienceModel();
     localVolunteerExperienceModel.value = VolunteerWorkExpModel();
@@ -648,6 +649,20 @@ class PoliticianController extends GetxController
     update();
   }
 
+  ///verification document data assignment to edit
+  ///verification data
+  ///
+  dataAssignmentToEditUpdateVerificationDocument(
+      VerificationModel verificationModel) {
+    try {
+      localVerificationModel.value = verificationModel;
+      log("verification data => ${localVerificationModel.value.toJson()}");
+    } catch (e) {
+      log("exception in => ${e.toString()}");
+    }
+    update();
+  }
+
   ///Volunteer experience data assignment to edit
   ///volunteer experience
   ///
@@ -760,6 +775,7 @@ class PoliticianController extends GetxController
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
       currentPoliticianId.value = generalResponseModel.data['id'];
+      currentPageId.value = generalResponseModel.data['page']['id'];
       localPoliticianModel.value.politicianNames = PoliticianNameMD();
       dobController.clear();
       GlobalPoliticianModel? globalPoliticianModel =
@@ -840,10 +856,13 @@ class PoliticianController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         politicianDetail =
             GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
+        currentPageId.value = politicianDetail!.page!.id!;
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         politicianDetail = GlobalPoliticianModel();
+
+        print(currentPageId.value);
         Util.showToast(generalResponseModel!.status!.message!);
       } else {
         politicianDetail = GlobalPoliticianModel();
@@ -1233,19 +1252,48 @@ class PoliticianController extends GetxController
   ///remove deleted experience from repo
   ///
   removeDeletedExperienceFromRepo(String type, int id) {
-    if (type.toLowerCase() == "political") {
-      localPoliticianModel.value.politicalExperiences
-          ?.removeWhere((element) => element.id == id);
-    } else if (type.toLowerCase() == "professional") {
-      localPoliticianModel.value.professionalExperiences
-          ?.removeWhere((element) => element.id == id);
-    } else if (type.toLowerCase() == "volunteer") {
-      localPoliticianModel.value.volunteerWorks
-          ?.removeWhere((element) => element.id == id);
-    } else {
-      localPoliticianModel.value.educations
-          ?.removeWhere((element) => element.id == id);
+    try {
+      if (type.toLowerCase() == "political") {
+        localPoliticianModel.value.politicalExperiences
+            ?.removeWhere((element) => element.id == id);
+      } else if (type.toLowerCase() == "professional") {
+        localPoliticianModel.value.professionalExperiences
+            ?.removeWhere((element) => element.id == id);
+      } else if (type.toLowerCase() == "volunteer") {
+        localPoliticianModel.value.volunteerWorks
+            ?.removeWhere((element) => element.id == id);
+      } else {
+        localPoliticianModel.value.educations
+            ?.removeWhere((element) => element.id == id);
+      }
+    } catch (e) {
+      log("Exception in remove experiences => ${e.toString()}");
     }
     update();
+  }
+
+  ///remove candidacy details request
+  ///
+  deletedCandidacyDetailsRequest(int id) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await politicianRepository.deleteCandidacyDetails(id);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in add/update verification documents => ${e.toString()}");
+    }
   }
 }

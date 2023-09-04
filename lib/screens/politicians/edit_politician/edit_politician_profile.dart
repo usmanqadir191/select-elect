@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -201,7 +202,19 @@ class EditPoliticianProfile extends StatelessWidget {
                   heading: AppTexts.verifyDocument,
                   items: AppTexts.makeYourPageOfficial,
                   onTap: () {
-                    // Get.toNamed(routePoliticianPositionIssues, arguments: true);
+                    if (politicianController
+                            .politicianDetail?.page?.pageDocument !=
+                        null) {
+                      politicianController
+                          .dataAssignmentToEditUpdateVerificationDocument(
+                              politicianController
+                                  .politicianDetail!.page!.pageDocument!);
+                    } else {
+                      politicianController.localVerificationModel.value =
+                          VerificationModel();
+                    }
+                    Get.toNamed(routeDocumentsVerificationScreen,
+                        arguments: true);
                   },
                 ),
               WidgetSpacer(

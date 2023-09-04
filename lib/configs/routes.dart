@@ -68,6 +68,7 @@ import 'package:select_elect/screens/politicians/add_a_politician/professional_e
 import 'package:select_elect/screens/politicians/add_a_politician/volunteer_experience.dart';
 import 'package:select_elect/screens/politicians/edit_politician/edit_politician_profile.dart';
 import 'package:select_elect/screens/politicians/politicians_screen.dart';
+import 'package:select_elect/screens/politicians/verification_documents_screen.dart';
 import 'package:select_elect/screens/splash/splash_screen.dart';
 import 'package:select_elect/screens/user_profile/components/image_post_preview.dart';
 import 'package:select_elect/screens/user_profile/components/my_info.dart';
@@ -134,6 +135,7 @@ const routePoliticianVolunteerExperience =
 const routePoliticianEducation = '/routePoliticianEducation';
 const routePoliticianPositionIssues = '/routePoliticianPositionIssues';
 const routeAnnounceCandidacy = '/routeAnnounceCandidacy';
+const routeDocumentsVerificationScreen = '/routeDocumentsVerificationScreen';
 
 ///party routes
 const routeParties = '/routeParties';
@@ -374,6 +376,12 @@ class Routes {
     GetPage(
       name: routePoliticianName,
       page: () => TKDismiss(PoliticianName(
+        showAppBar: Get.arguments as bool,
+      )),
+    ),
+    GetPage(
+      name: routeDocumentsVerificationScreen,
+      page: () => TKDismiss(VerificationDocumentsScreen(
         showAppBar: Get.arguments as bool,
       )),
     ),

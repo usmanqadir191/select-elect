@@ -150,6 +150,14 @@ class EditVendorProfile extends StatelessWidget {
                   heading: AppTexts.verifyDocument,
                   items: AppTexts.makeYourPageOfficial,
                   onTap: () {
+                    if (vendorController
+                            .vendorOrBusinessDetail?.page?.pageDocument !=
+                        null) {
+                      vendorController
+                          .dataAssignmentToEditUpdateVerificationDocument(
+                              vendorController
+                                  .vendorOrBusinessDetail!.page!.pageDocument!);
+                    }
                     Get.toNamed(routeVendorVerificationDocs, arguments: true);
                   },
                 ),
