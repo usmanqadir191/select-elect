@@ -399,10 +399,9 @@ class VendorController extends GetxController
       VerificationModel verificationModel) {
     try {
       localVerificationModel.value = verificationModel;
-      print(
-          "locale verification model => ${localVerificationModel.value.toJson()}");
+      log("locale verification model => ${localVerificationModel.value.toJson()}");
     } catch (e) {
-      print(e);
+      log(e.toString());
     }
     update();
   }
@@ -650,5 +649,37 @@ class VendorController extends GetxController
       Util.showToast(AppTexts.errorTryAGainLater);
     }
     return null;
+  }
+
+  ///delete page request for party or organization
+  ///
+  deletedPageRequest(int id, String type) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().deletePageRepo(id, type);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(
+            "${vendorOrBusinessDetail!.page!.displayName!} ${AppTexts.pageDeleted}");
+        Util.dismiss();
+        Future.delayed(const Duration(seconds: 1), () {
+          Get.back();
+          Get.back();
+        });
+        myVendors!.removeWhere((element) => element.id == id);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in delete page request => ${e.toString()}");
+    }
   }
 }

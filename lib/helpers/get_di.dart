@@ -5,6 +5,7 @@ import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/fcm_notifications.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
 import '../controller/dashboard_controller.dart';
@@ -27,4 +28,5 @@ Future<void> init() async {
   await Hive.openBox(AppTexts.hiveToken);
   await Hive.openBox(AppTexts.appConfig);
   await Hive.openBox(AppTexts.configGetTime);
+  await FCMNotifications().notificationsPermission();
 }

@@ -6,6 +6,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 
 class CommonRepository extends ApiHelper {
+  ///function to upload banner or profile images for any type of page
   Future<GeneralResponseModel?>? uploadProfileOrBannerImagesRepo(
       String userId, File? profileImage, File? bannerImage, String type) async {
     try {
@@ -23,6 +24,8 @@ class CommonRepository extends ApiHelper {
     }
   }
 
+  ///function to add update verification documents
+  ///for any type of page
   Future<GeneralResponseModel?>? addUpdateVerificationDocumentsRepo(
       VerificationModel verificationModel,
       {bool? isUpdate = false}) async {
@@ -35,6 +38,21 @@ class CommonRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in upload verification documents => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///delete page API function
+  Future<GeneralResponseModel?>? deletePageRepo(int id, String pageType) async {
+    try {
+      dynamic resultData = await super.post(
+          "delete page api",
+          super.getApiUrls()[deletePage]!,
+          super.getAuthHeader(),
+          <String, String>{"id": "$id", "page_type": pageType});
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in delete page repo => ${e.toString()}");
       return null;
     }
   }

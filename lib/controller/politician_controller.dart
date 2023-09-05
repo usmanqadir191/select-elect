@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -1293,7 +1294,39 @@ class PoliticianController extends GetxController
       return null;
     } catch (e) {
       Util.dismiss();
-      log("Exception in add/update verification documents => ${e.toString()}");
+      log("Exception in delete candidacy details => ${e.toString()}");
+    }
+  }
+
+  ///delete page request
+  ///
+  deletedPageRequest(int id, String type) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().deletePageRepo(id, type);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(
+            "${politicianDetail!.page!.displayName!} ${AppTexts.pageDeleted}");
+        Util.dismiss();
+        Future.delayed(const Duration(seconds: 1), () {
+          Get.back();
+          Get.back();
+        });
+        globalPoliticians!.removeWhere((element) => element.id == id);
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in delete page request => ${e.toString()}");
     }
   }
 }

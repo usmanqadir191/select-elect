@@ -40,21 +40,26 @@ class VendorViewDetailTab extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.only(top: 12.h, bottom: 6.h),
                     child: GeneralExpandableText(
-                      max: 0.22,
-                      mainTextStyle: AppTextStyle.bodyNormalRegular,
-                      seeTextStyle: AppTextStyle.bodyNormalBold
-                          .copyWith(color: AppColors.statesError500),
-                      isExpanded: vendorController.isAboutShowMore.value,
-                      onTap: () {
-                        vendorController.updateIsAboutShowMore(true);
-                      },
-                      lessOnTap: () {
-                        vendorController.updateIsAboutShowMore(false);
-                      },
-                      text:
-                          "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president"
-                          " from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009 Joseph Robinette Biden Jr. (/ˈbaɪdən/ (listen) BY-dən; born November 20, 1942) is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009.",
-                    ),
+                        max: vendorController
+                                    .vendorOrBusinessDetail!.page!.about
+                                    .toString()
+                                    .length >
+                                250
+                            ? 0.24
+                            : 1,
+                        mainTextStyle: AppTextStyle.bodyNormalRegular,
+                        seeTextStyle: AppTextStyle.bodyNormalBold
+                            .copyWith(color: AppColors.statesError500),
+                        isExpanded: vendorController.isAboutShowMore.value,
+                        onTap: () {
+                          vendorController.updateIsAboutShowMore(true);
+                        },
+                        lessOnTap: () {
+                          vendorController.updateIsAboutShowMore(false);
+                        },
+                        text: vendorController
+                                .vendorOrBusinessDetail?.page?.about ??
+                            ""),
                   ),
                 ],
               ),

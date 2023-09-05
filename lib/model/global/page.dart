@@ -65,14 +65,14 @@ class Page {
     pageTypeId = json['page_type_id'];
     about = json['about'];
     status = json['status'];
-    isOfficial = json['is_official'];
+    isOfficial = json['is_official'] ?? 0;
     creationDate = json['creation_date'];
     pageableType = json['pageable_type'];
     pageableId = json['pageable_id'];
-    followersCount = json['followers_count'];
-    endorsementsCount = json['endorsements_count'];
-    likesCount = json['likes_count'];
-    volunteersCount = json['volunteers_count'];
+    followersCount = json['followers_count'] ?? 0;
+    endorsementsCount = json['endorsements_count'] ?? 0;
+    likesCount = json['likes_count'] ?? 0;
+    volunteersCount = json['volunteers_count'] ?? 0;
   }
 
   int? id;

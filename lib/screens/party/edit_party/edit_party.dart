@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -193,7 +194,17 @@ class EditPartyDetail extends StatelessWidget {
                       partyController.isParty.isTrue
                           ? AppTexts.deletePageWarning
                           : AppTexts.organizationDeleteWaning,
-                      () {},
+                      () {
+                        Get.back();
+                        partyController.deletedPageRequest(
+                            partyController.partyDetail!.id!,
+                            partyController.isParty.isTrue
+                                ? PageTypeEnums.Political_Party.name
+                                    .replaceAll("_", " ")
+                                : PageTypeEnums.Organization.name,
+                            isParty:
+                                partyController.isParty.isTrue ? true : false);
+                      },
                     );
                   },
                   child: Row(

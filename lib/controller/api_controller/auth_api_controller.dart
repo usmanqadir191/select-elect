@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -15,6 +18,8 @@ class AuthApiController extends GetxController implements GetxService {
   RxBool isLogin = false.obs;
   RxBool isGuest = false.obs;
   RxString token = "".obs;
+  File? profileImage;
+  File? coverImage;
   Rx<UserGlobal> userModel = UserGlobal().obs;
   AuthenticationRepository authenticationRepository =
       AuthenticationRepository();
@@ -378,5 +383,59 @@ class AuthApiController extends GetxController implements GetxService {
   void changeUserModel(UserGlobal tempUserModel) {
     userModel.value = tempUserModel;
     update();
+  }
+
+  ///change cover picture on tap
+  ///
+  pickCoverPicture() {
+    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          coverImage = File(value[0].path);
+
+          ///TODO of upload profile or cover pic
+        }
+        Get.back();
+      });
+    }, () async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          coverImage = File(value[0].path);
+
+          ///TODO of add cover pic
+        }
+        Get.back();
+        return null;
+      });
+    });
+  }
+
+  ///change profile picture on tap
+  ///
+  pickProfilePicture() {
+    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          profileImage = File(value[0].path);
+
+          ///TODO of upload cover pic
+        }
+        Get.back();
+      });
+    }, () async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          profileImage = File(value[0].path);
+
+          ///TODO of upload profile pic
+        }
+        Get.back();
+        return null;
+      });
+    });
   }
 }

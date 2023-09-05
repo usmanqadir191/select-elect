@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -29,6 +30,7 @@ class ApiHelper {
   String changePassword = "auth/change_password";
   String isPhoneSignedUp = "auth/verify_phone_number";
   String resetPassword = "auth/password_reset";
+  String uploadProfileBannerImages = "auth/upload-user-images";
 
   ///politician related end points
   ///
@@ -49,7 +51,7 @@ class ApiHelper {
   String updatePoliticalExperience = "political-details/";
   String deletePoliticalExperience = "political-details/";
   String announceCandidacy = "candidate-details";
-  String deleteCandidacy= "candidate-details/";
+  String deleteCandidacy = "candidate-details/";
 
   ///counties and state related apis end points
   ///
@@ -79,8 +81,11 @@ class ApiHelper {
   String createOrganization = "organizations";
   String getOrganizations = "organizations";
   String getOrganizationDetail = "organizations/";
-
   String updateOrganizationDetails = "organizations/";
+
+  ///delete pages API
+  ///
+  String deletePage = "delete_page";
 
   ///common end points
   ///
@@ -103,6 +108,8 @@ class ApiHelper {
       changePassword: Uri.parse("$testingUrl/$changePassword"),
       resetPassword: Uri.parse("$testingUrl/$resetPassword"),
       isPhoneSignedUp: Uri.parse("$testingUrl/$isPhoneSignedUp"),
+      uploadProfileBannerImages:
+          Uri.parse("$testingUrl/$uploadProfileBannerImages"),
 
       ///politician URIs
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
@@ -151,6 +158,7 @@ class ApiHelper {
           Uri.parse("$testingUrl/$uploadVerificationDocument"),
       updateVerificationDocument:
           Uri.parse("$testingUrl/$updateVerificationDocument"),
+      deletePage: Uri.parse("$testingUrl/$deletePage"),
     };
   }
 

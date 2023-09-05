@@ -423,7 +423,7 @@ class AppTexts {
   static const String center = "Center";
   static const String right = "Right";
   static const String vendorDeleteWaning =
-      "ABC Business will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
+      " Business will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
   static const String issueGuideLine =
       "This form takes few minutes to fill. Please ensure you are providing correct information. Once the form is submitted, we’ll review it.\n\n"
       "You’ll be filling out following information\n\n"
@@ -486,4 +486,5 @@ class AppTexts {
   static const String editDetails = "Edit Details";
   static const notFound = "Detail not Found";
   static const detailNotFound = "We couldn't find the detail of this account";
+  static const pageDeleted = "deleted successfully";
 }

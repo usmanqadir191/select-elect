@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
@@ -799,7 +800,7 @@ class PartyController extends GetxController
         partyDetail =
             GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
         selectedPartyId.value = partyDetail!.id!;
-        currentPageId.value = partyDetail!.page!.id!;
+        currentPageId.value = partyDetail!.page?.id ?? 0;
         checkForDetailList(partyDetail);
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -1078,5 +1079,41 @@ class PartyController extends GetxController
       Util.showToast(AppTexts.errorTryAGainLater);
     }
     return null;
+  }
+
+  ///delete page request for party or organization
+  ///
+  deletedPageRequest(int id, String type, {bool? isParty = true}) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().deletePageRepo(id, type);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(
+            "${partyDetail!.page!.displayName!} ${AppTexts.pageDeleted}");
+        Util.dismiss();
+        Future.delayed(const Duration(seconds: 1), () {
+          Get.back();
+          Get.back();
+        });
+        if (isParty!) {
+          myParties!.removeWhere((element) => element.id == id);
+        } else {
+          myOrganizations!.removeWhere((element) => element.id == id);
+        }
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in delete page request => ${e.toString()}");
+    }
   }
 }
