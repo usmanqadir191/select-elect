@@ -5,6 +5,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/controller/splash_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -151,7 +152,7 @@ class OnBoarding extends StatelessWidget {
                               }
                               authController.isSocialSignup.value = false;
                               authController.update();
-                              Get.find<AuthApiController>().updateIsGuest(true);
+                              Get.find<UserController>().updateIsGuest(true);
                               Get.toNamed(routeDashboard);
                             }
                           },

@@ -22,15 +22,17 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
       lastName: fields[3] as String?,
       email: fields[4] as String?,
       phoneNumber: fields[5] as String?,
-      createdAt: fields[6] as String?,
-      updatedAt: fields[7] as String?,
+      profileImage: fields[6] as String?,
+      coverImage: fields[7] as String?,
+      createdAt: fields[8] as String?,
+      updatedAt: fields[9] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, UserGlobal obj) {
     writer
-      ..writeByte(7)
+      ..writeByte(9)
       ..writeByte(1)
       ..write(obj.id)
       ..writeByte(2)
@@ -42,8 +44,12 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
       ..writeByte(5)
       ..write(obj.phoneNumber)
       ..writeByte(6)
-      ..write(obj.createdAt)
+      ..write(obj.profileImage)
       ..writeByte(7)
+      ..write(obj.coverImage)
+      ..writeByte(8)
+      ..write(obj.createdAt)
+      ..writeByte(9)
       ..write(obj.updatedAt);
   }
 

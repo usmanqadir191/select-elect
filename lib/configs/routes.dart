@@ -11,7 +11,6 @@ import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/screens/Report/notification_appeal_details.dart';
 import 'package:select_elect/screens/Report/notification_report_detail.dart';
@@ -264,7 +263,6 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut<DashboardController>(() => DashboardController());
           Get.lazyPut<CommentsController>(() => CommentsController());
-          Get.lazyPut<UserController>(() => UserController());
           Get.lazyPut<HomeController>(() => HomeController());
           Get.lazyPut<NotificationController>(() => NotificationController());
           // Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
@@ -314,11 +312,8 @@ class Routes {
         name: routesUserProfile,
         page: () => const TKDismiss(UserProfile()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<UserController>(() => UserController());
-          Get.lazyPut<HomeController>(() => HomeController());
           Get.lazyPut<ProfileViewController>(() => ProfileViewController());
           Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
-          Get.lazyPut<CommentsController>(() => CommentsController());
           Get.lazyPut<NotificationController>(() => NotificationController());
         })),
     GetPage(

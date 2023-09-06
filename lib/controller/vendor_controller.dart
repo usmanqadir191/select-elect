@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -242,6 +243,11 @@ class VendorController extends GetxController
         Get.back();
         return null;
       });
+    }, removeOnTap: () {
+      Get.back();
+      Get.put(CommonApiController());
+      Get.find<CommonApiController>().removePagesProfileOrBannerImagesRequest(
+          currentVendorId!.value, 0, 1, PageTypeEnums.Vendor);
     });
   }
 
@@ -272,6 +278,11 @@ class VendorController extends GetxController
         Get.back();
         return null;
       });
+    }, removeOnTap: () {
+      Get.back();
+      Get.put(CommonApiController());
+      Get.find<CommonApiController>().removePagesProfileOrBannerImagesRequest(
+          currentVendorId!.value, 1, 0, PageTypeEnums.Vendor);
     });
   }
 
@@ -289,6 +300,25 @@ class VendorController extends GetxController
       }
     } catch (e) {
       log("exception in add up profile image for vendor/business");
+    }
+
+    update();
+  }
+
+  ///remove profile image of a vendor/business
+  ///
+  removeProfileImageVendor(int userId) {
+    try {
+      int? index = myVendors?.indexWhere((element) => element.id == userId);
+      if (index != null) {
+        GlobalVendorModel? organization = myVendors![index];
+        organization.page ??= page.Page();
+        organization.page?.profileImage = null;
+        myVendors?.removeAt(index);
+        myVendors?.insert(index, organization);
+      }
+    } catch (e) {
+      log("exception in remove profile image for vendor/business");
     }
 
     update();
@@ -312,9 +342,27 @@ class VendorController extends GetxController
     update();
   }
 
+  ///remove banner image of a organization
+  ///
+  removeBannerImageVendor(int userId) {
+    try {
+      int? index = myVendors?.indexWhere((element) => element.id == userId);
+      if (index != null) {
+        GlobalVendorModel? organization = myVendors![index];
+        organization.page ??= page.Page();
+        organization.page?.bannerImage = null;
+        myVendors?.removeAt(index);
+        myVendors?.insert(index, organization);
+      }
+    } catch (e) {
+      log("exception in remove banner image for vendor/business");
+    }
+    update();
+  }
+
   ///add up profile or banner images for vendor/business
   ///
-  addUpProfileOrBannerImagesForPartyOrOrganization(
+  addUpProfileOrBannerImages(
       GeneralResponseModel generalResponseModel, bool fromProfile) {
     try {
       if (generalResponseModel.data['profile_image_full_url'] != null) {
@@ -340,6 +388,28 @@ class VendorController extends GetxController
     } catch (e) {
       log("exception in adding up images => ${e.toString()}");
     }
+  }
+
+  ///remove profile or banner images for vendor/business
+  ///
+  removeProfileOrBannerImages(int userId, int profile, int banner) {
+    try {
+      if (profile == 1) {
+        if (vendorOrBusinessDetail != null) {
+          vendorOrBusinessDetail?.page?.profileImage = null;
+        }
+        removeProfileImageVendor(userId);
+      }
+      if (banner == 1) {
+        if (vendorOrBusinessDetail != null) {
+          vendorOrBusinessDetail?.page?.bannerImage = null;
+        }
+        removeBannerImageVendor(userId);
+      }
+    } catch (e) {
+      log("exception in removing images => ${e.toString()}");
+    }
+    update();
   }
 
   /*
@@ -538,8 +608,7 @@ class VendorController extends GetxController
               type);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        addUpProfileOrBannerImagesForPartyOrOrganization(
-            generalResponseModel, fromProfile!);
+        addUpProfileOrBannerImages(generalResponseModel, fromProfile!);
         Util.dismiss();
         update();
       } else if (generalResponseModel?.status?.success == false &&

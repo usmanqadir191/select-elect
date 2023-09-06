@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -75,9 +75,19 @@ class UserProfile extends StatelessWidget {
                 return [
                   SliverToBoxAdapter(
                     child: UserProfileImage(
-                      coverImage: AppAssets.coverImage,
-                      profile: AppAssets.candidate,
+                      coverImage:
+                          profileViewCon.userGlobal.value.coverImage ?? "",
+                      profile:
+                          profileViewCon.userGlobal.value.profileImage ?? "",
                       isPublicView: profileViewCon.isPublicView.value,
+                      profilePicOnTap:
+                          Get.find<UserController>().pickProfilePicture,
+                      coverPicOnTap:
+                          Get.find<UserController>().pickCoverPicture,
+                      errorImage: getFirstLetterOfNames(
+                          profileViewCon.userGlobal.value.firstName ?? " ",
+                          profileViewCon.userGlobal.value.lastName ?? " "),
+                      size: 30.sp,
                     ),
                   ),
                   SliverToBoxAdapter(
@@ -88,7 +98,7 @@ class UserProfile extends StatelessWidget {
                   SliverToBoxAdapter(
                     child: UserStates(
                       politicianName:
-                          "${Get.find<AuthApiController>().userModel.value.firstName ?? ""} ${Get.find<AuthApiController>().userModel.value.lastName ?? ""}",
+                          "${profileViewCon.userGlobal.value.firstName ?? ""} ${profileViewCon.userGlobal.value.lastName ?? ""}",
                       position: "DEMOCRATS",
                       following: "235k",
                       followers: "12k",
@@ -135,9 +145,10 @@ class UserProfile extends StatelessWidget {
                     ),
                   );
                 } else {
-                  return const CommonInfoNote(
+                  return CommonInfoNote(
                     imagePath: AppAssets.shield,
-                    title: "Emma Watson ${AppTexts.lockedProfile}",
+                    title:
+                        "${profileViewCon.userGlobal.value.lastName} ${AppTexts.lockedProfile}",
                     description: AppTexts.lockedProfileDetail,
                   );
                 }

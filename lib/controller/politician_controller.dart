@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -534,6 +535,11 @@ class PoliticianController extends GetxController
         Get.back();
         return null;
       });
+    }, removeOnTap: () {
+      Get.back();
+      Get.put(CommonApiController());
+      Get.find<CommonApiController>().removePagesProfileOrBannerImagesRequest(
+          currentPoliticianId.value, 0, 1, PageTypeEnums.Politician);
     });
   }
 
@@ -562,6 +568,11 @@ class PoliticianController extends GetxController
         Get.back();
         return null;
       });
+    }, removeOnTap: () {
+      Get.back();
+      Get.put(CommonApiController());
+      Get.find<CommonApiController>().removePagesProfileOrBannerImagesRequest(
+          currentPoliticianId.value, 1, 0, PageTypeEnums.Politician);
     });
   }
 
@@ -585,6 +596,26 @@ class PoliticianController extends GetxController
     update();
   }
 
+  ///remove profile image of politician from listing
+  ///
+  removeProfileImage(int userId) {
+    try {
+      int? index =
+          globalPoliticians?.indexWhere((element) => element.id == userId);
+      if (index != null) {
+        GlobalPoliticianModel? globalPoliticianModel =
+            globalPoliticians![index];
+        globalPoliticianModel.page ??= page.Page();
+        globalPoliticianModel.page?.profileImage = null;
+        globalPoliticians?.removeAt(index);
+        globalPoliticians?.insert(index, globalPoliticianModel);
+      }
+    } catch (e) {
+      log("Exception in adding profile image to listing index ${e.toString()}");
+    }
+    update();
+  }
+
   ///update banner image of a politician
   ///
   addUpBannerImage(int userId, String bannerImageUrl) {
@@ -596,6 +627,26 @@ class PoliticianController extends GetxController
             globalPoliticians![index];
         globalPoliticianModel.page ??= page.Page();
         globalPoliticianModel.page?.bannerImage = bannerImageUrl;
+        globalPoliticians?.removeAt(index);
+        globalPoliticians?.insert(index, globalPoliticianModel);
+      }
+    } catch (e) {
+      log("Exception in adding banner image to listing index ${e.toString()}");
+    }
+    update();
+  }
+
+  ///remove banner image of a politician
+  ///
+  removeBannerImage(int userId) {
+    try {
+      int? index =
+          globalPoliticians?.indexWhere((element) => element.id == userId);
+      if (index != null) {
+        GlobalPoliticianModel? globalPoliticianModel =
+            globalPoliticians![index];
+        globalPoliticianModel.page ??= page.Page();
+        globalPoliticianModel.page?.bannerImage = null;
         globalPoliticians?.removeAt(index);
         globalPoliticians?.insert(index, globalPoliticianModel);
       }

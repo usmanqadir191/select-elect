@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
@@ -20,7 +20,7 @@ class HomeNewsFeed extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
-      if (Get.find<AuthApiController>().isGuest.isFalse) {
+      if (Get.find<UserController>().isGuest.isFalse) {
         return Column(
           children: [
             HomeWarningMSG(

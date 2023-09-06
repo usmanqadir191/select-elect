@@ -10,7 +10,7 @@ class UserRepository extends ApiHelper {
       File? profileImage, File? bannerImage) async {
     try {
       dynamic resultData = await super.profileBannerImageUpload(
-          super.getApiUrls()[uploadProfileOrBannerImage]!,
+          super.getApiUrls()[uploadProfileBannerImages]!,
           super.getAuthHeader(),
           profileImage,
           bannerImage, <String, String>{});
@@ -18,6 +18,25 @@ class UserRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in upload user profile or banner image => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///function to remove profile, banner image or both
+  Future<GeneralResponseModel?>? removeProfileOrBannerImagesRepo(
+      int profileImage, int bannerImage) async {
+    try {
+      dynamic resultData = await super.post(
+          "removeUserImages",
+          super.getApiUrls()[deleteUserImages]!,
+          super.getAuthHeader(), <String, String>{
+        "is_profile": profileImage.toString(),
+        "is_banner": bannerImage.toString()
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in remove user profile or banner image => ${e.toString()}");
       return null;
     }
   }

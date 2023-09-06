@@ -4,6 +4,7 @@ import 'package:select_elect/controller/api_controller/auth_api_controller.dart'
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/splash_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/fcm_notifications.dart';
 import 'package:select_elect/model/global/user_global.dart';
@@ -15,6 +16,7 @@ Future<void> init() async {
 
   Get.lazyPut(() => DashboardController());
   Get.lazyPut(() => AuthApiController());
+  Get.lazyPut(() => UserController());
   Get.lazyPut(() => SplashController());
   Get.lazyPut(() => NotificationController());
   Get.lazyPut(() => AppConfigController());

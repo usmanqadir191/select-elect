@@ -10,6 +10,8 @@ class UserGlobal {
     this.lastName,
     this.email,
     this.phoneNumber,
+    this.profileImage,
+    this.coverImage,
     this.createdAt,
     this.updatedAt,
   });
@@ -20,6 +22,8 @@ class UserGlobal {
     lastName = json['last_name'];
     email = json['email'];
     phoneNumber = json['phone_number'];
+    profileImage = json['profile_image_full_url'];
+    coverImage = json['banner_image_full_url'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }
@@ -35,8 +39,12 @@ class UserGlobal {
   @HiveField(5)
   String? phoneNumber;
   @HiveField(6)
-  String? createdAt;
+  String? profileImage;
   @HiveField(7)
+  String? coverImage;
+  @HiveField(8)
+  String? createdAt;
+  @HiveField(9)
   String? updatedAt;
 
   Map<String, dynamic> toJson() {
@@ -46,6 +54,8 @@ class UserGlobal {
     map['last_name'] = lastName;
     map['email'] = email;
     map['phone_number'] = phoneNumber;
+    map['profile_image_full_url'] = profileImage;
+    map['banner_image_full_url'] = coverImage;
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
     return map;

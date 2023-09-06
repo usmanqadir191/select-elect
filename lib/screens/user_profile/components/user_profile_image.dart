@@ -1,7 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 
 class UserProfileImage extends StatelessWidget {
@@ -9,6 +11,8 @@ class UserProfileImage extends StatelessWidget {
   final bool? isPublicView;
   final Function()? profilePicOnTap;
   final Function()? coverPicOnTap;
+  final String? errorImage;
+  final double? size;
 
   const UserProfileImage({
     super.key,
@@ -17,6 +21,8 @@ class UserProfileImage extends StatelessWidget {
     this.isPublicView = false,
     this.profilePicOnTap,
     this.coverPicOnTap,
+    required this.errorImage,
+    this.size,
   });
 
   @override
@@ -27,11 +33,20 @@ class UserProfileImage extends StatelessWidget {
           width: double.infinity,
           height: 160.h,
           margin: EdgeInsets.only(bottom: 42.h),
-          child: Image.asset(
-            coverImage,
-            height: 160.h,
-            width: double.infinity,
+          child: CachedNetworkImage(
+            imageUrl: coverImage ?? "",
             fit: BoxFit.cover,
+            progressIndicatorBuilder: (context, url, downloadProgress) =>
+                Container(
+                    color: AppColors.generalPlaceHolder,
+                    child: const Center(
+                        child: CircularProgressIndicator.adaptive())),
+            errorWidget: (context, url, error) => Image.asset(
+              AppAssets.coverImage,
+              height: 160.h,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
           ),
         ),
         Positioned(
@@ -49,11 +64,35 @@ class UserProfileImage extends StatelessWidget {
                     border: Border.all(color: AppColors.background, width: 1),
                     shape: BoxShape.circle),
                 child: ClipOval(
-                  child: Image.asset(
-                    profile,
+                  child: CachedNetworkImage(
+                    imageUrl: profile,
                     height: 100.h,
                     width: 100.h,
                     fit: BoxFit.cover,
+                    progressIndicatorBuilder:
+                        (context, url, downloadProgress) => Container(
+                            color: AppColors.generalPlaceHolder,
+                            child: const Center(
+                                child: CircularProgressIndicator.adaptive())),
+                    errorWidget: (context, url, error) => ClipRRect(
+                      borderRadius: BorderRadius.circular(2),
+                      child: Container(
+                        width: 90.w,
+                        height: 90.w,
+                        alignment: Alignment.center,
+                        decoration: const BoxDecoration(
+                            color: AppColors.secondary100,
+                            shape: BoxShape.circle),
+                        child: Text(
+                          errorImage?.toString() ?? "",
+                          textAlign: TextAlign.center,
+                          style: AppTextStyle.bodySmallBold.copyWith(
+                            fontSize: size ?? 14.sp,
+                            color: AppColors.secondary500,
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),

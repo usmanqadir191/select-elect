@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -27,7 +27,7 @@ class ProfileGuestUser extends StatelessWidget {
           borderRadius: BorderRadius.circular(kBorderRadius8)),
       child: Column(
         children: [
-          Get.find<AuthApiController>().isGuest.isTrue
+          Get.find<UserController>().isGuest.isTrue
               ? const NotLoggedIn()
               : Padding(
                   padding: EdgeInsets.all(16.h),
@@ -45,7 +45,7 @@ class ProfileGuestUser extends StatelessWidget {
                         height: 16.h,
                       ),
                       Text(
-                        "${Get.find<AuthApiController>().userModel.value.firstName ?? ""} ${Get.find<AuthApiController>().userModel.value.lastName ?? ""}",
+                        "${Get.find<UserController>().userModel.value.firstName ?? ""} ${Get.find<UserController>().userModel.value.lastName ?? ""}",
                         style: AppTextStyle.headingH6.copyWith(
                           fontSize: 20.sp,
                         ),
@@ -60,8 +60,8 @@ class ProfileGuestUser extends StatelessWidget {
                               title: AppTexts.viewProfile,
                               isActive: true,
                               padding: EdgeInsets.symmetric(vertical: 10.h),
-                              titleStyle: AppTextStyle.bodyNormalBold
-                                  .copyWith(fontSize: 16.sp, color: AppColors.background),
+                              titleStyle: AppTextStyle.bodyNormalBold.copyWith(
+                                  fontSize: 16.sp, color: AppColors.background),
                               onTap: () {
                                 Get.toNamed(routesUserProfile);
                               },

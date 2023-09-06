@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/model/global/user_global.dart';
 
 class ProfileViewController extends GetxController
     with GetSingleTickerProviderStateMixin {
   RxBool isPublicView = false.obs;
   RxBool isProfileLocked = false.obs;
+  Rx<UserGlobal> userGlobal = UserGlobal().obs;
 
   late TabController timelineInfoTabController;
   ScrollController? scrollController = ScrollController();
@@ -15,6 +18,7 @@ class ProfileViewController extends GetxController
   @override
   Future<void> onInit() async {
     super.onInit();
+    setUserModel();
     timelineInfoTabController = TabController(length: 4, vsync: this);
     listenToUserProfileScrollingState();
   }
@@ -53,6 +57,13 @@ class ProfileViewController extends GetxController
   ///change profile view type
   toggleProfileViewType(bool value) {
     isPublicView.value = value;
+    update();
+  }
+
+  ///set user model value
+  ///
+  setUserModel() {
+    userGlobal.value = Get.find<UserController>().userModel.value;
     update();
   }
 }

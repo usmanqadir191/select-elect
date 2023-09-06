@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -32,10 +32,10 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            if (Get.find<AuthApiController>().isGuest.isTrue) {
+                            if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
                                   "Please login or create an account first to proceed");
-                            } else if (Get.find<AuthApiController>()
+                            } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
                               Get.toNamed(routePoliticiansScreen);
@@ -49,10 +49,10 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            if (Get.find<AuthApiController>().isGuest.isTrue) {
+                            if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
                                   "Please login or create an account first to proceed");
-                            } else if (Get.find<AuthApiController>()
+                            } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
                               Get.toNamed(routeOrganizations, arguments: false);
@@ -70,10 +70,10 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            if (Get.find<AuthApiController>().isGuest.isTrue) {
+                            if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
                                   "Please login or create an account first to proceed");
-                            } else if (Get.find<AuthApiController>()
+                            } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
                               Get.toNamed(routeParties, arguments: true);
@@ -87,10 +87,10 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            if (Get.find<AuthApiController>().isGuest.isTrue) {
+                            if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
                                   "Please login or create an account first to proceed");
-                            } else if (Get.find<AuthApiController>()
+                            } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
                               Get.toNamed(routeVendorScreen);
@@ -108,10 +108,10 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            if (Get.find<AuthApiController>().isGuest.isTrue) {
+                            if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
                                   "Please login or create an account first to proceed");
-                            } else if (Get.find<AuthApiController>()
+                            } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
                               Get.toNamed(routeIssuesScreen);
@@ -135,13 +135,13 @@ class ProfileScreen extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                      child: Get.find<AuthApiController>().isGuest.isFalse
+                      child: Get.find<UserController>().isGuest.isFalse
                           ? ProfileIconText(
                               onTap: () async {
                                 Util.showLoading(AppTexts.pleaseWait);
-                                await Get.find<AuthApiController>()
+                                await Get.find<UserController>()
                                     .updateIsGuest(false);
-                                await Get.find<AuthApiController>()
+                                await Get.find<UserController>()
                                     .logoutLocally();
                                 Get.offAllNamed(routeSplash);
                               },

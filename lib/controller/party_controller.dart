@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -426,15 +427,17 @@ class PartyController extends GetxController
     localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
     Util.editProfilePicture(AppTexts.editCoverPicture, () async {
       await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
-          .then((value) {
-        if (value != null) {
-          localAddParty.value.coverPhoto = File(value[0].path);
-          localAddParty.value.currentPartyId = selectedPartyId.value;
-          uploadProfileAndBannerImagesRequest(localAddParty.value,
-              fromProfile: true, type: type);
-        }
-        Get.back();
-      });
+          .then(
+        (value) {
+          if (value != null) {
+            localAddParty.value.coverPhoto = File(value[0].path);
+            localAddParty.value.currentPartyId = selectedPartyId.value;
+            uploadProfileAndBannerImagesRequest(localAddParty.value,
+                fromProfile: true, type: type);
+          }
+          Get.back();
+        },
+      );
     }, () async {
       await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
           .then((value) {
@@ -447,6 +450,16 @@ class PartyController extends GetxController
         Get.back();
         return null;
       });
+    }, removeOnTap: () {
+      Get.back();
+      Get.put(CommonApiController());
+      Get.find<CommonApiController>().removePagesProfileOrBannerImagesRequest(
+          selectedPartyId.value,
+          0,
+          1,
+          type.contains("Party")
+              ? PageTypeEnums.Political_Party
+              : PageTypeEnums.Organization);
     });
   }
 
@@ -477,6 +490,16 @@ class PartyController extends GetxController
         Get.back();
         return null;
       });
+    }, removeOnTap: () {
+      Get.back();
+      Get.put(CommonApiController());
+      Get.find<CommonApiController>().removePagesProfileOrBannerImagesRequest(
+          selectedPartyId.value,
+          1,
+          0,
+          type.contains("Party")
+              ? PageTypeEnums.Political_Party
+              : PageTypeEnums.Organization);
     });
   }
 
@@ -498,6 +521,24 @@ class PartyController extends GetxController
     update();
   }
 
+  ///update profile image of a party
+  ///
+  removeProfileImage(int userId) {
+    try {
+      int? index = myParties?.indexWhere((element) => element.id == userId);
+      if (index != null) {
+        GlobalVendorModel? partyModel = myParties![index];
+        partyModel.page ??= page.Page();
+        partyModel.page?.profileImage = null;
+        myParties?.removeAt(index);
+        myParties?.insert(index, partyModel);
+      }
+    } catch (e) {
+      log("exception in remove profile image for party");
+    }
+    update();
+  }
+
   ///update banner image of a party
   ///
   addUpBannerImage(int userId, String bannerImageUrl) {
@@ -513,6 +554,25 @@ class PartyController extends GetxController
       }
     } catch (e) {
       log("exception in add up banner image for party");
+    }
+    update();
+  }
+
+  ///remove banner image of a party
+  ///
+  removeBannerImage(int userId) {
+    try {
+      int? index = myParties?.indexWhere((element) => element.id == userId);
+
+      if (index != null) {
+        GlobalVendorModel? partyModel = myParties![index];
+        partyModel.page ??= page.Page();
+        partyModel.page?.bannerImage = null;
+        myParties?.removeAt(index);
+        myParties?.insert(index, partyModel);
+      }
+    } catch (e) {
+      log("exception in remove banner image for party");
     }
     update();
   }
@@ -538,6 +598,27 @@ class PartyController extends GetxController
     update();
   }
 
+  ///remove profile image of a organization
+  ///
+  removeProfileImageOrganization(int userId) {
+    try {
+      int? index =
+          myOrganizations?.indexWhere((element) => element.id == userId);
+
+      if (index != null) {
+        GlobalVendorModel? organization = myOrganizations![index];
+        organization.page ??= page.Page();
+        organization.page?.profileImage = null;
+        myOrganizations?.removeAt(index);
+        myOrganizations?.insert(index, organization);
+      }
+    } catch (e) {
+      log("exception in remove profile image for organization");
+    }
+
+    update();
+  }
+
   ///update banner image of a organization
   ///
   addUpBannerImageOrganization(int userId, String bannerImageUrl) {
@@ -554,6 +635,26 @@ class PartyController extends GetxController
       }
     } catch (e) {
       log("exception in add up banner image for organization");
+    }
+    update();
+  }
+
+  ///remove banner image of a organization
+  ///
+  removeBannerImageOrganization(int userId) {
+    try {
+      int? index =
+          myOrganizations?.indexWhere((element) => element.id == userId);
+
+      if (index != null) {
+        GlobalVendorModel? organization = myOrganizations![index];
+        organization.page ??= page.Page();
+        organization.page?.bannerImage = null;
+        myOrganizations?.removeAt(index);
+        myOrganizations?.insert(index, organization);
+      }
+    } catch (e) {
+      log("exception in remove banner image for organization");
     }
     update();
   }
@@ -597,6 +698,38 @@ class PartyController extends GetxController
       }
     } catch (e) {
       log("exception in adding up images => ${e.toString()}");
+    }
+  }
+
+  ///remove profile or banner images for party or organization
+  ///
+  removeProfileOrBannerImagesForPartyOrOrganization(
+      int userId, int profile, int banner, String type) {
+    try {
+      if (partyDetail != null) {
+        if (profile == 1) {
+          partyDetail?.page?.profileImage = null;
+        }
+        if (banner == 1) {
+          partyDetail?.page?.bannerImage = null;
+        }
+      }
+      if (profile == 1) {
+        if (type == "Party") {
+          removeProfileImage(userId);
+        } else {
+          removeProfileImageOrganization(userId);
+        }
+      }
+      if (banner == 1) {
+        if (type == "Party") {
+          removeBannerImage(userId);
+        } else {
+          removeBannerImageOrganization(userId);
+        }
+      }
+    } catch (e) {
+      log("exception in removing images => ${e.toString()}");
     }
   }
 
@@ -884,8 +1017,6 @@ class PartyController extends GetxController
             GlobalVendorModel.fromJson(generalResponseModel.data);
         organization.page ??= page.Page();
         organization.page?.address = addPartyModel.partyDetails.address;
-        print("address value => ${addPartyModel.partyDetails.address}");
-        print("organizations details => ${organization.page?.toJson()}");
         localAddParty.value.partyDetails = PartyDetailModel();
         myOrganizations!.insert(0, organization);
         updateStep(currentStep.value + 1);

@@ -9,7 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:path/path.dart' as p;
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -31,6 +31,7 @@ class ApiHelper {
   String isPhoneSignedUp = "auth/verify_phone_number";
   String resetPassword = "auth/password_reset";
   String uploadProfileBannerImages = "auth/upload-user-images";
+  String deleteUserImages = "auth/delete-user-images";
 
   ///politician related end points
   ///
@@ -92,6 +93,7 @@ class ApiHelper {
   String uploadProfileOrBannerImage = "upload-image";
   String uploadVerificationDocument = "upload-document";
   String updateVerificationDocument = "upload-document/";
+  String removePageImages = "remove-image";
 
   ///function to get request URI
   ///
@@ -110,6 +112,7 @@ class ApiHelper {
       isPhoneSignedUp: Uri.parse("$testingUrl/$isPhoneSignedUp"),
       uploadProfileBannerImages:
           Uri.parse("$testingUrl/$uploadProfileBannerImages"),
+      deleteUserImages: Uri.parse("$testingUrl/$deleteUserImages"),
 
       ///politician URIs
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
@@ -159,6 +162,7 @@ class ApiHelper {
       updateVerificationDocument:
           Uri.parse("$testingUrl/$updateVerificationDocument"),
       deletePage: Uri.parse("$testingUrl/$deletePage"),
+      removePageImages: Uri.parse("$testingUrl/$removePageImages"),
     };
   }
 
@@ -173,7 +177,7 @@ class ApiHelper {
   ///function to get header with token
   ///
   Map<String, String> getAuthHeader() {
-    String token = Get.find<AuthApiController>().token.value;
+    String token = Get.find<UserController>().token.value;
     return <String, String>{
       "Content-Type": "application/json",
       "Accept": "application/json",
@@ -186,7 +190,7 @@ class ApiHelper {
   ///function to get header with token
   ///
   Map<String, String> getImageHeaders() {
-    String token = Get.find<AuthApiController>().token.value;
+    String token = Get.find<UserController>().token.value;
     return <String, String>{
       "Content-Type":
           "multipart/form-data; boundary=<calculated when request is sent>",
@@ -290,9 +294,12 @@ class ApiHelper {
 
   ///post type request
   ///
-  Future<dynamic> post(String apiName, Uri uri, Map<String, String>? header,
-      Map<String, dynamic> body,
-      {bool? isBodyEncodingNeeded = false}) async {
+  Future<dynamic> post(
+    String apiName,
+    Uri uri,
+    Map<String, String>? header,
+    Map<String, dynamic> body,
+  ) async {
     log("Body = $body");
     log("Header = ${header ?? defaultHeader}");
     log("Url = $uri");

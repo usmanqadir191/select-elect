@@ -153,9 +153,8 @@ class AddNewParty extends StatelessWidget {
                             if (partyController.localVerificationModel.value
                                     .documentValue !=
                                 null) {
-                              partyController
-                                      .localVerificationModel.value.pageId =
-                                  partyController.currentPageId.value;
+                              partyController.localVerificationModel.value
+                                  .pageId = partyController.currentPageId.value;
                               partyController
                                   .addUpdateVerificationDocumentsRequest(
                                       partyController

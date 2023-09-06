@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:select_elect/helpers/api.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 
@@ -53,6 +54,27 @@ class CommonRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in delete page repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///function to remove profile, banner image or both
+  Future<GeneralResponseModel?>? removePageProfileOrBannerImagesRepo(
+      int userId, int profile, int banner, PageTypeEnums type) async {
+    try {
+      dynamic resultData = await super.post(
+          "removeUserImages",
+          super.getApiUrls()[removePageImages]!,
+          super.getAuthHeader(), <String, String>{
+        "user_id": userId.toString(),
+        "is_profile": profile.toString(),
+        "is_banner": banner.toString(),
+        "page_type": type.name.replaceAll("_", " ")
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in remove pages profile or banner image => ${e.toString()}");
       return null;
     }
   }

@@ -1,19 +1,44 @@
+import 'dart:developer';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/hive_boxes.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/repositories/user_repository.dart';
+import 'package:select_elect/utils/util.dart';
 
 class UserController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+    with GetSingleTickerProviderStateMixin
+    implements GetxService {
   late TabController timelineInfoTabController;
   ScrollController? scrollController = ScrollController();
   RxBool isSeeMoreAbout = false.obs;
   RxBool isProfileScroll = false.obs;
+  RxBool isLogin = false.obs;
+  RxBool isGuest = false.obs;
+  RxString token = "".obs;
+  File? profileImage;
+  File? coverImage;
+  Rx<UserGlobal> userModel = UserGlobal().obs;
 
   @override
   Future<void> onInit() async {
     super.onInit();
     timelineInfoTabController = TabController(length: 4, vsync: this);
     listenToUserProfileScrollingState();
+  }
+
+  updateIsGuest(bool value) {
+    isGuest.value = value;
+    update();
   }
 
   ///function to add listener to listen the
@@ -41,9 +66,265 @@ class UserController extends GetxController
     update();
   }
 
+  updateLocalValues(
+    UserGlobal userModel,
+    String tempToken,
+  ) {
+    token.value = tempToken;
+    changeUserModel(userModel);
+    update();
+  }
+
+  Future<void> loginAsUserLocally(
+    UserGlobal userModel,
+    String tempToken,
+  ) async {
+    if (kDebugMode) {
+      print("userModel.toJson()");
+      print(userModel.toJson());
+    }
+    await saveLoginUserInHive(userModel, tempToken);
+
+    isLogin.value = true;
+    isGuest.value = false;
+    updateLocalValues(userModel, tempToken);
+    update();
+  }
+
+  Future<void> saveLoginUserInHive(
+    UserGlobal userGlobal,
+    String tempToken,
+  ) async {
+    final userModelBox = Boxes.getUserModel();
+    final isLoginBox = Boxes.getIsLogin();
+    final isGuestBox = Boxes.getIsGuest();
+    final tokenBox = Boxes.getToken();
+
+    await userModelBox.put(AppTexts.hiveUserModel, userGlobal);
+    await isLoginBox.put(AppTexts.hiveIsLogin, true);
+    await isGuestBox.put(AppTexts.hiveIsGuest, false);
+    await tokenBox.put(AppTexts.hiveToken, tempToken);
+  }
+
+  Future<void> saveInfoInHive(UserGlobal userModel) async {
+    final userModelBox = Boxes.getUserModel();
+    final isLoginBox = Boxes.getIsLogin();
+    final isGuestBox = Boxes.getIsGuest();
+    await userModelBox.put(AppTexts.hiveUserModel, userModel);
+    await isLoginBox.put(AppTexts.hiveIsLogin, true);
+    await isGuestBox.put(AppTexts.hiveIsGuest, false);
+  }
+
+  Future<void> saveLoginGuestInHive() async {
+    final userModelBox = Boxes.getUserModel();
+    final isLoginBox = Boxes.getIsLogin();
+    final isGuestBox = Boxes.getIsGuest();
+    final tokenBox = Boxes.getToken();
+
+    await userModelBox.put(AppTexts.hiveUserModel, UserGlobal());
+    await isLoginBox.put(AppTexts.hiveIsLogin, false);
+    await isGuestBox.put(AppTexts.hiveIsGuest, true);
+    await tokenBox.put(AppTexts.hiveToken, "");
+  }
+
+  Future<void> logoutLocally() async {
+    final userModelBox = Boxes.getUserModel();
+    final isLoginBox = Boxes.getIsLogin();
+    final isGuestBox = Boxes.getIsGuest();
+    final tokenBox = Boxes.getToken();
+
+    await userModelBox.put(AppTexts.hiveUserModel, UserGlobal());
+    await isLoginBox.put(AppTexts.hiveIsLogin, false);
+    await isGuestBox.put(AppTexts.hiveIsGuest, false);
+    await tokenBox.put(AppTexts.hiveToken, "");
+
+    isLogin.value = false;
+    isGuest.value = false;
+    token.value = "";
+    Get.back();
+    Util.dismiss();
+    Get.offAllNamed(routeSplash);
+    changeUserModel(UserGlobal());
+    update();
+  }
+
+  void changeIsLogin(bool value) {
+    isLogin.value = value;
+    update();
+  }
+
+  void changeIsGuest(bool value) {
+    isGuest.value = value;
+    update();
+  }
+
+  void changeToken(String value) {
+    token.value = value;
+    update();
+  }
+
+  void changeUserModel(UserGlobal tempUserModel) {
+    userModel.value = tempUserModel;
+    update();
+  }
+
   ///function to update timeline info selected tab index
   updateTimelineInfoTab(int index) {
     timelineInfoTabController.index = index;
     update();
+  }
+
+  ///change cover picture on tap
+  ///
+  pickCoverPicture() {
+    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          coverImage = File(value[0].path);
+          uploadProfileAndBannerImagesRequest(null, coverImage);
+        }
+        Get.back();
+      });
+    }, () async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          coverImage = File(value[0].path);
+          uploadProfileAndBannerImagesRequest(null, coverImage);
+        }
+        Get.back();
+        return null;
+      });
+    }, removeOnTap: () {
+      Get.back();
+      removeProfileBannerImageRequest(0, 1);
+    });
+  }
+
+  ///change profile picture on tap
+  ///
+  pickProfilePicture() {
+    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          profileImage = File(value[0].path);
+          uploadProfileAndBannerImagesRequest(profileImage, null);
+        }
+        Get.back();
+      });
+    }, () async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
+          .then((value) {
+        if (value != null) {
+          profileImage = File(value[0].path);
+          uploadProfileAndBannerImagesRequest(profileImage, null);
+        }
+        Get.back();
+        return null;
+      });
+    }, removeOnTap: () {
+      Get.back();
+      removeProfileBannerImageRequest(1, 0);
+    });
+  }
+
+  /*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//-------------------------------USER's REPO/API FUNCTIONS----------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///upload user profile, banner image or both
+  ///
+  Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(
+      File? profileImage, File? bannerImage) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await UserRepository()
+          .uploadProfileOrBannerImagesRepo(profileImage, bannerImage);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        addUpImagesToUserProfile(
+            generalResponseModel.data['profile_image_full_url'],
+            generalResponseModel.data['banner_image_full_url']);
+        Util.dismiss();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///addUpProfileANDBannerImagesToProfile
+  ///
+  addUpImagesToUserProfile(String? profile, String? cover) {
+    if (profileImage != null) {
+      userModel.value.profileImage = profile;
+      Get.find<ProfileViewController>().userGlobal.value.profileImage = profile;
+    }
+    if (cover != null) {
+      userModel.value.coverImage = cover;
+      Get.find<ProfileViewController>().userGlobal.value.coverImage = cover;
+    }
+    Get.find<ProfileViewController>().update();
+    update();
+  }
+
+  ///removeProfileANDBannerImagesToProfile
+  ///
+  removeUserImagesFromUserObjects(int profile, int cover) {
+    if (profile == 1) {
+      userModel.value.profileImage = null;
+      Get.find<ProfileViewController>().userGlobal.value.profileImage = null;
+    }
+    if (cover == 1) {
+      userModel.value.coverImage = null;
+      Get.find<ProfileViewController>().userGlobal.value.coverImage = null;
+    }
+    Get.find<ProfileViewController>().update();
+    update();
+  }
+
+  ///remove user's profile or banner image or both
+  ///
+  Future<GeneralResponseModel?> removeProfileBannerImageRequest(
+      int profile, int banner) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await UserRepository()
+          .removeProfileOrBannerImagesRepo(profile, banner);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        removeUserImagesFromUserObjects(profile, banner);
+        Util.dismiss();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
+    }
   }
 }
