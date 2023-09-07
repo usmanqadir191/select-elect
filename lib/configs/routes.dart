@@ -57,7 +57,7 @@ import 'package:select_elect/screens/party/view_party/view_party_screen.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/add_politician.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/add_request_submitted.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/education_details_screen.dart';
-import 'package:select_elect/screens/politicians/add_a_politician/introduce_a_cnadidate.dart';
+import 'package:select_elect/screens/politicians/add_a_politician/introduce_a_candidate.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/introduce_a_politician.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/political_experience.dart';
 import 'package:select_elect/screens/politicians/add_a_politician/politician_name.dart';
@@ -264,6 +264,8 @@ class Routes {
           Get.lazyPut<DashboardController>(() => DashboardController());
           Get.lazyPut<CommentsController>(() => CommentsController());
           Get.lazyPut<HomeController>(() => HomeController());
+          Get.lazyPut<DiscoverSearchController>(
+              () => DiscoverSearchController());
           Get.lazyPut<NotificationController>(() => NotificationController());
           // Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
         })),
@@ -388,7 +390,7 @@ class Routes {
     ),
     GetPage(
       name: routeAnnounceCandidacy,
-      page: () => TKDismiss(IntroduceACandidate(
+      page: () => TKDismiss(IntroduceCandidate(
         showAppBar: Get.arguments as bool,
       )),
     ),

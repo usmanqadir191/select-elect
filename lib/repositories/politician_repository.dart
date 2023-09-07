@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
@@ -233,7 +234,7 @@ class PoliticianRepository extends ApiHelper {
           super.getAuthHeader(), <String, dynamic>{
         "user_id": announceCandidacyModel.userId.toString(),
         "election_year": announceCandidacyModel.electionYear,
-        "election_type_id": announceCandidacyModel.electionType?.id.toString(),
+        "election_type_id": announceCandidacyModel.positionLevel?.id.toString(),
         "state_id": announceCandidacyModel.state?.id.toString(),
         "county_id": announceCandidacyModel.county?.id.toString(),
         "position_name": announceCandidacyModel.position?.name,

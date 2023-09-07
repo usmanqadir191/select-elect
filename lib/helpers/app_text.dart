@@ -417,6 +417,7 @@ class AppTexts {
   static const String vendorDetails = "Business Details";
   static const String issueTitle = "Issue Title";
   static const String politicalLevel = "Political Level";
+  static const String positionLevel = "Position Level";
   static const String description = "Description";
   static const String deleteVendorPage = "Delete Business Page";
   static const String left = "Left";

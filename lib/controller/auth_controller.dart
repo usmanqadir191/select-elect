@@ -208,7 +208,7 @@ class AuthenticationController extends GetxController implements GetxService {
     UserLocalModel? userModel =
         await AuthenticationRepository().appleAuthenticator();
     if (userModel != null) {
-      connectedWith.value = AppTexts.connectedWithGoogle;
+      connectedWith.value = AppTexts.connectedWithApple;
       isSocialSignup.value = true;
       userLocaleModel.value = userModel;
     }

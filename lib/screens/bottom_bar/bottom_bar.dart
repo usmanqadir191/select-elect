@@ -1,12 +1,13 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
-import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/screens/discover/discover_screen.dart';
 import 'package:select_elect/screens/home/home.dart';
 import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
@@ -66,7 +67,8 @@ class _BottomNavBarState extends State<BottomNavBar> {
             height: ((GetPlatform.isIOS ? 50.h : 54.h) +
                 MediaQuery.of(context).padding.bottom),
             width: double.infinity,
-            padding: EdgeInsets.only(bottom: Platform.isIOS ? 30.h : 0.h),
+            padding:
+                EdgeInsets.only(bottom: Platform.isIOS ? 30.h : 0.h, top: 3.h),
             decoration: BoxDecoration(color: AppColors.background, boxShadow: [
               BoxShadow(
                 color: AppColors.primary700.withOpacity(0.16),

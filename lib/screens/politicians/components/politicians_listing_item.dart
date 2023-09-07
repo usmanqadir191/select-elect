@@ -7,6 +7,7 @@ import 'package:select_elect/screens/components/cache_network/common_cache_netwo
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class PoliticiansListingItem extends StatelessWidget {
   final String? imagePath;
@@ -36,7 +37,7 @@ class PoliticiansListingItem extends StatelessWidget {
         leading: isImage == true
             ? ClipOval(
                 child: CommonCacheNetworkLetter(
-                  imgUrl: imagePath!,
+                  imgUrl: addBaseUrlToImagePath(imagePath),
                   width: 43.h,
                   height: 43.h,
                   errorImg: errorImage,
@@ -44,7 +45,7 @@ class PoliticiansListingItem extends StatelessWidget {
                 ),
               )
             : CommonCacheNetworkIcon(
-                imgUrl: imagePath,
+                imgUrl: addBaseUrlToImagePath(imagePath),
                 height: 14.h,
                 width: 14.h,
                 boxFit: BoxFit.contain,

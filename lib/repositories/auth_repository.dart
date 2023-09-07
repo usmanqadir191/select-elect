@@ -251,6 +251,7 @@ class AuthenticationRepository extends ApiHelper {
       if (kDebugMode) {
         print(credential);
       }
+      print(user);
     } catch (e) {
       log("in exception => ${e.toString()}");
       if (kDebugMode) {

@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
@@ -17,251 +19,263 @@ class DiscoverScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: customAppBar(
-          title: AppTexts.discover,
-          centerTitle: false,
-          showBackButton: false,
-          titleSpacing: 16.w,
-          scrollUnderElevation: 4.0,
-          // elevation: 4,
-          actions: [
-            AppBarActionButton(
-              onTap: () {
-                Get.toNamed(routeSearch);
-              },
-              svg: AppAssets.search,
-            ),
-            WidgetSpacer(
-              width: 16.w,
-            )
-          ]),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            WidgetSpacer(
-              height: 20.h,
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    AppTexts.candidateYouMightFollow,
-                    style: AppTextStyle.headingH6,
-                  ),
-                  Material(
-                    color: Colors.white,
-                    child: InkWell(
-                      onTap: () {
-                        Get.toNamed(routeDiscoverMore,
-                            arguments: {"see": "organization"});
-                      },
-                      child: Text(
-                        AppTexts.seeAll,
-                        style: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.secondary500),
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            ),
-            WidgetSpacer(
-              height: 12.h,
-            ),
-            SizedBox(
-              height: 347.h,
-              width: double.infinity,
-              child: ListView.builder(
-                itemCount: 6,
-                shrinkWrap: true,
-                scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.only(right: 16.w),
-                itemBuilder: (context, index) {
-                  return const CommonUserCard(
-                    isPolitician: true,
-                    partyName: "DEMOCRATS",
-                    name: 'Michael Bennet',
-                    followers: '1.2k',
-                    imageUrl: '',
-                  );
+    return GetBuilder<DiscoverSearchController>(
+        builder: (discoverSearchController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: customAppBar(
+            title: AppTexts.discover,
+            centerTitle: false,
+            showBackButton: false,
+            titleSpacing: 16.w,
+            scrollUnderElevation: 4.0,
+            // elevation: 4,
+            actions: [
+              AppBarActionButton(
+                onTap: () {
+                  Get.toNamed(routeSearch);
                 },
+                svg: AppAssets.search,
               ),
-            ),
-            WidgetSpacer(
-              height: 28.h,
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    AppTexts.peopleYouMightFollow,
-                    style: AppTextStyle.headingH6,
-                  ),
-                  Material(
-                    color: Colors.white,
-                    child: InkWell(
-                      onTap: () {
-                        Get.toNamed(routeDiscoverMore, arguments: {"see": "people"});
-                      },
-                      child: Text(
-                        AppTexts.seeAll,
-                        style: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.secondary500),
-                      ),
+              WidgetSpacer(
+                width: 16.w,
+              )
+            ]),
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              WidgetSpacer(
+                height: 20.h,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      AppTexts.candidateYouMightFollow,
+                      style: AppTextStyle.headingH6,
                     ),
-                  )
-                ],
-              ),
-            ),
-            WidgetSpacer(
-              height: 12.h,
-            ),
-            SizedBox(
-              height: 328.h,
-              width: double.infinity,
-              child: ListView.builder(
-                itemCount: 6,
-                shrinkWrap: true,
-                scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.only(right: 16.w),
-                itemBuilder: (context, index) {
-                  return const CommonUserCard(
-                    isPolitician: false,
-                    partyName: "",
-                    name: 'Lara Croft',
-                    followers: '1.9k',
-                    imageUrl:
-                        'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGVyc29ufGVufDB8fDB8fHww&w=1000&q=80',
-                  );
-                },
-              ),
-            ),
-            WidgetSpacer(
-              height: 28.h,
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    AppTexts.party,
-                    style: AppTextStyle.headingH6,
-                  ),
-                  Material(
-                    color: Colors.white,
-                    child: InkWell(
-                      onTap: () {
-                        Get.toNamed(routeDiscoverMore,
-                            arguments: {"see": "organization"});
-                      },
-                      child: Text(
-                        AppTexts.seeAll,
-                        style: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.secondary500),
+                    Material(
+                      color: Colors.white,
+                      child: InkWell(
+                        onTap: () {
+                          discoverSearchController
+                              .getSuggestedPoliticiansRequest();
+                          Get.toNamed(routeDiscoverMore, arguments: {
+                            "see": PageTypeEnums.Politician.name
+                          });
+                        },
+                        child: Text(
+                          AppTexts.seeAll,
+                          style: AppTextStyle.bodySmallBold
+                              .copyWith(color: AppColors.secondary500),
+                        ),
                       ),
-                    ),
-                  )
-                ],
+                    )
+                  ],
+                ),
               ),
-            ),
-            WidgetSpacer(
-              height: 12.h,
-            ),
-            SizedBox(
-              height: 160.h,
-              width: double.infinity,
-              child: ListView.builder(
-                itemCount: 6,
-                shrinkWrap: true,
-                scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.only(right: 16.w),
-                itemBuilder: (context, index) {
-                  return Container(
-                    margin: EdgeInsets.only(left: 16.w),
-                    child: const CommonDiscoverCard(
+              WidgetSpacer(
+                height: 12.h,
+              ),
+              SizedBox(
+                height: 347.h,
+                width: double.infinity,
+                child: ListView.builder(
+                  itemCount: 6,
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.only(right: 16.w),
+                  itemBuilder: (context, index) {
+                    return const CommonUserCard(
                       isPolitician: true,
                       partyName: "DEMOCRATS",
-                      name: 'Lara Croft',
-                      followers: '1.9k',
+                      name: 'Michael Bennet',
+                      followers: '1.2k',
                       imageUrl: '',
-                      errorImage: 'AC',
-                      about:
-                          "an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009",
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
-            ),
-            WidgetSpacer(
-              height: 28.h,
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    AppTexts.organizations,
-                    style: AppTextStyle.headingH6,
-                  ),
-                  Material(
-                    color: Colors.white,
-                    child: InkWell(
-                      onTap: () {
-                        Get.toNamed(routeDiscoverMore,
-                            arguments: {"see": "organization"});
-                      },
-                      child: Text(
-                        AppTexts.seeAll,
-                        style: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.secondary500),
+              WidgetSpacer(
+                height: 28.h,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      AppTexts.peopleYouMightFollow,
+                      style: AppTextStyle.headingH6,
+                    ),
+                    Material(
+                      color: Colors.white,
+                      child: InkWell(
+                        onTap: () {
+                          Get.toNamed(routeDiscoverMore,
+                              arguments: {"see": "people"});
+                        },
+                        child: Text(
+                          AppTexts.seeAll,
+                          style: AppTextStyle.bodySmallBold
+                              .copyWith(color: AppColors.secondary500),
+                        ),
                       ),
-                    ),
-                  )
-                ],
+                    )
+                  ],
+                ),
               ),
-            ),
-            WidgetSpacer(
-              height: 12.h,
-            ),
-            SizedBox(
-              height: 160.h,
-              width: double.infinity,
-              child: ListView.builder(
-                itemCount: 6,
-                shrinkWrap: true,
-                scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.only(right: 16.w),
-                itemBuilder: (context, index) {
-                  return Container(
-                    margin: EdgeInsets.only(left: 16.w),
-                    child: const CommonDiscoverCard(
-                      isPolitician: true,
-                      partyName: "DEMOCRATS",
+              WidgetSpacer(
+                height: 12.h,
+              ),
+              SizedBox(
+                height: 328.h,
+                width: double.infinity,
+                child: ListView.builder(
+                  itemCount: 6,
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.only(right: 16.w),
+                  itemBuilder: (context, index) {
+                    return const CommonUserCard(
+                      isPolitician: false,
+                      partyName: "",
                       name: 'Lara Croft',
                       followers: '1.9k',
-                      imageUrl: '',
-                      errorImage: 'AC',
-                      about:
-                          "an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009",
-                    ),
-                  );
-                },
+                      imageUrl:
+                          'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGVyc29ufGVufDB8fDB8fHww&w=1000&q=80',
+                    );
+                  },
+                ),
               ),
-            ),
-            WidgetSpacer(
-              height: 38.h,
-            ),
-          ],
+              WidgetSpacer(
+                height: 28.h,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      AppTexts.party,
+                      style: AppTextStyle.headingH6,
+                    ),
+                    Material(
+                      color: Colors.white,
+                      child: InkWell(
+                        onTap: () {
+                          discoverSearchController.getSuggestedPartiesRequest();
+                          Get.toNamed(routeDiscoverMore, arguments: {
+                            "see": PageTypeEnums.Political_Party.name
+                          });
+                        },
+                        child: Text(
+                          AppTexts.seeAll,
+                          style: AppTextStyle.bodySmallBold
+                              .copyWith(color: AppColors.secondary500),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              WidgetSpacer(
+                height: 12.h,
+              ),
+              SizedBox(
+                height: 160.h,
+                width: double.infinity,
+                child: ListView.builder(
+                  itemCount: 6,
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.only(right: 16.w),
+                  itemBuilder: (context, index) {
+                    return Container(
+                      margin: EdgeInsets.only(left: 16.w),
+                      child: const CommonDiscoverCard(
+                        isPolitician: true,
+                        partyName: "DEMOCRATS",
+                        name: 'Lara Croft',
+                        followers: '1.9k',
+                        imageUrl: '',
+                        errorImage: 'AC',
+                        about:
+                            "an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009",
+                      ),
+                    );
+                  },
+                ),
+              ),
+              WidgetSpacer(
+                height: 28.h,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      AppTexts.organizations,
+                      style: AppTextStyle.headingH6,
+                    ),
+                    Material(
+                      color: Colors.white,
+                      child: InkWell(
+                        onTap: () {
+                          discoverSearchController
+                              .getSuggestedOrganizationsRequest();
+                          Get.toNamed(routeDiscoverMore, arguments: {
+                            "see": PageTypeEnums.Organization.name
+                          });
+                        },
+                        child: Text(
+                          AppTexts.seeAll,
+                          style: AppTextStyle.bodySmallBold
+                              .copyWith(color: AppColors.secondary500),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              WidgetSpacer(
+                height: 12.h,
+              ),
+              SizedBox(
+                height: 160.h,
+                width: double.infinity,
+                child: ListView.builder(
+                  itemCount: 6,
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.only(right: 16.w),
+                  itemBuilder: (context, index) {
+                    return Container(
+                      margin: EdgeInsets.only(left: 16.w),
+                      child: const CommonDiscoverCard(
+                        isPolitician: true,
+                        partyName: "DEMOCRATS",
+                        name: 'Lara Croft',
+                        followers: '1.9k',
+                        imageUrl: '',
+                        errorImage: 'AC',
+                        about:
+                            "an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009",
+                      ),
+                    );
+                  },
+                ),
+              ),
+              WidgetSpacer(
+                height: 38.h,
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

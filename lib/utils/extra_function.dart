@@ -6,6 +6,7 @@ import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -107,6 +108,21 @@ String? getFirstLetterOfNames(String firstName, String lastName) {
   shortName = firstName[0].toUpperCase();
   shortName = shortName + lastName[0].toUpperCase();
   return shortName;
+}
+
+///function to add base url to image path
+///
+addBaseUrlToImagePath(String? imagePath) {
+  if (imagePath?.isNotEmpty ?? false) {
+    if ((imagePath?.contains("http://") ?? false) ||
+        (imagePath?.contains("https://") ?? false)) {
+      return imagePath;
+    } else {
+      return "$imagesBaseUrl$imagePath";
+    }
+  } else {
+    return "";
+  }
 }
 
 ///generate dynamic link for reset password

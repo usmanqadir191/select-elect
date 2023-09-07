@@ -13,7 +13,8 @@ class UserRepository extends ApiHelper {
           super.getApiUrls()[uploadProfileBannerImages]!,
           super.getAuthHeader(),
           profileImage,
-          bannerImage, <String, String>{});
+          bannerImage,
+          null);
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {

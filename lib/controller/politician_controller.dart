@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/helpers/api.dart';
@@ -478,7 +479,7 @@ class PoliticianController extends GetxController
   ///
   bool checkAnnounceCandidacyFormButtonState() {
     if (localAnnounceCandidacy.value.electionYear != null &&
-        localAnnounceCandidacy.value.electionType != null &&
+        localAnnounceCandidacy.value.positionLevel != null &&
         localAnnounceCandidacy.value.state != null &&
         localAnnounceCandidacy.value.county != null &&
         localAnnounceCandidacy.value.position != null &&
@@ -859,7 +860,7 @@ class PoliticianController extends GetxController
   getPoliticiansListingRequest({bool updatePage = false}) async {
     try {
       if (updatePage == true &&
-          myPoliticiansListingPagination.currentPage! <=
+          myPoliticiansListingPagination.currentPage! <
               myPoliticiansListingPagination.lastPage!) {
         myPoliticiansListingPagination.currentPage =
             myPoliticiansListingPagination.currentPage! + 1;
@@ -913,8 +914,6 @@ class PoliticianController extends GetxController
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         politicianDetail = GlobalPoliticianModel();
-
-        print(currentPageId.value);
         Util.showToast(generalResponseModel!.status!.message!);
       } else {
         politicianDetail = GlobalPoliticianModel();
@@ -1125,32 +1124,58 @@ class PoliticianController extends GetxController
               addPoliticianMD.profilePhoto, addPoliticianMD.coverPhoto, type);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        if (generalResponseModel.data["profile_image_full_url"] != null) {
+        if (generalResponseModel.data["profile_image_full_url"]
+                ?.toString()
+                .isNotEmpty ??
+            false) {
           log("in profile updating");
           if (fromProfile!) {
-            politicianDetail?.page?.profileImage =
-                generalResponseModel.data["profile_image_full_url"];
-            addUpProfileImage(generalResponseModel.data["user_id"],
-                generalResponseModel.data["profile_image_full_url"]);
+            politicianDetail?.page?.profileImage = generalResponseModel
+                .data["profile_image_full_url"]
+                .toString()
+                .replaceAll(imagesBaseUrl, "");
+            ;
+            addUpProfileImage(
+                generalResponseModel.data["user_id"],
+                generalResponseModel.data["profile_image_full_url"]
+                    .toString()
+                    .replaceAll(imagesBaseUrl, ""));
           } else {
-            addUpProfileImage(generalResponseModel.data["user_id"],
-                generalResponseModel.data["profile_image_full_url"]);
-            if (generalResponseModel.data["banner_image_full_url"] == null) {
+            addUpProfileImage(
+                generalResponseModel.data["user_id"],
+                generalResponseModel.data["profile_image_full_url"]
+                    .toString()
+                    .replaceAll(imagesBaseUrl, ""));
+            if (generalResponseModel.data["banner_image_full_url"]
+                    ?.toString()
+                    .isEmpty ??
+                true) {
               updateStep(currentStep.value + 1);
             }
           }
         }
-        if (generalResponseModel.data["banner_image_full_url"] != null) {
+        if (generalResponseModel.data["banner_image_full_url"]
+                ?.toString()
+                .isNotEmpty ??
+            false) {
           log("in banner updating");
           if (fromProfile!) {
             log("in from profile for banner");
-            politicianDetail?.page?.bannerImage =
-                generalResponseModel.data["banner_image_full_url"];
-            addUpBannerImage(generalResponseModel.data["user_id"],
-                generalResponseModel.data["banner_image_full_url"]);
+            politicianDetail?.page?.bannerImage = generalResponseModel
+                .data["banner_image_full_url"]
+                .toString()
+                .replaceAll(imagesBaseUrl, "");
+            addUpBannerImage(
+                generalResponseModel.data["user_id"],
+                generalResponseModel.data["banner_image_full_url"]
+                    .toString()
+                    .replaceAll(imagesBaseUrl, ""));
           } else {
-            addUpBannerImage(generalResponseModel.data["user_id"],
-                generalResponseModel.data["banner_image_full_url"]);
+            addUpBannerImage(
+                generalResponseModel.data["user_id"],
+                generalResponseModel.data["banner_image_full_url"]
+                    .toString()
+                    .replaceAll(imagesBaseUrl, ""));
             updateStep(currentStep.value + 1);
           }
         }

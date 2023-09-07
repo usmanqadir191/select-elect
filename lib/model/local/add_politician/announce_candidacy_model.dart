@@ -7,8 +7,8 @@ class AnnounceCandidacyModel {
     this.id,
     this.userId,
     this.electionYear,
-    this.electionTypeId,
-    this.electionType,
+    this.positionLevelId,
+    this.positionLevel,
     this.stateId,
     this.state,
     this.countyId,
@@ -24,7 +24,7 @@ class AnnounceCandidacyModel {
     id = json['id'];
     userId = json['user_id'];
     electionYear = json['election_year'];
-    electionTypeId = json['election_type_id'];
+    positionLevelId = json['election_type_id'];
     stateId = json['state_id'];
     countyId = json['county_id'];
     positionId = json['position_id'];
@@ -35,8 +35,8 @@ class AnnounceCandidacyModel {
   int? id;
   int? userId;
   String? electionYear;
-  String? electionTypeId;
-  GlobalPartyLevelModel? electionType;
+  String? positionLevelId;
+  GlobalPartyLevelModel? positionLevel;
   String? stateId;
   GlobalStateModel? state;
   String? countyId;
@@ -52,7 +52,7 @@ class AnnounceCandidacyModel {
     map['id'] = id;
     map['user_id'] = userId;
     map['election_year'] = electionYear;
-    map['election_type_id'] = electionTypeId;
+    map['election_type_id'] = positionLevelId;
     map['state_id'] = stateId;
     map['county_id'] = countyId;
     map['position_name'] = positionName;

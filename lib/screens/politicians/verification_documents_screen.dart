@@ -86,7 +86,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                                     .documentType ==
                                 VerificationDocumentsEnums.passport_id.name
                             ? politiciansController
-                                .localVerificationModel.value.documentValue!
+                                .localVerificationModel.value.documentValue
                             : null,
                         hintText: AppTexts.passportId,
                         capitalization: TextCapitalization.none,

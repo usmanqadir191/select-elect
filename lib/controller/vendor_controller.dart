@@ -365,17 +365,26 @@ class VendorController extends GetxController
   addUpProfileOrBannerImages(
       GeneralResponseModel generalResponseModel, bool fromProfile) {
     try {
-      if (generalResponseModel.data['profile_image_full_url'] != null) {
+      if (generalResponseModel.data['profile_image_full_url']
+              ?.toString()
+              .isNotEmpty ??
+          false) {
         if (fromProfile) {
           vendorOrBusinessDetail?.page?.profileImage =
               generalResponseModel.data['profile_image_full_url'];
-        } else if (generalResponseModel.data['banner_image_full_url'] == null) {
+        } else if (generalResponseModel.data['banner_image_full_url']
+                ?.toString()
+                .isNotEmpty ??
+            false) {
           updateStep(currentStep.value + 1);
         }
         addUpProfileImageVendor(generalResponseModel.data['user_id'],
             generalResponseModel.data['profile_image_full_url']);
       }
-      if (generalResponseModel.data['banner_image_full_url'] != null) {
+      if (generalResponseModel.data['banner_image_full_url']
+              ?.toString()
+              .isEmpty ??
+          true) {
         if (fromProfile) {
           vendorOrBusinessDetail?.page?.bannerImage =
               generalResponseModel.data['banner_image_full_url'];
@@ -601,11 +610,8 @@ class VendorController extends GetxController
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .uploadProfileOrBannerImagesRepo(
-              addVendorModel.selectedVendorId!.toString(),
-              addVendorModel.profilePhoto,
-              addVendorModel.coverPhoto,
-              type);
+          .uploadProfileOrBannerImagesRepo(currentVendorId!.value.toString(),
+              addVendorModel.profilePhoto, addVendorModel.coverPhoto, type);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         addUpProfileOrBannerImages(generalResponseModel, fromProfile!);

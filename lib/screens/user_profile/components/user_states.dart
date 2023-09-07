@@ -3,10 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
@@ -15,7 +15,10 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class UserStates extends StatelessWidget {
   final String politicianName, position;
   final String following, followers, endorsed, volunteered;
-  final Function() followingOnTap, endorsedOnTap, volunteeredOnTap, editProfileOnTap;
+  final Function() followingOnTap,
+      endorsedOnTap,
+      volunteeredOnTap,
+      editProfileOnTap;
   final bool? isPublicView;
 
   const UserStates({
@@ -73,13 +76,13 @@ class UserStates extends StatelessWidget {
                     children: [
                       Text(
                         followers,
-                        style: AppTextStyle.bodyNormalBold
-                            .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                        style: AppTextStyle.bodyNormalBold.copyWith(
+                            fontSize: 16.sp, color: AppColors.generalPrimary),
                       ),
                       Text(
                         AppTexts.followers,
-                        style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodyNormalRegular.copyWith(
+                            fontSize: 12.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   ),
@@ -87,13 +90,13 @@ class UserStates extends StatelessWidget {
                     children: [
                       Text(
                         endorsed,
-                        style: AppTextStyle.bodyNormalBold
-                            .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                        style: AppTextStyle.bodyNormalBold.copyWith(
+                            fontSize: 16.sp, color: AppColors.generalPrimary),
                       ),
                       Text(
                         AppTexts.endorsing,
-                        style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodyNormalRegular.copyWith(
+                            fontSize: 12.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   ),
@@ -101,13 +104,13 @@ class UserStates extends StatelessWidget {
                     children: [
                       Text(
                         volunteered,
-                        style: AppTextStyle.bodyNormalBold
-                            .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                        style: AppTextStyle.bodyNormalBold.copyWith(
+                            fontSize: 16.sp, color: AppColors.generalPrimary),
                       ),
                       Text(
                         AppTexts.volunteering,
-                        style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodyNormalRegular.copyWith(
+                            fontSize: 12.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   ),
@@ -129,13 +132,14 @@ class UserStates extends StatelessWidget {
                       children: [
                         Text(
                           followers,
-                          style: AppTextStyle.bodyNormalBold
-                              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                          style: AppTextStyle.bodyNormalBold.copyWith(
+                              fontSize: 16.sp, color: AppColors.generalPrimary),
                         ),
                         Text(
                           AppTexts.followers,
                           style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 12.sp, color: AppColors.generalSecondary),
+                              fontSize: 12.sp,
+                              color: AppColors.generalSecondary),
                         ),
                       ],
                     ),
@@ -149,13 +153,14 @@ class UserStates extends StatelessWidget {
                       children: [
                         Text(
                           following,
-                          style: AppTextStyle.bodyNormalBold
-                              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                          style: AppTextStyle.bodyNormalBold.copyWith(
+                              fontSize: 16.sp, color: AppColors.generalPrimary),
                         ),
                         Text(
                           AppTexts.following,
                           style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 12.sp, color: AppColors.generalSecondary),
+                              fontSize: 12.sp,
+                              color: AppColors.generalSecondary),
                         ),
                       ],
                     ),
@@ -169,13 +174,14 @@ class UserStates extends StatelessWidget {
                       children: [
                         Text(
                           endorsed,
-                          style: AppTextStyle.bodyNormalBold
-                              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                          style: AppTextStyle.bodyNormalBold.copyWith(
+                              fontSize: 16.sp, color: AppColors.generalPrimary),
                         ),
                         Text(
                           AppTexts.endorsed,
                           style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 12.sp, color: AppColors.generalSecondary),
+                              fontSize: 12.sp,
+                              color: AppColors.generalSecondary),
                         ),
                       ],
                     ),
@@ -189,13 +195,14 @@ class UserStates extends StatelessWidget {
                       children: [
                         Text(
                           volunteered,
-                          style: AppTextStyle.bodyNormalBold
-                              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
+                          style: AppTextStyle.bodyNormalBold.copyWith(
+                              fontSize: 16.sp, color: AppColors.generalPrimary),
                         ),
                         Text(
                           AppTexts.volunteered,
                           style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 12.sp, color: AppColors.generalSecondary),
+                              fontSize: 12.sp,
+                              color: AppColors.generalSecondary),
                         ),
                       ],
                     ),
@@ -210,7 +217,8 @@ class UserStates extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 16.h),
                       child: MainButton(
                         onTap: () {
                           ///TODO of follow button
@@ -224,7 +232,8 @@ class UserStates extends StatelessWidget {
                   )
                 else
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                     child: MainButtonWithIcon(
                       onTap: editProfileOnTap,
                       title: AppTexts.editProfile,
@@ -239,13 +248,15 @@ class UserStates extends StatelessWidget {
                   ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: GetBuilder<ProfileViewController>(builder: (profileViewCon) {
+                  child: GetBuilder<ProfileViewController>(
+                      builder: (profileViewCon) {
                     return Column(
                       children: [
                         GeneralExpandableText(
                           onTap: () {
                             profileViewCon.updateUserAboutSeeMore();
                           },
+                          lessOnTap: profileViewCon.updateUserAboutSeeMore,
                           max: 0.205,
                           isExpanded: profileViewCon.isSeeMoreAbout.value,
                           text:

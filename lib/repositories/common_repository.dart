@@ -65,10 +65,10 @@ class CommonRepository extends ApiHelper {
       dynamic resultData = await super.post(
           "removeUserImages",
           super.getApiUrls()[removePageImages]!,
-          super.getAuthHeader(), <String, String>{
+          super.getAuthHeader(), <String, dynamic>{
         "user_id": userId.toString(),
-        "is_profile": profile.toString(),
-        "is_banner": banner.toString(),
+        "is_profile": profile,
+        "is_banner": banner,
         "page_type": type.name.replaceAll("_", " ")
       });
       log(resultData.toString());

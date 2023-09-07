@@ -666,11 +666,17 @@ class PartyController extends GetxController
       String type,
       bool fromProfile) {
     try {
-      if (generalResponseModel.data['profile_image_full_url'] != null) {
+      if (generalResponseModel.data['profile_image_full_url']
+              ?.toString()
+              .isNotEmpty ??
+          false) {
         if (fromProfile) {
           partyDetail?.page?.profileImage =
               generalResponseModel.data['profile_image_full_url'];
-        } else if (generalResponseModel.data['banner_image_full_url'] == null) {
+        } else if (generalResponseModel.data['banner_image_full_url']
+                ?.toString()
+                .isEmpty ??
+            true) {
           updateStep(currentStep.value + 1);
         }
         if (type == "Political Party") {
@@ -681,7 +687,10 @@ class PartyController extends GetxController
               generalResponseModel.data['profile_image_full_url']);
         }
       }
-      if (generalResponseModel.data['banner_image_full_url'] != null) {
+      if (generalResponseModel.data['banner_image_full_url']
+              ?.toString()
+              .isNotEmpty ??
+          false) {
         if (fromProfile) {
           partyDetail?.page?.bannerImage =
               generalResponseModel.data['banner_image_full_url'];

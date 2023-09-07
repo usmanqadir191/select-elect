@@ -213,13 +213,16 @@ class ApiHelper {
   static getQueryParamsWithCustomPage(int pageNumber,
       {int? perPage = 12,
       String? sortingOrder = "Desc",
-      String? sortField = "created_at"}) {
+      String? sortField = "created_at",
+      int? isPublic}) {
     Map<String, dynamic> params = {};
     params.addAll(defaultQueryParams);
     params.update("page", (value) => pageNumber.toString());
     params.update("perPage", (value) => perPage.toString());
     params.update("sortField", (value) => sortField.toString());
-    params.update("sortOrder", (value) => sortingOrder.toString());
+    if (isPublic != null) {
+      params.addAll({"is_public": isPublic.toString()});
+    }
     return params;
   }
 
@@ -406,6 +409,8 @@ class ApiHelper {
         if (fieldsData != null) {
           request.fields.addAll(fieldsData);
         }
+        print(request.fields);
+        print(request.url);
         request.headers.addAll(header!);
         http.StreamedResponse streamedResponse = await request.send();
         var response = await http.Response.fromStream(streamedResponse);

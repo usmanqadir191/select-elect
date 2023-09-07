@@ -5,6 +5,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class PoliticianProfileImage extends StatelessWidget {
   final String? coverImage, profile;
@@ -32,12 +33,13 @@ class PoliticianProfileImage extends StatelessWidget {
           height: 160.h,
           margin: EdgeInsets.only(bottom: 29.h),
           child: CachedNetworkImage(
-            imageUrl: coverImage ?? "",
+            imageUrl: addBaseUrlToImagePath(coverImage),
             fit: BoxFit.cover,
             progressIndicatorBuilder: (context, url, downloadProgress) =>
                 Container(
                     color: AppColors.generalPlaceHolder,
-                    child: const Center(child: CircularProgressIndicator.adaptive())),
+                    child: const Center(
+                        child: CircularProgressIndicator.adaptive())),
             errorWidget: (context, url, error) => Image.asset(
               AppAssets.coverImage,
               height: 160.h,
@@ -59,7 +61,7 @@ class PoliticianProfileImage extends StatelessWidget {
                     shape: BoxShape.circle),
                 child: ClipOval(
                     child: CommonCacheNetworkLetter(
-                  imgUrl: profile ?? "",
+                  imgUrl: addBaseUrlToImagePath(profile),
                   height: 100.h,
                   width: 100.w,
                   errorImg: errorImage,

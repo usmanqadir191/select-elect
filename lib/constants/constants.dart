@@ -2,6 +2,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 const baseUrl = "http://selectnelect.themeheap.com/api/v1";
+const imagesBaseUrl = "http://selectnelect.themeheap.com/storage/";
 
 const kManRope = "manrope";
 const kRoboto = "roboto";

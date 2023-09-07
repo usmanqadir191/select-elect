@@ -17,10 +17,10 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
-class IntroduceACandidate extends StatelessWidget {
+class IntroduceCandidate extends StatelessWidget {
   final bool? showAppBar;
 
-  const IntroduceACandidate({super.key, this.showAppBar = true});
+  const IntroduceCandidate({super.key, this.showAppBar = true});
 
   @override
   Widget build(BuildContext context) {
@@ -126,16 +126,16 @@ class IntroduceACandidate extends StatelessWidget {
                         CommonDropdownFormField(
                           label: AppTexts.typeOfElections,
                           value: politicianController
-                              .localAnnounceCandidacy.value.electionType,
+                              .localAnnounceCandidacy.value.positionLevel,
                           isRequired: true,
                           hintText: Text(
-                            AppTexts.typeOfElections,
+                            AppTexts.positionLevel,
                             style: AppTextStyle.bodyNormalRegular.copyWith(
                                 fontSize: 14.sp,
                                 color: AppColors.generalPlaceHolder),
                           ),
                           items: Get.find<AppConfigController>()
-                              .electionTypes
+                              .levels
                               .map((GlobalPartyLevelModel item) =>
                                   DropdownMenuItem<GlobalPartyLevelModel>(
                                     value: item,
@@ -151,13 +151,13 @@ class IntroduceACandidate extends StatelessWidget {
                           },
                           onChanged: (dynamic value) {
                             politicianController.localAnnounceCandidacy.value
-                                .electionType = value;
+                                .positionLevel = value;
                             politicianController.update();
                             return null;
                           },
                           onSaved: (value) {
                             politicianController.localAnnounceCandidacy.value
-                                .electionType = value;
+                                .positionLevel = value;
                             return null;
                           },
                         ),
