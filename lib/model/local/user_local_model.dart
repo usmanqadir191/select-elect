@@ -1,25 +1,37 @@
+import 'package:select_elect/model/global/global_party_level_model.dart';
+
 class UserLocalModel {
-  String? firstName;
-  String? lastName;
-  String? email;
-  String? phone;
-  String? password;
-  String? currentPassword;
-  String? confirmPassword;
-  String? signUpBy;
-  String? accessToken;
-  String? accessId;
-  bool? isAgeFactorChecked;
-  bool? isTermsChecked;
+  int? userId;
+  String? firstName,
+      lastName,
+      email,
+      phone,
+      password,
+      currentPassword,
+      confirmPassword,
+      dob,
+      address,
+      gender,
+      about,
+      signUpBy,
+      accessToken,
+      accessId;
+  GlobalPartyLevelModel? partyAffiliation;
+  bool? isAgeFactorChecked, isTermsChecked;
 
   UserLocalModel(
-      {this.firstName,
+      {this.userId,
+      this.firstName,
       this.lastName,
       this.email,
       this.phone,
       this.password,
       this.currentPassword,
       this.confirmPassword,
+      this.dob,
+      this.address,
+      this.gender,
+      this.about,
       this.signUpBy,
       this.accessToken,
       this.accessId,

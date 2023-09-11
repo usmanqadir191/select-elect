@@ -235,11 +235,11 @@ class PoliticianRepository extends ApiHelper {
         "user_id": announceCandidacyModel.userId.toString(),
         "election_year": announceCandidacyModel.electionYear,
         "election_type_id": announceCandidacyModel.positionLevel?.id.toString(),
-        "state_id": announceCandidacyModel.state?.id.toString(),
+        "state_id": announceCandidacyModel.state?.id?.toString() ?? "1",
         "county_id": announceCandidacyModel.county?.id.toString(),
-        "position_name": announceCandidacyModel.position?.name,
+        "position_id": announceCandidacyModel.position?.id,
         "party_affiliation_id":
-            announceCandidacyModel.partyAffiliation?.id.toString()
+            announceCandidacyModel.partyAffiliation?.id?.toString() ?? "1"
       });
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);

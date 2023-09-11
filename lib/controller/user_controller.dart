@@ -12,6 +12,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/user_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -28,6 +29,10 @@ class UserController extends GetxController
   File? profileImage;
   File? coverImage;
   Rx<UserGlobal> userModel = UserGlobal().obs;
+
+  ///local user model
+  ///
+  Rx<UserLocalModel> userLocalModel = UserLocalModel(gender: "Male").obs;
 
   @override
   Future<void> onInit() async {
@@ -233,6 +238,22 @@ class UserController extends GetxController
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//-------------------------DATA ASSIGNMENTS TO UPDATE DETAILS-------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///function to assign data to update the user profile
+  ///
+  userProfileUpdateDataAssignment() {
+    userLocalModel.value.firstName = userModel.value.firstName;
+    userLocalModel.value.lastName = userModel.value.lastName;
+    userLocalModel.value.userId = userModel.value.id;
+  }
+
+  /*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 //-------------------------------USER's REPO/API FUNCTIONS----------------------------\\
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 
@@ -274,13 +295,10 @@ class UserController extends GetxController
   addUpImagesToUserProfile(String? profile, String? cover) {
     if (profileImage != null) {
       userModel.value.profileImage = profile;
-      Get.find<ProfileViewController>().userGlobal.value.profileImage = profile;
     }
     if (cover != null) {
       userModel.value.coverImage = cover;
-      Get.find<ProfileViewController>().userGlobal.value.coverImage = cover;
     }
-    Get.find<ProfileViewController>().update();
     update();
   }
 
@@ -289,11 +307,9 @@ class UserController extends GetxController
   removeUserImagesFromUserObjects(int profile, int cover) {
     if (profile == 1) {
       userModel.value.profileImage = null;
-      Get.find<ProfileViewController>().userGlobal.value.profileImage = null;
     }
     if (cover == 1) {
       userModel.value.coverImage = null;
-      Get.find<ProfileViewController>().userGlobal.value.coverImage = null;
     }
     Get.find<ProfileViewController>().update();
     update();
@@ -310,6 +326,35 @@ class UserController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         removeUserImagesFromUserObjects(profile, banner);
+        Util.dismiss();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///API function to update user/voter profile
+  ///
+  Future<GeneralResponseModel?> updateUserVoterProfile(
+      UserLocalModel localModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await UserRepository().updateUserProfileRepo(localModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data['user']));
         Util.dismiss();
         update();
       } else if (generalResponseModel?.status?.success == false &&

@@ -28,7 +28,8 @@ class TextFieldWithSuggestionState extends State<TextFieldWithSuggestion> {
             decoration: const InputDecoration(
               labelText: 'Select or enter a value',
             ),
-            suggestions: Get.find<AppConfigController>().positions,
+            suggestions: Get.find<AppConfigController>().positions ??
+                [] as List<GlobalPartyLevelModel>,
             clearOnSubmit: false,
             itemFilter: (item, query) {
               return item.name!.toLowerCase().startsWith(query.toLowerCase());

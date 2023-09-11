@@ -427,7 +427,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                                   politiciansController
                                       .updatePoliticianOfficialInfoRequest(
                                           politiciansController
-                                              .localPoliticianModel.value);
+                                              .localPoliticianModel.value,
+                                          fromProfile: true);
                                 }
                               }
                             }

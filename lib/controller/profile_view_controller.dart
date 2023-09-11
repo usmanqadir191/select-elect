@@ -17,10 +17,10 @@ class ProfileViewController extends GetxController
 
   @override
   Future<void> onInit() async {
-    super.onInit();
     setUserModel();
     timelineInfoTabController = TabController(length: 4, vsync: this);
     listenToUserProfileScrollingState();
+    super.onInit();
   }
 
   ///function to add listener to listen the

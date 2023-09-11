@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 
@@ -10,5 +12,23 @@ class AppConfigRepository extends ApiHelper {
     dynamic resultData = await super
         .get("app config", super.getApiUrls()[appConfig]!, super.defaultHeader);
     return GeneralResponseModel.fromJson(resultData);
+  }
+
+  ///API function to get positions with wrt params
+  Future<GeneralResponseModel?> getPositionsRepo(
+      int? levelId, stateId, countyId, cityId, String? year,
+      {bool? withTree = false}) async {
+    try {
+      dynamic resultData = await super.get(
+          "getPositions",
+          super.getApiUrls()[getPositions]!.replace(
+              queryParameters: super.getPositionsParams(
+                  levelId, stateId, countyId, cityId, year, withTree)),
+          null);
+      print(resultData);
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in get positions repo => ${e.toString()}");
+    }
   }
 }

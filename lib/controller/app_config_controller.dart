@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
@@ -28,8 +29,8 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalPartyLevelModel> positions = [];
   List<GlobalPartyLevelModel> pageTypes = [];
 
-  ///load countries data from assets
-  loadCountriesJsonFile(BuildContext context) async {
+  ///load years data from assets
+  loadYearsJsonFile(BuildContext context) async {
     String data = await DefaultAssetBundle.of(context)
         .loadString("assets/years_list/years.json");
     final jsonResult = jsonDecode(data);
@@ -113,6 +114,15 @@ class AppConfigController extends GetxController implements GetxService {
   ///function to get object of election type from id
   ///
   GlobalPartyLevelModel? getElectionTypeObjectFromId(int id) {
+    for (GlobalPartyLevelModel electionType in electionTypes) {
+      if (electionType.id == id) {
+        return electionType;
+      }
+    }
+    return null;
+  }
+
+  GlobalPartyLevelModel? getPositionFromId(int id) {
     for (GlobalPartyLevelModel electionType in electionTypes) {
       if (electionType.id == id) {
         return electionType;
@@ -205,20 +215,18 @@ class AppConfigController extends GetxController implements GetxService {
     return futureYears;
   }
 
-  ///function to get actual page type
-  ///name from short name
-
-  ///get counties from state id API request
+  ///get app config data request
   ///
   getConfigDataRequest({bool? getFromServer = false}) async {
     log("in config function");
     try {
       GeneralResponseModel? generalResponseModel;
-      Map<dynamic, dynamic>? configData = await getAppConfigs();
+      dynamic configData = await getAppConfigs();
       final configTimeBox = Boxes.getConfigTime();
       final DateTime? lastHitTime =
           await configTimeBox.get(AppTexts.configGetTime);
       if (configData != null &&
+          configData != [] &&
           getFromServer == false &&
           (lastHitTime != null &&
               (DateTime.now()
@@ -252,9 +260,6 @@ class AppConfigController extends GetxController implements GetxService {
         electionTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
             .data['election_types']
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
-        positions = List<GlobalPartyLevelModel>.from(generalResponseModel
-            .data['positions']
-            .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
         pageTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
             .data['page_types']
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
@@ -272,13 +277,39 @@ class AppConfigController extends GetxController implements GetxService {
     }
   }
 
+  ///get positions from server
+  ///
+  getPositionsRequest(int? levelId, stateId, countyId, cityId, String? year,
+      {withTree = false}) async {
+    try {
+      GeneralResponseModel? generalResponseModel = await AppConfigRepository()
+          .getPositionsRepo(levelId, stateId, countyId, cityId, year,
+              withTree: withTree);
+      print(generalResponseModel?.data);
+      if (generalResponseModel?.status?.success == true) {
+        positions = List<GlobalPartyLevelModel>.from(generalResponseModel!.data
+            .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          (generalResponseModel?.error?.isEmpty ?? true) &&
+          generalResponseModel?.status?.message != null) {
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get positions => ${e.toString()}");
+    }
+    update();
+  }
+
   ///get app configs from local hive
   ///
-  Future<Map<dynamic, dynamic>?> getAppConfigs() async {
+  Future<dynamic> getAppConfigs() async {
     final appConfigBox = Boxes.getConfig();
-    Map<dynamic, dynamic>? configData =
-        await appConfigBox.get(AppTexts.appConfig);
-    log("config data from locale ${jsonEncode(configData)}");
+    dynamic configData = await appConfigBox.get(AppTexts.appConfig);
+    if (kDebugMode) {
+      print(configData);
+    }
     return configData;
   }
 }

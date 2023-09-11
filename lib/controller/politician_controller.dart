@@ -478,16 +478,35 @@ class PoliticianController extends GetxController
   ///check for add political experience button's state
   ///
   bool checkAnnounceCandidacyFormButtonState() {
-    if (localAnnounceCandidacy.value.electionYear != null &&
-        localAnnounceCandidacy.value.positionLevel != null &&
-        localAnnounceCandidacy.value.state != null &&
-        localAnnounceCandidacy.value.county != null &&
-        localAnnounceCandidacy.value.position != null &&
-        localAnnounceCandidacy.value.partyAffiliation != null) {
-      return true;
-    } else {
-      return false;
+    if (localAnnounceCandidacy.value.positionLevel?.id == 1) {
+      if (localAnnounceCandidacy.value.electionYear != null &&
+          localAnnounceCandidacy.value.positionLevel != null &&
+          localAnnounceCandidacy.value.position != null) {
+        return true;
+      } else {
+        return false;
+      }
+    } else if (localAnnounceCandidacy.value.positionLevel?.id == 2) {
+      if (localAnnounceCandidacy.value.electionYear != null &&
+          localAnnounceCandidacy.value.positionLevel != null &&
+          localAnnounceCandidacy.value.state != null &&
+          localAnnounceCandidacy.value.position != null) {
+        return true;
+      } else {
+        return false;
+      }
+    } else if (localAnnounceCandidacy.value.positionLevel?.id == 3) {
+      if (localAnnounceCandidacy.value.electionYear != null &&
+          localAnnounceCandidacy.value.positionLevel != null &&
+          localAnnounceCandidacy.value.state != null &&
+          localAnnounceCandidacy.value.county != null &&
+          localAnnounceCandidacy.value.position != null) {
+        return true;
+      } else {
+        return false;
+      }
     }
+    return false;
   }
 
   ///function to clear locale forms and listing
@@ -657,7 +676,7 @@ class PoliticianController extends GetxController
     update();
   }
 
-  /*
+/*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 //--------------------Data assignments to edit/update politician profile---------------------\\
@@ -1085,16 +1104,22 @@ class PoliticianController extends GetxController
 
   ///API request to announce candidacy
   ///
-  announceCandidacyRequest(
-      AnnounceCandidacyModel announceCandidacyModel) async {
+  announceCandidacyRequest(AnnounceCandidacyModel announceCandidacyModel,
+      {bool? fromProfile = false}) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel = await politicianRepository
           .announceCandidacyRepo(announceCandidacyModel);
       if (generalResponseModel?.status?.success == true) {
         localAnnounceCandidacy.value = AnnounceCandidacyModel();
+        await getPoliticianDetailRequest(currentPoliticianId.value);
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
+        if (fromProfile!) {
+          Get.back();
+        } else {
+          updateStep(currentStep.value + 1);
+        }
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -1134,7 +1159,6 @@ class PoliticianController extends GetxController
                 .data["profile_image_full_url"]
                 .toString()
                 .replaceAll(imagesBaseUrl, "");
-            ;
             addUpProfileImage(
                 generalResponseModel.data["user_id"],
                 generalResponseModel.data["profile_image_full_url"]
@@ -1227,7 +1251,8 @@ class PoliticianController extends GetxController
   ///about, or social links etc api
   ///
   Future<GeneralResponseModel?> updatePoliticianOfficialInfoRequest(
-      AddPoliticianMD addPoliticianMD) async {
+      AddPoliticianMD addPoliticianMD,
+      {bool? fromProfile = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel = await politicianRepository
         .updatePoliticianOfficialInfoRepo(addPoliticianMD);
@@ -1237,7 +1262,11 @@ class PoliticianController extends GetxController
           documentType: VerificationDocumentsEnums.passport_id.name);
       getPoliticianDetailRequest(currentPoliticianId.value);
       Util.dismiss();
-      updateStep(currentStep.value + 1);
+      if (fromProfile!) {
+        Get.back();
+      } else {
+        updateStep(currentStep.value + 1);
+      }
       update();
     } else if (generalResponseModel?.status?.success == false &&
         generalResponseModel?.status?.message != null) {
@@ -1352,11 +1381,13 @@ class PoliticianController extends GetxController
   ///remove candidacy details request
   ///
   deletedCandidacyDetailsRequest(int id) async {
+    Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
           await politicianRepository.deleteCandidacyDetails(id);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
+        politicianDetail?.candidacyDetails = null;
         Util.dismiss();
         update();
       } else if (generalResponseModel?.status?.success == false &&

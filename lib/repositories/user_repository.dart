@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/user_local_model.dart';
 
 class UserRepository extends ApiHelper {
   ///function to upload banner or profile images for user/voter
@@ -38,6 +39,33 @@ class UserRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in remove user profile or banner image => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///repository function to update the
+  ///user profile
+  Future<GeneralResponseModel?>? updateUserProfileRepo(
+      UserLocalModel userLocalModel) async {
+    try {
+      dynamic resultData = await super.post(
+          "updateUserProfile",
+          super.getApiUrls()[updateUserProfile]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "user_id": userLocalModel.userId,
+        "first_name": userLocalModel.firstName,
+        "last_name": userLocalModel.lastName,
+        "dob": userLocalModel.dob ?? "24-11-1997",
+        "address": userLocalModel.address ?? " fgfgfhgf dghf",
+        "party_affiliation_id":
+            userLocalModel.partyAffiliation?.id?.toString() ?? "1",
+        "gender": userLocalModel.gender,
+        "about": userLocalModel.about ?? "gkfhgh"
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in update user details api => ${e.toString()}");
       return null;
     }
   }

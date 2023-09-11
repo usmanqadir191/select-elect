@@ -173,7 +173,6 @@ class ViewPartyScreen extends StatelessWidget {
                                         "${partyController.partyDetail?.page?.endorsementsCount}",
                                     likes:
                                         "${partyController.partyDetail?.page?.likesCount}",
-                                    showRunningNote: false,
                                     isPosition: false,
                                     isPolitician: false,
                                     volunteers:

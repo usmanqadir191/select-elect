@@ -33,7 +33,7 @@ class PoliticiansListingItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
         onTap: onPressed,
-        contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 3.h),
+        contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0.h),
         leading: isImage == true
             ? ClipOval(
                 child: CommonCacheNetworkLetter(
@@ -83,6 +83,8 @@ class PoliticiansListingItem extends StatelessWidget {
                 subTitle!,
                 style: AppTextStyle.bodySmallRegular.copyWith(
                     fontSize: 14.sp, color: AppColors.generalSecondary),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               )
             : null,
         trailing: const SvgDisplayComponent(

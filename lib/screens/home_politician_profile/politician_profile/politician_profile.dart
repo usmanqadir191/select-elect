@@ -178,6 +178,8 @@ class PoliticianProfile extends StatelessWidget {
                                     .politicianDetail!.page!.volunteersCount
                                     .toString(),
                                 isPrivateView: isPrivateView,
+                                announceCandidacyModel: politicianController
+                                    .politicianDetail?.candidacyDetails,
                                 followOnTap: () {
                                   Util().createAccountToContinue();
                                 },
@@ -197,7 +199,11 @@ class PoliticianProfile extends StatelessWidget {
                                         null
                                     ? () {
                                         politicianController
-                                            .deletedCandidacyDetailsRequest(0);
+                                            .deletedCandidacyDetailsRequest(
+                                                politicianController
+                                                    .politicianDetail!
+                                                    .candidacyDetails!
+                                                    .id!);
                                       }
                                     : null,
                                 isOfficial: politicianController

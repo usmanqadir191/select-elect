@@ -32,6 +32,7 @@ class ApiHelper {
   String resetPassword = "auth/password_reset";
   String uploadProfileBannerImages = "auth/upload-user-images";
   String deleteUserImages = "auth/delete-user-images";
+  String updateUserProfile = "auth/update_profile";
 
   ///politician related end points
   ///
@@ -95,6 +96,10 @@ class ApiHelper {
   String updateVerificationDocument = "upload-document/";
   String removePageImages = "remove-image";
 
+  ///positions
+  ///
+  String getPositions = "positions/";
+
   ///function to get request URI
   ///
   Map<String, Uri> getApiUrls() {
@@ -113,6 +118,7 @@ class ApiHelper {
       uploadProfileBannerImages:
           Uri.parse("$testingUrl/$uploadProfileBannerImages"),
       deleteUserImages: Uri.parse("$testingUrl/$deleteUserImages"),
+      updateUserProfile: Uri.parse("$testingUrl/$updateUserProfile"),
 
       ///politician URIs
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
@@ -163,6 +169,10 @@ class ApiHelper {
           Uri.parse("$testingUrl/$updateVerificationDocument"),
       deletePage: Uri.parse("$testingUrl/$deletePage"),
       removePageImages: Uri.parse("$testingUrl/$removePageImages"),
+
+      ///positions or candidate related Uris
+      ///
+      getPositions: Uri.parse("$testingUrl/$getPositions"),
     };
   }
 
@@ -226,6 +236,41 @@ class ApiHelper {
     return params;
   }
 
+  getPositionsParams(
+    int? levelId,
+    stateId,
+    countyId,
+    cityId,
+    String? year,
+    bool? withTree,
+  ) {
+    Map<String, dynamic> params = {"with_tree": withTree.toString()};
+    if (levelId != null) {
+      params.addAll({"level_id": levelId.toString()});
+    }
+    if (stateId != null) {
+      params.addAll({
+        "state_id": stateId.toString(),
+      });
+    }
+    if (countyId != null) {
+      params.addAll({
+        "county_id": countyId.toString(),
+      });
+    }
+    if (cityId != null) {
+      params.addAll({
+        "city_id": cityId.toString(),
+      });
+    }
+    if (year != null) {
+      params.addAll({
+        "year": year,
+      });
+    }
+    return params;
+  }
+
   ///get customQueryParams For listing pagination
   ///
   getCustomQueryParams({Map<String, dynamic>? customQueryParams}) {
@@ -237,6 +282,7 @@ class ApiHelper {
   Future<dynamic> get(
       String apiName, Uri uri, Map<String, String>? header) async {
     log("Header = ${header ?? defaultHeader}");
+    log("uri = ${header ?? uri}");
     bool internetAvailable = await internetAvailabilityCheck(false);
     if (internetAvailable) {
       try {
@@ -409,8 +455,6 @@ class ApiHelper {
         if (fieldsData != null) {
           request.fields.addAll(fieldsData);
         }
-        print(request.fields);
-        print(request.url);
         request.headers.addAll(header!);
         http.StreamedResponse streamedResponse = await request.send();
         var response = await http.Response.fromStream(streamedResponse);

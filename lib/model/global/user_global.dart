@@ -10,6 +10,11 @@ class UserGlobal {
     this.lastName,
     this.email,
     this.phoneNumber,
+    this.dob,
+    this.gender,
+    this.address,
+    this.about,
+    this.partyAffiliationId,
     this.profileImage,
     this.coverImage,
     this.createdAt,
@@ -22,6 +27,11 @@ class UserGlobal {
     lastName = json['last_name'];
     email = json['email'];
     phoneNumber = json['phone_number'];
+    dob = json['dob'];
+    gender = json['gender'];
+    partyAffiliationId = json['party_affiliation_id'];
+    address = json['address'];
+    about = json['about'];
     profileImage = json['profile_image_full_url'];
     coverImage = json['banner_image_full_url'];
     createdAt = json['created_at'];
@@ -43,8 +53,18 @@ class UserGlobal {
   @HiveField(7)
   String? coverImage;
   @HiveField(8)
-  String? createdAt;
+  String? dob;
   @HiveField(9)
+  String? address;
+  @HiveField(10)
+  String? about;
+  @HiveField(11)
+  String? gender;
+  @HiveField(12)
+  int? partyAffiliationId;
+  @HiveField(13)
+  String? createdAt;
+  @HiveField(14)
   String? updatedAt;
 
   Map<String, dynamic> toJson() {
@@ -55,7 +75,11 @@ class UserGlobal {
     map['email'] = email;
     map['phone_number'] = phoneNumber;
     map['profile_image_full_url'] = profileImage;
-    map['banner_image_full_url'] = coverImage;
+    map['dob'] = dob;
+    map['address'] = address;
+    map['about'] = about;
+    map['party_affiliation_id'] = partyAffiliationId;
+    map['gender'] = gender;
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
     return map;

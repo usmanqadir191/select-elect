@@ -10,8 +10,10 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/not_logged_in/not_logged_in_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class ProfileGuestUser extends StatelessWidget {
   const ProfileGuestUser({
@@ -34,13 +36,26 @@ class ProfileGuestUser extends StatelessWidget {
                   child: Column(
                     children: [
                       ClipOval(
-                        child: Image.asset(
-                          AppAssets.userImage,
-                          width: 80.w,
-                          height: 80.w,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
+                          child: CommonCacheNetworkLetter(
+                              imgUrl: Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .profileImage ??
+                                  "",
+                              errorImg: getFirstLetterOfNames(
+                                  Get.find<UserController>()
+                                          .userModel
+                                          .value
+                                          .firstName ??
+                                      "",
+                                  Get.find<UserController>()
+                                          .userModel
+                                          .value
+                                          .lastName ??
+                                      ""),
+                              errorImageSize: 35.sp,
+                              height: 100.h,
+                              width: 100.h)),
                       WidgetSpacer(
                         height: 16.h,
                       ),

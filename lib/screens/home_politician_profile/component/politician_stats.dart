@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
@@ -18,11 +20,8 @@ class PoliticianStats extends StatelessWidget {
   final String? partyName, state, county;
   final String politicianName, position, positionDate;
   final String followers, endorsements, likes, volunteers;
-  final bool? isPrivateView,
-      showRunningNote,
-      isPosition,
-      isPolitician,
-      isOfficial;
+  final AnnounceCandidacyModel? announceCandidacyModel;
+  final bool? isPrivateView, isPosition, isPolitician, isOfficial;
   final Function() followOnTap,
       endorseOnTap,
       likeOnTap,
@@ -53,7 +52,6 @@ class PoliticianStats extends StatelessWidget {
     required this.becomeVolunteerOnTap,
     this.isPrivateView = true,
     required this.editProfileOnTap,
-    this.showRunningNote = true,
     this.isPosition = true,
     this.isPolitician = true,
     this.followerOnTap,
@@ -63,6 +61,7 @@ class PoliticianStats extends StatelessWidget {
     this.endorseByOnTap,
     this.isOfficial,
     this.removeCandidacyOnTap,
+    this.announceCandidacyModel,
   });
 
   @override
@@ -95,44 +94,57 @@ class PoliticianStats extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              isPolitician == true
-                  ? Text(
-                      "Alabama  General Elections 2024",
-                      style: AppTextStyle.captionRegular.copyWith(
-                          color: AppColors.generalSecondary, fontSize: 12.sp),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+              isPolitician == true && announceCandidacyModel != null
+                  ? Column(
+                      children: [
+                        Text(
+                          "${announceCandidacyModel?.stateId != null ? Get.find<AppConfigController>().getStateNameFromId(announceCandidacyModel!.stateId!) : ""}  General Elections ${announceCandidacyModel?.electionYear}",
+                          style: AppTextStyle.captionRegular.copyWith(
+                              color: AppColors.generalSecondary,
+                              fontSize: 12.sp),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        WidgetSpacer(
+                          height: 8.h,
+                        ),
+                      ],
                     )
-                  : RichText(
-                      text: TextSpan(
-                        text: state ?? "",
-                        style: AppTextStyle.captionRegular
-                            .copyWith(color: AppColors.generalPrimary),
-                        children: <TextSpan>[
-                          TextSpan(
-                              text: ' · ',
-                              style: AppTextStyle.captionRegular
-                                  .copyWith(color: AppColors.generalPrimary)),
-                          TextSpan(
-                              text: county ?? "",
-                              style: AppTextStyle.captionRegular
-                                  .copyWith(color: AppColors.generalPrimary)),
-                        ],
-                      ),
+                  : Column(
+                      children: [
+                        RichText(
+                          text: TextSpan(
+                            text: state ?? "",
+                            style: AppTextStyle.captionRegular
+                                .copyWith(color: AppColors.generalPrimary),
+                            children: <TextSpan>[
+                              TextSpan(
+                                  text: ' · ',
+                                  style: AppTextStyle.captionRegular.copyWith(
+                                      color: AppColors.generalPrimary)),
+                              TextSpan(
+                                  text: county ?? "",
+                                  style: AppTextStyle.captionRegular.copyWith(
+                                      color: AppColors.generalPrimary)),
+                            ],
+                          ),
+                        ),
+                        WidgetSpacer(
+                          height: 8.h,
+                        ),
+                      ],
                     ),
             ],
           ),
         ),
-        WidgetSpacer(
-          height: 8.h,
-        ),
 
-        if (showRunningNote == true)
+        if (announceCandidacyModel != null)
           CommonInfoNote(
             imagePath: AppAssets.info,
-            title: "Running in 2024 Elections",
+            title:
+                "Running in ${announceCandidacyModel?.electionYear} Elections",
             description:
-                "This candidate is running for President of the United States",
+                "This candidate is running for ${announceCandidacyModel?.position?.name}",
             trailing: SvgDisplayComponent(
               iconPath: AppAssets.arrowForward,
               height: 11.67.h,

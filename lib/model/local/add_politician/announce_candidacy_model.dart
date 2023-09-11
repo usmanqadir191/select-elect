@@ -29,22 +29,23 @@ class AnnounceCandidacyModel {
     countyId = json['county_id'];
     positionId = json['position_id'];
     positionName = json['position_name'];
+    position = GlobalPartyLevelModel.fromJson(json['position']);
     partyAffiliationId = json['party_affiliation_id'];
   }
 
   int? id;
   int? userId;
   String? electionYear;
-  String? positionLevelId;
+  int? positionLevelId;
   GlobalPartyLevelModel? positionLevel;
-  String? stateId;
+  int? stateId;
   GlobalStateModel? state;
-  String? countyId;
+  int? countyId;
   GlobalCountyModel? county;
   String? positionName;
   int? positionId;
   GlobalPartyLevelModel? position;
-  String? partyAffiliationId;
+  int? partyAffiliationId;
   GlobalPartyLevelModel? partyAffiliation;
 
   Map<String, dynamic> toJson() {
