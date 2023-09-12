@@ -66,6 +66,7 @@ class PoliticianController extends GetxController
   TextEditingController dobController = TextEditingController();
   GlobalPaginationModel myPoliticiansListingPagination =
       GlobalPaginationModel();
+  TextEditingController positionController = TextEditingController();
 
   ///listing scroll controllers
   ///
@@ -467,8 +468,7 @@ class PoliticianController extends GetxController
         localPoliticalExperience.value.endYear != null &&
         localPoliticalExperience.value.typeOfElection != null &&
         localPoliticalExperience.value.state != null &&
-        localPoliticalExperience.value.position != null &&
-        localPoliticalExperience.value.partyAffiliation != null) {
+        localPoliticalExperience.value.position != null) {
       return true;
     } else {
       return false;
@@ -691,13 +691,15 @@ class PoliticianController extends GetxController
       PoliticalExperienceModel politicalExperienceModel) {
     localPoliticalExperience.value = politicalExperienceModel;
     localPoliticalExperience.value.state = Get.find<AppConfigController>()
-        .getStateObjectFromId(localPoliticalExperience.value.stateId);
+        .getStateObjectFromId(politicalExperienceModel.stateId);
+    print(localPoliticalExperience.value.toJson());
     localPoliticalExperience.value.partyAffiliation =
         Get.find<AppConfigController>().getAffiliationObjectFromId(
             localPoliticalExperience.value.partyAffiliationId!);
+    localPoliticalExperience.value.position = politicalExperienceModel.position;
     localPoliticalExperience.value.typeOfElection =
         Get.find<AppConfigController>().getElectionTypeObjectFromId(
-            localPoliticalExperience.value.electionTypeId!);
+            politicalExperienceModel.electionTypeId!);
     Get.find<AppConfigController>()
         .getEndYearList(int.parse(localPoliticalExperience.value.startYear!));
     localPoliticianModel.value.isAddingPoliticalExperience = true;
@@ -727,7 +729,15 @@ class PoliticianController extends GetxController
   dataAssignmentToEditUpdateVerificationDocument(
       VerificationModel verificationModel) {
     try {
-      localVerificationModel.value = verificationModel;
+      localVerificationModel.value.documentType =
+          verificationModel.documentType ??
+              VerificationDocumentsEnums.passport_id.name;
+      localVerificationModel.value.documentValue =
+          verificationModel.documentValue;
+      localVerificationModel.value.id = verificationModel.id;
+      localVerificationModel.value.pageId = verificationModel.pageId;
+      localVerificationModel.value.comment = verificationModel.comment;
+      localVerificationModel.value.status = verificationModel.status;
       log("verification data => ${localVerificationModel.value.toJson()}");
     } catch (e) {
       log("exception in => ${e.toString()}");

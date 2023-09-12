@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -65,6 +67,13 @@ class VerificationDocumentsScreen extends StatelessWidget {
                     politiciansController
                             .localVerificationModel.value.documentType =
                         VerificationDocumentsEnums.passport_id.name;
+                    log(politiciansController
+                        .localVerificationModel.value.documentType
+                        .toString());
+                    log(politiciansController
+                            .politicianDetail?.page?.pageDocument?.documentType
+                            .toString() ??
+                        "");
                     politiciansController.update();
                   },
                 ),
@@ -80,10 +89,8 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
-                        initialText: politiciansController
-                                    .localVerificationModel
-                                    .value
-                                    .documentType ==
+                        initialText: politiciansController.politicianDetail
+                                    ?.page?.pageDocument?.documentType ==
                                 VerificationDocumentsEnums.passport_id.name
                             ? politiciansController
                                 .localVerificationModel.value.documentValue
@@ -95,6 +102,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         onSaved: (value) {
                           politiciansController.localVerificationModel.value
                               .documentValue = value?.trim();
+                          politiciansController.update();
                         },
                         validator: (value) {
                           return null;
@@ -102,6 +110,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         onChanged: (value) {
                           politiciansController.localVerificationModel.value
                               .documentValue = value?.trim();
+                          politiciansController.update();
                         },
                         filled: false,
                       ),
@@ -123,6 +132,13 @@ class VerificationDocumentsScreen extends StatelessWidget {
                     politiciansController
                             .localVerificationModel.value.documentType =
                         VerificationDocumentsEnums.driving_license_id.name;
+                    log(politiciansController
+                        .localVerificationModel.value.documentType
+                        .toString());
+                    log(politiciansController
+                            .politicianDetail?.page?.pageDocument?.documentType
+                            .toString() ??
+                        "");
                     politiciansController.update();
                   },
                 ),
@@ -138,14 +154,12 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
-                        initialText: politiciansController
-                                    .localVerificationModel
-                                    .value
-                                    .documentType ==
+                        initialText: politiciansController.politicianDetail
+                                    ?.page?.pageDocument?.documentType ==
                                 VerificationDocumentsEnums
                                     .driving_license_id.name
                             ? politiciansController
-                                .localVerificationModel.value.documentValue!
+                                .localVerificationModel.value.documentValue
                             : null,
                         hintText: AppTexts.drivingLicenceId,
                         capitalization: TextCapitalization.none,
@@ -154,6 +168,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         onSaved: (value) {
                           politiciansController.localVerificationModel.value
                               .documentValue = value?.trim();
+                          politiciansController.update();
                         },
                         validator: (value) {
                           return null;
@@ -161,6 +176,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         onChanged: (value) {
                           politiciansController.localVerificationModel.value
                               .documentValue = value?.trim();
+                          politiciansController.update();
                         },
                         filled: false,
                       ),
@@ -181,6 +197,13 @@ class VerificationDocumentsScreen extends StatelessWidget {
                     politiciansController
                             .localVerificationModel.value.documentType =
                         VerificationDocumentsEnums.state_id.name;
+                    log(politiciansController
+                        .localVerificationModel.value.documentType
+                        .toString());
+                    log(politiciansController
+                            .politicianDetail?.page?.pageDocument?.documentType
+                            .toString() ??
+                        "");
                     politiciansController.update();
                   },
                 ),
@@ -196,13 +219,11 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
-                        initialText: politiciansController
-                                    .localVerificationModel
-                                    .value
-                                    .documentType ==
+                        initialText: politiciansController.politicianDetail
+                                    ?.page?.pageDocument?.documentType ==
                                 VerificationDocumentsEnums.state_id.name
                             ? politiciansController
-                                .localVerificationModel.value.documentValue!
+                                .localVerificationModel.value.documentValue
                             : null,
                         hintText: AppTexts.stateID,
                         capitalization: TextCapitalization.none,
@@ -211,6 +232,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         onSaved: (value) {
                           politiciansController.localVerificationModel.value
                               .documentValue = value?.trim();
+                          politiciansController.update();
                         },
                         validator: (value) {
                           return null;
@@ -218,6 +240,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         onChanged: (value) {
                           politiciansController.localVerificationModel.value
                               .documentValue = value?.trim();
+                          politiciansController.update();
                         },
                         filled: false,
                       ),
@@ -236,8 +259,10 @@ class VerificationDocumentsScreen extends StatelessWidget {
                   onPressed: () {
                     politiciansController.localVerificationModel.value
                         .documentType = AppTexts.skip;
-                    politiciansController.localVerificationModel.value
-                        .documentValue = AppTexts.skip;
+                    politiciansController
+                            .localVerificationModel.value.documentValue =
+                        politiciansController
+                            .localVerificationModel.value.documentValue;
                     politiciansController.update();
                   },
                 ),
@@ -259,8 +284,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                             politiciansController
                                     .localVerificationModel.value.pageId =
                                 politiciansController.currentPageId.value;
-                            print(
-                                "page id => ${politiciansController.currentPageId.value}");
+                            log("page id => ${politiciansController.currentPageId.value}");
                             politiciansController
                                 .addUpdateVerificationDocumentsRequest(
                                     politiciansController

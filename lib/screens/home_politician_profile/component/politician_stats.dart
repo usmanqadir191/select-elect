@@ -110,30 +110,34 @@ class PoliticianStats extends StatelessWidget {
                         ),
                       ],
                     )
-                  : Column(
-                      children: [
-                        RichText(
-                          text: TextSpan(
-                            text: state ?? "",
-                            style: AppTextStyle.captionRegular
-                                .copyWith(color: AppColors.generalPrimary),
-                            children: <TextSpan>[
-                              TextSpan(
-                                  text: ' · ',
-                                  style: AppTextStyle.captionRegular.copyWith(
-                                      color: AppColors.generalPrimary)),
-                              TextSpan(
-                                  text: county ?? "",
-                                  style: AppTextStyle.captionRegular.copyWith(
-                                      color: AppColors.generalPrimary)),
-                            ],
-                          ),
-                        ),
-                        WidgetSpacer(
-                          height: 8.h,
-                        ),
-                      ],
-                    ),
+                  : state != null || county != null
+                      ? Column(
+                          children: [
+                            RichText(
+                              text: TextSpan(
+                                text: state ?? "",
+                                style: AppTextStyle.captionRegular
+                                    .copyWith(color: AppColors.generalPrimary),
+                                children: <TextSpan>[
+                                  TextSpan(
+                                      text: ' · ',
+                                      style: AppTextStyle.captionRegular
+                                          .copyWith(
+                                              color: AppColors.generalPrimary)),
+                                  TextSpan(
+                                      text: county ?? "",
+                                      style: AppTextStyle.captionRegular
+                                          .copyWith(
+                                              color: AppColors.generalPrimary)),
+                                ],
+                              ),
+                            ),
+                            WidgetSpacer(
+                              height: 8.h,
+                            ),
+                          ],
+                        )
+                      : const SizedBox(),
             ],
           ),
         ),
@@ -379,6 +383,8 @@ class PoliticianStats extends StatelessWidget {
               child: MainButton(
                   onTap: removeCandidacyOnTap ??
                       () {
+                        Get.find<AppConfigController>().positions = [];
+                        Get.find<AppConfigController>().update();
                         Get.toNamed(routeAnnounceCandidacy, arguments: true);
                       },
                   isActive: true,

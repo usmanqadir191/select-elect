@@ -244,7 +244,10 @@ class ApiHelper {
     String? year,
     bool? withTree,
   ) {
-    Map<String, dynamic> params = {"with_tree": withTree.toString()};
+    Map<String, dynamic> params = {};
+    if (withTree != null) {
+      params.addAll({"with_tree": withTree.toString()});
+    }
     if (levelId != null) {
       params.addAll({"level_id": levelId.toString()});
     }
@@ -373,7 +376,7 @@ class ApiHelper {
           Util.showErrorSnackBar(AppTexts.internetNotAvailable);
           return null;
         } else {
-          log("Exception -> apiName -> $e");
+          log("Exception -> $apiName -> $e");
           return null;
         }
       }
@@ -398,8 +401,8 @@ class ApiHelper {
           uri,
           headers: header ?? defaultHeader,
         );
-        log("API => Put => Link => ${uri.toString()}");
-        log("API => Put => data => ${response.body}");
+        log("API => Delete => Link => ${uri.toString()}");
+        log("API => Delete => data => ${response.body}");
         bool responseGood = await responseIsGoodCheck(apiName, response);
         if (responseGood) {
           return jsonDecode(response.body);
@@ -407,7 +410,7 @@ class ApiHelper {
           return null;
         }
       } catch (e) {
-        log("exception in putt => ${e.toString()}");
+        log("exception in delete => ${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
           Util.showErrorSnackBar(AppTexts.internetNotAvailable);
           return null;

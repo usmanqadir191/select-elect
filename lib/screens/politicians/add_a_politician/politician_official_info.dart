@@ -159,6 +159,14 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   ),
                   IntlPhoneField(
                     disableLengthCheck: true,
+                    initialCountryCode: politiciansController
+                        .localPoliticianModel.value.officialInfo?.phoneNumber
+                        ?.split('-')
+                        .first,
+                    initialValue: politiciansController
+                        .localPoliticianModel.value.officialInfo?.phoneNumber
+                        ?.split('-')
+                        .last,
                     languageCode: "en",
                     pickerDialogStyle:
                         PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
@@ -171,14 +179,14 @@ class PoliticianOfficialInfo extends StatelessWidget {
                     onChanged: (value) {
                       if (value.number.isNotEmpty) {
                         politiciansController.addUpPoliticianOfficialInfo(
-                            value.completeNumber,
+                            "${value.countryCode}-${value.number}",
                             PoliticianOfficialInfoEnums.phoneNumber);
                       }
                     },
                     onSaved: (value) {
                       if (value?.number.isNotEmpty ?? false) {
                         politiciansController.addUpPoliticianOfficialInfo(
-                            value?.completeNumber,
+                            "${value?.countryCode}-${value?.number}",
                             PoliticianOfficialInfoEnums.phoneNumber);
                       }
                     },

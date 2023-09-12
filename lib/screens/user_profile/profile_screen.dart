@@ -55,7 +55,7 @@ class ProfileScreen extends StatelessWidget {
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
-                              Get.toNamed(routeOrganizations, arguments: false);
+                              // Get.toNamed(routeOrganizations, arguments: false);
                             }
                           },
                           svg: AppAssets.organizationSvg,
@@ -76,7 +76,7 @@ class ProfileScreen extends StatelessWidget {
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
-                              Get.toNamed(routeParties, arguments: true);
+                              // Get.toNamed(routeParties, arguments: true);
                             }
                           },
                           svg: AppAssets.partiesSvg,
@@ -93,7 +93,7 @@ class ProfileScreen extends StatelessWidget {
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
-                              Get.toNamed(routeVendorScreen);
+                              // Get.toNamed(routeVendorScreen);
                             }
                           },
                           svg: AppAssets.vendorSvg,
@@ -114,7 +114,7 @@ class ProfileScreen extends StatelessWidget {
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
-                              Get.toNamed(routeIssuesScreen);
+                              // Get.toNamed(routeIssuesScreen);
                             }
                           },
                           svg: AppAssets.issuesSvg,

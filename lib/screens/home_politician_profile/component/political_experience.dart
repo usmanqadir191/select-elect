@@ -54,7 +54,7 @@ class PoliticalExperienceAccordion extends StatelessWidget {
                       height: 4.h,
                     ),
                     Text(
-                      politicalExperienceModel?.position ?? "",
+                      politicalExperienceModel?.position?.toString() ?? "",
                       style: AppTextStyle.bodyNormalBold
                           .copyWith(fontSize: 16.sp, height: 1.5),
                     ),

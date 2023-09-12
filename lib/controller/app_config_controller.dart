@@ -215,6 +215,13 @@ class AppConfigController extends GetxController implements GetxService {
     return futureYears;
   }
 
+  ///function to clear positions
+  ///data
+  clearPositionsData() {
+    positions = [];
+    update();
+  }
+
   ///get app config data request
   ///
   getConfigDataRequest({bool? getFromServer = false}) async {
@@ -285,7 +292,6 @@ class AppConfigController extends GetxController implements GetxService {
       GeneralResponseModel? generalResponseModel = await AppConfigRepository()
           .getPositionsRepo(levelId, stateId, countyId, cityId, year,
               withTree: withTree);
-      print(generalResponseModel?.data);
       if (generalResponseModel?.status?.success == true) {
         positions = List<GlobalPartyLevelModel>.from(generalResponseModel!.data
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();

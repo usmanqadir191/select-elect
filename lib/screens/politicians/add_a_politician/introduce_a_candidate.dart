@@ -122,7 +122,8 @@ class IntroduceCandidate extends StatelessWidget {
                                 .localAnnounceCandidacy.value.county = null;
                             politicianController.update();
                             Get.find<AppConfigController>().getPositionsRequest(
-                                null, null, null, null, value.toString());
+                                null, null, null, null, value.toString(),
+                                withTree: null);
                             return null;
                           },
                           onSaved: (value) {
@@ -179,7 +180,8 @@ class IntroduceCandidate extends StatelessWidget {
                                 null,
                                 null,
                                 politicianController
-                                    .localAnnounceCandidacy.value.electionYear);
+                                    .localAnnounceCandidacy.value.electionYear,
+                                withTree: null);
                             politicianController.update();
                             return null;
                           },
@@ -258,7 +260,8 @@ class IntroduceCandidate extends StatelessWidget {
                                           politicianController
                                               .localAnnounceCandidacy
                                               .value
-                                              .electionYear);
+                                              .electionYear,
+                                          withTree: null);
                                   politicianController.localAnnounceCandidacy
                                       .value.county = null;
                                   politicianController.update();
@@ -351,7 +354,8 @@ class IntroduceCandidate extends StatelessWidget {
                                           politicianController
                                               .localAnnounceCandidacy
                                               .value
-                                              .electionYear);
+                                              .electionYear,
+                                          withTree: null);
                                   politicianController.update();
                                   return null;
                                 },

@@ -14,7 +14,7 @@ import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_switch.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/screens/components/text_field/auto_complete%20textfield.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 import '../../../../constants/constants.dart';
@@ -251,32 +251,55 @@ class AddPoliticalExperienceForm extends StatelessWidget {
               ),
 
               ///position name text field
-              CommonTextFieldNewWithLabel(
-                initialText: politicianController
-                    .localPoliticalExperience.value.position,
+              TextFieldWithSuggestion(
                 outerLabelText: AppTexts.position,
-                hintText: AppTexts.position,
                 isRequired: true,
-                filled: true,
-                fillColor: AppColors.background,
-                minLines: 1,
-                maxLines: 1,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                onSaved: (value) {
+                showLabel: true,
+                onSaved: (String? newValue) {
                   politicianController.localPoliticalExperience.value.position =
-                      value;
-                  politicianController.update();
+                      newValue;
+                },
+                onChanged: (String? newValue) {
+                  politicianController.localPoliticalExperience.value.position =
+                      newValue;
+                },
+                onItemSubmitted: (GlobalPartyLevelModel value) {
+                  politicianController.localPoliticalExperience.value.position =
+                      value.id;
+                  politicianController.positionController.text =
+                      value.name ?? "";
+                  print(value.id);
                 },
                 validator: (value) {
-                  return simpleValidator(value, null);
-                },
-                onChanged: (value) {
-                  politicianController.localPoliticalExperience.value.position =
-                      value;
-                  politicianController.update();
+                  return null;
                 },
               ),
+              // CommonTextFieldNewWithLabel(
+              //   initialText: politicianController
+              //       .localPoliticalExperience.value.position,
+              //   outerLabelText: AppTexts.position,
+              //   hintText: AppTexts.position,
+              //   isRequired: true,
+              //   filled: true,
+              //   fillColor: AppColors.background,
+              //   minLines: 1,
+              //   maxLines: 1,
+              //   contentPadding:
+              //       EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              //   onSaved: (value) {
+              //     politicianController.localPoliticalExperience.value.position =
+              //         value;
+              //     politicianController.update();
+              //   },
+              //   validator: (value) {
+              //     return simpleValidator(value, null);
+              //   },
+              //   onChanged: (value) {
+              //     politicianController.localPoliticalExperience.value.position =
+              //         value;
+              //     politicianController.update();
+              //   },
+              // ),
               WidgetSpacer(
                 height: 16.h,
               ),

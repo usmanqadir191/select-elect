@@ -100,11 +100,25 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                                     width: 100.h,
                                     fit: BoxFit.cover,
                                   )
-                                : Image.asset(
-                                    AppAssets.candidate,
-                                    height: 100.h,
-                                    width: 100.h,
-                                    fit: BoxFit.cover,
+                                : ClipRRect(
+                                    borderRadius: BorderRadius.circular(2),
+                                    child: Container(
+                                      width: 90.w,
+                                      height: 90.w,
+                                      alignment: Alignment.center,
+                                      decoration: const BoxDecoration(
+                                          color: AppColors.secondary100,
+                                          shape: BoxShape.circle),
+                                      child: Text(
+                                        "PI",
+                                        textAlign: TextAlign.center,
+                                        style:
+                                            AppTextStyle.bodySmallBold.copyWith(
+                                          fontSize: 30.sp,
+                                          color: AppColors.secondary500,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                           ),
                         ),

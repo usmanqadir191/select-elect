@@ -194,7 +194,7 @@ class PoliticianRepository extends ApiHelper {
       dynamic body = {
         "user_id": politicalExperienceModel.userId,
         "is_elected": politicalExperienceModel.wasElected == true ? "1" : "0",
-        "position_name": politicalExperienceModel.position,
+        "position": politicalExperienceModel.position,
         "state_id": politicalExperienceModel.state?.id.toString(),
         "start_year": politicalExperienceModel.startYear,
         "end_year": politicalExperienceModel.endYear,

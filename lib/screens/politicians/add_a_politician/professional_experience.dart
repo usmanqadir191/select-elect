@@ -88,6 +88,8 @@ class ProfessionalExperienceScreen extends StatelessWidget {
                             onPressed: () {
                               politiciansController.localPoliticianModel.value
                                   .isAddingProfessionalExp = true;
+                              politiciansController.localProfessionalExperience
+                                  .value = ProfessionalExperienceModel();
                               politiciansController.update();
                             },
                           );

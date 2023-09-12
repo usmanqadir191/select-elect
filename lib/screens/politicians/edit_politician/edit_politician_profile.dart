@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -155,6 +156,9 @@ class EditPoliticianProfile extends StatelessWidget {
                 heading: AppTexts.politicalExperience,
                 items: AppTexts.youRanOnRunningElection,
                 onTap: () {
+                  Get.find<AppConfigController>().getPositionsRequest(
+                      null, null, null, null, null,
+                      withTree: null);
                   politicianController
                           .localPoliticianModel.value.politicalExperiences =
                       politicianController

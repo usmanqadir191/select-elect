@@ -1,7 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -86,17 +89,22 @@ class AddPolitician extends StatelessWidget {
                                   politiciansController.localPoliticianModel
                                           .value.coverPhoto !=
                                       null) {
+                                log("in upload images function");
                                 politiciansController
                                     .uploadProfileAndBannerImagesRequest(
                                         politiciansController
                                             .localPoliticianModel.value,
                                         type: PageTypeEnums.Politician.name);
                               } else {
+                                Get.find<AppConfigController>()
+                                    .clearPositionsData();
                                 politiciansController.updateStep(
                                     politiciansController.currentStep.value +
                                         1);
                               }
                             } else {
+                              Get.find<AppConfigController>()
+                                  .clearPositionsData();
                               politiciansController.updateStep(
                                   politiciansController.currentStep.value + 1);
                             }
@@ -118,6 +126,8 @@ class AddPolitician extends StatelessWidget {
                                         politiciansController
                                             .localVerificationModel.value);
                               } else {
+                                Get.find<AppConfigController>()
+                                    .clearPositionsData();
                                 politiciansController.updateStep(
                                     politiciansController.currentStep.value +
                                         1);

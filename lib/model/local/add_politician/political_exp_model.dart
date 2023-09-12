@@ -13,7 +13,7 @@ class PoliticalExperienceModel {
   GlobalStateModel? state;
   int? partyAffiliationId;
   GlobalPartyLevelModel? partyAffiliation;
-  String? position;
+  dynamic position;
   GlobalPartyLevelModel? typeOfElection;
   int? electionTypeId;
 
@@ -43,7 +43,7 @@ class PoliticalExperienceModel {
     stateId = json['state_id'] != null
         ? int.parse(json['state_id'].toString())
         : null;
-    wasElected = json['is_elected'] == 0 ? false : true;
+    wasElected = json['is_elected'] == 1 ? true : false;
     electionTypeId = json['election_type_id'] != null
         ? int.parse(json['election_type_id'].toString())
         : null;

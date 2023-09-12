@@ -64,6 +64,7 @@ class ProfileGuestUser extends StatelessWidget {
                         style: AppTextStyle.headingH6.copyWith(
                           fontSize: 20.sp,
                         ),
+                        textAlign: TextAlign.center,
                       ),
                       WidgetSpacer(
                         height: 16.h,

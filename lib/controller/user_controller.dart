@@ -1,19 +1,21 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:date_format/date_format.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/user_repository.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class UserController extends GetxController
@@ -28,7 +30,9 @@ class UserController extends GetxController
   RxString token = "".obs;
   File? profileImage;
   File? coverImage;
+  GlobalKey<FormState> userDetailsKey = GlobalKey();
   Rx<UserGlobal> userModel = UserGlobal().obs;
+  TextEditingController dobController = TextEditingController();
 
   ///local user model
   ///
@@ -111,13 +115,19 @@ class UserController extends GetxController
     await tokenBox.put(AppTexts.hiveToken, tempToken);
   }
 
-  Future<void> saveInfoInHive(UserGlobal userModel) async {
+  Future<void> saveInfoInHive(UserGlobal userModel,
+      {bool? isUpdate = false}) async {
     final userModelBox = Boxes.getUserModel();
     final isLoginBox = Boxes.getIsLogin();
     final isGuestBox = Boxes.getIsGuest();
-    await userModelBox.put(AppTexts.hiveUserModel, userModel);
-    await isLoginBox.put(AppTexts.hiveIsLogin, true);
-    await isGuestBox.put(AppTexts.hiveIsGuest, false);
+    if (isUpdate!) {
+      userModelBox.delete(AppTexts.hiveUserModel);
+      await userModelBox.put(AppTexts.hiveUserModel, userModel);
+    } else {
+      await userModelBox.put(AppTexts.hiveUserModel, userModel);
+      await isLoginBox.put(AppTexts.hiveIsLogin, true);
+      await isGuestBox.put(AppTexts.hiveIsGuest, false);
+    }
   }
 
   Future<void> saveLoginGuestInHive() async {
@@ -177,6 +187,50 @@ class UserController extends GetxController
   updateTimelineInfoTab(int index) {
     timelineInfoTabController.index = index;
     update();
+  }
+
+  DateTime selectedDate = DateTime.now();
+
+  Future<void> openCalender(BuildContext context) async {
+    final DateTime? picked = await showDatePicker(
+        context: context,
+        initialDate: DateTime(
+            DateTime.now().year - 18,
+            DateTime.now().month,
+            DateTime.now().day,
+            DateTime.now().minute,
+            DateTime.now().second,
+            DateTime.now().millisecond),
+        firstDate: DateTime(1930),
+        lastDate: DateTime(
+            DateTime.now().year - 18,
+            DateTime.now().month,
+            DateTime.now().day,
+            DateTime.now().minute,
+            DateTime.now().second,
+            DateTime.now().millisecond),
+        builder: (context, Widget? child) => Theme(
+              data: calenderThemeData,
+              child: child!,
+            ));
+
+    if (picked != null && picked != selectedDate) {
+      String? formattedDate;
+      selectedDate = picked;
+      var parse = DateTime.parse(selectedDate.toString());
+      log(parse.toString());
+
+      formattedDate = formatDate(parse, [
+        yyyy,
+        '-',
+        mm,
+        '-',
+        dd,
+      ]);
+      dobController.text = formattedDate;
+      userLocalModel.value.dob = formattedDate;
+      update();
+    }
   }
 
   ///change cover picture on tap
@@ -249,6 +303,14 @@ class UserController extends GetxController
     userLocalModel.value.firstName = userModel.value.firstName;
     userLocalModel.value.lastName = userModel.value.lastName;
     userLocalModel.value.userId = userModel.value.id;
+    userLocalModel.value.address = userModel.value.address;
+    userLocalModel.value.about = userModel.value.about;
+    userLocalModel.value.gender = userModel.value.gender;
+    userLocalModel.value.dob = userModel.value.dob;
+    dobController.text = userModel.value.dob ?? "";
+    userLocalModel.value.partyAffiliation = Get.find<AppConfigController>()
+        .getAffiliationObjectFromId(userModel.value.partyAffiliationId!);
+    update();
   }
 
   /*
@@ -295,23 +357,25 @@ class UserController extends GetxController
   addUpImagesToUserProfile(String? profile, String? cover) {
     if (profileImage != null) {
       userModel.value.profileImage = profile;
+      saveInfoInHive(userModel.value, isUpdate: true);
     }
     if (cover != null) {
       userModel.value.coverImage = cover;
+      saveInfoInHive(userModel.value, isUpdate: true);
     }
     update();
   }
 
   ///removeProfileANDBannerImagesToProfile
   ///
-  removeUserImagesFromUserObjects(int profile, int cover) {
+  removeUserImagesFromUserObjects(int profile, int cover) async {
     if (profile == 1) {
       userModel.value.profileImage = null;
     }
     if (cover == 1) {
       userModel.value.coverImage = null;
     }
-    Get.find<ProfileViewController>().update();
+    await saveInfoInHive(userModel.value, isUpdate: true);
     update();
   }
 
@@ -354,9 +418,12 @@ class UserController extends GetxController
           await UserRepository().updateUserProfileRepo(localModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data['user']));
+        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),
+            isUpdate: true);
+        userModel.value = UserGlobal.fromJson(generalResponseModel.data);
         Util.dismiss();
         update();
+        Get.back();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();
@@ -367,7 +434,7 @@ class UserController extends GetxController
       }
       return null;
     } catch (e) {
-      log(e.toString());
+      log("Exception in update user's profile $e");
       Util.dismiss();
       return null;
     }

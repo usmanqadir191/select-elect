@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -104,8 +105,8 @@ class EditUserProfile extends StatelessWidget {
                       progressIndicatorBuilder:
                           (context, url, downloadProgress) => Container(
                               color: AppColors.generalPlaceHolder,
-                              child:
-                                  const CircularProgressIndicator.adaptive()),
+                              child: const Center(
+                                  child: CircularProgressIndicator.adaptive())),
                       errorWidget: (context, url, error) => Image.asset(
                         AppAssets.coverImage,
                         height: 160.h,
@@ -119,16 +120,17 @@ class EditUserProfile extends StatelessWidget {
               WidgetSpacer(
                 height: 16.h,
               ),
-              EditProfileHeader(
-                  header: AppTexts.about,
-                  onTap: () {
-                    userController.userProfileUpdateDataAssignment();
-                    Get.toNamed(routeEditUserAbout);
-                  }),
+              if (userController.userModel.value.about?.isNotEmpty ?? false)
+                EditProfileHeader(
+                    header: AppTexts.about,
+                    onTap: () {
+                      userController.userProfileUpdateDataAssignment();
+                      Get.toNamed(routeEditUserAbout);
+                    }),
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 12.h),
                 child: Text(
-                  "No information added, o information added, o information added, o information added",
+                  userController.userModel.value.about!,
                   style: AppTextStyle.bodyNormalRegular,
                 ),
               ),
@@ -141,23 +143,27 @@ class EditUserProfile extends StatelessWidget {
                     userController.userProfileUpdateDataAssignment();
                     Get.toNamed(routeEditUserDetail);
                   }),
-              const EditProfileDetail(
-                iconUrl: AppAssets.cakeSvg,
-                mainText: "Nov 20, 1942",
-              ),
-              const EditProfileDetail(
-                iconUrl: AppAssets.marker,
-                mainText:
-                    "1600 Pennsylvania Avenue, Northwest, Washington, 20500",
-              ),
-              const EditProfileDetail(
-                iconUrl: AppAssets.personSvg,
-                mainText: "Male",
-              ),
-              const EditProfileDetail(
-                iconUrl: AppAssets.partyIcon,
-                mainText: "No party affiliation",
-              ),
+              if (userController.userModel.value.dob?.isNotEmpty ?? false)
+                EditProfileDetail(
+                  iconUrl: AppAssets.cakeSvg,
+                  mainText: userController.userModel.value.dob!,
+                ),
+              if (userController.userModel.value.address?.isNotEmpty ?? false)
+                EditProfileDetail(
+                  iconUrl: AppAssets.marker,
+                  mainText: userController.userModel.value.address!,
+                ),
+              if (userController.userModel.value.gender?.isNotEmpty ?? false)
+                EditProfileDetail(
+                  iconUrl: AppAssets.personSvg,
+                  mainText: userController.userModel.value.gender!,
+                ),
+              if (userController.userModel.value.partyAffiliationId != null)
+                EditProfileDetail(
+                  iconUrl: AppAssets.partyIcon,
+                  mainText: Get.find<AppConfigController>().getPartyNameFromId(
+                      userController.userModel.value.partyAffiliationId!),
+                ),
               WidgetSpacer(
                 height: 16.h,
               ),

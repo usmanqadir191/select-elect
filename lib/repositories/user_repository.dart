@@ -55,12 +55,11 @@ class UserRepository extends ApiHelper {
         "user_id": userLocalModel.userId,
         "first_name": userLocalModel.firstName,
         "last_name": userLocalModel.lastName,
-        "dob": userLocalModel.dob ?? "24-11-1997",
-        "address": userLocalModel.address ?? " fgfgfhgf dghf",
-        "party_affiliation_id":
-            userLocalModel.partyAffiliation?.id?.toString() ?? "1",
+        "dob": userLocalModel.dob,
+        "address": userLocalModel.address,
+        "party_affiliation_id": userLocalModel.partyAffiliation?.id?.toString(),
         "gender": userLocalModel.gender,
-        "about": userLocalModel.about ?? "gkfhgh"
+        "about": userLocalModel.about
       });
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);

@@ -35,6 +35,7 @@ class EditUserAbout extends StatelessWidget {
                   outerLabelText: "",
                   showLabel: false,
                   hintText: "",
+                  initialText: userController.userLocalModel.value.about,
                   contentPadding:
                       EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {

@@ -29,11 +29,12 @@ class UserGlobal {
     phoneNumber = json['phone_number'];
     dob = json['dob'];
     gender = json['gender'];
-    partyAffiliationId = json['party_affiliation_id'];
+    partyAffiliationId =
+        int.parse(json['party_affiliation_id']?.toString() ?? "0");
     address = json['address'];
     about = json['about'];
-    profileImage = json['profile_image_full_url'];
-    coverImage = json['banner_image_full_url'];
+    profileImage = json['profile_image'];
+    coverImage = json['banner_image'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }
