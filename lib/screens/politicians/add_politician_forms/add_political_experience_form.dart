@@ -252,23 +252,27 @@ class AddPoliticalExperienceForm extends StatelessWidget {
 
               ///position name text field
               TextFieldWithSuggestion(
+                controller: politicianController.positionController,
                 outerLabelText: AppTexts.position,
                 isRequired: true,
                 showLabel: true,
                 onSaved: (String? newValue) {
-                  politicianController.localPoliticalExperience.value.position =
-                      newValue;
+                  politicianController
+                      .localPoliticalExperience.value.positionName = newValue;
+                  politicianController.update();
                 },
                 onChanged: (String? newValue) {
-                  politicianController.localPoliticalExperience.value.position =
-                      newValue;
+                  politicianController
+                      .localPoliticalExperience.value.positionName = newValue;
+                  politicianController.update();
                 },
                 onItemSubmitted: (GlobalPartyLevelModel value) {
-                  politicianController.localPoliticalExperience.value.position =
-                      value.id;
+                  politicianController
+                      .localPoliticalExperience.value.positionName = value.id;
                   politicianController.positionController.text =
                       value.name ?? "";
                   print(value.id);
+                  politicianController.update();
                 },
                 validator: (value) {
                   return null;
@@ -310,7 +314,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                     .localPoliticalExperience.value.partyAffiliation,
                 label: AppTexts.partyAffiliation,
                 dropdownMaxHeight: 130.h,
-                isRequired: true,
+                isRequired: false,
                 hintText: Text(
                   AppTexts.partyAffiliation,
                   style: AppTextStyle.bodyNormalRegular.copyWith(
@@ -329,7 +333,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                         ))
                     .toList(),
                 validator: (value) {
-                  return simpleValidator(value?.name, null);
+                  return null;
                 },
                 onChanged: (dynamic value) {
                   politicianController

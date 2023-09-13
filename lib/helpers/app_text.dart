@@ -296,7 +296,7 @@ class AppTexts {
   static const String ownershipWarning =
       "Are you sure you want to remove ownership?";
   static const String deletePoliticianPageWarning =
-      "Jospeh R. Biden will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
+      "will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
   static const String youWillAskedToTransferOwnership =
       "You will be asked to transfer ownership";
   static const String wasElected = "Was this person elected?";
@@ -488,4 +488,6 @@ class AppTexts {
   static const notFound = "Detail not Found";
   static const detailNotFound = "We couldn't find the detail of this account";
   static const pageDeleted = "deleted successfully";
+  static const loginOrCreateAccountToProceed =
+      "Please login or create an account first to proceed";
 }

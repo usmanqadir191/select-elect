@@ -87,7 +87,7 @@ class PoliticianName extends StatelessWidget {
                   CommonTextFieldNewWithLabel(
                       outerLabelText: AppTexts.firstName,
                       isRequired: true,
-                      enabled: showAppBar == true ? false : true,
+                      enabled: true,
                       capitalization: TextCapitalization.words,
                       initialText: politicianController.localPoliticianModel
                           .value.politicianNames?.firstName,
@@ -140,7 +140,7 @@ class PoliticianName extends StatelessWidget {
                   CommonTextFieldNewWithLabel(
                       outerLabelText: AppTexts.lastName,
                       isRequired: true,
-                      enabled: showAppBar == true ? false : true,
+                      enabled: true,
                       capitalization: TextCapitalization.none,
                       inputType: TextInputType.name,
                       initialText: politicianController

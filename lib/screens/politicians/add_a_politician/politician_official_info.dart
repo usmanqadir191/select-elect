@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -8,6 +10,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/local/add_politician/politician_name_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
@@ -25,6 +28,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PoliticianController>(builder: (politiciansController) {
+      log("country code => ${politiciansController.localPoliticianModel.value.officialInfo?.phoneNumber?.split('-').first}");
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: showAppBar == true
@@ -159,10 +163,6 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   ),
                   IntlPhoneField(
                     disableLengthCheck: true,
-                    initialCountryCode: politiciansController
-                        .localPoliticianModel.value.officialInfo?.phoneNumber
-                        ?.split('-')
-                        .first,
                     initialValue: politiciansController
                         .localPoliticianModel.value.officialInfo?.phoneNumber
                         ?.split('-')
@@ -336,7 +336,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                     },
                     onChanged: (value) {
                       politiciansController.addUpPoliticianOfficialInfo(
-                          value, PoliticianOfficialInfoEnums.officialWebsite);
+                          value, PoliticianOfficialInfoEnums.twitterLink);
                     },
                     filled: false,
                     prefixSvg: AppAssets.twitterIcon,
@@ -432,6 +432,18 @@ class PoliticianOfficialInfo extends StatelessWidget {
                                           .localPoliticianModel.value.id =
                                       politiciansController
                                           .currentPoliticianId.value;
+                                  politiciansController
+                                      .localPoliticianModel
+                                      .value
+                                      .politicianNames = PoliticianNameMD();
+                                  politiciansController.localPoliticianModel
+                                          .value.politicianNames?.firstName =
+                                      politiciansController
+                                          .politicianDetail?.firstName;
+                                  politiciansController.localPoliticianModel
+                                          .value.politicianNames?.lastName =
+                                      politiciansController
+                                          .politicianDetail?.lastName;
                                   politiciansController
                                       .updatePoliticianOfficialInfoRequest(
                                           politiciansController

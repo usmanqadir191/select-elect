@@ -468,7 +468,7 @@ class PoliticianController extends GetxController
         localPoliticalExperience.value.endYear != null &&
         localPoliticalExperience.value.typeOfElection != null &&
         localPoliticalExperience.value.state != null &&
-        localPoliticalExperience.value.position != null) {
+        localPoliticalExperience.value.positionName != null) {
       return true;
     } else {
       return false;
@@ -696,7 +696,10 @@ class PoliticianController extends GetxController
     localPoliticalExperience.value.partyAffiliation =
         Get.find<AppConfigController>().getAffiliationObjectFromId(
             localPoliticalExperience.value.partyAffiliationId!);
-    localPoliticalExperience.value.position = politicalExperienceModel.position;
+    localPoliticalExperience.value.positionName =
+        politicalExperienceModel.position?.id;
+    positionController.text =
+        politicalExperienceModel.position?.positionName ?? "";
     localPoliticalExperience.value.typeOfElection =
         Get.find<AppConfigController>().getElectionTypeObjectFromId(
             politicalExperienceModel.electionTypeId!);
@@ -1092,6 +1095,7 @@ class PoliticianController extends GetxController
                   PoliticalExperienceModel.fromJson(generalResponseModel?.data)
                       .id);
         }
+        positionController.clear();
         localPoliticianModel.value.politicalExperiences?.add(
             PoliticalExperienceModel.fromJson(generalResponseModel?.data));
         Util.dismiss();
@@ -1301,6 +1305,7 @@ class PoliticianController extends GetxController
               isUpdate: isUpdate);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
+        politicianDetail?.page?.pageDocument = verificationModel;
         localVerificationModel.value = VerificationModel();
         Util.dismiss();
         if (isUpdate!) {

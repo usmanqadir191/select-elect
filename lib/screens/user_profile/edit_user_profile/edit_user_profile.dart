@@ -120,23 +120,28 @@ class EditUserProfile extends StatelessWidget {
               WidgetSpacer(
                 height: 16.h,
               ),
-              if (userController.userModel.value.about?.isNotEmpty ?? false)
-                EditProfileHeader(
-                    header: AppTexts.about,
-                    onTap: () {
-                      userController.userProfileUpdateDataAssignment();
-                      Get.toNamed(routeEditUserAbout);
-                    }),
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 12.h),
-                child: Text(
-                  userController.userModel.value.about!,
-                  style: AppTextStyle.bodyNormalRegular,
+              if (userController.userModel.value.about != null &&
+                  (userController.userModel.value.about?.isNotEmpty ?? false))
+                Column(
+                  children: [
+                    EditProfileHeader(
+                        header: AppTexts.about,
+                        onTap: () {
+                          userController.userProfileUpdateDataAssignment();
+                          Get.toNamed(routeEditUserAbout);
+                        }),
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                      child: Text(
+                        userController.userModel.value.about!,
+                        style: AppTextStyle.bodyNormalRegular,
+                      ),
+                    ),
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                  ],
                 ),
-              ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
               EditProfileHeader(
                   header: AppTexts.details,
                   onTap: () {

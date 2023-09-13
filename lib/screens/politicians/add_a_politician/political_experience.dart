@@ -91,6 +91,10 @@ class PoliticalExperienceScreen extends StatelessWidget {
                             onPressed: () {
                               politiciansController.localPoliticianModel.value
                                   .isAddingPoliticalExperience = true;
+                              politiciansController.localPoliticalExperience
+                                  .value = PoliticalExperienceModel();
+                              politiciansController.positionController.clear();
+                              politiciansController.update();
                               politiciansController.update();
                             },
                           );
@@ -113,7 +117,7 @@ class PoliticalExperienceScreen extends StatelessWidget {
                             removeOnTap: () {
                               Util.deletePoliticianPage(
                                   AppTexts.recordDeleteWaningHeading,
-                                  "${politiciansController.localPoliticianModel.value.politicalExperiences![index].position} ${AppTexts.recordDeleteWaningDetail}",
+                                  "${politiciansController.localPoliticianModel.value.politicalExperiences![index].position?.positionName} ${AppTexts.recordDeleteWaningDetail}",
                                   () {
                                 Get.back();
                                 politiciansController.deleteExperiencesRequest(

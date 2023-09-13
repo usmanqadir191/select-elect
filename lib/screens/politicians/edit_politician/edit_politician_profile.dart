@@ -11,6 +11,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
@@ -124,7 +125,7 @@ class EditPoliticianProfile extends StatelessWidget {
                 height: 16.h,
               ),
               Text(
-                "${AppTexts.editProfileOf} ${politicianController.politicianDetail?.page?.displayName}",
+                "${AppTexts.editProfileOf} ${politicianController.politicianDetail?.firstName} ${politicianController.politicianDetail?.lastName}",
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(
@@ -163,6 +164,9 @@ class EditPoliticianProfile extends StatelessWidget {
                           .localPoliticianModel.value.politicalExperiences =
                       politicianController
                           .politicianDetail?.politicalExperiences;
+                  politicianController.localPoliticalExperience.value =
+                      PoliticalExperienceModel();
+                  politicianController.positionController.clear();
                   politicianController.update();
                   Get.toNamed(routePoliticianExperience, arguments: true);
                 },
@@ -231,7 +235,10 @@ class EditPoliticianProfile extends StatelessWidget {
                   onTap: () {
                     Util.deletePoliticianPage(
                       AppTexts.deletePoliticalPage,
-                      AppTexts.deletePoliticianPageWarning,
+                      (politicianController
+                                  .politicianDetail?.page?.displayName ??
+                              "") +
+                          AppTexts.deletePoliticianPageWarning,
                       () {
                         Get.back();
                         politicianController.deletedPageRequest(

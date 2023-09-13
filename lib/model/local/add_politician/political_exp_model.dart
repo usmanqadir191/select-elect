@@ -1,3 +1,4 @@
+import 'package:select_elect/model/global/GlobalPosition.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
 
@@ -13,7 +14,8 @@ class PoliticalExperienceModel {
   GlobalStateModel? state;
   int? partyAffiliationId;
   GlobalPartyLevelModel? partyAffiliation;
-  dynamic position;
+  dynamic positionName;
+  GlobalPosition? position;
   GlobalPartyLevelModel? typeOfElection;
   int? electionTypeId;
 
@@ -29,6 +31,7 @@ class PoliticalExperienceModel {
       this.state,
       this.partyAffiliationId,
       this.partyAffiliation,
+      this.positionName,
       this.position,
       this.electionTypeId,
       this.typeOfElection});
@@ -43,11 +46,14 @@ class PoliticalExperienceModel {
     stateId = json['state_id'] != null
         ? int.parse(json['state_id'].toString())
         : null;
-    wasElected = json['is_elected'] == 1 ? true : false;
+    wasElected = json['is_elected'].toString() == "1" ? true : false;
     electionTypeId = json['election_type_id'] != null
         ? int.parse(json['election_type_id'].toString())
         : null;
-    position = json['position_name'];
+    positionName = json['position_name'];
+    if (json['position'] != null) {
+      position = GlobalPosition.fromJson(json['position']);
+    }
     partyAffiliationId = json['party_affiliation_id'] != null
         ? int.parse(json['party_affiliation_id'].toString())
         : null;
@@ -62,7 +68,8 @@ class PoliticalExperienceModel {
     map['state_id'] = stateId;
     map['is_elected'] = wasElected == true ? 1 : 0;
     map['election_type_id'] = electionTypeId;
-    map['position_name'] = position;
+    map['position_name'] = positionName;
+    map['position'] = position?.toJson();
     map['party_affiliation_id'] = partyAffiliationId;
     return map;
   }

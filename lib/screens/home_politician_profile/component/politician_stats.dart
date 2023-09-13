@@ -18,7 +18,8 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PoliticianStats extends StatelessWidget {
   final String? partyName, state, county;
-  final String politicianName, position, positionDate;
+  final String politicianName, positionDate;
+  final String? position;
   final String followers, endorsements, likes, volunteers;
   final AnnounceCandidacyModel? announceCandidacyModel;
   final bool? isPrivateView, isPosition, isPolitician, isOfficial;
@@ -72,28 +73,30 @@ class PoliticianStats extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Column(
             children: [
-              Text(
-                partyName ?? "",
-                style: AppTextStyle.captionBold
-                    .copyWith(color: AppColors.primary, fontSize: 12.sp),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              if (partyName != null)
+                Text(
+                  partyName ?? "",
+                  style: AppTextStyle.captionBold
+                      .copyWith(color: AppColors.primary, fontSize: 12.sp),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               Text(
                 politicianName,
                 style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              Text(
-                position,
-                style: AppTextStyle.bodyNormalMedium.copyWith(
-                    color: isPosition == true
-                        ? AppColors.generalSecondary
-                        : AppColors.generalPrimary),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              if (position != null)
+                Text(
+                  position!,
+                  style: AppTextStyle.bodyNormalMedium.copyWith(
+                      color: isPosition == true
+                          ? AppColors.generalSecondary
+                          : AppColors.generalPrimary),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               isPolitician == true && announceCandidacyModel != null
                   ? Column(
                       children: [

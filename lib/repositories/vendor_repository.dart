@@ -26,7 +26,7 @@ class VendorRepository extends ApiHelper {
       "address": addVendorModel.vendorDetailModel?.address,
       "website_link": addVendorModel.vendorContactInfo?.officialWebsite,
       "facebook_link": addVendorModel.vendorContactInfo?.fbLink,
-      // "twitter_link": addVendorModel.vendorContactInfo?.twitterLink,
+      "twitter_link": addVendorModel.vendorContactInfo?.twitterLink,
       "linked_in_link": addVendorModel.vendorContactInfo?.linkedinLink,
       "youtube_link": addVendorModel.vendorContactInfo?.ytLink,
       "page_type": "Vendor"

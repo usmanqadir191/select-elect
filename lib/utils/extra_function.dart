@@ -216,6 +216,8 @@ checkForIsContinue(String year) {
 ///elected and end year of term
 ///
 Widget? getBadge(String year, bool wasElected) {
+  print(year);
+  print(wasElected);
   if (wasElected && checkForIsContinue(year) == "Present") {
     return const PositionRunningBadge();
   } else if (wasElected) {

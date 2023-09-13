@@ -43,18 +43,27 @@ class PoliticalExperienceAccordion extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (politicalExperienceModel!.partyAffiliationId != null)
+                      Column(
+                        children: [
+                          Text(
+                            Get.find<AppConfigController>().getPartyNameFromId(
+                                    politicalExperienceModel!
+                                        .partyAffiliationId!) ??
+                                "",
+                            style: AppTextStyle.captionBold.copyWith(
+                                color: AppColors.generalSecondary,
+                                fontSize: 12.sp),
+                          ),
+                          WidgetSpacer(
+                            height: 4.h,
+                          ),
+                        ],
+                      ),
                     Text(
-                      Get.find<AppConfigController>().getPartyNameFromId(
-                              politicalExperienceModel!.partyAffiliationId!) ??
+                      politicalExperienceModel?.position?.positionName
+                              ?.toString() ??
                           "",
-                      style: AppTextStyle.captionBold.copyWith(
-                          color: AppColors.generalSecondary, fontSize: 12.sp),
-                    ),
-                    WidgetSpacer(
-                      height: 4.h,
-                    ),
-                    Text(
-                      politicalExperienceModel?.position?.toString() ?? "",
                       style: AppTextStyle.bodyNormalBold
                           .copyWith(fontSize: 16.sp, height: 1.5),
                     ),

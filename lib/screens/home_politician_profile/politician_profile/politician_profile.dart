@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -160,10 +161,34 @@ class PoliticianProfile extends StatelessWidget {
                                     .politicianDetail?.page?.pageableType
                                     ?.toLowerCase()
                                     .contains("politician"),
-                                partyName: "DEMOCRATS",
+                                partyName: (politicianController
+                                            .politicianDetail!
+                                            .politicalExperiences
+                                            ?.isNotEmpty ??
+                                        false)
+                                    ? (Get.find<AppConfigController>()
+                                        .getPartyNameFromId(politicianController
+                                                .politicianDetail!
+                                                .politicalExperiences
+                                                ?.first
+                                                .partyAffiliationId ??
+                                            0))
+                                    : null,
                                 politicianName:
-                                    "${politicianController.politicianDetail?.page?.displayName}",
-                                position: "President of the United States",
+                                    "${politicianController.politicianDetail?.firstName} ${politicianController.politicianDetail?.lastName}",
+                                position: (politicianController
+                                            .politicianDetail!
+                                            .politicalExperiences
+                                            ?.isNotEmpty ??
+                                        false)
+                                    ? (Get.find<AppConfigController>()
+                                        .getPartyNameFromId(politicianController
+                                                .politicianDetail!
+                                                .politicalExperiences
+                                                ?.first
+                                                .partyAffiliationId ??
+                                            0))
+                                    : null,
                                 positionDate: "(Jan 20, 2021 – Present)",
                                 followers: politicianController
                                     .politicianDetail!.page!.followersCount

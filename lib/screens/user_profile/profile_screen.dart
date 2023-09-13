@@ -34,7 +34,7 @@ class ProfileScreen extends StatelessWidget {
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
-                                  "Please login or create an account first to proceed");
+                                  AppTexts.loginOrCreateAccountToProceed);
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
@@ -51,7 +51,7 @@ class ProfileScreen extends StatelessWidget {
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
-                                  "Please login or create an account first to proceed");
+                                  AppTexts.loginOrCreateAccountToProceed);
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
@@ -72,7 +72,7 @@ class ProfileScreen extends StatelessWidget {
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
-                                  "Please login or create an account first to proceed");
+                                  AppTexts.loginOrCreateAccountToProceed);
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
@@ -89,7 +89,7 @@ class ProfileScreen extends StatelessWidget {
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
-                                  "Please login or create an account first to proceed");
+                                  AppTexts.loginOrCreateAccountToProceed);
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
@@ -110,7 +110,7 @@ class ProfileScreen extends StatelessWidget {
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
-                                  "Please login or create an account first to proceed");
+                                  AppTexts.loginOrCreateAccountToProceed);
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {

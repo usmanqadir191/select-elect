@@ -30,11 +30,12 @@ class VolunteerExperienceAccordion extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "MARK KELLY",
-                  style: AppTextStyle.captionBold.copyWith(
-                      fontSize: 12.sp, color: AppColors.partyRepublican),
-                ),
+                if (volunteerWorkExpModel?.organization?.isNotEmpty ?? false)
+                  Text(
+                    volunteerWorkExpModel?.organization ?? "",
+                    style: AppTextStyle.captionBold.copyWith(
+                        fontSize: 12.sp, color: AppColors.partyRepublican),
+                  ),
                 WidgetSpacer(
                   height: 4.h,
                 ),

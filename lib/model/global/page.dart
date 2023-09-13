@@ -58,7 +58,7 @@ class Page {
     websiteLink = json['website_link'];
     facebookLink = json['facebook_link'];
     linkedInLink = json['linked_in_link'];
-    twitterLink = json['youtube_link'];
+    twitterLink = json['twitter_link'];
     youtubeLink = json['youtube_link'];
     address = json['address'];
     partyAffiliationId = json['party_affiliation_id'];

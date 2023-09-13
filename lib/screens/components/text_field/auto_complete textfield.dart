@@ -148,6 +148,7 @@ class TextFieldWithSuggestionState extends State<TextFieldWithSuggestion> {
           ),
         textField = AutoCompleteTextField<GlobalPartyLevelModel>(
           key: key,
+          controller: widget.controller,
           decoration: InputDecoration(
             isDense: widget.isDense ?? true,
             fillColor: widget.fillColor ?? AppColors.background,

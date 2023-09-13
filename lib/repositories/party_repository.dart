@@ -37,7 +37,7 @@ class PartyRepository extends ApiHelper {
       "about": addPartyModel.partyDetails.about,
       "website_link": addPartyModel.partyContactInfo?.officialWebsite,
       "facebook_link": addPartyModel.partyContactInfo?.fbLink,
-      // "twitter_link": addPartyModel.partyContactInfo?.twitterLink,
+      "twitter_link": addPartyModel.partyContactInfo?.twitterLink,
       "linked_in_link": addPartyModel.partyContactInfo?.linkedinLink,
       "youtube_link": addPartyModel.partyContactInfo?.ytLink,
       "page_type": "Political Party"
