@@ -107,7 +107,7 @@ class OrganizationStats extends StatelessWidget {
               ///in private view
               Expanded(
                 child: GestureDetector(
-                    onTap: followerOnTap,
+                    onTap: isPrivateView! ? followerOnTap : null,
                     child: commonStateCount(AppTexts.followers, followers)),
               ),
 
@@ -121,7 +121,7 @@ class OrganizationStats extends StatelessWidget {
               ///endorsed count and on tap
               Expanded(
                 child: GestureDetector(
-                  onTap: likesOnTap,
+                  onTap: isPrivateView! ? likesOnTap : null,
                   child: commonStateCount(AppTexts.likes, likes),
                 ),
               ),
@@ -129,7 +129,7 @@ class OrganizationStats extends StatelessWidget {
               ///endorsed count and on tap
               Expanded(
                 child: GestureDetector(
-                  onTap: volunteerOnTap,
+                  onTap: isPrivateView! ? volunteerOnTap : null,
                   child: commonStateCount(AppTexts.volunteers, volunteers),
                 ),
               ),

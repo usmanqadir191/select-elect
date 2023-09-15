@@ -43,6 +43,12 @@ class ViewPartyScreen extends StatelessWidget {
               ? partyController.partyDetail?.name ?? ""
               : "",
           centerTitle: false,
+          onLeadingTap: isPrivateView!
+              ? null
+              : () {
+                  Get.back();
+                  Get.delete<PartyController>();
+                },
           scrollUnderElevation: 0.0,
           actions: [
             AppBarActionButton(
@@ -239,6 +245,7 @@ class ViewPartyScreen extends StatelessWidget {
                                         .partyDetail?.state?.state,
                                     county: partyController
                                         .partyDetail?.county?.countyName,
+                                    isPrivateView: isPrivateView,
                                     followOnTap: () {
                                       Util().createAccountToContinue();
                                     },

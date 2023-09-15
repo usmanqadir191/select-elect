@@ -693,9 +693,11 @@ class PoliticianController extends GetxController
     localPoliticalExperience.value.state = Get.find<AppConfigController>()
         .getStateObjectFromId(politicalExperienceModel.stateId);
     print(localPoliticalExperience.value.toJson());
-    localPoliticalExperience.value.partyAffiliation =
-        Get.find<AppConfigController>().getAffiliationObjectFromId(
-            localPoliticalExperience.value.partyAffiliationId!);
+    if (localPoliticalExperience.value.partyAffiliationId != null) {
+      localPoliticalExperience.value.partyAffiliation =
+          Get.find<AppConfigController>().getAffiliationObjectFromId(
+              localPoliticalExperience.value.partyAffiliationId!);
+    }
     localPoliticalExperience.value.positionName =
         politicalExperienceModel.position?.id;
     positionController.text =

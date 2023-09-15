@@ -100,6 +100,10 @@ class ApiHelper {
   ///
   String getPositions = "positions/";
 
+  ///discover section apis
+  ///
+  String discover = "discovers/";
+
   ///function to get request URI
   ///
   Map<String, Uri> getApiUrls() {
@@ -173,6 +177,10 @@ class ApiHelper {
       ///positions or candidate related Uris
       ///
       getPositions: Uri.parse("$testingUrl/$getPositions"),
+
+      ///discover section apis
+      ///
+      discover: Uri.parse("$testingUrl/$discover"),
     };
   }
 
@@ -219,6 +227,33 @@ class ApiHelper {
     "perPage": "10",
     "page": "1"
   };
+
+  ///default query params for listing/index apis
+  ///
+  static const Map<String, dynamic> discoverApiParams = {
+    "pageType": "Politician",
+    "searchKeyword": "",
+    // "perPage": "10",
+    // "page": "1"
+  };
+
+  static getDiscoverQueryParams(
+      {int? page, int? perPage, String? searchKeyword, String? pageType}) {
+    Map<String, dynamic> params = discoverApiParams;
+    // if (page != null) {
+    //   params.update("page", (value) => page);
+    // }
+    // if (perPage != null) {
+    //   params.update("perPage", (value) => perPage);
+    // }
+    if (searchKeyword?.isNotEmpty ?? false) {
+      params.update("searchKeyword", (value) => searchKeyword);
+    }
+    if (pageType != null) {
+      params.update("pageType", (value) => pageType);
+    }
+    return params;
+  }
 
   static getQueryParamsWithCustomPage(int pageNumber,
       {int? perPage = 12,

@@ -11,6 +11,8 @@ class CustomCachedNetworkImage extends StatelessWidget {
   final Color? errorImgColor;
   final Widget? errorImageName;
   final BorderRadiusGeometry? imageBorder;
+  final Widget? errorImage;
+  final Widget? progress;
 
   const CustomCachedNetworkImage({
     Key? key,
@@ -23,6 +25,8 @@ class CustomCachedNetworkImage extends StatelessWidget {
     this.errorImgColor,
     this.imageBorder,
     this.boxFit,
+    this.errorImage,
+    this.progress,
   }) : super(key: key);
 
   @override
@@ -32,21 +36,23 @@ class CustomCachedNetworkImage extends StatelessWidget {
             imageUrl: imgUrl,
             progressIndicatorBuilder: (context, url, downloadProgress) =>
                 const Center(child: CircularProgressIndicator.adaptive()),
-            errorWidget: (context, url, error) => ClipRRect(
-                borderRadius: borderRadius != null
-                    ? BorderRadius.circular(borderRadius!)
-                    : imageBorder,
-                child: errorImg != null
-                    ? Image.asset(
-                        errorImg!,
-                        width: width,
-                        height: height,
-                        fit: boxFit ?? BoxFit.fill,
-                      )
-                    : Icon(
-                        Icons.error,
-                        size: 20.h,
-                      )),
+            errorWidget: (context, url, error) =>
+                errorImage ??
+                ClipRRect(
+                    borderRadius: borderRadius != null
+                        ? BorderRadius.circular(borderRadius!)
+                        : imageBorder,
+                    child: errorImg != null
+                        ? Image.asset(
+                            errorImg!,
+                            width: width,
+                            height: height,
+                            fit: boxFit ?? BoxFit.fill,
+                          )
+                        : Icon(
+                            Icons.error,
+                            size: 20.h,
+                          )),
             height: height,
             width: width,
             fit: boxFit ?? BoxFit.cover,

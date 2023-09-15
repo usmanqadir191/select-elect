@@ -37,6 +37,12 @@ class ViewVendorScreen extends StatelessWidget {
         appBar: customAppBar(
           showBackButton: true,
           title: "",
+          onLeadingTap: isPrivateView == true
+              ? null
+              : () {
+                  Get.back();
+                  Get.delete<VendorController>();
+                },
           centerTitle: false,
           scrollUnderElevation: 0.0,
           actions: [
@@ -168,7 +174,7 @@ class ViewVendorScreen extends StatelessWidget {
                               vendorController.updateStatInfoTab(1);
                               Get.toNamed(routeViewVendorStats);
                             },
-                            isPrivateView: true,
+                            isPrivateView: isPrivateView!,
                           )),
                           SliverPersistentHeader(
                             pinned: true,

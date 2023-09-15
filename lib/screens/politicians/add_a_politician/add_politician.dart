@@ -74,6 +74,8 @@ class AddPolitician extends StatelessWidget {
                             } else if (politiciansController
                                     .currentStep.value ==
                                 2) {
+                              Get.find<AppConfigController>()
+                                  .getConfigDataRequest(getFromServer: true);
                               if (politiciansController
                                   .validatePoliticianOfficialInfoForm()) {
                                 politiciansController.createPoliticianRequest(

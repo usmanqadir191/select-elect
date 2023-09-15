@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
@@ -357,11 +358,15 @@ class UserController extends GetxController
   addUpImagesToUserProfile(String? profile, String? cover) {
     if (profileImage != null) {
       userModel.value.profileImage = profile;
+      update();
       saveInfoInHive(userModel.value, isUpdate: true);
     }
     if (cover != null) {
       userModel.value.coverImage = cover;
       saveInfoInHive(userModel.value, isUpdate: true);
+      Get.put(ProfileViewController());
+      Get.find<ProfileViewController>().userGlobal.value = userModel.value;
+      Get.find<ProfileViewController>().update();
     }
     update();
   }

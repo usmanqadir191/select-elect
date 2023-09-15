@@ -94,7 +94,7 @@ class IntroduceCandidate extends StatelessWidget {
                                 color: AppColors.generalPlaceHolder),
                           ),
                           items: Get.find<AppConfigController>()
-                              .getFutureYearsStartingFromCurrentYear()
+                              .getDBYearsStartingFromCurrentYear()
                               .map((String item) => DropdownMenuItem<String>(
                                     value: item,
                                     child: Text(

@@ -35,6 +35,7 @@ class _SplashScreenState extends State<SplashScreen>
     super.initState();
     Get.find<AppConfigController>().getConfigDataRequest();
     Get.find<AppConfigController>().loadYearsJsonFile(context);
+    Get.find<AppConfigController>().loadCountriesFromAssets(context);
     _controller = AnimationController(
       duration: const Duration(
         seconds: 3,

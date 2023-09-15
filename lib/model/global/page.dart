@@ -39,7 +39,12 @@ class Page {
     bannerImage = json['banner_image'];
     slug = json['slug'];
     if (json['email'] != null) {
-      email = List<String>.from(json['email'].map((e) => e)).toList();
+      if (json['email'].runtimeType == String) {
+        email ??= [];
+        email!.add(json['email']);
+      } else {
+        email = List<String>.from(json['email'].map((e) => e)).toList();
+      }
     }
     if (json['phone_number'] != null) {
       if (json['phone_number'].runtimeType == String) {

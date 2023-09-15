@@ -44,6 +44,12 @@ class PoliticianProfile extends StatelessWidget {
                 ? "${politicianController.politicianDetail?.page?.displayName}"
                 : "",
             centerTitle: false,
+            onLeadingTap: isPrivateView == true
+                ? null
+                : () {
+                    Get.back();
+                    Get.delete<PoliticianController>();
+                  },
             actions: [
               AppBarActionButton(
                   onTap: () {
@@ -143,7 +149,7 @@ class PoliticianProfile extends StatelessWidget {
                                           ?.displayName ??
                                       "",
                                 ),
-                                isPublicView: false,
+                                isPublicView: !isPrivateView!,
                                 profilePicOnTap:
                                     politicianController.pickProfilePicture,
                                 coverPicOnTap:

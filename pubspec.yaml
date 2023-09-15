@@ -69,7 +69,7 @@ dependencies:
   firebase_auth: ^4.7.1
   firebase_dynamic_links: ^5.3.4
   firebase_messaging: ^14.6.7
-#  firebase_analytics: ^10.4.5
+  #  firebase_analytics: ^10.4.5
 
   #hive
   hive_flutter: ^1.1.0
@@ -120,6 +120,7 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/years_list/years.json
+    - assets/countries_list/countries.json
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

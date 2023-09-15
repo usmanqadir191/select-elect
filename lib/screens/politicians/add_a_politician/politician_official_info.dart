@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -120,10 +121,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      if (showAppBar == true) {
-                      } else {
-                        politiciansController.openCalender(context);
-                      }
+                      politiciansController.openCalender(context);
                     },
                     child: CommonTextFieldNewWithLabel(
                       controller: politiciansController.dobController,
@@ -163,6 +161,23 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   ),
                   IntlPhoneField(
                     disableLengthCheck: true,
+                    initialCountryCode: (politiciansController
+                                .localPoliticianModel
+                                .value
+                                .officialInfo
+                                ?.phoneNumber
+                                ?.isNotEmpty ??
+                            false)
+                        ? Get.find<AppConfigController>()
+                            .getCountryCodeFromDialCode(politiciansController
+                                    .localPoliticianModel
+                                    .value
+                                    .officialInfo
+                                    ?.phoneNumber
+                                    ?.split('-')
+                                    .first ??
+                                "")
+                        : null,
                     initialValue: politiciansController
                         .localPoliticianModel.value.officialInfo?.phoneNumber
                         ?.split('-')

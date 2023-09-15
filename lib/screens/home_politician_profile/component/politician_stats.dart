@@ -386,6 +386,8 @@ class PoliticianStats extends StatelessWidget {
               child: MainButton(
                   onTap: removeCandidacyOnTap ??
                       () {
+                        Get.find<AppConfigController>()
+                            .getConfigDataRequest(getFromServer: true);
                         Get.find<AppConfigController>().positions = [];
                         Get.find<AppConfigController>().update();
                         Get.toNamed(routeAnnounceCandidacy, arguments: true);

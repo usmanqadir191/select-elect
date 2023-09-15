@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
+import 'package:select_elect/model/global/country_model.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_county_model.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
@@ -21,6 +22,8 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalPartyLevelModel> organizationIdeology = [];
   List<GlobalStateModel> states = [];
   List<String> years = [];
+  List<String> dbYears = [];
+  List<CountryModel> countries = [];
   List<String> endYears = [];
   List<GlobalPartyLevelModel> organizationTypes = [];
   List<GlobalPartyLevelModel> levels = [];
@@ -36,6 +39,16 @@ class AppConfigController extends GetxController implements GetxService {
     final jsonResult = jsonDecode(data);
     years = List<String>.from(jsonResult['years'].map((e) => e)).toList();
     getEndYearList(int.parse(years.first));
+  }
+
+  ///load years data from assets
+  loadCountriesFromAssets(BuildContext context) async {
+    String data = await DefaultAssetBundle.of(context)
+        .loadString("assets/countries_list/countries.json");
+    final jsonResult = jsonDecode(data);
+    countries =
+        List<CountryModel>.from(jsonResult.map((e) => CountryModel.fromJson(e)))
+            .toList();
   }
 
   ///function to update selected state
@@ -62,6 +75,17 @@ class AppConfigController extends GetxController implements GetxService {
     for (GlobalPartyLevelModel ideology in organizationIdeology) {
       if (ideology.id == id) {
         return ideology.name;
+      }
+    }
+    return null;
+  }
+
+  ///get country code from dial code
+  ///
+  String? getCountryCodeFromDialCode(String dialCode) {
+    for (CountryModel countryModel in countries) {
+      if (countryModel.phoneCode == dialCode) {
+        return countryModel.countryCode;
       }
     }
     return null;
@@ -215,6 +239,19 @@ class AppConfigController extends GetxController implements GetxService {
     return futureYears;
   }
 
+  ///function to get future years from start
+  ///year to announce a candidate from the list of db/system years
+  ///
+  List<String> getDBYearsStartingFromCurrentYear() {
+    List<String> futureYears = [];
+    for (String year in dbYears) {
+      if (int.parse(year) >= DateTime.now().year) {
+        futureYears.add(year);
+      }
+    }
+    return futureYears;
+  }
+
   ///function to clear positions
   ///data
   clearPositionsData() {
@@ -258,6 +295,9 @@ class AppConfigController extends GetxController implements GetxService {
         organizationIdeology = List<GlobalPartyLevelModel>.from(
             generalResponseModel.data['organizationIdeology']
                 .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+        dbYears = List<String>.from(
+                generalResponseModel.data['years'].map((e) => e.toString()))
+            .toList();
         organizationTypes = List<GlobalPartyLevelModel>.from(
             generalResponseModel.data['organizationTypes']
                 .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();

@@ -22,84 +22,80 @@ class ProfileGuestUser extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-          color: AppColors.primary100,
-          borderRadius: BorderRadius.circular(kBorderRadius8)),
-      child: Column(
-        children: [
-          Get.find<UserController>().isGuest.isTrue
-              ? const NotLoggedIn()
-              : Padding(
-                  padding: EdgeInsets.all(16.h),
-                  child: Column(
-                    children: [
-                      ClipOval(
-                          child: CommonCacheNetworkLetter(
-                              imgUrl: Get.find<UserController>()
-                                      .userModel
-                                      .value
-                                      .profileImage ??
-                                  "",
-                              errorImg: getFirstLetterOfNames(
-                                  Get.find<UserController>()
-                                          .userModel
-                                          .value
-                                          .firstName ??
-                                      "",
-                                  Get.find<UserController>()
-                                          .userModel
-                                          .value
-                                          .lastName ??
-                                      ""),
-                              errorImageSize: 35.sp,
-                              height: 100.h,
-                              width: 100.h)),
-                      WidgetSpacer(
-                        height: 16.h,
-                      ),
-                      Text(
-                        "${Get.find<UserController>().userModel.value.firstName ?? ""} ${Get.find<UserController>().userModel.value.lastName ?? ""}",
-                        style: AppTextStyle.headingH6.copyWith(
-                          fontSize: 20.sp,
+    return GetBuilder<UserController>(builder: (userController) {
+      return Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+            color: AppColors.primary100,
+            borderRadius: BorderRadius.circular(kBorderRadius8)),
+        child: Column(
+          children: [
+            Get.find<UserController>().isGuest.isTrue
+                ? const NotLoggedIn()
+                : Padding(
+                    padding: EdgeInsets.all(16.h),
+                    child: Column(
+                      children: [
+                        ClipOval(
+                            child: CommonCacheNetworkLetter(
+                                imgUrl: userController
+                                        .userModel.value.profileImage ??
+                                    "",
+                                errorImg: getFirstLetterOfNames(
+                                    userController.userModel.value.firstName ??
+                                        "",
+                                    userController.userModel.value.lastName ??
+                                        ""),
+                                errorImageSize: 35.sp,
+                                height: 100.h,
+                                width: 100.h)),
+                        WidgetSpacer(
+                          height: 16.h,
                         ),
-                        textAlign: TextAlign.center,
-                      ),
-                      WidgetSpacer(
-                        height: 16.h,
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: MainButton(
-                              title: AppTexts.viewProfile,
-                              isActive: true,
-                              padding: EdgeInsets.symmetric(vertical: 10.h),
-                              titleStyle: AppTextStyle.bodyNormalBold.copyWith(
-                                  fontSize: 16.sp, color: AppColors.background),
-                              onTap: () {
-                                Get.toNamed(routesUserProfile);
-                              },
+                        Text(
+                          "${userController.userModel.value.firstName ?? ""} ${userController.userModel.value.lastName ?? ""}",
+                          style: AppTextStyle.headingH6.copyWith(
+                            fontSize: 20.sp,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        WidgetSpacer(
+                          height: 16.h,
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: MainButton(
+                                title: AppTexts.viewProfile,
+                                isActive: true,
+                                padding: EdgeInsets.symmetric(vertical: 10.h),
+                                titleStyle: AppTextStyle.bodyNormalBold
+                                    .copyWith(
+                                        fontSize: 16.sp,
+                                        color: AppColors.background),
+                                onTap: () {
+                                  Get.toNamed(routesUserProfile);
+                                },
+                              ),
                             ),
-                          ),
-                          WidgetSpacer(
-                            width: 8.w,
-                          ),
-                          CommonIconButton(
-                            svg: AppAssets.editSvg,
-                            onTap: () {
-                              Get.toNamed(routeEditUserProfile);
-                            },
-                            fillColor: AppColors.white,
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                )
-        ],
-      ),
-    );
+                            WidgetSpacer(
+                              width: 8.w,
+                            ),
+                            CommonIconButton(
+                              svg: AppAssets.editSvg,
+                              onTap: () {
+                                Get.toNamed(routeEditUserProfile);
+                              },
+                              fillColor: AppColors.white,
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
+                  )
+          ],
+        ),
+      );
+    });
   }
 }

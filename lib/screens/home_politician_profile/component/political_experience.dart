@@ -62,7 +62,8 @@ class PoliticalExperienceAccordion extends StatelessWidget {
                       ),
                     Text(
                       politicalExperienceModel?.position?.positionName
-                              ?.toString() ??
+                              ?.toString()
+                              .capitalizeFirst ??
                           "",
                       style: AppTextStyle.bodyNormalBold
                           .copyWith(fontSize: 16.sp, height: 1.5),

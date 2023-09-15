@@ -263,6 +263,7 @@ class PoliticianRepository extends ApiHelper {
             "first_name": addPoliticianMD.politicianNames!.firstName,
             "last_name": addPoliticianMD.politicianNames!.lastName,
             "middle_name": addPoliticianMD.politicianNames!.middleName,
+            "dob": addPoliticianMD.officialInfo?.dateOfBirth,
             "suffix": addPoliticianMD.politicianNames!.suffix,
             "prefix": addPoliticianMD.politicianNames!.prefix,
           });
@@ -289,6 +290,7 @@ class PoliticianRepository extends ApiHelper {
             "last_name": addPoliticianMD.politicianNames?.lastName,
             "about": addPoliticianMD.officialInfo!.about,
             "email": addPoliticianMD.officialInfo!.email,
+            "dob": addPoliticianMD.officialInfo!.dateOfBirth,
             "gender": addPoliticianMD.officialInfo!.gender,
             "phone_number": addPoliticianMD.officialInfo!.phoneNumber,
             "address": addPoliticianMD.officialInfo!.streetAddress,
