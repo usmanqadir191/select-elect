@@ -65,7 +65,7 @@ class GeneralExpandableText extends StatelessWidget {
             textAlign: TextAlign.start,
             text: TextSpan(
                 text:
-                    "${text!.substring(0, int.parse("${(text!.length * max).toInt()}"))}  ",
+                    "${text!.substring(0, int.parse("${(text?.length ?? 0) > 150 ? (150).toInt() : (text?.length ?? 0)}"))}  ",
                 style: mainTextStyle ??
                     AppTextStyle.bodySmallRegular.copyWith(
                       color: expandableTextColor ?? AppColors.generalPrimary,

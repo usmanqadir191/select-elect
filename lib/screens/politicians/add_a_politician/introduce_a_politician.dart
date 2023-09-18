@@ -147,6 +147,8 @@ class IntroduceAPoliticianGuidelines extends StatelessWidget {
                         .localPoliticianModel.value.is18YearsOld!) {
                       if (politicianController
                           .localPoliticianModel.value.isAmericanCitizen!) {
+                        Get.find<AppConfigController>()
+                            .getCandidacyRelatedData();
                         Get.find<AppConfigController>().clearPositionsData();
                         Get.toNamed(routeAddPolitician);
                       } else {

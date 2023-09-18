@@ -23,6 +23,8 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalStateModel> states = [];
   List<String> years = [];
   List<String> dbYears = [];
+  List<String> positionsYears = [];
+  List<GlobalStateModel> positionStates = [];
   List<CountryModel> countries = [];
   List<String> endYears = [];
   List<GlobalPartyLevelModel> organizationTypes = [];
@@ -322,6 +324,32 @@ class AppConfigController extends GetxController implements GetxService {
     } catch (e) {
       log("exception in app config => ${e.toString()}");
     }
+  }
+
+  ///APi function to get candidacy related data
+  ///
+  getCandidacyRelatedData() async {
+    try {
+      GeneralResponseModel? generalResponseModel;
+      generalResponseModel =
+          await AppConfigRepository().getCandidacyRelatedData();
+      if (generalResponseModel?.status?.success == true) {
+        positionsYears = List<String>.from(generalResponseModel!.data['years']
+            .map((e) => GlobalPartyLevelModel.fromJson(e).name)).toList();
+        positionStates = List<GlobalStateModel>.from(generalResponseModel
+            .data['states']
+            .map((e) => GlobalStateModel.fromJson(e))).toList();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          (generalResponseModel?.error?.isEmpty ?? true) &&
+          generalResponseModel?.status?.message != null) {
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in app config => ${e.toString()}");
+    }
+    update();
   }
 
   ///get positions from server

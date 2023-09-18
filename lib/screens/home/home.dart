@@ -22,6 +22,7 @@ class HomeScreen extends StatelessWidget {
     return GetBuilder<HomeController>(builder: (homeController) {
       return Scaffold(
         backgroundColor: AppColors.background,
+        resizeToAvoidBottomInset: false,
         appBar: customAppBar(
           showBackButton: false,
           title: AppTexts.home,

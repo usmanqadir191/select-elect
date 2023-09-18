@@ -6,11 +6,13 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
 import 'package:select_elect/model/local/add_politician/politician_name_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
+import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/politicians/politicians_listing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -57,7 +59,10 @@ class PoliticiansScreen extends StatelessWidget {
                     children: [
                       const PoliticiansListing(),
                       Container(),
-                      Container()
+                      DiscoverMore(
+                        type: PageTypeEnums.Politician.name,
+                        hideAppBar: true,
+                      ),
                     ],
                   ),
                 ),

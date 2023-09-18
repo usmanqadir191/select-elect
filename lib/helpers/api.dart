@@ -54,6 +54,7 @@ class ApiHelper {
   String deletePoliticalExperience = "political-details/";
   String announceCandidacy = "candidate-details";
   String deleteCandidacy = "candidate-details/";
+  String candidacyRelatedData = "candidate-details/related";
 
   ///counties and state related apis end points
   ///
@@ -142,6 +143,7 @@ class ApiHelper {
           Uri.parse("$testingUrl/$updatePoliticalExperience"),
       announceCandidacy: Uri.parse("$testingUrl/$announceCandidacy"),
       deleteCandidacy: Uri.parse("$testingUrl/$deleteCandidacy"),
+      candidacyRelatedData: Uri.parse("$testingUrl/$candidacyRelatedData"),
 
       ///App config URIs
       ///
@@ -230,27 +232,26 @@ class ApiHelper {
 
   ///default query params for listing/index apis
   ///
-  static const Map<String, dynamic> discoverApiParams = {
-    "pageType": "Politician",
+  static Map<String, dynamic> discoverApiParams = {
     "searchKeyword": "",
-    // "perPage": "10",
-    // "page": "1"
+    "perPage": "10",
+    "page": "1"
   };
 
   static getDiscoverQueryParams(
       {int? page, int? perPage, String? searchKeyword, String? pageType}) {
-    Map<String, dynamic> params = discoverApiParams;
-    // if (page != null) {
-    //   params.update("page", (value) => page);
-    // }
-    // if (perPage != null) {
-    //   params.update("perPage", (value) => perPage);
-    // }
+    Map<String, dynamic> params = {"perPage": "10"};
+    if (page != null) {
+      params.addAll({"page": page.toString()});
+    }
+    if (perPage != null) {
+      params.update("perPage", (value) => perPage.toString());
+    }
     if (searchKeyword?.isNotEmpty ?? false) {
-      params.update("searchKeyword", (value) => searchKeyword);
+      params.addAll({"searchKeyword": searchKeyword});
     }
     if (pageType != null) {
-      params.update("pageType", (value) => pageType);
+      params.addAll({"pageType": pageType});
     }
     return params;
   }

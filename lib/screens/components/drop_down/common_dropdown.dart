@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,6 +19,7 @@ class CommonDropdownFormField extends StatefulWidget {
   final String? Function(dynamic)? validator;
   final String? Function(dynamic)? onChanged;
   final String? Function(dynamic)? onSaved;
+  final bool Function(DropdownMenuItem, dynamic)? onSearch;
   final dynamic value;
   final double? itemHeight, buttonHeight, dropdownMaxHeight;
   final Widget? selectedItemBuilder;
@@ -39,6 +42,7 @@ class CommonDropdownFormField extends StatefulWidget {
     this.buttonHeight,
     this.selectedItemBuilder,
     this.dropdownMaxHeight = 250,
+    this.onSearch,
   }) : super(key: key);
 
   @override
@@ -47,6 +51,8 @@ class CommonDropdownFormField extends StatefulWidget {
 }
 
 class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
+  TextEditingController editingController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -125,6 +131,46 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
               : null,
           items: widget.items,
           dropdownScrollPadding: EdgeInsets.symmetric(vertical: 12.h),
+          searchInnerWidgetHeight: 50,
+          searchInnerWidget: Container(
+            height: 50,
+            padding: const EdgeInsets.only(
+              top: 8,
+              bottom: 4,
+              right: 8,
+              left: 8,
+            ),
+            child: TextFormField(
+              expands: true,
+              maxLines: null,
+              controller: editingController,
+              decoration: InputDecoration(
+                isDense: true,
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 8,
+                ),
+                hintText: 'Search for an item...',
+                hintStyle: const TextStyle(fontSize: 12),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+            ),
+          ),
+          searchMatchFn: (item, test) {
+            log("search $test");
+            return item.value
+                .toString()
+                .toLowerCase()
+                .contains(test.toLowerCase());
+          },
+          //This to clear the search value when you close the menu
+          onMenuStateChange: (isOpen) {
+            if (!isOpen) {
+              editingController.clear();
+            }
+          },
           validator: widget.validator,
           onChanged: widget.onChanged,
           onSaved: widget.onSaved,

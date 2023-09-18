@@ -49,7 +49,8 @@ class DiscoverScreen extends StatelessWidget {
               WidgetSpacer(
                 height: 20.h,
               ),
-              if (discoverSearchController.suggestedPoliticians?.isNotEmpty ??
+              if (discoverSearchController
+                      .discoverMainModel?.suggestedPoliticians?.isNotEmpty ??
                   false)
                 Column(
                   children: [
@@ -67,7 +68,10 @@ class DiscoverScreen extends StatelessWidget {
                             child: InkWell(
                               onTap: () {
                                 discoverSearchController
-                                    .getSuggestedPoliticiansRequest();
+                                    .getSuggestedSeeAllListing(
+                                        updatePage: false,
+                                        pageType:
+                                            PageTypeEnums.Politician.name);
                                 Get.toNamed(routeDiscoverMore, arguments: {
                                   "see": PageTypeEnums.Politician.name
                                 });
@@ -86,11 +90,11 @@ class DiscoverScreen extends StatelessWidget {
                       height: 12.h,
                     ),
                     SizedBox(
-                      height: 347.h,
+                      height: 325,
                       width: double.infinity,
                       child: ListView.builder(
-                        itemCount: discoverSearchController
-                                .suggestedPoliticians?.length ??
+                        itemCount: discoverSearchController.discoverMainModel
+                                ?.suggestedPoliticians?.length ??
                             0,
                         shrinkWrap: true,
                         scrollDirection: Axis.horizontal,
@@ -99,33 +103,40 @@ class DiscoverScreen extends StatelessWidget {
                           return CommonUserCard(
                             isPolitician: true,
                             partyName: discoverSearchController
-                                        .suggestedPoliticians?[index]
+                                        .discoverMainModel
+                                        ?.suggestedPoliticians?[index]
                                         .page
                                         ?.partyAffiliationId !=
                                     null
                                 ? Get.find<AppConfigController>()
                                     .getPartyNameFromId(discoverSearchController
-                                        .suggestedPoliticians![index]
+                                        .discoverMainModel
+                                        ?.suggestedPoliticians![index]
                                         .page!
                                         .partyAffiliationId!)
                                 : null,
                             name: discoverSearchController
-                                    .suggestedPoliticians?[index]
+                                    .discoverMainModel
+                                    ?.suggestedPoliticians?[index]
                                     .page
                                     ?.displayName ??
                                 "",
                             followers: discoverSearchController
-                                    .suggestedPoliticians?[index]
+                                    .discoverMainModel
+                                    ?.suggestedPoliticians?[index]
                                     .page
                                     ?.followersCount
                                     ?.toString() ??
                                 "0",
                             imageUrl: discoverSearchController
-                                    .suggestedPoliticians?[index]
+                                    .discoverMainModel
+                                    ?.suggestedPoliticians?[index]
                                     .page
                                     ?.profileImage ??
                                 "",
                             onTap: () {
+                              discoverSearchController
+                                  .addListenerToSuggestedPoliticiansScrollController();
                               discoverSearchController
                                   .goToPoliticiansDetailsScreen(index);
                             },
@@ -168,7 +179,7 @@ class DiscoverScreen extends StatelessWidget {
                 height: 12.h,
               ),
               SizedBox(
-                height: 328.h,
+                height: 310,
                 width: double.infinity,
                 child: ListView.builder(
                   itemCount: 6,
@@ -190,7 +201,8 @@ class DiscoverScreen extends StatelessWidget {
               WidgetSpacer(
                 height: 28.h,
               ),
-              if (discoverSearchController.suggestedParties?.isNotEmpty ??
+              if (discoverSearchController
+                      .discoverMainModel?.suggestedParties?.isNotEmpty ??
                   false)
                 Column(
                   children: [
@@ -208,7 +220,11 @@ class DiscoverScreen extends StatelessWidget {
                             child: InkWell(
                               onTap: () {
                                 discoverSearchController
-                                    .getSuggestedPartiesRequest();
+                                    .getSuggestedSeeAllListing(
+                                        updatePage: false,
+                                        pageType: PageTypeEnums
+                                            .Political_Party.name
+                                            .replaceAll("_", " "));
                                 Get.toNamed(routeDiscoverMore, arguments: {
                                   "see": PageTypeEnums.Political_Party.name
                                 });
@@ -227,11 +243,11 @@ class DiscoverScreen extends StatelessWidget {
                       height: 12.h,
                     ),
                     SizedBox(
-                      height: 160.h,
+                      height: 170.h,
                       width: double.infinity,
                       child: ListView.builder(
-                        itemCount:
-                            discoverSearchController.suggestedParties!.length,
+                        itemCount: discoverSearchController
+                            .discoverMainModel?.suggestedParties!.length,
                         shrinkWrap: true,
                         scrollDirection: Axis.horizontal,
                         padding: EdgeInsets.only(right: 16.w),
@@ -241,13 +257,20 @@ class DiscoverScreen extends StatelessWidget {
                             child: CommonDiscoverCard(
                               isPolitician: true,
                               partyName: discoverSearchController
-                                      .suggestedParties?[index].details?.name ??
+                                      .discoverMainModel
+                                      ?.suggestedParties?[index]
+                                      .details
+                                      ?.name ??
                                   "",
                               name: discoverSearchController
-                                      .suggestedParties?[index].details?.name ??
+                                      .discoverMainModel
+                                      ?.suggestedParties?[index]
+                                      .details
+                                      ?.name ??
                                   "",
                               followers: discoverSearchController
-                                      .suggestedParties?[index]
+                                      .discoverMainModel
+                                      ?.suggestedParties?[index]
                                       .page
                                       ?.followersCount
                                       ?.toString() ??
@@ -255,13 +278,14 @@ class DiscoverScreen extends StatelessWidget {
                               imageUrl: '',
                               errorImage: splitFullNameToFirstAndLastName(
                                 discoverSearchController
-                                        .suggestedParties?[index]
+                                        .discoverMainModel
+                                        ?.suggestedParties?[index]
                                         .details
                                         ?.name ??
                                     "",
                               ),
-                              about: discoverSearchController
-                                      .suggestedParties?[index].page?.about ??
+                              about: discoverSearchController.discoverMainModel
+                                      ?.suggestedParties?[index].page?.about ??
                                   "",
                               onTap: () {
                                 discoverSearchController
@@ -277,7 +301,8 @@ class DiscoverScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-              if (discoverSearchController.suggestedOrganizations?.isNotEmpty ??
+              if (discoverSearchController
+                      .discoverMainModel?.suggestedOrganizations?.isNotEmpty ??
                   false)
                 Column(
                   children: [
@@ -295,7 +320,10 @@ class DiscoverScreen extends StatelessWidget {
                             child: InkWell(
                               onTap: () {
                                 discoverSearchController
-                                    .getSuggestedOrganizationsRequest();
+                                    .getSuggestedSeeAllListing(
+                                        updatePage: false,
+                                        pageType:
+                                            PageTypeEnums.Organization.name);
                                 Get.toNamed(routeDiscoverMore, arguments: {
                                   "see": PageTypeEnums.Organization.name
                                 });
@@ -318,7 +346,7 @@ class DiscoverScreen extends StatelessWidget {
                       width: double.infinity,
                       child: ListView.builder(
                         itemCount: discoverSearchController
-                            .suggestedOrganizations!.length,
+                            .discoverMainModel?.suggestedOrganizations!.length,
                         shrinkWrap: true,
                         scrollDirection: Axis.horizontal,
                         padding: EdgeInsets.only(right: 16.w),
@@ -328,17 +356,20 @@ class DiscoverScreen extends StatelessWidget {
                             child: CommonDiscoverCard(
                               isPolitician: false,
                               partyName: discoverSearchController
-                                      .suggestedOrganizations?[index]
+                                      .discoverMainModel
+                                      ?.suggestedOrganizations?[index]
                                       .details
                                       ?.name ??
                                   "",
                               name: discoverSearchController
-                                      .suggestedOrganizations?[index]
+                                      .discoverMainModel
+                                      ?.suggestedOrganizations?[index]
                                       .details
                                       ?.name ??
                                   "",
                               followers: discoverSearchController
-                                      .suggestedOrganizations?[index]
+                                      .discoverMainModel
+                                      ?.suggestedOrganizations?[index]
                                       .page
                                       ?.followersCount
                                       ?.toString() ??
@@ -346,13 +377,15 @@ class DiscoverScreen extends StatelessWidget {
                               imageUrl: '',
                               errorImage: splitFullNameToFirstAndLastName(
                                 discoverSearchController
-                                        .suggestedOrganizations?[index]
+                                        .discoverMainModel
+                                        ?.suggestedOrganizations?[index]
                                         .details
                                         ?.name ??
                                     "",
                               ),
                               about: discoverSearchController
-                                      .suggestedOrganizations![index]
+                                      .discoverMainModel
+                                      ?.suggestedOrganizations![index]
                                       .page!
                                       .about ??
                                   "",
@@ -370,7 +403,8 @@ class DiscoverScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-              if (discoverSearchController.suggestedVendors?.isNotEmpty ??
+              if (discoverSearchController
+                      .discoverMainModel?.suggestedVendors?.isNotEmpty ??
                   false)
                 Column(
                   children: [
@@ -388,7 +422,9 @@ class DiscoverScreen extends StatelessWidget {
                             child: InkWell(
                               onTap: () {
                                 discoverSearchController
-                                    .getSuggestedOrganizationsRequest();
+                                    .getSuggestedSeeAllListing(
+                                        updatePage: false,
+                                        pageType: PageTypeEnums.Vendor.name);
                                 Get.toNamed(routeDiscoverMore, arguments: {
                                   "see": PageTypeEnums.Vendor.name
                                 });
@@ -410,8 +446,8 @@ class DiscoverScreen extends StatelessWidget {
                       height: 160.h,
                       width: double.infinity,
                       child: ListView.builder(
-                        itemCount:
-                            discoverSearchController.suggestedVendors!.length,
+                        itemCount: discoverSearchController
+                            .discoverMainModel?.suggestedVendors!.length,
                         shrinkWrap: true,
                         scrollDirection: Axis.horizontal,
                         padding: EdgeInsets.only(right: 16.w),
@@ -421,13 +457,20 @@ class DiscoverScreen extends StatelessWidget {
                             child: CommonDiscoverCard(
                               isPolitician: false,
                               partyName: discoverSearchController
-                                      .suggestedVendors?[index].details?.name ??
+                                      .discoverMainModel
+                                      ?.suggestedVendors?[index]
+                                      .details
+                                      ?.name ??
                                   "",
                               name: discoverSearchController
-                                      .suggestedVendors?[index].details?.name ??
+                                      .discoverMainModel
+                                      ?.suggestedVendors?[index]
+                                      .details
+                                      ?.name ??
                                   "",
                               followers: discoverSearchController
-                                      .suggestedVendors?[index]
+                                      .discoverMainModel
+                                      ?.suggestedVendors?[index]
                                       .page
                                       ?.followersCount
                                       ?.toString() ??
@@ -435,13 +478,14 @@ class DiscoverScreen extends StatelessWidget {
                               imageUrl: '',
                               errorImage: splitFullNameToFirstAndLastName(
                                 discoverSearchController
-                                        .suggestedVendors?[index]
+                                        .discoverMainModel
+                                        ?.suggestedVendors?[index]
                                         .details
                                         ?.name ??
                                     "",
                               ),
-                              about: discoverSearchController
-                                      .suggestedVendors![index].page!.about ??
+                              about: discoverSearchController.discoverMainModel
+                                      ?.suggestedVendors![index].page!.about ??
                                   "",
                               onTap: () {
                                 discoverSearchController

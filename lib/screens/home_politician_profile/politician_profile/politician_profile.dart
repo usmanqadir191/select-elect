@@ -182,19 +182,12 @@ class PoliticianProfile extends StatelessWidget {
                                     : null,
                                 politicianName:
                                     "${politicianController.politicianDetail?.firstName} ${politicianController.politicianDetail?.lastName}",
-                                position: (politicianController
-                                            .politicianDetail!
-                                            .politicalExperiences
-                                            ?.isNotEmpty ??
-                                        false)
-                                    ? (Get.find<AppConfigController>()
-                                        .getPartyNameFromId(politicianController
-                                                .politicianDetail!
-                                                .politicalExperiences
-                                                ?.first
-                                                .partyAffiliationId ??
-                                            0))
-                                    : null,
+                                position: politicianController
+                                        .currentPositionStatus
+                                        .value
+                                        .position
+                                        ?.positionName ??
+                                    "",
                                 positionDate: "(Jan 20, 2021 – Present)",
                                 followers: politicianController
                                     .politicianDetail!.page!.followersCount

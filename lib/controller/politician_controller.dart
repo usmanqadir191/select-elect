@@ -77,6 +77,8 @@ class PoliticianController extends GetxController
   ///
   List<GlobalPoliticianModel>? globalPoliticians;
   GlobalPoliticianModel? politicianDetail;
+  Rx<PoliticalExperienceModel> currentPositionStatus =
+      PoliticalExperienceModel().obs;
 
   RxInt currentPoliticianId = 0.obs;
 
@@ -524,6 +526,24 @@ class PoliticianController extends GetxController
     update();
   }
 
+  ///get latest political experience from experiences list
+  ///
+  getPoliticalExperienceFromList() {
+    currentPositionStatus.value =
+        ((politicianDetail?.politicalExperiences?.isNotEmpty ?? false)
+            ? politicianDetail?.politicalExperiences!.first
+            : PoliticalExperienceModel())!;
+    for (PoliticalExperienceModel politicalExperience
+        in (politicianDetail?.politicalExperiences ?? [])) {
+      if (int.parse(currentPositionStatus.value.endYear!) <
+          int.parse(politicalExperience.endYear!)) {
+        currentPositionStatus.value = politicalExperience;
+        update();
+      }
+    }
+    update();
+  }
+
   ///dispose dob controller
   ///
   disposeBobController() {
@@ -943,6 +963,7 @@ class PoliticianController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         politicianDetail =
             GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
+        getPoliticalExperienceFromList();
         currentPageId.value = politicianDetail!.page!.id!;
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -1100,6 +1121,7 @@ class PoliticianController extends GetxController
         positionController.clear();
         localPoliticianModel.value.politicalExperiences?.add(
             PoliticalExperienceModel.fromJson(generalResponseModel?.data));
+        getPoliticalExperienceFromList();
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
         update();

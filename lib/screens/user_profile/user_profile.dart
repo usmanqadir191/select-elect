@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -99,11 +100,20 @@ class UserProfile extends StatelessWidget {
                     child: UserStates(
                       politicianName:
                           "${profileViewCon.userGlobal.value.firstName ?? ""} ${profileViewCon.userGlobal.value.lastName ?? ""}",
-                      position: "DEMOCRATS",
-                      following: "235k",
-                      followers: "12k",
-                      endorsed: "56",
-                      volunteered: "1.5M",
+                      position:
+                          (profileViewCon.userGlobal.value.partyAffiliationId !=
+                                      null &&
+                                  profileViewCon.userGlobal.value
+                                          .partyAffiliationId !=
+                                      0)
+                              ? Get.find<AppConfigController>()
+                                  .getPartyNameFromId(profileViewCon
+                                      .userGlobal.value.partyAffiliationId!)
+                              : null,
+                      following: "0",
+                      followers: "0",
+                      endorsed: "0",
+                      volunteered: "0",
                       editProfileOnTap: () {
                         Get.toNamed(routeEditUserProfile);
                       },

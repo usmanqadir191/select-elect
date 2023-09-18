@@ -160,12 +160,16 @@ class EditUserDetail extends StatelessWidget {
                     return null;
                   },
                 ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
                 PhoneFieldWidgets.phoneFieldLabel(labelText: AppTexts.gender),
                 WidgetSpacer(
                   height: 8.h,
                 ),
                 CommonRadioTile(
-                    selectedValue: userController.userLocalModel.value.gender!,
+                    selectedValue:
+                        userController.userLocalModel.value.gender ?? "",
                     radioButtonValue: AppTexts.male,
                     isImageRequired: false,
                     onPressed: () {
@@ -174,10 +178,11 @@ class EditUserDetail extends StatelessWidget {
                       userController.update();
                     }),
                 WidgetSpacer(
-                  height: 8.h,
+                  height: 12.h,
                 ),
                 CommonRadioTile(
-                    selectedValue: userController.userLocalModel.value.gender!,
+                    selectedValue:
+                        userController.userLocalModel.value.gender ?? "",
                     radioButtonValue: AppTexts.female,
                     isImageRequired: false,
                     onPressed: () {
@@ -186,10 +191,11 @@ class EditUserDetail extends StatelessWidget {
                       userController.update();
                     }),
                 WidgetSpacer(
-                  height: 8.h,
+                  height: 12.h,
                 ),
                 CommonRadioTile(
-                    selectedValue: userController.userLocalModel.value.gender!,
+                    selectedValue:
+                        userController.userLocalModel.value.gender ?? "",
                     radioButtonValue: AppTexts.other,
                     isImageRequired: false,
                     onPressed: () {

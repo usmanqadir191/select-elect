@@ -82,56 +82,58 @@ class IntroduceCandidate extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        CommonDropdownFormField(
-                          value: politicianController
-                              .localAnnounceCandidacy.value.electionYear,
-                          label: AppTexts.electionYear,
-                          isRequired: true,
-                          hintText: Text(
-                            AppTexts.electionYear,
-                            style: AppTextStyle.bodyNormalRegular.copyWith(
-                                fontSize: 14.sp,
-                                color: AppColors.generalPlaceHolder),
-                          ),
-                          items: Get.find<AppConfigController>()
-                              .getDBYearsStartingFromCurrentYear()
-                              .map((String item) => DropdownMenuItem<String>(
-                                    value: item,
-                                    child: Text(
-                                      item,
-                                      style: AppTextStyle.bodyNormalRegular,
-                                      // overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ))
-                              .toList(),
-                          validator: (value) {
-                            return simpleValidator(value, null);
-                          },
-                          onChanged: (dynamic value) {
-                            politicianController.localAnnounceCandidacy.value
-                                .electionYear = value;
-                            politicianController
-                                .localAnnounceCandidacy.value.position = null;
-                            Get.find<AppConfigController>().positions = [];
-                            Get.find<AppConfigController>().update();
-                            politicianController.localAnnounceCandidacy.value
-                                .positionLevel = null;
-                            politicianController
-                                .localAnnounceCandidacy.value.state = null;
-                            politicianController
-                                .localAnnounceCandidacy.value.county = null;
-                            politicianController.update();
-                            Get.find<AppConfigController>().getPositionsRequest(
-                                null, null, null, null, value.toString(),
-                                withTree: null);
-                            return null;
-                          },
-                          onSaved: (value) {
-                            politicianController.localAnnounceCandidacy.value
-                                .electionYear = value;
-                            return null;
-                          },
-                        ),
+                        GetBuilder<AppConfigController>(
+                            builder: (appConfigController) {
+                          return CommonDropdownFormField(
+                            value: politicianController
+                                .localAnnounceCandidacy.value.electionYear,
+                            label: AppTexts.electionYear,
+                            isRequired: true,
+                            hintText: Text(
+                              AppTexts.electionYear,
+                              style: AppTextStyle.bodyNormalRegular.copyWith(
+                                  fontSize: 14.sp,
+                                  color: AppColors.generalPlaceHolder),
+                            ),
+                            items: appConfigController.positionsYears
+                                .map((String item) => DropdownMenuItem<String>(
+                                      value: item,
+                                      child: Text(
+                                        item,
+                                        style: AppTextStyle.bodyNormalRegular,
+                                        // overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ))
+                                .toList(),
+                            validator: (value) {
+                              return simpleValidator(value, null);
+                            },
+                            onChanged: (dynamic value) {
+                              politicianController.localAnnounceCandidacy.value
+                                  .electionYear = value;
+                              politicianController
+                                  .localAnnounceCandidacy.value.position = null;
+                              appConfigController.positions = [];
+                              appConfigController.update();
+                              politicianController.localAnnounceCandidacy.value
+                                  .positionLevel = null;
+                              politicianController
+                                  .localAnnounceCandidacy.value.state = null;
+                              politicianController
+                                  .localAnnounceCandidacy.value.county = null;
+                              politicianController.update();
+                              appConfigController.getPositionsRequest(
+                                  null, null, null, null, value.toString(),
+                                  withTree: null);
+                              return null;
+                            },
+                            onSaved: (value) {
+                              politicianController.localAnnounceCandidacy.value
+                                  .electionYear = value;
+                              return null;
+                            },
+                          );
+                        }),
                         WidgetSpacer(
                           height: 16.h,
                         ),
@@ -202,78 +204,80 @@ class IntroduceCandidate extends StatelessWidget {
                             1)
                           Column(
                             children: [
-                              CommonDropdownFormField(
-                                label: AppTexts.state,
-                                value: politicianController
-                                    .localAnnounceCandidacy.value.state,
-                                isRequired: true,
-                                hintText: Text(
-                                  AppTexts.state,
-                                  style: AppTextStyle.bodyNormalRegular
-                                      .copyWith(
-                                          fontSize: 14.sp,
-                                          color: AppColors.generalPlaceHolder),
-                                ),
-                                items: Get.find<AppConfigController>()
-                                    .states
-                                    .map((GlobalStateModel item) =>
-                                        DropdownMenuItem<GlobalStateModel>(
-                                          value: item,
-                                          child: Text(
-                                            item.state ?? "",
-                                            style:
-                                                AppTextStyle.bodyNormalRegular,
-                                            // overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ))
-                                    .toList(),
-                                validator: (value) {
-                                  if (politicianController
-                                          .localAnnounceCandidacy
-                                          .value
-                                          .positionLevel
-                                          ?.id !=
-                                      1) {
-                                    return simpleValidator(value?.state, null);
-                                  } else {
+                              GetBuilder<AppConfigController>(
+                                  builder: (appConfigController) {
+                                return CommonDropdownFormField(
+                                  label: AppTexts.state,
+                                  value: politicianController
+                                      .localAnnounceCandidacy.value.state,
+                                  isRequired: true,
+                                  hintText: Text(
+                                    AppTexts.state,
+                                    style: AppTextStyle.bodyNormalRegular
+                                        .copyWith(
+                                            fontSize: 14.sp,
+                                            color:
+                                                AppColors.generalPlaceHolder),
+                                  ),
+                                  items: appConfigController.positionStates
+                                      .map((GlobalStateModel item) =>
+                                          DropdownMenuItem<GlobalStateModel>(
+                                            value: item,
+                                            child: Text(
+                                              item.state ?? "",
+                                              style: AppTextStyle
+                                                  .bodyNormalRegular,
+                                              // overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ))
+                                      .toList(),
+                                  validator: (value) {
+                                    if (politicianController
+                                            .localAnnounceCandidacy
+                                            .value
+                                            .positionLevel
+                                            ?.id !=
+                                        1) {
+                                      return simpleValidator(
+                                          value?.state, null);
+                                    } else {
+                                      return null;
+                                    }
+                                  },
+                                  onChanged: (dynamic value) {
+                                    politicianController.localAnnounceCandidacy
+                                        .value.state = value;
+                                    politicianController.localAnnounceCandidacy
+                                        .value.position = null;
+                                    appConfigController.positions = [];
+                                    appConfigController.update();
+                                    appConfigController.getPositionsRequest(
+                                        politicianController
+                                            .localAnnounceCandidacy
+                                            .value
+                                            .positionLevel
+                                            ?.id,
+                                        value?.id,
+                                        null,
+                                        null,
+                                        politicianController
+                                            .localAnnounceCandidacy
+                                            .value
+                                            .electionYear,
+                                        withTree: null);
+                                    politicianController.localAnnounceCandidacy
+                                        .value.county = null;
+                                    politicianController.update();
                                     return null;
-                                  }
-                                },
-                                onChanged: (dynamic value) {
-                                  politicianController.localAnnounceCandidacy
-                                      .value.state = value;
-                                  politicianController.localAnnounceCandidacy
-                                      .value.position = null;
-                                  Get.find<AppConfigController>().positions =
-                                      [];
-                                  Get.find<AppConfigController>().update();
-                                  Get.find<AppConfigController>()
-                                      .getPositionsRequest(
-                                          politicianController
-                                              .localAnnounceCandidacy
-                                              .value
-                                              .positionLevel
-                                              ?.id,
-                                          value?.id,
-                                          null,
-                                          null,
-                                          politicianController
-                                              .localAnnounceCandidacy
-                                              .value
-                                              .electionYear,
-                                          withTree: null);
-                                  politicianController.localAnnounceCandidacy
-                                      .value.county = null;
-                                  politicianController.update();
-                                  return null;
-                                },
-                                onSaved: (value) {
-                                  politicianController.localAnnounceCandidacy
-                                      .value.state = value;
-                                  politicianController.update();
-                                  return null;
-                                },
-                              ),
+                                  },
+                                  onSaved: (value) {
+                                    politicianController.localAnnounceCandidacy
+                                        .value.state = value;
+                                    politicianController.update();
+                                    return null;
+                                  },
+                                );
+                              }),
                               WidgetSpacer(
                                 height: 16.h,
                               ),

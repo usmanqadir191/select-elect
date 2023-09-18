@@ -85,7 +85,7 @@ dynamic splitFullNameToFirstAndLastName(String fullName,
       if (names.isEmpty) {
         return "";
       } else if (names.length == 1) {
-        return getFirstLetterOfNames(names[0], " ");
+        return getFirstLetterOfNames(names[0], "");
       } else if (names.length == 2) {
         return getFirstLetterOfNames(names[0], names[1]);
       }
@@ -105,8 +105,12 @@ dynamic splitFullNameToFirstAndLastName(String fullName,
 
 String? getFirstLetterOfNames(String firstName, String lastName) {
   String shortName = "";
-  shortName = firstName[0].toUpperCase();
-  shortName = shortName + lastName[0].toUpperCase();
+  if (firstName.isNotEmpty) {
+    shortName = firstName[0].toUpperCase();
+  }
+  if (lastName.isNotEmpty) {
+    shortName = shortName + lastName[0].toUpperCase();
+  }
   return shortName;
 }
 

@@ -6,16 +6,18 @@ import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
+import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/party/party_listing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class PartyScreen extends StatelessWidget {
   final bool? isParty;
 
-  const PartyScreen({super.key, this.isParty});
+  const PartyScreen({super.key, this.isParty = true});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +52,16 @@ class PartyScreen extends StatelessWidget {
                   color: AppColors.background,
                   child: TabBarView(
                     // controller: partyController.tabController,
-                    children: [const PartyListing(), Container(), Container()],
+                    children: [
+                      const PartyListing(),
+                      Container(),
+                      DiscoverMore(
+                        type: isParty!
+                            ? PageTypeEnums.Political_Party.name
+                            : PageTypeEnums.Organization.name,
+                        hideAppBar: true,
+                      ),
+                    ],
                   ),
                 ),
               ),

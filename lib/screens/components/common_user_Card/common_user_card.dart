@@ -41,31 +41,37 @@ class CommonUserCard extends StatelessWidget {
         margin: margin ?? EdgeInsets.only(left: 16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            CustomCachedNetworkImage(
-              imgUrl: imageUrl.contains("http")
-                  ? imageUrl
-                  : "$imagesBaseUrl$imageUrl",
-              height: 200.h,
-              width: 240.w,
-              errorImg: AppAssets.candidate,
-              boxFit: BoxFit.cover,
-              borderRadius: kBorderRadius8,
-              imageBorder: BorderRadius.only(
-                topLeft: Radius.circular(kBorderRadius8),
-                topRight: Radius.circular(kBorderRadius8),
-              ),
-              errorImage: Container(
-                width: 200.w,
-                height: 240.w,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(color: AppColors.secondary100),
-                child: Text(
-                  splitFullNameToFirstAndLastName(name),
-                  textAlign: TextAlign.center,
-                  style: AppTextStyle.bodySmallBold.copyWith(
-                    fontSize: 60.sp,
-                    color: AppColors.secondary500,
+            ClipRRect(
+              borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(6), topRight: Radius.circular(6)),
+              child: CustomCachedNetworkImage(
+                imgUrl: imageUrl.contains("http")
+                    ? imageUrl
+                    : "$imagesBaseUrl$imageUrl",
+                height: 200.h,
+                width: 240.w,
+                errorImg: AppAssets.candidate,
+                boxFit: BoxFit.cover,
+                borderRadius: kBorderRadius8,
+                imageBorder: BorderRadius.only(
+                  topLeft: Radius.circular(kBorderRadius8),
+                  topRight: Radius.circular(kBorderRadius8),
+                ),
+                errorImage: Container(
+                  width: 200.w,
+                  height: 240.w,
+                  alignment: Alignment.center,
+                  decoration:
+                      const BoxDecoration(color: AppColors.secondary100),
+                  child: Text(
+                    splitFullNameToFirstAndLastName(name),
+                    textAlign: TextAlign.center,
+                    style: AppTextStyle.bodySmallBold.copyWith(
+                      fontSize: 60.sp,
+                      color: AppColors.secondary500,
+                    ),
                   ),
                 ),
               ),

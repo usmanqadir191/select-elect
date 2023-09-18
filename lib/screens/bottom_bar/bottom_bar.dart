@@ -59,6 +59,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
         },
         child: Scaffold(
           backgroundColor: AppColors.background,
+          resizeToAvoidBottomInset: false,
           body: IndexedStack(
             index: dashboardController.currentIndex.value,
             children: buildScreens,

@@ -46,7 +46,9 @@ class CommonDiscoverCard extends StatelessWidget {
                   children: [
                     ClipOval(
                       child: CommonCacheNetworkLetter(
-                        imgUrl: imageUrl,
+                        imgUrl: imageUrl.contains("http")
+                            ? imageUrl
+                            : imagesBaseUrl + imageUrl,
                         height: 40.w,
                         width: 40.w,
                         errorImg: errorImage,
@@ -105,13 +107,21 @@ class CommonDiscoverCard extends StatelessWidget {
                 height: 16.h,
               ),
             if (about != null)
-              Text(
-                about!,
-                style: AppTextStyle.bodySmallRegular.copyWith(
-                  color: AppColors.generalSecondary,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      about!,
+                      style: AppTextStyle.bodySmallRegular.copyWith(
+                        color: AppColors.generalSecondary,
+                      ),
+                      maxLines: 2,
+                      textAlign: TextAlign.start,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
               )
           ],
         ),

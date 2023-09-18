@@ -14,6 +14,16 @@ class AppConfigRepository extends ApiHelper {
     return GeneralResponseModel.fromJson(resultData);
   }
 
+  ///API function to get candidacy related data, mean and states
+  ///and years having states enabled¬
+  ///
+  Future<GeneralResponseModel?> getCandidacyRelatedData(
+      {Map<String, dynamic>? queryParams}) async {
+    dynamic resultData = await super.get("candidacy related data",
+        super.getApiUrls()[candidacyRelatedData]!, super.getAuthHeader());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+
   ///API function to get positions with wrt params
   Future<GeneralResponseModel?> getPositionsRepo(
       int? levelId, stateId, countyId, cityId, String? year,
@@ -30,5 +40,6 @@ class AppConfigRepository extends ApiHelper {
     } catch (e) {
       log("Exception in get positions repo => ${e.toString()}");
     }
+    return null;
   }
 }

@@ -1,35 +1,222 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class SearchCandidate extends StatelessWidget {
-  const SearchCandidate({super.key});
+  final String? pageType;
+
+  const SearchCandidate({super.key, this.pageType = "Politician"});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: ListView.builder(
-        itemCount: 6,
-        shrinkWrap: true,
-        physics: const ScrollPhysics(),
-        itemBuilder: (context, index) {
-          return Container(
-            margin: EdgeInsets.only(bottom: 12.h),
-            child: const CommonDiscoverCard(
-              isPolitician: true,
-              partyName: "DEMOCRATS",
-              name: "Joe Cunningham",
-              followers: '1.9k',
-              imageUrl:
-                  'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Joe_Cunningham%2C_Official_Porrtait%2C_116th_Congress.jpg/1200px-Joe_Cunningham%2C_Official_Porrtait%2C_116th_Congress.jpg',
-              errorImage: 'AC',
-              about:
-                  "an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009",
-            ),
-          );
-        },
-      ),
-    );
+    return GetBuilder<DiscoverSearchController>(
+        builder: (discoverSearchController) {
+          if (pageType == PageTypeEnums.Politician.name) {
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: ListView.builder(
+                itemCount: discoverSearchController
+                    .discoverSearchModel?.suggestedPoliticians?.length ??
+                    0,
+                shrinkWrap: true,
+                physics: const ScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return Container(
+                    margin: EdgeInsets.only(bottom: 12.h),
+                    child: CommonDiscoverCard(
+                        isPolitician: true,
+                        partyName: discoverSearchController
+                            .discoverSearchModel
+                            ?.suggestedPoliticians?[index]
+                            .page
+                            ?.partyAffiliationId !=
+                            null
+                            ? Get.find<AppConfigController>()
+                            .getPartyNameFromId(
+                            discoverSearchController
+                                .discoverSearchModel!
+                                .suggestedPoliticians![index]
+                                .page!
+                                .partyAffiliationId!)
+                            : null,
+                        name: discoverSearchController.discoverSearchModel
+                            ?.suggestedPoliticians?[index].page?.displayName ??
+                            "",
+                        followers: discoverSearchController.discoverSearchModel
+                            ?.suggestedPoliticians?[index].page?.followersCount
+                            ?.toString() ??
+                            "0",
+                        imageUrl: discoverSearchController.discoverSearchModel
+                            ?.suggestedPoliticians?[index].page?.profileImage ??
+                            "",
+                        errorImage: splitFullNameToFirstAndLastName(
+                            discoverSearchController.discoverSearchModel!
+                                .suggestedPoliticians![index].page!
+                                .displayName!),
+                        about: discoverSearchController.discoverSearchModel!
+                            .suggestedPoliticians![index].page?.about),
+                  );
+                },
+              ),
+            );
+          } else if (pageType ==
+              PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: ListView.builder(
+                itemCount: discoverSearchController
+                    .discoverSearchModel?.suggestedParties?.length ??
+                    0,
+                shrinkWrap: true,
+                physics: const ScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return Container(
+                    margin: EdgeInsets.only(bottom: 12.h),
+                    child: CommonDiscoverCard(
+                        isPolitician: true,
+                        partyName: discoverSearchController
+                            .discoverSearchModel
+                            ?.suggestedParties?[index]
+                            .page
+                            ?.partyAffiliationId !=
+                            null
+                            ? Get.find<AppConfigController>()
+                            .getPartyNameFromId(
+                            discoverSearchController
+                                .discoverSearchModel!
+                                .suggestedParties![index]
+                                .page!
+                                .partyAffiliationId!)
+                            : null,
+                        name: discoverSearchController.discoverSearchModel
+                            ?.suggestedParties?[index].page?.displayName ??
+                            "",
+                        followers: discoverSearchController.discoverSearchModel
+                            ?.suggestedParties?[index].page?.followersCount
+                            ?.toString() ??
+                            "0",
+                        imageUrl: discoverSearchController.discoverSearchModel
+                            ?.suggestedParties?[index].page?.profileImage ??
+                            "",
+                        errorImage: splitFullNameToFirstAndLastName(
+                            discoverSearchController.discoverSearchModel!
+                                .suggestedParties![index].page!
+                                .displayName!),
+                        about: discoverSearchController.discoverSearchModel!
+                            .suggestedParties![index].page?.about),
+                  );
+                },
+              ),
+            );
+          } else if (pageType ==
+              PageTypeEnums.Organization.name) {
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: ListView.builder(
+                itemCount: discoverSearchController
+                    .discoverSearchModel?.suggestedOrganizations?.length ??
+                    0,
+                shrinkWrap: true,
+                physics: const ScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return Container(
+                    margin: EdgeInsets.only(bottom: 12.h),
+                    child: CommonDiscoverCard(
+                        isPolitician: true,
+                        partyName: discoverSearchController
+                            .discoverSearchModel
+                            ?.suggestedOrganizations?[index]
+                            .page
+                            ?.partyAffiliationId !=
+                            null
+                            ? Get.find<AppConfigController>()
+                            .getPartyNameFromId(
+                            discoverSearchController
+                                .discoverSearchModel!
+                                .suggestedOrganizations![index]
+                                .page!
+                                .partyAffiliationId!)
+                            : null,
+                        name: discoverSearchController.discoverSearchModel
+                            ?.suggestedOrganizations?[index].page
+                            ?.displayName ??
+                            "",
+                        followers: discoverSearchController.discoverSearchModel
+                            ?.suggestedOrganizations?[index].page
+                            ?.followersCount
+                            ?.toString() ??
+                            "0",
+                        imageUrl: discoverSearchController.discoverSearchModel
+                            ?.suggestedOrganizations?[index].page
+                            ?.profileImage ??
+                            "",
+                        errorImage: splitFullNameToFirstAndLastName(
+                            discoverSearchController.discoverSearchModel!
+                                .suggestedOrganizations![index].page!
+                                .displayName!),
+                        about: discoverSearchController.discoverSearchModel!
+                            .suggestedOrganizations![index].page?.about),
+                  );
+                },
+              ),
+            );
+          } else if (pageType ==
+              PageTypeEnums.Vendor.name) {
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: ListView.builder(
+                itemCount: discoverSearchController
+                    .discoverSearchModel?.suggestedVendors?.length ??
+                    0,
+                shrinkWrap: true,
+                physics: const ScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return Container(
+                    margin: EdgeInsets.only(bottom: 12.h),
+                    child: CommonDiscoverCard(
+                        isPolitician: true,
+                        partyName: discoverSearchController
+                            .discoverSearchModel
+                            ?.suggestedVendors?[index]
+                            .page
+                            ?.partyAffiliationId !=
+                            null
+                            ? Get.find<AppConfigController>()
+                            .getPartyNameFromId(
+                            discoverSearchController
+                                .discoverSearchModel!
+                                .suggestedVendors![index]
+                                .page!
+                                .partyAffiliationId!)
+                            : null,
+                        name: discoverSearchController.discoverSearchModel
+                            ?.suggestedVendors?[index].page?.displayName ??
+                            "",
+                        followers: discoverSearchController.discoverSearchModel
+                            ?.suggestedVendors?[index].page?.followersCount
+                            ?.toString() ??
+                            "0",
+                        imageUrl: discoverSearchController.discoverSearchModel
+                            ?.suggestedVendors?[index].page?.profileImage ??
+                            "",
+                        errorImage: splitFullNameToFirstAndLastName(
+                            discoverSearchController.discoverSearchModel!
+                                .suggestedVendors![index].page!
+                                .displayName!),
+                        about: discoverSearchController.discoverSearchModel!
+                            .suggestedVendors![index].page?.about),
+                  );
+                },
+              ),
+            );
+          } else {
+            return const SizedBox();
+          }
+        });
   }
 }

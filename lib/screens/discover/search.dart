@@ -6,6 +6,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_search_item/common_search_tile.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
@@ -50,6 +51,7 @@ class SearchScreen extends StatelessWidget {
               onChanged: (value) {
                 if (value != null && value.isNotEmpty) {
                   searchController.updateShowSearchSuggestion(false);
+                  searchController.getDiscoverMainData(searchText: value);
                 } else {
                   searchController.updateShowSearchSuggestion(true);
                 }
@@ -86,9 +88,15 @@ class SearchScreen extends StatelessWidget {
                             const SearchPost(),
                             const SearchCandidate(),
                             const SearchPeople(),
-                            Container(),
-                            Container(),
-                            Container(),
+                            SearchCandidate(
+                              pageType: PageTypeEnums.Organization.name,
+                            ),
+                            SearchCandidate(
+                              pageType: PageTypeEnums.Political_Party.name
+                                  .replaceAll("_", " "),
+                            ),
+                            SearchCandidate(
+                                pageType: PageTypeEnums.Vendor.name),
                             Container(),
                           ],
                         ),
