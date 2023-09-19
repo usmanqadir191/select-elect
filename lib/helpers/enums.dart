@@ -58,7 +58,7 @@ enum VendorContactInfoEnums {
 
 enum VendorDetailEnums { name, address, about, unionShop }
 
-enum PageTypeEnums { Political_Party, Politician, Organization, Vendor }
+enum PageTypeEnums { Political_Party, Politician, Organization, Vendor, User }
 
 ///verification documents enums
 ///

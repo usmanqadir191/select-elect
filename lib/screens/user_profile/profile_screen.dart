@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/user_profile/components/profile_guest_user.dart';
 import 'package:select_elect/screens/user_profile/components/profile_icon_text.dart';
@@ -38,6 +40,15 @@ class ProfileScreen extends StatelessWidget {
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
+                              if (Get.find<DiscoverSearchController>()
+                                      .suggestedPoliticiansListing
+                                      ?.isEmpty ??
+                                  true) {
+                                Get.find<DiscoverSearchController>()
+                                    .getSuggestedSeeAllListing(
+                                        pageType:
+                                            PageTypeEnums.Politician.name);
+                              }
                               Get.toNamed(routePoliticiansScreen);
                             }
                           },
@@ -55,6 +66,15 @@ class ProfileScreen extends StatelessWidget {
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
+                              if (Get.find<DiscoverSearchController>()
+                                      .suggestedOrganizationsListing
+                                      ?.isEmpty ??
+                                  true) {
+                                Get.find<DiscoverSearchController>()
+                                    .getSuggestedSeeAllListing(
+                                        pageType:
+                                            PageTypeEnums.Organization.name);
+                              }
                               Get.toNamed(routeOrganizations, arguments: false);
                             }
                           },
@@ -76,6 +96,16 @@ class ProfileScreen extends StatelessWidget {
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
+                              if (Get.find<DiscoverSearchController>()
+                                      .suggestedPartiesListing
+                                      ?.isEmpty ??
+                                  true) {
+                                Get.find<DiscoverSearchController>()
+                                    .getSuggestedSeeAllListing(
+                                        pageType: PageTypeEnums
+                                            .Political_Party.name
+                                            .replaceAll("_", " "));
+                              }
                               Get.toNamed(routeParties, arguments: true);
                             }
                           },
@@ -93,6 +123,14 @@ class ProfileScreen extends StatelessWidget {
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
+                              if (Get.find<DiscoverSearchController>()
+                                      .suggestedVendorsListing
+                                      ?.isEmpty ??
+                                  true) {
+                                Get.find<DiscoverSearchController>()
+                                    .getSuggestedSeeAllListing(
+                                        pageType: PageTypeEnums.Vendor.name);
+                              }
                               Get.toNamed(routeVendorScreen);
                             }
                           },

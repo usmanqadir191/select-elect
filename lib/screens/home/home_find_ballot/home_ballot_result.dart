@@ -39,7 +39,7 @@ class HomeBallotResult extends StatelessWidget {
             }
           },
           title: homeController.showCompare.isFalse
-              ? 'Arizona, 2020'
+              ? '${homeController.findYourBallotAddress.value}, ${homeController.findYourBallotYear}'
               : AppTexts.compare,
           centerTitle: false,
           actions: [

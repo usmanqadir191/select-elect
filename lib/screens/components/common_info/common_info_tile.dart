@@ -8,12 +8,14 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class CommonInfoTile extends StatelessWidget {
   final String svg, data;
   final bool? showAngleRight;
+  final int? maxLines;
 
   const CommonInfoTile({
     super.key,
     required this.svg,
     required this.data,
     this.showAngleRight = true,
+    this.maxLines,
   });
 
   @override

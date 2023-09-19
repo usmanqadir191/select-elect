@@ -1,11 +1,20 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/model/global/find_your_ballot/find_your_ballot.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
+import 'package:select_elect/repositories/home_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class HomeController extends GetxController
     with GetSingleTickerProviderStateMixin
@@ -14,6 +23,7 @@ class HomeController extends GetxController
   late TabController postInfoTabController;
   ScrollController? scrollController = ScrollController();
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<FormState> formKey = GlobalKey();
 
   RxBool isClose = false.obs;
   RxBool isProfileScroll = false.obs;
@@ -26,6 +36,9 @@ class HomeController extends GetxController
   RxInt postInfoCurrentTab = 0.obs;
   Rx<CreatePostModel> createPostModel = CreatePostModel().obs;
   Rx<UserLocalModel> userLocaleModel = UserLocalModel().obs;
+  RxString findYourBallotAddress = "".obs;
+  String? findYourBallotYear;
+
   final pageController = PageController(
     initialPage: 0,
   );
@@ -45,16 +58,27 @@ class HomeController extends GetxController
   RxString filterState = "".obs;
   RxInt selectedEndorseIndex = 0.obs;
 
+  ////scrolling controllers
+  ///
+  ScrollController findYourBallotListingController = ScrollController();
+
+  ///home global variables // global mean which hold values that we are getting from backend/server
+  GlobalPaginationModel findYourBallotPagination = GlobalPaginationModel();
+  List<FindYourBallot>? findYourBallotListing;
+
   @override
   Future<void> onInit() async {
     super.onInit();
     tabController = TabController(length: 5, vsync: this);
+    addListenerToFindYourBallotListing();
     scrollController!.addListener(() {
-      if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
+      if (scrollController!.position.userScrollDirection ==
+          ScrollDirection.forward) {
         isProfileScroll.value = false;
         update();
       }
-      if (scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
+      if (scrollController!.position.userScrollDirection ==
+          ScrollDirection.reverse) {
         isProfileScroll.value = true;
         update();
       }
@@ -180,6 +204,86 @@ class HomeController extends GetxController
 
     final String item = accordionHeading.removeAt(oldIndex);
     accordionHeading.insert(newIndex, item);
+    update();
+  }
+
+  ///function to add listener to find your ballot listing scroll
+  ///
+  addListenerToFindYourBallotListing() {
+    findYourBallotListingController.addListener(() {
+      if (findYourBallotListingController.position.maxScrollExtent ==
+          findYourBallotListingController.position.pixels) {
+        if ((findYourBallotPagination.currentPage ?? 0) <
+            (findYourBallotPagination.lastPage ?? 0)) {
+          if (findYourBallotAddress.value.isNotEmpty &&
+              (findYourBallotYear?.isNotEmpty ?? false)) {
+            getFindYourBallotRequest(
+                findYourBallotAddress.value, findYourBallotYear!,
+                updatePage: true);
+          }
+        }
+      }
+    });
+  }
+
+  /*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//----------------------------HOME REPO/API FUNCTIONS---------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///get parties listing added by me
+  ///
+  getFindYourBallotRequest(String address, String year,
+      {bool? updatePage = false}) async {
+    if (updatePage == false) {
+      Util.showLoading(AppTexts.searchingForCandidates);
+    }
+    try {
+      if (updatePage == true) {
+        findYourBallotPagination.currentPage =
+            findYourBallotPagination.currentPage! + 1;
+      }
+      GeneralResponseModel? generalResponseModel =
+          await HomeRepository().findYourBallotGetRepo(address, year);
+      if (generalResponseModel?.status?.success == true) {
+        if (findYourBallotPagination.currentPage == 1) {
+          findYourBallotListing = List<FindYourBallot>.from(generalResponseModel
+              ?.data
+              .map((e) => FindYourBallot.fromJson(e))).toList();
+          if (findYourBallotListing?.isNotEmpty ?? false) {
+            Get.toNamed(routeHomeBallotResult);
+          } else {
+            Util.dismiss();
+            Util.showErrorSnackBar(AppTexts.noCandidatesFound);
+          }
+        } else {
+          findYourBallotListing ??= [];
+          findYourBallotListing!.addAll(List<FindYourBallot>.from(
+              generalResponseModel?.data
+                  .map((e) => FindYourBallot.fromJson(e))).toList());
+          if (findYourBallotListing?.isNotEmpty ?? false) {
+            Get.toNamed(routeHomeBallotResult);
+          } else {
+            Util.dismiss();
+            Util.showErrorSnackBar(AppTexts.noCandidatesFound);
+          }
+        }
+        findYourBallotPagination = generalResponseModel!.globalPaginationModel!;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in find your ballot request => ${e.toString()}");
+    }
+    Util.dismiss();
+    findYourBallotListing ??= [];
     update();
   }
 }

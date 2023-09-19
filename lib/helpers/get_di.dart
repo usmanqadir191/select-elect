@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -20,6 +21,7 @@ Future<void> init() async {
   Get.lazyPut(() => SplashController());
   Get.lazyPut(() => NotificationController());
   Get.lazyPut(() => AppConfigController());
+  Get.lazyPut(() => CommonApiController());
 
   await Hive.initFlutter();
   Hive.registerAdapter<UserGlobal>(UserGlobalAdapter());

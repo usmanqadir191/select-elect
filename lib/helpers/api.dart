@@ -96,10 +96,16 @@ class ApiHelper {
   String uploadVerificationDocument = "upload-document";
   String updateVerificationDocument = "upload-document/";
   String removePageImages = "remove-image";
+  String follow = "follow";
+  String unFollow = "unfollow";
 
   ///positions
   ///
   String getPositions = "positions/";
+
+  ///find your ballot api end point
+  ///
+  String findYourBallot = "positions/search";
 
   ///discover section apis
   ///
@@ -175,10 +181,16 @@ class ApiHelper {
           Uri.parse("$testingUrl/$updateVerificationDocument"),
       deletePage: Uri.parse("$testingUrl/$deletePage"),
       removePageImages: Uri.parse("$testingUrl/$removePageImages"),
+      follow: Uri.parse("$testingUrl/$follow"),
+      unFollow: Uri.parse("$testingUrl/$unFollow"),
 
       ///positions or candidate related Uris
       ///
       getPositions: Uri.parse("$testingUrl/$getPositions"),
+
+      ///find your ballot api end point
+      ///
+      findYourBallot: Uri.parse("$testingUrl/$findYourBallot"),
 
       ///discover section apis
       ///
@@ -193,6 +205,21 @@ class ApiHelper {
     "Content-Type": "application/json",
     // "Accept-Language": "en-US"
   };
+
+  ///find your ballot default params
+  ///
+  Map<String, dynamic> findYourBallotParams = {
+    "address": "kansas,usa",
+    "page": "1",
+    "perPage": "10",
+    "year": "${DateTime.now().year}",
+  };
+
+  Map<String, dynamic> getFindYourBallotParams(String address, String year) {
+    findYourBallotParams.update("address", (value) => address);
+    findYourBallotParams.update("year", (value) => year);
+    return findYourBallotParams;
+  }
 
   ///function to get header with token
   ///

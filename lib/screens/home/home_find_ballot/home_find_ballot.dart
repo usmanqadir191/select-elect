@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -36,68 +36,96 @@ class HomeFindBallot extends StatelessWidget {
               WidgetSpacer(
                 height: 12.h,
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      AppTexts.findYourBallot,
-                      style: AppTextStyle.headingH6,
-                    ),
-                    WidgetSpacer(
-                      height: 24.h,
-                    ),
-                    CommonTextFieldNewWithLabel(
-                      initialText: "Arizona,USA",
-                      outerLabelText: AppTexts.location,
-                      onSaved: (value) {},
-                      validator: (value) {
-                        ///TODO of address field validator
-                        return null;
-                      },
-                      suffixSvg: AppAssets.marker,
-                    ),
-                    WidgetSpacer(
-                      height: 16.h,
-                    ),
-                    CommonDropdownFormField(
-                      label: AppTexts.yearOfElection,
-                      // itemHeight: 0.h,
-                      // buttonHeight: 0,
-                      // padding: EdgeInsets.only(top: 12.h),
-                      items: items
-                          .map((String item) => DropdownMenuItem<String>(
-                                value: item,
-                                child: Text(
-                                  item,
-                                  style: AppTextStyle.bodyNormalRegular
-                                      .copyWith(fontSize: 16.sp),
-                                  // overflow: TextOverflow.ellipsis,
-                                ),
-                              ))
-                          .toList(),
-                      value: "2020",
-                      onChanged: (dynamic value) {
-                        return null;
-                      },
-                    ),
-                    WidgetSpacer(
-                      height: 24.h,
-                    ),
-                    SizedBox(
-                      width: double.infinity,
-                      child: MainButton(
-                        title: "Search",
-                        isActive: true,
-                        titleStyle: AppTextStyle.bodyNormalBold.copyWith(
-                            fontSize: 16.sp, color: AppColors.background),
-                        onTap: () {
-                          Get.toNamed(routeHomeBallotResult);
-                        },
+              Form(
+                key: homeController.formKey,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppTexts.findYourBallot,
+                        style: AppTextStyle.headingH6,
                       ),
-                    ),
-                  ],
+                      WidgetSpacer(
+                        height: 24.h,
+                      ),
+                      CommonTextFieldNewWithLabel(
+                        initialText: "Arizona,USA",
+                        outerLabelText: AppTexts.location,
+                        onSaved: (value) {
+                          homeController.findYourBallotAddress.value =
+                              value ?? "";
+                          homeController.update();
+                        },
+                        validator: (value) {
+                          return simpleValidator(value, null);
+                        },
+                        onChanged: (dynamic value) {
+                          homeController.findYourBallotAddress.value = value;
+                          homeController.update();
+                        },
+                        suffixSvg: AppAssets.marker,
+                      ),
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                      GetBuilder<AppConfigController>(
+                          builder: (appConfigController) {
+                        return CommonDropdownFormField(
+                          label: AppTexts.yearOfElection,
+                          items: (appConfigController.positionsYears ?? [])
+                              .map((String item) => DropdownMenuItem<String>(
+                                    value: item,
+                                    child: Text(
+                                      item,
+                                      style: AppTextStyle.bodyNormalRegular
+                                          .copyWith(fontSize: 16.sp),
+                                      // overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ))
+                              .toList(),
+                          value: homeController.findYourBallotYear,
+                          onChanged: (dynamic value) {
+                            homeController.findYourBallotYear = value;
+                            homeController.update();
+                            return null;
+                          },
+                          validator: (value) {
+                            return simpleValidator(value, null);
+                          },
+                          onSaved: (dynamic value) {
+                            homeController.findYourBallotYear = value;
+                            homeController.update();
+                            return null;
+                          },
+                        );
+                      }),
+                      WidgetSpacer(
+                        height: 24.h,
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: MainButton(
+                          title: AppTexts.search,
+                          isActive: true,
+                          titleStyle: AppTextStyle.bodyNormalBold.copyWith(
+                              fontSize: 16.sp, color: AppColors.background),
+                          onTap: () {
+                            if (homeController.formKey.currentState!
+                                .validate()) {
+                              homeController.formKey.currentState!.save();
+                              homeController.findYourBallotListing = [];
+                              homeController.update();
+                              homeController.getFindYourBallotRequest(
+                                  homeController.findYourBallotAddress.value,
+                                  homeController.findYourBallotYear!);
+                            }
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

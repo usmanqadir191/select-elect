@@ -1,5 +1,6 @@
 import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
+import 'package:select_elect/model/global/user_global.dart';
 
 class DiscoverMainModel {
   List<DiscoverPolitician>? suggestedPoliticians;
@@ -7,6 +8,7 @@ class DiscoverMainModel {
       suggestedParties,
       suggestedOrganizations,
       suggestedIssues;
+  List<UserGlobal>? suggestedUsers;
 
   ///default constructor
   DiscoverMainModel({
@@ -36,6 +38,11 @@ class DiscoverMainModel {
     if (json['Vendor'] != null) {
       suggestedVendors = List<DiscoverPartyModel>.from(
           json['Vendor'].map((e) => DiscoverPartyModel.fromJson(e))).toList();
+    }
+    if (json['User'] != null) {
+      suggestedUsers =
+          List<UserGlobal>.from(json['User'].map((e) => UserGlobal.fromJson(e)))
+              .toList();
     }
   }
 }

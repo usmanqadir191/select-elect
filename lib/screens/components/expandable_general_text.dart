@@ -79,8 +79,9 @@ class GeneralExpandableText extends StatelessWidget {
                       text: expandTextName ?? "See more",
                       style: seeTextStyle ??
                           AppTextStyle.bodySmallBold.copyWith(
-                              color: actionTextColor ?? AppColors.secondary500,
-                              fontSize: 14.sp),
+                            color: actionTextColor ?? AppColors.secondary500,
+                            fontSize: 14.sp,
+                          ),
                     ),
                 ]),
           );

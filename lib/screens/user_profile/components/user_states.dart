@@ -251,6 +251,7 @@ class UserStates extends StatelessWidget {
                   child: GetBuilder<ProfileViewController>(
                       builder: (profileViewCon) {
                     return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (profileViewCon.userGlobal.value.about != null &&
                             (profileViewCon
@@ -260,7 +261,12 @@ class UserStates extends StatelessWidget {
                             onTap: () {
                               profileViewCon.updateUserAboutSeeMore();
                             },
-                            max: 0.4,
+                            max: (profileViewCon
+                                            .userGlobal.value.about?.length ??
+                                        0) >
+                                    150
+                                ? 0.4
+                                : 1,
                             lessOnTap: profileViewCon.updateUserAboutSeeMore,
                             isExpanded: profileViewCon.isSeeMoreAbout.value,
                             text: profileViewCon.userGlobal.value.about ?? "",

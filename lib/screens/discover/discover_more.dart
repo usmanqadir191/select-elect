@@ -156,7 +156,15 @@ class DiscoverMore extends StatelessWidget {
                                       "",
                                   onTap: () {
                                     discoverSearchController
-                                        .goToPartyDetailsScreen(index);
+                                        .goToPartyDetailsScreen(
+                                            discoverSearchController
+                                                .suggestedPartiesListing![index]
+                                                .details!
+                                                .id!,
+                                            discoverSearchController
+                                                .suggestedPartiesListing![index]
+                                                .page!
+                                                .id!);
                                   },
                                 ),
                               );
@@ -211,7 +219,16 @@ class DiscoverMore extends StatelessWidget {
                                       onTap: () {
                                         discoverSearchController
                                             .goToOrganizationDetailsScreen(
-                                                index);
+                                                discoverSearchController
+                                                    .suggestedOrganizationsListing![
+                                                        index]
+                                                    .details!
+                                                    .id!,
+                                                discoverSearchController
+                                                    .suggestedOrganizationsListing![
+                                                        index]
+                                                    .page!
+                                                    .id!);
                                       },
                                     ),
                                   );
@@ -219,47 +236,104 @@ class DiscoverMore extends StatelessWidget {
                               ),
                             ),
                           )
-                        : Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 16.w),
-                              child: ListView.builder(
-                                controller: discoverSearchController
-                                    .suggestedVendorsScrollController,
-                                itemCount: discoverSearchController
-                                        .suggestedVendorsListing?.length ??
-                                    0,
-                                // shrinkWrap: true,
-                                physics: const BouncingScrollPhysics(),
-                                itemBuilder: (context, index) {
-                                  return Container(
-                                    margin: EdgeInsets.only(bottom: 12.h),
-                                    child: CommonDiscoverCard(
-                                      isPolitician: false,
-                                      name: discoverSearchController
-                                              .suggestedVendorsListing?[index]
-                                              .page
-                                              ?.displayName ??
-                                          "",
-                                      followers:
-                                          '${discoverSearchController.suggestedVendorsListing?[index].page?.followersCount}',
-                                      imageUrl:
-                                          "${discoverSearchController.suggestedVendorsListing?[index].page?.profileImage}",
-                                      errorImage: 'AC',
-                                      about: discoverSearchController
-                                              .suggestedVendorsListing?[index]
-                                              .page
-                                              ?.about ??
-                                          "",
-                                      onTap: () {
-                                        discoverSearchController
-                                            .goToVendorDetailsScreen(index);
-                                      },
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          )
+                        : (hideAppBar == false &&
+                                    Get.arguments != null &&
+                                    Get.arguments['see'] == "Vendor") ||
+                                (type == PageTypeEnums.Vendor.name)
+                            ? Expanded(
+                                child: Padding(
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: 16.w),
+                                  child: ListView.builder(
+                                    controller: discoverSearchController
+                                        .suggestedVendorsScrollController,
+                                    itemCount: discoverSearchController
+                                            .suggestedVendorsListing?.length ??
+                                        0,
+                                    // shrinkWrap: true,
+                                    physics: const BouncingScrollPhysics(),
+                                    itemBuilder: (context, index) {
+                                      return Container(
+                                        margin: EdgeInsets.only(bottom: 12.h),
+                                        child: CommonDiscoverCard(
+                                          isPolitician: false,
+                                          name: discoverSearchController
+                                                  .suggestedVendorsListing?[
+                                                      index]
+                                                  .page
+                                                  ?.displayName ??
+                                              "",
+                                          followers:
+                                              '${discoverSearchController.suggestedVendorsListing?[index].page?.followersCount}',
+                                          imageUrl:
+                                              "${discoverSearchController.suggestedVendorsListing?[index].page?.profileImage}",
+                                          errorImage: 'AC',
+                                          about: discoverSearchController
+                                                  .suggestedVendorsListing?[
+                                                      index]
+                                                  .page
+                                                  ?.about ??
+                                              "",
+                                          onTap: () {
+                                            discoverSearchController
+                                                .goToVendorDetailsScreen(
+                                                    discoverSearchController
+                                                        .suggestedVendorsListing![
+                                                            index]
+                                                        .details!
+                                                        .id!,
+                                                    discoverSearchController
+                                                        .suggestedVendorsListing![
+                                                            index]
+                                                        .page!
+                                                        .id!);
+                                          },
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              )
+                            : Expanded(
+                                child: Padding(
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: 16.w),
+                                  child: ListView.builder(
+                                    controller: discoverSearchController
+                                        .suggestedVendorsScrollController,
+                                    itemCount: discoverSearchController
+                                            .suggestedUsersListing?.length ??
+                                        0,
+                                    // shrinkWrap: true,
+                                    physics: const BouncingScrollPhysics(),
+                                    itemBuilder: (context, index) {
+                                      return Container(
+                                        margin: EdgeInsets.only(bottom: 12.h),
+                                        child: CommonDiscoverCard(
+                                          isPolitician: false,
+                                          name:
+                                              "${discoverSearchController.suggestedUsersListing?[index].firstName ?? ""} ${discoverSearchController.suggestedUsersListing?[index].lastName ?? ""}",
+                                          followers: '0',
+                                          imageUrl:
+                                              "${discoverSearchController.suggestedUsersListing?[index].profileImage}",
+                                          errorImage: 'AC',
+                                          about: discoverSearchController
+                                                  .suggestedUsersListing?[index]
+                                                  .about ??
+                                              "",
+                                          onTap: () {
+                                            discoverSearchController
+                                                .goToUserDetailsScreen(
+                                                    discoverSearchController
+                                                            .suggestedUsersListing![
+                                                        index]);
+                                          },
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              )
           ],
         ),
       );

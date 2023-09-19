@@ -490,4 +490,7 @@ class AppTexts {
   static const pageDeleted = "deleted successfully";
   static const loginOrCreateAccountToProceed =
       "Please login or create an account first to proceed";
+  static const search = "Search";
+  static const searchingForCandidates = "Searching for Candidates";
+  static const noCandidatesFound = "No candidates found";
 }

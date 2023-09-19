@@ -14,6 +14,7 @@ import 'package:select_elect/screens/components/divider/common_divider.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/component/ballow_result_text.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class CompareData extends StatelessWidget {
   const CompareData({super.key});
@@ -52,7 +53,7 @@ class CompareData extends StatelessWidget {
               padding: EdgeInsets.zero,
               children: [
                 ListView.builder(
-                  itemCount: resultList.length,
+                  itemCount: homeController.findYourBallotListing?.length ?? 0,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   padding: EdgeInsets.zero,
@@ -62,37 +63,61 @@ class CompareData extends StatelessWidget {
                         if (index != 0) const CommonDivider(),
                         GestureDetector(
                           onTap: () {
-                            homeController.updateBallotResultSelectedIndex(index);
-                            if (index == homeController.ballotResultSelectIndex.value &&
+                            homeController
+                                .updateBallotResultSelectedIndex(index);
+                            if (index ==
+                                    homeController
+                                        .ballotResultSelectIndex.value &&
                                 resultList[index].isOpen == false) {
                               homeController.updateIsOpen(true, index);
                             } else if (index ==
-                                    homeController.ballotResultSelectIndex.value &&
+                                    homeController
+                                        .ballotResultSelectIndex.value &&
                                 resultList[index].isOpen == true) {
                               homeController.updateIsOpen(false, index);
                             }
                           },
                           child: Container(
                             color: AppColors.generalBG,
-                            padding:
-                                EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 16.w, vertical: 16.h),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Expanded(
                                   child: Text(
-                                    resultList[index].heading,
+                                    (homeController
+                                                .findYourBallotListing?[index]
+                                                .googleTitles
+                                                ?.isNotEmpty ??
+                                            false)
+                                        ? (homeController
+                                                .findYourBallotListing?[index]
+                                                .googleTitles?[0]
+                                                .name ??
+                                            (homeController
+                                                    .findYourBallotListing?[
+                                                        index]
+                                                    .positionName ??
+                                                ""))
+                                        : (homeController
+                                                .findYourBallotListing?[index]
+                                                .positionName ??
+                                            ""),
                                     style: AppTextStyle.bodyNormalBold
                                         .copyWith(fontSize: 16.sp),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
-                                SvgPicture.asset(resultList[index].isOpen == true &&
-                                        homeController.ballotResultSelectIndex.value ==
-                                            index
-                                    ? AppAssets.angleUp
-                                    : AppAssets.angleDown)
+                                SvgPicture.asset(
+                                    resultList[index].isOpen == true &&
+                                            homeController
+                                                    .ballotResultSelectIndex
+                                                    .value ==
+                                                index
+                                        ? AppAssets.angleUp
+                                        : AppAssets.angleDown)
                               ],
                             ),
                           ),
@@ -116,33 +141,48 @@ class CompareData extends StatelessWidget {
                                       children: [
                                         GestureDetector(
                                           onTap: () {
-                                            if (homeController.showCompare.isFalse) {
+                                            if (homeController
+                                                .showCompare.isFalse) {
                                               Get.put(PoliticianController(
                                                   isPrivateView: false.obs));
                                               Get.find<PoliticianController>()
-                                                  .getPoliticianDetailRequest(0);
+                                                  .getPoliticianDetailRequest(
+                                                      0);
                                               Get.put(PoliticianController(
                                                   isPrivateView: false.obs));
                                               Get.find<PoliticianController>()
-                                                  .getPoliticianDetailRequest(0);
-                                              Get.toNamed(routeHomePoliticianProfile,
+                                                  .getPoliticianDetailRequest(
+                                                      0);
+                                              Get.toNamed(
+                                                  routeHomePoliticianProfile,
                                                   arguments: false);
                                             } else {
                                               homeController
-                                                  .updateBallotCompareIndexOne(cindex);
+                                                  .updateBallotCompareIndexOne(
+                                                      cindex);
 
-                                              if (homeController.compareList.length < 2) {
+                                              if (homeController
+                                                      .compareList.length <
+                                                  2) {
                                                 homeController.compareList
-                                                    .insert(0, resultList[index].heading);
+                                                    .insert(
+                                                        0,
+                                                        resultList[index]
+                                                            .heading);
                                               } else {
-                                                homeController.compareList.removeAt(0);
                                                 homeController.compareList
-                                                    .insert(0, resultList[index].heading);
+                                                    .removeAt(0);
+                                                homeController.compareList
+                                                    .insert(
+                                                        0,
+                                                        resultList[index]
+                                                            .heading);
                                               }
                                             }
                                           },
                                           child: CommonCandidateImage(
-                                              image: resultList[index].image[0]),
+                                              image:
+                                                  resultList[index].image[0]),
                                         ),
                                         if (homeController.showCompare.isTrue)
                                           Positioned(
@@ -154,15 +194,22 @@ class CompareData extends StatelessWidget {
                                                       .updateBallotCompareIndexOne(
                                                           cindex);
 
-                                                  if (homeController.compareList.length <
+                                                  if (homeController
+                                                          .compareList.length <
                                                       2) {
-                                                    homeController.compareList.insert(
-                                                        0, resultList[index].heading);
+                                                    homeController.compareList
+                                                        .insert(
+                                                            0,
+                                                            resultList[index]
+                                                                .heading);
                                                   } else {
                                                     homeController.compareList
                                                         .removeAt(0);
-                                                    homeController.compareList.insert(
-                                                        0, resultList[index].heading);
+                                                    homeController.compareList
+                                                        .insert(
+                                                            0,
+                                                            resultList[index]
+                                                                .heading);
                                                   }
                                                 },
                                                 child: SvgPicture.asset(cindex ==
@@ -188,38 +235,103 @@ class CompareData extends StatelessWidget {
                                               color: AppColors.generalTertiary,
                                               width: 1))),
                                   child: ListView.builder(
-                                    itemCount: resultList[index].image.length,
+                                    itemCount: homeController
+                                            .findYourBallotListing?[index]
+                                            .candidates
+                                            ?.length ??
+                                        0,
                                     shrinkWrap: true,
                                     padding: EdgeInsets.zero,
-                                    physics: const NeverScrollableScrollPhysics(),
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
                                     itemBuilder: (context, dindex) {
                                       return Stack(
                                         children: [
                                           GestureDetector(
                                             onTap: () {
-                                              if (homeController.showCompare.isFalse) {
+                                              if (homeController
+                                                  .showCompare.isFalse) {
                                                 Get.put(PoliticianController(
                                                     isPrivateView: false.obs));
                                                 Get.find<PoliticianController>()
-                                                    .getPoliticianDetailRequest(0);
-                                                Get.toNamed(routeHomePoliticianProfile,
+                                                        .currentPoliticianId
+                                                        .value =
+                                                    homeController
+                                                        .findYourBallotListing![
+                                                            index]
+                                                        .candidates![dindex]
+                                                        .politicianDetail!
+                                                        .id!;
+                                                Get.find<PoliticianController>()
+                                                        .currentPageId
+                                                        .value =
+                                                    homeController
+                                                        .findYourBallotListing![
+                                                            index]
+                                                        .candidates![dindex]
+                                                        .politicianDetail!
+                                                        .page!
+                                                        .id!;
+                                                Get.find<PoliticianController>()
+                                                    .getPoliticianDetailRequest(
+                                                        homeController
+                                                            .findYourBallotListing![
+                                                                index]
+                                                            .candidates![dindex]
+                                                            .politicianDetail!
+                                                            .id!);
+                                                Get.toNamed(
+                                                    routeHomePoliticianProfile,
                                                     arguments: false);
                                               } else {
                                                 homeController
-                                                    .updateBallotCompareIndexTwo(dindex);
-                                                if (homeController.compareList.length <
+                                                    .updateBallotCompareIndexTwo(
+                                                        dindex);
+                                                if (homeController
+                                                        .compareList.length <
                                                     2) {
-                                                  homeController.compareList.insert(
-                                                      1, resultList[index].heading);
+                                                  homeController.compareList
+                                                      .insert(
+                                                          1,
+                                                          resultList[index]
+                                                              .heading);
                                                 } else {
-                                                  homeController.compareList.removeAt(1);
-                                                  homeController.compareList.insert(
-                                                      1, resultList[index].heading);
+                                                  homeController.compareList
+                                                      .removeAt(1);
+                                                  homeController.compareList
+                                                      .insert(
+                                                          1,
+                                                          resultList[index]
+                                                              .heading);
                                                 }
                                               }
                                             },
                                             child: CommonCandidateImage(
-                                              image: resultList[index].image[dindex],
+                                              image: homeController
+                                                      .findYourBallotListing?[
+                                                          index]
+                                                      .candidates?[dindex]
+                                                      .politicianDetail
+                                                      ?.page
+                                                      ?.profileImage ??
+                                                  "",
+                                              errorImage:
+                                                  splitFullNameToFirstAndLastName(
+                                                      homeController
+                                                              .findYourBallotListing?[
+                                                                  index]
+                                                              .candidates?[
+                                                                  dindex]
+                                                              .politicianDetail
+                                                              ?.page
+                                                              ?.displayName ??
+                                                          ""),
+                                              name: homeController
+                                                  .findYourBallotListing?[index]
+                                                  .candidates?[dindex]
+                                                  .politicianDetail
+                                                  ?.page
+                                                  ?.displayName,
                                               index: dindex,
                                             ),
                                           ),
@@ -233,15 +345,22 @@ class CompareData extends StatelessWidget {
                                                         .updateBallotCompareIndexTwo(
                                                             dindex);
                                                     if (homeController
-                                                            .compareList.length <
+                                                            .compareList
+                                                            .length <
                                                         2) {
-                                                      homeController.compareList.insert(
-                                                          1, resultList[index].heading);
+                                                      homeController.compareList
+                                                          .insert(
+                                                              1,
+                                                              resultList[index]
+                                                                  .heading);
                                                     } else {
                                                       homeController.compareList
                                                           .removeAt(1);
-                                                      homeController.compareList.insert(
-                                                          1, resultList[index].heading);
+                                                      homeController.compareList
+                                                          .insert(
+                                                              1,
+                                                              resultList[index]
+                                                                  .heading);
                                                     }
                                                   },
                                                   child: SvgPicture.asset(dindex ==

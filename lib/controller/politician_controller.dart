@@ -9,6 +9,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -538,6 +539,7 @@ class PoliticianController extends GetxController
       if (int.parse(currentPositionStatus.value.endYear!) <
           int.parse(politicalExperience.endYear!)) {
         currentPositionStatus.value = politicalExperience;
+        return currentPositionStatus;
         update();
       }
     }
@@ -1257,6 +1259,38 @@ class PoliticianController extends GetxController
       Util.dismiss();
       return null;
     }
+  }
+
+  ///function to route the user to endorsement screen
+  ///with necessary data
+  goToEndorsementRoute() {
+    Get.put(StatesController());
+    Get.find<StatesController>().localEndorsementSetter(
+        politicianDetail!.id!,
+        politicianDetail?.page?.partyAffiliationId != null &&
+                politicianDetail?.page?.partyAffiliationId != 0
+            ? Get.find<AppConfigController>()
+                .getPartyNameFromId(politicianDetail?.page?.partyAffiliationId)
+            : "",
+        politicianDetail!.page!.displayName!,
+        politicianDetail!.page!.profileImage ?? "",
+        getPoliticalExperienceFromList() ?? PoliticalExperienceModel());
+  }
+
+  ///function to route the user to become a volunteer screen
+  ///with necessary data
+  goToVolunteerRoute() {
+    Get.put(StatesController());
+    Get.find<StatesController>().localVolunteerSetter(
+        politicianDetail!.id!,
+        politicianDetail?.page?.partyAffiliationId != null &&
+                politicianDetail?.page?.partyAffiliationId != 0
+            ? Get.find<AppConfigController>()
+                .getPartyNameFromId(politicianDetail?.page?.partyAffiliationId)
+            : "",
+        politicianDetail!.page!.displayName!,
+        politicianDetail!.page!.profileImage ?? "",
+        getPoliticalExperienceFromList() ?? PoliticalExperienceModel());
   }
 
   ///update politician personal info like middle name,

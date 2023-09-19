@@ -10,7 +10,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
-class CommonApiController extends GetxController {
+class CommonApiController extends GetxController implements GetxService {
   ///remove pages profile or banner image or both
   ///
   Future<GeneralResponseModel?> removePagesProfileOrBannerImagesRequest(
@@ -72,6 +72,62 @@ class CommonApiController extends GetxController {
     } else if (pageType.name == PageTypeEnums.Vendor.name) {
       Get.find<VendorController>()
           .removeProfileOrBannerImages(userId, profile, banner);
+    }
+  }
+
+  ///api request to follow a page, user or anything else
+  ///
+  Future<GeneralResponseModel?> followRequest(
+      String followableType, int followableId, int followerableId) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .followRepo(followableType, followableId, followerableId);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///api request to unfollow a page, user or anything else
+  ///
+  Future<GeneralResponseModel?> unfollowRequest(
+      String followableType, int followableId, int followerableId) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .unfollowRepo(followableType, followerableId, followerableId);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
     }
   }
 }

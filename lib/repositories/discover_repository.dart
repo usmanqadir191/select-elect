@@ -1,5 +1,7 @@
 import 'dart:developer';
 
+import 'package:get/get.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 
@@ -11,7 +13,9 @@ class DiscoverRepository extends ApiHelper {
       dynamic resultData = await super.get(
           "discover",
           super.getApiUrls()[discover]!.replace(queryParameters: params),
-          super.getAuthHeader());
+          Get.find<UserController>().token.isNotEmpty
+              ? super.getAuthHeader()
+              : super.defaultHeader);
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {

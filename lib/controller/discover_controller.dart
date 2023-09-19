@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -14,6 +15,7 @@ import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/repositories/discover_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -24,11 +26,12 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   ///scroll controllers for suggested listings
   ///
-  ScrollController suggestedPoliticiansScrollController = ScrollController();
-  ScrollController suggestedPartiesScrollController = ScrollController();
-  ScrollController suggestedOrganizationsScrollController = ScrollController();
-  ScrollController suggestedVendorsScrollController = ScrollController();
-  ScrollController suggestedIssuesScrollController = ScrollController();
+  ScrollController suggestedPoliticiansScrollController = ScrollController(),
+      suggestedPartiesScrollController = ScrollController(),
+      suggestedOrganizationsScrollController = ScrollController(),
+      suggestedVendorsScrollController = ScrollController(),
+      suggestedIssuesScrollController = ScrollController(),
+      suggestedUsersScrollController = ScrollController();
 
   DiscoverMainModel? discoverMainModel;
   DiscoverMainModel? discoverSearchModel;
@@ -38,8 +41,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
   List<DiscoverPolitician>? suggestedPoliticiansListing;
   List<DiscoverPartyModel>? suggestedPartiesListing,
       suggestedOrganizationsListing,
-      suggestedVendorsListing,
-      suggestedUsersListing;
+      suggestedVendorsListing;
+  List<UserGlobal>? suggestedUsersListing;
 
   ///pagination models
   ///
@@ -48,7 +51,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
       suggestedPartiesPagination = GlobalPaginationModel(),
       suggestedOrganizationsPagination = GlobalPaginationModel(),
       suggestedVendorsPagination = GlobalPaginationModel(),
-      suggestedIssuesPagination = GlobalPaginationModel();
+      suggestedIssuesPagination = GlobalPaginationModel(),
+      suggestedUsersPagination = GlobalPaginationModel();
 
   @override
   void onInit() {
@@ -58,6 +62,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
     addListenerToSuggestedPartiesScrollController();
     addListenerToSuggestedOrganizationsScrollController();
     addListenerToSuggestedVendorsScrollController();
+    addListenerToSuggestedUsersScrollController();
     super.onInit();
   }
 
@@ -68,62 +73,60 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   ///function  to move to politician's details screen
   ///
-  goToPoliticiansDetailsScreen(int index) {
+  goToPoliticiansDetailsScreen(int id, int pageId) {
     Get.put(PoliticianController(isPrivateView: false.obs));
     Get.find<PoliticianController>().politicianDetail = null;
     Get.find<PoliticianController>().update();
-    Get.find<PoliticianController>().currentPoliticianId.value =
-        discoverMainModel!.suggestedPoliticians![index].politicianDetails!.id!;
-    Get.find<PoliticianController>().currentPageId.value =
-        discoverMainModel!.suggestedPoliticians![index].page!.id!;
-    Get.find<PoliticianController>().getPoliticianDetailRequest(
-        discoverMainModel!.suggestedPoliticians![index].politicianDetails!.id!);
+    Get.find<PoliticianController>().currentPoliticianId.value = id;
+    Get.find<PoliticianController>().currentPageId.value = pageId;
+    Get.find<PoliticianController>().getPoliticianDetailRequest(id);
     Get.toNamed(routeHomePoliticianProfile, arguments: false);
   }
 
   ///function  to move to party's details screen
   ///
-  goToPartyDetailsScreen(int index) {
+  goToPartyDetailsScreen(int id, int pageId) {
     Get.put(PartyController(isParty: true.obs));
     Get.find<PartyController>().partyDetail = null;
     Get.find<PartyController>().update();
-    Get.find<PartyController>().selectedPartyId.value =
-        discoverMainModel!.suggestedParties![index].details!.id!;
-    Get.find<PartyController>().currentPageId.value =
-        discoverMainModel!.suggestedParties![index].page!.id!;
-    Get.find<PartyController>().getPartyDetailRequest(
-        discoverMainModel!.suggestedParties![index].details!.id!);
+    Get.find<PartyController>().selectedPartyId.value = id;
+    Get.find<PartyController>().currentPageId.value = pageId;
+    Get.find<PartyController>().getPartyDetailRequest(id);
     Get.toNamed(routeViewPartyScreen, arguments: false);
   }
 
   ///function  to move to organization's details screen
   ///
-  goToOrganizationDetailsScreen(int index) {
+  goToOrganizationDetailsScreen(int id, int pageId) {
     Get.put(PartyController(isParty: false.obs));
     Get.find<PartyController>().partyDetail = null;
     Get.find<PartyController>().update();
-    Get.find<PartyController>().selectedPartyId.value =
-        discoverMainModel!.suggestedOrganizations![index].details!.id!;
-    Get.find<PartyController>().currentPageId.value =
-        discoverMainModel!.suggestedOrganizations![index].page!.id!;
-    Get.find<PartyController>().getOrganizationDetailRequest(
-        discoverMainModel!.suggestedOrganizations![index].details!.id!);
+    Get.find<PartyController>().selectedPartyId.value = id;
+    Get.find<PartyController>().currentPageId.value = pageId;
+    Get.find<PartyController>().getOrganizationDetailRequest(id);
     Get.toNamed(routeViewPartyScreen, arguments: false);
   }
 
   ///function  to move to vendor's details screen
   ///
-  goToVendorDetailsScreen(int index) {
+  goToVendorDetailsScreen(int id, int pageId) {
     Get.put(VendorController());
     Get.find<VendorController>().vendorOrBusinessDetail = null;
     Get.find<VendorController>().update();
-    Get.find<VendorController>().currentVendorId?.value =
-        discoverMainModel!.suggestedVendors![index].details!.id!;
-    Get.find<VendorController>().currentPageId?.value =
-        discoverMainModel!.suggestedVendors![index].page!.id!;
-    Get.find<VendorController>().getVendorOrBusinessDetailRequest(
-        discoverMainModel!.suggestedVendors![index].details!.id!);
+    Get.find<VendorController>().currentVendorId?.value = id;
+    Get.find<VendorController>().currentPageId?.value = pageId;
+    Get.find<VendorController>().getVendorOrBusinessDetailRequest(id);
     Get.toNamed(routeViewVendor, arguments: false);
+  }
+
+  ///function  to move to vendor's details screen
+  ///
+  goToUserDetailsScreen(UserGlobal userGlobal) {
+    Get.put(ProfileViewController());
+    Get.find<ProfileViewController>().userGlobal.value = userGlobal;
+    Get.find<ProfileViewController>().isPublicView.value = true;
+    Get.find<ProfileViewController>().update();
+    Get.toNamed(routesUserProfile, arguments: false);
   }
 
   ///scroll controllers listeners
@@ -197,6 +200,24 @@ class DiscoverSearchController extends GetxController implements GetxService {
     });
   }
 
+  /// function to add listener to suggested parties scroll controller
+  /// business and vendor are same mean these are
+  /// only two names of the same thing
+  addListenerToSuggestedUsersScrollController() {
+    suggestedUsersScrollController.addListener(() {
+      if (suggestedUsersScrollController.hasClients) {
+        if (suggestedUsersScrollController.position.pixels ==
+            suggestedUsersScrollController.position.maxScrollExtent) {
+          if ((suggestedUsersPagination.currentPage ?? 0) <
+              (suggestedUsersPagination.lastPage ?? 0)) {
+            getSuggestedSeeAllListing(
+                updatePage: true, pageType: PageTypeEnums.User.name);
+          }
+        }
+      }
+    });
+  }
+
   ///API request to get suggested
   ///politicians listing
   getDiscoverMainData({String? searchText}) async {
@@ -256,6 +277,11 @@ class DiscoverSearchController extends GetxController implements GetxService {
             ApiHelper.getDiscoverQueryParams(
                 pageType: pageType,
                 page: suggestedVendorsPagination.currentPage! + 1));
+      } else if (pageType == PageTypeEnums.User.name) {
+        generalResponseModel = await DiscoverRepository().getDiscoverData(
+            ApiHelper.getDiscoverQueryParams(
+                pageType: pageType,
+                page: suggestedUsersPagination.currentPage! + 1));
       }
     } else {
       generalResponseModel = await DiscoverRepository()
@@ -320,6 +346,20 @@ class DiscoverSearchController extends GetxController implements GetxService {
                     .map((e) => DiscoverPartyModel.fromJson(e))).toList();
           }
           suggestedVendorsPagination =
+              generalResponseModel?.globalPaginationModel ??
+                  GlobalPaginationModel();
+        } else if (pageType == PageTypeEnums.User.name) {
+          if (updatePage) {
+            suggestedUsersListing ??= [];
+            suggestedUsersListing!.addAll(List<UserGlobal>.from(
+                generalResponseModel?.data
+                    .map((e) => UserGlobal.fromJson(e))).toList());
+          } else {
+            suggestedUsersListing = List<UserGlobal>.from(generalResponseModel
+                ?.data
+                .map((e) => UserGlobal.fromJson(e))).toList();
+          }
+          suggestedUsersPagination =
               generalResponseModel?.globalPaginationModel ??
                   GlobalPaginationModel();
         }

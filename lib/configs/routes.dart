@@ -11,6 +11,7 @@ import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/screens/Report/notification_appeal_details.dart';
 import 'package:select_elect/screens/Report/notification_report_detail.dart';
@@ -254,9 +255,11 @@ class Routes {
       page: () => const TKDismiss(HomeBallotCompareResult()),
     ),
     GetPage(
-      name: routeBecomeVolunteer,
-      page: () => const TKDismiss(PoliticianVolunteer()),
-    ),
+        name: routeBecomeVolunteer,
+        page: () => const TKDismiss(PoliticianVolunteer()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<StatesController>(() => StatesController());
+        })),
     GetPage(
         name: routeDashboard,
         page: () => const TKDismiss(BottomNavBar()),
@@ -297,9 +300,11 @@ class Routes {
               () => AuthenticationController());
         })),
     GetPage(
-      name: routeEndorse,
-      page: () => const TKDismiss(PoliticianEndorse()),
-    ),
+        name: routeEndorse,
+        page: () => const TKDismiss(PoliticianEndorse()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<StatesController>(() => StatesController());
+        })),
     GetPage(
       name: routeProfileCompare,
       page: () => TKDismiss(HomePoliticianProfileCompare()),

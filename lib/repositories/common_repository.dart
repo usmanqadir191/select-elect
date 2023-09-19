@@ -79,4 +79,44 @@ class CommonRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///function to follow a page, user
+  Future<GeneralResponseModel?>? followRepo(
+      String followableType, int followableId, int followerableId) async {
+    try {
+      dynamic resultData = await super.post("follow",
+          super.getApiUrls()[follow]!, super.getAuthHeader(), <String, dynamic>{
+        "followable_type": "$followableType",
+        "followable_id": followableId,
+        "followerable_id": followerableId,
+        "followerable_type": "User"
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in follow api repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///function to unfollow a page, user
+  Future<GeneralResponseModel?>? unfollowRepo(
+      String followableType, int followableId, int followerableId) async {
+    try {
+      dynamic resultData = await super.post(
+          "unfollow",
+          super.getApiUrls()[unFollow]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "followable_type": "$followableType",
+        "followable_id": followableId,
+        "followerable_id": followerableId,
+        "followerable_type": "User"
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in unfollow api repo => ${e.toString()}");
+      return null;
+    }
+  }
 }

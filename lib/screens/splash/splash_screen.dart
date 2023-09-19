@@ -131,6 +131,7 @@ class _SplashScreenState extends State<SplashScreen>
             if (isLogin != null && isLogin == true) {
               bool navCheck = await Get.find<SplashController>().userIsLogin();
               if (navCheck) {
+                Get.find<AppConfigController>().getCandidacyRelatedData();
                 Get.offAllNamed(routeDashboard);
                 if (Get.context != null) {
                   // await checkVersion(Get.context!);
@@ -143,6 +144,7 @@ class _SplashScreenState extends State<SplashScreen>
                 bool navCheck =
                     await Get.find<SplashController>().guestIsLogin();
                 if (navCheck) {
+                  Get.find<AppConfigController>().getCandidacyRelatedData();
                   Get.offAllNamed(routeDashboard);
                   if (Get.context != null) {
                     // await checkVersion(Get.context!);
