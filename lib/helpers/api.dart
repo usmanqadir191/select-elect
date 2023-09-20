@@ -33,6 +33,7 @@ class ApiHelper {
   String uploadProfileBannerImages = "auth/upload-user-images";
   String deleteUserImages = "auth/delete-user-images";
   String updateUserProfile = "auth/update_profile";
+  String addUserDevice = "user/device";
 
   ///politician related end points
   ///
@@ -98,6 +99,8 @@ class ApiHelper {
   String removePageImages = "remove-image";
   String follow = "follow";
   String unFollow = "unfollow";
+  String like = "like";
+  String unlike = "unlike";
 
   ///positions
   ///
@@ -110,6 +113,11 @@ class ApiHelper {
   ///discover section apis
   ///
   String discover = "discovers/";
+
+  ///notification apis
+  ///
+  String notificationsListing = "notifications";
+  String markAsReadNotification = "notifications/";
 
   ///function to get request URI
   ///
@@ -130,6 +138,7 @@ class ApiHelper {
           Uri.parse("$testingUrl/$uploadProfileBannerImages"),
       deleteUserImages: Uri.parse("$testingUrl/$deleteUserImages"),
       updateUserProfile: Uri.parse("$testingUrl/$updateUserProfile"),
+      addUserDevice: Uri.parse("$testingUrl/$addUserDevice"),
 
       ///politician URIs
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
@@ -183,6 +192,8 @@ class ApiHelper {
       removePageImages: Uri.parse("$testingUrl/$removePageImages"),
       follow: Uri.parse("$testingUrl/$follow"),
       unFollow: Uri.parse("$testingUrl/$unFollow"),
+      like: Uri.parse("$testingUrl/$like"),
+      unlike: Uri.parse("$testingUrl/$unlike"),
 
       ///positions or candidate related Uris
       ///
@@ -195,6 +206,11 @@ class ApiHelper {
       ///discover section apis
       ///
       discover: Uri.parse("$testingUrl/$discover"),
+
+      ///notification section api uris
+      ///
+      notificationsListing: Uri.parse("$testingUrl/$notificationsListing"),
+      markAsReadNotification: Uri.parse("$testingUrl/$markAsReadNotification"),
     };
   }
 

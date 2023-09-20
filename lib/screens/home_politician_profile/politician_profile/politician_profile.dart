@@ -7,15 +7,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
-import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
@@ -207,21 +204,26 @@ class PoliticianProfile extends StatelessWidget {
                                 isPrivateView: isPrivateView,
                                 announceCandidacyModel: politicianController
                                     .politicianDetail?.candidacyDetails,
-                                followOnTap: () {
-                                  Get.find<CommonApiController>().followRequest(
-                                      PageTypeEnums.Politician.name,
-                                      politicianController
-                                          .politicianDetail!.id!,
-                                      Get.find<UserController>()
-                                          .userModel
-                                          .value
-                                          .id!);
-                                },
+                                followOnTap: politicianController
+                                            .politicianDetail
+                                            ?.page
+                                            ?.isFollowed ==
+                                        1
+                                    ? politicianController.unfollowButtonOnTap
+                                    : politicianController.followButtonOnTap,
+                                isFollowed: politicianController
+                                    .politicianDetail?.page?.isFollowed,
+                                isLiked: politicianController
+                                    .politicianDetail?.page?.isLiked,
                                 endorseOnTap: () {
                                   politicianController.goToEndorsementRoute();
                                   Get.toNamed(routeEndorse);
                                 },
-                                likeOnTap: () {},
+                                likeOnTap: politicianController
+                                            .politicianDetail?.page?.isLiked ==
+                                        1
+                                    ? politicianController.unlikeButtonOnTap
+                                    : politicianController.likeButtonOnTap,
                                 becomeVolunteerOnTap: () {
                                   politicianController.goToVolunteerRoute();
                                   Get.toNamed(routeBecomeVolunteer);

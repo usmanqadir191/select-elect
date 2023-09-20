@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:date_format/date_format.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -11,6 +12,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/fcm_notifications.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
@@ -421,6 +423,51 @@ class UserController extends GetxController
     try {
       GeneralResponseModel? generalResponseModel =
           await UserRepository().updateUserProfileRepo(localModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),
+            isUpdate: true);
+        userModel.value = UserGlobal.fromJson(generalResponseModel.data);
+        Util.dismiss();
+        update();
+        Get.back();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log("Exception in update user's profile $e");
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///API function to update user/voter profile
+  ///
+  Future<GeneralResponseModel?> addDeviceInfoRequest() async {
+    AndroidDeviceInfo? androidDeviceInfo;
+    IosDeviceInfo? iosDeviceInfo;
+    String? fcmToken;
+    if (Platform.isAndroid) {
+      androidDeviceInfo = await getAndroidDeviceInfo();
+    } else if (Platform.isIOS) {
+      iosDeviceInfo = await getIOSDeviceInfo();
+    }
+    fcmToken = await FCMNotifications().getFCMDeviceToken();
+
+    try {
+      GeneralResponseModel? generalResponseModel = await UserRepository()
+          .addDeviceToUserList(
+              androidDeviceInfo != null
+                  ? androidDeviceInfo.id
+                  : iosDeviceInfo!.name,
+              fcmToken!,
+              Platform.isAndroid ? "Android" : "IOS");
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),

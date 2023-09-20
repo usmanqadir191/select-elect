@@ -1,35 +1,42 @@
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 
 class Page {
-  Page({
-    this.id,
-    this.name,
-    this.displayName,
-    this.profileImage,
-    this.bannerImage,
-    this.slug,
-    this.email,
-    this.phoneNumber,
-    this.websiteLink,
-    this.facebookLink,
-    this.linkedInLink,
-    this.twitterLink,
-    this.youtubeLink,
-    this.address,
-    this.partyAffiliationId,
-    this.pageTypeId,
-    this.about,
-    this.status,
-    this.isOfficial,
-    this.creationDate,
-    this.pageableType,
-    this.pageableId,
-    this.pageDocument,
-    this.followersCount = 0,
-    this.endorsementsCount = 0,
-    this.likesCount = 0,
-    this.volunteersCount = 0,
-  });
+  Page(
+      {this.id,
+      this.name,
+      this.displayName,
+      this.profileImage,
+      this.bannerImage,
+      this.slug,
+      this.email,
+      this.phoneNumber,
+      this.websiteLink,
+      this.facebookLink,
+      this.linkedInLink,
+      this.twitterLink,
+      this.youtubeLink,
+      this.address,
+      this.partyAffiliationId,
+      this.pageTypeId,
+      this.about,
+      this.status,
+      this.isOfficial,
+      this.creationDate,
+      this.pageableType,
+      this.pageableId,
+      this.pageDocument,
+      this.followersCount = 0,
+      this.followingsCount = 0,
+      this.endorsementsCount = 0,
+      this.endorsedCount = 0,
+      this.likesCount = 0,
+      this.likingsCount = 0,
+      this.volunteersCount = 0,
+      this.volunteeredCount = 0,
+      this.isFollowed = 0,
+      this.isLiked = 0,
+      this.isEndorsed = 0,
+      this.isVolunteered = 0});
 
   Page.fromJson(dynamic json) {
     id = json['id'];
@@ -75,8 +82,11 @@ class Page {
     pageableType = json['pageable_type'];
     pageableId = json['pageable_id'];
     followersCount = json['followers_count'] ?? 0;
+    followingsCount = json['followings_count'] ?? 0;
     endorsementsCount = json['endorsements_count'] ?? 0;
-    likesCount = json['likes_count'] ?? 0;
+    endorsedCount = json['endorsed_count'] ?? 0;
+    likesCount = json['likers_count'] ?? 0;
+    likingsCount = json['likings_count'] ?? 0;
     volunteersCount = json['volunteers_count'] ?? 0;
   }
 
@@ -104,9 +114,14 @@ class Page {
   int? pageableId;
   VerificationModel? pageDocument;
   dynamic followersCount;
+  dynamic followingsCount;
   dynamic endorsementsCount;
+  dynamic endorsedCount;
   dynamic likesCount;
+  dynamic likingsCount;
   dynamic volunteersCount;
+  dynamic volunteeredCount;
+  int? isFollowed = 0, isLiked = 0, isEndorsed = 0, isVolunteered = 0;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

@@ -10,6 +10,7 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -696,6 +697,89 @@ class PoliticianController extends GetxController
       log("Exception in adding banner image to listing index ${e.toString()}");
     }
     update();
+  }
+
+  /*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//----------------------------POLITICIAN STATES ON TAPS---------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///follow button On tap
+  ///
+  followButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().followRequest(
+            PageTypeEnums.Politician.name,
+            politicianDetail!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      politicianDetail?.page?.isFollowed = 1;
+      int? followers =
+          int.parse(politicianDetail?.page?.followersCount.toString() ?? "0");
+      followers += 1;
+      politicianDetail?.page?.followersCount = followers.toString();
+      update();
+    }
+  }
+
+  ///unfollow button On tap
+  ///
+  unfollowButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().followRequest(
+            PageTypeEnums.Politician.name,
+            politicianDetail!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      politicianDetail?.page?.isFollowed = 0;
+      int? followers =
+          int.parse(politicianDetail?.page?.followersCount.toString() ?? "0");
+      followers -= 1;
+      politicianDetail?.page?.followersCount = followers.toString();
+      update();
+      update();
+    }
+  }
+
+  ///like button On tap
+  ///
+  likeButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().likeRequest(
+            PageTypeEnums.Politician.name,
+            politicianDetail!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      politicianDetail?.page?.isLiked = 1;
+      int? likes =
+          int.parse(politicianDetail?.page?.likesCount.toString() ?? "0");
+      likes += 1;
+      politicianDetail?.page?.likesCount = likes.toString();
+      update();
+      update();
+    }
+  }
+
+  ///like button On tap
+  ///
+  unlikeButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().unlikeRequest(
+            PageTypeEnums.Politician.name,
+            politicianDetail!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      politicianDetail?.page?.isLiked = 0;
+      politicianDetail?.page?.likesCount ??= 0;
+      int? likes =
+          int.parse(politicianDetail?.page?.likesCount.toString() ?? "0");
+      likes -= 1;
+      politicianDetail?.page?.likesCount = likes.toString();
+      update();
+    }
   }
 
 /*

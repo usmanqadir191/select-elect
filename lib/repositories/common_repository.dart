@@ -7,10 +7,11 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 
 class CommonRepository extends ApiHelper {
+  ///Documents common api functions
+
   ///function to upload banner or profile images for any type of page
   Future<GeneralResponseModel?>? uploadProfileOrBannerImagesRepo(
       String userId, File? profileImage, File? bannerImage, String type) async {
-    print(<String, String>{"user_id": userId, "page_type": type});
     try {
       dynamic resultData = await super.profileBannerImageUpload(
           super.getApiUrls()[uploadProfileOrBannerImage]!,
@@ -44,6 +45,9 @@ class CommonRepository extends ApiHelper {
     }
   }
 
+  ///delete page common api function
+  ///
+
   ///delete page API function
   Future<GeneralResponseModel?>? deletePageRepo(int id, String pageType) async {
     try {
@@ -58,6 +62,8 @@ class CommonRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///remove images common api function
 
   ///function to remove profile, banner image or both
   Future<GeneralResponseModel?>? removePageProfileOrBannerImagesRepo(
@@ -79,6 +85,9 @@ class CommonRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///states common api functions like/unlike,follow/unfollow, endorse, volunteer
+  ///
 
   ///function to follow a page, user
   Future<GeneralResponseModel?>? followRepo(
@@ -116,6 +125,44 @@ class CommonRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in unfollow api repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///function to like a page, user
+  Future<GeneralResponseModel?>? likeRepoFunction(
+      String likeableType, int likeableId, int likerId) async {
+    try {
+      dynamic resultData = await super.post("like", super.getApiUrls()[like]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "likeable_type": likeableType,
+        "likeable_id": likeableId,
+        "likerable_type": "User",
+        "likerable_id": likerId
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in like api repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///function to like a page, user
+  Future<GeneralResponseModel?>? unlikeRepoFunction(
+      String likeableType, int likeableId, int likerId) async {
+    try {
+      dynamic resultData = await super.post("unlike",
+          super.getApiUrls()[unlike]!, super.getAuthHeader(), <String, dynamic>{
+        "likeable_type": likeableType,
+        "likeable_id": likeableId,
+        "likerable_type": "User",
+        "likerable_id": likerId
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in unlike api repo => ${e.toString()}");
       return null;
     }
   }

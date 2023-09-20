@@ -12,11 +12,18 @@ class GlobalStateModel {
     id = json['id'];
     state = json['state'];
     stateCode = json['state_code'];
-    if (json['state_counties'] != null) {
+    if (json['state_counties'] != null || json['counties'] != null) {
       stateCounties = [];
-      json['state_counties'].forEach((v) {
-        stateCounties?.add(GlobalCountyModel.fromJson(v));
-      });
+      if (json['state_counties'] != null) {
+        json['state_counties'].forEach((v) {
+          stateCounties?.add(GlobalCountyModel.fromJson(v));
+        });
+      }
+      if (json['counties'] != null) {
+        json['counties'].forEach((v) {
+          stateCounties?.add(GlobalCountyModel.fromJson(v));
+        });
+      }
     }
   }
 

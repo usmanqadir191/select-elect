@@ -68,4 +68,26 @@ class UserRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///add user's device for notifications
+  ///
+  ///function to remove profile, banner image or both
+  Future<GeneralResponseModel?>? addDeviceToUserList(
+      String deviceId, String deviceToken, String deviceType) async {
+    try {
+      dynamic resultData = await super.post(
+          "addDeviceToUserList",
+          super.getApiUrls()[deleteUserImages]!,
+          super.getAuthHeader(), <String, String>{
+        "udid": deviceId.toString(),
+        "device_token": deviceToken.toString(),
+        "type": deviceType.toString()
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in adding device api repo function => ${e.toString()}");
+      return null;
+    }
+  }
 }

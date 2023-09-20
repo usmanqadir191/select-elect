@@ -103,8 +103,8 @@ class _BottomNavBarState extends State<BottomNavBar> {
                         index == dashboardController.currentIndex.value
                             ? listOfIconsFilled[index]
                             : listOfIconsBorder[index],
-                        width: 20.w,
-                        height: 20.w,
+                        width: 24.w,
+                        height: 24.w,
                       ),
                     ),
                   ],

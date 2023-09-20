@@ -86,24 +86,9 @@ class CompareData extends StatelessWidget {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    (homeController
-                                                .findYourBallotListing?[index]
-                                                .googleTitles
-                                                ?.isNotEmpty ??
-                                            false)
-                                        ? (homeController
-                                                .findYourBallotListing?[index]
-                                                .googleTitles?[0]
-                                                .name ??
-                                            (homeController
-                                                    .findYourBallotListing?[
-                                                        index]
-                                                    .positionName ??
-                                                ""))
-                                        : (homeController
-                                                .findYourBallotListing?[index]
-                                                .positionName ??
-                                            ""),
+                                    homeController.findYourBallotListing?[index]
+                                            .positionName ??
+                                        "",
                                     style: AppTextStyle.bodyNormalBold
                                         .copyWith(fontSize: 16.sp),
                                     maxLines: 1,
@@ -128,101 +113,101 @@ class CompareData extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Expanded(
-                                child: ListView.builder(
-                                  itemCount: resultList[index].image.length > 1
-                                      ? 1
-                                      : resultList[index].image.length,
-                                  shrinkWrap: true,
-                                  padding: EdgeInsets.zero,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemBuilder: (context, cindex) {
-                                    return Stack(
-                                      children: [
-                                        GestureDetector(
-                                          onTap: () {
-                                            if (homeController
-                                                .showCompare.isFalse) {
-                                              Get.put(PoliticianController(
-                                                  isPrivateView: false.obs));
-                                              Get.find<PoliticianController>()
-                                                  .getPoliticianDetailRequest(
-                                                      0);
-                                              Get.put(PoliticianController(
-                                                  isPrivateView: false.obs));
-                                              Get.find<PoliticianController>()
-                                                  .getPoliticianDetailRequest(
-                                                      0);
-                                              Get.toNamed(
-                                                  routeHomePoliticianProfile,
-                                                  arguments: false);
-                                            } else {
-                                              homeController
-                                                  .updateBallotCompareIndexOne(
-                                                      cindex);
-
-                                              if (homeController
-                                                      .compareList.length <
-                                                  2) {
-                                                homeController.compareList
-                                                    .insert(
-                                                        0,
-                                                        resultList[index]
-                                                            .heading);
-                                              } else {
-                                                homeController.compareList
-                                                    .removeAt(0);
-                                                homeController.compareList
-                                                    .insert(
-                                                        0,
-                                                        resultList[index]
-                                                            .heading);
-                                              }
-                                            }
-                                          },
-                                          child: CommonCandidateImage(
-                                              image:
-                                                  resultList[index].image[0]),
-                                        ),
-                                        if (homeController.showCompare.isTrue)
-                                          Positioned(
-                                              right: 30.w,
-                                              top: 23.h,
-                                              child: GestureDetector(
-                                                onTap: () {
-                                                  homeController
-                                                      .updateBallotCompareIndexOne(
-                                                          cindex);
-
-                                                  if (homeController
-                                                          .compareList.length <
-                                                      2) {
-                                                    homeController.compareList
-                                                        .insert(
-                                                            0,
-                                                            resultList[index]
-                                                                .heading);
-                                                  } else {
-                                                    homeController.compareList
-                                                        .removeAt(0);
-                                                    homeController.compareList
-                                                        .insert(
-                                                            0,
-                                                            resultList[index]
-                                                                .heading);
-                                                  }
-                                                },
-                                                child: SvgPicture.asset(cindex ==
-                                                        homeController
-                                                            .ballotResultCompareIndexOne
-                                                    ? AppAssets.checkedRadio
-                                                    : AppAssets.unchecked),
-                                              )),
-                                      ],
-                                    );
-                                  },
-                                ),
-                              ),
+                              // Expanded(
+                              //   child: ListView.builder(
+                              //     itemCount: resultList[index].image.length > 1
+                              //         ? 1
+                              //         : resultList[index].image.length,
+                              //     shrinkWrap: true,
+                              //     padding: EdgeInsets.zero,
+                              //     physics: const NeverScrollableScrollPhysics(),
+                              //     itemBuilder: (context, cindex) {
+                              //       return Stack(
+                              //         children: [
+                              //           GestureDetector(
+                              //             onTap: () {
+                              //               if (homeController
+                              //                   .showCompare.isFalse) {
+                              //                 Get.put(PoliticianController(
+                              //                     isPrivateView: false.obs));
+                              //                 Get.find<PoliticianController>()
+                              //                     .getPoliticianDetailRequest(
+                              //                         0);
+                              //                 Get.put(PoliticianController(
+                              //                     isPrivateView: false.obs));
+                              //                 Get.find<PoliticianController>()
+                              //                     .getPoliticianDetailRequest(
+                              //                         0);
+                              //                 Get.toNamed(
+                              //                     routeHomePoliticianProfile,
+                              //                     arguments: false);
+                              //               } else {
+                              //                 homeController
+                              //                     .updateBallotCompareIndexOne(
+                              //                         cindex);
+                              //
+                              //                 if (homeController
+                              //                         .compareList.length <
+                              //                     2) {
+                              //                   homeController.compareList
+                              //                       .insert(
+                              //                           0,
+                              //                           resultList[index]
+                              //                               .heading);
+                              //                 } else {
+                              //                   homeController.compareList
+                              //                       .removeAt(0);
+                              //                   homeController.compareList
+                              //                       .insert(
+                              //                           0,
+                              //                           resultList[index]
+                              //                               .heading);
+                              //                 }
+                              //               }
+                              //             },
+                              //             child: CommonCandidateImage(
+                              //                 image:
+                              //                     resultList[index].image[0]),
+                              //           ),
+                              //           if (homeController.showCompare.isTrue)
+                              //             Positioned(
+                              //                 right: 30.w,
+                              //                 top: 23.h,
+                              //                 child: GestureDetector(
+                              //                   onTap: () {
+                              //                     homeController
+                              //                         .updateBallotCompareIndexOne(
+                              //                             cindex);
+                              //
+                              //                     if (homeController
+                              //                             .compareList.length <
+                              //                         2) {
+                              //                       homeController.compareList
+                              //                           .insert(
+                              //                               0,
+                              //                               resultList[index]
+                              //                                   .heading);
+                              //                     } else {
+                              //                       homeController.compareList
+                              //                           .removeAt(0);
+                              //                       homeController.compareList
+                              //                           .insert(
+                              //                               0,
+                              //                               resultList[index]
+                              //                                   .heading);
+                              //                     }
+                              //                   },
+                              //                   child: SvgPicture.asset(cindex ==
+                              //                           homeController
+                              //                               .ballotResultCompareIndexOne
+                              //                       ? AppAssets.checkedRadio
+                              //                       : AppAssets.unchecked),
+                              //                 )),
+                              //         ],
+                              //       );
+                              //     },
+                              //   ),
+                              // ),
                               const WidgetSpacer(
                                 width: 3,
                               ),

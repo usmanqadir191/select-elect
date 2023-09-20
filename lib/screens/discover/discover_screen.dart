@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -138,6 +139,32 @@ class DiscoverScreen extends StatelessWidget {
                                     .page
                                     ?.profileImage ??
                                 "",
+                            isFollowed: discoverSearchController
+                                .discoverMainModel
+                                ?.suggestedPoliticians?[index]
+                                .page
+                                ?.isFollowed,
+                            followOnTap: () {
+                              discoverSearchController.followUnFollowOnTap(
+                                  discoverSearchController
+                                      .discoverMainModel
+                                      ?.suggestedPoliticians?[index]
+                                      .page
+                                      ?.isFollowed,
+                                  PageTypeEnums.Politician.name,
+                                  discoverSearchController
+                                      .discoverMainModel!
+                                      .suggestedPoliticians![index]
+                                      .politicianDetails!
+                                      .id!,
+                                  Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .id!,
+                                  PageTypeEnums.User.name,
+                                  from: "discover main",
+                                  pageType: PageTypeEnums.Politician.name);
+                            },
                             onTap: () {
                               discoverSearchController
                                   .addListenerToSuggestedPoliticiansScrollController();
@@ -221,11 +248,36 @@ class DiscoverScreen extends StatelessWidget {
                             isPolitician: false,
                             partyName: "",
                             name:
-                                "${discoverSearchController.discoverMainModel?.suggestedUsers?[index].firstName}${discoverSearchController.discoverMainModel?.suggestedUsers?[index].firstName}",
-                            followers: '0',
+                                "${discoverSearchController.discoverMainModel?.suggestedUsers?[index].firstName} ${discoverSearchController.discoverMainModel?.suggestedUsers?[index].lastName}",
+                            followers: discoverSearchController
+                                    .discoverMainModel
+                                    ?.suggestedUsers?[index]
+                                    .followersCount
+                                    ?.toString() ??
+                                "0",
                             imageUrl: discoverSearchController.discoverMainModel
                                     ?.suggestedUsers?[index].profileImage ??
                                 "",
+                            isFollowed: discoverSearchController
+                                .discoverMainModel
+                                ?.suggestedUsers?[index]
+                                .isFollowed,
+                            followOnTap: () {
+                              discoverSearchController.followUnFollowOnTap(
+                                  discoverSearchController.discoverMainModel
+                                          ?.suggestedUsers?[index].isFollowed ??
+                                      0,
+                                  PageTypeEnums.User.name,
+                                  discoverSearchController.discoverMainModel!
+                                      .suggestedUsers![index].id!,
+                                  Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .id!,
+                                  PageTypeEnums.User.name,
+                                  from: "discover main",
+                                  pageType: PageTypeEnums.User.name);
+                            },
                             onTap: () {
                               discoverSearchController.goToUserDetailsScreen(
                                   discoverSearchController.discoverMainModel!

@@ -1,9 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -23,6 +26,7 @@ class PoliticianStats extends StatelessWidget {
   final String followers, endorsements, likes, volunteers;
   final AnnounceCandidacyModel? announceCandidacyModel;
   final bool? isPrivateView, isPosition, isPolitician, isOfficial;
+  final int? isFollowed, isLiked;
   final Function() followOnTap,
       endorseOnTap,
       likeOnTap,
@@ -63,10 +67,13 @@ class PoliticianStats extends StatelessWidget {
     this.isOfficial,
     this.removeCandidacyOnTap,
     this.announceCandidacyModel,
+    this.isFollowed = 0,
+    this.isLiked = 0,
   });
 
   @override
   Widget build(BuildContext context) {
+    log(isLiked.toString());
     return Column(
       children: [
         Padding(
@@ -206,8 +213,20 @@ class PoliticianStats extends StatelessWidget {
                               Get.toNamed(routePoliticianProfileStats,
                                   arguments: isPrivateView!);
                             },
+                        child: commonStateCount(AppTexts.likes, likes)),
+                  ),
+
+                  ///endorsed count and on tap
+                  Expanded(
+                    child: GestureDetector(
+                        onTap: volunteerOnTap ??
+                            () {
+                              Get.find<HomeController>().updateStatInfoTab(2);
+                              Get.toNamed(routePoliticianProfileStats,
+                                  arguments: isPrivateView!);
+                            },
                         child:
-                            commonStateCount(AppTexts.endorsed, endorsements)),
+                            commonStateCount(AppTexts.volunteers, volunteers)),
                   ),
                 ],
               ),
@@ -314,7 +333,9 @@ class PoliticianStats extends StatelessWidget {
                   children: [
                     Expanded(
                       child: MainButton(
-                          title: AppTexts.follow,
+                          title: isFollowed! == 1
+                              ? AppTexts.unfollow
+                              : AppTexts.follow,
                           isActive: true,
                           titleStyle: AppTextStyle.bodySmallBold
                               .copyWith(color: AppColors.background),
@@ -335,7 +356,11 @@ class PoliticianStats extends StatelessWidget {
                     WidgetSpacer(
                       width: 8.w,
                     ),
-                    CommonIconButton(svg: AppAssets.linkSvg, onTap: likeOnTap),
+                    CommonIconButton(
+                        svg: isLiked == 1
+                            ? AppAssets.likedSvg
+                            : AppAssets.linkSvg,
+                        onTap: likeOnTap),
                   ],
                 ),
               ],
@@ -386,6 +411,10 @@ class PoliticianStats extends StatelessWidget {
               child: MainButton(
                   onTap: removeCandidacyOnTap ??
                       () {
+                        Get.find<AppConfigController>().positionStates = [];
+                        Get.find<PoliticianController>()
+                            .localAnnounceCandidacy
+                            .value = AnnounceCandidacyModel();
                         Get.find<AppConfigController>()
                             .getCandidacyRelatedData();
                         Get.find<AppConfigController>().positions = [];

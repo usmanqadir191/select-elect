@@ -29,7 +29,9 @@ class AnnounceCandidacyModel {
     countyId = json['county_id'];
     positionId = json['position_id'];
     positionName = json['position_name'];
-    position = GlobalPartyLevelModel.fromJson(json['position']);
+    if (json['position'] != null) {
+      position = GlobalPartyLevelModel.fromJson(json['position']);
+    }
     partyAffiliationId = json['party_affiliation_id'];
   }
 
@@ -58,6 +60,7 @@ class AnnounceCandidacyModel {
     map['county_id'] = countyId;
     map['position_name'] = positionName;
     map['position_id'] = positionId;
+    map['position'] = position?.toJson();
     map['party_affiliation_id'] = partyAffiliationId;
     return map;
   }

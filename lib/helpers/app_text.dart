@@ -77,6 +77,7 @@ class AppTexts {
   static const String likes = "Likes";
   static const String volunteers = "Volunteers";
   static const String follow = "Follow";
+  static const String unfollow = "Unfollow";
   static const String endorse = "Endorse";
   static const String becomeAVolunteer = "Become a Volunteer";
   static const String about = "About";

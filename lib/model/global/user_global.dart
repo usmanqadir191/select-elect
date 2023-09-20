@@ -17,6 +17,12 @@ class UserGlobal {
     this.partyAffiliationId,
     this.profileImage,
     this.coverImage,
+    this.followersCount,
+    this.followingsCount,
+    this.endorsedCount,
+    this.volunteeredCount,
+    this.isFollowed,
+    this.isLiked,
     this.createdAt,
     this.updatedAt,
   });
@@ -34,6 +40,13 @@ class UserGlobal {
     address = json['address'];
     about = json['about'];
     profileImage = json['profile_image'];
+    coverImage = json['banner_image'];
+    followersCount = json['followers_count'];
+    followingsCount = json['followings_count'];
+    volunteeredCount = json['volunteered_count'];
+    endorsedCount = json['endorsed_count'];
+    isFollowed = json['is_followed'];
+    isLiked = json['is_liked'];
     coverImage = json['banner_image'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -64,8 +77,20 @@ class UserGlobal {
   @HiveField(12)
   int? partyAffiliationId;
   @HiveField(13)
-  String? createdAt;
+  int? followersCount;
   @HiveField(14)
+  int? followingsCount;
+  @HiveField(15)
+  int? volunteeredCount;
+  @HiveField(16)
+  int? endorsedCount;
+  @HiveField(17)
+  int? isFollowed;
+  @HiveField(18)
+  int? isLiked;
+  @HiveField(19)
+  String? createdAt;
+  @HiveField(20)
   String? updatedAt;
 
   Map<String, dynamic> toJson() {
@@ -80,6 +105,12 @@ class UserGlobal {
     map['address'] = address;
     map['about'] = about;
     map['party_affiliation_id'] = partyAffiliationId;
+    map['followers_count'] = followersCount;
+    map['followings_count'] = followingsCount;
+    map['endorsed_count'] = endorsedCount;
+    map['volunteered_count'] = volunteeredCount;
+    map['is_followed'] = isFollowed;
+    map['is_liked'] = isLiked;
     map['gender'] = gender;
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;

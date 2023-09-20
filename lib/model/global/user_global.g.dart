@@ -29,15 +29,21 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
       partyAffiliationId: fields[12] as int?,
       profileImage: fields[6] as String?,
       coverImage: fields[7] as String?,
-      createdAt: fields[13] as String?,
-      updatedAt: fields[14] as String?,
+      followersCount: fields[13] as int?,
+      followingsCount: fields[14] as int?,
+      endorsedCount: fields[16] as int?,
+      volunteeredCount: fields[15] as int?,
+      isFollowed: fields[17] as int?,
+      isLiked: fields[18] as int?,
+      createdAt: fields[19] as String?,
+      updatedAt: fields[20] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, UserGlobal obj) {
     writer
-      ..writeByte(14)
+      ..writeByte(20)
       ..writeByte(1)
       ..write(obj.id)
       ..writeByte(2)
@@ -63,8 +69,20 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
       ..writeByte(12)
       ..write(obj.partyAffiliationId)
       ..writeByte(13)
-      ..write(obj.createdAt)
+      ..write(obj.followersCount)
       ..writeByte(14)
+      ..write(obj.followingsCount)
+      ..writeByte(15)
+      ..write(obj.volunteeredCount)
+      ..writeByte(16)
+      ..write(obj.endorsedCount)
+      ..writeByte(17)
+      ..write(obj.isFollowed)
+      ..writeByte(18)
+      ..write(obj.isLiked)
+      ..writeByte(19)
+      ..write(obj.createdAt)
+      ..writeByte(20)
       ..write(obj.updatedAt);
   }
 

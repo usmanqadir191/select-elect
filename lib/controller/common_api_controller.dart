@@ -87,6 +87,36 @@ class CommonApiController extends GetxController implements GetxService {
         Util.showToast(generalResponseModel!.status!.message!);
         Util.dismiss();
         update();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///api request to like a page, user or anything else
+  ///
+  Future<GeneralResponseModel?> likeRequest(
+      String followableType, int followableId, int followerableId) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .likeRepoFunction(followableType, followableId, followerableId);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        update();
+        return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();
@@ -110,11 +140,40 @@ class CommonApiController extends GetxController implements GetxService {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .unfollowRepo(followableType, followerableId, followerableId);
+          .unfollowRepo(followableType, followableId, followerableId);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         Util.dismiss();
         update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///api request to unlike a page, user or anything else
+  ///
+  Future<GeneralResponseModel?> unlikeRequest(
+      String followableType, int followableId, int followerableId) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .unlikeRepoFunction(followableType, followableId, followerableId);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        update();
+        return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();

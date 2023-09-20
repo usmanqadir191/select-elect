@@ -16,8 +16,9 @@ class CommonUserCard extends StatelessWidget {
   final String name;
   final String imageUrl;
   final String followers;
+  final int? isFollowed;
   final EdgeInsetsGeometry? margin;
-  final Function()? onTap;
+  final Function()? onTap, followOnTap;
 
   const CommonUserCard({
     super.key,
@@ -28,6 +29,8 @@ class CommonUserCard extends StatelessWidget {
     this.partyName,
     this.margin,
     this.onTap,
+    this.followOnTap,
+    this.isFollowed = 0,
   });
 
   @override
@@ -119,14 +122,12 @@ class CommonUserCard extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12.w),
               child: MainButton(
-                title: AppTexts.follow,
+                title: isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
                 isActive: true,
                 padding: EdgeInsets.symmetric(horizontal: 80.w, vertical: 6.h),
                 titleStyle: AppTextStyle.bodyNormalBold
                     .copyWith(fontSize: 16.sp, color: AppColors.background),
-                onTap: () {
-                  //  Get.toNamed(routeHomeBallotResult);
-                },
+                onTap: followOnTap,
               ),
             ),
             WidgetSpacer(

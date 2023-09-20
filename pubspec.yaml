@@ -58,6 +58,9 @@ dependencies:
   http_parser: ^4.0.2
   autocomplete_textfield: ^2.0.1
 
+  #device info package
+  device_info_plus: ^9.0.3
+
 
   #social auth packages
   google_sign_in: ^6.1.4

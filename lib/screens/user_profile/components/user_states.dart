@@ -19,6 +19,7 @@ class UserStates extends StatelessWidget {
       endorsedOnTap,
       volunteeredOnTap,
       editProfileOnTap;
+  final Function()? followOnTap;
   final bool? isPublicView;
 
   const UserStates({
@@ -34,6 +35,7 @@ class UserStates extends StatelessWidget {
     required this.volunteeredOnTap,
     this.isPublicView = false,
     required this.editProfileOnTap,
+    this.followOnTap,
   });
 
   @override

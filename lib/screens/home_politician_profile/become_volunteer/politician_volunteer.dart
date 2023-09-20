@@ -252,10 +252,17 @@ class PoliticianVolunteer extends StatelessWidget {
                             contentPadding: EdgeInsets.symmetric(
                                 horizontal: 12.w, vertical: 12.h),
                             onSaved: (value) {
-                              ///TODO of email on saved
+                              statesController.localVolunteerModel?.message =
+                                  value;
+                              statesController.update();
                             },
                             validator: (value) {
                               return null;
+                            },
+                            onChanged: (value) {
+                              statesController.localVolunteerModel?.message =
+                                  value;
+                              statesController.update();
                             },
                             maxLines: 4,
                             minLines: 4,

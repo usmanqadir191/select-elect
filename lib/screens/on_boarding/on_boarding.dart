@@ -259,6 +259,7 @@ class OnBoarding extends StatelessWidget {
                           InkWell(
                             onTap: () {
                               FCMNotifications().getFCMDeviceToken();
+                              Get.find<UserController>().addDeviceInfoRequest();
                               authController.isSocialSignup.value = false;
                               authController.update();
                               Get.toNamed(routeLogin);

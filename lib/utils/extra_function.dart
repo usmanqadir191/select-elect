@@ -1,6 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 import 'dart:developer';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/foundation.dart';
@@ -233,6 +234,26 @@ Widget? getBadge(String year, bool wasElected) {
 
 Future shareIndent(String? subject, String text) async {
   await Share.share(text, subject: subject);
+}
+
+///function to get Android device info
+Future<AndroidDeviceInfo>? getAndroidDeviceInfo() async {
+  DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+  AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+  if (kDebugMode) {
+    print('Running on ${androidInfo.model}');
+  }
+  return androidInfo;
+}
+
+///function to get IOS device info
+Future<IosDeviceInfo>? getIOSDeviceInfo() async {
+  DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+  IosDeviceInfo iosDeviceInfo = await deviceInfo.iosInfo;
+  if (kDebugMode) {
+    print('Running on ${iosDeviceInfo.model}');
+  }
+  return iosDeviceInfo;
 }
 
 String formatTheDuration(Duration duration) {

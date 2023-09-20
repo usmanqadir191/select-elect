@@ -34,6 +34,7 @@ class AppAssets {
   static const checkedRadio1 = "${assetsIcon}check_radio_icon.svg";
   static const menu = "${assetsIcon}menu.svg";
   static const linkSvg = "${assetsIcon}like.svg";
+  static const likedSvg = "${assetsIcon}liked.svg";
   static const angleRight = "${assetsIcon}angle_right.svg";
   static const globe = "${assetsIcon}globe.svg";
   static const envelope = "${assetsIcon}envelope.svg";
