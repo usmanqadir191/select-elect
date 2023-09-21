@@ -145,6 +145,7 @@ class CommonApiController extends GetxController implements GetxService {
         Util.showToast(generalResponseModel!.status!.message!);
         Util.dismiss();
         update();
+        return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();
@@ -172,6 +173,39 @@ class CommonApiController extends GetxController implements GetxService {
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         Util.dismiss();
+        update();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///api request to endorse a page, user or anything else
+  ///
+  Future<GeneralResponseModel?> endorseRequest(String endorsedableType,
+      int endorsedableId, int endorsementableId, String comment,
+      {String? endorsementableType = "User"}) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .endorseRepoFunction(
+              endorsedableType, endorsedableId, endorsementableId, comment,
+              endorsementableType: endorsementableType);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        Get.back();
         update();
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&

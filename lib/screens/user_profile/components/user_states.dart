@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -19,8 +18,9 @@ class UserStates extends StatelessWidget {
       endorsedOnTap,
       volunteeredOnTap,
       editProfileOnTap;
-  final Function()? followOnTap;
+  final Function()? followOnTap, followersOnTap;
   final bool? isPublicView;
+  final int? isFollowed;
 
   const UserStates({
     super.key,
@@ -36,6 +36,8 @@ class UserStates extends StatelessWidget {
     this.isPublicView = false,
     required this.editProfileOnTap,
     this.followOnTap,
+    this.isFollowed = 0,
+    this.followersOnTap,
   });
 
   @override
@@ -126,10 +128,7 @@ class UserStates extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   GestureDetector(
-                    onTap: () {
-                      profileViewCon.updateTimelineInfoTab(0);
-                      Get.toNamed(routeMyInfo);
-                    },
+                    onTap: followersOnTap,
                     child: Column(
                       children: [
                         Text(
@@ -147,10 +146,7 @@ class UserStates extends StatelessWidget {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () {
-                      profileViewCon.updateTimelineInfoTab(0);
-                      Get.toNamed(routeMyInfo);
-                    },
+                    onTap: followingOnTap,
                     child: Column(
                       children: [
                         Text(
@@ -168,10 +164,7 @@ class UserStates extends StatelessWidget {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () {
-                      profileViewCon.updateTimelineInfoTab(1);
-                      Get.toNamed(routeMyInfo);
-                    },
+                    onTap: endorsedOnTap,
                     child: Column(
                       children: [
                         Text(
@@ -189,10 +182,7 @@ class UserStates extends StatelessWidget {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () {
-                      profileViewCon.updateTimelineInfoTab(2);
-                      Get.toNamed(routeMyInfo);
-                    },
+                    onTap: volunteeredOnTap,
                     child: Column(
                       children: [
                         Text(
@@ -222,10 +212,10 @@ class UserStates extends StatelessWidget {
                       padding: EdgeInsets.symmetric(
                           horizontal: 16.w, vertical: 16.h),
                       child: MainButton(
-                        onTap: () {
-                          ///TODO of follow button
-                        },
-                        title: AppTexts.follow,
+                        onTap: followOnTap,
+                        title: isFollowed == 1
+                            ? AppTexts.unfollow
+                            : AppTexts.follow,
                         textColor: AppColors.white,
                         isOutlined: false,
                         isActive: true,

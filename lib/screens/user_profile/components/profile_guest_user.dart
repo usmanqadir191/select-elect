@@ -73,9 +73,8 @@ class ProfileGuestUser extends StatelessWidget {
                                     .copyWith(
                                         fontSize: 16.sp,
                                         color: AppColors.background),
-                                onTap: () {
-                                  Get.toNamed(routesUserProfile);
-                                },
+                                onTap:
+                                    userController.goToUserProfileDetailsScreen,
                               ),
                             ),
                             WidgetSpacer(

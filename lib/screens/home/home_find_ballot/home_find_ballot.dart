@@ -51,7 +51,8 @@ class HomeFindBallot extends StatelessWidget {
                         height: 24.h,
                       ),
                       CommonTextFieldNewWithLabel(
-                        initialText: "Arizona,USA",
+                        initialText: homeController.findYourBallotAddress.value,
+                        hintText: "Arizona,USA",
                         outerLabelText: AppTexts.location,
                         onSaved: (value) {
                           homeController.findYourBallotAddress.value =
@@ -73,7 +74,7 @@ class HomeFindBallot extends StatelessWidget {
                       GetBuilder<AppConfigController>(
                           builder: (appConfigController) {
                         return CommonDropdownFormField(
-                          label: AppTexts.yearOfElection,
+                          label: AppTexts.electionYear,
                           items: (appConfigController.positionsYears ?? [])
                               .map((String item) => DropdownMenuItem<String>(
                                     value: item,

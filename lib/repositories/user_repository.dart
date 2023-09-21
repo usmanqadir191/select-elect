@@ -90,4 +90,19 @@ class UserRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///function to get user's profile details
+  Future<GeneralResponseModel?>? getProfileDetailRepo(int id) async {
+    try {
+      dynamic resultData = await super.get(
+          "getUserProfileDetails",
+          Uri.parse("${super.getApiUrls()[userDetails]!}$id"),
+          super.getAuthHeader());
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in get profile details of user/voter => ${e.toString()}");
+      return null;
+    }
+  }
 }

@@ -13,6 +13,8 @@ class CommonDiscoverCard extends StatelessWidget {
   final bool isPolitician;
   final String? partyName, about;
   final Function()? onTap;
+  final int? isFollowed;
+  final Function()? followOnTap;
 
   const CommonDiscoverCard({
     super.key,
@@ -24,6 +26,8 @@ class CommonDiscoverCard extends StatelessWidget {
     required this.errorImage,
     this.partyName,
     this.onTap,
+    this.followOnTap,
+    this.isFollowed = 0,
   });
 
   @override
@@ -90,15 +94,13 @@ class CommonDiscoverCard extends StatelessWidget {
                   ],
                 ),
                 MainButton(
-                  title: AppTexts.follow,
+                  title: isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
                   isActive: true,
                   padding:
                       EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                   titleStyle: AppTextStyle.bodySmallBold
                       .copyWith(color: AppColors.background),
-                  onTap: () {
-                    //  Get.toNamed(routeHomeBallotResult);
-                  },
+                  onTap: followOnTap,
                 ),
               ],
             ),

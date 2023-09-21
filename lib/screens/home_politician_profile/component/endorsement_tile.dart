@@ -3,11 +3,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class EndorsementTile extends StatelessWidget {
-  const EndorsementTile({super.key});
+  final String? title;
+  final String? imagePath;
+  final String? date;
+  final String? comment;
+
+  const EndorsementTile(
+      {super.key, this.title, this.imagePath, this.date, this.comment});
 
   @override
   Widget build(BuildContext context) {
@@ -15,11 +22,12 @@ class EndorsementTile extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ClipOval(
-          child: Image.asset(
-            AppAssets.candidate,
+          child: CommonCacheNetworkLetter(
+            imgUrl: addBaseUrlToImagePath(imagePath),
             width: 40.h,
             height: 40.h,
-            fit: BoxFit.cover,
+            errorImg: splitFullNameToFirstAndLastName(title ?? ""),
+            isPending: false,
           ),
         ),
         WidgetSpacer(
@@ -37,7 +45,7 @@ class EndorsementTile extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      "Cory Skinner",
+                      title ?? "",
                       style: AppTextStyle.bodySmallBold.copyWith(
                         fontSize: 14.sp,
                       ),
@@ -64,7 +72,7 @@ class EndorsementTile extends StatelessWidget {
                 SizedBox(
                   width: 294.w,
                   child: Text(
-                    "Joseph R. Biden is a good politician and he really helped us in many ways",
+                    comment ?? "",
                     style: AppTextStyle.bodyNormalRegular.copyWith(
                       fontSize: 16.sp,
                     ),

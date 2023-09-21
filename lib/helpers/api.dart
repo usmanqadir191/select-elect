@@ -34,6 +34,7 @@ class ApiHelper {
   String deleteUserImages = "auth/delete-user-images";
   String updateUserProfile = "auth/update_profile";
   String addUserDevice = "user/device";
+  String userDetails = "user/";
 
   ///politician related end points
   ///
@@ -101,6 +102,8 @@ class ApiHelper {
   String unFollow = "unfollow";
   String like = "like";
   String unlike = "unlike";
+  String statesData = "stats_data/";
+  String endorse = "endorse";
 
   ///positions
   ///
@@ -139,6 +142,7 @@ class ApiHelper {
       deleteUserImages: Uri.parse("$testingUrl/$deleteUserImages"),
       updateUserProfile: Uri.parse("$testingUrl/$updateUserProfile"),
       addUserDevice: Uri.parse("$testingUrl/$addUserDevice"),
+      userDetails: Uri.parse("$testingUrl/$userDetails"),
 
       ///politician URIs
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
@@ -194,6 +198,8 @@ class ApiHelper {
       unFollow: Uri.parse("$testingUrl/$unFollow"),
       like: Uri.parse("$testingUrl/$like"),
       unlike: Uri.parse("$testingUrl/$unlike"),
+      statesData: Uri.parse("$testingUrl/$statesData"),
+      endorse: Uri.parse("$testingUrl/$endorse"),
 
       ///positions or candidate related Uris
       ///
@@ -248,6 +254,34 @@ class ApiHelper {
       "charset": "UTF-8",
       "Authorization": "Bearer $token",
     };
+  }
+
+  Map<String, String> followersListingDefaultParams = {
+    "page": "1",
+    "perPage": "10",
+    "action": "Followers",
+    "type": "Page",
+  };
+
+  /// get custom states listing params
+  ///
+  getCustomStatesListingParams(
+      {int? page, int? perPage, String? action, String? type, int? id}) {
+    Map<String, String> params = followersListingDefaultParams;
+    if (page != null) {
+      params.update("page", (value) => page.toString());
+    }
+    if (perPage != null) {
+      params.update("perPage", (value) => perPage.toString());
+    }
+    if (action != null) {
+      params.update("action", (value) => action);
+    }
+    if (type != null) {
+      params.update("type", (value) => type);
+    }
+    params.addAll({"id": "$id"});
+    return params;
   }
 
   ///function to get header with token
@@ -377,6 +411,13 @@ class ApiHelper {
         if (responseGood) {
           log(response.body);
           return jsonDecode(response.body);
+        } else if (jsonDecode(response.body)['message'] != null) {
+          return {
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
+          };
         } else {
           return null;
         }
@@ -408,6 +449,13 @@ class ApiHelper {
         bool responseGood = await responseIsGoodCheck(apiName, response);
         if (responseGood) {
           return jsonDecode(response.body);
+        } else if (jsonDecode(response.body)['message'] != null) {
+          return {
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
+          };
         } else {
           return null;
         }
@@ -447,6 +495,13 @@ class ApiHelper {
         bool responseGood = await responseIsGoodCheck(apiName, responseData);
         if (responseGood) {
           return jsonDecode(responseData.body);
+        } else if (jsonDecode(responseData.body)['message'] != null) {
+          return {
+            "status": {
+              "success": false,
+              "message": jsonDecode(responseData.body)['message']
+            }
+          };
         } else {
           return null;
         }
@@ -485,6 +540,13 @@ class ApiHelper {
         bool responseGood = await responseIsGoodCheck(apiName, response);
         if (responseGood) {
           return jsonDecode(response.body);
+        } else if (jsonDecode(response.body)['message'] != null) {
+          return {
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
+          };
         } else {
           return null;
         }

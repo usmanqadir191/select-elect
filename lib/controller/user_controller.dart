@@ -10,6 +10,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/fcm_notifications.dart';
@@ -487,6 +488,45 @@ class UserController extends GetxController
       return null;
     } catch (e) {
       log("Exception in update user's profile $e");
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  goToUserProfileDetailsScreen() {
+    Get.put(ProfileViewController());
+    getUserDetailsRequest(userModel.value.id!);
+    Get.toNamed(routesUserProfile)?.then((value) {
+      Get.delete<ProfileViewController>();
+      Get.delete<MediaPreviewController>();
+    });
+  }
+
+  ///API function to get user/voter profile details
+  ///
+  Future<GeneralResponseModel?> getUserDetailsRequest(int id) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await UserRepository().getProfileDetailRepo(id);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),
+            isUpdate: true);
+        Get.find<ProfileViewController>().userGlobal.value =
+            UserGlobal.fromJson(generalResponseModel.data);
+        Util.dismiss();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log("Exception in get user profile details $e");
       Util.dismiss();
       return null;
     }

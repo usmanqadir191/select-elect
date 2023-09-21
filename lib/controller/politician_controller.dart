@@ -9,6 +9,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
@@ -540,8 +541,8 @@ class PoliticianController extends GetxController
       if (int.parse(currentPositionStatus.value.endYear!) <
           int.parse(politicalExperience.endYear!)) {
         currentPositionStatus.value = politicalExperience;
-        return currentPositionStatus;
         update();
+        return currentPositionStatus;
       }
     }
     update();
@@ -712,11 +713,11 @@ class PoliticianController extends GetxController
   followButtonOnTap() async {
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().followRequest(
-            PageTypeEnums.Politician.name,
-            politicianDetail!.id!,
+            PageTypeEnums.Page.name,
+            politicianDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      politicianDetail?.page?.isFollowed = 1;
+      politicianDetail?.page?.isFollowed = true;
       int? followers =
           int.parse(politicianDetail?.page?.followersCount.toString() ?? "0");
       followers += 1;
@@ -730,11 +731,11 @@ class PoliticianController extends GetxController
   unfollowButtonOnTap() async {
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().followRequest(
-            PageTypeEnums.Politician.name,
-            politicianDetail!.id!,
+            PageTypeEnums.Page.name,
+            politicianDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      politicianDetail?.page?.isFollowed = 0;
+      politicianDetail?.page?.isFollowed = true;
       int? followers =
           int.parse(politicianDetail?.page?.followersCount.toString() ?? "0");
       followers -= 1;
@@ -749,11 +750,11 @@ class PoliticianController extends GetxController
   likeButtonOnTap() async {
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().likeRequest(
-            PageTypeEnums.Politician.name,
-            politicianDetail!.id!,
+            PageTypeEnums.Page.name,
+            politicianDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      politicianDetail?.page?.isLiked = 1;
+      politicianDetail?.page?.isLiked = true;
       int? likes =
           int.parse(politicianDetail?.page?.likesCount.toString() ?? "0");
       likes += 1;
@@ -768,11 +769,11 @@ class PoliticianController extends GetxController
   unlikeButtonOnTap() async {
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().unlikeRequest(
-            PageTypeEnums.Politician.name,
-            politicianDetail!.id!,
+            PageTypeEnums.Page.name,
+            politicianDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      politicianDetail?.page?.isLiked = 0;
+      politicianDetail?.page?.isLiked = false;
       politicianDetail?.page?.likesCount ??= 0;
       int? likes =
           int.parse(politicianDetail?.page?.likesCount.toString() ?? "0");
@@ -780,6 +781,93 @@ class PoliticianController extends GetxController
       politicianDetail?.page?.likesCount = likes.toString();
       update();
     }
+  }
+
+  ///likes listing on tap
+  ///
+  likesOnTap() {
+    Get.find<HomeController>().tabController.animateTo(3);
+    Get.put(StatesController());
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Followers.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Followings.name);
+    Get.toNamed(
+      routePoliticianProfileStats,
+      arguments: [
+        isPrivateView.value,
+        politicianDetail?.page?.displayName ?? ""
+      ],
+    )?.then((value) => Get.delete<StatesController>());
+  }
+
+  ///likes listing on tap
+  ///
+  endorsedOnTap() {
+    Get.find<HomeController>().tabController.animateTo(1);
+    Get.put(StatesController());
+    if (isPrivateView.isTrue) {
+      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+          action: StatesEnums.Endorsements.name);
+      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+          action: StatesEnums.Likers.name);
+      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+          action: StatesEnums.Followers.name);
+      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+          action: StatesEnums.Followings.name);
+    } else {
+      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+          action: StatesEnums.Endorsements.name);
+    }
+    Get.toNamed(
+      routePoliticianProfileStats,
+      arguments: [
+        isPrivateView.value,
+        politicianDetail?.page?.displayName ?? ""
+      ],
+    )?.then((value) => Get.delete<StatesController>());
+  }
+
+  ///followers Listing On tap
+  ///
+  followersOnTap() {
+    Get.put(StatesController());
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Followers.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Followings.name);
+    Get.toNamed(
+      routePoliticianProfileStats,
+      arguments: [
+        isPrivateView.value,
+        politicianDetail?.page?.displayName ?? ""
+      ],
+    )?.then((value) => Get.delete<StatesController>());
+  }
+
+  ///followers Listing On tap
+  ///
+  endorsementsOnTap() {
+    Get.put(StatesController());
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Endorsed.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Followings.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Followers.name);
+    Get.toNamed(
+      routePoliticianProfileStats,
+      arguments: [
+        isPrivateView.value,
+        politicianDetail?.page?.displayName ?? ""
+      ],
+    )?.then((value) => Get.delete<StatesController>());
   }
 
 /*
@@ -798,7 +886,7 @@ class PoliticianController extends GetxController
     localPoliticalExperience.value = politicalExperienceModel;
     localPoliticalExperience.value.state = Get.find<AppConfigController>()
         .getStateObjectFromId(politicalExperienceModel.stateId);
-    print(localPoliticalExperience.value.toJson());
+
     if (localPoliticalExperience.value.partyAffiliationId != null) {
       localPoliticalExperience.value.partyAffiliation =
           Get.find<AppConfigController>().getAffiliationObjectFromId(
@@ -1350,7 +1438,7 @@ class PoliticianController extends GetxController
   goToEndorsementRoute() {
     Get.put(StatesController());
     Get.find<StatesController>().localEndorsementSetter(
-        politicianDetail!.id!,
+        politicianDetail!.page!.id!,
         politicianDetail?.page?.partyAffiliationId != null &&
                 politicianDetail?.page?.partyAffiliationId != 0
             ? Get.find<AppConfigController>()

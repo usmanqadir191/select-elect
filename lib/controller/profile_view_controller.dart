@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
 class ProfileViewController extends GetxController
@@ -64,6 +70,94 @@ class ProfileViewController extends GetxController
   ///
   setUserModel() {
     userGlobal.value = Get.find<UserController>().userModel.value;
+    update();
+  }
+
+  ///user states on taps¬
+  ///
+  ///likes listing on tap
+  ///
+  followingsOnTap() {
+    timelineInfoTabController.animateTo(1);
+    Get.put(StatesController());
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
+    Get.toNamed(
+      routeMyInfo,
+    );
+  }
+
+  ///likes listing on tap
+  ///
+  endorsedOnTap() {
+    timelineInfoTabController.animateTo(1);
+    Get.put(StatesController());
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
+
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
+    Get.toNamed(
+      routeMyInfo,
+    );
+  }
+
+  ///followers Listing On tap
+  ///
+  followersOnTap() {
+    timelineInfoTabController.animateTo(0);
+    Get.put(StatesController());
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
+    Get.toNamed(
+      routeMyInfo,
+    );
+  }
+
+  followUnFollowOnTap(
+      int? isFollowed, int followableId, int followerableId) async {
+    GeneralResponseModel? generalResponseModel;
+    if (isFollowed == 1) {
+      generalResponseModel = await Get.find<CommonApiController>()
+          .unfollowRequest(
+              PageTypeEnums.User.name, followableId, followerableId);
+    } else if (isFollowed == 0) {
+      generalResponseModel = await Get.find<CommonApiController>()
+          .followRequest(PageTypeEnums.User.name, followableId, followerableId);
+    }
+    if (generalResponseModel?.status?.success == true) {
+      if (isFollowed == 1) {
+        userGlobal.value.isFollowed = false;
+        userGlobal.value.followersCount ??= 0;
+        userGlobal.value.followersCount = userGlobal.value.followersCount! - 1;
+      } else if (isFollowed == 0) {
+        userGlobal.value.isFollowed = true;
+        userGlobal.value.followersCount ??= 0;
+        userGlobal.value.followersCount = userGlobal.value.followersCount! + 1;
+      }
+      Get.find<DiscoverSearchController>()
+          .followUnFollowEffectForUsers(followableId);
+      Get.find<DiscoverSearchController>().update();
+    }
+    Get.find<DiscoverSearchController>().getDiscoverMainData();
+    Get.find<DiscoverSearchController>().getDiscoverMainData(
+        searchText: Get.find<DiscoverSearchController>().searchController.text);
     update();
   }
 }

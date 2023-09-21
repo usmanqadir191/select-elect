@@ -21,8 +21,8 @@ class UserGlobal {
     this.followingsCount,
     this.endorsedCount,
     this.volunteeredCount,
-    this.isFollowed,
-    this.isLiked,
+    this.isFollowed = false,
+    this.isLiked = false,
     this.createdAt,
     this.updatedAt,
   });
@@ -85,9 +85,9 @@ class UserGlobal {
   @HiveField(16)
   int? endorsedCount;
   @HiveField(17)
-  int? isFollowed;
+  bool? isFollowed;
   @HiveField(18)
-  int? isLiked;
+  bool? isLiked;
   @HiveField(19)
   String? createdAt;
   @HiveField(20)

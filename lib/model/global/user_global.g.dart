@@ -33,8 +33,8 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
       followingsCount: fields[14] as int?,
       endorsedCount: fields[16] as int?,
       volunteeredCount: fields[15] as int?,
-      isFollowed: fields[17] as int?,
-      isLiked: fields[18] as int?,
+      isFollowed: fields[17] as bool?,
+      isLiked: fields[18] as bool?,
       createdAt: fields[19] as String?,
       updatedAt: fields[20] as String?,
     );

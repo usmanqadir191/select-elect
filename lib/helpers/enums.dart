@@ -58,7 +58,14 @@ enum VendorContactInfoEnums {
 
 enum VendorDetailEnums { name, address, about, unionShop }
 
-enum PageTypeEnums { Political_Party, Politician, Organization, Vendor, User }
+enum PageTypeEnums {
+  Political_Party,
+  Politician,
+  Organization,
+  Vendor,
+  User,
+  Page
+}
 
 ///verification documents enums
 ///
@@ -66,4 +73,13 @@ enum VerificationDocumentsEnums {
   state_id,
   passport_id,
   driving_license_id,
+}
+
+enum StatesEnums {
+  Followers,
+  Followings,
+  Likers,
+  Likings,
+  Endorsements,
+  Endorsed
 }

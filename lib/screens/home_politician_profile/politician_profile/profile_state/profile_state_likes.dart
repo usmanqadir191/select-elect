@@ -1,47 +1,75 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 
 class ProfileStateLikes extends StatelessWidget {
   const ProfileStateLikes({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: ListView(
-        children: [
-          WidgetSpacer(
-            height: 8.h,
-          ),
-          Text(
-            "100 ${AppTexts.likes}",
-            style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
-          ),
-          WidgetSpacer(
-            height: 18.h,
-          ),
-          ListView.builder(
-            itemCount: 7,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (context, index) {
-              return Container(
-                margin: EdgeInsets.only(bottom: 22.h),
-                child: UsersListItemWidget(
-                  title: "Cory Skinner",
-                  isFollowed: index % 2 == 0 ? false : true,
-                  onPressed: () {},
-                  onFollowTap: () {},
+    return GetBuilder<StatesController>(builder: (statesController) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Column(
+          children: [
+            WidgetSpacer(
+              height: 8.h,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  "${statesController.likers?.length ?? 0} ${AppTexts.likes}",
+                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                 ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
+              ],
+            ),
+            WidgetSpacer(
+              height: 18.h,
+            ),
+            if (statesController.likers == null)
+              const Expanded(
+                child: ListViewShimmer(
+                  totalItems: 10,
+                ),
+              )
+            else if (statesController.likers == [])
+              const Center(
+                child: NoPoliticianExist(
+                  title: "No data found",
+                  subTitle:
+                      "You don't have any likes yet, please complete your profile to increase your reach",
+                ),
+              )
+            else if (statesController.likers?.isNotEmpty ?? false)
+              Expanded(
+                child: ListView.builder(
+                  itemCount: statesController.likers?.length ?? 0,
+                  physics: const BouncingScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return Container(
+                      margin: EdgeInsets.only(bottom: 22.h),
+                      child: UsersListItemWidget(
+                        title:
+                            "${statesController.likers?[index].followerable?.firstName ?? ""} ${statesController.likers?[index].followerable?.lastName ?? ""}",
+                        isFollowed: index % 2 == 0 ? false : true,
+                        onPressed: () {},
+                        onFollowTap: () {},
+                      ),
+                    );
+                  },
+                ),
+              ),
+          ],
+        ),
+      );
+    });
   }
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -14,38 +16,48 @@ class ProfileStateEndorsement extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        if (isPrivateView!)
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.only(top: 8.h),
-                child: Text(
-                  "100 ${title ?? AppTexts.endorsements}",
-                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+    return GetBuilder<StatesController>(builder: (statesController) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          if (isPrivateView!)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(top: 8.h),
+                  child: Text(
+                    "${statesController.endorsements?.length ?? 0} ${title ?? AppTexts.endorsements}",
+                    style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
+          WidgetSpacer(
+            height: 16.h,
           ),
-        WidgetSpacer(
-          height: 16.h,
-        ),
-        Expanded(
-          child: ListView.builder(
-            itemCount: 7,
-            shrinkWrap: false,
-            itemBuilder: (context, index) {
-              return Container(
-                  width: double.infinity,
-                  margin: EdgeInsets.only(bottom: 16.h),
-                  child: const EndorsementTile());
-            },
+          Expanded(
+            child: ListView.builder(
+              itemCount: statesController.endorsements?.length ?? 0,
+              shrinkWrap: false,
+              itemBuilder: (context, index) {
+                return Container(
+                    width: double.infinity,
+                    margin: EdgeInsets.only(bottom: 16.h),
+                    child: EndorsementTile(
+                      date: statesController.endorsements?[index].createdAt,
+                      imagePath: statesController
+                          .endorsements?[index].endorsementable?.profileImage,
+                      title:
+                          "${statesController.endorsements?[index].endorsementable?.firstName ?? ""} ${statesController.endorsements?[index].endorsementable?.lastName ?? ""}",
+                      comment: statesController
+                          .endorsements?[index].endorsementComment,
+                    ));
+              },
+            ),
           ),
-        ),
-      ],
-    );
+        ],
+      );
+    });
   }
 }

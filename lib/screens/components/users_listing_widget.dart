@@ -4,8 +4,9 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class UsersListItemWidget extends StatelessWidget {
   final String? imagePath;
@@ -36,8 +37,14 @@ class UsersListItemWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            UserAvatar(
-              radius: 25.r,
+            ClipOval(
+              child: CommonCacheNetworkLetter(
+                imgUrl: addBaseUrlToImagePath(imagePath),
+                width: 43.h,
+                height: 43.h,
+                errorImg: splitFullNameToFirstAndLastName(title ?? ""),
+                isPending: false,
+              ),
             ),
             WidgetSpacer(
               width: 16.w,
@@ -47,15 +54,17 @@ class UsersListItemWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Cory Skinner",
-                  style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
+                  title ?? "",
+                  style:
+                      AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
                 ),
                 if (subTitle != null)
                   Padding(
                     padding: EdgeInsets.only(top: 5.h),
                     child: Text(
                       "Speaker",
-                      style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 12.sp),
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 12.sp),
                     ),
                   ),
               ],

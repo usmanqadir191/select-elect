@@ -2,16 +2,16 @@ import 'GoogleTitles.dart';
 import 'candidate.dart';
 
 class FindYourBallot {
-  FindYourBallot({
-    this.id,
-    this.positionName,
-    this.status,
-    this.createdBy,
-    this.updatedBy,
-    this.incumbents,
-    this.candidates,
-    this.googleTitles,
-  });
+  FindYourBallot(
+      {this.id,
+      this.positionName,
+      this.status,
+      this.createdBy,
+      this.updatedBy,
+      this.incumbents,
+      this.candidates,
+      this.googleTitles,
+      this.isOpened = true});
 
   FindYourBallot.fromJson(dynamic json) {
     id = json['id'];
@@ -44,6 +44,7 @@ class FindYourBallot {
   List<dynamic>? incumbents;
   List<Candidates>? candidates;
   List<GoogleTitles>? googleTitles;
+  bool? isOpened = true;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

@@ -166,4 +166,47 @@ class CommonRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///get states listing repo function
+  ///
+  ///function to get states listing according to the
+  ///type of state or all states
+
+  Future<GeneralResponseModel?>? getStatesListingRepoFunction(
+      Map<String, String> queryParams) async {
+    try {
+      dynamic resultData = await super.get(
+        "getStatesListing",
+        super.getApiUrls()[statesData]!.replace(queryParameters: queryParams),
+        super.getAuthHeader(),
+      );
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in getting states listing repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///function to endorse a page
+  Future<GeneralResponseModel?>? endorseRepoFunction(String endorseableType,
+      int endorsedableId, int endorsementableId, String comment,
+      {endorsementableType = "User"}) async {
+    try {
+      dynamic resultData = await super.post(
+          "endorse",
+          super.getApiUrls()[endorse]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "endorsedable_id": endorsedableId,
+        "endorsedable_type": endorseableType,
+        "endorsementable_id": endorsementableId,
+        "endorsementable_type": endorsementableType,
+        "endorsement_comment": comment
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in endorse repo => ${e.toString()}");
+      return null;
+    }
+  }
 }

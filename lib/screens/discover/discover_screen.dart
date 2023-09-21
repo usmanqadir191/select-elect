@@ -140,23 +140,26 @@ class DiscoverScreen extends StatelessWidget {
                                     ?.profileImage ??
                                 "",
                             isFollowed: discoverSearchController
-                                .discoverMainModel
-                                ?.suggestedPoliticians?[index]
-                                .page
-                                ?.isFollowed,
+                                        .discoverMainModel
+                                        ?.suggestedPoliticians?[index]
+                                        .page
+                                        ?.isFollowed ==
+                                    true
+                                ? 1
+                                : 0,
                             followOnTap: () {
                               discoverSearchController.followUnFollowOnTap(
                                   discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedPoliticians?[index]
-                                      .page
-                                      ?.isFollowed,
-                                  PageTypeEnums.Politician.name,
-                                  discoverSearchController
-                                      .discoverMainModel!
-                                      .suggestedPoliticians![index]
-                                      .politicianDetails!
-                                      .id!,
+                                              .discoverMainModel
+                                              ?.suggestedPoliticians?[index]
+                                              .page
+                                              ?.isFollowed ==
+                                          true
+                                      ? 1
+                                      : 0,
+                                  PageTypeEnums.Page.name,
+                                  discoverSearchController.discoverMainModel!
+                                      .suggestedPoliticians![index].page!.id!,
                                   Get.find<UserController>()
                                       .userModel
                                       .value
@@ -259,14 +262,21 @@ class DiscoverScreen extends StatelessWidget {
                                     ?.suggestedUsers?[index].profileImage ??
                                 "",
                             isFollowed: discoverSearchController
-                                .discoverMainModel
-                                ?.suggestedUsers?[index]
-                                .isFollowed,
+                                        .discoverMainModel
+                                        ?.suggestedUsers?[index]
+                                        .isFollowed ==
+                                    true
+                                ? 1
+                                : 0,
                             followOnTap: () {
                               discoverSearchController.followUnFollowOnTap(
-                                  discoverSearchController.discoverMainModel
-                                          ?.suggestedUsers?[index].isFollowed ??
-                                      0,
+                                  discoverSearchController
+                                              .discoverMainModel
+                                              ?.suggestedUsers?[index]
+                                              .isFollowed ==
+                                          true
+                                      ? 1
+                                      : 0,
                                   PageTypeEnums.User.name,
                                   discoverSearchController.discoverMainModel!
                                       .suggestedUsers![index].id!,
@@ -377,6 +387,35 @@ class DiscoverScreen extends StatelessWidget {
                                       .page
                                       ?.profileImage ??
                                   "",
+                              isFollowed: discoverSearchController
+                                          .discoverMainModel
+                                          ?.suggestedParties?[index]
+                                          .page
+                                          ?.isFollowed ==
+                                      true
+                                  ? 1
+                                  : 0,
+                              followOnTap: () {
+                                discoverSearchController.followUnFollowOnTap(
+                                    discoverSearchController
+                                                .discoverMainModel
+                                                ?.suggestedParties?[index]
+                                                .page
+                                                ?.isFollowed ==
+                                            true
+                                        ? 1
+                                        : 0,
+                                    PageTypeEnums.Page.name,
+                                    discoverSearchController.discoverMainModel!
+                                        .suggestedParties![index].page!.id!,
+                                    Get.find<UserController>()
+                                        .userModel
+                                        .value
+                                        .id!,
+                                    PageTypeEnums.User.name,
+                                    pageType: PageTypeEnums.Political_Party.name
+                                        .replaceAll("_", " "));
+                              },
                               errorImage: splitFullNameToFirstAndLastName(
                                 discoverSearchController
                                         .discoverMainModel
@@ -497,6 +536,37 @@ class DiscoverScreen extends StatelessWidget {
                                         ?.name ??
                                     "",
                               ),
+                              isFollowed: discoverSearchController
+                                          .discoverMainModel
+                                          ?.suggestedOrganizations?[index]
+                                          .page
+                                          ?.isFollowed ==
+                                      true
+                                  ? 1
+                                  : 0,
+                              followOnTap: () {
+                                discoverSearchController.followUnFollowOnTap(
+                                    discoverSearchController
+                                                .discoverMainModel
+                                                ?.suggestedOrganizations?[index]
+                                                .page
+                                                ?.isFollowed ==
+                                            true
+                                        ? 1
+                                        : 0,
+                                    PageTypeEnums.Page.name,
+                                    discoverSearchController
+                                        .discoverMainModel!
+                                        .suggestedOrganizations![index]
+                                        .page!
+                                        .id!,
+                                    Get.find<UserController>()
+                                        .userModel
+                                        .value
+                                        .id!,
+                                    PageTypeEnums.User.name,
+                                    pageType: PageTypeEnums.Organization.name);
+                              },
                               about: discoverSearchController
                                       .discoverMainModel
                                       ?.suggestedOrganizations![index]
@@ -603,6 +673,34 @@ class DiscoverScreen extends StatelessWidget {
                                       ?.followersCount
                                       ?.toString() ??
                                   "0",
+                              isFollowed: discoverSearchController
+                                          .discoverMainModel
+                                          ?.suggestedVendors?[index]
+                                          .page
+                                          ?.isFollowed ==
+                                      true
+                                  ? 1
+                                  : 0,
+                              followOnTap: () {
+                                discoverSearchController.followUnFollowOnTap(
+                                    discoverSearchController
+                                                .discoverMainModel
+                                                ?.suggestedVendors?[index]
+                                                .page
+                                                ?.isFollowed ==
+                                            true
+                                        ? 1
+                                        : 0,
+                                    PageTypeEnums.Page.name,
+                                    discoverSearchController.discoverMainModel!
+                                        .suggestedVendors![index].page!.id!,
+                                    Get.find<UserController>()
+                                        .userModel
+                                        .value
+                                        .id!,
+                                    PageTypeEnums.User.name,
+                                    pageType: PageTypeEnums.Vendor.name);
+                              },
                               imageUrl: discoverSearchController
                                       .discoverMainModel
                                       ?.suggestedVendors![index]

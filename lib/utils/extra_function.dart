@@ -553,9 +553,9 @@ final List<String> volunteerTypeList = [
 ];
 final List<String> whoIsEndorsing = [
   "Me",
-  "My Page",
-  "My Parties",
-  "My Organizations",
+  // "My Page",
+  // "My Parties",
+  // "My Organizations",
 ];
 final List<String> partisanship = [
   "Partisan",

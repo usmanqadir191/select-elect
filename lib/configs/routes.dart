@@ -245,11 +245,14 @@ class Routes {
           );
         })),
     GetPage(
-      name: routePoliticianProfileStats,
-      page: () => TKDismiss(PoliticianProfileStatesUser(
-        isPrivateView: Get.arguments as bool,
-      )),
-    ),
+        name: routePoliticianProfileStats,
+        page: () => TKDismiss(PoliticianProfileStatesUser(
+              isPrivateView: Get.arguments[0] as bool,
+              title: Get.arguments[1] as String,
+            )),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<StatesController>(() => StatesController());
+        })),
     GetPage(
       name: routeHomeBallotCompareResult,
       page: () => const TKDismiss(HomeBallotCompareResult()),
@@ -328,9 +331,11 @@ class Routes {
       page: () => const TKDismiss(ImagePreviewScreen()),
     ),
     GetPage(
-      name: routeMyInfo,
-      page: () => const TKDismiss(MyInfoScreen()),
-    ),
+        name: routeMyInfo,
+        page: () => const TKDismiss(MyInfoScreen()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<StatesController>(() => StatesController());
+        })),
     GetPage(
         name: routeImagePostPreview,
         page: () => const TKDismiss(ImagePostPreviewScreen()),

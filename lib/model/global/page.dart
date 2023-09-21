@@ -33,10 +33,10 @@ class Page {
       this.likingsCount = 0,
       this.volunteersCount = 0,
       this.volunteeredCount = 0,
-      this.isFollowed = 0,
-      this.isLiked = 0,
-      this.isEndorsed = 0,
-      this.isVolunteered = 0});
+      this.isFollowed = false,
+      this.isLiked = false,
+      this.isEndorsed = false,
+      this.isVolunteered = false});
 
   Page.fromJson(dynamic json) {
     id = json['id'];
@@ -88,6 +88,9 @@ class Page {
     likesCount = json['likers_count'] ?? 0;
     likingsCount = json['likings_count'] ?? 0;
     volunteersCount = json['volunteers_count'] ?? 0;
+    isLiked = json['is_liked'] ?? false;
+    isFollowed = json['is_followed'] ?? false;
+    isEndorsed = json['is_endorsed'] ?? false;
   }
 
   int? id;
@@ -121,7 +124,10 @@ class Page {
   dynamic likingsCount;
   dynamic volunteersCount;
   dynamic volunteeredCount;
-  int? isFollowed = 0, isLiked = 0, isEndorsed = 0, isVolunteered = 0;
+  bool? isFollowed = false,
+      isLiked = false,
+      isEndorsed = false,
+      isVolunteered = false;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

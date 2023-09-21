@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -9,6 +10,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_endorsement.dart';
 import 'package:select_elect/utils/extra_function.dart';
+
 import 'profile_state/profile_state_followers.dart';
 import 'profile_state/profile_state_likes.dart';
 import 'profile_state/profile_state_volunteer.dart';
@@ -27,15 +29,16 @@ class PoliticianProfileStatesUser extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: customAppBar(
             showBackButton: true,
-            title: title,
-            titleWidget: title == null
+            title: !isPrivateView! ? null : title,
+            titleWidget: title == null || !isPrivateView!
                 ? RichText(
                     text: TextSpan(
                       text: AppTexts.endorsements,
                       style: AppTextStyle.headingH6,
                       children: <TextSpan>[
                         TextSpan(
-                            text: ' (10)',
+                            text:
+                                ' (${Get.find<StatesController>().endorsements?.length ?? 0})',
                             style: AppTextStyle.bodySmallRegular
                                 .copyWith(color: AppColors.generalSecondary)),
                       ],

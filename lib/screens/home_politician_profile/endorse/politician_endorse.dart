@@ -5,11 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
@@ -47,6 +50,12 @@ class PoliticianEndorse extends StatelessWidget {
                     if (stateController.statesFormKey.currentState!
                         .validate()) {
                       stateController.statesFormKey.currentState!.save();
+                      Get.find<CommonApiController>().endorseRequest(
+                          PageTypeEnums.Page.name,
+                          stateController
+                              .localEndorsementModel!.endorseAbleModel!.id!,
+                          Get.find<UserController>().userModel.value.id!,
+                          stateController.localEndorsementModel!.message!);
                     }
                   },
                 ),
@@ -86,10 +95,17 @@ class PoliticianEndorse extends StatelessWidget {
                         contentPadding: EdgeInsets.symmetric(
                             horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
-                          ///TODO of email on saved
+                          stateController.localEndorsementModel?.message =
+                              value;
+                          stateController.update();
                         },
                         validator: (value) {
                           return simpleValidator(value, null);
+                        },
+                        onChanged: (value) {
+                          stateController.localEndorsementModel?.message =
+                              value;
+                          stateController.update();
                         },
                         maxLines: 6,
                         minLines: 4,

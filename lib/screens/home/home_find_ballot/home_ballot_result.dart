@@ -10,7 +10,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/home_find_ballot/compare_data.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -43,47 +43,74 @@ class HomeBallotResult extends StatelessWidget {
               : AppTexts.compare,
           centerTitle: false,
           actions: [
-            GestureDetector(
-              onTap: () {},
-              child: Container(
-                  margin: EdgeInsets.only(right: 16.w),
-                  child: SvgPicture.asset(AppAssets.compareFilter)),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                GestureDetector(
+                  onTap: () {},
+                  child: Container(
+                      margin: EdgeInsets.only(right: 16.w),
+                      child: SvgPicture.asset(AppAssets.compareFilter)),
+                ),
+                SizedBox(
+                  height: 32.h,
+                  child: Center(
+                    child: MainButton(
+                      title: 'Compare',
+                      isActive: true,
+                      onTap: () {
+                        homeController.updateShowCompare(true);
+                        Util.showErrorSnackBar(AppTexts.selectTwoCandidate);
+                      },
+                      borderRadius: 8.r,
+                      titleStyle: AppTextStyle.bodySmallBold
+                          .copyWith(color: AppColors.white),
+                      textColor: AppColors.white,
+                      padding:
+                          EdgeInsets.only(left: 8.w, right: 8.w, bottom: 3.h),
+                    ),
+                  ),
+                ),
+                WidgetSpacer(
+                  width: 16.w,
+                )
+              ],
             ),
           ],
 
           // bottom: Container(height: 40, child: commonTabBar())
         ),
-        floatingActionButton: homeController.showCompare.isFalse
-            ? Container(
-                width: 160.w,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primary.withOpacity(0.32),
-                      blurRadius: 4,
-                      spreadRadius: 0,
-                      offset: const Offset(0, 4),
-                    )
-                  ],
-                ),
-                child: MainButtonWithIcon(
-                  title: 'Compare',
-                  isBefore: true,
-                  isActive: true,
-                  onTap: () {
-                    homeController.updateShowCompare(true);
-                    Util.showErrorSnackBar(AppTexts.selectTwoCandidate);
-                  },
-                  borderRadius: 100.r,
-                  textColor: AppColors.white,
-                  iconPath: AppAssets.compare,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-                  iconColor: AppColors.white,
-                ),
-              )
-            : const SizedBox(),
+        // floatingActionButton: homeController.showCompare.isFalse
+        //     ? Container(
+        //         width: 160.w,
+        //         decoration: BoxDecoration(
+        //           borderRadius: BorderRadius.circular(100.r),
+        //           boxShadow: [
+        //             BoxShadow(
+        //               color: AppColors.primary.withOpacity(0.32),
+        //               blurRadius: 4,
+        //               spreadRadius: 0,
+        //               offset: const Offset(0, 4),
+        //             )
+        //           ],
+        //         ),
+        //         child: MainButtonWithIcon(
+        //           title: 'Compare',
+        //           isBefore: true,
+        //           isActive: true,
+        //           onTap: () {
+        //             homeController.updateShowCompare(true);
+        //             Util.showErrorSnackBar(AppTexts.selectTwoCandidate);
+        //           },
+        //           borderRadius: 100.r,
+        //           textColor: AppColors.white,
+        //           iconPath: AppAssets.compare,
+        //           padding:
+        //               EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+        //           iconColor: AppColors.white,
+        //         ),
+        //       )
+        //     : const SizedBox(),
         body: const Column(
           children: [
             // Container(

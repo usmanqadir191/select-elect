@@ -193,7 +193,7 @@ class PoliticianProfile extends StatelessWidget {
                                     .politicianDetail!.page!.followersCount
                                     .toString(),
                                 endorsements: politicianController
-                                    .politicianDetail!.page!.endorsementsCount
+                                    .politicianDetail!.page!.endorsedCount
                                     .toString(),
                                 likes: politicianController
                                     .politicianDetail!.page!.likesCount
@@ -208,22 +208,44 @@ class PoliticianProfile extends StatelessWidget {
                                             .politicianDetail
                                             ?.page
                                             ?.isFollowed ==
-                                        1
+                                        true
                                     ? politicianController.unfollowButtonOnTap
                                     : politicianController.followButtonOnTap,
                                 isFollowed: politicianController
-                                    .politicianDetail?.page?.isFollowed,
+                                            .politicianDetail
+                                            ?.page
+                                            ?.isFollowed ==
+                                        true
+                                    ? 1
+                                    : 0,
+                                isEndorsed: politicianController
+                                    .politicianDetail?.page?.isEndorsed,
                                 isLiked: politicianController
-                                    .politicianDetail?.page?.isLiked,
-                                endorseOnTap: () {
-                                  politicianController.goToEndorsementRoute();
-                                  Get.toNamed(routeEndorse);
-                                },
+                                            .politicianDetail?.page?.isLiked ==
+                                        true
+                                    ? 1
+                                    : 0,
+                                endorseOnTap: politicianController
+                                            .politicianDetail
+                                            ?.page
+                                            ?.isEndorsed ==
+                                        true
+                                    ? () {}
+                                    : () {
+                                        politicianController
+                                            .goToEndorsementRoute();
+                                        Get.toNamed(routeEndorse);
+                                      },
+                                followerOnTap:
+                                    politicianController.followersOnTap,
                                 likeOnTap: politicianController
                                             .politicianDetail?.page?.isLiked ==
-                                        1
+                                        true
                                     ? politicianController.unlikeButtonOnTap
                                     : politicianController.likeButtonOnTap,
+                                likesOnTap: politicianController.likesOnTap,
+                                endorsementOnTap:
+                                    politicianController.endorsedOnTap,
                                 becomeVolunteerOnTap: () {
                                   politicianController.goToVolunteerRoute();
                                   Get.toNamed(routeBecomeVolunteer);
