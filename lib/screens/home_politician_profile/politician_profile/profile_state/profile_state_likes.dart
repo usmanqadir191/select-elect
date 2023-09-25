@@ -51,6 +51,7 @@ class ProfileStateLikes extends StatelessWidget {
             else if (statesController.likers?.isNotEmpty ?? false)
               Expanded(
                 child: ListView.builder(
+                  controller: statesController.likersScrollController,
                   itemCount: statesController.likers?.length ?? 0,
                   physics: const BouncingScrollPhysics(),
                   itemBuilder: (context, index) {

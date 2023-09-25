@@ -10,7 +10,6 @@ import 'package:select_elect/screens/components/not_logged_in/not_logged_in_widg
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
-import 'package:select_elect/screens/home/component/home_warning_msg.dart';
 
 import '../../../configs/routes.dart';
 
@@ -23,12 +22,13 @@ class HomeNewsFeed extends StatelessWidget {
       if (Get.find<UserController>().isGuest.isFalse) {
         return Column(
           children: [
-            HomeWarningMSG(
-              showSecondaryText: false,
-              closeOnTap: () {
-                homeController.closeHomePopUp(true);
-              },
-            ),
+            ///TODO for now we are hiding verify email pop up in future we will show it and make it functional
+            // HomeWarningMSG(
+            //   showSecondaryText: false,
+            //   closeOnTap: () {
+            //     homeController.closeHomePopUp(true);
+            //   },
+            // ),
             Expanded(
                 child: Container(
               color: AppColors.generalBG1,

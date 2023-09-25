@@ -4,8 +4,10 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/endorsement_tile.dart';
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 
 class ProfileStateEndorsement extends StatelessWidget {
   final bool? isPrivateView;
@@ -27,7 +29,7 @@ class ProfileStateEndorsement extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.only(top: 8.h),
                   child: Text(
-                    "${statesController.endorsements?.length ?? 0} ${title ?? AppTexts.endorsements}",
+                    "${(title?.toLowerCase().contains("endorsed") ?? false) ? (statesController.endorsedListing?.length ?? 0) : (statesController.endorsements?.length ?? 0)} ${title ?? AppTexts.endorsements}",
                     style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                   ),
                 ),
@@ -37,24 +39,47 @@ class ProfileStateEndorsement extends StatelessWidget {
             height: 16.h,
           ),
           Expanded(
-            child: ListView.builder(
-              itemCount: statesController.endorsements?.length ?? 0,
-              shrinkWrap: false,
-              itemBuilder: (context, index) {
-                return Container(
-                    width: double.infinity,
-                    margin: EdgeInsets.only(bottom: 16.h),
-                    child: EndorsementTile(
-                      date: statesController.endorsements?[index].createdAt,
-                      imagePath: statesController
-                          .endorsements?[index].endorsementable?.profileImage,
-                      title:
-                          "${statesController.endorsements?[index].endorsementable?.firstName ?? ""} ${statesController.endorsements?[index].endorsementable?.lastName ?? ""}",
-                      comment: statesController
-                          .endorsements?[index].endorsementComment,
-                    ));
-              },
-            ),
+            child: ((title?.toLowerCase().contains("endorsed") ?? false)
+                    ? statesController.endorsedListing == null
+                    : statesController.endorsements == null)
+                ? const ListViewShimmer(
+                    totalItems: 8,
+                  )
+                : ((title?.toLowerCase().contains("endorsed") ?? false)
+                        ? statesController.endorsedListing!.isEmpty
+                        : statesController.endorsements!.isEmpty)
+                    ? const Align(
+                        alignment: Alignment.center,
+                        child: NoPoliticianExist(
+                          title: "No data found",
+                          subTitle: "You didn't endorse to anyone yet",
+                        ))
+                    : ListView.builder(
+                        controller:
+                            (title?.toLowerCase().contains("endorsed") ?? false)
+                                ? statesController.endorsedScrollController
+                                : statesController.endorsementsScrollController,
+                        itemCount: (title?.toLowerCase().contains("endorsed") ??
+                                false)
+                            ? (statesController.endorsedListing?.length ?? 0)
+                            : (statesController.endorsements?.length ?? 0),
+                        shrinkWrap: false,
+                        itemBuilder: (context, index) {
+                          return Container(
+                              width: double.infinity,
+                              margin: EdgeInsets.only(bottom: 16.h),
+                              child: EndorsementTile(
+                                date: statesController
+                                    .endorsements?[index].createdAt,
+                                imagePath: statesController.endorsements?[index]
+                                    .endorsementable?.profileImage,
+                                title:
+                                    "${statesController.endorsements?[index].endorsementable?.firstName ?? ""} ${statesController.endorsements?[index].endorsementable?.lastName ?? ""}",
+                                comment: statesController
+                                    .endorsements?[index].endorsementComment,
+                              ));
+                        },
+                      ),
           ),
         ],
       );

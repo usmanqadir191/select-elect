@@ -28,12 +28,20 @@ class EducationDetailsScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 onLeadingTap: () {
-                  politiciansController.localPoliticianModel.value =
-                      AddPoliticianMD();
-                  politiciansController.localEducationModel.value =
-                      EducationModel();
-                  politiciansController.update();
-                  Get.back();
+                  if (politiciansController
+                          .localPoliticianModel.value.isAddingEducation ==
+                      true) {
+                    politiciansController
+                        .localPoliticianModel.value.isAddingEducation = false;
+                    politiciansController.update();
+                  } else {
+                    politiciansController.localPoliticianModel.value =
+                        AddPoliticianMD();
+                    politiciansController.localEducationModel.value =
+                        EducationModel();
+                    politiciansController.update();
+                    Get.back();
+                  }
                 },
                 showBackButton: true,
                 centerTitle: false,

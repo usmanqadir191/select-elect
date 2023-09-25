@@ -57,6 +57,7 @@ class ApiHelper {
   String announceCandidacy = "candidate-details";
   String deleteCandidacy = "candidate-details/";
   String candidacyRelatedData = "candidate-details/related";
+  String compareCandidates = "compare_candidates";
 
   ///counties and state related apis end points
   ///
@@ -163,6 +164,7 @@ class ApiHelper {
       announceCandidacy: Uri.parse("$testingUrl/$announceCandidacy"),
       deleteCandidacy: Uri.parse("$testingUrl/$deleteCandidacy"),
       candidacyRelatedData: Uri.parse("$testingUrl/$candidacyRelatedData"),
+      compareCandidates: Uri.parse("$testingUrl/$compareCandidates"),
 
       ///App config URIs
       ///
@@ -317,12 +319,12 @@ class ApiHelper {
 
   static getDiscoverQueryParams(
       {int? page, int? perPage, String? searchKeyword, String? pageType}) {
-    Map<String, dynamic> params = {"perPage": "10"};
+    Map<String, dynamic> params = {};
     if (page != null) {
       params.addAll({"page": page.toString()});
     }
     if (perPage != null) {
-      params.update("perPage", (value) => perPage.toString());
+      params.addAll({"perPage": perPage.toString()});
     }
     if (searchKeyword?.isNotEmpty ?? false) {
       params.addAll({"searchKeyword": searchKeyword});

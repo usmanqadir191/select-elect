@@ -246,26 +246,31 @@ class VerificationDocumentsScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                CommonRadioTile(
-                  height: 28.h,
-                  selectedValue: politiciansController
-                          .localVerificationModel.value.documentType ??
-                      "",
-                  radioButtonValue: AppTexts.skip,
-                  isImageRequired: false,
-                  onPressed: () {
-                    politiciansController.localVerificationModel.value
-                        .documentType = AppTexts.skip;
-                    politiciansController
-                            .localVerificationModel.value.documentValue =
-                        politiciansController
-                            .localVerificationModel.value.documentValue;
-                    politiciansController.update();
-                  },
-                ),
+                if (showAppBar == false)
+                  Column(
+                    children: [
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                      CommonRadioTile(
+                        height: 28.h,
+                        selectedValue: politiciansController
+                                .localVerificationModel.value.documentType ??
+                            "",
+                        radioButtonValue: AppTexts.skip,
+                        isImageRequired: false,
+                        onPressed: () {
+                          politiciansController.localVerificationModel.value
+                              .documentType = AppTexts.skip;
+                          politiciansController
+                                  .localVerificationModel.value.documentValue =
+                              politiciansController
+                                  .localVerificationModel.value.documentValue;
+                          politiciansController.update();
+                        },
+                      ),
+                    ],
+                  ),
                 if (showAppBar == true)
                   WidgetSpacer(
                     height: 24.h,
@@ -299,7 +304,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                             : false,
                         padding: EdgeInsets.symmetric(
                             horizontal: 20.w, vertical: 8.5.h),
-                        title: AppTexts.update),
+                        title: AppTexts.sendRequest),
                   ),
                 WidgetSpacer(
                   height: 40.h,

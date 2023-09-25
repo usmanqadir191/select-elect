@@ -5,10 +5,10 @@ import 'package:select_elect/helpers/app_colors.dart';
 
 class AppTextStyle {
   static TextStyle headingH6 = TextStyle(
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w600,
     fontFamily: kRoboto,
     color: AppColors.generalPrimary,
-    fontSize: 20.sp,
+    fontSize: 16.sp,
     height: 1.4,
   );
 

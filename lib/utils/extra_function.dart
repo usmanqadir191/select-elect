@@ -1,6 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 import 'dart:developer';
 
+import 'package:date_format/date_format.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
@@ -265,6 +266,23 @@ String formatTheDuration(Duration duration) {
   } else {
     return '$hh:$mm:$ss';
   }
+}
+
+///format the date
+///
+formatTheDateTime(String date) {
+  String formatsDate = "";
+  var parse = DateTime.parse(date);
+  log(parse.toString());
+
+  formatsDate = formatDate(parse, [
+    yyyy,
+    '-',
+    mm,
+    '-',
+    dd,
+  ]);
+  return formatsDate;
 }
 
 ///launch url

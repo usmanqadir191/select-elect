@@ -32,44 +32,50 @@ class UsersListItemWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ClipOval(
-              child: CommonCacheNetworkLetter(
-                imgUrl: addBaseUrlToImagePath(imagePath),
-                width: 43.h,
-                height: 43.h,
-                errorImg: splitFullNameToFirstAndLastName(title ?? ""),
-                isPending: false,
-              ),
-            ),
-            WidgetSpacer(
-              width: 16.w,
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title ?? "",
-                  style:
-                      AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
+        Expanded(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ClipOval(
+                child: CommonCacheNetworkLetter(
+                  imgUrl: addBaseUrlToImagePath(imagePath),
+                  width: 43.h,
+                  height: 43.h,
+                  errorImg: splitFullNameToFirstAndLastName(title ?? ""),
+                  isPending: false,
                 ),
-                if (subTitle != null)
-                  Padding(
-                    padding: EdgeInsets.only(top: 5.h),
-                    child: Text(
-                      "Speaker",
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 12.sp),
+              ),
+              WidgetSpacer(
+                width: 16.w,
+              ),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title ?? "",
+                      style: AppTextStyle.bodySmallRegular
+                          .copyWith(fontSize: 14.sp),
                     ),
-                  ),
-              ],
-            )
-          ],
+                    if (subTitle != null)
+                      Padding(
+                        padding: EdgeInsets.only(top: 5.h),
+                        child: Text(
+                          subTitle!,
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 12.sp),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+                ),
+              )
+            ],
+          ),
         ),
         if (isFollowed != true)
           MainButton(

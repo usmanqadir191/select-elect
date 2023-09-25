@@ -4,10 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -34,8 +34,6 @@ class HomePoliticianProfileCompare extends StatelessWidget {
           showBackButton: true,
           onLeadingTap: () {
             Get.back();
-            homeController.ballotResultCompareIndexOne = null;
-            homeController.ballotResultCompareIndexTwo = null;
             homeController.compareList.clear();
             homeController.update();
           },
@@ -74,14 +72,7 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                         children: [
                           GestureDetector(
                             onTap: () {
-                              homeController.updateBallotCompareIndexTwo(index);
-
-                              if (homeController.compareList.length <= 1) {
-                                homeController.compareList.insert(1, "as");
-                              } else {
-                                homeController.compareList.removeAt(1);
-                                homeController.compareList.insert(1, "as");
-                              }
+                              ///TODO of compare politician
                             },
                             child: CommonCandidateImage(
                               image: resultImage[index],
@@ -93,24 +84,12 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                               top: 23.h,
                               child: GestureDetector(
                                 onTap: () {
-                                  homeController
-                                      .updateBallotCompareIndexTwo(index);
-
-                                  if (homeController.compareList.length <= 1) {
-                                    homeController.compareList.insert(1, "as");
-                                  } else {
-                                    homeController.compareList.removeAt(1);
-                                    homeController.compareList.insert(1, "as");
-                                  }
+                                  ///TODO of compare politician
                                 },
-                                child: SvgPicture.asset(index ==
-                                            homeController
-                                                .ballotResultCompareIndexTwo ||
-                                        index ==
-                                            homeController
-                                                .ballotResultCompareIndexOne
-                                    ? AppAssets.checkedRadio
-                                    : AppAssets.unchecked),
+                                child: SvgPicture.asset(
+                                    homeController.compareList.isNotEmpty
+                                        ? AppAssets.checkedRadio
+                                        : AppAssets.unchecked),
                               ))
                         ],
                       );

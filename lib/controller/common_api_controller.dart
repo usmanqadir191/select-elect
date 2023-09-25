@@ -204,6 +204,11 @@ class CommonApiController extends GetxController implements GetxService {
               endorsementableType: endorsementableType);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
+        Get.put(PoliticianController(isPrivateView: false.obs));
+        if (Get.find<PoliticianController>().politicianDetail != null) {
+          Get.find<PoliticianController>().getPoliticianDetailRequest(
+              Get.find<PoliticianController>().politicianDetail!.id!);
+        }
         Util.dismiss();
         Get.back();
         update();

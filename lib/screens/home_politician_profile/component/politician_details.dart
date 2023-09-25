@@ -71,9 +71,11 @@ class PoliticianDetails extends StatelessWidget {
                     politicianController
                         .politicianDetail!.page!.email![0].isNotEmpty)
                   CommonInfoTile(
-                      svg: AppAssets.envelope,
-                      data: politicianController
-                          .politicianDetail!.page!.email![0]),
+                    svg: AppAssets.envelope,
+                    data:
+                        politicianController.politicianDetail!.page!.email![0],
+                    showAngleRight: false,
+                  ),
                 if (politicianController
                             .politicianDetail?.page?.phoneNumber?.isNotEmpty ==
                         true &&
@@ -81,15 +83,18 @@ class PoliticianDetails extends StatelessWidget {
                             ?.phoneNumber?[0].isNotEmpty ??
                         false))
                   CommonInfoTile(
-                      svg: AppAssets.phoneSvg,
-                      data: politicianController
-                          .politicianDetail!.page!.phoneNumber![0]),
+                    svg: AppAssets.phoneSvg,
+                    data: politicianController
+                        .politicianDetail!.page!.phoneNumber![0],
+                    showAngleRight: false,
+                  ),
                 if (politicianController.politicianDetail?.page?.address !=
                     null)
                   CommonInfoTile(
-                      svg: AppAssets.marker,
-                      data: politicianController
-                          .politicianDetail!.page!.address!),
+                    svg: AppAssets.marker,
+                    data: politicianController.politicianDetail!.page!.address!,
+                    showAngleRight: false,
+                  ),
                 if (politicianController.politicianDetail?.gender != null)
                   CommonInfoTile(
                     svg: AppAssets.personSvg,
@@ -99,9 +104,11 @@ class PoliticianDetails extends StatelessWidget {
                 if (politicianController.politicianDetail?.page?.websiteLink !=
                     null)
                   CommonInfoTile(
-                      svg: AppAssets.globe,
-                      data: politicianController
-                          .politicianDetail!.page!.websiteLink!),
+                    svg: AppAssets.globe,
+                    data: politicianController
+                        .politicianDetail!.page!.websiteLink!,
+                    showAngleRight: false,
+                  ),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
                   child: SocialMediaAccordion(
@@ -196,11 +203,16 @@ class PoliticianDetails extends StatelessWidget {
                         return PoliticalExperienceAccordion(
                           politicalExperienceModel: politicianController
                               .politicianDetail?.politicalExperiences?[index],
-                          badge: int.parse(politicianController
-                                      .politicianDetail!
-                                      .politicalExperiences![index]
-                                      .endYear!) >
-                                  DateTime.now().year
+                          badge: (int.parse(politicianController
+                                          .politicianDetail!
+                                          .politicalExperiences![index]
+                                          .endYear!) >
+                                      DateTime.now().year &&
+                                  (politicianController
+                                          .politicianDetail!
+                                          .politicalExperiences![index]
+                                          .wasElected ==
+                                      true))
                               ? const PositionRunningBadge()
                               : politicianController
                                           .politicianDetail!

@@ -38,6 +38,7 @@ class ProfileIconText extends StatelessWidget {
               Text(
                 heading,
                 style: AppTextStyle.bodyNormalBold.copyWith(fontSize: 16.sp),
+                maxLines: 1,
               )
             ],
           ),

@@ -8,7 +8,6 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/screens/components/divider/common_divider.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -46,9 +45,9 @@ class CompareData extends StatelessWidget {
           // ),
           Expanded(
             child: ListView.builder(
+              controller: homeController.findYourBallotListingController,
               itemCount: homeController.findYourBallotListing?.length ?? 0,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
+              physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.zero,
               itemBuilder: (context1, index) {
                 return Column(
@@ -263,20 +262,11 @@ class CompareData extends StatelessWidget {
                                                 routeHomePoliticianProfile,
                                                 arguments: false);
                                           } else {
-                                            homeController
-                                                .updateBallotCompareIndexTwo(
-                                                    dindex);
-                                            if (homeController
-                                                    .compareList.length <
-                                                2) {
-                                              homeController.compareList.insert(
-                                                  1, resultList[index].heading);
-                                            } else {
-                                              homeController.compareList
-                                                  .removeAt(1);
-                                              homeController.compareList.insert(
-                                                  1, resultList[index].heading);
-                                            }
+                                            homeController.updateCompareList(
+                                                homeController
+                                                    .findYourBallotListing![
+                                                        index]
+                                                    .candidates![dindex]);
                                           }
                                         },
                                         child: CommonCandidateImage(
@@ -312,30 +302,18 @@ class CompareData extends StatelessWidget {
                                             top: 23.h,
                                             child: GestureDetector(
                                               onTap: () {
-                                                homeController
-                                                    .updateBallotCompareIndexTwo(
-                                                        dindex);
-                                                if (homeController
-                                                        .compareList.length <
-                                                    2) {
-                                                  homeController.compareList
-                                                      .insert(
-                                                          1,
-                                                          resultList[index]
-                                                              .heading);
-                                                } else {
-                                                  homeController.compareList
-                                                      .removeAt(1);
-                                                  homeController.compareList
-                                                      .insert(
-                                                          1,
-                                                          resultList[index]
-                                                              .heading);
-                                                }
+                                                homeController.updateCompareList(
+                                                    homeController
+                                                        .findYourBallotListing![
+                                                            index]
+                                                        .candidates![dindex]);
                                               },
-                                              child: SvgPicture.asset(dindex ==
-                                                      homeController
-                                                          .ballotResultCompareIndexTwo
+                                              child: SvgPicture.asset(homeController
+                                                      .compareList
+                                                      .contains(homeController
+                                                          .findYourBallotListing![
+                                                              index]
+                                                          .candidates![dindex])
                                                   ? AppAssets.checkedRadio
                                                   : AppAssets.unchecked),
                                             ))

@@ -35,30 +35,28 @@ class GeneralExpandableText extends StatelessWidget {
   Widget build(BuildContext context) {
     return isExpanded == true
         ? SizedBox(
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: RichText(
-                textAlign: TextAlign.start,
-                text: TextSpan(
-                    text: text,
-                    style: mainTextStyle ??
-                        AppTextStyle.bodySmallRegular.copyWith(
-                            color:
-                                expandableTextColor ?? AppColors.generalPrimary,
+            width: double.infinity,
+            child: RichText(
+              textAlign: TextAlign.start,
+              text: TextSpan(
+                  text: text,
+                  style: mainTextStyle ??
+                      AppTextStyle.bodySmallRegular.copyWith(
+                          color:
+                              expandableTextColor ?? AppColors.generalPrimary,
+                          fontSize: 14.sp,
+                          height: lineHeight),
+                  children: [
+                    TextSpan(
+                      recognizer: TapGestureRecognizer()..onTap = lessOnTap,
+                      text: collapseTextName ?? " See less",
+                      style: seeTextStyle ??
+                          AppTextStyle.bodySmallBold.copyWith(
+                            color: actionTextColor ?? AppColors.secondary500,
                             fontSize: 14.sp,
-                            height: lineHeight),
-                    children: [
-                      TextSpan(
-                        recognizer: TapGestureRecognizer()..onTap = lessOnTap,
-                        text: collapseTextName ?? " See less",
-                        style: seeTextStyle ??
-                            AppTextStyle.bodySmallBold.copyWith(
-                              color: actionTextColor ?? AppColors.secondary500,
-                              fontSize: 14.sp,
-                            ),
-                      ),
-                    ]),
-              ),
+                          ),
+                    ),
+                  ]),
             ),
           )
         : RichText(

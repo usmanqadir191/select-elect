@@ -48,22 +48,34 @@ class ProfessionalExperienceAccordion extends StatelessWidget {
                         style: AppTextStyle.bodyNormalMedium
                             .copyWith(fontSize: 16.sp, height: 1.5),
                       ),
-                    WidgetSpacer(
-                      height: 4.h,
-                    ),
                     if (professionalExperience?.stateId != null)
-                      Text(
-                        "${Get.find<AppConfigController>().getStateNameFromId(int.parse(professionalExperience!.stateId!.toString()))} · ${professionalExperience?.startYear} – ${checkForIsContinue(professionalExperience?.endYear)}",
-                        style: AppTextStyle.captionRegular.copyWith(
-                            fontSize: 12.sp, color: AppColors.generalSecondary),
+                      Column(
+                        children: [
+                          WidgetSpacer(
+                            height: 4.h,
+                          ),
+                          Text(
+                            "${Get.find<AppConfigController>().getStateNameFromId(int.parse(professionalExperience!.stateId!.toString()))} · ${professionalExperience?.startYear} – ${checkForIsContinue(professionalExperience?.endYear)}",
+                            style: AppTextStyle.captionRegular.copyWith(
+                                fontSize: 12.sp,
+                                color: AppColors.generalSecondary),
+                          ),
+                        ],
                       ),
                     if (professionalExperience?.roleDescription != null)
-                      Text(
-                        "${professionalExperience?.roleDescription}",
-                        style: AppTextStyle.bodySmallRegular
-                            .copyWith(fontSize: 14.sp),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                      Column(
+                        children: [
+                          WidgetSpacer(
+                            height: 4.h,
+                          ),
+                          Text(
+                            "${professionalExperience?.roleDescription}",
+                            style: AppTextStyle.bodySmallRegular
+                                .copyWith(fontSize: 14.sp),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
                       ),
                     WidgetSpacer(
                       height: 16.h,

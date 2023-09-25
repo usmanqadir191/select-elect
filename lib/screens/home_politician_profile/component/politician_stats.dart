@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -73,7 +71,6 @@ class PoliticianStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    log(isLiked.toString());
     return Column(
       children: [
         Padding(
@@ -94,7 +91,7 @@ class PoliticianStats extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              if (position != null)
+              if (position != null && position != "")
                 Text(
                   position!,
                   style: AppTextStyle.bodyNormalMedium.copyWith(
@@ -108,7 +105,7 @@ class PoliticianStats extends StatelessWidget {
                   ? Column(
                       children: [
                         Text(
-                          "${announceCandidacyModel?.stateId != null ? Get.find<AppConfigController>().getStateNameFromId(announceCandidacyModel!.stateId!) : ""}  General Elections ${announceCandidacyModel?.electionYear}",
+                          "${announceCandidacyModel?.stateId != null ? Get.find<AppConfigController>().getStateNameFromId(announceCandidacyModel!.stateId!) : ""} • Elections ${announceCandidacyModel?.electionYear}",
                           style: AppTextStyle.captionRegular.copyWith(
                               color: AppColors.generalSecondary,
                               fontSize: 12.sp),
@@ -156,9 +153,9 @@ class PoliticianStats extends StatelessWidget {
           CommonInfoNote(
             imagePath: AppAssets.info,
             title:
-                "Running in ${announceCandidacyModel?.electionYear} Elections",
+                "${AppTexts.contesting} ${AppTexts.inText} ${announceCandidacyModel?.electionYear} ${AppTexts.elections}",
             description:
-                "This candidate is running for ${announceCandidacyModel?.position?.name}",
+                "${AppTexts.candidateFor} ${AppTexts.contesting} ${AppTexts.forText} ${announceCandidacyModel?.position?.name}",
             trailing: SvgDisplayComponent(
               iconPath: AppAssets.arrowForward,
               height: 11.67.h,
@@ -349,6 +346,7 @@ class PoliticianStats extends StatelessWidget {
           title,
           style: AppTextStyle.captionRegular
               .copyWith(color: AppColors.generalSecondary),
+          maxLines: 1,
         ),
       ],
     );

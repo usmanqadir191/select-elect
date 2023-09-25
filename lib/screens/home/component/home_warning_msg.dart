@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class HomeWarningMSG extends StatelessWidget {
@@ -23,8 +24,9 @@ class HomeWarningMSG extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color:
-          showSecondaryText == false ? AppColors.stateWarning100 : AppColors.primary100,
+      color: showSecondaryText == false
+          ? AppColors.stateWarning100
+          : AppColors.primary100,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Row(
         // mainAxisAlignment: MainAxisAlignment.start,
@@ -35,8 +37,7 @@ class HomeWarningMSG extends StatelessWidget {
           WidgetSpacer(
             width: 12.w,
           ),
-          SizedBox(
-            width: 315.w,
+          Expanded(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -62,8 +63,8 @@ class HomeWarningMSG extends StatelessWidget {
                         showSecondaryText == false
                             ? AppTexts.pleaseOpenLinkFromEmail
                             : AppTexts.addYourDetails,
-                        style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 14.sp, color: AppColors.generalPrimary),
+                        style: AppTextStyle.bodyNormalRegular.copyWith(
+                            fontSize: 14.sp, color: AppColors.generalPrimary),
                       ),
                     )
                   ],
@@ -72,7 +73,9 @@ class HomeWarningMSG extends StatelessWidget {
                     ? Row(
                         children: [
                           GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              Get.toNamed(routeEditUserProfile);
+                            },
                             child: Text(
                               AppTexts.goToProfile,
                               style: AppTextStyle.bodyNormalBold

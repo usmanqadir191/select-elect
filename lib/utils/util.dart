@@ -1285,7 +1285,7 @@ class Util {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: '',
                     showLabel: false,
-                    hintText: "Issue title",
+                    hintText: AppTexts.issueTitleHint,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -1321,32 +1321,35 @@ class Util {
           );
         }),
         actions: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              TextButtonWidget(
-                label: AppTexts.cancel,
-                onTap: () {
-                  Get.back();
-                },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.primary),
-              ),
-              WidgetSpacer(
-                width: 8.w,
-              ),
-              TextButtonWidget(
-                label: AppTexts.add,
-                onTap: () {
-                  Get.find<PoliticianController>().issueAdd.value = true;
-                  Get.find<PoliticianController>().update();
-                  log(Get.find<PoliticianController>().issueAdd.toString());
-                  Get.back();
-                },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.primary),
-              ),
-            ],
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButtonWidget(
+                  label: AppTexts.cancel,
+                  onTap: () {
+                    Get.back();
+                  },
+                  textStyle: AppTextStyle.bodySmallBold
+                      .copyWith(color: AppColors.primary),
+                ),
+                WidgetSpacer(
+                  width: 8.w,
+                ),
+                TextButtonWidget(
+                  label: AppTexts.add,
+                  onTap: () {
+                    Get.find<PoliticianController>().issueAdd.value = true;
+                    Get.find<PoliticianController>().update();
+                    log(Get.find<PoliticianController>().issueAdd.toString());
+                    Get.back();
+                  },
+                  textStyle: AppTextStyle.bodySmallBold
+                      .copyWith(color: AppColors.primary),
+                ),
+              ],
+            ),
           )
         ],
         actionsPadding: EdgeInsets.symmetric(vertical: 16.h),

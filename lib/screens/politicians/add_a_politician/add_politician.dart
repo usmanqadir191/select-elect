@@ -39,9 +39,56 @@ class AddPolitician extends StatelessWidget {
                     politiciansController.updateStep(1);
                     Get.back();
                   } else {
-                    politiciansController.updateStep(1);
-                    Get.back();
-                    Get.back();
+                    if (politiciansController.currentStep.value == 3) {
+                      if (politiciansController.localPoliticianModel.value
+                              .isAddingPoliticalExperience ==
+                          true) {
+                        politiciansController.localPoliticianModel.value
+                            .isAddingPoliticalExperience = false;
+                        politiciansController.update();
+                      } else {
+                        politiciansController.updateStep(1);
+                        Get.back();
+                        Get.back();
+                      }
+                    } else {
+                      politiciansController.updateStep(1);
+                      Get.back();
+                      Get.back();
+                    }
+                  }
+                } else if (politiciansController.currentStep.value == 5) {
+                  if (politiciansController
+                          .localPoliticianModel.value.isAddingProfessionalExp ==
+                      true) {
+                    politiciansController.localPoliticianModel.value
+                        .isAddingProfessionalExp = false;
+                    politiciansController.update();
+                  } else {
+                    politiciansController.updateStep(
+                        politiciansController.currentStep.value - 1);
+                  }
+                } else if (politiciansController.currentStep.value == 6) {
+                  if (politiciansController
+                          .localPoliticianModel.value.isAddingVolunteerExp ==
+                      true) {
+                    politiciansController.localPoliticianModel.value
+                        .isAddingVolunteerExp = false;
+                    politiciansController.update();
+                  } else {
+                    politiciansController.updateStep(
+                        politiciansController.currentStep.value - 1);
+                  }
+                } else if (politiciansController.currentStep.value == 7) {
+                  if (politiciansController
+                          .localPoliticianModel.value.isAddingEducation ==
+                      true) {
+                    politiciansController
+                        .localPoliticianModel.value.isAddingEducation = false;
+                    politiciansController.update();
+                  } else {
+                    politiciansController.updateStep(
+                        politiciansController.currentStep.value - 1);
                   }
                 } else {
                   politiciansController

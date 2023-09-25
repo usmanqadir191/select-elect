@@ -11,6 +11,7 @@ class TableRowTile extends StatelessWidget {
   final bool? showBadge;
   final Color? badgeColor;
   final String? badgeText;
+
   const TableRowTile({
     super.key,
     this.value,
@@ -32,7 +33,7 @@ class TableRowTile extends StatelessWidget {
           Row(
             children: [
               Text(
-                heading,
+                "$heading ",
                 style: AppTextStyle.bodyNormalRegular
                     .copyWith(color: AppColors.generalSecondary),
               ),
@@ -45,7 +46,8 @@ class TableRowTile extends StatelessWidget {
                       borderRadius: BorderRadius.circular(40.r)),
                   child: Text(
                     badgeText ?? "Success",
-                    style: AppTextStyle.captionMedium.copyWith(color: AppColors.white),
+                    style: AppTextStyle.captionMedium
+                        .copyWith(color: AppColors.white),
                   ),
                 )
             ],

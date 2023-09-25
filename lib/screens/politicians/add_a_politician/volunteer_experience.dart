@@ -31,12 +31,20 @@ class VolunteerExperienceScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 onLeadingTap: () {
-                  politiciansController.localPoliticianModel.value =
-                      AddPoliticianMD();
-                  politiciansController.localVolunteerExperienceModel.value =
-                      VolunteerWorkExpModel();
-                  politiciansController.update();
-                  Get.back();
+                  if (politiciansController
+                          .localPoliticianModel.value.isAddingVolunteerExp ==
+                      true) {
+                    politiciansController.localPoliticianModel.value
+                        .isAddingVolunteerExp = false;
+                    politiciansController.update();
+                  } else {
+                    politiciansController.localPoliticianModel.value =
+                        AddPoliticianMD();
+                    politiciansController.localVolunteerExperienceModel.value =
+                        VolunteerWorkExpModel();
+                    politiciansController.update();
+                    Get.back();
+                  }
                 },
                 showBackButton: true,
                 centerTitle: false,

@@ -34,6 +34,7 @@ class UserController extends GetxController
   RxString token = "".obs;
   File? profileImage;
   File? coverImage;
+  RxBool isProfilePublic = true.obs;
   GlobalKey<FormState> userDetailsKey = GlobalKey();
   Rx<UserGlobal> userModel = UserGlobal().obs;
   TextEditingController dobController = TextEditingController();
@@ -44,13 +45,19 @@ class UserController extends GetxController
 
   @override
   Future<void> onInit() async {
-    super.onInit();
     timelineInfoTabController = TabController(length: 4, vsync: this);
+    super.onInit();
     listenToUserProfileScrollingState();
   }
 
   updateIsGuest(bool value) {
     isGuest.value = value;
+    update();
+  }
+
+  updateProfilePrivacy(bool value) {
+    isProfilePublic.value = value;
+    log("value: ${value}");
     update();
   }
 
@@ -363,12 +370,15 @@ class UserController extends GetxController
       userModel.value.profileImage = profile;
       update();
       saveInfoInHive(userModel.value, isUpdate: true);
+      Get.put(ProfileViewController());
+      Get.find<ProfileViewController>().userGlobal.value.profileImage = profile;
+      Get.find<ProfileViewController>().update();
     }
     if (cover != null) {
       userModel.value.coverImage = cover;
       saveInfoInHive(userModel.value, isUpdate: true);
       Get.put(ProfileViewController());
-      Get.find<ProfileViewController>().userGlobal.value = userModel.value;
+      Get.find<ProfileViewController>().userGlobal.value.coverImage = cover;
       Get.find<ProfileViewController>().update();
     }
     update();
@@ -493,9 +503,10 @@ class UserController extends GetxController
     }
   }
 
-  goToUserProfileDetailsScreen() {
+  goToUserProfileDetailsScreen({int? id}) {
     Get.put(ProfileViewController());
-    getUserDetailsRequest(userModel.value.id!);
+    Get.find<ProfileViewController>().userGlobal.value = UserGlobal();
+    getUserDetailsRequest(id ?? userModel.value.id!);
     Get.toNamed(routesUserProfile)?.then((value) {
       Get.delete<ProfileViewController>();
       Get.delete<MediaPreviewController>();
@@ -515,6 +526,7 @@ class UserController extends GetxController
         Get.find<ProfileViewController>().userGlobal.value =
             UserGlobal.fromJson(generalResponseModel.data);
         Util.dismiss();
+        Get.find<ProfileViewController>().update();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

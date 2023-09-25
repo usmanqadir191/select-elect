@@ -2,17 +2,25 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/find_your_ballot/candidate.dart';
 import 'package:select_elect/model/global/find_your_ballot/find_your_ballot.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/global_politician_model.dart';
+import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/home_repository.dart';
+import 'package:select_elect/screens/components/expandable_general_text.dart';
+import 'package:select_elect/screens/home/component/table_row.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -24,14 +32,13 @@ class HomeController extends GetxController
   ScrollController? scrollController = ScrollController();
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   final GlobalKey<FormState> formKey = GlobalKey();
-
+  TextEditingController addressSearchController = TextEditingController();
   RxBool isClose = false.obs;
   RxBool isProfileScroll = false.obs;
   RxInt ballotResultSelectIndex = 0.obs;
-  int? ballotResultCompareIndexOne;
-  int? ballotResultCompareIndexTwo;
   RxBool showCompare = false.obs;
-  RxList<String> compareList = <String>[].obs;
+  RxList<Candidates> compareList = <Candidates>[].obs;
+  RxList<GlobalPoliticianModel> compareResult = <GlobalPoliticianModel>[].obs;
   RxInt currentPage = 0.obs;
   RxInt postInfoCurrentTab = 0.obs;
   Rx<CreatePostModel> createPostModel = CreatePostModel().obs;
@@ -68,9 +75,8 @@ class HomeController extends GetxController
 
   @override
   Future<void> onInit() async {
-    super.onInit();
-    tabController = TabController(length: 5, vsync: this);
     addListenerToFindYourBallotListing();
+    tabController = TabController(length: 5, vsync: this);
     scrollController!.addListener(() {
       if (scrollController!.position.userScrollDirection ==
           ScrollDirection.forward) {
@@ -83,6 +89,7 @@ class HomeController extends GetxController
         update();
       }
     });
+    super.onInit();
   }
 
   closeHomePopUp(bool value) {
@@ -90,18 +97,31 @@ class HomeController extends GetxController
     update();
   }
 
+  showHideMarkerIcon() {
+    if (addressSearchController.text.isEmpty) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   updateBallotResultSelectedIndex(int value) {
     ballotResultSelectIndex.value = value;
     update();
   }
 
-  updateBallotCompareIndexOne(int value) {
-    ballotResultCompareIndexOne = value;
-    update();
-  }
-
-  updateBallotCompareIndexTwo(int value) {
-    ballotResultCompareIndexTwo = value;
+  updateCompareList(Candidates candidate) {
+    if (compareList.contains(candidate)) {
+      compareList.remove(candidate);
+      update();
+    } else {
+      if (compareList.length < 2) {
+        compareList.add(candidate);
+      }
+    }
+    if (compareList.isEmpty) {
+      showCompare.value = false;
+    }
     update();
   }
 
@@ -207,6 +227,282 @@ class HomeController extends GetxController
     update();
   }
 
+  ///get current position if any
+  ///
+  PoliticalExperienceModel? getCurrentPosition(
+      List<PoliticalExperienceModel> experiences) {
+    PoliticalExperienceModel politicalExperienceModel =
+        PoliticalExperienceModel();
+    if (experiences.isNotEmpty) {
+      politicalExperienceModel = experiences.first;
+      for (PoliticalExperienceModel experienceModel in experiences) {
+        if (int.parse(
+                experienceModel.endYear ?? DateTime.now().year.toString()) >
+            (int.parse(politicalExperienceModel.endYear ??
+                DateTime.now().year.toString()))) {
+          politicalExperienceModel = experienceModel;
+        }
+      }
+    }
+    if (int.parse(politicalExperienceModel.endYear ??
+                (DateTime.now().year - 1).toString()) >=
+            DateTime.now().year &&
+        politicalExperienceModel.wasElected == true) {
+      return politicalExperienceModel;
+    } else {
+      return null;
+    }
+  }
+
+  ///political experiences comparing listing
+  ///
+  List<TableRow> politicalExperiences() {
+    List<TableRow> politicalExperienceRows = [];
+    for (int i = 0;
+        i <
+            ((compareResult.first.politicalExperiences?.length ?? 0) >
+                    (compareResult.last.politicalExperiences?.length ?? 0)
+                ? (compareResult.first.politicalExperiences?.length ?? 0)
+                : (compareResult.last.politicalExperiences?.length ?? 0));
+        i++) {
+      politicalExperienceRows.add(TableRow(children: [
+        (compareResult.first.politicalExperiences?.length ?? 0) > i
+            ? TableRowTile(
+                showBadge:
+                    compareResult.first.politicalExperiences![i].wasElected ??
+                        false,
+                badgeText:
+                    compareResult.first.politicalExperiences![i].wasElected ==
+                            true
+                        ? 'Success'
+                        : null,
+                value: compareResult.first.politicalExperiences?[i].position !=
+                        null
+                    ? (compareResult.first.politicalExperiences?[i].position
+                            ?.positionName ??
+                        AppTexts.notAvailable)
+                    : AppTexts.notAvailable,
+                heading: compareResult.first.politicalExperiences?[i].endYear ??
+                    AppTexts.notAvailable)
+            : const TableRowTile(
+                showBadge: false, value: "", heading: AppTexts.notAvailable),
+        (compareResult.last.politicalExperiences?.length ?? 0) > i
+            ? TableRowTile(
+                showBadge:
+                    compareResult.last.politicalExperiences![i].wasElected ??
+                        false,
+                badgeColor:
+                    compareResult.last.politicalExperiences![i].wasElected ==
+                            false
+                        ? AppColors.stateWarning500
+                        : null,
+                badgeText:
+                    compareResult.last.politicalExperiences![i].wasElected ==
+                            true
+                        ? "Success"
+                        : null,
+                value: compareResult.last.politicalExperiences?[i].position !=
+                        null
+                    ? (compareResult.last.politicalExperiences?[i].position
+                            ?.positionName ??
+                        AppTexts.notAvailable)
+                    : AppTexts.notAvailable,
+                heading: compareResult.last.politicalExperiences?[i].endYear ??
+                    AppTexts.notAvailable)
+            : const TableRowTile(value: "", heading: AppTexts.notAvailable),
+      ]));
+    }
+    return politicalExperienceRows;
+  }
+
+  ///professional experiences comparing listing
+  ///
+  List<TableRow> professionalExperiences() {
+    List<TableRow> professionalExperienceRows = [];
+    for (int i = 0;
+        i <
+            ((compareResult.first.professionalExperiences?.length ?? 0) >
+                    (compareResult.last.professionalExperiences?.length ?? 0)
+                ? (compareResult.first.professionalExperiences?.length ?? 0)
+                : (compareResult.last.professionalExperiences?.length ?? 0));
+        i++) {
+      professionalExperienceRows.add(
+        TableRow(children: [
+          (compareResult.first.professionalExperiences?.length ?? 0) > i
+              ? TableRowTile(
+                  valueWidget: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${compareResult.first.professionalExperiences?[i].jobTitle ?? ""} – ${compareResult.first.professionalExperiences?[i].company ?? ""}",
+                        style: AppTextStyle.bodySmallBold,
+                      ),
+                      GeneralExpandableText(
+                        max: 0.5,
+                        text: compareResult.first.professionalExperiences?[i]
+                                .roleDescription ??
+                            "",
+                        collapseTextName: " read less",
+                        expandTextName: " read more",
+                      ),
+                    ],
+                  ),
+                  heading:
+                      "${compareResult.first.professionalExperiences?[i].startYear} - ${compareResult.first.professionalExperiences?[i].endYear}",
+                  style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp,
+                  ))
+              : TableRowTile(
+                  valueWidget: Column(
+                    children: [
+                      Text(
+                        "",
+                        style: AppTextStyle.bodySmallBold,
+                      ),
+                    ],
+                  ),
+                  heading: AppTexts.notAvailable,
+                  style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp,
+                  )),
+          (compareResult.last.professionalExperiences?.length ?? 0) > i
+              ? TableRowTile(
+                  valueWidget: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${compareResult.last.professionalExperiences?[i].jobTitle ?? ""} – ${compareResult.last.professionalExperiences?[i].company ?? ""}",
+                        style: AppTextStyle.bodySmallBold,
+                      ),
+                      GeneralExpandableText(
+                        max: 0.5,
+                        text: compareResult.last.professionalExperiences?[i]
+                                .roleDescription ??
+                            "",
+                        collapseTextName: " read less",
+                        expandTextName: " read more",
+                      ),
+                    ],
+                  ),
+                  heading:
+                      "${compareResult.last.professionalExperiences?[i].startYear} - ${compareResult.last.professionalExperiences?[i].endYear}",
+                  style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp,
+                  ))
+              : TableRowTile(
+                  valueWidget: Column(
+                    children: [
+                      Text(
+                        "",
+                        style: AppTextStyle.bodySmallBold,
+                      )
+                    ],
+                  ),
+                  heading: AppTexts.notAvailable,
+                  style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp,
+                  ),
+                ),
+        ]),
+      );
+    }
+    return professionalExperienceRows;
+  }
+
+  ///professional experiences comparing listing
+  ///
+  List<TableRow> volunteerExperiences() {
+    List<TableRow> volunteerExperienceRows = [];
+    for (int i = 0;
+        i <
+            ((compareResult.first.volunteerWorks?.length ?? 0) >
+                    (compareResult.last.volunteerWorks?.length ?? 0)
+                ? (compareResult.first.volunteerWorks?.length ?? 0)
+                : (compareResult.last.volunteerWorks?.length ?? 0));
+        i++) {
+      volunteerExperienceRows.add(
+        TableRow(children: [
+          (compareResult.first.volunteerWorks?.length ?? 0) > i
+              ? TableRowTile(
+                  valueWidget: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${compareResult.first.volunteerWorks?[i].volunteerTitle ?? ""} – ${compareResult.first.volunteerWorks?[i].organization ?? ""}",
+                        style: AppTextStyle.bodySmallBold,
+                      ),
+                      GeneralExpandableText(
+                        max: 0.5,
+                        text: compareResult
+                                .first.volunteerWorks?[i].roleDescription ??
+                            "",
+                        collapseTextName: " read less",
+                        expandTextName: " read more",
+                      ),
+                    ],
+                  ),
+                  heading:
+                      "${compareResult.first.volunteerWorks?[i].startYear} - ${compareResult.first.volunteerWorks?[i].endYear}",
+                  style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp,
+                  ))
+              : TableRowTile(
+                  valueWidget: Column(
+                    children: [
+                      Text(
+                        "",
+                        style: AppTextStyle.bodySmallBold,
+                      ),
+                    ],
+                  ),
+                  heading: AppTexts.notAvailable,
+                  style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp,
+                  )),
+          (compareResult.last.volunteerWorks?.length ?? 0) > i
+              ? TableRowTile(
+                  valueWidget: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${compareResult.last.volunteerWorks?[i].volunteerTitle ?? ""} – ${compareResult.last.volunteerWorks?[i].organization ?? ""}",
+                        style: AppTextStyle.bodySmallBold,
+                      ),
+                      GeneralExpandableText(
+                        max: 0.5,
+                        text: compareResult
+                                .last.volunteerWorks?[i].roleDescription ??
+                            "",
+                        collapseTextName: " read less",
+                        expandTextName: " read more",
+                      ),
+                    ],
+                  ),
+                  heading:
+                      "${compareResult.last.volunteerWorks?[i].startYear} - ${compareResult.last.volunteerWorks?[i].endYear}",
+                  style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp,
+                  ))
+              : TableRowTile(
+                  valueWidget: Column(
+                    children: [
+                      Text(
+                        "",
+                        style: AppTextStyle.bodySmallBold,
+                      )
+                    ],
+                  ),
+                  heading: AppTexts.notAvailable,
+                  style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp,
+                  ),
+                ),
+        ]),
+      );
+    }
+    return volunteerExperienceRows;
+  }
+
   ///function to add listener to find your ballot listing scroll
   ///
   addListenerToFindYourBallotListing() {
@@ -284,6 +580,39 @@ class HomeController extends GetxController
     }
     Util.dismiss();
     findYourBallotListing ??= [];
+    update();
+  }
+
+  ///get parties listing added by me
+  ///
+  compareTwoCandidates(List<int> ids) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await HomeRepository().compareRepoFunction(ids);
+      if (generalResponseModel?.status?.success == true) {
+        compareResult.value = List<GlobalPoliticianModel>.from(
+            generalResponseModel?.data
+                .map((e) => GlobalPoliticianModel.fromJson(e))).toList();
+        Util.dismiss();
+        if (compareResult.isNotEmpty) {
+          Get.toNamed(routeHomeBallotCompareResult);
+        } else {
+          Util.showToast("No comparing data found");
+        }
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in compare request => ${e.toString()}");
+    }
+    Util.dismiss();
     update();
   }
 }

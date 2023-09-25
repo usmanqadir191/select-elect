@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -31,15 +30,13 @@ class HomeBallotResult extends StatelessWidget {
           onLeadingTap: () {
             if (homeController.showCompare.isTrue) {
               homeController.compareList.clear();
-              homeController.ballotResultCompareIndexOne = null;
-              homeController.ballotResultCompareIndexTwo = null;
               homeController.updateShowCompare(false);
             } else {
               Get.back();
             }
           },
           title: homeController.showCompare.isFalse
-              ? '${homeController.findYourBallotAddress.value}, ${homeController.findYourBallotYear}'
+              ? '${homeController.addressSearchController.text}, ${homeController.findYourBallotYear}'
               : AppTexts.compare,
           centerTitle: false,
           actions: [
@@ -49,31 +46,37 @@ class HomeBallotResult extends StatelessWidget {
                 GestureDetector(
                   onTap: () {},
                   child: Container(
-                      margin: EdgeInsets.only(right: 16.w),
-                      child: SvgPicture.asset(AppAssets.compareFilter)),
+                      margin: EdgeInsets.only(right: 8.w),
+                      child: SvgPicture.asset(
+                        AppAssets.compareFilter,
+                        height: 40.h,
+                      )),
                 ),
-                SizedBox(
-                  height: 32.h,
-                  child: Center(
-                    child: MainButton(
-                      title: 'Compare',
-                      isActive: true,
-                      onTap: () {
-                        homeController.updateShowCompare(true);
-                        Util.showErrorSnackBar(AppTexts.selectTwoCandidate);
-                      },
-                      borderRadius: 8.r,
-                      titleStyle: AppTextStyle.bodySmallBold
-                          .copyWith(color: AppColors.white),
-                      textColor: AppColors.white,
-                      padding:
-                          EdgeInsets.only(left: 8.w, right: 8.w, bottom: 3.h),
+                if (homeController.compareList.isEmpty)
+                  SizedBox(
+                    height: 35.h,
+                    child: Center(
+                      child: MainButton(
+                        height: 34.h,
+                        title: 'Compare',
+                        isActive: true,
+                        onTap: () {
+                          homeController.updateShowCompare(true);
+                          Util.showErrorSnackBar(AppTexts.selectTwoCandidate);
+                        },
+                        borderRadius: 8.r,
+                        titleStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.white),
+                        textColor: AppColors.white,
+                        padding:
+                            EdgeInsets.only(left: 8.w, right: 8.w, bottom: 3.h),
+                      ),
                     ),
                   ),
-                ),
-                WidgetSpacer(
-                  width: 16.w,
-                )
+                if (homeController.compareList.isEmpty)
+                  WidgetSpacer(
+                    width: 16.w,
+                  )
               ],
             ),
           ],
@@ -146,7 +149,9 @@ class HomeBallotResult extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Text(
-                            "Joseph R. Biden",
+                            homeController.compareList.first.politicianDetail
+                                    ?.page?.displayName ??
+                                "",
                             style: AppTextStyle.bodySmallRegular,
                           ),
                           SizedBox(
@@ -157,7 +162,11 @@ class HomeBallotResult extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            "Donald J. Trump",
+                            homeController.compareList.length < 2
+                                ? "@second candidate"
+                                : (homeController.compareList.last
+                                        .politicianDetail?.page?.displayName ??
+                                    ""),
                             style: AppTextStyle.bodySmallRegular,
                           )
                         ],
@@ -175,7 +184,14 @@ class HomeBallotResult extends StatelessWidget {
                             ? true
                             : false,
                         onTap: () {
-                          Get.toNamed(routeHomeBallotCompareResult);
+                          if (homeController.compareList.length == 2) {
+                            homeController.compareTwoCandidates([
+                              homeController
+                                  .compareList.first.politicianDetail!.id!,
+                              homeController
+                                  .compareList.last.politicianDetail!.id!
+                            ]);
+                          }
                         },
                         textColor: homeController.compareList.length == 2
                             ? AppColors.white

@@ -9,6 +9,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -63,12 +64,14 @@ class PoliticianController extends GetxController
   RxBool issueAdd = false.obs;
   RxString selectDateOfBirth = ''.obs;
   RxString gender = "Male".obs;
+  RxBool isProfilePublic = true.obs;
   PoliticianRepository politicianRepository = PoliticianRepository();
   GlobalKey<FormState> politicianNamesKey = GlobalKey();
   GlobalKey<FormState> politicianOfficialKey = GlobalKey();
   TextEditingController dobController = TextEditingController();
   GlobalPaginationModel myPoliticiansListingPagination =
       GlobalPaginationModel();
+  RxBool isProfileUnderReview = true.obs;
   TextEditingController positionController = TextEditingController();
 
   ///listing scroll controllers
@@ -93,6 +96,13 @@ class PoliticianController extends GetxController
       addListenerToPoliticiansScrolling();
     }
     super.onInit();
+  }
+
+  ///update profile privacy function
+  ///
+  updateProfilePrivacy(bool value) {
+    isProfilePublic.value = value;
+    update();
   }
 
   ///adding listeners to listings
@@ -120,6 +130,13 @@ class PoliticianController extends GetxController
       currentStep.value = step;
       update();
     }
+  }
+
+  ///update is profile underReview
+  ///
+  closeUnderReviewMessage() {
+    politicianDetail?.page?.isUnderReview = false;
+    update();
   }
 
   ///function to update GenderSelection
@@ -542,7 +559,7 @@ class PoliticianController extends GetxController
           int.parse(politicalExperience.endYear!)) {
         currentPositionStatus.value = politicalExperience;
         update();
-        return currentPositionStatus;
+        return currentPositionStatus.value;
       }
     }
     update();
@@ -718,10 +735,14 @@ class PoliticianController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       politicianDetail?.page?.isFollowed = true;
-      int? followers =
-          int.parse(politicianDetail?.page?.followersCount.toString() ?? "0");
-      followers += 1;
-      politicianDetail?.page?.followersCount = followers.toString();
+      getPoliticianDetailRequest(politicianDetail!.id!);
+      Get.find<DiscoverSearchController>().getDiscoverMainData();
+      Get.find<DiscoverSearchController>().getDiscoverMainData(
+          searchText:
+              Get.find<DiscoverSearchController>().searchController.text);
+      Get.find<DiscoverSearchController>().getSuggestedSeeAllListing(
+        updatePage: false,
+      );
       update();
     }
   }
@@ -730,16 +751,20 @@ class PoliticianController extends GetxController
   ///
   unfollowButtonOnTap() async {
     GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().followRequest(
+        await Get.find<CommonApiController>().unfollowRequest(
             PageTypeEnums.Page.name,
             politicianDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       politicianDetail?.page?.isFollowed = true;
-      int? followers =
-          int.parse(politicianDetail?.page?.followersCount.toString() ?? "0");
-      followers -= 1;
-      politicianDetail?.page?.followersCount = followers.toString();
+      getPoliticianDetailRequest(politicianDetail!.id!);
+      Get.find<DiscoverSearchController>().getDiscoverMainData();
+      Get.find<DiscoverSearchController>().getDiscoverMainData(
+          searchText:
+              Get.find<DiscoverSearchController>().searchController.text);
+      Get.find<DiscoverSearchController>()
+          .getSuggestedSeeAllListing(updatePage: false);
+      Get.find<DiscoverSearchController>().update();
       update();
       update();
     }
@@ -755,10 +780,7 @@ class PoliticianController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       politicianDetail?.page?.isLiked = true;
-      int? likes =
-          int.parse(politicianDetail?.page?.likesCount.toString() ?? "0");
-      likes += 1;
-      politicianDetail?.page?.likesCount = likes.toString();
+      getPoliticianDetailRequest(politicianDetail!.id!);
       update();
       update();
     }
@@ -774,11 +796,7 @@ class PoliticianController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       politicianDetail?.page?.isLiked = false;
-      politicianDetail?.page?.likesCount ??= 0;
-      int? likes =
-          int.parse(politicianDetail?.page?.likesCount.toString() ?? "0");
-      likes -= 1;
-      politicianDetail?.page?.likesCount = likes.toString();
+      getPoliticianDetailRequest(politicianDetail!.id!);
       update();
     }
   }
@@ -788,12 +806,15 @@ class PoliticianController extends GetxController
   likesOnTap() {
     Get.find<HomeController>().tabController.animateTo(3);
     Get.put(StatesController());
+    Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
         action: StatesEnums.Likers.name);
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
         action: StatesEnums.Followers.name);
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
         action: StatesEnums.Followings.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Endorsements.name);
     Get.toNamed(
       routePoliticianProfileStats,
       arguments: [
@@ -808,15 +829,18 @@ class PoliticianController extends GetxController
   endorsedOnTap() {
     Get.find<HomeController>().tabController.animateTo(1);
     Get.put(StatesController());
+    Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
     if (isPrivateView.isTrue) {
       Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-          action: StatesEnums.Endorsements.name);
+          action: StatesEnums.Endorsed.name);
       Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
           action: StatesEnums.Likers.name);
       Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
           action: StatesEnums.Followers.name);
       Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
           action: StatesEnums.Followings.name);
+      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+          action: StatesEnums.Endorsements.name);
     } else {
       Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
           action: StatesEnums.Endorsements.name);
@@ -834,12 +858,15 @@ class PoliticianController extends GetxController
   ///
   followersOnTap() {
     Get.put(StatesController());
+    Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
         action: StatesEnums.Followers.name);
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
         action: StatesEnums.Likers.name);
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
         action: StatesEnums.Followings.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Endorsements.name);
     Get.toNamed(
       routePoliticianProfileStats,
       arguments: [
@@ -853,8 +880,9 @@ class PoliticianController extends GetxController
   ///
   endorsementsOnTap() {
     Get.put(StatesController());
+    Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Endorsed.name);
+        action: StatesEnums.Endorsements.name);
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
         action: StatesEnums.Likers.name);
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
@@ -1131,6 +1159,8 @@ class PoliticianController extends GetxController
   ///
   getPoliticianDetailRequest(int id) async {
     currentPoliticianId.value = id;
+    currentPositionStatus.value = PoliticalExperienceModel();
+    update();
     try {
       GeneralResponseModel? generalResponseModel =
           await politicianRepository.getPoliticianDetailRepo(id);

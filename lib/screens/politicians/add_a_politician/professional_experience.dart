@@ -29,12 +29,20 @@ class ProfessionalExperienceScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 onLeadingTap: () {
-                  politiciansController.localPoliticianModel.value =
-                      AddPoliticianMD();
-                  politiciansController.localProfessionalExperience.value =
-                      ProfessionalExperienceModel();
-                  politiciansController.update();
-                  Get.back();
+                  if (politiciansController
+                          .localPoliticianModel.value.isAddingProfessionalExp ==
+                      true) {
+                    politiciansController.localPoliticianModel.value
+                        .isAddingProfessionalExp = false;
+                    politiciansController.update();
+                  } else {
+                    politiciansController.localPoliticianModel.value =
+                        AddPoliticianMD();
+                    politiciansController.localProfessionalExperience.value =
+                        ProfessionalExperienceModel();
+                    politiciansController.update();
+                    Get.back();
+                  }
                 },
                 showBackButton: true,
                 centerTitle: false,

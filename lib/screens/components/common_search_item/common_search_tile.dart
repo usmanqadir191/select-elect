@@ -11,7 +11,7 @@ class CommonSearchTile extends StatelessWidget {
   final bool? isRecent;
   final String searchText;
   final String? imageUrl;
-  final Function() onTap;
+  final Function() onTap, removeOnTap;
 
   const CommonSearchTile({
     super.key,
@@ -19,62 +19,69 @@ class CommonSearchTile extends StatelessWidget {
     required this.searchText,
     required this.onTap,
     this.imageUrl,
+    required this.removeOnTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          isRecent == true
-              ? Expanded(
-                  flex: 0,
-                  child: SvgPicture.asset(
-                    AppAssets.recentSvg,
-                    width: 22.w,
-                    height: 22.w,
-                    fit: BoxFit.scaleDown,
-                  ),
-                )
-              : imageUrl != null && imageUrl!.isNotEmpty
-                  ? Expanded(
-                      flex: 0,
-                      child: ClipOval(
-                        child: CommonCacheNetworkLetter(
-                          imgUrl: imageUrl ?? "",
-                          height: 24.w,
-                          width: 24.w,
-                          errorImg: "Ac",
-                          boxFit: BoxFit.cover,
-                          borderRadius: kBorderRadius8,
-                          // isPending: false,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            isRecent == true
+                ? Expanded(
+                    flex: 0,
+                    child: SvgPicture.asset(
+                      AppAssets.recentSvg,
+                      width: 22.w,
+                      height: 22.w,
+                      fit: BoxFit.scaleDown,
+                    ),
+                  )
+                : imageUrl != null && imageUrl!.isNotEmpty
+                    ? Expanded(
+                        flex: 0,
+                        child: ClipOval(
+                          child: CommonCacheNetworkLetter(
+                            imgUrl: imageUrl ?? "",
+                            height: 24.w,
+                            width: 24.w,
+                            errorImg: "Ac",
+                            boxFit: BoxFit.cover,
+                            borderRadius: kBorderRadius8,
+                            // isPending: false,
+                          ),
+                        ),
+                      )
+                    : Expanded(
+                        flex: 0,
+                        child: SvgPicture.asset(
+                          AppAssets.search1,
+                          width: 22.w,
+                          height: 22.w,
                         ),
                       ),
-                    )
-                  : Expanded(
-                      flex: 0,
-                      child: SvgPicture.asset(
-                        AppAssets.search1,
-                        width: 22.w,
-                        height: 22.w,
-                      ),
-                    ),
-          WidgetSpacer(
-            width: 16.w,
-          ),
-          Expanded(
-            flex: 10,
-            child: Text(
-              searchText,
-              style: AppTextStyle.bodyNormalRegular,
+            WidgetSpacer(
+              width: 16.w,
             ),
-          ),
-          SvgPicture.asset(
-            AppAssets.cross,
-          ),
-        ],
+            Expanded(
+              flex: 10,
+              child: Text(
+                searchText,
+                style: AppTextStyle.bodyNormalRegular,
+              ),
+            ),
+            GestureDetector(
+              onTap: removeOnTap,
+              child: SvgPicture.asset(
+                AppAssets.cross,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

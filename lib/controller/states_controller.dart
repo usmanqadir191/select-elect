@@ -11,7 +11,8 @@ import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/states_models/EndorsedModel.dart';
 import 'package:select_elect/model/global/states_models/Endorsement.dart';
-import 'package:select_elect/model/global/states_models/Follower.dart';
+import 'package:select_elect/model/global/states_models/follower.dart';
+import 'package:select_elect/model/global/states_models/following.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/endorsement_model.dart';
 import 'package:select_elect/model/local/volunteer_model.dart';
@@ -29,7 +30,7 @@ class StatesController extends GetxController {
   List<GlobalVendorModel>? myVendors;
 
   List<Follower>? followers;
-  List<Follower>? followings;
+  List<Following>? followings;
   List<Follower>? likings;
   List<Follower>? likers;
   List<Endorsement>? endorsements;
@@ -45,9 +46,25 @@ class StatesController extends GetxController {
   GlobalPaginationModel endorsementsPagination = GlobalPaginationModel();
   GlobalPaginationModel endorsedPagination = GlobalPaginationModel();
 
+  ///scroll controllers
+  ///
+  ScrollController followersScrollController = ScrollController();
+  ScrollController followingsScrollController = ScrollController();
+  ScrollController endorsementsScrollController = ScrollController();
+  ScrollController endorsedScrollController = ScrollController();
+  ScrollController volunteeredScrollController = ScrollController();
+  ScrollController likersScrollController = ScrollController();
+  ScrollController likingsScrollController = ScrollController();
+
   ///on in it
   @override
   onInit() {
+    addListenerToFollowersListing();
+    addListenerToFollowingsListing();
+    addListenerToEndorsedListing();
+    addListenerToEndorsementsListing();
+    addListenerToLikersListing();
+    addListenerToLikingsListing();
     super.onInit();
   }
 
@@ -79,6 +96,110 @@ class StatesController extends GetxController {
     update();
   }
 
+  ///adding listener to states lsiting
+  ///
+  ///function to add listener to followers listing
+  ///
+  addListenerToFollowersListing() {
+    followersScrollController.addListener(() {
+      if (followersScrollController.position.maxScrollExtent ==
+          followersScrollController.position.pixels) {
+        if ((followersPagination.currentPage ?? 0) <
+            (followersPagination.lastPage ?? 0)) {
+          getStatesListing(currentId!,
+              action: StatesEnums.Followers.name,
+              type: PageTypeEnums.User.name,
+              updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///function to add listener to followings listing
+  ///
+  addListenerToFollowingsListing() {
+    followingsScrollController.addListener(() {
+      if (followingsScrollController.position.maxScrollExtent ==
+          followingsScrollController.position.pixels) {
+        if ((followingsPagination.currentPage ?? 0) <
+            (followingsPagination.lastPage ?? 0)) {
+          getStatesListing(currentId!,
+              action: StatesEnums.Followings.name,
+              type: PageTypeEnums.User.name,
+              updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///function to add listener to followings listing
+  ///
+  addListenerToEndorsedListing() {
+    endorsedScrollController.addListener(() {
+      if (endorsedScrollController.position.maxScrollExtent ==
+          endorsedScrollController.position.pixels) {
+        if ((endorsedPagination.currentPage ?? 0) <
+            (endorsedPagination.lastPage ?? 0)) {
+          getStatesListing(currentId!,
+              action: StatesEnums.Endorsed.name,
+              type: PageTypeEnums.User.name,
+              updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///function to add listener to followings listing
+  ///
+  addListenerToLikingsListing() {
+    likingsScrollController.addListener(() {
+      if (likingsScrollController.position.maxScrollExtent ==
+          likingsScrollController.position.pixels) {
+        if ((likingsPagination.currentPage ?? 0) <
+            (likingsPagination.lastPage ?? 0)) {
+          getStatesListing(currentId!,
+              action: StatesEnums.Likings.name,
+              type: PageTypeEnums.Page.name,
+              updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///function to add listener to followings listing
+  ///
+  addListenerToLikersListing() {
+    likersScrollController.addListener(() {
+      if (likersScrollController.position.maxScrollExtent ==
+          likersScrollController.position.pixels) {
+        if ((likersPagination.currentPage ?? 0) <
+            (likersPagination.lastPage ?? 0)) {
+          getStatesListing(currentId!,
+              action: StatesEnums.Likers.name,
+              type: PageTypeEnums.Page.name,
+              updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///function to add listener to followings listing
+  ///
+  addListenerToEndorsementsListing() {
+    endorsementsScrollController.addListener(() {
+      if (endorsementsScrollController.position.maxScrollExtent ==
+          endorsementsScrollController.position.pixels) {
+        if ((endorsementsPagination.currentPage ?? 0) <
+            (endorsementsPagination.lastPage ?? 0)) {
+          getStatesListing(currentId!,
+              action: StatesEnums.Endorsements.name,
+              type: PageTypeEnums.User.name,
+              updatePage: true);
+        }
+      }
+    });
+  }
+
   ///updating followers data
   ///
   addDataToFollowers(GeneralResponseModel? generalResponseModel,
@@ -103,12 +224,13 @@ class StatesController extends GetxController {
       {bool? updatePage = false}) {
     if (updatePage!) {
       followings ??= [];
-      followings!.addAll(List<Follower>.from(
-              generalResponseModel?.data.map((e) => Follower.fromJson(e)))
+      followings!.addAll(List<Following>.from(
+              generalResponseModel?.data.map((e) => Following.fromJson(e)))
           .toList());
     } else {
-      followings = List<Follower>.from(
-          generalResponseModel?.data.map((e) => Follower.fromJson(e))).toList();
+      followings = List<Following>.from(
+              generalResponseModel?.data.map((e) => Following.fromJson(e)))
+          .toList();
     }
     followingsPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
@@ -196,11 +318,36 @@ class StatesController extends GetxController {
       {String? action = "Followers",
       String? type,
       bool? updatePage = false}) async {
+    int currentPage = 1;
+    if (updatePage!) {
+      if (action == StatesEnums.Followers.name) {
+        currentPage = (followersPagination.currentPage ?? 0) + 1;
+      }
+      if (action == StatesEnums.Followings.name) {
+        currentPage = (followingsPagination.currentPage ?? 0) + 1;
+      }
+      if (action == StatesEnums.Likers.name) {
+        currentPage = (likersPagination.currentPage ?? 0) + 1;
+      }
+      if (action == StatesEnums.Likings.name) {
+        currentPage = (likingsPagination.currentPage ?? 0) + 1;
+      }
+      if (action == StatesEnums.Endorsements.name) {
+        currentPage = (endorsementsPagination.currentPage ?? 0) + 1;
+      }
+      if (action == StatesEnums.Endorsed.name) {
+        currentPage = (endorsedPagination.currentPage ?? 0) + 1;
+      }
+    }
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
           .getStatesListingRepoFunction(ApiHelper()
               .getCustomStatesListingParams(
-                  action: action, type: type, id: id));
+                  action: action,
+                  type: type,
+                  id: id,
+                  page: currentPage,
+                  perPage: 15));
       if (generalResponseModel?.status?.success == true) {
         if (action == StatesEnums.Followers.name) {
           addDataToFollowers(generalResponseModel, updatePage: updatePage);
@@ -231,6 +378,8 @@ class StatesController extends GetxController {
       log("exception in get states listing => ${e.toString()}");
     }
     followers ??= [];
+    endorsements ??= [];
+    endorsedListing ??= [];
     followings ??= [];
     likers ??= [];
     likings ??= [];

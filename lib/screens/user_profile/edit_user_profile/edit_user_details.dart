@@ -115,7 +115,7 @@ class EditUserDetail extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonTextFieldNewWithLabel(
-                    outerLabelText: AppTexts.streetAddress,
+                    outerLabelText: AppTexts.address,
                     hintText: "",
                     initialText: userController.userLocalModel.value.address,
                     contentPadding:

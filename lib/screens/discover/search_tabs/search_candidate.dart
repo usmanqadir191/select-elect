@@ -3,8 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class SearchCandidate extends StatelessWidget {
@@ -19,7 +22,20 @@ class SearchCandidate extends StatelessWidget {
           if (pageType == PageTypeEnums.Politician.name) {
             return Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: ListView.builder(
+              child: discoverSearchController
+                  .discoverSearchModel?.suggestedPoliticians == null
+                  ? const ListViewShimmer(
+                totalItems: 6,
+              )
+                  : (discoverSearchController
+                  .discoverSearchModel?.suggestedPoliticians?.isEmpty ?? true)
+                  ? const Align(
+                  alignment: Alignment.center,
+                  child: NoPoliticianExist(
+                    title: "No Politicians Found",
+                    subTitle: "No records found against your search",
+                  ))
+                  : ListView.builder(
                 itemCount: discoverSearchController
                     .discoverSearchModel?.suggestedPoliticians?.length ??
                     0,
@@ -59,7 +75,46 @@ class SearchCandidate extends StatelessWidget {
                                 .suggestedPoliticians![index].page!
                                 .displayName!),
                         about: discoverSearchController.discoverSearchModel!
-                            .suggestedPoliticians![index].page?.about),
+                            .suggestedPoliticians![index].page?.about,
+                        onTap: () {
+                          discoverSearchController
+                              .addListenerToSuggestedPoliticiansScrollController();
+
+                          discoverSearchController
+                              .goToPoliticiansDetailsScreen(
+                              discoverSearchController
+                                  .discoverSearchModel!
+                                  .suggestedPoliticians![index]
+                                  .politicianDetails!
+                                  .id!,
+                              discoverSearchController
+                                  .discoverSearchModel!
+                                  .suggestedPoliticians![index]
+                                  .page!
+                                  .id!);
+                        },
+                        followOnTap: () {
+                          discoverSearchController.followUnFollowOnTap(
+                              discoverSearchController
+                                  .discoverSearchModel
+                              !.suggestedPoliticians![index]
+                                  .page
+                                  ?.isFollowed ==
+                                  true
+                                  ? 1
+                                  : 0,
+                              PageTypeEnums.Page.name,
+                              discoverSearchController.discoverSearchModel
+                              !.suggestedPoliticians![index]
+                                  .page!
+                                  .id!,
+                              Get
+                                  .find<UserController>()
+                                  .userModel
+                                  .value
+                                  .id!,
+                              PageTypeEnums.User.name);
+                        }),
                   );
                 },
               ),
@@ -68,7 +123,22 @@ class SearchCandidate extends StatelessWidget {
               PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
             return Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: ListView.builder(
+              child: discoverSearchController.discoverSearchModel
+                  ?.suggestedParties ==
+                  null
+                  ? const ListViewShimmer(
+                totalItems: 6,
+              )
+                  : (discoverSearchController
+                  .discoverSearchModel?.suggestedParties?.isEmpty ??
+                  true)
+                  ? const Align(
+                  alignment: Alignment.center,
+                  child: NoPoliticianExist(
+                    title: "No Data Found",
+                    subTitle: "No parties found against your search",
+                  ))
+                  : ListView.builder(
                 itemCount: discoverSearchController
                     .discoverSearchModel?.suggestedParties?.length ??
                     0,
@@ -117,7 +187,22 @@ class SearchCandidate extends StatelessWidget {
               PageTypeEnums.Organization.name) {
             return Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: ListView.builder(
+              child: discoverSearchController.discoverSearchModel
+                  ?.suggestedOrganizations ==
+                  null
+                  ? const ListViewShimmer(
+                totalItems: 6,
+              )
+                  : (discoverSearchController
+                  .discoverSearchModel?.suggestedOrganizations?.isEmpty ??
+                  true)
+                  ? const Align(
+                  alignment: Alignment.center,
+                  child: NoPoliticianExist(
+                    title: "No Data Found",
+                    subTitle: "No organizations found against your search",
+                  ))
+                  : ListView.builder(
                 itemCount: discoverSearchController
                     .discoverSearchModel?.suggestedOrganizations?.length ??
                     0,
@@ -169,7 +254,20 @@ class SearchCandidate extends StatelessWidget {
               PageTypeEnums.Vendor.name) {
             return Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: ListView.builder(
+              child: discoverSearchController
+                  .discoverSearchModel?.suggestedVendors == null
+                  ? const ListViewShimmer(
+                totalItems: 6,
+              )
+                  : (discoverSearchController
+                  .discoverSearchModel?.suggestedVendors?.isEmpty ?? true)
+                  ? const Align(
+                  alignment: Alignment.center,
+                  child: NoPoliticianExist(
+                    title: "No data found",
+                    subTitle: "No businesses found against your search",
+                  ))
+                  : ListView.builder(
                 itemCount: discoverSearchController
                     .discoverSearchModel?.suggestedVendors?.length ??
                     0,

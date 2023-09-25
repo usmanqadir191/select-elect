@@ -44,7 +44,7 @@ class UserGlobal {
     followersCount = json['followers_count'];
     followingsCount = json['followings_count'];
     volunteeredCount = json['volunteered_count'];
-    endorsedCount = json['endorsed_count'];
+    endorsedCount = json['endorsements_count'];
     isFollowed = json['is_followed'];
     isLiked = json['is_liked'];
     coverImage = json['banner_image'];

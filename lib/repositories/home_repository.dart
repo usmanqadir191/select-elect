@@ -22,4 +22,21 @@ class HomeRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///API function to get ballot details
+  ///
+  Future<GeneralResponseModel?> compareRepoFunction(List<int> ids) async {
+    try {
+      dynamic resultData = await super.post(
+          "comparePoliticians",
+          super.getApiUrls()[compareCandidates]!,
+          super.getAuthHeader(),
+          <String, dynamic>{"ids": ids});
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("get compare results repo exception => ${e.toString()}");
+      return null;
+    }
+  }
 }

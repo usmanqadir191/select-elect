@@ -50,43 +50,46 @@ class PoliticianProfileImage extends StatelessWidget {
         ),
         Positioned(
           bottom: 0.sp,
-          left: 145.w,
-          child: Stack(
-            children: [
-              Container(
-                height: 100.h,
-                width: 100.h,
-                decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.background, width: 1),
-                    shape: BoxShape.circle),
-                child: ClipOval(
-                    child: CommonCacheNetworkLetter(
-                  imgUrl: addBaseUrlToImagePath(profile),
+          left: 0,
+          right: 0,
+          child: Center(
+            child: Stack(
+              children: [
+                Container(
                   height: 100.h,
-                  width: 100.w,
-                  errorImg: errorImage,
-                  errorImageSize: 30.sp,
-                  showPadding: false,
-                )),
-              ),
-              if (isPublicView == false)
-                Positioned(
-                    bottom: 6.h,
-                    right: 0,
-                    left: 62.w,
-                    child: CommonIconButton(
-                      onTap: profilePicOnTap ?? () {},
-                      svg: AppAssets.camera,
-                      boxShape: BoxShape.circle,
-                      showBorder: false,
-                      iconSize: 16.h,
-                      isCenterAligned: true,
-                      fillColor: AppColors.primary,
-                      iconColor: AppColors.white,
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
-                    ))
-            ],
+                  width: 100.h,
+                  decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.background, width: 1),
+                      shape: BoxShape.circle),
+                  child: ClipOval(
+                      child: CommonCacheNetworkLetter(
+                    imgUrl: addBaseUrlToImagePath(profile),
+                    height: 100.h,
+                    width: 100.w,
+                    errorImg: errorImage,
+                    errorImageSize: 30.sp,
+                    showPadding: false,
+                  )),
+                ),
+                if (isPublicView == false)
+                  Positioned(
+                      bottom: 6.h,
+                      right: 0,
+                      left: 62.w,
+                      child: CommonIconButton(
+                        onTap: profilePicOnTap ?? () {},
+                        svg: AppAssets.camera,
+                        boxShape: BoxShape.circle,
+                        showBorder: false,
+                        iconSize: 16.h,
+                        isCenterAligned: true,
+                        fillColor: AppColors.primary,
+                        iconColor: AppColors.white,
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 8.w, vertical: 8.h),
+                      ))
+              ],
+            ),
           ),
         ),
         if (isPublicView == false)

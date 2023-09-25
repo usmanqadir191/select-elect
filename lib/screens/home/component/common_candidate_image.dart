@@ -14,6 +14,9 @@ class CommonCandidateImage extends StatelessWidget {
   final double? borderRadius;
   final BoxBorder? border;
   final String? errorImage;
+  final Alignment? alignment;
+
+  final double? errorImageFontSize;
 
   const CommonCandidateImage(
       {super.key,
@@ -25,7 +28,9 @@ class CommonCandidateImage extends StatelessWidget {
       this.index,
       this.name,
       this.borderRadius,
-      this.errorImage});
+      this.errorImage,
+      this.errorImageFontSize,
+      this.alignment});
 
   @override
   Widget build(BuildContext context) {
@@ -61,17 +66,18 @@ class CommonCandidateImage extends StatelessWidget {
                     child: Container(
                       width: height ?? 220.w,
                       height: width ?? 167.w,
-                      alignment: Alignment.topCenter,
+                      alignment: alignment ?? Alignment.topCenter,
                       decoration: BoxDecoration(
                           color: AppColors.secondary100,
                           borderRadius: BorderRadius.circular(kBorderRadius8)),
                       child: Padding(
-                        padding: EdgeInsets.only(top: 15.h),
+                        padding:
+                            EdgeInsets.only(top: alignment != null ? 0 : 15.h),
                         child: Text(
                           errorImage?.toString() ?? "",
                           textAlign: TextAlign.center,
                           style: AppTextStyle.bodySmallBold.copyWith(
-                            fontSize: 45.sp,
+                            fontSize: errorImageFontSize ?? 45.sp,
                             color: AppColors.secondary500,
                           ),
                         ),

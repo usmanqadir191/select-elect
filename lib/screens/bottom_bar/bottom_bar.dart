@@ -67,7 +67,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
           bottomNavigationBar: Container(
             height: ((GetPlatform.isIOS ? 50.h : 54.h) +
                 MediaQuery.of(context).padding.bottom),
-            width: double.infinity,
+            width: Get.width,
             padding:
                 EdgeInsets.only(bottom: Platform.isIOS ? 30.h : 0.h, top: 3.h),
             decoration: BoxDecoration(color: AppColors.background, boxShadow: [
@@ -78,39 +78,102 @@ class _BottomNavBarState extends State<BottomNavBar> {
                 offset: const Offset(0, -8),
               )
             ]),
-            child: ListView.builder(
-              reverse: false,
-              itemCount: 5,
-              physics: const NeverScrollableScrollPhysics(),
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (context, index) => InkWell(
-                onTap: () {
-                  if (index == 2) {
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                InkWell(
+                  onTap: () {
+                    dashboardController.updateCurrentIndex(0);
+                  },
+                  child: SvgPicture.asset(
+                    0 == dashboardController.currentIndex.value
+                        ? listOfIconsFilled[0]
+                        : listOfIconsBorder[0],
+                    width: 24.w,
+                    height: 24.w,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    dashboardController.updateCurrentIndex(1);
+                  },
+                  child: SvgPicture.asset(
+                    1 == dashboardController.currentIndex.value
+                        ? listOfIconsFilled[1]
+                        : listOfIconsBorder[1],
+                    width: 24.w,
+                    height: 24.w,
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
                     dashboardController.updateCurrentIndex(0);
                     Get.toNamed(routeCreatePost);
-                  } else {
-                    dashboardController.updateCurrentIndex(index);
-                  }
-                },
-                splashColor: Colors.transparent,
-                highlightColor: Colors.transparent,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    SizedBox(
-                      width: 78.w,
-                      child: SvgPicture.asset(
-                        index == dashboardController.currentIndex.value
-                            ? listOfIconsFilled[index]
-                            : listOfIconsBorder[index],
-                        width: 24.w,
-                        height: 24.w,
-                      ),
-                    ),
-                  ],
+                  },
+                  child: SvgPicture.asset(
+                    2 == dashboardController.currentIndex.value
+                        ? listOfIconsFilled[2]
+                        : listOfIconsBorder[2],
+                    width: 24.w,
+                    height: 24.w,
+                  ),
                 ),
-              ),
+                InkWell(
+                  onTap: () {
+                    dashboardController.updateCurrentIndex(3);
+                  },
+                  child: SvgPicture.asset(
+                    3 == dashboardController.currentIndex.value
+                        ? listOfIconsFilled[3]
+                        : listOfIconsBorder[3],
+                    width: 24.w,
+                    height: 24.w,
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
+                    dashboardController.updateCurrentIndex(4);
+                  },
+                  child: SvgPicture.asset(
+                    4 == dashboardController.currentIndex.value
+                        ? listOfIconsFilled[4]
+                        : listOfIconsBorder[4],
+                    width: 24.w,
+                    height: 24.w,
+                  ),
+                ),
+              ],
             ),
+            // ListView.builder(
+            //   reverse: false,
+            //   itemCount: 5,
+            //   physics: const NeverScrollableScrollPhysics(),
+            //   scrollDirection: Axis.horizontal,
+            //   itemBuilder: (context, index) => InkWell(
+            //     onTap: () {
+            //       if (index == 2) {
+            //         dashboardController.updateCurrentIndex(0);
+            //         Get.toNamed(routeCreatePost);
+            //       } else {
+            //         dashboardController.updateCurrentIndex(index);
+            //       }
+            //     },
+            //     splashColor: Colors.transparent,
+            //     highlightColor: Colors.transparent,
+            //     child: Row(
+            //       mainAxisAlignment: MainAxisAlignment.spaceAround,
+            //       children: [
+            //         SvgPicture.asset(
+            //           index == dashboardController.currentIndex.value
+            //               ? listOfIconsFilled[index]
+            //               : listOfIconsBorder[index],
+            //           width: 24.w,
+            //           height: 24.w,
+            //         ),
+            //       ],
+            //     ),
+            //   ),
+            // ),
           ),
         ),
       );

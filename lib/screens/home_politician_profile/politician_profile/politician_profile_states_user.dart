@@ -31,19 +31,21 @@ class PoliticianProfileStatesUser extends StatelessWidget {
             showBackButton: true,
             title: !isPrivateView! ? null : title,
             titleWidget: title == null || !isPrivateView!
-                ? RichText(
-                    text: TextSpan(
-                      text: AppTexts.endorsements,
-                      style: AppTextStyle.headingH6,
-                      children: <TextSpan>[
-                        TextSpan(
-                            text:
-                                ' (${Get.find<StatesController>().endorsements?.length ?? 0})',
-                            style: AppTextStyle.bodySmallRegular
-                                .copyWith(color: AppColors.generalSecondary)),
-                      ],
-                    ),
-                  )
+                ? GetBuilder<StatesController>(builder: (statesController) {
+                    return RichText(
+                      text: TextSpan(
+                        text: AppTexts.endorsements,
+                        style: AppTextStyle.headingH6,
+                        children: <TextSpan>[
+                          TextSpan(
+                              text:
+                                  ' (${statesController.endorsements?.length ?? 0})',
+                              style: AppTextStyle.bodySmallRegular
+                                  .copyWith(color: AppColors.generalSecondary)),
+                        ],
+                      ),
+                    );
+                  })
                 : null,
             centerTitle: false),
         body: Column(

@@ -14,7 +14,6 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
@@ -28,8 +27,10 @@ import 'package:select_elect/utils/util.dart';
 
 class PoliticianProfile extends StatelessWidget {
   final bool? isPrivateView;
+  final bool? fromProfile;
 
-  const PoliticianProfile({super.key, this.isPrivateView = false});
+  const PoliticianProfile(
+      {super.key, this.isPrivateView = false, this.fromProfile});
 
   @override
   Widget build(BuildContext context) {
@@ -44,23 +45,14 @@ class PoliticianProfile extends StatelessWidget {
                 ? "${politicianController.politicianDetail?.page?.displayName}"
                 : "",
             centerTitle: false,
-            onLeadingTap: isPrivateView == true
-                ? null
-                : () {
-                    Get.back();
-                    Get.delete<PoliticianController>();
-                  },
             actions: [
-              AppBarActionButton(
-                  onTap: () {
-                    Get.toNamed(routeProfileCompare);
-                    homeController.compareList.insert(0,
-                        "${politicianController.politicianDetail?.page?.displayName}");
-                    homeController.updateBallotCompareIndexOne(0);
-                    homeController.update();
-                  },
-                  backgroundColor: Colors.transparent,
-                  svg: AppAssets.compare),
+              // AppBarActionButton(
+              //     onTap: () {
+              //       // Get.toNamed(routeProfileCompare);
+              //       homeController.update();
+              //     },
+              //     backgroundColor: Colors.transparent,
+              //     svg: AppAssets.compare),
               WidgetSpacer(
                 width: 8.w,
               ),
@@ -115,24 +107,46 @@ class PoliticianProfile extends StatelessWidget {
                         floatHeaderSlivers: false,
                         headerSliverBuilder: (context, innerBoxIsScrolled) {
                           return [
-                            if (politicianController
-                                    .politicianDetail?.page?.status ==
-                                "non_verified")
+                            if (politicianController.politicianDetail?.page
+                                        ?.isUnderReview ==
+                                    true &&
+                                isPrivateView == true)
                               SliverToBoxAdapter(
                                 child: Container(
                                   color: AppColors.primary100,
                                   padding: EdgeInsets.symmetric(
                                       horizontal: 16.w, vertical: 12.h),
                                   child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      SvgPicture.asset(AppAssets.info),
-                                      WidgetSpacer(
-                                        width: 12.w,
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            SvgPicture.asset(AppAssets.info),
+                                            WidgetSpacer(
+                                              width: 12.w,
+                                            ),
+                                            Text(
+                                              AppTexts.thisProfileUnderReview,
+                                              style: AppTextStyle.bodyNormalBold
+                                                  .copyWith(
+                                                      color: AppColors.primary),
+                                            ),
+                                          ],
+                                        ),
                                       ),
-                                      Text(
-                                        AppTexts.thisProfileUnderReview,
-                                        style: AppTextStyle.bodyNormalBold
-                                            .copyWith(color: AppColors.primary),
+                                      GestureDetector(
+                                        onTap: () {
+                                          politicianController
+                                              .closeUnderReviewMessage();
+                                        },
+                                        child: Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 8.w),
+                                          child:
+                                              SvgPicture.asset(AppAssets.cross),
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -188,6 +202,17 @@ class PoliticianProfile extends StatelessWidget {
                                         .position
                                         ?.positionName ??
                                     "",
+                                state: politicianController
+                                            .currentPositionStatus
+                                            .value
+                                            .stateId !=
+                                        null
+                                    ? Get.find<AppConfigController>()
+                                        .getStateNameFromId(politicianController
+                                            .currentPositionStatus
+                                            .value
+                                            .stateId!)
+                                    : null,
                                 positionDate: "(Jan 20, 2021 – Present)",
                                 followers: politicianController
                                     .politicianDetail!.page!.followersCount

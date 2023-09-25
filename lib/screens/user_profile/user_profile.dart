@@ -31,187 +31,204 @@ class UserProfile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ProfileViewController>(builder: (profileViewCon) {
-      return Scaffold(
-          backgroundColor: AppColors.background,
-          appBar: customAppBar(
-            showBackButton: true,
-            title: profileViewCon.isPublicView.value == true
-                ? ""
-                : AppTexts.myProfile,
-            centerTitle: false,
-            scrollUnderElevation: 0.0,
-            actions: [
-              AppBarActionButton(
-                  onTap: () {
-                    ///TODO of search from user profile
-                  },
-                  svg: AppAssets.search),
-              WidgetSpacer(
-                width: 4.w,
-              ),
-              CommonPopUpMenuButton(
-                items: profileViewCon.isPublicView.value == true
-                    ? [
-                        [AppTexts.share, AppAssets.share1],
-                        [AppTexts.copyText, AppAssets.copy],
-                        [AppTexts.report, AppAssets.reportWhiteSvg]
-                      ]
-                    : [
-                        [AppTexts.share, AppAssets.share1],
-                        [AppTexts.copyText, AppAssets.copy]
-                      ],
-              ),
-              WidgetSpacer(
-                width: 16.w,
-              ),
-            ],
-          ),
-          body: DefaultTabController(
-            length: 2,
-            child: NestedScrollView(
-              controller: profileViewCon.scrollController,
-              floatHeaderSlivers: false,
-              headerSliverBuilder: (context, innerBoxIsScrolled) {
-                return [
-                  SliverToBoxAdapter(
-                    child: UserProfileImage(
-                      coverImage:
-                          profileViewCon.userGlobal.value.coverImage ?? "",
-                      profile:
-                          profileViewCon.userGlobal.value.profileImage ?? "",
-                      isPublicView: profileViewCon.isPublicView.value,
-                      profilePicOnTap:
-                          Get.find<UserController>().pickProfilePicture,
-                      coverPicOnTap:
-                          Get.find<UserController>().pickCoverPicture,
-                      errorImage: getFirstLetterOfNames(
-                          profileViewCon.userGlobal.value.firstName ?? " ",
-                          profileViewCon.userGlobal.value.lastName ?? " "),
-                      size: 30.sp,
+    return WillPopScope(
+      onWillPop: () async {
+        Get.back();
+        Get.delete<ProfileViewController>();
+        return true;
+      },
+      child: GetBuilder<ProfileViewController>(builder: (profileViewCon) {
+        return Scaffold(
+            backgroundColor: AppColors.background,
+            appBar: customAppBar(
+              showBackButton: true,
+              title: profileViewCon.isPublicView.value == true
+                  ? ""
+                  : AppTexts.myProfile,
+              onLeadingTap: () {
+                Get.back();
+                Get.delete<ProfileViewController>();
+              },
+              centerTitle: false,
+              scrollUnderElevation: 0.0,
+              actions: [
+                AppBarActionButton(
+                    onTap: () {
+                      ///TODO of search from user profile
+                    },
+                    svg: AppAssets.search),
+                WidgetSpacer(
+                  width: 4.w,
+                ),
+                CommonPopUpMenuButton(
+                  items: profileViewCon.isPublicView.value == true
+                      ? [
+                          [AppTexts.share, AppAssets.share1],
+                          [AppTexts.copyText, AppAssets.copy],
+                          [AppTexts.report, AppAssets.reportWhiteSvg]
+                        ]
+                      : [
+                          [AppTexts.share, AppAssets.share1],
+                          [AppTexts.copyText, AppAssets.copy]
+                        ],
+                ),
+                WidgetSpacer(
+                  width: 16.w,
+                ),
+              ],
+            ),
+            body: DefaultTabController(
+              length: 2,
+              child: NestedScrollView(
+                controller: profileViewCon.scrollController,
+                floatHeaderSlivers: false,
+                headerSliverBuilder: (context, innerBoxIsScrolled) {
+                  return [
+                    SliverToBoxAdapter(
+                      child: UserProfileImage(
+                        coverImage:
+                            profileViewCon.userGlobal.value.coverImage ?? "",
+                        profile:
+                            profileViewCon.userGlobal.value.profileImage ?? "",
+                        isPublicView: profileViewCon.isPublicView.value,
+                        profilePicOnTap:
+                            Get.find<UserController>().pickProfilePicture,
+                        coverPicOnTap:
+                            Get.find<UserController>().pickCoverPicture,
+                        errorImage: getFirstLetterOfNames(
+                            profileViewCon.userGlobal.value.firstName ?? " ",
+                            profileViewCon.userGlobal.value.lastName ?? " "),
+                        size: 30.sp,
+                      ),
                     ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: WidgetSpacer(
-                      height: 8.h,
+                    SliverToBoxAdapter(
+                      child: WidgetSpacer(
+                        height: 8.h,
+                      ),
                     ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: UserStates(
-                      politicianName:
-                          "${profileViewCon.userGlobal.value.firstName ?? ""} ${profileViewCon.userGlobal.value.lastName ?? ""}",
-                      position:
-                          (profileViewCon.userGlobal.value.partyAffiliationId !=
-                                      null &&
-                                  profileViewCon.userGlobal.value
-                                          .partyAffiliationId !=
-                                      0)
-                              ? Get.find<AppConfigController>()
-                                  .getPartyNameFromId(profileViewCon
-                                      .userGlobal.value.partyAffiliationId!)
-                              : "",
-                      following: profileViewCon.userGlobal.value.followingsCount
-                              ?.toString() ??
-                          "0",
-                      followers: profileViewCon.userGlobal.value.followersCount
-                              ?.toString() ??
-                          "0",
-                      isFollowed:
-                          profileViewCon.userGlobal.value.isFollowed == true
-                              ? 1
-                              : 0,
-                      endorsed: profileViewCon.userGlobal.value.endorsedCount
-                              ?.toString() ??
-                          "0",
-                      volunteered: "0",
-                      editProfileOnTap: () {
-                        Get.toNamed(routeEditUserProfile);
-                      },
-                      followOnTap: () {
-                        profileViewCon.followUnFollowOnTap(
+                    SliverToBoxAdapter(
+                      child: UserStates(
+                        politicianName:
+                            "${profileViewCon.userGlobal.value.firstName ?? ""} ${profileViewCon.userGlobal.value.lastName ?? ""}",
+                        position: (profileViewCon
+                                        .userGlobal.value.partyAffiliationId !=
+                                    null &&
+                                profileViewCon
+                                        .userGlobal.value.partyAffiliationId !=
+                                    0)
+                            ? Get.find<AppConfigController>()
+                                .getPartyNameFromId(profileViewCon
+                                    .userGlobal.value.partyAffiliationId!)
+                            : "",
+                        following: profileViewCon
+                                .userGlobal.value.followingsCount
+                                ?.toString() ??
+                            "0",
+                        followers: profileViewCon
+                                .userGlobal.value.followersCount
+                                ?.toString() ??
+                            "0",
+                        isFollowed:
                             profileViewCon.userGlobal.value.isFollowed == true
                                 ? 1
                                 : 0,
-                            profileViewCon.userGlobal.value.id!,
-                            Get.find<UserController>().userModel.value.id!);
-                      },
-                      followingOnTap: profileViewCon.followingsOnTap,
-                      followersOnTap: profileViewCon.followersOnTap,
-                      endorsedOnTap: profileViewCon.endorsedOnTap,
-                      volunteeredOnTap: () {
-                        Get.toNamed(routeMyInfo);
-                      },
-                      isPublicView: profileViewCon.isPublicView.value,
-                    ),
-                  ),
-                  if (profileViewCon.isProfileLocked.value == false)
-                    SliverPersistentHeader(
-                      pinned: true,
-                      floating: false,
-                      delegate: _SliverAppBarDelegate(
-                        maxHeight: 54.h,
-                        minHeight: 54.h,
-                        child: Container(child: commonTabBar(userProfileTabs)),
-                      ),
-                    ),
-                ];
-              },
-              body: GetBuilder<MediaPreviewController>(
-                  builder: (mediaPreviewCon) {
-                if (profileViewCon.isProfileLocked.value == false) {
-                  return Container(
-                    color: AppColors.background,
-                    child: const TabBarView(
-                      // controller: _tabController,
-                      children: [
-                        UserTimeLine(),
-                        UserMedia(),
-                      ],
-                    ),
-                  );
-                } else {
-                  return CommonInfoNote(
-                    imagePath: AppAssets.shield,
-                    title:
-                        "${profileViewCon.userGlobal.value.lastName} ${AppTexts.lockedProfile}",
-                    description: AppTexts.lockedProfileDetail,
-                  );
-                }
-              }),
-            ),
-          ),
-          floatingActionButton: profileViewCon.isPublicView.value == false
-              ? Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Container(
-                      decoration:
-                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
-                        CustomBoxShadow.boxShadow(
-                            color: AppColors.primary700.withOpacity(
-                              0.32,
-                            ),
-                            blurRadius: 40,
-                            spreadRadius: 0,
-                            offset: const Offset(0, 12)),
-                      ]),
-                      child: CommonIconButton(
-                        onTap: () {
-                          Get.toNamed(routeCreatePost);
+                        endorsed: profileViewCon.userGlobal.value.endorsedCount
+                                ?.toString() ??
+                            "0",
+                        volunteered: "0",
+                        editProfileOnTap: () {
+                          Get.toNamed(routeEditUserProfile);
                         },
-                        svg: AppAssets.add,
-                        showBorder: false,
-                        boxShape: BoxShape.circle,
-                        iconSize: 20.h,
-                        padding: EdgeInsets.all(18.h),
-                        fillColor: AppColors.primary,
-                        iconColor: AppColors.white,
+                        followOnTap: () {
+                          profileViewCon.followUnFollowOnTap(
+                              profileViewCon.userGlobal.value.isFollowed == true
+                                  ? 1
+                                  : 0,
+                              profileViewCon.userGlobal.value.id!,
+                              Get.find<UserController>().userModel.value.id!);
+                        },
+                        followingOnTap: profileViewCon.followingsOnTap,
+                        followersOnTap: profileViewCon.followersOnTap,
+                        endorsedOnTap: profileViewCon.endorsedOnTap,
+                        volunteeredOnTap: () {
+                          Get.find<UserController>()
+                              .timelineInfoTabController
+                              .animateTo(3);
+                          Get.toNamed(routeMyInfo);
+                        },
+                        isPublicView: profileViewCon.isPublicView.value,
                       ),
                     ),
-                  ],
-                )
-              : null);
-    });
+                    if (profileViewCon.isProfileLocked.value == false)
+                      SliverPersistentHeader(
+                        pinned: true,
+                        floating: false,
+                        delegate: _SliverAppBarDelegate(
+                          maxHeight: 54.h,
+                          minHeight: 54.h,
+                          child:
+                              Container(child: commonTabBar(userProfileTabs)),
+                        ),
+                      ),
+                  ];
+                },
+                body: GetBuilder<MediaPreviewController>(
+                    builder: (mediaPreviewCon) {
+                  if (profileViewCon.isProfileLocked.value == false) {
+                    return Container(
+                      color: AppColors.background,
+                      child: const TabBarView(
+                        // controller: _tabController,
+                        children: [
+                          UserTimeLine(),
+                          UserMedia(),
+                        ],
+                      ),
+                    );
+                  } else {
+                    return CommonInfoNote(
+                      imagePath: AppAssets.shield,
+                      title:
+                          "${profileViewCon.userGlobal.value.lastName} ${AppTexts.lockedProfile}",
+                      description: AppTexts.lockedProfileDetail,
+                    );
+                  }
+                }),
+              ),
+            ),
+            floatingActionButton: profileViewCon.isPublicView.value == false
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        decoration:
+                            BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                          CustomBoxShadow.boxShadow(
+                              color: AppColors.primary700.withOpacity(
+                                0.32,
+                              ),
+                              blurRadius: 40,
+                              spreadRadius: 0,
+                              offset: const Offset(0, 12)),
+                        ]),
+                        child: CommonIconButton(
+                          onTap: () {
+                            Get.toNamed(routeCreatePost);
+                          },
+                          svg: AppAssets.add,
+                          showBorder: false,
+                          boxShape: BoxShape.circle,
+                          iconSize: 20.h,
+                          padding: EdgeInsets.all(18.h),
+                          fillColor: AppColors.primary,
+                          iconColor: AppColors.white,
+                        ),
+                      ),
+                    ],
+                  )
+                : null);
+      }),
+    );
   }
 }
 

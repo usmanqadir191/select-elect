@@ -9,6 +9,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class PositionComment extends StatelessWidget {
   final String comment;
   final Function() editOnTap, removeOnTap;
+
   const PositionComment(
       {super.key,
       required this.comment,
@@ -29,14 +30,14 @@ class PositionComment extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            TextButtonWidget(
-              onTap: removeOnTap,
-              label: AppTexts.remove,
-              color: AppColors.statesError500,
-            ),
-            WidgetSpacer(
-              width: 16.w,
-            ),
+            // TextButtonWidget(
+            //   onTap: removeOnTap,
+            //   label: AppTexts.remove,
+            //   color: AppColors.statesError500,
+            // ),
+            // WidgetSpacer(
+            //   width: 16.w,
+            // ),
             TextButtonWidget(
               onTap: editOnTap,
               label: AppTexts.edit,

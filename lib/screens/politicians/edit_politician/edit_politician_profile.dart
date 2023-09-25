@@ -15,6 +15,7 @@ import 'package:select_elect/model/local/add_politician/political_exp_model.dart
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
+import 'package:select_elect/screens/components/divider/common_divider_light_color.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/politicians/components/admin_list_item.dart';
 import 'package:select_elect/screens/politicians/components/edit_profile_of_list_item.dart';
@@ -58,8 +59,11 @@ class EditPoliticianProfile extends StatelessWidget {
                       ],
                     ),
                     CupertinoSwitch(
-                      value: true,
-                      onChanged: (val) {},
+                      value: politicianController.isProfilePublic.value,
+                      onChanged: (val) {
+                        politicianController.updateProfilePrivacy(
+                            !politicianController.isProfilePublic.value);
+                      },
                       activeColor: AppColors.primary,
                       thumbColor: Colors.white,
                       trackColor: AppColors.background,
@@ -121,9 +125,7 @@ class EditPoliticianProfile extends StatelessWidget {
                   );
                 },
               ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
+              const CommonDividerLightColor(),
               Text(
                 "${AppTexts.editProfileOf} ${politicianController.politicianDetail?.firstName} ${politicianController.politicianDetail?.lastName}",
                 style: AppTextStyle.headingH6,

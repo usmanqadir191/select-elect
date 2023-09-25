@@ -348,7 +348,10 @@ class Routes {
     ),
     GetPage(
       name: routeDiscoverMore,
-      page: () => const TKDismiss(DiscoverMore()),
+      page: () => TKDismiss(DiscoverMore(
+        type: Get.arguments['pageType'],
+        hideAppBar: Get.arguments['hideAppBar'],
+      )),
     ),
     GetPage(
         name: routeSearch,

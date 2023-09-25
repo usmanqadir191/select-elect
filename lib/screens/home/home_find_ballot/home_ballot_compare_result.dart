@@ -2,16 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
-import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
 import 'package:select_elect/screens/home/component/table_row.dart';
@@ -57,42 +59,155 @@ class HomeBallotCompareResult extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      Column(
-                        children: [
-                          CommonCandidateImage(
-                            image: AppAssets.candidate,
-                            width: 100.h,
-                            height: 120.h,
-                            showName: false,
-                            border: Border.all(color: AppColors.primary, width: 2),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.put(
+                                PoliticianController(isPrivateView: false.obs));
+                            Get.find<PoliticianController>()
+                                .currentPoliticianId
+                                .value = homeController.compareResult.first.id!;
+                            Get.find<PoliticianController>()
+                                    .currentPageId
+                                    .value =
+                                homeController.compareResult.first.page!.id!;
+                            Get.find<PoliticianController>()
+                                .getPoliticianDetailRequest(
+                                    homeController.compareResult.first.id!);
+                            Get.toNamed(routeHomePoliticianProfile,
+                                arguments: false);
+                          },
+                          child: Column(
+                            children: [
+                              CommonCandidateImage(
+                                image: homeController.compareResult.first.page
+                                        ?.profileImage ??
+                                    "",
+                                errorImage: splitFullNameToFirstAndLastName(
+                                    homeController.compareResult.first.page
+                                            ?.displayName ??
+                                        ""),
+                                width: 100.h,
+                                height: 120.h,
+                                alignment: Alignment.center,
+                                errorImageFontSize: 30.sp,
+                                showName: false,
+                                border: Border.all(
+                                    color: AppColors.primary, width: 2),
+                              ),
+                              WidgetSpacer(
+                                height: 8.h,
+                              ),
+                              Text(
+                                homeController.compareResult.first.page
+                                        ?.displayName ??
+                                    "",
+                                style: AppTextStyle.bodySmallBold
+                                    .copyWith(fontSize: 14.sp),
+                              ),
+                              if (homeController.compareResult.isNotEmpty &&
+                                  homeController.compareResult.first
+                                          .candidacyDetails !=
+                                      null)
+                                Column(
+                                  children: [
+                                    WidgetSpacer(
+                                      height: 8.h,
+                                    ),
+                                    Text(
+                                      homeController
+                                              .compareResult
+                                              .first
+                                              .candidacyDetails
+                                              ?.position
+                                              ?.name ??
+                                          "",
+                                      style: AppTextStyle.bodyNormalMedium
+                                          .copyWith(fontSize: 14.sp),
+                                      textAlign: TextAlign.center,
+                                    )
+                                  ],
+                                ),
+                            ],
                           ),
-                          WidgetSpacer(
-                            height: 8.h,
-                          ),
-                          Text(
-                            "Joseph R. Biden",
-                            style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
-                          )
-                        ],
+                        ),
                       ),
                       SvgPicture.asset(AppAssets.dividerSvg),
-                      Column(
-                        children: [
-                          CommonCandidateImage(
-                            image: AppAssets.candidate1,
-                            width: 100.h,
-                            height: 120.h,
-                            showName: false,
-                            border: Border.all(color: AppColors.secondary, width: 2),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.put(
+                                PoliticianController(isPrivateView: false.obs));
+                            Get.find<PoliticianController>().politicianDetail =
+                                null;
+                            Get.find<PoliticianController>().update();
+                            Get.find<PoliticianController>()
+                                .currentPoliticianId
+                                .value = homeController.compareResult.last.id!;
+                            Get.find<PoliticianController>()
+                                    .currentPageId
+                                    .value =
+                                homeController.compareResult.last.page!.id!;
+                            Get.find<PoliticianController>()
+                                .getPoliticianDetailRequest(
+                                    homeController.compareResult.last.id!);
+                            Get.toNamed(routeHomePoliticianProfile,
+                                arguments: false);
+                          },
+                          child: Column(
+                            children: [
+                              CommonCandidateImage(
+                                image: homeController.compareResult.last.page
+                                        ?.profileImage ??
+                                    "",
+                                errorImage: splitFullNameToFirstAndLastName(
+                                    homeController.compareResult.last.page
+                                            ?.displayName ??
+                                        ""),
+                                width: 100.h,
+                                height: 120.h,
+                                alignment: Alignment.center,
+                                errorImageFontSize: 30.sp,
+                                showName: false,
+                                border: Border.all(
+                                    color: AppColors.secondary, width: 2),
+                              ),
+                              WidgetSpacer(
+                                height: 8.h,
+                              ),
+                              Text(
+                                homeController
+                                        .compareResult.last.page?.displayName ??
+                                    "",
+                                style: AppTextStyle.bodySmallBold
+                                    .copyWith(fontSize: 14.sp),
+                              ),
+                              if (homeController.compareResult.length > 1 &&
+                                  homeController.compareResult.last
+                                          .candidacyDetails !=
+                                      null)
+                                Column(
+                                  children: [
+                                    WidgetSpacer(
+                                      height: 8.h,
+                                    ),
+                                    Text(
+                                      homeController
+                                              .compareResult
+                                              .last
+                                              .candidacyDetails
+                                              ?.position
+                                              ?.name ??
+                                          "",
+                                      style: AppTextStyle.bodyNormalMedium
+                                          .copyWith(fontSize: 14.sp),
+                                      textAlign: TextAlign.center,
+                                    )
+                                  ],
+                                ),
+                            ],
                           ),
-                          WidgetSpacer(
-                            height: 8.h,
-                          ),
-                          Text(
-                            "Donald J.Trump",
-                            style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
-                          )
-                        ],
+                        ),
                       ),
                     ],
                   ),
@@ -113,151 +228,290 @@ class HomeBallotCompareResult extends StatelessWidget {
                         homeController.update();
                       },
                       showBorder:
-                          homeController.comparePoliticianDetailCo.isTrue ? false : true,
+                          homeController.comparePoliticianDetailCo.isTrue
+                              ? false
+                              : true,
                       heading: AppTexts.details,
                       svgImg: homeController.comparePoliticianDetailCo.isTrue
                           ? AppAssets.angleUp
                           : AppAssets.angleDown,
-                      expandData: homeController.comparePoliticianDetailCo.isTrue
+                      expandData: homeController
+                              .comparePoliticianDetailCo.isTrue
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
                               children: [
-                                const TableRow(children: [
+                                TableRow(children: [
                                   TableRowTile(
-                                      value: "President of the United States",
+                                      value: homeController
+                                              .getCurrentPosition(homeController
+                                                      .compareResult
+                                                      .first
+                                                      .politicalExperiences ??
+                                                  [])
+                                              ?.position
+                                              ?.positionName ??
+                                          AppTexts.notAvailable,
                                       heading: "Current Position"),
-                                  TableRowTile(value: "N/A", heading: "Current Position"),
-                                ]),
-                                const TableRow(children: [
-                                  TableRowTile(value: "Democrats", heading: "Party"),
-                                  TableRowTile(value: "Republican", heading: "Party"),
-                                ]),
-                                const TableRow(children: [
-                                  TableRowTile(value: "Pennsylvania", heading: "State"),
-                                  TableRowTile(value: "New York", heading: "State"),
-                                ]),
-                                TableRow(children: [
                                   TableRowTile(
-                                    value: "145k",
-                                    heading: AppTexts.follower,
-                                    style: AppTextStyle.bodySmallBold,
-                                  ),
-                                  TableRowTile(
-                                    value: "145k",
-                                    heading: AppTexts.follower,
-                                    style: AppTextStyle.bodySmallBold,
-                                  ),
+                                      value: homeController
+                                              .getCurrentPosition(homeController
+                                                      .compareResult
+                                                      .last
+                                                      .politicalExperiences ??
+                                                  [])
+                                              ?.position
+                                              ?.positionName ??
+                                          AppTexts.notAvailable,
+                                      heading: "Current Position"),
                                 ]),
                                 TableRow(children: [
                                   TableRowTile(
-                                    value: "145k",
+                                      value: (homeController
+                                                      .compareResult
+                                                      .first
+                                                      .candidacyDetails
+                                                      ?.partyAffiliationId !=
+                                                  null &&
+                                              homeController
+                                                      .compareResult
+                                                      .first
+                                                      .candidacyDetails
+                                                      ?.partyAffiliationId
+                                                      .toString() !=
+                                                  "0")
+                                          ? Get.find<AppConfigController>()
+                                              .getPartyNameFromId(homeController
+                                                  .compareResult
+                                                  .first
+                                                  .candidacyDetails!
+                                                  .partyAffiliationId!)
+                                          : AppTexts.notAvailable,
+                                      heading: "Party"),
+                                  TableRowTile(
+                                      value: (homeController
+                                                      .compareResult
+                                                      .last
+                                                      .candidacyDetails
+                                                      ?.partyAffiliationId !=
+                                                  null &&
+                                              homeController
+                                                      .compareResult
+                                                      .last
+                                                      .candidacyDetails
+                                                      ?.partyAffiliationId
+                                                      .toString() !=
+                                                  "0")
+                                          ? Get.find<AppConfigController>()
+                                              .getPartyNameFromId(homeController
+                                                  .compareResult
+                                                  .last
+                                                  .candidacyDetails!
+                                                  .partyAffiliationId!)
+                                          : AppTexts.notAvailable,
+                                      heading: "Party"),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                      value: Get.find<AppConfigController>()
+                                          .getStateNameFromId(homeController
+                                                      .compareResult
+                                                      .first
+                                                      .candidacyDetails
+                                                      ?.stateId !=
+                                                  null
+                                              ? homeController
+                                                  .compareResult
+                                                  .first
+                                                  .candidacyDetails!
+                                                  .stateId!
+                                              : 0),
+                                      heading: AppTexts.state),
+                                  TableRowTile(
+                                      value: Get.find<AppConfigController>()
+                                          .getStateNameFromId(homeController
+                                                      .compareResult
+                                                      .last
+                                                      .candidacyDetails
+                                                      ?.stateId !=
+                                                  null
+                                              ? homeController
+                                                  .compareResult
+                                                  .last
+                                                  .candidacyDetails!
+                                                  .stateId!
+                                              : 0),
+                                      heading: AppTexts.state),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                    value:
+                                        "${homeController.compareResult.first.page?.followersCount ?? 0}",
                                     heading: AppTexts.follower,
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                   TableRowTile(
-                                    value: "145k",
+                                    value:
+                                        "${homeController.compareResult.last.page?.followersCount ?? 0}",
                                     heading: AppTexts.follower,
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                 ]),
+                                // TableRow(children: [
+                                //   TableRowTile(
+                                //     value: "145k",
+                                //     heading: AppTexts.follower,
+                                //     style: AppTextStyle.bodySmallBold,
+                                //   ),
+                                //   TableRowTile(
+                                //     value: "145k",
+                                //     heading: AppTexts.follower,
+                                //     style: AppTextStyle.bodySmallBold,
+                                //   ),
+                                // ]),
                                 TableRow(children: [
                                   TableRowTile(
-                                    value: "145k",
+                                    value:
+                                        "${homeController.compareResult.first.page?.endorsedCount ?? 0}",
                                     heading: AppTexts.endorsements,
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                   TableRowTile(
-                                    value: "145k",
+                                    value:
+                                        "${homeController.compareResult.last.page?.endorsedCount ?? 0}",
                                     heading: AppTexts.endorsements,
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                 ]),
                                 TableRow(children: [
                                   TableRowTile(
-                                    value: "145k",
+                                    value:
+                                        "${homeController.compareResult.first.page?.likesCount ?? 0}",
                                     heading: AppTexts.likes,
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                   TableRowTile(
-                                    value: "145k",
+                                    value:
+                                        "${homeController.compareResult.last.page?.likesCount ?? 0}",
                                     heading: AppTexts.likes,
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                 ]),
                                 TableRow(children: [
                                   TableRowTile(
-                                    value: "145k",
+                                    value:
+                                        "${homeController.compareResult.first.page?.volunteersCount ?? 0}",
                                     heading: AppTexts.volunteers,
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                   TableRowTile(
-                                    value: "145k",
+                                    value:
+                                        "${homeController.compareResult.last.page?.volunteersCount ?? 0}",
                                     heading: AppTexts.volunteers,
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                 ]),
-                                const TableRow(children: [
+                                TableRow(children: [
                                   TableRowTile(
                                     value:
-                                        "lorem ipsum sit amet dolor and is a dummy text masma ",
+                                        "${homeController.compareResult.first.page?.about ?? AppTexts.notAvailable}",
                                     heading: AppTexts.about,
                                   ),
                                   TableRowTile(
                                     value:
-                                        "lorem ipsum sit amet dolor and is a dummy text masma ",
+                                        "${homeController.compareResult.last.page?.about ?? AppTexts.notAvailable}",
                                     heading: AppTexts.about,
                                   ),
                                 ]),
-                                const TableRow(children: [
+                                TableRow(children: [
                                   TableRowTile(
-                                    value: " joseph-r-biden@selectnelect.com",
+                                    value: (homeController.compareResult.first
+                                                .page?.email?.isNotEmpty ??
+                                            false)
+                                        ? ((homeController
+                                                    .compareResult
+                                                    .first
+                                                    .page
+                                                    ?.email![0]
+                                                    .isNotEmpty ??
+                                                false)
+                                            ? homeController.compareResult.first
+                                                .page?.email![0]
+                                            : AppTexts.notAvailable)
+                                        : AppTexts.notAvailable,
                                     heading: AppTexts.email,
                                   ),
                                   TableRowTile(
-                                    value: "joseph-r-biden@selectnelect.com",
+                                    value: (homeController.compareResult.last
+                                                .page?.email?.isNotEmpty ??
+                                            false)
+                                        ? ((homeController
+                                                    .compareResult
+                                                    .last
+                                                    .page
+                                                    ?.email![0]
+                                                    .isNotEmpty ??
+                                                false)
+                                            ? homeController.compareResult.last
+                                                .page?.email![0]
+                                            : AppTexts.notAvailable)
+                                        : AppTexts.notAvailable,
                                     heading: AppTexts.email,
                                   ),
                                 ]),
-                                const TableRow(children: [
+                                TableRow(children: [
                                   TableRowTile(
-                                    value: " Nov 20, 1942",
+                                    value: homeController
+                                            .compareResult.first.dob ??
+                                        AppTexts.notAvailable,
                                     heading: "Date of Birth",
                                   ),
                                   TableRowTile(
-                                    value: "jNov 20, 1942",
+                                    value:
+                                        homeController.compareResult.last.dob ??
+                                            AppTexts.notAvailable,
                                     heading: "Date of Birth",
                                   ),
                                 ]),
-                                const TableRow(children: [
+                                TableRow(children: [
                                   TableRowTile(
-                                    value:
-                                        " 1600 Pennsylvania Avenue, Northwest, Washington, 20500",
+                                    value: homeController.compareResult.first
+                                            .page?.address ??
+                                        AppTexts.notAvailable,
                                     heading: "Location",
                                   ),
                                   TableRowTile(
-                                    value:
-                                        "1600 Pennsylvania Avenue, Northwest, Washington, 20500",
+                                    value: homeController
+                                            .compareResult.last.page?.address ??
+                                        AppTexts.notAvailable,
                                     heading: "Location",
                                   ),
                                 ]),
-                                const TableRow(children: [
+                                TableRow(children: [
                                   TableRowTile(
-                                    value: "Male",
+                                    value: homeController
+                                            .compareResult.first.gender ??
+                                        AppTexts.notAvailable,
                                     heading: "Gender",
                                   ),
                                   TableRowTile(
-                                    value: "Male",
+                                    value: homeController
+                                            .compareResult.last.gender ??
+                                        AppTexts.notAvailable,
                                     heading: "Gender",
                                   ),
                                 ]),
-                                const TableRow(children: [
+                                TableRow(children: [
                                   TableRowTile(
-                                    value: "www.whitehouse.gov",
+                                    value: homeController.compareResult.first
+                                            .page?.websiteLink ??
+                                        AppTexts.notAvailable,
                                     heading: "Website",
                                   ),
                                   TableRowTile(
-                                    value: "www.whitehouse.gov",
+                                    value: homeController.compareResult.last
+                                            .page?.websiteLink ??
+                                        AppTexts.notAvailable,
                                     heading: "Website",
                                   ),
                                 ]),
@@ -267,24 +521,45 @@ class HomeBallotCompareResult extends StatelessWidget {
                                       margin: EdgeInsets.only(top: 2.h),
                                       child: Row(
                                         children: [
-                                          CircleBorderedBox(
-                                              child: SvgPicture.asset(
-                                            AppAssets.facebookSvg,
-                                            height: 20.w,
-                                            width: 20.w,
-                                          )),
-                                          CircleBorderedBox(
-                                              child: SvgPicture.asset(
-                                            AppAssets.twitterSvg,
-                                            height: 20.w,
-                                            width: 20.w,
-                                          )),
-                                          CircleBorderedBox(
-                                              child: SvgPicture.asset(
-                                            AppAssets.facebookSvg,
-                                            height: 20.h,
-                                            width: 20.h,
-                                          )),
+                                          if (homeController.compareResult.first
+                                                  .page?.facebookLink !=
+                                              null)
+                                            CircleBorderedBox(
+                                                child: SvgPicture.asset(
+                                              AppAssets.facebookSvg,
+                                              height: 20.w,
+                                              width: 20.w,
+                                            )),
+                                          if (homeController.compareResult.first
+                                                  .page?.twitterLink !=
+                                              null)
+                                            CircleBorderedBox(
+                                                child: SvgPicture.asset(
+                                              AppAssets.twitterSvg,
+                                              height: 20.w,
+                                              width: 20.w,
+                                            )),
+                                          if (homeController.compareResult.first
+                                                  .page?.youtubeLink !=
+                                              null)
+                                            if (homeController.compareResult
+                                                    .first.page?.youtubeLink !=
+                                                null)
+                                              CircleBorderedBox(
+                                                  child: SvgPicture.asset(
+                                                AppAssets.youtubeSvG,
+                                                height: 20.h,
+                                                width: 20.h,
+                                              )),
+                                          if (homeController.compareResult.first
+                                                  .page?.linkedInLink !=
+                                              null)
+                                            CircleBorderedBox(
+                                                child: SvgPicture.asset(
+                                              AppAssets.linkSvg,
+                                              height: 20.h,
+                                              width: 20.h,
+                                            )),
                                         ],
                                       ),
                                     ),
@@ -295,24 +570,45 @@ class HomeBallotCompareResult extends StatelessWidget {
                                       margin: EdgeInsets.only(top: 2.h),
                                       child: Row(
                                         children: [
-                                          CircleBorderedBox(
-                                              child: SvgPicture.asset(
-                                            AppAssets.facebookSvg,
-                                            height: 20.w,
-                                            width: 20.w,
-                                          )),
-                                          CircleBorderedBox(
-                                              child: SvgPicture.asset(
-                                            AppAssets.twitterSvg,
-                                            height: 20.w,
-                                            width: 20.w,
-                                          )),
-                                          CircleBorderedBox(
-                                              child: SvgPicture.asset(
-                                            AppAssets.facebookSvg,
-                                            height: 20.h,
-                                            width: 20.h,
-                                          )),
+                                          if (homeController.compareResult.first
+                                                  .page?.facebookLink !=
+                                              null)
+                                            CircleBorderedBox(
+                                                child: SvgPicture.asset(
+                                              AppAssets.facebookSvg,
+                                              height: 20.w,
+                                              width: 20.w,
+                                            )),
+                                          if (homeController.compareResult.last
+                                                  .page?.twitterLink !=
+                                              null)
+                                            CircleBorderedBox(
+                                                child: SvgPicture.asset(
+                                              AppAssets.twitterSvg,
+                                              height: 20.w,
+                                              width: 20.w,
+                                            )),
+                                          if (homeController.compareResult.last
+                                                  .page?.youtubeLink !=
+                                              null)
+                                            if (homeController.compareResult
+                                                    .last.page?.youtubeLink !=
+                                                null)
+                                              CircleBorderedBox(
+                                                  child: SvgPicture.asset(
+                                                AppAssets.youtubeSvG,
+                                                height: 20.h,
+                                                width: 20.h,
+                                              )),
+                                          if (homeController.compareResult.last
+                                                  .page?.linkedInLink !=
+                                              null)
+                                            CircleBorderedBox(
+                                                child: SvgPicture.asset(
+                                              AppAssets.linkSvg,
+                                              height: 20.h,
+                                              width: 20.h,
+                                            )),
                                         ],
                                       ),
                                     ),
@@ -328,7 +624,9 @@ class HomeBallotCompareResult extends StatelessWidget {
                             !homeController.positionOnIssueCo.value;
                         homeController.update();
                       },
-                      showBorder: homeController.positionOnIssueCo.isTrue ? false : true,
+                      showBorder: homeController.positionOnIssueCo.isTrue
+                          ? false
+                          : true,
                       heading: AppTexts.positionOnIssues,
                       svgImg: homeController.positionOnIssueCo.isTrue
                           ? AppAssets.angleUp
@@ -348,12 +646,20 @@ class HomeBallotCompareResult extends StatelessWidget {
                                       heading: "Economy"),
                                 ]),
                                 TableRow(children: [
-                                  TableRowTile(value: "N/A", heading: "Gun Regulation"),
-                                  TableRowTile(value: "N/A", heading: "Gun Regulation"),
+                                  TableRowTile(
+                                      value: AppTexts.notAvailable,
+                                      heading: "Gun Regulation"),
+                                  TableRowTile(
+                                      value: AppTexts.notAvailable,
+                                      heading: "Gun Regulation"),
                                 ]),
                                 TableRow(children: [
-                                  TableRowTile(value: "N/A", heading: "Healthcare"),
-                                  TableRowTile(value: "N/A", heading: "Healthcare"),
+                                  TableRowTile(
+                                      value: AppTexts.notAvailable,
+                                      heading: "Healthcare"),
+                                  TableRowTile(
+                                      value: AppTexts.notAvailable,
+                                      heading: "Healthcare"),
                                 ]),
                               ],
                             )
@@ -364,8 +670,9 @@ class HomeBallotCompareResult extends StatelessWidget {
                             !homeController.politicalExperienceCo.value;
                         homeController.update();
                       },
-                      showBorder:
-                          homeController.politicalExperienceCo.isTrue ? false : true,
+                      showBorder: homeController.politicalExperienceCo.isTrue
+                          ? false
+                          : true,
                       heading: AppTexts.politicalExperience,
                       svgImg: homeController.politicalExperienceCo.isTrue
                           ? AppAssets.angleUp
@@ -374,40 +681,45 @@ class HomeBallotCompareResult extends StatelessWidget {
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
-                              children: const [
-                                TableRow(children: [
-                                  TableRowTile(
-                                      showBadge: true,
-                                      badgeColor: AppColors.stateWarning500,
-                                      badgeText: "Running",
-                                      value: "President of the United States ",
-                                      heading: "2024"),
-                                  TableRowTile(value: "N/A ", heading: "2024"),
-                                ]),
-                                TableRow(children: [
-                                  TableRowTile(
-                                      value: "President of the United States",
-                                      heading: "2020"),
-                                  TableRowTile(
-                                      showBadge: true,
-                                      value: "President of the United States",
-                                      heading: "2020"),
-                                ]),
-                                TableRow(children: [
-                                  TableRowTile(
-                                      showBadge: true,
-                                      value: "Vice President of the United States",
-                                      heading: "2016"),
-                                  TableRowTile(
-                                      showBadge: true,
-                                      value: "Vice President of the United States",
-                                      heading: "2016"),
-                                ]),
-                              ],
+                              children: homeController.politicalExperiences(),
+                              // [
+
+                              // TableRow(children: [
+                              //   TableRowTile(
+                              //       showBadge: true,
+                              //       badgeColor: AppColors.stateWarning500,
+                              //       badgeText: "Running",
+                              //       value: "President of the United States ",
+                              //       heading: "2024"),
+                              //   TableRowTile(value: "N/A ", heading: "2024"),
+                              // ]),
+                              // TableRow(children: [
+                              //   TableRowTile(
+                              //       value: "President of the United States",
+                              //       heading: "2020"),
+                              //   TableRowTile(
+                              //       showBadge: true,
+                              //       value: "President of the United States",
+                              //       heading: "2020"),
+                              // ]),
+                              // TableRow(children: [
+                              //   TableRowTile(
+                              //       showBadge: true,
+                              //       value:
+                              //           "Vice President of the United States",
+                              //       heading: "2016"),
+                              //   TableRowTile(
+                              //       showBadge: true,
+                              //       value:
+                              //           "Vice President of the United States",
+                              //       heading: "2016"),
+                              // ]),
+                              // ],
                             )
                           : const SizedBox()),
                   CommonExpandable(
-                      showBorder: homeController.isPositionOPen.isTrue ? false : true,
+                      showBorder:
+                          homeController.isPositionOPen.isTrue ? false : true,
                       onExpand: () {
                         homeController.isPositionOPen.value =
                             !homeController.isPositionOPen.value;
@@ -421,68 +733,74 @@ class HomeBallotCompareResult extends StatelessWidget {
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
-                              children: [
-                                TableRow(children: [
-                                  TableRowTile(
-                                      valueWidget: Column(
-                                        children: [
-                                          Text(
-                                            "Lawyer – Lawrence Firm LLC",
-                                            style: AppTextStyle.bodySmallBold,
-                                          ),
-                                          const GeneralExpandableText(
-                                            max: 0.5,
-                                            text:
-                                                "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
-                                            collapseTextName: " read less",
-                                            expandTextName: " read more",
-                                          ),
-                                        ],
-                                      ),
-                                      heading: "2018 – 2020",
-                                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                                        fontSize: 14.sp,
-                                      )),
-                                  TableRowTile(
-                                    valueWidget: Column(
-                                      children: [
-                                        Text(
-                                          "Lawyer – Lawrence Firm LLC",
-                                          style: AppTextStyle.bodySmallBold,
-                                        ),
-                                        const GeneralExpandableText(
-                                          max: 0.5,
-                                          text:
-                                              "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
-                                          collapseTextName: " read less",
-                                          expandTextName: " read more",
-                                        ),
-                                      ],
-                                    ),
-                                    heading: "2018 – 2020",
-                                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                                      fontSize: 14.sp,
-                                    ),
-                                  ),
-                                ]),
-                                TableRow(children: [
-                                  TableRowTile(
-                                    value: "Lawyer – Lawrence Firm LLC",
-                                    heading: "2014 – 2016",
-                                    style: AppTextStyle.bodySmallBold,
-                                  ),
-                                  TableRowTile(
-                                      value: "",
-                                      heading: "",
-                                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                                        fontSize: 14.sp,
-                                      )),
-                                ]),
-                              ],
+                              children:
+                                  homeController.professionalExperiences(),
+                              // [
+                              //   TableRow(children: [
+                              //     TableRowTile(
+                              //         valueWidget: Column(
+                              //           children: [
+                              //             Text(
+                              //               "Lawyer – Lawrence Firm LLC",
+                              //               style: AppTextStyle.bodySmallBold,
+                              //             ),
+                              //             const GeneralExpandableText(
+                              //               max: 0.5,
+                              //               text:
+                              //                   "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
+                              //               collapseTextName: " read less",
+                              //               expandTextName: " read more",
+                              //             ),
+                              //           ],
+                              //         ),
+                              //         heading: "2018 – 2020",
+                              //         style: AppTextStyle.bodyNormalRegular
+                              //             .copyWith(
+                              //           fontSize: 14.sp,
+                              //         )),
+                              //     TableRowTile(
+                              //       valueWidget: Column(
+                              //         children: [
+                              //           Text(
+                              //             "Lawyer – Lawrence Firm LLC",
+                              //             style: AppTextStyle.bodySmallBold,
+                              //           ),
+                              //           const GeneralExpandableText(
+                              //             max: 0.5,
+                              //             text:
+                              //                 "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
+                              //             collapseTextName: " read less",
+                              //             expandTextName: " read more",
+                              //           ),
+                              //         ],
+                              //       ),
+                              //       heading: "2018 – 2020",
+                              //       style:
+                              //           AppTextStyle.bodyNormalRegular.copyWith(
+                              //         fontSize: 14.sp,
+                              //       ),
+                              //     ),
+                              //   ]),
+                              //   TableRow(children: [
+                              //     TableRowTile(
+                              //       value: "Lawyer – Lawrence Firm LLC",
+                              //       heading: "2014 – 2016",
+                              //       style: AppTextStyle.bodySmallBold,
+                              //     ),
+                              //     TableRowTile(
+                              //         value: "",
+                              //         heading: "",
+                              //         style: AppTextStyle.bodyNormalRegular
+                              //             .copyWith(
+                              //           fontSize: 14.sp,
+                              //         )),
+                              //   ]),
+                              // ],
                             )
                           : const SizedBox()),
                   CommonExpandable(
-                      showBorder: homeController.volunteerWorkCo.isTrue ? false : true,
+                      showBorder:
+                          homeController.volunteerWorkCo.isTrue ? false : true,
                       onExpand: () {
                         homeController.volunteerWorkCo.value =
                             !homeController.volunteerWorkCo.value;
@@ -496,51 +814,54 @@ class HomeBallotCompareResult extends StatelessWidget {
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
-                              children: [
-                                TableRow(children: [
-                                  TableRowTile(
-                                      valueWidget: Column(
-                                        children: [
-                                          Text(
-                                            "Lawyer – Lawrence Firm LLC",
-                                            style: AppTextStyle.bodySmallBold,
-                                          ),
-                                          const GeneralExpandableText(
-                                            max: 0.5,
-                                            text:
-                                                "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
-                                            collapseTextName: " read less",
-                                            expandTextName: " read more",
-                                          ),
-                                        ],
-                                      ),
-                                      heading: "2018 – 2020",
-                                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                                        fontSize: 14.sp,
-                                      )),
-                                  TableRowTile(
-                                    valueWidget: Column(
-                                      children: [
-                                        Text(
-                                          "Lawyer – Lawrence Firm LLC",
-                                          style: AppTextStyle.bodySmallBold,
-                                        ),
-                                        const GeneralExpandableText(
-                                          max: 0.5,
-                                          text:
-                                              "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
-                                          collapseTextName: " read less",
-                                          expandTextName: " read more",
-                                        ),
-                                      ],
-                                    ),
-                                    heading: "2018 – 2020",
-                                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                                      fontSize: 14.sp,
-                                    ),
-                                  ),
-                                ]),
-                              ],
+                              children: homeController.volunteerExperiences(),
+                              // [
+                              //   TableRow(children: [
+                              //     TableRowTile(
+                              //         valueWidget: Column(
+                              //           children: [
+                              //             Text(
+                              //               "Lawyer – Lawrence Firm LLC",
+                              //               style: AppTextStyle.bodySmallBold,
+                              //             ),
+                              //             const GeneralExpandableText(
+                              //               max: 0.5,
+                              //               text:
+                              //                   "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
+                              //               collapseTextName: " read less",
+                              //               expandTextName: " read more",
+                              //             ),
+                              //           ],
+                              //         ),
+                              //         heading: "2018 – 2020",
+                              //         style: AppTextStyle.bodyNormalRegular
+                              //             .copyWith(
+                              //           fontSize: 14.sp,
+                              //         )),
+                              //     TableRowTile(
+                              //       valueWidget: Column(
+                              //         children: [
+                              //           Text(
+                              //             "Lawyer – Lawrence Firm LLC",
+                              //             style: AppTextStyle.bodySmallBold,
+                              //           ),
+                              //           const GeneralExpandableText(
+                              //             max: 0.5,
+                              //             text:
+                              //                 "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
+                              //             collapseTextName: " read less",
+                              //             expandTextName: " read more",
+                              //           ),
+                              //         ],
+                              //       ),
+                              //       heading: "2018 – 2020",
+                              //       style:
+                              //           AppTextStyle.bodyNormalRegular.copyWith(
+                              //         fontSize: 14.sp,
+                              //       ),
+                              //     ),
+                              //   ]),
+                              // ],
                             )
                           : const SizedBox()),
                   CommonExpandable(
@@ -549,28 +870,79 @@ class HomeBallotCompareResult extends StatelessWidget {
                             !homeController.educationCo.value;
                         homeController.update();
                       },
-                      showBorder: homeController.educationCo.isTrue ? false : true,
+                      showBorder:
+                          homeController.educationCo.isTrue ? false : true,
                       heading: AppTexts.education,
                       svgImg: homeController.educationCo.isTrue
                           ? AppAssets.angleUp
                           : AppAssets.angleDown,
                       expandData: homeController.educationCo.isTrue
-                          ? Table(
-                              border: TableBorder.all(
-                                  color: AppColors.generalTertiary, width: 1),
-                              children: [
-                                TableRow(children: [
-                                  TableRowTile(
-                                      value: "Lawyer – New York University ",
-                                      style: AppTextStyle.bodySmallBold,
-                                      heading: "2018 – 2020"),
-                                  TableRowTile(
-                                      value: "Lawyer – New York University",
-                                      style: AppTextStyle.bodySmallBold,
-                                      heading: "2018 – 2020"),
-                                ]),
-                              ],
-                            )
+                          ? ListView.builder(
+                              itemCount: (homeController.compareResult.first
+                                              .educations?.length ??
+                                          0) >
+                                      (homeController.compareResult.last
+                                              .educations?.length ??
+                                          0)
+                                  ? homeController.compareResult.first
+                                          .educations?.length ??
+                                      0
+                                  : homeController.compareResult.last.educations
+                                          ?.length ??
+                                      0,
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemBuilder: (context, index) {
+                                return Table(
+                                  border: TableBorder.all(
+                                      color: AppColors.generalTertiary,
+                                      width: 1),
+                                  children: [
+                                    TableRow(children: [
+                                      TableRowTile(
+                                          value: (homeController
+                                                          .compareResult
+                                                          .first
+                                                          .educations
+                                                          ?.length ??
+                                                      0) >
+                                                  index
+                                              ? ("${homeController.compareResult.first.educations?[index].degreeTitle ?? ""} - ${homeController.compareResult.first.educations?[index].schoolOrInstitute ?? ""}")
+                                              : AppTexts.notAvailable,
+                                          style: AppTextStyle.bodySmallBold,
+                                          heading: (homeController
+                                                          .compareResult
+                                                          .first
+                                                          .educations
+                                                          ?.length ??
+                                                      0) >
+                                                  index
+                                              ? "${homeController.compareResult.first.educations?[index].startYear ?? ""} – ${(homeController.compareResult.first.educations?[index].endYear ?? "")}"
+                                              : "${(homeController.compareResult.last.educations?[index].startYear ?? "")} – ${(homeController.compareResult.last.educations?[index].endYear ?? "")}"),
+                                      TableRowTile(
+                                          value: (homeController
+                                                          .compareResult
+                                                          .last
+                                                          .educations
+                                                          ?.length ??
+                                                      0) >
+                                                  index
+                                              ? ("${homeController.compareResult.last.educations?[index].degreeTitle ?? ""} - ${homeController.compareResult.last.educations?[index].schoolOrInstitute ?? ""}")
+                                              : AppTexts.notAvailable,
+                                          style: AppTextStyle.bodySmallBold,
+                                          heading: (homeController
+                                                          .compareResult
+                                                          .last
+                                                          .educations
+                                                          ?.length ??
+                                                      0) >
+                                                  index
+                                              ? "${(homeController.compareResult.last.educations?[index].startYear ?? "")} – ${(homeController.compareResult.last.educations?[index].endYear ?? "")}"
+                                              : "${(homeController.compareResult.first.educations?.length ?? 0) > index ? (homeController.compareResult.first.educations?[index].startYear ?? "") : ""} – ${(homeController.compareResult.first.educations?[index].endYear ?? "")}"),
+                                    ]),
+                                  ],
+                                );
+                              })
                           : const SizedBox()),
                   WidgetSpacer(
                     height: 50.h,

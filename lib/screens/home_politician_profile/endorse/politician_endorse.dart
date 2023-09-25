@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -84,8 +85,19 @@ class PoliticianEndorse extends StatelessWidget {
                             .endorseAbleModel!.partyName!,
                         politicianName: stateController.localEndorsementModel!
                             .endorseAbleModel!.displayName!,
-                        position: "President of the United States",
-                        positionDate: "(Jan 20, 2021 – Present)"),
+                        position: Get.find<PoliticianController>()
+                                .currentPositionStatus
+                                .value
+                                .position
+                                ?.positionName ??
+                            "",
+                        positionDate: Get.find<PoliticianController>()
+                                    .currentPositionStatus
+                                    .value
+                                    .position !=
+                                null
+                            ? "${Get.find<PoliticianController>().currentPositionStatus.value.startYear!} – ${checkForIsContinue(Get.find<PoliticianController>().currentPositionStatus.value.endYear ?? DateTime.now().year.toString())}"
+                            : ""),
                     WidgetSpacer(
                       height: 24.h,
                     ),

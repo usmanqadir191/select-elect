@@ -49,21 +49,23 @@ class UserStates extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Column(
               children: [
-                Text(
-                  position,
-                  style: AppTextStyle.captionBold
-                      .copyWith(fontSize: 12.sp, color: AppColors.primary),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                Text(
-                  politicianName,
-                  style: AppTextStyle.headingH6.copyWith(
-                    fontSize: 20.sp,
+                if (position != "")
+                  Text(
+                    position,
+                    style: AppTextStyle.captionBold
+                        .copyWith(fontSize: 12.sp, color: AppColors.primary),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                if (politicianName != "")
+                  Text(
+                    politicianName,
+                    style: AppTextStyle.headingH6.copyWith(
+                      fontSize: 20.sp,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
               ],
             ),
           ),

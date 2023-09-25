@@ -50,11 +50,8 @@ class SearchScreen extends StatelessWidget {
               },
               onChanged: (value) {
                 if (value != null && value.isNotEmpty) {
-                  searchController.updateShowSearchSuggestion(false);
                   searchController.getDiscoverMainData(searchText: value);
-                } else {
-                  searchController.updateShowSearchSuggestion(true);
-                }
+                } else {}
               },
               filled: true),
           elevation: 0,
@@ -121,7 +118,7 @@ class SearchScreen extends StatelessWidget {
                           ),
                           GestureDetector(
                             onTap: () {
-                              // Get.toNamed(routeDiscoverMore);
+                              searchController.deleteAllSearchQueries();
                             },
                             child: Text(
                               AppTexts.clearAll,
@@ -137,17 +134,25 @@ class SearchScreen extends StatelessWidget {
                     ),
                     Expanded(
                       child: ListView.builder(
-                        itemCount: 4,
+                        itemCount: searchController.searchQueries.length,
                         shrinkWrap: true,
                         physics: const ScrollPhysics(),
                         itemBuilder: (context, index) {
                           return CommonSearchTile(
-                            searchText: "John Oliver",
-                            onTap: () {},
+                            searchText: searchController.searchQueries[index],
+                            onTap: () {
+                              searchController.searchController.text =
+                                  searchController.searchQueries[index];
+                              searchController.update();
+                              searchController.getDiscoverMainData(
+                                  searchText:
+                                      searchController.searchQueries[index]);
+                            },
                             isRecent: index == 4 - 1 ? true : false,
-                            imageUrl: index == 4 - 2
-                                ? "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGVyc29ufGVufDB8fDB8fHww&w=1000&q=80"
-                                : null,
+                            imageUrl: null,
+                            removeOnTap: () {
+                              searchController.removeSearchQueryFromHive(index);
+                            },
                           );
                         },
                       ),

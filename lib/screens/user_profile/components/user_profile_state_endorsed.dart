@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/states_controller.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -29,7 +30,7 @@ class UserProfileStateEndorsed extends StatelessWidget {
                     height: 12.h,
                   ),
                   Text(
-                    "${statesController.endorsedListing?.length ?? 0} Endorsements",
+                    "${statesController.endorsedListing?.length ?? 0} ${AppTexts.endorsed}",
                     style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                   ),
                   WidgetSpacer(
@@ -45,13 +46,14 @@ class UserProfileStateEndorsed extends StatelessWidget {
                     const Center(
                       child: NoPoliticianExist(
                         title: "No data found",
-                        subTitle: "You didn't to any page yet",
+                        subTitle: "You didn't endorsed to any page yet",
                       ),
                     )
                   else if (statesController.endorsedListing?.isNotEmpty ??
                       false)
                     Expanded(
                       child: ListView.builder(
+                        controller: statesController.endorsedScrollController,
                         itemCount:
                             statesController.endorsedListing?.length ?? 0,
                         physics: const BouncingScrollPhysics(),
@@ -64,10 +66,13 @@ class UserProfileStateEndorsed extends StatelessWidget {
                                         .endorsedable
                                         ?.profileImage ??
                                     "",
-                                title:
-                                    "${statesController.endorsedListing?[index].endorsedable?.displayName}",
+                                title: statesController.endorsedListing?[index]
+                                        .endorsedable?.displayName ??
+                                    "@User",
                                 comment: statesController
                                     .endorsedListing?[index].endorsementComment,
+                                date: statesController
+                                    .endorsedListing?[index].createdAt,
                               ));
                         },
                       ),

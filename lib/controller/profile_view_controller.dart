@@ -78,8 +78,9 @@ class ProfileViewController extends GetxController
   ///likes listing on tap
   ///
   followingsOnTap() {
-    timelineInfoTabController.animateTo(1);
+    Get.find<UserController>().timelineInfoTabController.animateTo(1);
     Get.put(StatesController());
+    Get.find<StatesController>().currentId = userGlobal.value.id!;
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
         action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
@@ -96,8 +97,9 @@ class ProfileViewController extends GetxController
   ///likes listing on tap
   ///
   endorsedOnTap() {
-    timelineInfoTabController.animateTo(1);
+    Get.find<UserController>().timelineInfoTabController.animateTo(2);
     Get.put(StatesController());
+    Get.find<StatesController>().currentId = userGlobal.value.id!;
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
         action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
@@ -115,8 +117,9 @@ class ProfileViewController extends GetxController
   ///followers Listing On tap
   ///
   followersOnTap() {
-    timelineInfoTabController.animateTo(0);
+    Get.find<UserController>().timelineInfoTabController.animateTo(0);
     Get.put(StatesController());
+    Get.find<StatesController>().currentId = userGlobal.value.id!;
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
@@ -158,6 +161,7 @@ class ProfileViewController extends GetxController
     Get.find<DiscoverSearchController>().getDiscoverMainData();
     Get.find<DiscoverSearchController>().getDiscoverMainData(
         searchText: Get.find<DiscoverSearchController>().searchController.text);
+    Get.find<DiscoverSearchController>().update();
     update();
   }
 }

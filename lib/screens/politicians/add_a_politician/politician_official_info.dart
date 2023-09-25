@@ -210,7 +210,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                     height: 16.h,
                   ),
                   CommonTextFieldNewWithLabel(
-                    outerLabelText: AppTexts.streetAddress,
+                    outerLabelText: AppTexts.address,
                     isRequired: false,
                     capitalization: TextCapitalization.none,
                     initialText: politiciansController

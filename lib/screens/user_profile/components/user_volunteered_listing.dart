@@ -12,25 +12,24 @@ class UserProfileStateVolunteered extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            WidgetSpacer(
-              height: 12.h,
-            ),
-            Text(
-              "56 ${AppTexts.volunteered}",
-              style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
-            ),
-            WidgetSpacer(
-              height: 12.h,
-            ),
-            ListView.builder(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          WidgetSpacer(
+            height: 12.h,
+          ),
+          Text(
+            "56 ${AppTexts.volunteered}",
+            style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+          ),
+          WidgetSpacer(
+            height: 12.h,
+          ),
+          Expanded(
+            child: ListView.builder(
                 itemCount: 12,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
+                physics: const BouncingScrollPhysics(),
                 itemBuilder: (context, index) {
                   return Padding(
                     padding: EdgeInsets.symmetric(vertical: 8.0.h),
@@ -42,8 +41,8 @@ class UserProfileStateVolunteered extends StatelessWidget {
                     ),
                   );
                 }),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

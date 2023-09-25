@@ -6,6 +6,7 @@ class AppTexts {
   static const String hiveIsGuest = "isGuest";
   static const String hiveToken = "hiveToken";
   static const String configGetTime = "configGetTime";
+  static const String discoverSearchBox = "discoverSearchBox";
 
   ///splash and on boarding app texts
   ///
@@ -130,6 +131,7 @@ class AppTexts {
   static const String name = "Name";
   static const String party = "Party";
   static const String year = "year";
+  static const String yearY = "Year";
   static const String vs = "Vs";
   static const String selectOneMorePerson = "Select one More person";
   static const String compare = "Compare";
@@ -247,7 +249,7 @@ class AppTexts {
   static const String addYourVolunteerExperience =
       "Add your volunteer experience";
   static const String addYourWorkingExperience = "Add your working experience";
-  static const String addPositions = "Add positions you ran for or running for";
+  static const String addPositions = "Add your political experience";
   static const String degreeTitle = "Degree Title";
   static const String school = "School";
   static const String addEducation = "Add Education";
@@ -494,4 +496,12 @@ class AppTexts {
   static const search = "Search";
   static const searchingForCandidates = "Searching for Candidates";
   static const noCandidatesFound = "No candidates found";
+  static const sendRequest = "Send Request";
+  static const issueTitleHint = "e.g Corruption";
+  static const contesting = "Contesting";
+  static const elections = "Elections";
+  static const inText = "in";
+  static const candidateFor = "This candidate is";
+  static const forText = "for";
+  static const notAvailable = "Not Available";
 }

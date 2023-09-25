@@ -37,18 +37,20 @@ class PoliticianProfileContents extends StatelessWidget {
                 imgUrl: profileImage,
                 height: 100.h,
                 width: 100.w,
+                errorImageSize: 30.sp,
                 errorImg: splitFullNameToFirstAndLastName(politicianName),
               )),
           WidgetSpacer(
             height: 8.h,
           ),
-          Text(
-            partyName,
-            style: AppTextStyle.bodySmallBold
-                .copyWith(fontSize: 12.sp, color: AppColors.primary),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
+          if (partyName != "")
+            Text(
+              partyName,
+              style: AppTextStyle.bodySmallBold
+                  .copyWith(fontSize: 12.sp, color: AppColors.primary),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           Text(
             politicianName,
             style: AppTextStyle.headingH6.copyWith(
@@ -57,20 +59,22 @@ class PoliticianProfileContents extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-          Text(
-            position,
-            style: AppTextStyle.bodySmallRegular
-                .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          Text(
-            positionDate,
-            style: AppTextStyle.bodySmallRegular
-                .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
+          if (position != "")
+            Text(
+              position,
+              style: AppTextStyle.bodySmallRegular
+                  .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          if (positionDate != "")
+            Text(
+              positionDate,
+              style: AppTextStyle.bodySmallRegular
+                  .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
         ],
       ),
     );

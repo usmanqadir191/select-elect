@@ -61,7 +61,7 @@ class EndorsementTile extends StatelessWidget {
                       width: 4.w,
                     ),
                     Text(
-                      "23 Jun at 3:05 PM",
+                      formatTheDateTime(date!), //"23 Jun at 3:05 PM",
                       style: AppTextStyle.bodyNormalRegular.copyWith(
                         color: AppColors.generalPrimary,
                         fontSize: 12.sp,

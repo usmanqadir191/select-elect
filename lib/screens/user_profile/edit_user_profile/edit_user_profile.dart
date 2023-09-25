@@ -13,6 +13,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
+import 'package:select_elect/screens/components/divider/common_divider_light_color.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/user_profile/components/edit_profile_detail.dart';
 import 'package:select_elect/screens/user_profile/components/edit_profile_header.dart';
@@ -55,9 +56,9 @@ class EditUserProfile extends StatelessWidget {
                       ],
                     ),
                     CupertinoSwitch(
-                      value: true,
+                      value: userController.isProfilePublic.value,
                       onChanged: (val) {
-                        //  partyController.updatePartyIsPublic(val);
+                        userController.updateProfilePrivacy(val);
                       },
                       activeColor: AppColors.primary,
                       thumbColor: Colors.white,
@@ -85,9 +86,7 @@ class EditUserProfile extends StatelessWidget {
                       width: 100.h),
                 ),
               ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
+              const CommonDividerLightColor(),
               EditProfileHeader(
                 header: AppTexts.coverPhoto,
                 onTap: Get.find<UserController>().pickCoverPicture,
@@ -117,9 +116,7 @@ class EditUserProfile extends StatelessWidget {
                   ),
                 ),
               ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
+              const CommonDividerLightColor(),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -143,6 +140,7 @@ class EditUserProfile extends StatelessWidget {
                   ),
                 ],
               ),
+              const CommonDividerLightColor(),
               EditProfileHeader(
                   header: AppTexts.details,
                   onTap: () {
@@ -171,9 +169,7 @@ class EditUserProfile extends StatelessWidget {
                   mainText: Get.find<AppConfigController>().getPartyNameFromId(
                       userController.userModel.value.partyAffiliationId!),
                 ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
+              const CommonDividerLightColor(),
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 12.h),
                 child: Row(

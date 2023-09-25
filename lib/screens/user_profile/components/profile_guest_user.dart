@@ -73,8 +73,13 @@ class ProfileGuestUser extends StatelessWidget {
                                     .copyWith(
                                         fontSize: 16.sp,
                                         color: AppColors.background),
-                                onTap:
-                                    userController.goToUserProfileDetailsScreen,
+                                onTap: () {
+                                  userController.goToUserProfileDetailsScreen(
+                                      id: Get.find<UserController>()
+                                          .userModel
+                                          .value
+                                          .id!);
+                                },
                               ),
                             ),
                             WidgetSpacer(
