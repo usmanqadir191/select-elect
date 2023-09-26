@@ -6,6 +6,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -91,6 +92,10 @@ class DiscoverSearchController extends GetxController implements GetxService {
     Get.toNamed(routeHomePoliticianProfile, arguments: false)?.then((value) {
       if (removeController!) {
         Get.delete<PoliticianController>();
+      } else {
+        Get.find<PoliticianController>().politicianDetail =
+            Get.find<PoliticianController>().myProfileDetails;
+        Get.find<PoliticianController>().update();
       }
     });
   }
@@ -133,12 +138,22 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   ///function  to move to vendor's details screen
   ///
-  goToUserDetailsScreen(UserGlobal userGlobal) {
+  goToUserDetailsScreen(UserGlobal userGlobal,
+      {bool removeController = false}) {
     Get.put(ProfileViewController());
     Get.find<ProfileViewController>().userGlobal.value = userGlobal;
     Get.find<ProfileViewController>().isPublicView.value = true;
     Get.find<ProfileViewController>().update();
-    Get.toNamed(routesUserProfile, arguments: false);
+    Get.toNamed(routesUserProfile, arguments: false)!.then((value) {
+      if (removeController == true) {
+        Get.delete<ProfileViewController>();
+      } else {
+        Get.put(ProfileViewController());
+        Get.find<ProfileViewController>().isPublicView.value = false;
+        Get.find<UserController>().getUserDetailsRequest(
+            Get.find<UserController>().userModel.value.id!);
+      }
+    });
   }
 
   followUnFollowOnTap(int? isFollowed, String followableType, int followableId,
@@ -296,7 +311,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
     update();
   }
 
-  /// follow on tap
+  /// unfollow on tap
   ///
   unFollowOnTap(String followableType, int followableId,
       String followerableType, int followerableId,
@@ -421,28 +436,19 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   ///API request to get suggested
   ///politicians listing
-  getDiscoverMainData({String? searchText}) async {
+  getDiscoverMainData(
+      {String? searchText, bool? isGeneralSearch = false}) async {
     try {
       GeneralResponseModel? generalResponseModel = await DiscoverRepository()
-          .getDiscoverData(
-              ApiHelper.getDiscoverQueryParams(searchKeyword: searchText));
+          .getDiscoverData(ApiHelper.getDiscoverQueryParams(
+              searchKeyword: searchText, isGeneralSearch: isGeneralSearch));
       if (generalResponseModel?.status?.success == true &&
           generalResponseModel?.data != null &&
           (generalResponseModel?.data.isNotEmpty ?? false)) {
         if (searchText?.isNotEmpty ?? false) {
           discoverSearchModel =
               DiscoverMainModel.fromJson(generalResponseModel?.data);
-          if (discoverSearchModel != null) {
-            if ((discoverSearchModel?.suggestedVendors?.isNotEmpty ?? false) ||
-                (discoverSearchModel?.suggestedPoliticians?.isNotEmpty ??
-                    false) ||
-                (discoverSearchModel?.suggestedOrganizations?.isNotEmpty ??
-                    false) ||
-                (discoverSearchModel?.suggestedParties?.isNotEmpty ?? false) ||
-                (discoverSearchModel?.suggestedUsers?.isNotEmpty ?? false)) {
-              updateShowSearchSuggestion(true);
-            }
-          }
+          updateShowSearchSuggestion(true);
         } else {
           discoverMainModel =
               DiscoverMainModel.fromJson(generalResponseModel?.data);

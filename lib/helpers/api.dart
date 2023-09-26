@@ -318,7 +318,11 @@ class ApiHelper {
   };
 
   static getDiscoverQueryParams(
-      {int? page, int? perPage, String? searchKeyword, String? pageType}) {
+      {int? page,
+      int? perPage,
+      String? searchKeyword,
+      String? pageType,
+      bool? isGeneralSearch}) {
     Map<String, dynamic> params = {};
     if (page != null) {
       params.addAll({"page": page.toString()});
@@ -331,6 +335,9 @@ class ApiHelper {
     }
     if (pageType != null) {
       params.addAll({"pageType": pageType});
+    }
+    if (isGeneralSearch == true) {
+      params.addAll({"general": "1"});
     }
     return params;
   }

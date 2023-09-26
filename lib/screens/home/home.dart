@@ -31,7 +31,7 @@ class HomeScreen extends StatelessWidget {
           actions: [
             AppBarActionButton(
                 onTap: () {
-                  Get.toNamed(routeSearch);
+                  Get.toNamed(routeSearch, arguments: true);
                 },
                 svg: AppAssets.search),
             WidgetSpacer(

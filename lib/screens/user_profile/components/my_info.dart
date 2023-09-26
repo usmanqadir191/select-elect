@@ -18,56 +18,50 @@ class MyInfoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
-        Get.delete<StatesController>();
-        return true;
-      },
-      child: GetBuilder<UserController>(builder: (userController) {
-        return Scaffold(
-          backgroundColor: AppColors.background,
-          appBar: customAppBar(
-              showBackButton: true,
-              title: AppTexts.myInfo,
-              centerTitle: false,
-              onLeadingTap: () {
-                Get.back();
-                Get.delete<StatesController>();
-              }),
-          body: GetBuilder<StatesController>(builder: (statesController) {
-            return DefaultTabController(
-              length: 3,
-              child: Column(
-                children: [
-                  commonTabBar(myInfoTabs,
-                      isScrollable: true,
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                      controller: userController.timelineInfoTabController),
-                  Expanded(
-                    child: Container(
-                      color: AppColors.background,
-                      child: TabBarView(
-                        controller: userController.timelineInfoTabController,
-                        children: const [
-                          ProfileStateFollowers(
-                            isFollowers: true,
-                          ),
-                          ProfileStateFollowers(
-                            isFollowers: false,
-                          ),
-                          UserProfileStateEndorsed(),
-                          UserProfileStateVolunteered()
-                        ],
-                      ),
+    return GetBuilder<UserController>(builder: (userController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: customAppBar(
+            showBackButton: true,
+            title: AppTexts.myInfo,
+            centerTitle: false,
+            onLeadingTap: () {
+              Get.back();
+              Get.delete<StatesController>();
+            }),
+        body: GetBuilder<StatesController>(builder: (statesController) {
+          return DefaultTabController(
+            length: 3,
+            child: Column(
+              children: [
+                commonTabBar(myInfoTabs,
+                    isScrollable: true,
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                    controller: userController.timelineInfoTabController),
+                Expanded(
+                  child: Container(
+                    color: AppColors.background,
+                    child: TabBarView(
+                      controller: userController.timelineInfoTabController,
+                      children: const [
+                        ProfileStateFollowers(
+                          isFollowers: true,
+                        ),
+                        ProfileStateFollowers(
+                          isFollowers: false,
+                        ),
+                        UserProfileStateEndorsed(),
+                        UserProfileStateVolunteered()
+                      ],
                     ),
                   ),
-                ],
-              ),
-            );
-          }),
-        );
-      }),
-    );
+                ),
+              ],
+            ),
+          );
+        }),
+      );
+    });
   }
 }

@@ -15,6 +15,7 @@ class UsersListItemWidget extends StatelessWidget {
   final bool? isFollowed;
   final Function()? onPressed;
   final Function()? onFollowTap;
+  final Function()? unfollowOnTap;
 
   const UsersListItemWidget(
       {Key? key,
@@ -23,7 +24,8 @@ class UsersListItemWidget extends StatelessWidget {
       this.subTitle,
       this.isFollowed,
       this.onPressed,
-      this.onFollowTap})
+      this.onFollowTap,
+      this.unfollowOnTap})
       : super(key: key);
 
   @override
@@ -33,60 +35,62 @@ class UsersListItemWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ClipOval(
-                child: CommonCacheNetworkLetter(
-                  imgUrl: addBaseUrlToImagePath(imagePath),
-                  width: 43.h,
-                  height: 43.h,
-                  errorImg: splitFullNameToFirstAndLastName(title ?? ""),
-                  isPending: false,
+          child: GestureDetector(
+            onTap: onPressed,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ClipOval(
+                  child: CommonCacheNetworkLetter(
+                    imgUrl: addBaseUrlToImagePath(imagePath),
+                    width: 43.h,
+                    height: 43.h,
+                    errorImg: splitFullNameToFirstAndLastName(title ?? ""),
+                    isPending: false,
+                  ),
                 ),
-              ),
-              WidgetSpacer(
-                width: 16.w,
-              ),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title ?? "",
-                      style: AppTextStyle.bodySmallRegular
-                          .copyWith(fontSize: 14.sp),
-                    ),
-                    if (subTitle != null)
-                      Padding(
-                        padding: EdgeInsets.only(top: 5.h),
-                        child: Text(
-                          subTitle!,
-                          style: AppTextStyle.bodyNormalRegular
-                              .copyWith(fontSize: 12.sp),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                WidgetSpacer(
+                  width: 16.w,
+                ),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title ?? "",
+                        style: AppTextStyle.bodySmallRegular
+                            .copyWith(fontSize: 14.sp),
                       ),
-                  ],
-                ),
-              )
-            ],
+                      if (subTitle != null)
+                        Padding(
+                          padding: EdgeInsets.only(top: 5.h),
+                          child: Text(
+                            subTitle!,
+                            style: AppTextStyle.bodyNormalRegular
+                                .copyWith(fontSize: 12.sp),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                    ],
+                  ),
+                )
+              ],
+            ),
           ),
         ),
-        if (isFollowed != true)
-          MainButton(
-            onTap: onFollowTap,
-            title: AppTexts.follow,
-            padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
-            textColor: AppColors.white,
-            titleStyle: AppTextStyle.bodySmallBold
-                .copyWith(color: AppColors.white, fontSize: 14.sp),
-            isActive: true,
-          )
+        MainButton(
+          onTap: isFollowed! ? unfollowOnTap : onFollowTap,
+          title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
+          padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+          textColor: AppColors.white,
+          titleStyle: AppTextStyle.bodySmallBold
+              .copyWith(color: AppColors.white, fontSize: 14.sp),
+          isActive: true,
+        )
       ],
     );
   }

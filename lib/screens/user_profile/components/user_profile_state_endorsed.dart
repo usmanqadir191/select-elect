@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/endorsement_tile.dart';
@@ -54,26 +56,73 @@ class UserProfileStateEndorsed extends StatelessWidget {
                     Expanded(
                       child: ListView.builder(
                         controller: statesController.endorsedScrollController,
-                        itemCount:
-                            statesController.endorsedListing?.length ?? 0,
+                        itemCount: statesController.isLoadingMoreData.isTrue
+                            ? (statesController.endorsedListing?.length ?? 0) +
+                                1
+                            : (statesController.endorsedListing?.length ?? 0),
                         physics: const BouncingScrollPhysics(),
                         itemBuilder: (context, index) {
-                          return Container(
-                              margin: EdgeInsets.symmetric(vertical: 8.h),
-                              child: EndorsementTile(
-                                imagePath: statesController
-                                        .endorsedListing?[index]
-                                        .endorsedable
-                                        ?.profileImage ??
-                                    "",
-                                title: statesController.endorsedListing?[index]
-                                        .endorsedable?.displayName ??
-                                    "@User",
-                                comment: statesController
-                                    .endorsedListing?[index].endorsementComment,
-                                date: statesController
-                                    .endorsedListing?[index].createdAt,
-                              ));
+                          if (index ==
+                              statesController.endorsedListing?.length) {
+                            return Padding(
+                              padding: EdgeInsets.only(bottom: 40.h),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    AppTexts.loading,
+                                    style: AppTextStyle.bodySmallRegular,
+                                  ),
+                                  SizedBox(
+                                    width: 10.w,
+                                  ),
+                                  const CupertinoActivityIndicator(),
+                                ],
+                              ),
+                            );
+                          } else {
+                            return Container(
+                                margin: EdgeInsets.symmetric(vertical: 8.h),
+                                child: EndorsementTile(
+                                  imagePath: statesController
+                                          .endorsedListing?[index]
+                                          .endorsedable
+                                          ?.profileImage ??
+                                      "",
+                                  title: statesController
+                                          .endorsedListing?[index]
+                                          .endorsedable
+                                          ?.displayName ??
+                                      "@User",
+                                  comment: statesController
+                                      .endorsedListing?[index]
+                                      .endorsementComment,
+                                  date: statesController
+                                      .endorsedListing?[index].createdAt,
+                                  onTap: () {
+                                    if (statesController.endorsedListing?[index]
+                                            .endorsedable?.pageableType ==
+                                        PageTypeEnums.Politician.name) {
+                                      Get.find<DiscoverSearchController>()
+                                          .goToPoliticiansDetailsScreen(
+                                              statesController
+                                                  .endorsedListing![index]
+                                                  .endorsedable!
+                                                  .pageableId!,
+                                              statesController
+                                                  .endorsedListing![index]
+                                                  .endorsedableId!);
+                                    } else if (statesController
+                                            .endorsedListing?[index]
+                                            .endorsedable
+                                            ?.pageableType ==
+                                        PageTypeEnums.Political_Party.name
+                                            .replaceAll("_", " ")) {
+                                    } else {}
+                                  },
+                                ));
+                          }
                         },
                       ),
                     ),

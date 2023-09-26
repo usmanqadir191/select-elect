@@ -78,7 +78,8 @@ class ProfileGuestUser extends StatelessWidget {
                                       id: Get.find<UserController>()
                                           .userModel
                                           .value
-                                          .id!);
+                                          .id!,
+                                      removeController: true);
                                 },
                               ),
                             ),

@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -65,51 +67,141 @@ class ProfileStateFollowers extends StatelessWidget {
                   controller: isFollowers!
                       ? statesController.followersScrollController
                       : statesController.followingsScrollController,
-                  itemCount: isFollowers!
-                      ? statesController.followers?.length ?? 0
-                      : statesController.followings?.length ?? 0,
+                  itemCount: statesController.isLoadingMoreData.isFalse
+                      ? (isFollowers!
+                          ? statesController.followers?.length ?? 0
+                          : statesController.followings?.length ?? 0)
+                      : (isFollowers!
+                              ? statesController.followers?.length ?? 0
+                              : statesController.followings?.length ?? 0) +
+                          1,
                   physics: const BouncingScrollPhysics(),
                   itemBuilder: (context, index) {
-                    return Container(
-                      margin: EdgeInsets.only(bottom: 12.h),
-                      child: UsersListItemWidget(
-                        imagePath: isFollowers!
-                            ? (statesController.followers?[index].followerable
-                                    ?.profileImage ??
-                                "")
-                            : statesController
-                                        .followings?[index].followableUser !=
-                                    null
-                                ? (statesController.followings?[index]
-                                        .followableUser?.profileImage ??
-                                    "")
-                                : (statesController.followings?[index]
-                                        .followablePage?.profileImage ??
-                                    ""),
-                        title: isFollowers!
-                            ? "${statesController.followers?[index].followerable?.firstName ?? ""} ${statesController.followers?[index].followerable?.lastName ?? ""}"
-                            : statesController
-                                        .followings?[index].followableUser !=
-                                    null
-                                ? "${statesController.followings?[index].followableUser?.firstName ?? ""} ${statesController.followings?[index].followableUser?.lastName ?? ""}"
-                                : statesController.followings?[index]
-                                        .followablePage?.displayName ??
-                                    "",
-                        subTitle: isFollowers!
-                            ? (statesController
-                                    .followers?[index].followerable?.address ??
-                                PageTypeEnums.User.name)
-                            : statesController
-                                        .followings?[index].followableUser !=
-                                    null
-                                ? PageTypeEnums.User.name
-                                : statesController.followings?[index]
-                                    .followablePage?.pageableType,
-                        isFollowed: true,
-                        onPressed: () {},
-                        onFollowTap: () {},
-                      ),
-                    );
+                    if ((isFollowers! &&
+                            index == statesController.followers?.length) ||
+                        (isFollowers == false &&
+                            index == statesController.followings?.length)) {
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 40.h),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              AppTexts.loading,
+                              style: AppTextStyle.bodySmallRegular,
+                            ),
+                            SizedBox(
+                              width: 10.w,
+                            ),
+                            const CupertinoActivityIndicator(),
+                          ],
+                        ),
+                      );
+                    } else {
+                      return Container(
+                        margin: EdgeInsets.only(bottom: 12.h),
+                        child: UsersListItemWidget(
+                          imagePath: isFollowers!
+                              ? (statesController.followers?[index].followerable
+                                      ?.profileImage ??
+                                  "")
+                              : statesController
+                                          .followings?[index].followableUser !=
+                                      null
+                                  ? (statesController.followings?[index]
+                                          .followableUser?.profileImage ??
+                                      "")
+                                  : (statesController.followings?[index]
+                                          .followablePage?.profileImage ??
+                                      ""),
+                          title: isFollowers!
+                              ? "${statesController.followers?[index].followerable?.firstName ?? ""} ${statesController.followers?[index].followerable?.lastName ?? ""}"
+                              : statesController
+                                          .followings?[index].followableUser !=
+                                      null
+                                  ? "${statesController.followings?[index].followableUser?.firstName ?? ""} ${statesController.followings?[index].followableUser?.lastName ?? ""}"
+                                  : statesController.followings?[index]
+                                          .followablePage?.displayName ??
+                                      "",
+                          subTitle: isFollowers!
+                              ? (statesController
+                                  .followers?[index].followerableType)
+                              : statesController
+                                  .followings?[index].followableType,
+                          isFollowed: isFollowers!
+                              ? (statesController.followers![index].followerable
+                                      ?.isFollowed ??
+                                  false)
+                              : true,
+                          onPressed: () {
+                            if (isFollowers!) {
+                              Get.find<DiscoverSearchController>()
+                                  .goToUserDetailsScreen(
+                                      statesController
+                                          .followers![index].followerable!,
+                                      removeController: false);
+                            } else {
+                              if (statesController
+                                      .followings![index].followableType ==
+                                  PageTypeEnums.Page.name) {
+                                Get.find<DiscoverSearchController>()
+                                    .goToPoliticiansDetailsScreen(
+                                        statesController.followings![index]
+                                            .followablePage!.pageableId!,
+                                        statesController.followings![index]
+                                            .followablePage!.id!,
+                                        removeController: false);
+                              } else {
+                                Get.find<DiscoverSearchController>()
+                                    .goToUserDetailsScreen(
+                                        statesController
+                                            .followings![index].followableUser!,
+                                        removeController: false);
+                              }
+                            }
+                          },
+                          onFollowTap: () {
+                            if (isFollowers!) {
+                              statesController.followOnTap(
+                                  statesController
+                                      .followers![index].followerableType!,
+                                  statesController
+                                      .followers![index].followerable!.id!,
+                                  PageTypeEnums.User.name,
+                                  Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .id!);
+                            }
+                          },
+                          unfollowOnTap: () {
+                            if (isFollowers!) {
+                              statesController.unFollowOnTap(
+                                  statesController
+                                      .followers![index].followerableType!,
+                                  statesController
+                                      .followers![index].followerableId!,
+                                  statesController
+                                      .followers![index].followableType!,
+                                  statesController
+                                      .followers![index].followableId!);
+                            } else {
+                              statesController.unFollowOnTap(
+                                  statesController
+                                      .followings![index].followableType!,
+                                  statesController
+                                      .followings![index].followableId!,
+                                  statesController
+                                      .followings![index].followerableType!,
+                                  statesController
+                                      .followings![index].followerableId!,
+                                  fromFollowers: false);
+                            }
+                          },
+                        ),
+                      );
+                    }
                   },
                 ),
               ),

@@ -243,26 +243,23 @@ class Routes {
               isPrivateView: RxBool(Get.arguments as bool),
             ),
           );
-        })),
-    GetPage(
-        name: routePoliticianProfileStats,
-        page: () => TKDismiss(PoliticianProfileStatesUser(
-              isPrivateView: Get.arguments[0] as bool,
-              title: Get.arguments[1] as String,
-            )),
-        binding: BindingsBuilder(() {
           Get.lazyPut<StatesController>(() => StatesController());
         })),
+    GetPage(
+      name: routePoliticianProfileStats,
+      page: () => TKDismiss(PoliticianProfileStatesUser(
+        isPrivateView: Get.arguments[0] as bool,
+        title: Get.arguments[1] as String,
+      )),
+    ),
     GetPage(
       name: routeHomeBallotCompareResult,
       page: () => const TKDismiss(HomeBallotCompareResult()),
     ),
     GetPage(
-        name: routeBecomeVolunteer,
-        page: () => const TKDismiss(PoliticianVolunteer()),
-        binding: BindingsBuilder(() {
-          Get.lazyPut<StatesController>(() => StatesController());
-        })),
+      name: routeBecomeVolunteer,
+      page: () => const TKDismiss(PoliticianVolunteer()),
+    ),
     GetPage(
         name: routeDashboard,
         page: () => const TKDismiss(BottomNavBar()),
@@ -303,11 +300,9 @@ class Routes {
               () => AuthenticationController());
         })),
     GetPage(
-        name: routeEndorse,
-        page: () => const TKDismiss(PoliticianEndorse()),
-        binding: BindingsBuilder(() {
-          Get.lazyPut<StatesController>(() => StatesController());
-        })),
+      name: routeEndorse,
+      page: () => const TKDismiss(PoliticianEndorse()),
+    ),
     GetPage(
       name: routeProfileCompare,
       page: () => TKDismiss(HomePoliticianProfileCompare()),
@@ -323,6 +318,7 @@ class Routes {
         page: () => const TKDismiss(UserProfile()),
         binding: BindingsBuilder(() {
           Get.lazyPut<ProfileViewController>(() => ProfileViewController());
+          Get.lazyPut<StatesController>(() => StatesController());
           Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
           Get.lazyPut<NotificationController>(() => NotificationController());
         })),
@@ -331,11 +327,9 @@ class Routes {
       page: () => const TKDismiss(ImagePreviewScreen()),
     ),
     GetPage(
-        name: routeMyInfo,
-        page: () => const TKDismiss(MyInfoScreen()),
-        binding: BindingsBuilder(() {
-          Get.lazyPut<StatesController>(() => StatesController());
-        })),
+      name: routeMyInfo,
+      page: () => const TKDismiss(MyInfoScreen()),
+    ),
     GetPage(
         name: routeImagePostPreview,
         page: () => const TKDismiss(ImagePostPreviewScreen()),
@@ -355,7 +349,10 @@ class Routes {
     ),
     GetPage(
         name: routeSearch,
-        page: () => const TKDismiss(SearchScreen()),
+        page: () => TKDismiss(SearchScreen(
+              isGeneralSearch:
+                  Get.arguments != null ? Get.arguments as bool : null,
+            )),
         binding: BindingsBuilder(() {
           Get.lazyPut<DiscoverSearchController>(
               () => DiscoverSearchController());

@@ -15,12 +15,12 @@ class AppBarActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: backgroundColor,
-      shape: const CircleBorder(),
-      // clipBehavior: Clip.hardEdge,
-      child: InkWell(
-        onTap: onTap,
+    return InkWell(
+      onTap: onTap,
+      child: Material(
+        color: backgroundColor,
+        shape: const CircleBorder(),
+        // clipBehavior: Clip.hardEdge,
         child: SvgPicture.asset(
           svg,
         ),

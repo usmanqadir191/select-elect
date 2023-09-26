@@ -18,7 +18,12 @@ import 'package:select_elect/screens/discover/search_tabs/search_post.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class SearchScreen extends StatelessWidget {
-  const SearchScreen({super.key});
+  final bool? isGeneralSearch;
+
+  const SearchScreen({
+    super.key,
+    this.isGeneralSearch = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +55,8 @@ class SearchScreen extends StatelessWidget {
               },
               onChanged: (value) {
                 if (value != null && value.isNotEmpty) {
-                  searchController.getDiscoverMainData(searchText: value);
+                  searchController.getDiscoverMainData(
+                      searchText: value, isGeneralSearch: isGeneralSearch);
                 } else {}
               },
               filled: true),

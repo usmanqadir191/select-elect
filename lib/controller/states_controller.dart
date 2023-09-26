@@ -2,6 +2,8 @@ import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -28,6 +30,7 @@ class StatesController extends GetxController {
   List<GlobalVendorModel>? myParties;
   List<GlobalVendorModel>? pyOrganizations;
   List<GlobalVendorModel>? myVendors;
+  RxBool isLoadingMoreData = false.obs;
 
   List<Follower>? followers;
   List<Following>? followings;
@@ -320,6 +323,8 @@ class StatesController extends GetxController {
       bool? updatePage = false}) async {
     int currentPage = 1;
     if (updatePage!) {
+      isLoadingMoreData.value = true;
+      update();
       if (action == StatesEnums.Followers.name) {
         currentPage = (followersPagination.currentPage ?? 0) + 1;
       }
@@ -348,6 +353,8 @@ class StatesController extends GetxController {
                   id: id,
                   page: currentPage,
                   perPage: 15));
+      isLoadingMoreData.value = false;
+      update();
       if (generalResponseModel?.status?.success == true) {
         if (action == StatesEnums.Followers.name) {
           addDataToFollowers(generalResponseModel, updatePage: updatePage);
@@ -375,6 +382,7 @@ class StatesController extends GetxController {
         Util.showToast(AppTexts.errorTryAGainLater);
       }
     } catch (e) {
+      isLoadingMoreData.value = false;
       log("exception in get states listing => ${e.toString()}");
     }
     followers ??= [];
@@ -384,5 +392,75 @@ class StatesController extends GetxController {
     likers ??= [];
     likings ??= [];
     update();
+  }
+
+  ////FOLLOW ON TAP FUNCTION
+  ///
+  /// follow on tap
+  ///
+  unFollowOnTap(String followableType, int followableId,
+      String followerableType, int followerableId,
+      {bool? fromFollowers = true}) async {
+    Util.showLoading(AppTexts.processing);
+    GeneralResponseModel? generalResponseModel =
+        await Get.find<CommonApiController>()
+            .unfollowRequest(followableType, followableId, followerableId);
+    log("before try");
+    try {
+      if (generalResponseModel?.status?.success == true) {
+        if (fromFollowers!) {
+          int index = followers!
+              .indexWhere((element) => element.followerableId == followableId);
+          followers?[index].followerable?.isFollowed = false;
+        } else {
+          if ((followings?.length ?? 0) >= 15) {
+            followings?.removeWhere(
+                (element) => element.followableId == followableId);
+          } else {
+            getStatesListing(followerableId,
+                action: StatesEnums.Followings.name, type: followerableType);
+          }
+        }
+        update();
+      } else if (generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showErrorSnackBar(generalResponseModel!.status!.message!);
+      }
+    } catch (e) {
+      Util.dismiss();
+      Util.showErrorSnackBar(AppTexts.errorTryAGainLater);
+
+      log("exception in unfollow decrement ${e.toString()}");
+    }
+  }
+
+  ///// /// follow on tap
+//   ///
+  followOnTap(String followableType, int followableId, String followerableType,
+      int followerableId) async {
+    Util.showLoading(AppTexts.processing);
+    GeneralResponseModel? generalResponseModel =
+        await Get.find<CommonApiController>()
+            .followRequest(followableType, followableId, followerableId);
+    try {
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        getStatesListing(followerableId, type: StatesEnums.Followings.name);
+        Get.find<ProfileViewController>().userGlobal.value.followingsCount =
+            Get.find<ProfileViewController>()
+                    .userGlobal
+                    .value
+                    .followingsCount! +
+                1;
+        update();
+      } else if (generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showErrorSnackBar(generalResponseModel!.status!.message!);
+      }
+    } catch (e) {
+      Util.dismiss();
+      Util.showErrorSnackBar(AppTexts.errorTryAGainLater);
+      log("exception in follow => ${e.toString()}");
+    }
   }
 }

@@ -59,7 +59,8 @@ class SearchPeople extends StatelessWidget {
                           onTap: () {
                             discoverSearchController.goToUserDetailsScreen(
                                 discoverSearchController.discoverSearchModel!
-                                    .suggestedUsers![index]);
+                                    .suggestedUsers![index],
+                                removeController: true);
                           },
                           followOnTap: () {
                             discoverSearchController.followUnFollowOnTap(

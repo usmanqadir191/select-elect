@@ -83,6 +83,7 @@ class PoliticianController extends GetxController
   ///
   List<GlobalPoliticianModel>? globalPoliticians;
   GlobalPoliticianModel? politicianDetail;
+  GlobalPoliticianModel? myProfileDetails;
   Rx<PoliticalExperienceModel> currentPositionStatus =
       PoliticalExperienceModel().obs;
 
@@ -821,7 +822,7 @@ class PoliticianController extends GetxController
         isPrivateView.value,
         politicianDetail?.page?.displayName ?? ""
       ],
-    )?.then((value) => Get.delete<StatesController>());
+    );
   }
 
   ///likes listing on tap
@@ -851,7 +852,7 @@ class PoliticianController extends GetxController
         isPrivateView.value,
         politicianDetail?.page?.displayName ?? ""
       ],
-    )?.then((value) => Get.delete<StatesController>());
+    );
   }
 
   ///followers Listing On tap
@@ -873,7 +874,7 @@ class PoliticianController extends GetxController
         isPrivateView.value,
         politicianDetail?.page?.displayName ?? ""
       ],
-    )?.then((value) => Get.delete<StatesController>());
+    );
   }
 
   ///followers Listing On tap
@@ -895,7 +896,7 @@ class PoliticianController extends GetxController
         isPrivateView.value,
         politicianDetail?.page?.displayName ?? ""
       ],
-    )?.then((value) => Get.delete<StatesController>());
+    );
   }
 
 /*
@@ -1158,7 +1159,6 @@ class PoliticianController extends GetxController
   ///get politician detail
   ///
   getPoliticianDetailRequest(int id) async {
-    currentPoliticianId.value = id;
     currentPositionStatus.value = PoliticalExperienceModel();
     update();
     try {
@@ -1167,6 +1167,13 @@ class PoliticianController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         politicianDetail =
             GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
+        if (myProfileDetails != null && id == myProfileDetails!.id!) {
+          myProfileDetails =
+              GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
+        } else {
+          myProfileDetails =
+              GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
+        }
         getPoliticalExperienceFromList();
         currentPageId.value = politicianDetail!.page!.id!;
         update();

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/states_controller.dart';
@@ -52,19 +52,41 @@ class ProfileStateLikes extends StatelessWidget {
               Expanded(
                 child: ListView.builder(
                   controller: statesController.likersScrollController,
-                  itemCount: statesController.likers?.length ?? 0,
+                  itemCount: statesController.isLoadingMoreData.isTrue
+                      ? (statesController.likers?.length ?? 0) + 1
+                      : (statesController.likers?.length ?? 0),
                   physics: const BouncingScrollPhysics(),
                   itemBuilder: (context, index) {
-                    return Container(
-                      margin: EdgeInsets.only(bottom: 22.h),
-                      child: UsersListItemWidget(
-                        title:
-                            "${statesController.likers?[index].followerable?.firstName ?? ""} ${statesController.likers?[index].followerable?.lastName ?? ""}",
-                        isFollowed: index % 2 == 0 ? false : true,
-                        onPressed: () {},
-                        onFollowTap: () {},
-                      ),
-                    );
+                    if (index == statesController.likers?.length) {
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 40.h),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              AppTexts.loading,
+                              style: AppTextStyle.bodySmallRegular,
+                            ),
+                            SizedBox(
+                              width: 10.w,
+                            ),
+                            const CupertinoActivityIndicator(),
+                          ],
+                        ),
+                      );
+                    } else {
+                      return Container(
+                        margin: EdgeInsets.only(bottom: 22.h),
+                        child: UsersListItemWidget(
+                          title:
+                              "${statesController.likers?[index].followerable?.firstName ?? ""} ${statesController.likers?[index].followerable?.lastName ?? ""}",
+                          isFollowed: index % 2 == 0 ? false : true,
+                          onPressed: () {},
+                          onFollowTap: () {},
+                        ),
+                      );
+                    }
                   },
                 ),
               ),

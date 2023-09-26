@@ -163,7 +163,7 @@ class PoliticianStats extends StatelessWidget {
             ),
           ),
         Padding(
-          padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
+          padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
           child: Column(
             children: [
               ///followers, endorsements and endorsed count and
@@ -202,11 +202,6 @@ class PoliticianStats extends StatelessWidget {
                             commonStateCount(AppTexts.volunteers, volunteers)),
                   ),
                 ],
-              ),
-
-              ///spacer
-              WidgetSpacer(
-                height: 16.h,
               ),
 
               ///likes and volunteers count, and listing

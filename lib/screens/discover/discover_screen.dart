@@ -129,7 +129,8 @@ class DiscoverScreen extends StatelessWidget {
                             followers: discoverSearchController
                                     .discoverMainModel
                                     ?.suggestedPoliticians?[index]
-                                    .followers
+                                    .page
+                                    ?.followersCount
                                     ?.toString() ??
                                 "0",
                             imageUrl: discoverSearchController
@@ -292,7 +293,8 @@ class DiscoverScreen extends StatelessWidget {
                             onTap: () {
                               discoverSearchController.goToUserDetailsScreen(
                                   discoverSearchController.discoverMainModel!
-                                      .suggestedUsers![index]);
+                                      .suggestedUsers![index],
+                                  removeController: true);
                             },
                           );
                         },

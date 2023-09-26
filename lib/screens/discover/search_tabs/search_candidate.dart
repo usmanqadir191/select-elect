@@ -60,6 +60,9 @@ class SearchCandidate extends StatelessWidget {
                                 .page!
                                 .partyAffiliationId!)
                             : null,
+                        isFollowed: discoverSearchController.discoverSearchModel
+                            ?.suggestedPoliticians?[index].page?.isFollowed ==
+                            true ? 1 : 0,
                         name: discoverSearchController.discoverSearchModel
                             ?.suggestedPoliticians?[index].page?.displayName ??
                             "",

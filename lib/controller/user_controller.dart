@@ -503,7 +503,7 @@ class UserController extends GetxController
     }
   }
 
-  goToUserProfileDetailsScreen({int? id}) {
+  goToUserProfileDetailsScreen({int? id, bool? removeController = true}) {
     Get.put(ProfileViewController());
     Get.find<ProfileViewController>().userGlobal.value = UserGlobal();
     getUserDetailsRequest(id ?? userModel.value.id!);

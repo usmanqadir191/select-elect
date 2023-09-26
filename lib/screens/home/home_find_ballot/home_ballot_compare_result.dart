@@ -498,7 +498,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                     value: homeController
                                             .compareResult.last.gender ??
                                         AppTexts.notAvailable,
-                                    heading: "Gender",
+                                    heading: AppTexts.gender,
                                   ),
                                 ]),
                                 TableRow(children: [
@@ -506,13 +506,13 @@ class HomeBallotCompareResult extends StatelessWidget {
                                     value: homeController.compareResult.first
                                             .page?.websiteLink ??
                                         AppTexts.notAvailable,
-                                    heading: "Website",
+                                    heading: AppTexts.website,
                                   ),
                                   TableRowTile(
                                     value: homeController.compareResult.last
                                             .page?.websiteLink ??
                                         AppTexts.notAvailable,
-                                    heading: "Website",
+                                    heading: AppTexts.website,
                                   ),
                                 ]),
                                 TableRow(children: [
@@ -524,46 +524,106 @@ class HomeBallotCompareResult extends StatelessWidget {
                                           if (homeController.compareResult.first
                                                   .page?.facebookLink !=
                                               null)
-                                            CircleBorderedBox(
-                                                child: SvgPicture.asset(
-                                              AppAssets.facebookSvg,
-                                              height: 20.w,
-                                              width: 20.w,
-                                            )),
+                                            GestureDetector(
+                                              onTap: () {
+                                                functionToLaunchURL(
+                                                    homeController
+                                                        .compareResult
+                                                        .first
+                                                        .page!
+                                                        .facebookLink!);
+                                              },
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 2.0),
+                                                child: CircleBorderedBox(
+                                                    child: SvgPicture.asset(
+                                                  AppAssets.facebookSvg,
+                                                  height: 20.w,
+                                                  width: 20.w,
+                                                )),
+                                              ),
+                                            ),
                                           if (homeController.compareResult.first
                                                   .page?.twitterLink !=
                                               null)
-                                            CircleBorderedBox(
-                                                child: SvgPicture.asset(
-                                              AppAssets.twitterSvg,
-                                              height: 20.w,
-                                              width: 20.w,
-                                            )),
+                                            GestureDetector(
+                                              onTap: () {
+                                                functionToLaunchURL(
+                                                    homeController
+                                                        .compareResult
+                                                        .first
+                                                        .page!
+                                                        .twitterLink!);
+                                              },
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 2.0),
+                                                child: CircleBorderedBox(
+                                                    child: SvgPicture.asset(
+                                                  AppAssets.twitterSvg,
+                                                  height: 20.w,
+                                                  width: 20.w,
+                                                )),
+                                              ),
+                                            ),
                                           if (homeController.compareResult.first
                                                   .page?.youtubeLink !=
                                               null)
                                             if (homeController.compareResult
                                                     .first.page?.youtubeLink !=
                                                 null)
-                                              CircleBorderedBox(
-                                                  child: SvgPicture.asset(
-                                                AppAssets.youtubeSvG,
-                                                height: 20.h,
-                                                width: 20.h,
-                                              )),
+                                              GestureDetector(
+                                                onTap: () {
+                                                  functionToLaunchURL(
+                                                      homeController
+                                                          .compareResult
+                                                          .first
+                                                          .page!
+                                                          .youtubeLink!);
+                                                },
+                                                child: Padding(
+                                                  padding: const EdgeInsets
+                                                          .symmetric(
+                                                      horizontal: 2.0),
+                                                  child: CircleBorderedBox(
+                                                      child: SvgPicture.asset(
+                                                    AppAssets.youtubeSvG,
+                                                    height: 20.h,
+                                                    width: 20.h,
+                                                  )),
+                                                ),
+                                              ),
                                           if (homeController.compareResult.first
                                                   .page?.linkedInLink !=
                                               null)
-                                            CircleBorderedBox(
-                                                child: SvgPicture.asset(
-                                              AppAssets.linkSvg,
-                                              height: 20.h,
-                                              width: 20.h,
-                                            )),
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 2.0),
+                                              child: GestureDetector(
+                                                onTap: () {
+                                                  functionToLaunchURL(
+                                                      homeController
+                                                          .compareResult
+                                                          .first
+                                                          .page!
+                                                          .linkedInLink!);
+                                                },
+                                                child: CircleBorderedBox(
+                                                    child: SvgPicture.asset(
+                                                  AppAssets.linkedIcon,
+                                                  height: 20.h,
+                                                  width: 20.h,
+                                                )),
+                                              ),
+                                            ),
                                         ],
                                       ),
                                     ),
-                                    heading: "Social Media",
+                                    heading: AppTexts.socialMedia,
                                   ),
                                   TableRowTile(
                                     valueWidget: Container(
@@ -573,46 +633,106 @@ class HomeBallotCompareResult extends StatelessWidget {
                                           if (homeController.compareResult.first
                                                   .page?.facebookLink !=
                                               null)
-                                            CircleBorderedBox(
-                                                child: SvgPicture.asset(
-                                              AppAssets.facebookSvg,
-                                              height: 20.w,
-                                              width: 20.w,
-                                            )),
+                                            GestureDetector(
+                                              onTap: () {
+                                                functionToLaunchURL(
+                                                    homeController
+                                                        .compareResult
+                                                        .first
+                                                        .page!
+                                                        .facebookLink!);
+                                              },
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 2.0),
+                                                child: CircleBorderedBox(
+                                                    child: SvgPicture.asset(
+                                                  AppAssets.facebookSvg,
+                                                  height: 20.w,
+                                                  width: 20.w,
+                                                )),
+                                              ),
+                                            ),
                                           if (homeController.compareResult.last
                                                   .page?.twitterLink !=
                                               null)
-                                            CircleBorderedBox(
-                                                child: SvgPicture.asset(
-                                              AppAssets.twitterSvg,
-                                              height: 20.w,
-                                              width: 20.w,
-                                            )),
+                                            GestureDetector(
+                                              onTap: () {
+                                                functionToLaunchURL(
+                                                    homeController
+                                                        .compareResult
+                                                        .first
+                                                        .page!
+                                                        .twitterLink!);
+                                              },
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 2.0),
+                                                child: CircleBorderedBox(
+                                                    child: SvgPicture.asset(
+                                                  AppAssets.twitterSvg,
+                                                  height: 20.w,
+                                                  width: 20.w,
+                                                )),
+                                              ),
+                                            ),
                                           if (homeController.compareResult.last
                                                   .page?.youtubeLink !=
                                               null)
                                             if (homeController.compareResult
                                                     .last.page?.youtubeLink !=
                                                 null)
-                                              CircleBorderedBox(
-                                                  child: SvgPicture.asset(
-                                                AppAssets.youtubeSvG,
-                                                height: 20.h,
-                                                width: 20.h,
-                                              )),
+                                              GestureDetector(
+                                                onTap: () {
+                                                  functionToLaunchURL(
+                                                      homeController
+                                                          .compareResult
+                                                          .first
+                                                          .page!
+                                                          .youtubeLink!);
+                                                },
+                                                child: Padding(
+                                                  padding: const EdgeInsets
+                                                          .symmetric(
+                                                      horizontal: 2.0),
+                                                  child: CircleBorderedBox(
+                                                      child: SvgPicture.asset(
+                                                    AppAssets.youtubeSvG,
+                                                    height: 20.h,
+                                                    width: 20.h,
+                                                  )),
+                                                ),
+                                              ),
                                           if (homeController.compareResult.last
                                                   .page?.linkedInLink !=
                                               null)
-                                            CircleBorderedBox(
-                                                child: SvgPicture.asset(
-                                              AppAssets.linkSvg,
-                                              height: 20.h,
-                                              width: 20.h,
-                                            )),
+                                            GestureDetector(
+                                              onTap: () {
+                                                functionToLaunchURL(
+                                                    homeController
+                                                        .compareResult
+                                                        .first
+                                                        .page!
+                                                        .linkedInLink!);
+                                              },
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 2.0),
+                                                child: CircleBorderedBox(
+                                                    child: SvgPicture.asset(
+                                                  AppAssets.linkedIcon,
+                                                  height: 20.h,
+                                                  width: 20.h,
+                                                )),
+                                              ),
+                                            ),
                                         ],
                                       ),
                                     ),
-                                    heading: "Social Media",
+                                    heading: AppTexts.socialMedia,
                                   ),
                                 ]),
                               ],
@@ -815,53 +935,6 @@ class HomeBallotCompareResult extends StatelessWidget {
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
                               children: homeController.volunteerExperiences(),
-                              // [
-                              //   TableRow(children: [
-                              //     TableRowTile(
-                              //         valueWidget: Column(
-                              //           children: [
-                              //             Text(
-                              //               "Lawyer – Lawrence Firm LLC",
-                              //               style: AppTextStyle.bodySmallBold,
-                              //             ),
-                              //             const GeneralExpandableText(
-                              //               max: 0.5,
-                              //               text:
-                              //                   "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
-                              //               collapseTextName: " read less",
-                              //               expandTextName: " read more",
-                              //             ),
-                              //           ],
-                              //         ),
-                              //         heading: "2018 – 2020",
-                              //         style: AppTextStyle.bodyNormalRegular
-                              //             .copyWith(
-                              //           fontSize: 14.sp,
-                              //         )),
-                              //     TableRowTile(
-                              //       valueWidget: Column(
-                              //         children: [
-                              //           Text(
-                              //             "Lawyer – Lawrence Firm LLC",
-                              //             style: AppTextStyle.bodySmallBold,
-                              //           ),
-                              //           const GeneralExpandableText(
-                              //             max: 0.5,
-                              //             text:
-                              //                 "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
-                              //             collapseTextName: " read less",
-                              //             expandTextName: " read more",
-                              //           ),
-                              //         ],
-                              //       ),
-                              //       heading: "2018 – 2020",
-                              //       style:
-                              //           AppTextStyle.bodyNormalRegular.copyWith(
-                              //         fontSize: 14.sp,
-                              //       ),
-                              //     ),
-                              //   ]),
-                              // ],
                             )
                           : const SizedBox()),
                   CommonExpandable(

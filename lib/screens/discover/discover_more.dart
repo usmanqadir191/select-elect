@@ -399,7 +399,9 @@ class DiscoverMore extends StatelessWidget {
                                                         .goToUserDetailsScreen(
                                                             discoverSearchController
                                                                     .suggestedUsersListing![
-                                                                index]);
+                                                                index],
+                                                            removeController:
+                                                                true);
                                                   },
                                                   followOnTap: () {
                                                     discoverSearchController.followUnFollowOnTap(

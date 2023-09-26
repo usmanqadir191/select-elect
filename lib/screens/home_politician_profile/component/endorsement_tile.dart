@@ -12,77 +12,86 @@ class EndorsementTile extends StatelessWidget {
   final String? imagePath;
   final String? date;
   final String? comment;
+  final Function()? onTap;
 
   const EndorsementTile(
-      {super.key, this.title, this.imagePath, this.date, this.comment});
+      {super.key,
+      this.title,
+      this.imagePath,
+      this.date,
+      this.comment,
+      this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ClipOval(
-          child: CommonCacheNetworkLetter(
-            imgUrl: addBaseUrlToImagePath(imagePath),
-            width: 40.h,
-            height: 40.h,
-            errorImg: splitFullNameToFirstAndLastName(title ?? ""),
-            isPending: false,
-          ),
-        ),
-        WidgetSpacer(
-          width: 8.w,
-        ),
-        Expanded(
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
-            decoration: BoxDecoration(
-                color: AppColors.generalBGG,
-                borderRadius: BorderRadius.circular(kBorderRadius8)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      title ?? "",
-                      style: AppTextStyle.bodySmallBold.copyWith(
-                        fontSize: 14.sp,
-                      ),
-                    ),
-                    WidgetSpacer(
-                      width: 4.w,
-                    ),
-                    Text(
-                      "·",
-                      style: AppTextStyle.bodySmallBold,
-                    ),
-                    WidgetSpacer(
-                      width: 4.w,
-                    ),
-                    Text(
-                      formatTheDateTime(date!), //"23 Jun at 3:05 PM",
-                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                        color: AppColors.generalPrimary,
-                        fontSize: 12.sp,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  width: 294.w,
-                  child: Text(
-                    comment ?? "",
-                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                      fontSize: 16.sp,
-                    ),
-                  ),
-                ),
-              ],
+    return GestureDetector(
+      onTap: onTap,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipOval(
+            child: CommonCacheNetworkLetter(
+              imgUrl: addBaseUrlToImagePath(imagePath),
+              width: 40.h,
+              height: 40.h,
+              errorImg: splitFullNameToFirstAndLastName(title ?? ""),
+              isPending: false,
             ),
           ),
-        )
-      ],
+          WidgetSpacer(
+            width: 8.w,
+          ),
+          Expanded(
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+              decoration: BoxDecoration(
+                  color: AppColors.generalBGG,
+                  borderRadius: BorderRadius.circular(kBorderRadius8)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        title ?? "",
+                        style: AppTextStyle.bodySmallBold.copyWith(
+                          fontSize: 14.sp,
+                        ),
+                      ),
+                      WidgetSpacer(
+                        width: 4.w,
+                      ),
+                      Text(
+                        "·",
+                        style: AppTextStyle.bodySmallBold,
+                      ),
+                      WidgetSpacer(
+                        width: 4.w,
+                      ),
+                      Text(
+                        formatTheDateTime(date!), //"23 Jun at 3:05 PM",
+                        style: AppTextStyle.bodyNormalRegular.copyWith(
+                          color: AppColors.generalPrimary,
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    width: 294.w,
+                    child: Text(
+                      comment ?? "",
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 16.sp,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
     );
   }
 }

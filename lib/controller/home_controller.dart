@@ -12,7 +12,6 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/global/find_your_ballot/candidate.dart';
 import 'package:select_elect/model/global/find_your_ballot/find_your_ballot.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
-import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
@@ -65,17 +64,11 @@ class HomeController extends GetxController
   RxString filterState = "".obs;
   RxInt selectedEndorseIndex = 0.obs;
 
-  ////scrolling controllers
-  ///
-  ScrollController findYourBallotListingController = ScrollController();
-
   ///home global variables // global mean which hold values that we are getting from backend/server
-  GlobalPaginationModel findYourBallotPagination = GlobalPaginationModel();
   List<FindYourBallot>? findYourBallotListing;
 
   @override
   Future<void> onInit() async {
-    addListenerToFindYourBallotListing();
     tabController = TabController(length: 5, vsync: this);
     scrollController!.addListener(() {
       if (scrollController!.position.userScrollDirection ==
@@ -342,8 +335,8 @@ class HomeController extends GetxController
                         text: compareResult.first.professionalExperiences?[i]
                                 .roleDescription ??
                             "",
-                        collapseTextName: " read less",
-                        expandTextName: " read more",
+                        collapseTextName: " ${AppTexts.readLess}",
+                        expandTextName: " ${AppTexts.readMore}",
                       ),
                     ],
                   ),
@@ -379,8 +372,8 @@ class HomeController extends GetxController
                         text: compareResult.last.professionalExperiences?[i]
                                 .roleDescription ??
                             "",
-                        collapseTextName: " read less",
-                        expandTextName: " read more",
+                        collapseTextName: " ${AppTexts.readLess}",
+                        expandTextName: " ${AppTexts.readMore}",
                       ),
                     ],
                   ),
@@ -436,8 +429,8 @@ class HomeController extends GetxController
                         text: compareResult
                                 .first.volunteerWorks?[i].roleDescription ??
                             "",
-                        collapseTextName: " read less",
-                        expandTextName: " read more",
+                        collapseTextName: " ${AppTexts.readLess}",
+                        expandTextName: " ${AppTexts.readMore}",
                       ),
                     ],
                   ),
@@ -473,8 +466,8 @@ class HomeController extends GetxController
                         text: compareResult
                                 .last.volunteerWorks?[i].roleDescription ??
                             "",
-                        collapseTextName: " read less",
-                        expandTextName: " read more",
+                        collapseTextName: " ${AppTexts.readLess}",
+                        expandTextName: " ${AppTexts.readMore}",
                       ),
                     ],
                   ),
@@ -503,25 +496,6 @@ class HomeController extends GetxController
     return volunteerExperienceRows;
   }
 
-  ///function to add listener to find your ballot listing scroll
-  ///
-  addListenerToFindYourBallotListing() {
-    findYourBallotListingController.addListener(() {
-      if (findYourBallotListingController.position.maxScrollExtent ==
-          findYourBallotListingController.position.pixels) {
-        if ((findYourBallotPagination.currentPage ?? 0) <
-            (findYourBallotPagination.lastPage ?? 0)) {
-          if (findYourBallotAddress.value.isNotEmpty &&
-              (findYourBallotYear?.isNotEmpty ?? false)) {
-            getFindYourBallotRequest(
-                findYourBallotAddress.value, findYourBallotYear!,
-                updatePage: true);
-          }
-        }
-      }
-    });
-  }
-
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -534,40 +508,20 @@ class HomeController extends GetxController
   ///
   getFindYourBallotRequest(String address, String year,
       {bool? updatePage = false}) async {
-    if (updatePage == false) {
-      Util.showLoading(AppTexts.searchingForCandidates);
-    }
     try {
-      if (updatePage == true) {
-        findYourBallotPagination.currentPage =
-            findYourBallotPagination.currentPage! + 1;
-      }
+      Util.showLoading(AppTexts.searchingForCandidates);
       GeneralResponseModel? generalResponseModel =
           await HomeRepository().findYourBallotGetRepo(address, year);
       if (generalResponseModel?.status?.success == true) {
-        if (findYourBallotPagination.currentPage == 1) {
-          findYourBallotListing = List<FindYourBallot>.from(generalResponseModel
-              ?.data
-              .map((e) => FindYourBallot.fromJson(e))).toList();
-          if (findYourBallotListing?.isNotEmpty ?? false) {
-            Get.toNamed(routeHomeBallotResult);
-          } else {
-            Util.dismiss();
-            Util.showErrorSnackBar(AppTexts.noCandidatesFound);
-          }
+        findYourBallotListing = List<FindYourBallot>.from(generalResponseModel
+            ?.data
+            .map((e) => FindYourBallot.fromJson(e))).toList();
+        if (findYourBallotListing?.isNotEmpty ?? false) {
+          Get.toNamed(routeHomeBallotResult);
         } else {
-          findYourBallotListing ??= [];
-          findYourBallotListing!.addAll(List<FindYourBallot>.from(
-              generalResponseModel?.data
-                  .map((e) => FindYourBallot.fromJson(e))).toList());
-          if (findYourBallotListing?.isNotEmpty ?? false) {
-            Get.toNamed(routeHomeBallotResult);
-          } else {
-            Util.dismiss();
-            Util.showErrorSnackBar(AppTexts.noCandidatesFound);
-          }
+          Util.dismiss();
+          Util.showErrorSnackBar(AppTexts.noCandidatesFound);
         }
-        findYourBallotPagination = generalResponseModel!.globalPaginationModel!;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);

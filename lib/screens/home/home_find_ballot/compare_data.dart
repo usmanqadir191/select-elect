@@ -45,7 +45,6 @@ class CompareData extends StatelessWidget {
           // ),
           Expanded(
             child: ListView.builder(
-              controller: homeController.findYourBallotListingController,
               itemCount: homeController.findYourBallotListing?.length ?? 0,
               physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.zero,
