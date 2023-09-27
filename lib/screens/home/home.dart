@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -31,6 +32,10 @@ class HomeScreen extends StatelessWidget {
           actions: [
             AppBarActionButton(
                 onTap: () {
+                  Get.find<DiscoverSearchController>().isGeneralSearch.value =
+                      true;
+                  Get.find<DiscoverSearchController>().searchController.clear();
+                  Get.find<DiscoverSearchController>().update();
                   Get.toNamed(routeSearch, arguments: true);
                 },
                 svg: AppAssets.search),

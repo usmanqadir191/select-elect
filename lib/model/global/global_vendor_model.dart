@@ -10,7 +10,9 @@ class GlobalVendorModel {
       this.ideology,
       this.missionStatement,
       this.partyAffiliationId,
-      this.partisanship});
+      this.partisanship,
+      this.createdBy,
+      this.updatedBy});
 
   GlobalVendorModel.fromJson(dynamic json) {
     id = json['id'] != null ? int.parse(json['id'].toString()) : null;
@@ -26,6 +28,8 @@ class GlobalVendorModel {
         ? int.parse(json['partisanship'].toString())
         : 0;
     page = json['page'] != null ? Page.fromJson(json['page']) : null;
+    createdBy = json['created_by'];
+    updatedBy = json['updated_by'];
   }
 
   int? id;
@@ -37,6 +41,8 @@ class GlobalVendorModel {
   String? missionStatement;
   int? partisanship;
   int? partyAffiliationId;
+  int? createdBy;
+  int? updatedBy;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -50,6 +56,8 @@ class GlobalVendorModel {
     if (page != null) {
       map['page'] = page?.toJson();
     }
+    map['created_by'] = createdBy;
+    map["updated_by"] = updatedBy;
     return map;
   }
 }

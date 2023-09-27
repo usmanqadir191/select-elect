@@ -1,3 +1,4 @@
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/page.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
@@ -24,15 +25,15 @@ class Following {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     deletedAt = json['deleted_at'];
-    // if (json['followable_type'] == PageTypeEnums.User.name) {
-    if (json['followable'] != null) {
-      followableUser = UserGlobal.fromJson(json['followable']);
+    if (json['followable_type'] == PageTypeEnums.User.name) {
+      if (json['followable'] != null) {
+        followableUser = UserGlobal.fromJson(json['followable']);
+      }
+    } else {
+      if (json['followable'] != null) {
+        followablePage = Page.fromJson(json['followable']);
+      }
     }
-    // } else {
-    //   if (json['followable'] != null) {
-    //     followablePage = Page.fromJson(json['followable']);
-    //   }
-    // }
   }
 
   int? id;

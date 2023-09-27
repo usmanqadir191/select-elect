@@ -33,7 +33,7 @@ class ProfileStateFollowers extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  "${isFollowers! ? statesController.followers?.length ?? 0 : statesController.followings?.length ?? 0} ${isFollowers! ? AppTexts.followers : AppTexts.following}",
+                  "${isFollowers! ? statesController.followersCount ?? 0 : statesController.followingsCount ?? 0} ${isFollowers! ? AppTexts.followers : AppTexts.following}",
                   style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                 ),
               ],
@@ -125,10 +125,18 @@ class ProfileStateFollowers extends StatelessWidget {
                                           .followablePage?.displayName ??
                                       "",
                           subTitle: isFollowers!
-                              ? (statesController
-                                  .followers?[index].followerableType)
+                              ? (statesController.followers?[index].followerable
+                                      ?.address ??
+                                  "")
                               : statesController
-                                  .followings?[index].followableType,
+                                          .followings?[index].followablePage !=
+                                      null
+                                  ? (statesController.followings?[index]
+                                          .followablePage?.pageableType ??
+                                      "")
+                                  : statesController.followings?[index]
+                                          .followableUser?.address ??
+                                      "",
                           isFollowed: isFollowers!
                               ? (statesController.followers![index].followerable
                                       ?.isFollowed ??

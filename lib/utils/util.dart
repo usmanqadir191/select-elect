@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -1267,90 +1268,124 @@ class Util {
           ),
         ),
         content: StatefulBuilder(builder: (context, StateSetter setState) {
-          return Container(
-            width: 335.w,
-// height: 40.h,
-            color: AppColors.white,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  AppTexts.addIssue,
-                  style: AppTextStyle.headingsH5,
+          return GetBuilder<CommonApiController>(
+              builder: (commonApiController) {
+            return Container(
+              width: 335.w,
+              // height: 40.h,
+              color: AppColors.white,
+              child: Form(
+                key: commonApiController.issueFormKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      AppTexts.addIssue,
+                      style: AppTextStyle.headingsH5,
+                    ),
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    CommonTextFieldNewWithLabel(
+                        outerLabelText: '',
+                        showLabel: false,
+                        hintText: AppTexts.issueTitleHint,
+                        contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12.w, vertical: 12.h),
+                        onSaved: (value) {
+                          commonApiController
+                              .positionOnIssueLocal?.value.title = value;
+                          commonApiController.update();
+                        },
+                        onChanged: (value) {
+                          commonApiController
+                              .positionOnIssueLocal?.value.title = value;
+                          commonApiController.update();
+                        },
+                        validator: (value) {
+                          return simpleValidator(value, null);
+                        },
+                        filled: false),
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    CommonTextFieldNewWithLabel(
+                        outerLabelText: '',
+                        showLabel: false,
+                        hintText: AppTexts.writeYourPositionOnThisIssue,
+                        maxLines: 5,
+                        minLines: 5,
+                        contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12.w, vertical: 12.h),
+                        onSaved: (value) {
+                          commonApiController
+                              .positionOnIssueLocal?.value.description = value;
+                          commonApiController.update();
+                        },
+                        validator: (value) {
+                          return simpleValidator(value, null);
+                        },
+                        onChanged: (value) {
+                          commonApiController
+                              .positionOnIssueLocal?.value.description = value;
+                          commonApiController.update();
+                        },
+                        filled: false),
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                  ],
                 ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                CommonTextFieldNewWithLabel(
-                    outerLabelText: '',
-                    showLabel: false,
-                    hintText: AppTexts.issueTitleHint,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                    onSaved: (value) {
-                      ///TODO of email on saved
-                    },
-                    validator: (value) {
-                      return simpleValidator(value, null);
-                    },
-                    filled: false),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                CommonTextFieldNewWithLabel(
-                    outerLabelText: '',
-                    showLabel: false,
-                    hintText: AppTexts.writeYourPositionOnThisIssue,
-                    maxLines: 5,
-                    minLines: 5,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                    onSaved: (value) {
-                      ///TODO of email on saved
-                    },
-                    validator: (value) {
-                      return simpleValidator(value, null);
-                    },
-                    filled: false),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-              ],
-            ),
-          );
+              ),
+            );
+          });
         }),
         actions: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButtonWidget(
-                  label: AppTexts.cancel,
-                  onTap: () {
-                    Get.back();
-                  },
-                  textStyle: AppTextStyle.bodySmallBold
-                      .copyWith(color: AppColors.primary),
-                ),
-                WidgetSpacer(
-                  width: 8.w,
-                ),
-                TextButtonWidget(
-                  label: AppTexts.add,
-                  onTap: () {
-                    Get.find<PoliticianController>().issueAdd.value = true;
-                    Get.find<PoliticianController>().update();
-                    log(Get.find<PoliticianController>().issueAdd.toString());
-                    Get.back();
-                  },
-                  textStyle: AppTextStyle.bodySmallBold
-                      .copyWith(color: AppColors.primary),
-                ),
-              ],
-            ),
-          )
+          GetBuilder<CommonApiController>(builder: (commonApiController) {
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButtonWidget(
+                    label: AppTexts.cancel,
+                    onTap: () {
+                      Get.back();
+                    },
+                    textStyle: AppTextStyle.bodySmallBold
+                        .copyWith(color: AppColors.primary),
+                  ),
+                  WidgetSpacer(
+                    width: 8.w,
+                  ),
+                  TextButtonWidget(
+                    label: AppTexts.add,
+                    onTap: () {
+                      if (commonApiController.issueFormKey.currentState!
+                          .validate()) {
+                        commonApiController.issueFormKey.currentState!.save();
+                        commonApiController
+                            .positionOnIssueLocal?.value.orderId = 1;
+                        commonApiController
+                            .positionOnIssueLocal?.value.isGeneral = 0;
+                        commonApiController.createCustomIssueRequest(
+                            commonApiController.positionOnIssueLocal!.value);
+                        Get.find<PoliticianController>().issueAdd.value = true;
+                        Get.find<PoliticianController>().update();
+                        log(Get.find<PoliticianController>()
+                            .issueAdd
+                            .toString());
+                        Get.back();
+                      }
+                    },
+                    textStyle: AppTextStyle.bodySmallBold
+                        .copyWith(color: AppColors.primary),
+                  ),
+                ],
+              ),
+            );
+          })
         ],
         actionsPadding: EdgeInsets.symmetric(vertical: 16.h),
       ),

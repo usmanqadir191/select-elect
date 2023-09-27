@@ -32,7 +32,7 @@ class UserProfileStateEndorsed extends StatelessWidget {
                     height: 12.h,
                   ),
                   Text(
-                    "${statesController.endorsedListing?.length ?? 0} ${AppTexts.endorsed}",
+                    "${statesController.endorsedCount} ${AppTexts.endorsed}",
                     style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                   ),
                   WidgetSpacer(
@@ -44,11 +44,13 @@ class UserProfileStateEndorsed extends StatelessWidget {
                         totalItems: 10,
                       ),
                     )
-                  else if (statesController.endorsedListing == [])
-                    const Center(
-                      child: NoPoliticianExist(
-                        title: "No data found",
-                        subTitle: "You didn't endorsed to any page yet",
+                  else if (statesController.endorsedListing?.isEmpty ?? true)
+                    const Expanded(
+                      child: Center(
+                        child: NoPoliticianExist(
+                          title: "No data found",
+                          subTitle: "You didn't endorsed to any page yet",
+                        ),
                       ),
                     )
                   else if (statesController.endorsedListing?.isNotEmpty ??

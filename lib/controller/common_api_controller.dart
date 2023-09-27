@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
@@ -7,10 +8,16 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
 class CommonApiController extends GetxController implements GetxService {
+  ///local variables
+  Rx<PositionOnIssueLocal>? positionOnIssueLocal = PositionOnIssueLocal().obs;
+  GlobalKey<FormState> issueFormKey = GlobalKey();
+
+  ///
   ///remove pages profile or banner image or both
   ///
   Future<GeneralResponseModel?> removePagesProfileOrBannerImagesRequest(
@@ -227,5 +234,91 @@ class CommonApiController extends GetxController implements GetxService {
       Util.dismiss();
       return null;
     }
+  }
+
+  ///createCustomIssue
+  ///
+  Future<GeneralResponseModel?> createCustomIssueRequest(
+      PositionOnIssueLocal positionOnIssueLocal) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .createPositionOnIssueRepo(positionOnIssueLocal);
+      log('general response model => ${generalResponseModel?.toJson()}');
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        update();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in create position on issue request => ${e.toString()}");
+      Util.dismiss();
+    }
+    return null;
+  }
+
+  ///updateIssue
+  ///
+  Future<GeneralResponseModel?> updateCustomIssueRequest(
+      PositionOnIssueLocal positionOnIssueLocal) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .updatePositionOnIssueRepo(positionOnIssueLocal);
+      log('general response model => ${generalResponseModel?.toJson()}');
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        update();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in update position on issue request => ${e.toString()}");
+      Util.dismiss();
+    }
+    return null;
+  }
+
+  ///deleteIssue
+  ///
+  Future<GeneralResponseModel?> deleteCustomIssue(int id) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().deletePositionOnIssueRepo(id);
+      log('general response model => ${generalResponseModel?.toJson()}');
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        update();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in delete position on issue request => ${e.toString()}");
+      Util.dismiss();
+    }
+    return null;
   }
 }

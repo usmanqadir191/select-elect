@@ -197,9 +197,12 @@ class AppConfigController extends GetxController implements GetxService {
   ///function to get party name from party id
   ///
   getPartyNameFromId(int id) {
+    print(id);
     for (GlobalPartyLevelModel party in partyAffiliations) {
+      log(party.id.toString() + "id");
       if (party.id == id) {
-        return party.name;
+        log("in if");
+        return party.name.toString();
       }
     }
     return "";

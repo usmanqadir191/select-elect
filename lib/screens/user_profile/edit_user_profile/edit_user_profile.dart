@@ -162,8 +162,9 @@ class EditUserProfile extends StatelessWidget {
                   iconUrl: AppAssets.personSvg,
                   mainText: userController.userModel.value.gender ?? "",
                 ),
-              if (userController.userModel.value.partyAffiliationId != null &&
-                  userController.userModel.value.partyAffiliationId != 0)
+              if (Get.find<AppConfigController>().getPartyNameFromId(
+                      userController.userModel.value.partyAffiliationId ?? 0) !=
+                  "")
                 EditProfileDetail(
                   iconUrl: AppAssets.partyIcon,
                   mainText: Get.find<AppConfigController>().getPartyNameFromId(

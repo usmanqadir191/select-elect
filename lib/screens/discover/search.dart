@@ -89,17 +89,23 @@ class SearchScreen extends StatelessWidget {
                         child: TabBarView(
                           children: [
                             const SearchPost(),
-                            const SearchCandidate(),
-                            const SearchPeople(),
+                            SearchCandidate(isGeneral: isGeneralSearch),
+                            SearchPeople(
+                              isGeneral: isGeneralSearch,
+                            ),
                             SearchCandidate(
                               pageType: PageTypeEnums.Organization.name,
+                              isGeneral: isGeneralSearch,
                             ),
                             SearchCandidate(
                               pageType: PageTypeEnums.Political_Party.name
                                   .replaceAll("_", " "),
+                              isGeneral: isGeneralSearch,
                             ),
                             SearchCandidate(
-                                pageType: PageTypeEnums.Vendor.name),
+                              pageType: PageTypeEnums.Vendor.name,
+                              isGeneral: isGeneralSearch,
+                            ),
                             Container(),
                           ],
                         ),

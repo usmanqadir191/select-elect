@@ -10,7 +10,9 @@ import 'package:select_elect/screens/politicians/components/no_politician_exists
 import 'package:select_elect/utils/extra_function.dart';
 
 class SearchPeople extends StatelessWidget {
-  const SearchPeople({super.key});
+  final bool? isGeneral;
+
+  const SearchPeople({super.key, this.isGeneral});
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +47,12 @@ class SearchPeople extends StatelessWidget {
                           isPolitician: false,
                           name:
                               "${discoverSearchController.discoverSearchModel?.suggestedUsers?[index].firstName} ${discoverSearchController.discoverSearchModel?.suggestedUsers?[index].lastName}",
-                          followers: '0',
+                          followers: discoverSearchController
+                                  .discoverSearchModel!
+                                  .suggestedUsers![index]
+                                  .followersCount
+                                  ?.toString() ??
+                              "0",
                           imageUrl:
                               "${discoverSearchController.discoverSearchModel?.suggestedUsers?[index].profileImage}",
                           errorImage: getFirstLetterOfNames(
@@ -57,27 +64,56 @@ class SearchPeople extends StatelessWidget {
                                       "")) ??
                               "",
                           onTap: () {
-                            discoverSearchController.goToUserDetailsScreen(
-                                discoverSearchController.discoverSearchModel!
-                                    .suggestedUsers![index],
-                                removeController: true);
+                            if (discoverSearchController.discoverSearchModel!
+                                    .suggestedUsers![index].id !=
+                                Get.find<UserController>().userModel.value.id) {
+                              discoverSearchController.goToUserDetailsScreen(
+                                  discoverSearchController.discoverSearchModel!
+                                      .suggestedUsers![index],
+                                  removeController: true);
+                            } else {
+                              discoverSearchController.goToUserDetailsScreen(
+                                  discoverSearchController.discoverSearchModel!
+                                      .suggestedUsers![index],
+                                  removeController: true,
+                                  isPublicView: false);
+                            }
                           },
-                          followOnTap: () {
-                            discoverSearchController.followUnFollowOnTap(
-                                discoverSearchController
-                                            .discoverSearchModel!
-                                            .suggestedUsers![index]
-                                            .isFollowed ==
-                                        true
-                                    ? 1
-                                    : 0,
-                                PageTypeEnums.User.name,
-                                discoverSearchController.discoverSearchModel!
-                                    .suggestedUsers![index].id!,
-                                Get.find<UserController>().userModel.value.id!,
-                                PageTypeEnums.User.name,
-                                pageType: PageTypeEnums.User.name);
-                          },
+                          isFollowed: discoverSearchController
+                                      .discoverSearchModel!
+                                      .suggestedUsers![index]
+                                      .isFollowed ==
+                                  true
+                              ? 1
+                              : 0,
+                          followOnTap: discoverSearchController
+                                      .discoverSearchModel!
+                                      .suggestedUsers![index]
+                                      .id !=
+                                  Get.find<UserController>().userModel.value.id
+                              ? () {
+                                  discoverSearchController.followUnFollowOnTap(
+                                      discoverSearchController
+                                                  .discoverSearchModel!
+                                                  .suggestedUsers![index]
+                                                  .isFollowed ==
+                                              true
+                                          ? 1
+                                          : 0,
+                                      PageTypeEnums.User.name,
+                                      discoverSearchController
+                                          .discoverSearchModel!
+                                          .suggestedUsers![index]
+                                          .id!,
+                                      Get.find<UserController>()
+                                          .userModel
+                                          .value
+                                          .id!,
+                                      PageTypeEnums.User.name,
+                                      pageType: PageTypeEnums.User.name,
+                                      isGeneralSearch: isGeneral);
+                                }
+                              : null,
                         ),
                       );
                     },

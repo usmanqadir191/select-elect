@@ -77,7 +77,7 @@ class PoliticianStats extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Column(
             children: [
-              if (partyName != null)
+              if (partyName != null && partyName != "")
                 Text(
                   partyName ?? "",
                   style: AppTextStyle.captionBold

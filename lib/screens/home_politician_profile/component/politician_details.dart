@@ -19,7 +19,6 @@ import 'package:select_elect/screens/home_politician_profile/component/political
 import 'package:select_elect/screens/home_politician_profile/component/professional_experience.dart';
 import 'package:select_elect/screens/home_politician_profile/component/social_media_accordion.dart';
 import 'package:select_elect/screens/home_politician_profile/component/volunteer_experience.dart';
-import 'package:select_elect/utils/extra_function.dart';
 
 class PoliticianDetails extends StatelessWidget {
   const PoliticianDetails({super.key});
@@ -143,32 +142,44 @@ class PoliticianDetails extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(color: AppColors.generalTertiary)),
                   child: ListView.builder(
-                    itemCount: accordionHeading.length,
+                    itemCount: politicianController
+                            .politicianDetail?.page?.positionOnIssues?.length ??
+                        0,
                     shrinkWrap: true,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return CommonExpandable(
                         isBgRequired: false,
                         onExpand: () {
-                          homeController.isSocialOpen.value =
-                              homeController.isSocialOpen.value;
+                          politicianController.politicianDetail?.page
+                                  ?.positionOnIssues![index].isOpened =
+                              !(politicianController.politicianDetail!.page!
+                                  .positionOnIssues![index].isOpened!);
                           homeController.update();
                         },
                         padding: EdgeInsets.symmetric(
                             horizontal: 0.w, vertical: 12.h),
-                        heading: accordionHeading[index],
-                        svgImg: homeController.isSocialOpen.isTrue
+                        heading: politicianController.politicianDetail?.page
+                                ?.positionOnIssues?[index].title ??
+                            "",
+                        svgImg: politicianController.politicianDetail?.page
+                                    ?.positionOnIssues![index].isOpened ==
+                                true
                             ? AppAssets.angleDown
                             : AppAssets.angleUp,
-                        expandData: accordionHeading[index] == "Education"
+                        expandData: politicianController.politicianDetail?.page
+                                    ?.positionOnIssues![index].isOpened ==
+                                true
                             ? Container(
                                 margin: EdgeInsets.only(bottom: 16.h),
                                 child: const EducationAccordion())
-                            : const SizedBox(
-                                height: 0,
-                              ),
-                        showBorder:
-                            index == accordionHeading.length - 1 ? false : true,
+                            : const SizedBox(),
+                        showBorder: index ==
+                                politicianController.politicianDetail!.page!
+                                        .positionOnIssues!.length -
+                                    1
+                            ? false
+                            : true,
                       );
                     },
                   ),

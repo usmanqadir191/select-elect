@@ -30,6 +30,7 @@ import 'package:select_elect/model/local/add_politician/professional_exp_model.d
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model.dart';
 import 'package:select_elect/model/local/admin_model.dart';
+import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/politician_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -73,6 +74,8 @@ class PoliticianController extends GetxController
       GlobalPaginationModel();
   RxBool isProfileUnderReview = true.obs;
   TextEditingController positionController = TextEditingController();
+
+  Rx<PositionOnIssueLocal>? positionOnIssueLocal = PositionOnIssueLocal().obs;
 
   ///listing scroll controllers
   ///
@@ -860,6 +863,8 @@ class PoliticianController extends GetxController
   followersOnTap() {
     Get.put(StatesController());
     Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
+    Get.find<StatesController>()
+        .updatePageStatesTotalCount(politicianDetail!.page!);
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
         action: StatesEnums.Followers.name);
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
@@ -1158,7 +1163,7 @@ class PoliticianController extends GetxController
 
   ///get politician detail
   ///
-  getPoliticianDetailRequest(int id) async {
+  getPoliticianDetailRequest(int id, {bool? isPrivate = false}) async {
     currentPositionStatus.value = PoliticalExperienceModel();
     update();
     try {
@@ -1167,15 +1172,13 @@ class PoliticianController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         politicianDetail =
             GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
-        if (myProfileDetails != null && id == myProfileDetails!.id!) {
-          myProfileDetails =
-              GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
-        } else {
+        if (isPrivate!) {
           myProfileDetails =
               GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
         }
         getPoliticalExperienceFromList();
         currentPageId.value = politicianDetail!.page!.id!;
+        currentPoliticianId.value = politicianDetail!.id!;
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

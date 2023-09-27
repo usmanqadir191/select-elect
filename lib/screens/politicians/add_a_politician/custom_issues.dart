@@ -19,11 +19,11 @@ class PositionIssuesCustoms extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<PoliticianController>(builder: (policiticianController) {
+    return GetBuilder<PoliticianController>(builder: (politicianController) {
       return ListView(
         shrinkWrap: true,
         children: [
-          if (policiticianController.issueAdd.isFalse)
+          if (politicianController.issueAdd.isFalse)
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
@@ -92,19 +92,19 @@ class PositionIssuesCustoms extends StatelessWidget {
                           svgImg: Get.find<HomeController>().isSocialOpen.isTrue
                               ? AppAssets.angleUp
                               : AppAssets.angleDown,
-                          expandData:
-                              Get.find<HomeController>().isSocialOpen.isTrue
-                                  ? PositionComment(
-                                      comment:
-                                          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus pulvinar nisl a felis scelerisque, vitae rhoncus magna ultrices. Vestibulum ullamcorper elementum lectus.",
-                                      editOnTap: () {},
-                                      removeOnTap: () {
-                                        policiticianController.issueAdd.value =
-                                            false;
-                                        policiticianController.update();
-                                      },
-                                    )
-                                  : const SizedBox(),
+                          expandData: Get.find<HomeController>()
+                                  .isSocialOpen
+                                  .isTrue
+                              ? PositionComment(
+                                  comment:
+                                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus pulvinar nisl a felis scelerisque, vitae rhoncus magna ultrices. Vestibulum ullamcorper elementum lectus.",
+                                  editOnTap: () {},
+                                  removeOnTap: () {
+                                    politicianController.issueAdd.value = false;
+                                    politicianController.update();
+                                  },
+                                )
+                              : const SizedBox(),
                           showBorder: index == 2 - 1 ? false : true,
                         ),
                       );

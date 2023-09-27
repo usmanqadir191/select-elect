@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -166,13 +167,17 @@ class ViewPartyScreen extends StatelessWidget {
                           SliverToBoxAdapter(
                             child: partyController.isParty.isTrue
                                 ? PoliticianStats(
-                                    partyName: "Democrat Party",
+                                    partyName: Get.find<AppConfigController>()
+                                        .getPartyNameFromId(partyController
+                                                .partyDetail
+                                                ?.partyAffiliationId ??
+                                            0),
                                     politicianName: partyController
                                             .partyDetail?.page?.displayName ??
                                         "",
                                     position:
                                         "${partyController.partyDetail?.level?.name}",
-                                    positionDate: "(Jan 20, 2021 – Present)",
+                                    positionDate: "",
                                     followers:
                                         "${partyController.partyDetail?.page?.followersCount}",
                                     endorsements:
@@ -213,9 +218,16 @@ class ViewPartyScreen extends StatelessWidget {
                                       Get.toNamed(routeViewPartyStat,
                                           arguments: isPrivateView!);
                                     },
-                                    followOnTap: () {
-                                      Util().createAccountToContinue();
-                                    },
+                                    isFollowed: partyController.partyDetail
+                                                ?.page?.isFollowed ==
+                                            true
+                                        ? 1
+                                        : 0,
+                                    followOnTap: partyController.partyDetail
+                                                ?.page?.isFollowed ==
+                                            true
+                                        ? partyController.followButtonOnTap
+                                        : partyController.followButtonOnTap,
                                     endorseOnTap: () {
                                       Get.toNamed(routeEndorse);
                                     },
@@ -246,9 +258,8 @@ class ViewPartyScreen extends StatelessWidget {
                                     county: partyController
                                         .partyDetail?.county?.countyName,
                                     isPrivateView: isPrivateView,
-                                    followOnTap: () {
-                                      Util().createAccountToContinue();
-                                    },
+                                    followOnTap:
+                                        partyController.followButtonOnTap,
                                     endorseOnTap: () {
                                       Get.toNamed(routeEndorse);
                                     },

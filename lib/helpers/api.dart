@@ -123,6 +123,13 @@ class ApiHelper {
   String notificationsListing = "notifications";
   String markAsReadNotification = "notifications/";
 
+  ///position on issues end points
+  ///
+  String createIssue = "position-issue";
+  String deleteIssue = "position-issue/";
+  String updatePositionOnIssue = "position-issue/";
+  String reorderIssues = "sort-position-issues";
+
   ///function to get request URI
   ///
   Map<String, Uri> getApiUrls() {
@@ -219,6 +226,13 @@ class ApiHelper {
       ///
       notificationsListing: Uri.parse("$testingUrl/$notificationsListing"),
       markAsReadNotification: Uri.parse("$testingUrl/$markAsReadNotification"),
+
+      ///position on issues repo
+      ///
+      createIssue: Uri.parse("$testingUrl/$createIssue"),
+      deleteIssue: Uri.parse("$testingUrl/$deleteIssue"),
+      reorderIssues: Uri.parse("$testingUrl/$reorderIssues"),
+      updatePositionOnIssue: Uri.parse("$testingUrl/$updatePositionOnIssue"),
     };
   }
 
@@ -337,7 +351,7 @@ class ApiHelper {
       params.addAll({"pageType": pageType});
     }
     if (isGeneralSearch == true) {
-      params.addAll({"general": "1"});
+      params.addAll({"is_general": "1"});
     }
     return params;
   }

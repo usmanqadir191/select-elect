@@ -40,12 +40,14 @@ class ProfileStateLikes extends StatelessWidget {
                   totalItems: 10,
                 ),
               )
-            else if (statesController.likers == [])
-              const Center(
-                child: NoPoliticianExist(
-                  title: "No data found",
-                  subTitle:
-                      "You don't have any likes yet, please complete your profile to increase your reach",
+            else if (statesController.likers?.isEmpty ?? true)
+              const Expanded(
+                child: Center(
+                  child: NoPoliticianExist(
+                    title: "No data found",
+                    subTitle:
+                        "You don't have any likes yet, please complete your profile to increase your reach",
+                  ),
                 ),
               )
             else if (statesController.likers?.isNotEmpty ?? false)

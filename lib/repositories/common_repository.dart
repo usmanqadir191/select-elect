@@ -5,6 +5,7 @@ import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
+import 'package:select_elect/model/local/position_on_issue_local.dart';
 
 class CommonRepository extends ApiHelper {
   ///Documents common api functions
@@ -206,6 +207,64 @@ class CommonRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in endorse repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///function to create a position on issue
+  Future<GeneralResponseModel?>? createPositionOnIssueRepo(
+      PositionOnIssueLocal positionOnIssueLocal) async {
+    try {
+      dynamic resultData = await super.post(
+          "createPositionOnIssue",
+          super.getApiUrls()[createIssue]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "page_id": positionOnIssueLocal.pageId,
+        "title": positionOnIssueLocal.title,
+        "description": positionOnIssueLocal.description,
+        "order_id": positionOnIssueLocal.orderId,
+        "is_general": positionOnIssueLocal.isGeneral
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in create position on issue => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///function to create a position on issue
+  Future<GeneralResponseModel?>? updatePositionOnIssueRepo(
+      PositionOnIssueLocal positionOnIssueLocal) async {
+    try {
+      dynamic resultData = await super.post(
+          "updatePositionOnIssue",
+          super.getApiUrls()[createIssue]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "id": positionOnIssueLocal.pageId,
+        "page_id": positionOnIssueLocal.title,
+        "description": positionOnIssueLocal.description
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in update position on issue => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///delete position on issue
+  ///
+  deletePositionOnIssueRepo(int id) async {
+    try {
+      dynamic resultData = await super.delete(
+          "deletePositionOnIssue",
+          Uri.parse("${super.getApiUrls()[deleteIssue]!}$id"),
+          super.getAuthHeader());
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("delete position exception => ${e.toString()}");
       return null;
     }
   }

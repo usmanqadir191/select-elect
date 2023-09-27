@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:select_elect/helpers/app_colors.dart';
-import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -66,7 +63,7 @@ class UsersListItemWidget extends StatelessWidget {
                       ),
                       if (subTitle != null)
                         Padding(
-                          padding: EdgeInsets.only(top: 5.h),
+                          padding: EdgeInsets.only(top: 4.h),
                           child: Text(
                             subTitle!,
                             style: AppTextStyle.bodyNormalRegular
@@ -82,15 +79,15 @@ class UsersListItemWidget extends StatelessWidget {
             ),
           ),
         ),
-        MainButton(
-          onTap: isFollowed! ? unfollowOnTap : onFollowTap,
-          title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
-          padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
-          textColor: AppColors.white,
-          titleStyle: AppTextStyle.bodySmallBold
-              .copyWith(color: AppColors.white, fontSize: 14.sp),
-          isActive: true,
-        )
+        // MainButton(
+        //   onTap: isFollowed! ? unfollowOnTap : onFollowTap,
+        //   title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
+        //   padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+        //   textColor: AppColors.white,
+        //   titleStyle: AppTextStyle.bodySmallBold
+        //       .copyWith(color: AppColors.white, fontSize: 14.sp),
+        //   isActive: true,
+        // )
       ],
     );
   }

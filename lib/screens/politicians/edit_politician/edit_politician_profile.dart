@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -152,6 +153,10 @@ class EditPoliticianProfile extends StatelessWidget {
                 heading: AppTexts.positionOnIssues,
                 items: AppTexts.yourStanceOnDifferentPoliticalIssue,
                 onTap: () {
+                  Get.find<CommonApiController>()
+                      .positionOnIssueLocal
+                      ?.value
+                      .pageId = politicianController.currentPageId.value;
                   Get.toNamed(routePoliticianPositionIssues);
                 },
               ),

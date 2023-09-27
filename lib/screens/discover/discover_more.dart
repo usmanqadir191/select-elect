@@ -37,6 +37,13 @@ class DiscoverMore extends StatelessWidget {
                 actions: [
                     GestureDetector(
                       onTap: () {
+                        Get.find<DiscoverSearchController>()
+                            .isGeneralSearch
+                            .value = false;
+                        Get.find<DiscoverSearchController>()
+                            .searchController
+                            .clear();
+                        Get.find<DiscoverSearchController>().update();
                         Get.toNamed(routeSearch);
                       },
                       child: Padding(

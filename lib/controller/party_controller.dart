@@ -8,6 +8,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/states_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -68,6 +71,7 @@ class PartyController extends GetxController
   List<GlobalVendorModel>? myOrganizations;
   List<GlobalVendorModel>? myParties;
   GlobalPartyDetailModel? partyDetail;
+  GlobalPartyDetailModel? myPartyDetails;
   List<List<String>> detailList = [];
 
   ///my parties and organizations pagination objects
@@ -743,6 +747,177 @@ class PartyController extends GetxController
   }
 
   /*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//----------------------------POLITICIAN STATES ON TAPS---------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///follow button On tap
+  ///
+  followButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().followRequest(
+            PageTypeEnums.Page.name,
+            partyDetail!.page!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      partyDetail?.page?.isFollowed = true;
+      getPartyDetailRequest(partyDetail!.id!);
+      Get.find<DiscoverSearchController>().getDiscoverMainData();
+      Get.find<DiscoverSearchController>().getDiscoverMainData(
+          searchText:
+              Get.find<DiscoverSearchController>().searchController.text);
+      Get.find<DiscoverSearchController>().getSuggestedSeeAllListing(
+        updatePage: false,
+      );
+      update();
+    }
+  }
+
+  ///unfollow button On tap
+  ///
+  unfollowButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().unfollowRequest(
+            PageTypeEnums.Page.name,
+            partyDetail!.page!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      partyDetail?.page?.isFollowed = true;
+      getPartyDetailRequest(partyDetail!.id!);
+      Get.find<DiscoverSearchController>().getDiscoverMainData();
+      Get.find<DiscoverSearchController>().getDiscoverMainData(
+          searchText:
+              Get.find<DiscoverSearchController>().searchController.text);
+      Get.find<DiscoverSearchController>()
+          .getSuggestedSeeAllListing(updatePage: false);
+      Get.find<DiscoverSearchController>().update();
+      update();
+      update();
+    }
+  }
+
+  ///like button On tap
+  ///
+  likeButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().likeRequest(
+            PageTypeEnums.Page.name,
+            partyDetail!.page!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      partyDetail?.page?.isLiked = true;
+      getPartyDetailRequest(partyDetail!.id!);
+      update();
+      update();
+    }
+  }
+
+  ///like button On tap
+  ///
+  unlikeButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().unlikeRequest(
+            PageTypeEnums.Page.name,
+            partyDetail!.page!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      partyDetail?.page?.isLiked = false;
+      getPartyDetailRequest(partyDetail!.id!);
+      update();
+    }
+  }
+
+  ///likes listing on tap
+  ///
+  likesOnTap() {
+    isParty.isTrue ? tabController?.animateTo(4) : tabController?.animateTo(4);
+    Get.put(StatesController());
+    Get.find<StatesController>().currentId = partyDetail!.page!.id!;
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Followers.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Followings.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Endorsements.name);
+    Get.toNamed(
+      routeViewPartyStat,
+      arguments: true,
+    );
+  }
+
+  ///likes listing on tap
+  ///
+  endorsedOnTap() {
+    isParty.isTrue ? tabController?.animateTo(3) : tabController?.animateTo(2);
+    Get.put(StatesController());
+    Get.find<StatesController>().currentId = partyDetail!.page!.id!;
+    // if (isPrivateView.isTrue) {
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Endorsed.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Followers.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Followings.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Endorsements.name);
+    // } else {
+    //   Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+    //       action: StatesEnums.Endorsements.name);
+    // }
+    Get.toNamed(
+      routeViewPartyStat,
+      arguments: true,
+    );
+  }
+
+  ///followers Listing On tap
+  ///
+  followersOnTap() {
+    tabController?.animateTo(1);
+    Get.put(StatesController());
+    Get.find<StatesController>().currentId = partyDetail!.page!.id!;
+    Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Followers.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Followings.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Endorsements.name);
+    Get.toNamed(
+      routeViewPartyStat,
+      arguments: true,
+    );
+  }
+
+  ///followers Listing On tap
+  ///
+  endorsementsOnTap() {
+    isParty.isTrue ? tabController?.animateTo(2) : null;
+    Get.find<StatesController>().currentId = partyDetail!.page!.id!;
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Endorsements.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Followings.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Followers.name);
+    Get.toNamed(
+      routeViewPartyStat,
+      arguments: true,
+    );
+  }
+
+  /*
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 //--------------------------DATA ASSIGNMENTS TO EDIT/UPDATE --------------------------\\
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -934,7 +1109,7 @@ class PartyController extends GetxController
 
   ///get party detail request
   ///
-  getPartyDetailRequest(int id) async {
+  getPartyDetailRequest(int id, {bool? isPrivate = false}) async {
     try {
       GeneralResponseModel? generalResponseModel =
           await PartyRepository().getPartyDetailRepo(id);
@@ -943,12 +1118,15 @@ class PartyController extends GetxController
             GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
         selectedPartyId.value = partyDetail!.id!;
         currentPageId.value = partyDetail!.page?.id ?? 0;
+        if (isPrivate!) {
+          myPartyDetails =
+              GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
+        }
         checkForDetailList(partyDetail);
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         partyDetail = GlobalPartyDetailModel();
-
         Util.showToast(generalResponseModel!.status!.message!);
       } else {
         partyDetail = GlobalPartyDetailModel();
@@ -1081,7 +1259,7 @@ class PartyController extends GetxController
 
   ///get organization detail request
   ///
-  getOrganizationDetailRequest(int id) async {
+  getOrganizationDetailRequest(int id, {bool? isPrivate = false}) async {
     try {
       GeneralResponseModel? generalResponseModel =
           await OrganizationRepository().getOrganizationDetailRepo(id);
@@ -1090,6 +1268,10 @@ class PartyController extends GetxController
             GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
         selectedPartyId.value = partyDetail!.id!;
         currentPageId.value = partyDetail!.page!.id!;
+        if (isPrivate!) {
+          myPartyDetails =
+              GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
+        }
         checkForDetailList(partyDetail);
         update();
       } else if (generalResponseModel?.status?.success == false &&

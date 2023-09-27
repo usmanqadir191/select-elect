@@ -3,7 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 
 class SearchPost extends StatelessWidget {
-  const SearchPost({super.key});
+  final bool? isGeneral;
+  const SearchPost({super.key, this.isGeneral});
 
   @override
   Widget build(BuildContext context) {

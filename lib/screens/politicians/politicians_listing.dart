@@ -58,7 +58,8 @@ class PoliticiansListing extends StatelessWidget {
                                     .clearLocaleExperiencesFormsAndListing();
                                 politicianController.getPoliticianDetailRequest(
                                     politicianController
-                                        .globalPoliticians![index].id!);
+                                        .globalPoliticians![index].id!,
+                                    isPrivate: true);
 
                                 ///TODO of go to politician profile's private view
                                 Get.toNamed(routeHomePoliticianProfile,

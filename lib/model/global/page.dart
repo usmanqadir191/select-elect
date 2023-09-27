@@ -1,4 +1,5 @@
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
+import 'package:select_elect/model/local/position_on_issue_local.dart';
 
 class Page {
   Page(
@@ -93,6 +94,10 @@ class Page {
     isFollowed = json['is_followed'] ?? false;
     isEndorsed = json['is_endorsed'] ?? false;
     isUnderReview = json['is_official'] == 1 ? false : true;
+    if (json['position_issues'] != null) {
+      positionOnIssues = List<PositionOnIssueLocal>.from(json['position_issues']
+          .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
+    }
   }
 
   int? id;
@@ -131,6 +136,7 @@ class Page {
       isEndorsed = false,
       isVolunteered = false,
       isUnderReview = false;
+  List<PositionOnIssueLocal>? positionOnIssues;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

@@ -11,10 +11,12 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
+import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/states_models/EndorsedModel.dart';
 import 'package:select_elect/model/global/states_models/Endorsement.dart';
 import 'package:select_elect/model/global/states_models/follower.dart';
 import 'package:select_elect/model/global/states_models/following.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/endorsement_model.dart';
 import 'package:select_elect/model/local/volunteer_model.dart';
@@ -31,6 +33,13 @@ class StatesController extends GetxController {
   List<GlobalVendorModel>? pyOrganizations;
   List<GlobalVendorModel>? myVendors;
   RxBool isLoadingMoreData = false.obs;
+  RxInt followersCount = 0.obs;
+  RxInt followingsCount = 0.obs;
+  RxInt endorsedCount = 0.obs;
+  RxInt endorsementsCount = 0.obs;
+  RxInt volunteeredCount = 0.obs;
+  RxInt volunteersCount = 0.obs;
+  RxInt likesCount = 0.obs;
 
   List<Follower>? followers;
   List<Following>? followings;
@@ -69,6 +78,27 @@ class StatesController extends GetxController {
     addListenerToLikersListing();
     addListenerToLikingsListing();
     super.onInit();
+  }
+
+  ///update states total count of a user/voter
+  ///
+  updateUserStatesTotalCount(UserGlobal userGlobal) {
+    followersCount.value = userGlobal.followersCount ?? 0;
+    followingsCount.value = userGlobal.followingsCount ?? 0;
+    endorsedCount.value = userGlobal.endorsedCount ?? 0;
+    volunteeredCount.value = userGlobal.volunteeredCount ?? 0;
+    update();
+  }
+
+  ///update states total count for page
+  ///
+  updatePageStatesTotalCount(page.Page page) {
+    followersCount.value = page.followersCount ?? 0;
+    followingsCount.value = page.followingsCount ?? 0;
+    endorsedCount.value = page.likesCount ?? 0;
+    volunteeredCount.value = page.volunteersCount ?? 0;
+    endorsementsCount.value = page.endorsementsCount ?? 0;
+    update();
   }
 
   ///data assignment of user whom we are volunteering
