@@ -56,16 +56,16 @@ class PoliticianProfileImage extends StatelessWidget {
             child: Stack(
               children: [
                 Container(
-                  height: 100.h,
-                  width: 100.h,
+                  height: 110.h,
+                  width: 110.h,
                   decoration: BoxDecoration(
                       border: Border.all(color: AppColors.background, width: 1),
                       shape: BoxShape.circle),
                   child: ClipOval(
                       child: CommonCacheNetworkLetter(
                     imgUrl: addBaseUrlToImagePath(profile),
-                    height: 100.h,
-                    width: 100.w,
+                    height: 110.h,
+                    width: 110.w,
                     errorImg: errorImage,
                     errorImageSize: 30.sp,
                     showPadding: false,

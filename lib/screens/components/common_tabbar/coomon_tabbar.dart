@@ -17,7 +17,8 @@ Widget commonTabBar(
     decoration: BoxDecoration(
         color: AppColors.white,
         border: Border(
-          bottom: BorderSide(width: 2, color: AppColors.primary.withOpacity(0.04)),
+          bottom:
+              BorderSide(width: 2, color: AppColors.primary.withOpacity(0.04)),
         ),
         boxShadow: showShadow == true
             ? [
@@ -37,11 +38,12 @@ Widget commonTabBar(
       indicatorSize: TabBarIndicatorSize.tab,
       labelColor: AppColors.primary,
       unselectedLabelColor: AppColors.generalSecondary,
-      labelPadding: padding ?? EdgeInsets.symmetric(horizontal: 9.w, vertical: 8.h),
+      labelPadding:
+          padding ?? EdgeInsets.symmetric(horizontal: 9.w, vertical: 8.h),
       labelStyle: AppTextStyle.bodySmallMedium
-          .copyWith(color: AppColors.primary, fontSize: 14.sp),
+          .copyWith(color: AppColors.primary, fontSize: 15.sp),
       unselectedLabelStyle: AppTextStyle.bodySmallRegular
-          .copyWith(color: AppColors.generalSecondary, fontSize: 14.sp),
+          .copyWith(color: AppColors.generalSecondary, fontSize: 15.sp),
       tabs: tabs,
     ),
   );

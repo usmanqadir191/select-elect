@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/controller/home_controller.dart';
-import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -19,11 +18,11 @@ class PositionIssuesCustoms extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<PoliticianController>(builder: (politicianController) {
+    return GetBuilder<CommonApiController>(builder: (commonApiController) {
       return ListView(
         shrinkWrap: true,
         children: [
-          if (politicianController.issueAdd.isFalse)
+          if (commonApiController.customIssues.isEmpty)
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
@@ -77,40 +76,67 @@ class PositionIssuesCustoms extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: ReorderableListView.builder(
-                    itemCount: 2,
+                    itemCount: commonApiController.customIssues.length,
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
                       return Container(
-                        margin: EdgeInsets.only(bottom: 12.h),
                         key: Key('$index'),
                         child: CommonExpandable(
                           isBgRequired: false,
-                          padding: EdgeInsets.symmetric(vertical: 8.h),
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
                           showDragIcon: true,
-                          onExpand: () {},
-                          heading: "My Policy",
-                          svgImg: Get.find<HomeController>().isSocialOpen.isTrue
-                              ? AppAssets.angleUp
-                              : AppAssets.angleDown,
-                          expandData: Get.find<HomeController>()
-                                  .isSocialOpen
-                                  .isTrue
+                          onExpand: () {
+                            commonApiController.customIssues[index].isOpened =
+                                !(commonApiController
+                                    .customIssues[index].isOpened!);
+                            commonApiController.update();
+                          },
+                          heading:
+                              commonApiController.customIssues[index].title ??
+                                  "",
+                          svgImg:
+                              commonApiController.customIssues[index].isOpened!
+                                  ? AppAssets.angleUp
+                                  : AppAssets.angleDown,
+                          expandData: commonApiController
+                                  .customIssues[index].isOpened!
                               ? PositionComment(
-                                  comment:
-                                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus pulvinar nisl a felis scelerisque, vitae rhoncus magna ultrices. Vestibulum ullamcorper elementum lectus.",
-                                  editOnTap: () {},
-                                  removeOnTap: () {
-                                    politicianController.issueAdd.value = false;
-                                    politicianController.update();
+                                  comment: commonApiController
+                                          .customIssues[index]
+                                          .description
+                                          ?.description ??
+                                      AppTexts.notAvailable,
+                                  editOnTap: () {
+                                    commonApiController
+                                            .positionOnIssueLocal?.value =
+                                        commonApiController.customIssues[index];
+                                    commonApiController.update();
+                                    Util.addNewPositionOnIssue(isUpdate: true);
                                   },
+                                  removeOnTap: () {
+                                    Util.deletePoliticianPage("Issue Deletion",
+                                        "${commonApiController.customIssues[index].title} will be deleted permanently, and will not recoverable. Choose your appropriate action",
+                                        () {
+                                      Get.back();
+                                      commonApiController.deleteCustomIssue(
+                                          commonApiController
+                                              .customIssues[index].id!);
+                                    });
+                                  },
+                                  isGeneral: false,
                                 )
                               : const SizedBox(),
-                          showBorder: index == 2 - 1 ? false : true,
+                          showBorder: index ==
+                                  commonApiController.customIssues.length - 1
+                              ? false
+                              : true,
                         ),
                       );
                     },
                     onReorder: (newIndex, oldIndex) {
-                      // homeController.reorderItem(oldIndex, newIndex);
+                      commonApiController.reorderItem(oldIndex, newIndex);
+
+                      ///TODO of reorder
                     },
                   ),
                 ),

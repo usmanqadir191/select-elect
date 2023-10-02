@@ -11,6 +11,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
+import 'package:select_elect/screens/party/following_parties_listing.dart';
 import 'package:select_elect/screens/party/party_listing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -53,8 +54,8 @@ class PartyScreen extends StatelessWidget {
                   child: TabBarView(
                     // controller: partyController.tabController,
                     children: [
+                      const FollowingPartiesListing(),
                       const PartyListing(),
-                      Container(),
                       DiscoverMore(
                         type: isParty!
                             ? PageTypeEnums.Political_Party.name

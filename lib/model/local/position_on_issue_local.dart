@@ -1,3 +1,5 @@
+import 'package:select_elect/model/local/IssueDescription.dart';
+
 class PositionOnIssueLocal {
   PositionOnIssueLocal({
     this.id,
@@ -15,11 +17,13 @@ class PositionOnIssueLocal {
     pageId = json['page_id'];
     isGeneral = json['is_general'];
     title = json['title'];
-    description = json['description'];
+    if (json['position_description'] != null) {
+      description = IssueDescription.fromJson(json['position_description']);
+    }
   }
 
   int? id, pageId, orderId, isGeneral;
   bool? isOpened;
   String? title;
-  String? description;
+  IssueDescription? description = IssueDescription();
 }

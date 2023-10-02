@@ -22,7 +22,12 @@ class PoliticianStats extends StatelessWidget {
   final String? position;
   final String followers, endorsements, likes, volunteers;
   final AnnounceCandidacyModel? announceCandidacyModel;
-  final bool? isPrivateView, isPosition, isPolitician, isOfficial, isEndorsed;
+  final bool? isPrivateView,
+      isPosition,
+      isPolitician,
+      isOfficial,
+      isEndorsed,
+      isVolunteered;
   final int? isFollowed, isLiked;
   final Function() followOnTap,
       endorseOnTap,
@@ -67,6 +72,7 @@ class PoliticianStats extends StatelessWidget {
     this.isFollowed = 0,
     this.isLiked = 0,
     this.isEndorsed = false,
+    this.isVolunteered = false,
   });
 
   @override
@@ -267,7 +273,9 @@ class PoliticianStats extends StatelessWidget {
             child: SizedBox(
               width: double.infinity,
               child: MainButton(
-                  title: AppTexts.becomeAVolunteer,
+                  title: isVolunteered!
+                      ? AppTexts.editVolunteerDetails
+                      : AppTexts.becomeAVolunteer,
                   isActive: true,
                   height: 40.h,
                   isOutlined: false,

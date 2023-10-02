@@ -31,6 +31,7 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalPartyLevelModel> levels = [];
   List<GlobalPartyLevelModel> partyAffiliations = [];
   List<GlobalPartyLevelModel> electionTypes = [];
+  List<GlobalPartyLevelModel> volunteerTypes = [];
   List<GlobalPartyLevelModel> positions = [];
   List<GlobalPartyLevelModel> pageTypes = [];
 
@@ -199,7 +200,7 @@ class AppConfigController extends GetxController implements GetxService {
   getPartyNameFromId(int id) {
     print(id);
     for (GlobalPartyLevelModel party in partyAffiliations) {
-      log(party.id.toString() + "id");
+      log("${party.id}id");
       if (party.id == id) {
         log("in if");
         return party.name.toString();
@@ -315,6 +316,10 @@ class AppConfigController extends GetxController implements GetxService {
         pageTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
             .data['page_types']
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+        volunteerTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
+            .data['volunteer_work_types']
+            .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+        volunteerTypes.add(GlobalPartyLevelModel(id: -1, name: AppTexts.other));
         states = List<GlobalStateModel>.from(generalResponseModel.data['states']
             .map((e) => GlobalStateModel.fromJson(e))).toList();
         update();

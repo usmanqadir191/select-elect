@@ -266,6 +266,7 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut<DashboardController>(() => DashboardController());
           Get.lazyPut<CommentsController>(() => CommentsController());
+          Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
           Get.lazyPut<HomeController>(() => HomeController());
           Get.lazyPut<DiscoverSearchController>(
               () => DiscoverSearchController());

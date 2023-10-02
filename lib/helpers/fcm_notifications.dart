@@ -56,7 +56,7 @@ class FCMNotifications extends ApiHelper {
     try {
       final deviceToken = await FirebaseMessaging.instance.getToken();
       print(deviceToken);
-      sendNotification(deviceToken!);
+      // sendNotification(deviceToken!);
       return deviceToken;
     } catch (e) {
       print(e);

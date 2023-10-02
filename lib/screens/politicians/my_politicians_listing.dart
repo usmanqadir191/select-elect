@@ -12,8 +12,8 @@ import 'package:select_elect/utils/extra_function.dart';
 
 ///politicians listing
 ///
-class PoliticiansListing extends StatelessWidget {
-  const PoliticiansListing({Key? key}) : super(key: key);
+class MyPoliticiansListing extends StatelessWidget {
+  const MyPoliticiansListing({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

@@ -13,7 +13,8 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
-import 'package:select_elect/screens/politicians/politicians_listing.dart';
+import 'package:select_elect/screens/politicians/following_politicians_listing.dart';
+import 'package:select_elect/screens/politicians/my_politicians_listing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class PoliticiansScreen extends StatelessWidget {
@@ -57,8 +58,8 @@ class PoliticiansScreen extends StatelessWidget {
                   child: TabBarView(
                     controller: politiciansCon.tabController,
                     children: [
-                      const PoliticiansListing(),
-                      Container(),
+                      const FollowingPoliticiansListing(),
+                      const MyPoliticiansListing(),
                       DiscoverMore(
                         type: PageTypeEnums.Politician.name,
                         hideAppBar: true,

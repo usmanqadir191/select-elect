@@ -32,8 +32,8 @@ class HomeController extends GetxController
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   final GlobalKey<FormState> formKey = GlobalKey();
   TextEditingController addressSearchController = TextEditingController();
-  RxBool isClose = false.obs;
   RxBool isProfileScroll = false.obs;
+  RxBool isClose = false.obs;
   RxInt ballotResultSelectIndex = 0.obs;
   RxBool showCompare = false.obs;
   RxList<Candidates> compareList = <Candidates>[].obs;
@@ -51,11 +51,11 @@ class HomeController extends GetxController
   RxBool isSeeMore = false.obs;
   RxBool isSocialOpen = true.obs;
   RxBool comparePoliticianDetailCo = true.obs;
-  RxBool positionOnIssueCo = true.obs;
-  RxBool politicalExperienceCo = true.obs;
-  RxBool volunteerWorkCo = true.obs;
-  RxBool educationCo = true.obs;
-  RxBool isPositionOPen = true.obs;
+  RxBool positionOnIssueCo = false.obs;
+  RxBool politicalExperienceCo = false.obs;
+  RxBool volunteerWorkCo = false.obs;
+  RxBool educationCo = false.obs;
+  RxBool isPositionOPen = false.obs;
   RxString selectType1 = "".obs;
   RxString selectType2 = "".obs;
   RxString selectedEndorseType = "Me".obs;
@@ -85,17 +85,22 @@ class HomeController extends GetxController
     super.onInit();
   }
 
-  closeHomePopUp(bool value) {
-    isClose.value = value;
-    update();
-  }
-
+  ///show, hide marker icon
+  ///
   showHideMarkerIcon() {
     if (addressSearchController.text.isEmpty) {
       return true;
     } else {
       return false;
     }
+  }
+
+  ///
+  /// close reorder issue popup
+  ///
+  closeHomePopUp(bool value) {
+    isClose.value = value;
+    update();
   }
 
   updateBallotResultSelectedIndex(int value) {

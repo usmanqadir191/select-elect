@@ -255,6 +255,8 @@ class AppTexts {
   static const String addEducation = "Add Education";
   static const String uploadPictures = "Upload Pictures";
   static const String verifyDocuments = "Verify Documents (Optional)";
+  static const String verifyDocumentsChooseOne =
+      "Verify Documents (Choose one)";
   static const String verifyDocument = "Verify Documents";
   static const String passport = "Passport";
   static const String drivingLicense = "Driving License";
@@ -277,6 +279,7 @@ class AppTexts {
   static const String admins = "Admins";
   static const String addAdmin = "Add Admin";
   static const String editProfileOf = "Edit Profile of";
+  static const String editDetailsOf = "Edit Details of";
   static const String prefixFirstLastMiddle =
       "Prefix, first, last and middle name, suffix";
   static const String aboutEmailPhoneLink = "About, email, phone, links etc";
@@ -510,4 +513,5 @@ class AppTexts {
   static const readLess = "read less";
   static const processing = "Processing";
   static const loading = "Loading";
+  static const save = "Save";
 }

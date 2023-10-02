@@ -111,7 +111,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
   ///
   goToPartyOrOrganizationDetailsScreen(int id, int pageId,
       {bool? removeController = true, isPublicView = true, isParty = true}) {
-    Get.put(PartyController(isParty: (isParty).obs));
+    Get.put(PartyController(isParty: RxBool(isParty)));
     Get.find<PartyController>().partyDetail = null;
     Get.find<PartyController>().update();
     Get.find<PartyController>().selectedPartyId.value = id;

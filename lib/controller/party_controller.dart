@@ -19,6 +19,7 @@ import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_party_detail_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
+import 'package:select_elect/model/global/states_models/following.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_party/party_detail_model.dart';
@@ -51,8 +52,10 @@ class PartyController extends GetxController
   List<AddNewPhoneNumber> phoneList = [];
   RxBool partyISPublic = true.obs;
   ScrollController? partyProfileScrollController = ScrollController();
+  ScrollController followingPartiesScrollController = ScrollController();
   ScrollController? partyListingScrollController = ScrollController();
   ScrollController? organizationsListingScrollController = ScrollController();
+  ScrollController followingOrgScrollController = ScrollController();
   RxnInt selectIndex = RxnInt();
   RxnInt partyEndorsementIndex = RxnInt();
   RxBool isParty = true.obs;
@@ -70,6 +73,8 @@ class PartyController extends GetxController
   ///
   List<GlobalVendorModel>? myOrganizations;
   List<GlobalVendorModel>? myParties;
+  List<Following>? followingParties;
+  List<Following>? followingOrganizations;
   GlobalPartyDetailModel? partyDetail;
   GlobalPartyDetailModel? myPartyDetails;
   List<List<String>> detailList = [];
@@ -77,6 +82,9 @@ class PartyController extends GetxController
   ///my parties and organizations pagination objects
   GlobalPaginationModel myOrganizationPaginationModel = GlobalPaginationModel();
   GlobalPaginationModel myPartiesPaginationModel = GlobalPaginationModel();
+  GlobalPaginationModel followingPartiesPagination = GlobalPaginationModel();
+  GlobalPaginationModel followingOrganizationsPagination =
+      GlobalPaginationModel();
 
   @override
   void onInit() {
@@ -86,12 +94,17 @@ class PartyController extends GetxController
         : TabController(length: 4, vsync: this);
     addListenerToPartyProfileScrolling();
     addListenerToPartiesScrolling();
+    addListenerToFollowingPartiesScrolling();
     addListenerToOrganizationsScrolling();
     log(isParty.value.toString());
     if (isParty.isTrue) {
       getMyPartiesListingRequest();
+      getFollowingPartiesListing(
+          Get.find<UserController>().userModel.value.id!);
     } else {
       getMyOrganizationsListingRequest();
+      getFollowingOrganizationsListing(
+          Get.find<UserController>().userModel.value.id!);
     }
     addNewEmailField();
     addNewPhoneField();
@@ -230,6 +243,40 @@ class PartyController extends GetxController
         if (myPartiesPaginationModel.currentPage! <
             myPartiesPaginationModel.lastPage!) {
           getMyPartiesListingRequest(updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///adding scrolling listener to following parties scroll controller
+  ///listing scroll controller
+  ///
+  addListenerToFollowingPartiesScrolling() {
+    followingPartiesScrollController.addListener(() {
+      if (followingPartiesScrollController.position.maxScrollExtent ==
+          followingPartiesScrollController.position.pixels) {
+        if (followingPartiesPagination.currentPage! <
+            followingPartiesPagination.lastPage!) {
+          getFollowingPartiesListing(
+              Get.find<UserController>().userModel.value.id!,
+              updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///adding scrolling listener to following organizations scroll controller
+  ///listing scroll controller
+  ///
+  addListenerToFollowingOrganizationsScrolling() {
+    followingOrgScrollController.addListener(() {
+      if (followingOrgScrollController.position.maxScrollExtent ==
+          followingOrgScrollController.position.pixels) {
+        if (followingOrganizationsPagination.currentPage! <
+            followingOrganizationsPagination.lastPage!) {
+          getFollowingOrganizationsListing(
+              Get.find<UserController>().userModel.value.id!,
+              updatePage: true);
         }
       }
     });
@@ -1175,6 +1222,53 @@ class PartyController extends GetxController
     }
   }
 
+  ///get following parties listing
+  ///
+  getFollowingPartiesListing(int id,
+      {String? type, bool? updatePage = false}) async {
+    int currentPage = 1;
+    if (updatePage!) {
+      currentPage = followingPartiesPagination.currentPage! + 1;
+    }
+    try {
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .getStatesListingRepoFunction(ApiHelper()
+              .getCustomStatesListingParams(
+                  action: StatesEnums.Followings.name,
+                  type: PageTypeEnums.User.name,
+                  actionType:
+                      PageTypeEnums.Political_Party.name.replaceAll("_", " "),
+                  id: id,
+                  page: currentPage,
+                  perPage: 15));
+      update();
+      if (generalResponseModel?.status?.success == true) {
+        if (updatePage) {
+          followingParties ??= [];
+          followingParties?.addAll(
+              List<Following>.from(generalResponseModel?.data)
+                  .map((e) => Following.fromJson(e))
+                  .toList());
+        } else {
+          followingParties = List<Following>.from(
+                  generalResponseModel?.data.map((e) => Following.fromJson(e)))
+              .toList();
+        }
+        followingPartiesPagination =
+            generalResponseModel?.globalPaginationModel ??
+                GlobalPaginationModel();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get following parties listing request => ${e.toString()}");
+    }
+    followingParties ??= [];
+  }
+
 /*
   \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
   //---------------------------ORGANIZATION REPO/API FUNCTIONS--------------------------\\
@@ -1437,5 +1531,51 @@ class PartyController extends GetxController
       Util.dismiss();
       log("Exception in delete page request => ${e.toString()}");
     }
+  }
+
+  ///get following organizations listing
+  ///
+  getFollowingOrganizationsListing(int id,
+      {String? type, bool? updatePage = false}) async {
+    int currentPage = 1;
+    if (updatePage!) {
+      currentPage = followingOrganizationsPagination.currentPage! + 1;
+    }
+    try {
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .getStatesListingRepoFunction(ApiHelper()
+              .getCustomStatesListingParams(
+                  action: StatesEnums.Followings.name,
+                  type: PageTypeEnums.User.name,
+                  actionType: PageTypeEnums.Organization.name,
+                  id: id,
+                  page: currentPage,
+                  perPage: 15));
+      update();
+      if (generalResponseModel?.status?.success == true) {
+        if (updatePage) {
+          followingOrganizations ??= [];
+          followingOrganizations?.addAll(
+              List<Following>.from(generalResponseModel?.data)
+                  .map((e) => Following.fromJson(e))
+                  .toList());
+        } else {
+          followingOrganizations = List<Following>.from(
+                  generalResponseModel?.data.map((e) => Following.fromJson(e)))
+              .toList();
+        }
+        followingOrganizationsPagination =
+            generalResponseModel?.globalPaginationModel ??
+                GlobalPaginationModel();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get following organizations => ${e.toString()}");
+    }
+    followingOrganizations ??= [];
   }
 }

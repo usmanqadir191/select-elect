@@ -93,10 +93,14 @@ class Page {
     isLiked = json['is_liked'] ?? false;
     isFollowed = json['is_followed'] ?? false;
     isEndorsed = json['is_endorsed'] ?? false;
+    isVolunteered = json['is_voluntered'] ?? false;
     isUnderReview = json['is_official'] == 1 ? false : true;
     if (json['position_issues'] != null) {
       positionOnIssues = List<PositionOnIssueLocal>.from(json['position_issues']
           .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
+      if (positionOnIssues?.isNotEmpty ?? false) {
+        positionOnIssues?.first.isOpened = true;
+      }
     }
   }
 

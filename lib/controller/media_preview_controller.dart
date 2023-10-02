@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:chewie/chewie.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -9,7 +10,8 @@ import 'package:select_elect/model/local/video_seek_bar.dart';
 import 'package:video_player/video_player.dart';
 
 class MediaPreviewController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+    with GetSingleTickerProviderStateMixin
+    implements GetxService {
   SystemUiOverlayStyle currentStyle = SystemUiOverlayStyle.dark.copyWith(
     statusBarColor: AppColors.black,
     systemNavigationBarColor: AppColors.black,

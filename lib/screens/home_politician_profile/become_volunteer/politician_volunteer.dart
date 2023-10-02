@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -11,7 +11,6 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
-import 'package:select_elect/screens/components/text_field/phone_field_widgets.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_content.dart';
 import 'package:select_elect/screens/home_politician_profile/component/volunteer_type.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -44,6 +43,8 @@ class PoliticianVolunteer extends StatelessWidget {
                       if (statesController.statesFormKey.currentState!
                           .validate()) {
                         statesController.statesFormKey.currentState!.save();
+                        statesController.becomeAVolunteerRequest(
+                            statesController.localVolunteerModel!);
                       }
                     },
                   ),
@@ -84,102 +85,102 @@ class PoliticianVolunteer extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CommonTextFieldNewWithLabel(
-                            outerLabelText: AppTexts.firstName,
-                            hintText: "",
-                            isRequired: true,
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 12.sp, vertical: 12.sp),
-                            onSaved: (value) {
-                              statesController.localVolunteerModel?.firstName =
-                                  value;
-                              statesController.update();
-                            },
-                            validator: (value) {
-                              return simpleValidator(value, null);
-                            },
-                            onChanged: (value) {
-                              statesController.localVolunteerModel?.firstName =
-                                  value;
-                              statesController.update();
-                            },
-                            filled: false),
-                        WidgetSpacer(
-                          height: 16.h,
-                        ),
-                        CommonTextFieldNewWithLabel(
-                            outerLabelText: AppTexts.lastName,
-                            hintText: "",
-                            isRequired: true,
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 12.sp, vertical: 12.sp),
-                            onSaved: (value) {
-                              statesController.localVolunteerModel?.lastName =
-                                  value;
-                              statesController.update();
-                            },
-                            validator: (value) {
-                              return simpleValidator(value, null);
-                            },
-                            onChanged: (value) {
-                              statesController.localVolunteerModel?.lastName =
-                                  value;
-                              statesController.update();
-                            },
-                            filled: false),
-                        WidgetSpacer(
-                          height: 16.h,
-                        ),
-                        CommonTextFieldNewWithLabel(
-                            outerLabelText: AppTexts.email,
-                            hintText: "",
-                            isRequired: true,
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 12.sp, vertical: 12.sp),
-                            onSaved: (value) {
-                              statesController.localVolunteerModel?.email =
-                                  value;
-                              statesController.update();
-                            },
-                            validator: (value) {
-                              return emailValidator(value, null);
-                            },
-                            onChanged: (value) {
-                              statesController.localVolunteerModel?.email =
-                                  value;
-                              statesController.update();
-                            },
-                            filled: false),
-                        WidgetSpacer(
-                          height: 16.h,
-                        ),
-                        PhoneFieldWidgets.phoneFieldLabel(
-                            labelText: AppTexts.phoneNumber, isRequired: true),
-                        WidgetSpacer(
-                          height: 8.h,
-                        ),
-                        IntlPhoneField(
-                          disableLengthCheck: true,
-                          pickerDialogStyle:
-                              PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
-                          keyboardType: TextInputType.number,
-                          inputFormatters: phoneInputFormatters(),
-                          decoration:
-                              PhoneFieldWidgets.phoneFieldInputDecoration(),
-                          onChanged: (value) {
-                            statesController.localVolunteerModel?.phoneNumber =
-                                value.completeNumber;
-                            statesController.update();
-                          },
-                          validator: (value) {
-                            return simpleValidator(value?.number, null);
-                          },
-                          onSaved: (value) {
-                            statesController.localVolunteerModel?.phoneNumber =
-                                value?.completeNumber;
-                            statesController.update();
-                          },
-                        ),
+                        // CommonTextFieldNewWithLabel(
+                        //     outerLabelText: AppTexts.firstName,
+                        //     hintText: "",
+                        //     isRequired: true,
+                        //     contentPadding: EdgeInsets.symmetric(
+                        //         horizontal: 12.sp, vertical: 12.sp),
+                        //     onSaved: (value) {
+                        //       statesController.localVolunteerModel?.firstName =
+                        //           value;
+                        //       statesController.update();
+                        //     },
+                        //     validator: (value) {
+                        //       return simpleValidator(value, null);
+                        //     },
+                        //     onChanged: (value) {
+                        //       statesController.localVolunteerModel?.firstName =
+                        //           value;
+                        //       statesController.update();
+                        //     },
+                        //     filled: false),
+                        // WidgetSpacer(
+                        //   height: 16.h,
+                        // ),
+                        // CommonTextFieldNewWithLabel(
+                        //     outerLabelText: AppTexts.lastName,
+                        //     hintText: "",
+                        //     isRequired: true,
+                        //     contentPadding: EdgeInsets.symmetric(
+                        //         horizontal: 12.sp, vertical: 12.sp),
+                        //     onSaved: (value) {
+                        //       statesController.localVolunteerModel?.lastName =
+                        //           value;
+                        //       statesController.update();
+                        //     },
+                        //     validator: (value) {
+                        //       return simpleValidator(value, null);
+                        //     },
+                        //     onChanged: (value) {
+                        //       statesController.localVolunteerModel?.lastName =
+                        //           value;
+                        //       statesController.update();
+                        //     },
+                        //     filled: false),
+                        // WidgetSpacer(
+                        //   height: 16.h,
+                        // ),
+                        // CommonTextFieldNewWithLabel(
+                        //     outerLabelText: AppTexts.email,
+                        //     hintText: "",
+                        //     isRequired: true,
+                        //     contentPadding: EdgeInsets.symmetric(
+                        //         horizontal: 12.sp, vertical: 12.sp),
+                        //     onSaved: (value) {
+                        //       statesController.localVolunteerModel?.email =
+                        //           value;
+                        //       statesController.update();
+                        //     },
+                        //     validator: (value) {
+                        //       return emailValidator(value, null);
+                        //     },
+                        //     onChanged: (value) {
+                        //       statesController.localVolunteerModel?.email =
+                        //           value;
+                        //       statesController.update();
+                        //     },
+                        //     filled: false),
+                        // WidgetSpacer(
+                        //   height: 16.h,
+                        // ),
+                        // PhoneFieldWidgets.phoneFieldLabel(
+                        //     labelText: AppTexts.phoneNumber, isRequired: true),
+                        // WidgetSpacer(
+                        //   height: 8.h,
+                        // ),
+                        // IntlPhoneField(
+                        //   disableLengthCheck: true,
+                        //   pickerDialogStyle:
+                        //       PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+                        //   keyboardType: TextInputType.number,
+                        //   inputFormatters: phoneInputFormatters(),
+                        //   decoration:
+                        //       PhoneFieldWidgets.phoneFieldInputDecoration(),
+                        //   onChanged: (value) {
+                        //     statesController.localVolunteerModel?.phoneNumber =
+                        //         value.completeNumber;
+                        //     statesController.update();
+                        //   },
+                        //   validator: (value) {
+                        //     return simpleValidator(value?.number, null);
+                        //   },
+                        //   onSaved: (value) {
+                        //     statesController.localVolunteerModel?.phoneNumber =
+                        //         value?.completeNumber;
+                        //     statesController.update();
+                        //   },
+                        // ),
                         WidgetSpacer(
                           height: 16.h,
                         ),
@@ -191,58 +192,82 @@ class PoliticianVolunteer extends StatelessWidget {
                           height: 8.h,
                         ),
                         Wrap(
-                          children: volunteerTypeList.map((e) {
+                          children: Get.find<AppConfigController>()
+                              .volunteerTypes
+                              .map((e) {
                             return GestureDetector(
                                 onTap: () {
-                                  if (homeController.selectType1.isEmpty) {
-                                    homeController.updateSelectedType1(e);
-                                    homeController.selectedVolunteerType.insert(
-                                        0, homeController.selectType1.value);
-                                  } else if (homeController
-                                      .selectType2.isEmpty) {
-                                    homeController.updateSelectedType2(e);
-                                    homeController.selectedVolunteerType.insert(
-                                        1, homeController.selectType2.value);
-                                  } else if (homeController
-                                      .selectType1.isNotEmpty) {}
+                                  if (e.name == AppTexts.other) {
+                                    statesController.localVolunteerModel
+                                            ?.isOtherSelected =
+                                        !(statesController.localVolunteerModel!
+                                            .isOtherSelected!);
+                                  }
+
+                                  statesController.updateSelectedVolunteerTypes(
+                                      e.id.toString());
                                 },
                                 child: VolunteerTypes(
-                                  type: e,
-                                  bgColor: e ==
-                                              homeController
-                                                  .selectType1.value ||
-                                          e == homeController.selectType2.value
+                                  type: e.name ?? "",
+                                  bgColor: (statesController.localVolunteerModel
+                                              ?.volunteerType
+                                              ?.contains(e.id.toString()) ??
+                                          false)
                                       ? AppColors.primary
                                       : AppColors.white,
-                                  textColor: e ==
-                                              homeController
-                                                  .selectType1.value ||
-                                          e == homeController.selectType2.value
+                                  textColor: (statesController
+                                              .localVolunteerModel
+                                              ?.volunteerType
+                                              ?.contains(e.id.toString()) ??
+                                          false)
                                       ? AppColors.white
                                       : AppColors.generalPrimary,
-                                  borderColor: e ==
-                                              homeController
-                                                  .selectType1.value ||
-                                          e == homeController.selectType2.value
+                                  borderColor: (statesController
+                                              .localVolunteerModel
+                                              ?.volunteerType
+                                              ?.contains(e.id.toString()) ??
+                                          false)
                                       ? AppColors.primary
                                       : AppColors.generalTertiary,
                                 ));
                           }).toList(),
                         ),
-                        WidgetSpacer(
-                          height: 2.h,
-                        ),
-                        CommonTextFieldNewWithLabel(
-                            outerLabelText: '',
-                            showLabel: false,
-                            hintText: "Other",
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 12.w, vertical: 12.h),
-                            onSaved: (value) {},
-                            validator: (value) {
-                              return null;
-                            },
-                            filled: false),
+                        if (statesController
+                                .localVolunteerModel!.isOtherSelected ==
+                            true)
+                          Column(
+                            children: [
+                              WidgetSpacer(
+                                height: 2.h,
+                              ),
+                              CommonTextFieldNewWithLabel(
+                                  outerLabelText: '',
+                                  showLabel: false,
+                                  hintText: AppTexts.other,
+                                  contentPadding: EdgeInsets.symmetric(
+                                      horizontal: 12.w, vertical: 12.h),
+                                  onSaved: (value) {
+                                    statesController.localVolunteerModel
+                                        ?.otherVolunteerType = value;
+                                    statesController.update();
+                                  },
+                                  validator: (value) {
+                                    if (statesController.localVolunteerModel
+                                            ?.isOtherSelected ==
+                                        true) {
+                                      return simpleValidator(value, null);
+                                    } else {
+                                      return null;
+                                    }
+                                  },
+                                  onChanged: (value) {
+                                    statesController.localVolunteerModel
+                                        ?.otherVolunteerType = value;
+                                    statesController.update();
+                                  },
+                                  filled: false),
+                            ],
+                          ),
                         WidgetSpacer(
                           height: 16.h,
                         ),

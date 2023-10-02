@@ -11,6 +11,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
+import 'package:select_elect/screens/organization/following_organizations_listing.dart';
 import 'package:select_elect/screens/organization/organizations_listing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -53,8 +54,8 @@ class OrganizationsScreen extends StatelessWidget {
                   child: TabBarView(
                     // controller: partyController.tabController,
                     children: [
+                      const FollowingOrganizationsListing(),
                       const OrganizationsListing(),
-                      Container(),
                       DiscoverMore(
                         type: PageTypeEnums.Organization.name,
                         hideAppBar: true,

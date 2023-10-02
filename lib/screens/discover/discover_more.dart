@@ -37,6 +37,7 @@ class DiscoverMore extends StatelessWidget {
                 actions: [
                     GestureDetector(
                       onTap: () {
+                        discoverSearchController.getSearchQueriesFromHive();
                         Get.find<DiscoverSearchController>()
                             .isGeneralSearch
                             .value = false;
@@ -44,7 +45,7 @@ class DiscoverMore extends StatelessWidget {
                             .searchController
                             .clear();
                         Get.find<DiscoverSearchController>().update();
-                        Get.toNamed(routeSearch);
+                        Get.toNamed(routeSearch, arguments: false);
                       },
                       child: Padding(
                         padding: EdgeInsets.only(right: 16.w),

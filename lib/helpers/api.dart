@@ -130,6 +130,11 @@ class ApiHelper {
   String updatePositionOnIssue = "position-issue/";
   String reorderIssues = "sort-position-issues";
 
+  ///volunteer apis
+  ///
+  String becomeVolunteer = "volunteers";
+  String updateVolunteerStatus = "approve-volunteer";
+
   ///function to get request URI
   ///
   Map<String, Uri> getApiUrls() {
@@ -233,6 +238,10 @@ class ApiHelper {
       deleteIssue: Uri.parse("$testingUrl/$deleteIssue"),
       reorderIssues: Uri.parse("$testingUrl/$reorderIssues"),
       updatePositionOnIssue: Uri.parse("$testingUrl/$updatePositionOnIssue"),
+
+      ///volunteer URIs
+      becomeVolunteer: Uri.parse("$testingUrl/$becomeVolunteer"),
+      updateVolunteerStatus: Uri.parse("$testingUrl/$updateVolunteerStatus"),
     };
   }
 
@@ -282,7 +291,12 @@ class ApiHelper {
   /// get custom states listing params
   ///
   getCustomStatesListingParams(
-      {int? page, int? perPage, String? action, String? type, int? id}) {
+      {int? page,
+      int? perPage,
+      String? action,
+      String? type,
+      int? id,
+      String? actionType}) {
     Map<String, String> params = followersListingDefaultParams;
     if (page != null) {
       params.update("page", (value) => page.toString());
@@ -295,6 +309,9 @@ class ApiHelper {
     }
     if (type != null) {
       params.update("type", (value) => type);
+    }
+    if (actionType != null) {
+      params.addAll({"action_type": actionType});
     }
     params.addAll({"id": "$id"});
     return params;

@@ -45,53 +45,59 @@ class CommonDiscoverCard extends StatelessWidget {
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Row(
-                  children: [
-                    ClipOval(
-                      child: CommonCacheNetworkLetter(
-                        imgUrl: imageUrl.contains("http")
-                            ? imageUrl
-                            : imagesBaseUrl + imageUrl,
-                        height: 40.w,
-                        width: 40.w,
-                        errorImg: errorImage,
-                        boxFit: BoxFit.cover,
-                        borderRadius: kBorderRadius8,
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ClipOval(
+                        child: CommonCacheNetworkLetter(
+                          imgUrl: imageUrl.contains("http")
+                              ? imageUrl
+                              : imagesBaseUrl + imageUrl,
+                          height: 40.w,
+                          width: 40.w,
+                          errorImg: errorImage,
+                          boxFit: BoxFit.cover,
+                          borderRadius: kBorderRadius8,
+                        ),
                       ),
-                    ),
-                    WidgetSpacer(
-                      width: 16.w,
-                    ),
-                    SizedBox(
-                      width: 175.w,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (isPolitician)
+                      WidgetSpacer(
+                        width: 16.w,
+                      ),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (isPolitician &&
+                                partyName != "" &&
+                                partyName != null)
+                              Text(
+                                partyName ?? "",
+                                style: AppTextStyle.captionBold
+                                    .copyWith(color: AppColors.primary),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             Text(
-                              partyName ?? "",
-                              style: AppTextStyle.captionBold
-                                  .copyWith(color: AppColors.primary),
+                              name,
+                              style: AppTextStyle.bodyNormalBold
+                                  .copyWith(color: AppColors.generalPrimary),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
-                          Text(
-                            name,
-                            style: AppTextStyle.bodyNormalBold
-                                .copyWith(color: AppColors.generalPrimary),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          Text(
-                            "$followers followers",
-                            style: AppTextStyle.bodySmallRegular
-                                .copyWith(color: AppColors.generalSecondary),
-                          ),
-                        ],
+                            Text(
+                              "$followers followers",
+                              style: AppTextStyle.bodySmallRegular
+                                  .copyWith(color: AppColors.generalSecondary),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 if (followOnTap != null)
                   MainButton(

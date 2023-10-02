@@ -225,7 +225,7 @@ class SearchCandidate extends StatelessWidget {
                               discoverSearchController
                                   .addListenerToSuggestedPoliticiansScrollController();
                               discoverSearchController
-                                  .goToPoliticiansDetailsScreen(
+                                  .goToPartyOrOrganizationDetailsScreen(
                                       discoverSearchController
                                           .discoverSearchModel!
                                           .suggestedParties![index]

@@ -14,6 +14,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_user_card.dart';
+import 'package:select_elect/screens/components/divider/common_divider_light_color.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -66,7 +67,7 @@ class DiscoverScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            AppTexts.candidateYouMightFollow,
+                            AppTexts.candidates,
                             style: AppTextStyle.headingH6,
                           ),
                           Material(
@@ -78,9 +79,9 @@ class DiscoverScreen extends StatelessWidget {
                                     true) {
                                   discoverSearchController
                                       .getSuggestedSeeAllListing(
-                                          updatePage: false,
-                                          pageType:
-                                              PageTypeEnums.Politician.name);
+                                    updatePage: false,
+                                    pageType: PageTypeEnums.Politician.name,
+                                  );
                                 }
                                 Get.toNamed(routeDiscoverMore, arguments: {
                                   "pageType": PageTypeEnums.Politician.name,
@@ -196,7 +197,7 @@ class DiscoverScreen extends StatelessWidget {
                       ),
                     ),
                     WidgetSpacer(
-                      height: 28.h,
+                      height: 8.h,
                     ),
                   ],
                 ),
@@ -205,13 +206,17 @@ class DiscoverScreen extends StatelessWidget {
                   false)
                 Column(
                   children: [
+                    CommonDividerLightColor(
+                      padding: 16.w,
+                      height: 20.h,
+                    ),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            AppTexts.peopleYouMightFollow,
+                            AppTexts.people,
                             style: AppTextStyle.headingH6,
                           ),
                           Material(
@@ -307,7 +312,7 @@ class DiscoverScreen extends StatelessWidget {
                       ),
                     ),
                     WidgetSpacer(
-                      height: 28.h,
+                      height: 8.h,
                     ),
                   ],
                 ),
@@ -316,13 +321,17 @@ class DiscoverScreen extends StatelessWidget {
                   false)
                 Column(
                   children: [
+                    CommonDividerLightColor(
+                      padding: 16.w,
+                      height: 20.h,
+                    ),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            AppTexts.party,
+                            AppTexts.parties,
                             style: AppTextStyle.headingH6,
                           ),
                           Material(
@@ -341,7 +350,9 @@ class DiscoverScreen extends StatelessWidget {
                                 }
 
                                 Get.toNamed(routeDiscoverMore, arguments: {
-                                  "see": PageTypeEnums.Political_Party.name
+                                  "pageType": PageTypeEnums.Political_Party.name
+                                      .replaceAll("_", " "),
+                                  "hideAppBar": false,
                                 });
                               },
                               child: Text(
@@ -449,7 +460,7 @@ class DiscoverScreen extends StatelessWidget {
                       ),
                     ),
                     WidgetSpacer(
-                      height: 28.h,
+                      height: 8.h,
                     ),
                   ],
                 ),
@@ -458,6 +469,10 @@ class DiscoverScreen extends StatelessWidget {
                   false)
                 Column(
                   children: [
+                    CommonDividerLightColor(
+                      padding: 16.w,
+                      height: 20.h,
+                    ),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Row(
@@ -482,7 +497,8 @@ class DiscoverScreen extends StatelessWidget {
                                               PageTypeEnums.Organization.name);
                                 }
                                 Get.toNamed(routeDiscoverMore, arguments: {
-                                  "see": PageTypeEnums.Organization.name
+                                  "pageType": PageTypeEnums.Organization.name,
+                                  "hideAppBar": false,
                                 });
                               },
                               child: Text(
@@ -602,7 +618,7 @@ class DiscoverScreen extends StatelessWidget {
                       ),
                     ),
                     WidgetSpacer(
-                      height: 28.h,
+                      height: 8.h,
                     ),
                   ],
                 ),
@@ -611,6 +627,10 @@ class DiscoverScreen extends StatelessWidget {
                   false)
                 Column(
                   children: [
+                    CommonDividerLightColor(
+                      padding: 16.w,
+                      height: 20.h,
+                    ),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Row(
@@ -633,7 +653,8 @@ class DiscoverScreen extends StatelessWidget {
                                           pageType: PageTypeEnums.Vendor.name);
                                 }
                                 Get.toNamed(routeDiscoverMore, arguments: {
-                                  "see": PageTypeEnums.Vendor.name
+                                  "pageType": PageTypeEnums.Vendor.name,
+                                  "hideAppBar": false,
                                 });
                               },
                               child: Text(

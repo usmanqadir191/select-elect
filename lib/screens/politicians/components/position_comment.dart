@@ -8,45 +8,57 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PositionComment extends StatelessWidget {
   final String comment;
+  final bool? isGeneral;
   final Function() editOnTap, removeOnTap;
 
   const PositionComment(
       {super.key,
       required this.comment,
       required this.editOnTap,
-      required this.removeOnTap});
+      required this.removeOnTap,
+      this.isGeneral = true});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          comment,
-          style: AppTextStyle.bodyNormalRegular,
-          maxLines: 4,
-        ),
-        WidgetSpacer(height: 16.h),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            // TextButtonWidget(
-            //   onTap: removeOnTap,
-            //   label: AppTexts.remove,
-            //   color: AppColors.statesError500,
-            // ),
-            // WidgetSpacer(
-            //   width: 16.w,
-            // ),
-            TextButtonWidget(
-              onTap: editOnTap,
-              label: AppTexts.edit,
-              color: AppColors.primary,
-            )
-          ],
-        ),
-        WidgetSpacer(height: 16.h),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            comment,
+            style: AppTextStyle.bodyNormalRegular,
+            maxLines: 4,
+            textAlign: TextAlign.start,
+          ),
+          WidgetSpacer(height: 16.h),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              if (!isGeneral!)
+                Row(
+                  children: [
+                    TextButtonWidget(
+                      onTap: removeOnTap,
+                      label: AppTexts.remove,
+                      color: AppColors.statesError500,
+                    ),
+                    WidgetSpacer(
+                      width: 16.w,
+                    ),
+                  ],
+                ),
+              TextButtonWidget(
+                onTap: editOnTap,
+                label: AppTexts.edit,
+                color: AppColors.primary,
+              )
+            ],
+          ),
+          WidgetSpacer(height: 16.h),
+        ],
+      ),
     );
   }
 }

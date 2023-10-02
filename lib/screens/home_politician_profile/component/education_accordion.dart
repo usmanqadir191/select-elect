@@ -3,7 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 
 class EducationAccordion extends StatelessWidget {
-  const EducationAccordion({super.key});
+  final String? text;
+
+  const EducationAccordion({super.key, this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +13,7 @@ class EducationAccordion extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "College of Law - Syracuse University",
+          text ?? "",
           style: AppTextStyle.bodyNormalRegular.copyWith(
             fontSize: 16.sp,
           ),

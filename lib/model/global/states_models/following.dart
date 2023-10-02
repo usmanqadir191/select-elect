@@ -58,7 +58,6 @@ class Following {
     map['updated_at'] = updatedAt;
     map['deleted_at'] = deletedAt;
     map['followerable'] = followableUser?.toJson() ?? followablePage?.toJson();
-
     return map;
   }
 }

@@ -20,6 +20,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
+import 'package:select_elect/model/global/states_models/following.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
 import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
@@ -72,6 +73,8 @@ class PoliticianController extends GetxController
   TextEditingController dobController = TextEditingController();
   GlobalPaginationModel myPoliticiansListingPagination =
       GlobalPaginationModel();
+  GlobalPaginationModel followingPoliticiansPagination =
+      GlobalPaginationModel();
   RxBool isProfileUnderReview = true.obs;
   TextEditingController positionController = TextEditingController();
 
@@ -80,11 +83,13 @@ class PoliticianController extends GetxController
   ///listing scroll controllers
   ///
   ScrollController myPoliticiansScrollController = ScrollController();
+  ScrollController followingPoliticiansScrollController = ScrollController();
 
   ///global models or variables list => that we use to hold server/APIs output
   ///no object or variable yet
   ///
   List<GlobalPoliticianModel>? globalPoliticians;
+  List<Following>? followingPoliticians;
   GlobalPoliticianModel? politicianDetail;
   GlobalPoliticianModel? myProfileDetails;
   Rx<PoliticalExperienceModel> currentPositionStatus =
@@ -97,6 +102,8 @@ class PoliticianController extends GetxController
     tabController = TabController(length: 3, vsync: this);
     if (isPrivateView.isTrue) {
       getPoliticiansListingRequest();
+      getFollowingPoliticiansListing(
+          Get.find<UserController>().userModel.value.id!);
       addListenerToPoliticiansScrolling();
     }
     super.onInit();
@@ -122,6 +129,23 @@ class PoliticianController extends GetxController
         if (myPoliticiansListingPagination.currentPage! <
             myPoliticiansListingPagination.lastPage!) {
           getPoliticiansListingRequest(updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///adding scrolling listener to my py politicians
+  ///listing scroll controller
+  ///
+  addListenerToFollowingPoliticiansScrolling() {
+    followingPoliticiansScrollController.addListener(() {
+      if (followingPoliticiansScrollController.position.maxScrollExtent ==
+          followingPoliticiansScrollController.position.pixels) {
+        if (followingPoliticiansPagination.currentPage! <
+            followingPoliticiansPagination.lastPage!) {
+          getFollowingPoliticiansListing(
+              Get.find<UserController>().userModel.value.id!,
+              updatePage: true);
         }
       }
     });
@@ -1495,6 +1519,7 @@ class PoliticianController extends GetxController
     Get.put(StatesController());
     Get.find<StatesController>().localVolunteerSetter(
         politicianDetail!.id!,
+        politicianDetail!.page!.id!,
         politicianDetail?.page?.partyAffiliationId != null &&
                 politicianDetail?.page?.partyAffiliationId != 0
             ? Get.find<AppConfigController>()
@@ -1503,6 +1528,7 @@ class PoliticianController extends GetxController
         politicianDetail!.page!.displayName!,
         politicianDetail!.page!.profileImage ?? "",
         getPoliticalExperienceFromList() ?? PoliticalExperienceModel());
+    Get.toNamed(routeBecomeVolunteer);
   }
 
   ///update politician personal info like middle name,
@@ -1720,5 +1746,54 @@ class PoliticianController extends GetxController
       Util.dismiss();
       log("Exception in delete page request => ${e.toString()}");
     }
+  }
+
+  ///get following politicians listing
+  ///
+  getFollowingPoliticiansListing(int id,
+      {String? type, bool? updatePage = false}) async {
+    int currentPage = 1;
+    if (updatePage!) {
+      currentPage = followingPoliticiansPagination.currentPage! + 1;
+    }
+    try {
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .getStatesListingRepoFunction(ApiHelper()
+              .getCustomStatesListingParams(
+                  action: StatesEnums.Followings.name,
+                  type: PageTypeEnums.User.name,
+                  actionType: PageTypeEnums.Politician.name,
+                  id: id,
+                  page: currentPage,
+                  perPage: 15));
+      update();
+      if (generalResponseModel?.status?.success == true) {
+        print("generalResponseModel?.data");
+        print(generalResponseModel?.data);
+        if (updatePage) {
+          followingPoliticians ??= [];
+          followingPoliticians?.addAll(
+              List<Following>.from(generalResponseModel?.data)
+                  .map((e) => Following.fromJson(e))
+                  .toList());
+        } else {
+          followingPoliticians = List<Following>.from(
+                  generalResponseModel?.data.map((e) => Following.fromJson(e)))
+              .toList();
+        }
+        print("length: ${followingPoliticians?.length ?? 0}");
+        followingPoliticiansPagination =
+            generalResponseModel?.globalPaginationModel ??
+                GlobalPaginationModel();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get following politicians => ${e.toString()}");
+    }
+    followingPoliticians ??= [];
   }
 }

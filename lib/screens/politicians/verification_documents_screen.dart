@@ -45,10 +45,16 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Text(
-                      AppTexts.verifyDocuments,
-                      style: AppTextStyle.headingsH5
-                          .copyWith(fontSize: 24.sp, height: 1.6),
+                    Expanded(
+                      child: Text(
+                        showAppBar == false
+                            ? AppTexts.verifyDocuments
+                            : AppTexts.verifyDocumentsChooseOne,
+                        style: AppTextStyle.headingsH5
+                            .copyWith(fontSize: 24.sp, height: 1.6),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ],
                 ),

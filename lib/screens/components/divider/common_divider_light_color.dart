@@ -5,15 +5,20 @@ import 'package:select_elect/helpers/app_colors.dart';
 class CommonDividerLightColor extends StatelessWidget {
   final Color? color;
   final double? height;
+  final double? padding;
 
-  const CommonDividerLightColor({super.key, this.color, this.height});
+  const CommonDividerLightColor(
+      {super.key, this.color, this.height, this.padding = 0.0});
 
   @override
   Widget build(BuildContext context) {
-    return Divider(
-      color: color ?? AppColors.generalDisabled,
-      height: height ?? 16.h,
-      thickness: 1,
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: padding!),
+      child: Divider(
+        color: color ?? AppColors.generalDisabled,
+        height: height ?? 16.h,
+        thickness: 1,
+      ),
     );
   }
 }

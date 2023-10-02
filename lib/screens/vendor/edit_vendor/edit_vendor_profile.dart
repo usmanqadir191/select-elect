@@ -124,7 +124,7 @@ class EditVendorProfile extends StatelessWidget {
                 height: 16.h,
               ),
               Text(
-                "${AppTexts.editProfileOf} ${vendorController.vendorOrBusinessDetail?.name}",
+                "${AppTexts.editDetailsOf} ${vendorController.vendorOrBusinessDetail?.name}",
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(

@@ -128,7 +128,7 @@ class EditPoliticianProfile extends StatelessWidget {
               ),
               const CommonDividerLightColor(),
               Text(
-                "${AppTexts.editProfileOf} ${politicianController.politicianDetail?.firstName} ${politicianController.politicianDetail?.lastName}",
+                "${AppTexts.editDetailsOf} ${politicianController.politicianDetail?.firstName} ${politicianController.politicianDetail?.lastName}",
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(
@@ -153,10 +153,12 @@ class EditPoliticianProfile extends StatelessWidget {
                 heading: AppTexts.positionOnIssues,
                 items: AppTexts.yourStanceOnDifferentPoliticalIssue,
                 onTap: () {
-                  Get.find<CommonApiController>()
-                      .positionOnIssueLocal
-                      ?.value
-                      .pageId = politicianController.currentPageId.value;
+                  Get.find<CommonApiController>().updateIssuesFunction(
+                      politicianController
+                              .politicianDetail?.page?.positionOnIssues ??
+                          [],
+                      PageTypeEnums.Politician,
+                      politicianController.politicianDetail!.page!.id!);
                   Get.toNamed(routePoliticianPositionIssues);
                 },
               ),

@@ -13,6 +13,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
@@ -72,12 +73,18 @@ class PoliticianProfile extends StatelessWidget {
                     : null,
                 onSelected: (value) async {
                   if (value == 0) {
+                    Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                        politicianController.politicianDetail!.id!,
+                        PageTypeEnums.Politician);
                     await shareIndent(
-                        "${politicianController.politicianDetail?.page?.displayName}",
-                        "text");
+                        politicianController
+                            .politicianDetail!.page!.displayName!,
+                        "${profileUrl?.toString()}");
                   } else if (value == 1) {
-                    FlutterClipboard.copy(
-                            "${politicianController.politicianDetail?.page?.displayName}")
+                    Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                        politicianController.politicianDetail!.id!,
+                        PageTypeEnums.Politician);
+                    FlutterClipboard.copy("${profileUrl?.toString()}")
                         .then((value) {
                       Util.showToast("Copied");
                     });
@@ -182,17 +189,26 @@ class PoliticianProfile extends StatelessWidget {
                                     ?.toLowerCase()
                                     .contains("politician"),
                                 partyName: (politicianController
-                                            .politicianDetail!
-                                            .politicalExperiences
-                                            ?.isNotEmpty ??
-                                        false)
-                                    ? (Get.find<AppConfigController>()
-                                        .getPartyNameFromId(politicianController
                                                 .politicianDetail!
                                                 .politicalExperiences
-                                                ?.first
-                                                .partyAffiliationId ??
-                                            0))
+                                                ?.isNotEmpty ??
+                                            false) &&
+                                        (politicianController
+                                                    .currentPositionStatus
+                                                    .value
+                                                    .partyAffiliationId !=
+                                                null &&
+                                            politicianController
+                                                    .currentPositionStatus
+                                                    .value
+                                                    .partyAffiliationId
+                                                    .toString() !=
+                                                "0")
+                                    ? (Get.find<AppConfigController>()
+                                        .getPartyNameFromId(politicianController
+                                            .currentPositionStatus
+                                            .value
+                                            .partyAffiliationId!))
                                     : null,
                                 politicianName:
                                     "${politicianController.politicianDetail?.firstName} ${politicianController.politicianDetail?.lastName}",
@@ -243,6 +259,8 @@ class PoliticianProfile extends StatelessWidget {
                                         true
                                     ? 1
                                     : 0,
+                                isVolunteered: politicianController
+                                    .politicianDetail?.page?.isVolunteered,
                                 isEndorsed: politicianController
                                     .politicianDetail?.page?.isEndorsed,
                                 isLiked: politicianController
@@ -273,7 +291,6 @@ class PoliticianProfile extends StatelessWidget {
                                     politicianController.endorsedOnTap,
                                 becomeVolunteerOnTap: () {
                                   politicianController.goToVolunteerRoute();
-                                  Get.toNamed(routeBecomeVolunteer);
                                 },
                                 editProfileOnTap: () {
                                   Get.toNamed(routeEditPoliticianProfile);

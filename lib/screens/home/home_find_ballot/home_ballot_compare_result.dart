@@ -103,7 +103,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                         ?.displayName ??
                                     "",
                                 style: AppTextStyle.bodySmallBold
-                                    .copyWith(fontSize: 14.sp),
+                                    .copyWith(fontSize: 15.sp),
                               ),
                               if (homeController.compareResult.isNotEmpty &&
                                   homeController.compareResult.first
@@ -122,7 +122,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                               ?.position
                                               ?.name ??
                                           "",
-                                      style: AppTextStyle.bodyNormalMedium
+                                      style: AppTextStyle.bodyNormalRegular
                                           .copyWith(fontSize: 14.sp),
                                       textAlign: TextAlign.center,
                                     )
@@ -180,7 +180,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                         .compareResult.last.page?.displayName ??
                                     "",
                                 style: AppTextStyle.bodySmallBold
-                                    .copyWith(fontSize: 14.sp),
+                                    .copyWith(fontSize: 15.sp),
                               ),
                               if (homeController.compareResult.length > 1 &&
                                   homeController.compareResult.last
@@ -199,7 +199,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                               ?.position
                                               ?.name ??
                                           "",
-                                      style: AppTextStyle.bodyNormalMedium
+                                      style: AppTextStyle.bodyNormalRegular
                                           .copyWith(fontSize: 14.sp),
                                       textAlign: TextAlign.center,
                                     )

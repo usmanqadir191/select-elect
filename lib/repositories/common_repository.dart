@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
@@ -6,6 +7,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
+import 'package:select_elect/model/local/volunteer_model.dart';
 
 class CommonRepository extends ApiHelper {
   ///Documents common api functions
@@ -221,7 +223,7 @@ class CommonRepository extends ApiHelper {
           super.getAuthHeader(), <String, dynamic>{
         "page_id": positionOnIssueLocal.pageId,
         "title": positionOnIssueLocal.title,
-        "description": positionOnIssueLocal.description,
+        "description": positionOnIssueLocal.description?.description,
         "order_id": positionOnIssueLocal.orderId,
         "is_general": positionOnIssueLocal.isGeneral
       });
@@ -237,14 +239,16 @@ class CommonRepository extends ApiHelper {
   Future<GeneralResponseModel?>? updatePositionOnIssueRepo(
       PositionOnIssueLocal positionOnIssueLocal) async {
     try {
-      dynamic resultData = await super.post(
+      dynamic resultData = await super.put(
           "updatePositionOnIssue",
-          super.getApiUrls()[createIssue]!,
-          super.getAuthHeader(), <String, dynamic>{
-        "id": positionOnIssueLocal.pageId,
-        "page_id": positionOnIssueLocal.title,
-        "description": positionOnIssueLocal.description
-      });
+          Uri.parse(
+              "${super.getApiUrls()[updatePositionOnIssue]!}${positionOnIssueLocal.id}"),
+          super.getAuthHeader(),
+          <String, dynamic>{
+            "id": positionOnIssueLocal.id,
+            "page_id": positionOnIssueLocal.pageId,
+            "description": positionOnIssueLocal.description?.description
+          });
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -265,6 +269,51 @@ class CommonRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete position exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///reorder position on issue
+  ///
+  reOrderPositionOnIssuesRepo(List<Map> issuesOrders) async {
+    try {
+      dynamic resultData = await super.post(
+          "deletePositionOnIssue",
+          super.getApiUrls()[deleteIssue]!,
+          <String, String>{"orders": jsonEncode(issuesOrders)},
+          super.getAuthHeader());
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("reorder position on issues => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///reorder position on issue
+  ///
+  becomeVolunteerRepo(LocalVolunteerModel volunteerLocal) async {
+    LocalVolunteerModel localVolunteer = volunteerLocal;
+    if (volunteerLocal.otherVolunteerType != null &&
+        (volunteerLocal.otherVolunteerType?.isNotEmpty ?? false)) {
+      localVolunteer.volunteerType?.removeWhere((element) => element == "-1");
+      localVolunteer.volunteerType?.add(volunteerLocal.otherVolunteerType!);
+    }
+    try {
+      dynamic resultData = await super.post(
+        "becomeVolunteer",
+        super.getApiUrls()[becomeVolunteer]!,
+        super.getAuthHeader(),
+        <String, dynamic>{
+          "page_id": volunteerLocal.volunteerAbleModel?.pageId,
+          "volunteer_work_types": localVolunteer.volunteerType,
+          "message": localVolunteer.message
+        },
+      );
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("become volunteer repo exception => ${e.toString()}");
       return null;
     }
   }

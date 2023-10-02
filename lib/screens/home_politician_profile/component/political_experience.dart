@@ -32,7 +32,15 @@ class PoliticalExperienceAccordion extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(kBorderRadius8),
-          border: Border.all(color: AppColors.generalTertiary)),
+          border: Border.all(color: AppColors.generalTertiary),
+          boxShadow: const [
+            BoxShadow(
+                offset: Offset(0, 0.5),
+                blurRadius: 5,
+                spreadRadius: 0.1,
+                color: AppColors.generalDisabled,
+                blurStyle: BlurStyle.outer)
+          ]),
       child: Column(
         children: [
           Row(

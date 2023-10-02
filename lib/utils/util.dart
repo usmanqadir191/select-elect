@@ -16,7 +16,9 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/IssueDescription.dart';
 import 'package:select_elect/model/local/admin_model.dart';
+import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/buttons/text_button.dart';
@@ -1258,7 +1260,7 @@ class Util {
     );
   }
 
-  static void addNewPositionOnIssue() {
+  static void addNewPositionOnIssue({bool? isUpdate = false}) {
     Get.dialog(
       AlertDialog(
         alignment: Alignment.center,
@@ -1281,7 +1283,11 @@ class Util {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      AppTexts.addIssue,
+                      isUpdate!
+                          ? (commonApiController
+                                  .positionOnIssueLocal?.value.title ??
+                              "")
+                          : AppTexts.addIssue,
                       style: AppTextStyle.headingsH5,
                     ),
                     WidgetSpacer(
@@ -1290,6 +1296,8 @@ class Util {
                     CommonTextFieldNewWithLabel(
                         outerLabelText: '',
                         showLabel: false,
+                        initialText: commonApiController
+                            .positionOnIssueLocal?.value.title,
                         hintText: AppTexts.issueTitleHint,
                         contentPadding: EdgeInsets.symmetric(
                             horizontal: 12.w, vertical: 12.h),
@@ -1313,22 +1321,28 @@ class Util {
                     CommonTextFieldNewWithLabel(
                         outerLabelText: '',
                         showLabel: false,
+                        initialText: commonApiController.positionOnIssueLocal
+                            ?.value.description?.description,
                         hintText: AppTexts.writeYourPositionOnThisIssue,
                         maxLines: 5,
                         minLines: 5,
                         contentPadding: EdgeInsets.symmetric(
                             horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
-                          commonApiController
-                              .positionOnIssueLocal?.value.description = value;
+                          commonApiController.positionOnIssueLocal?.value
+                              .description ??= IssueDescription();
+                          commonApiController.positionOnIssueLocal?.value
+                              .description?.description = value;
                           commonApiController.update();
                         },
                         validator: (value) {
                           return simpleValidator(value, null);
                         },
                         onChanged: (value) {
-                          commonApiController
-                              .positionOnIssueLocal?.value.description = value;
+                          commonApiController.positionOnIssueLocal?.value
+                              .description ??= IssueDescription();
+                          commonApiController.positionOnIssueLocal?.value
+                              .description?.description = value;
                           commonApiController.update();
                         },
                         filled: false),
@@ -1360,23 +1374,28 @@ class Util {
                     width: 8.w,
                   ),
                   TextButtonWidget(
-                    label: AppTexts.add,
+                    label: AppTexts.save,
                     onTap: () {
                       if (commonApiController.issueFormKey.currentState!
                           .validate()) {
-                        commonApiController.issueFormKey.currentState!.save();
-                        commonApiController
-                            .positionOnIssueLocal?.value.orderId = 1;
-                        commonApiController
-                            .positionOnIssueLocal?.value.isGeneral = 0;
-                        commonApiController.createCustomIssueRequest(
-                            commonApiController.positionOnIssueLocal!.value);
-                        Get.find<PoliticianController>().issueAdd.value = true;
-                        Get.find<PoliticianController>().update();
-                        log(Get.find<PoliticianController>()
-                            .issueAdd
-                            .toString());
-                        Get.back();
+                        if (!isUpdate!) {
+                          commonApiController.issueFormKey.currentState!.save();
+                          commonApiController
+                                  .positionOnIssueLocal?.value.orderId =
+                              commonApiController.positionOnIssues.length + 1;
+                          commonApiController
+                              .positionOnIssueLocal?.value.isGeneral = 0;
+                          commonApiController.positionOnIssueLocal?.value
+                              .pageId = commonApiController.pageId;
+                          log("description => ${commonApiController.positionOnIssueLocal?.value.description?.description}");
+                          commonApiController.createCustomIssueRequest(
+                              commonApiController.positionOnIssueLocal!.value);
+                        } else {
+                          commonApiController.issueFormKey.currentState!.save();
+                          commonApiController.updateCustomIssueRequest(
+                              commonApiController.positionOnIssueLocal!.value,
+                              isCustom: true);
+                        }
                       }
                     },
                     textStyle: AppTextStyle.bodySmallBold
@@ -1394,7 +1413,8 @@ class Util {
     );
   }
 
-  static void addGeneralPositionComment(String title) {
+  static void addGeneralPositionComment(
+      String title, PositionOnIssueLocal positionOnIssueLocal) {
     Get.dialog(
       AlertDialog(
           alignment: Alignment.center,
@@ -1404,66 +1424,68 @@ class Util {
             ),
           ),
           content: StatefulBuilder(builder: (context, StateSetter setState) {
-            return Container(
-              width: 335.w,
-// height: 40.h,
-              color: AppColors.white,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    title,
-                    style: AppTextStyle.headingsH5,
-                  ),
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
-                  CommonTextFieldNewWithLabel(
-                      outerLabelText: '',
-                      showLabel: false,
-                      hintText: AppTexts.writeYourPositionOnThisIssue,
-                      maxLines: 5,
-                      minLines: 5,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.w, vertical: 12.h),
-                      onSaved: (value) {
-                        ///TODO of email on saved
-                      },
-                      validator: (value) {
-                        return simpleValidator(value, null);
-                      },
-                      filled: false),
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      TextButtonWidget(
-                        label: AppTexts.cancel,
-                        onTap: () {
-                          Get.back();
+            return GetBuilder<CommonApiController>(
+                builder: (commonApiController) {
+              return Container(
+                width: 335.w,
+                color: AppColors.white,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      title,
+                      style: AppTextStyle.headingsH5,
+                    ),
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    CommonTextFieldNewWithLabel(
+                        outerLabelText: '',
+                        showLabel: false,
+                        hintText: AppTexts.writeYourPositionOnThisIssue,
+                        maxLines: 5,
+                        minLines: 5,
+                        contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12.w, vertical: 12.h),
+                        onSaved: (value) {
+                          ///TODO of email on saved
                         },
-                        textStyle: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.primary),
-                      ),
-                      WidgetSpacer(
-                        width: 8.w,
-                      ),
-                      TextButtonWidget(
-                        label: AppTexts.add,
-                        onTap: () {
-                          Get.back();
+                        validator: (value) {
+                          return simpleValidator(value, null);
                         },
-                        textStyle: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.primary),
-                      ),
-                    ],
-                  )
-                ],
-              ),
-            );
+                        filled: false),
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        TextButtonWidget(
+                          label: AppTexts.cancel,
+                          onTap: () {
+                            Get.back();
+                          },
+                          textStyle: AppTextStyle.bodySmallBold
+                              .copyWith(color: AppColors.primary),
+                        ),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        TextButtonWidget(
+                          label: AppTexts.add,
+                          onTap: () {
+                            Get.back();
+                          },
+                          textStyle: AppTextStyle.bodySmallBold
+                              .copyWith(color: AppColors.primary),
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+              );
+            });
           })),
       barrierColor: AppColors.generalPrimary.withOpacity(0.6),
       barrierDismissible: true,

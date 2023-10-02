@@ -90,6 +90,18 @@ class StatesController extends GetxController {
     update();
   }
 
+  ///updateSelectedVolunteerTypes
+  ///
+  updateSelectedVolunteerTypes(String type) {
+    localVolunteerModel?.volunteerType ??= [];
+    if (localVolunteerModel?.volunteerType?.contains(type) ?? false) {
+      localVolunteerModel?.volunteerType?.remove(type);
+    } else {
+      localVolunteerModel?.volunteerType?.add(type);
+    }
+    update();
+  }
+
   ///update states total count for page
   ///
   updatePageStatesTotalCount(page.Page page) {
@@ -117,10 +129,11 @@ class StatesController extends GetxController {
 
   ///data assignment of user whom we are volunteering
   ///
-  localVolunteerSetter(int id, String partyName, String displayName,
+  localVolunteerSetter(int id, int pageId, String partyName, String displayName,
       String profileImage, PoliticalExperienceModel politicalExperienceModel) {
     localVolunteerModel?.volunteerAbleModel = VolunteerAbleModel();
     localVolunteerModel?.volunteerAbleModel?.id = id;
+    localVolunteerModel?.volunteerAbleModel?.pageId = pageId;
     localVolunteerModel?.volunteerAbleModel?.partyName = partyName;
     localVolunteerModel?.volunteerAbleModel?.displayName = displayName;
     localVolunteerModel?.volunteerAbleModel?.profileImage = profileImage;
@@ -491,6 +504,29 @@ class StatesController extends GetxController {
       Util.dismiss();
       Util.showErrorSnackBar(AppTexts.errorTryAGainLater);
       log("exception in follow => ${e.toString()}");
+    }
+  }
+
+  ///become a volunteer request
+  ///
+
+  becomeAVolunteerRequest(LocalVolunteerModel localVolunteerModel) async {
+    Util.showLoading(AppTexts.processing);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await Get.find<CommonApiController>()
+              .becomeVolunteerRequest(localVolunteerModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        update();
+      } else if (generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showErrorSnackBar(generalResponseModel!.status!.message!);
+      }
+    } catch (e) {
+      Util.dismiss();
+      Util.showErrorSnackBar(AppTexts.errorTryAGainLater);
+      log("exception in become a volunteer statistic request => ${e.toString()}");
     }
   }
 }

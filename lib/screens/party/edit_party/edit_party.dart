@@ -124,7 +124,7 @@ class EditPartyDetail extends StatelessWidget {
                 height: 16.h,
               ),
               Text(
-                "${AppTexts.editProfileOf} ${partyController.partyDetail?.page?.displayName}",
+                "${AppTexts.editDetailsOf} ${partyController.partyDetail?.page?.displayName}",
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(

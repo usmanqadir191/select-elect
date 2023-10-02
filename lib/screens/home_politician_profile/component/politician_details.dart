@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
 import 'package:select_elect/screens/components/common_info/common_info_tile.dart';
+import 'package:select_elect/screens/components/divider/common_divider_light_color.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/position_badges/elected.dart';
 import 'package:select_elect/screens/components/position_badges/running.dart';
@@ -53,7 +54,7 @@ class PoliticianDetails extends StatelessWidget {
                 homeController.updatePoliticianAboutSeeMore(false);
               },
             ),
-            WidgetSpacer(
+            CommonDividerLightColor(
               height: 16.h,
             ),
             Column(
@@ -123,220 +124,247 @@ class PoliticianDetails extends StatelessWidget {
                 )
               ],
             ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  AppTexts.positionOnIssues,
-                  style: AppTextStyle.headingH6
-                      .copyWith(fontSize: 20.sp, height: 1.6),
-                ),
-                Container(
-                  margin: EdgeInsets.symmetric(vertical: 12.h),
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: AppColors.generalTertiary)),
-                  child: ListView.builder(
+            if (politicianController
+                    .politicianDetail?.page?.positionOnIssues?.isNotEmpty ??
+                false)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  WidgetSpacer(
+                    height: 6.h,
+                  ),
+                  CommonDividerLightColor(
+                    height: 16.h,
+                  ),
+                  Text(
+                    AppTexts.positionOnIssues,
+                    style: AppTextStyle.headingH6
+                        .copyWith(fontSize: 20.sp, height: 1.6),
+                  ),
+                  Container(
+                    margin: EdgeInsets.symmetric(vertical: 12.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: AppColors.generalTertiary)),
+                    child: ListView.builder(
+                      itemCount: politicianController.politicianDetail?.page
+                              ?.positionOnIssues?.length ??
+                          0,
+                      shrinkWrap: true,
+                      physics: const ClampingScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        return CommonExpandable(
+                          isBgRequired: false,
+                          onExpand: () {
+                            politicianController.politicianDetail?.page
+                                    ?.positionOnIssues![index].isOpened =
+                                !(politicianController.politicianDetail!.page!
+                                    .positionOnIssues![index].isOpened!);
+                            homeController.update();
+                          },
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 0.w, vertical: 12.h),
+                          heading: politicianController.politicianDetail?.page
+                                  ?.positionOnIssues?[index].title ??
+                              "",
+                          svgImg: politicianController.politicianDetail?.page
+                                      ?.positionOnIssues![index].isOpened ==
+                                  true
+                              ? AppAssets.angleUp
+                              : AppAssets.angleDown,
+                          expandData: politicianController
+                                      .politicianDetail
+                                      ?.page
+                                      ?.positionOnIssues![index]
+                                      .isOpened ==
+                                  true
+                              ? Container(
+                                  margin: EdgeInsets.only(bottom: 16.h),
+                                  child: EducationAccordion(
+                                    text: politicianController
+                                        .politicianDetail
+                                        ?.page
+                                        ?.positionOnIssues![index]
+                                        .description
+                                        ?.description,
+                                  ))
+                              : const SizedBox(),
+                          showBorder: index ==
+                                  politicianController.politicianDetail!.page!
+                                          .positionOnIssues!.length -
+                                      1
+                              ? false
+                              : true,
+                        );
+                      },
+                    ),
+                  )
+                ],
+              ),
+            if (politicianController
+                    .politicianDetail?.politicalExperiences?.isNotEmpty ??
+                false)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  WidgetSpacer(
+                    height: 6.h,
+                  ),
+                  CommonDividerLightColor(
+                    height: 16.h,
+                  ),
+                  Text(
+                    AppTexts.politicalExperience,
+                    style: AppTextStyle.headingH6
+                        .copyWith(fontSize: 20.sp, height: 1.6),
+                  ),
+                  WidgetSpacer(
+                    height: 4.h,
+                  ),
+                  ListView.builder(
                     itemCount: politicianController
-                            .politicianDetail?.page?.positionOnIssues?.length ??
+                            .politicianDetail?.politicalExperiences?.length ??
                         0,
                     shrinkWrap: true,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
-                      return CommonExpandable(
-                        isBgRequired: false,
-                        onExpand: () {
-                          politicianController.politicianDetail?.page
-                                  ?.positionOnIssues![index].isOpened =
-                              !(politicianController.politicianDetail!.page!
-                                  .positionOnIssues![index].isOpened!);
-                          homeController.update();
-                        },
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 0.w, vertical: 12.h),
-                        heading: politicianController.politicianDetail?.page
-                                ?.positionOnIssues?[index].title ??
-                            "",
-                        svgImg: politicianController.politicianDetail?.page
-                                    ?.positionOnIssues![index].isOpened ==
-                                true
-                            ? AppAssets.angleDown
-                            : AppAssets.angleUp,
-                        expandData: politicianController.politicianDetail?.page
-                                    ?.positionOnIssues![index].isOpened ==
-                                true
-                            ? Container(
-                                margin: EdgeInsets.only(bottom: 16.h),
-                                child: const EducationAccordion())
-                            : const SizedBox(),
-                        showBorder: index ==
-                                politicianController.politicianDetail!.page!
-                                        .positionOnIssues!.length -
-                                    1
-                            ? false
-                            : true,
+                      return PoliticalExperienceAccordion(
+                        politicalExperienceModel: politicianController
+                            .politicianDetail?.politicalExperiences?[index],
+                        badge: (int.parse(politicianController
+                                        .politicianDetail!
+                                        .politicalExperiences![index]
+                                        .endYear!) >
+                                    DateTime.now().year &&
+                                (politicianController
+                                        .politicianDetail!
+                                        .politicalExperiences![index]
+                                        .wasElected ==
+                                    true))
+                            ? const PositionRunningBadge()
+                            : politicianController
+                                        .politicianDetail!
+                                        .politicalExperiences![index]
+                                        .wasElected ==
+                                    true
+                                ? const PositionElectedBadge()
+                                : null,
                       );
                     },
                   ),
-                )
-              ],
-            ),
-            if (politicianController
-                    .politicianDetail?.politicalExperiences?.isNotEmpty ??
-                false)
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 12.0.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      AppTexts.politicalExperience,
-                      style: AppTextStyle.headingH6
-                          .copyWith(fontSize: 20.sp, height: 1.6),
-                    ),
-                    WidgetSpacer(
-                      height: 4.h,
-                    ),
-                    ListView.builder(
-                      itemCount: politicianController
-                              .politicianDetail?.politicalExperiences?.length ??
-                          0,
-                      shrinkWrap: true,
-                      physics: const ClampingScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return PoliticalExperienceAccordion(
-                          politicalExperienceModel: politicianController
-                              .politicianDetail?.politicalExperiences?[index],
-                          badge: (int.parse(politicianController
-                                          .politicianDetail!
-                                          .politicalExperiences![index]
-                                          .endYear!) >
-                                      DateTime.now().year &&
-                                  (politicianController
-                                          .politicianDetail!
-                                          .politicalExperiences![index]
-                                          .wasElected ==
-                                      true))
-                              ? const PositionRunningBadge()
-                              : politicianController
-                                          .politicianDetail!
-                                          .politicalExperiences![index]
-                                          .wasElected ==
-                                      true
-                                  ? const PositionElectedBadge()
-                                  : null,
-                        );
-                      },
-                    ),
-                  ],
-                ),
+                ],
               ),
             if (politicianController
                     .politicianDetail?.professionalExperiences?.isNotEmpty ??
                 false)
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 12.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Text(
-                      AppTexts.professionalExperience,
-                      style: AppTextStyle.headingH6
-                          .copyWith(fontSize: 20.sp, height: 1.6),
-                    ),
-                    WidgetSpacer(
-                      height: 4.h,
-                    ),
-                    ListView.builder(
-                      itemCount: politicianController.politicianDetail
-                              ?.professionalExperiences?.length ??
-                          0,
-                      shrinkWrap: true,
-                      physics: const ClampingScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return ProfessionalExperienceAccordion(
-                          professionalExperience: politicianController
-                              .politicianDetail!
-                              .professionalExperiences![index],
-                        );
-                      },
-                    ),
-                  ],
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  WidgetSpacer(
+                    height: 6.h,
+                  ),
+                  CommonDividerLightColor(
+                    height: 16.h,
+                  ),
+                  Text(
+                    AppTexts.professionalExperience,
+                    style: AppTextStyle.headingH6
+                        .copyWith(fontSize: 20.sp, height: 1.6),
+                  ),
+                  WidgetSpacer(
+                    height: 4.h,
+                  ),
+                  ListView.builder(
+                    itemCount: politicianController.politicianDetail
+                            ?.professionalExperiences?.length ??
+                        0,
+                    shrinkWrap: true,
+                    physics: const ClampingScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return ProfessionalExperienceAccordion(
+                        professionalExperience: politicianController
+                            .politicianDetail!.professionalExperiences![index],
+                      );
+                    },
+                  ),
+                ],
               ),
             if (politicianController
                     .politicianDetail?.volunteerWorks?.isNotEmpty ??
                 false)
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 12.h),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      AppTexts.volunteerWork,
-                      style: AppTextStyle.headingH6
-                          .copyWith(fontSize: 20.sp, height: 1.6),
-                    ),
-                    WidgetSpacer(
-                      height: 4.h,
-                    ),
-                    ListView.builder(
-                      itemCount: politicianController
-                              .politicianDetail?.volunteerWorks?.length ??
-                          0,
-                      shrinkWrap: true,
-                      physics: const ClampingScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return VolunteerExperienceAccordion(
-                          volunteerWorkExpModel: politicianController
-                              .politicianDetail?.volunteerWorks?[index],
-                        );
-                      },
-                    ),
-                  ],
-                ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  WidgetSpacer(
+                    height: 6.h,
+                  ),
+                  CommonDividerLightColor(
+                    height: 16.h,
+                  ),
+                  Text(
+                    AppTexts.volunteerWork,
+                    style: AppTextStyle.headingH6
+                        .copyWith(fontSize: 20.sp, height: 1.6),
+                  ),
+                  WidgetSpacer(
+                    height: 4.h,
+                  ),
+                  ListView.builder(
+                    itemCount: politicianController
+                            .politicianDetail?.volunteerWorks?.length ??
+                        0,
+                    shrinkWrap: true,
+                    physics: const ClampingScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return VolunteerExperienceAccordion(
+                        volunteerWorkExpModel: politicianController
+                            .politicianDetail?.volunteerWorks?[index],
+                      );
+                    },
+                  ),
+                ],
               ),
             if (politicianController.politicianDetail?.educations?.isNotEmpty ??
                 false)
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 12.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      AppTexts.education,
-                      style: AppTextStyle.headingH6
-                          .copyWith(fontSize: 20.sp, height: 1.6),
-                    ),
-                    WidgetSpacer(
-                      height: 4.h,
-                    ),
-                    ListView.builder(
-                      itemCount: politicianController
-                              .politicianDetail?.educations?.length ??
-                          0,
-                      shrinkWrap: true,
-                      physics: const ClampingScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return EducationAchievement(
-                          educationModel: politicianController
-                              .politicianDetail!.educations![index],
-                        );
-                      },
-                    ),
-                  ],
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  WidgetSpacer(
+                    height: 6.h,
+                  ),
+                  CommonDividerLightColor(
+                    height: 16.h,
+                  ),
+                  Text(
+                    AppTexts.education,
+                    style: AppTextStyle.headingH6
+                        .copyWith(fontSize: 20.sp, height: 1.6),
+                  ),
+                  WidgetSpacer(
+                    height: 4.h,
+                  ),
+                  ListView.builder(
+                    itemCount: politicianController
+                            .politicianDetail?.educations?.length ??
+                        0,
+                    shrinkWrap: true,
+                    physics: const ClampingScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return EducationAchievement(
+                        educationModel: politicianController
+                            .politicianDetail!.educations![index],
+                      );
+                    },
+                  ),
+                ],
               ),
             WidgetSpacer(
               height: 28.h,

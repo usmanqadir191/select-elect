@@ -8,7 +8,9 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/IssueDescription.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
+import 'package:select_elect/model/local/volunteer_model.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -16,6 +18,51 @@ class CommonApiController extends GetxController implements GetxService {
   ///local variables
   Rx<PositionOnIssueLocal>? positionOnIssueLocal = PositionOnIssueLocal().obs;
   GlobalKey<FormState> issueFormKey = GlobalKey();
+  RxBool isClose = false.obs;
+  List<PositionOnIssueLocal> positionOnIssues = [];
+  List<PositionOnIssueLocal> generalIssues = [];
+  List<PositionOnIssueLocal> customIssues = [];
+  late PageTypeEnums pageType;
+  int? pageId;
+
+  ///
+  /// close reorder issue popup
+  ///
+
+  closeHomePopUp(bool value) {
+    isClose.value = value;
+    update();
+  }
+
+  reorderItem(int oldIndex, int newIndex) {
+    if (oldIndex > newIndex) {
+      newIndex -= 1;
+    }
+    final PositionOnIssueLocal item = customIssues.elementAt(oldIndex);
+    customIssues.removeAt(oldIndex);
+    customIssues.insert(newIndex, item);
+    update();
+  }
+
+  ///updateIssuesListing function
+  ///
+  updateIssuesFunction(
+      List<PositionOnIssueLocal> issues, PageTypeEnums type, int id) {
+    positionOnIssues = [];
+    generalIssues = [];
+    customIssues = [];
+    positionOnIssues = issues;
+    pageType = type;
+    pageId = id;
+    for (PositionOnIssueLocal issue in issues) {
+      if (issue.isGeneral == 1) {
+        generalIssues.add(issue);
+      } else {
+        customIssues.add(issue);
+      }
+    }
+    update();
+  }
 
   ///
   ///remove pages profile or banner image or both
@@ -239,16 +286,35 @@ class CommonApiController extends GetxController implements GetxService {
   ///createCustomIssue
   ///
   Future<GeneralResponseModel?> createCustomIssueRequest(
-      PositionOnIssueLocal positionOnIssueLocal) async {
+      PositionOnIssueLocal positionOnIssue) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
-      GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .createPositionOnIssueRepo(positionOnIssueLocal);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().createPositionOnIssueRepo(positionOnIssue);
       log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
+        Util.showToast(generalResponseModel.status!.message!);
+        customIssues
+            .add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
+        customIssues.first.isOpened = true;
+        positionOnIssueLocal =
+            PositionOnIssueLocal(description: IssueDescription()).obs;
+        if (pageType == PageTypeEnums.Politician) {
+          Get.find<PoliticianController>()
+              .politicianDetail
+              ?.page
+              ?.positionOnIssues ??= [];
+          Get.find<PoliticianController>()
+              .politicianDetail
+              ?.page
+              ?.positionOnIssues
+              ?.add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
+          Get.find<PoliticianController>().update();
+        } else if (pageType == PageTypeEnums.Political_Party) {}
         update();
+        Get.back();
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -268,16 +334,56 @@ class CommonApiController extends GetxController implements GetxService {
   ///updateIssue
   ///
   Future<GeneralResponseModel?> updateCustomIssueRequest(
-      PositionOnIssueLocal positionOnIssueLocal) async {
+      PositionOnIssueLocal positionOnIssue,
+      {bool? isCustom = false}) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
-      GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .updatePositionOnIssueRepo(positionOnIssueLocal);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().updatePositionOnIssueRepo(positionOnIssue);
       log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
+        PositionOnIssueLocal? positionOnIssue =
+            PositionOnIssueLocal.fromJson(generalResponseModel?.data);
         Util.showToast(generalResponseModel!.status!.message!);
+        if (isCustom!) {
+          int? index = customIssues
+              .indexWhere((element) => element.id == positionOnIssue.id);
+          customIssues.removeAt(index);
+          customIssues.insert(index, positionOnIssue);
+          customIssues.first.isOpened = true;
+        }
+        positionOnIssueLocal =
+            PositionOnIssueLocal(description: IssueDescription()).obs;
+        if (pageType == PageTypeEnums.Politician) {
+          Get.find<PoliticianController>()
+              .politicianDetail
+              ?.page
+              ?.positionOnIssues ??= [];
+          int? index = Get.find<PoliticianController>()
+              .politicianDetail
+              ?.page
+              ?.positionOnIssues
+              ?.indexWhere((element) => element.id == positionOnIssue.id);
+          if (index != null) {
+            Get.find<PoliticianController>()
+                .politicianDetail
+                ?.page
+                ?.positionOnIssues
+                ?.removeAt(index);
+            Get.find<PoliticianController>()
+                .politicianDetail
+                ?.page
+                ?.positionOnIssues
+                ?.insert(index,
+                    PositionOnIssueLocal.fromJson(generalResponseModel.data));
+          }
+          Get.find<PoliticianController>().update();
+        } else if (pageType == PageTypeEnums.Political_Party) {}
+        positionOnIssueLocal =
+            PositionOnIssueLocal(description: IssueDescription()).obs;
         update();
+        Get.back();
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -291,6 +397,7 @@ class CommonApiController extends GetxController implements GetxService {
       log("exception in update position on issue request => ${e.toString()}");
       Util.dismiss();
     }
+    update();
     return null;
   }
 
@@ -305,6 +412,14 @@ class CommonApiController extends GetxController implements GetxService {
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
+        customIssues.removeWhere((element) => element.id == id);
+        positionOnIssues.removeWhere((element) => element.id == id);
+        if (customIssues.isNotEmpty) {
+          customIssues.first.isOpened = true;
+        }
+        if (positionOnIssues.isNotEmpty) {
+          positionOnIssues.first.isOpened = true;
+        }
         update();
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
@@ -317,6 +432,73 @@ class CommonApiController extends GetxController implements GetxService {
       }
     } catch (e) {
       log("exception in delete position on issue request => ${e.toString()}");
+      Util.dismiss();
+    }
+    return null;
+  }
+
+  ///deleteIssue
+  ///
+  Future<GeneralResponseModel?> reorderTheIssues(
+      List<PositionOnIssueLocal> issues) async {
+    List<Map> issuesOrder = [];
+    for (int i = 0; i < issues.length; i++) {
+      issuesOrder.add({
+        "page_id": issues[i].pageId,
+        "position_issue_id": issues[i].id,
+        "order_id": issues[i].description?.orderId
+      });
+    }
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().reOrderPositionOnIssuesRepo(issuesOrder);
+      log('general response model => ${generalResponseModel?.toJson()}');
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        update();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in reordering position on issue request => ${e.toString()}");
+      Util.dismiss();
+    }
+    return null;
+  }
+
+  ///become volunteer function(function to submit a volunteer request)
+  ///
+
+  Future<GeneralResponseModel?> becomeVolunteerRequest(
+      LocalVolunteerModel volunteerLocal) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().becomeVolunteerRepo(volunteerLocal);
+      log('general response model => ${generalResponseModel?.toJson()}');
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        update();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in become a volunteer request => ${e.toString()}");
       Util.dismiss();
     }
     return null;

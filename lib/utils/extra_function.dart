@@ -8,10 +8,12 @@ import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/position_badges/elected.dart';
 import 'package:select_elect/screens/components/position_badges/running.dart';
 import 'package:share_plus/share_plus.dart';
@@ -65,6 +67,12 @@ String? phoneValidator(String? value, String? validationError) {
   } else {
     return null;
   }
+}
+
+getUserCurrentAddress() async {
+  List<Placemark> placemarks =
+      await placemarkFromCoordinates(52.2165157, 6.9437819);
+  return placemarks.first;
 }
 
 String? simpleValidator(String? value, String? validationMsg) {
@@ -163,6 +171,39 @@ Future<Uri?> generateDynamicLink(String email) async {
   }
 }
 
+///generate dynamic link for reset password
+///
+Future<Uri?> generateDynamicLinkForPageProfile(
+    int id, PageTypeEnums pageType) async {
+  try {
+    final dynamicLinkParams = DynamicLinkParameters(
+      link: Uri.parse(
+          "https://selectelectstagging.page.link/shareProfile?id=$id&pageType=${pageType.name.replaceAll("_", " ")}"),
+      uriPrefix: "https://selectelectstagging.page.link",
+      androidParameters:
+          const AndroidParameters(packageName: "com.selectnelect.greelogix"),
+      iosParameters: const IOSParameters(
+          appStoreId: "6451142362",
+          bundleId: "com.greelogix.selectelectstagging",
+          customScheme: "https://selectelectstagging.page.link/shareProfile",
+          minimumVersion: "1"),
+    );
+    final dynamicLink =
+        await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
+    log("dynamicLink.path => ${dynamicLink.shortUrl.path}");
+    log("preview.path => ${dynamicLink.previewLink?.path}");
+    if (kDebugMode) {
+      print(dynamicLink);
+    }
+    return dynamicLink.shortUrl;
+  } catch (e) {
+    if (kDebugMode) {
+      print(e);
+    }
+    return null;
+  }
+}
+
 ///handle link data
 ///
 String? handleLinkData(PendingDynamicLinkData? data) {
@@ -188,9 +229,17 @@ Future<String?> getDynamicLink() async {
   if (data != null) {
     final queryParams = data.link.queryParameters;
     if (queryParams.isNotEmpty) {
-      String? userName = queryParams["email"];
-      log("My users username is: $userName");
-      return userName;
+      if (queryParams["email"] != null) {
+        String? userName = queryParams["email"];
+        log("My users username is: $userName");
+        return userName;
+      } else if (queryParams["id"] != null && queryParams["pagType"] != null) {
+        String? id = queryParams["id"];
+        String? pageType = queryParams["pageType"];
+        log("My users username is: $id");
+        log("My users username is: $pageType");
+        return id;
+      }
     }
     return null;
   }
@@ -416,10 +465,10 @@ const List<Tab> postInfoTabs = [
 
 const List<Tab> politiciansTab = [
   Tab(
-    child: Text(AppTexts.manage),
+    child: Text(AppTexts.following),
   ),
   Tab(
-    child: Text(AppTexts.following),
+    child: Text(AppTexts.manage),
   ),
   Tab(
     child: Text(AppTexts.discover),
