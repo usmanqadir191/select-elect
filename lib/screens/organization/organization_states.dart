@@ -12,7 +12,13 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class OrganizationStats extends StatelessWidget {
   final String politicianName, position;
   final String followers, endorsements, likes, volunteers;
-  final bool? isPrivateView, showRunningNote, isPosition;
+  final bool? isPrivateView,
+      showRunningNote,
+      isPosition,
+      isLiked,
+      isFollowed,
+      isEndorsed,
+      isVolunteered;
   final String? state, county;
   final Function() followOnTap,
       endorseOnTap,
@@ -43,6 +49,10 @@ class OrganizationStats extends StatelessWidget {
     this.endorsedOnTap,
     this.state,
     this.county,
+    this.isLiked = false,
+    this.isFollowed = false,
+    this.isEndorsed = false,
+    this.isVolunteered = false,
   });
 
   @override
@@ -148,7 +158,8 @@ class OrganizationStats extends StatelessWidget {
                   children: [
                     Expanded(
                       child: MainButton(
-                          title: AppTexts.follow,
+                          title:
+                              isFollowed! ? AppTexts.unfollow : AppTexts.follow,
                           isActive: true,
                           titleStyle: AppTextStyle.bodySmallBold
                               .copyWith(color: AppColors.background),
@@ -159,17 +170,21 @@ class OrganizationStats extends StatelessWidget {
                     ),
                     Expanded(
                       child: MainButton(
-                          title: AppTexts.endorse,
+                          title: isEndorsed!
+                              ? AppTexts.endorsed
+                              : AppTexts.endorse,
                           isActive: true,
                           isOutlined: true,
                           titleStyle: AppTextStyle.bodySmallBold
                               .copyWith(color: AppColors.generalPrimary),
-                          onTap: endorseOnTap),
+                          onTap: isEndorsed! ? null : endorseOnTap),
                     ),
                     WidgetSpacer(
                       width: 8.w,
                     ),
-                    CommonIconButton(svg: AppAssets.linkSvg, onTap: likeOnTap),
+                    CommonIconButton(
+                        svg: isLiked! ? AppAssets.likedSvg : AppAssets.linkSvg,
+                        onTap: likeOnTap),
                   ],
                 ),
               ],
@@ -181,7 +196,9 @@ class OrganizationStats extends StatelessWidget {
             child: SizedBox(
               width: double.infinity,
               child: MainButton(
-                  title: AppTexts.becomeAVolunteer,
+                  title: isVolunteered!
+                      ? AppTexts.editVolunteerDetails
+                      : AppTexts.becomeAVolunteer,
                   isActive: true,
                   height: 40.h,
                   isOutlined: false,

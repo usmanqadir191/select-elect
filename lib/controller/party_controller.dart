@@ -811,14 +811,14 @@ class PartyController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       partyDetail?.page?.isFollowed = true;
-      getPartyDetailRequest(partyDetail!.id!);
-      Get.find<DiscoverSearchController>().getDiscoverMainData();
-      Get.find<DiscoverSearchController>().getDiscoverMainData(
-          searchText:
-              Get.find<DiscoverSearchController>().searchController.text);
-      Get.find<DiscoverSearchController>().getSuggestedSeeAllListing(
-        updatePage: false,
-      );
+      partyDetail?.page?.followersCount = partyDetail?.page?.followersCount + 1;
+      if (Get.isRegistered<DiscoverSearchController>()) {
+        DiscoverSearchController discoverSearchController =
+            Get.find<DiscoverSearchController>();
+        discoverSearchController.followUnFollowEffectForPoliticalParty(
+            partyDetail!.page!.id!,
+            isGeneralSearch: discoverSearchController.isGeneralSearch.value);
+      }
       update();
     }
   }
@@ -832,16 +832,16 @@ class PartyController extends GetxController
             partyDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      partyDetail?.page?.isFollowed = true;
-      getPartyDetailRequest(partyDetail!.id!);
-      Get.find<DiscoverSearchController>().getDiscoverMainData();
-      Get.find<DiscoverSearchController>().getDiscoverMainData(
-          searchText:
-              Get.find<DiscoverSearchController>().searchController.text);
-      Get.find<DiscoverSearchController>()
-          .getSuggestedSeeAllListing(updatePage: false);
-      Get.find<DiscoverSearchController>().update();
-      update();
+      partyDetail?.page?.isFollowed = false;
+      partyDetail?.page?.followersCount = partyDetail?.page?.followersCount - 1;
+      if (Get.isRegistered<DiscoverSearchController>()) {
+        DiscoverSearchController discoverSearchController =
+            Get.find<DiscoverSearchController>();
+        discoverSearchController.followUnFollowEffectForPoliticalParty(
+            partyDetail!.page!.id!,
+            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+            isUnfollow: true);
+      }
       update();
     }
   }
@@ -856,7 +856,7 @@ class PartyController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       partyDetail?.page?.isLiked = true;
-      getPartyDetailRequest(partyDetail!.id!);
+      partyDetail?.page?.likesCount = partyDetail?.page?.likesCount + 1;
       update();
       update();
     }
@@ -872,7 +872,7 @@ class PartyController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       partyDetail?.page?.isLiked = false;
-      getPartyDetailRequest(partyDetail!.id!);
+      partyDetail?.page?.likesCount = partyDetail?.page?.likesCount - 1;
       update();
     }
   }

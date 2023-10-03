@@ -280,7 +280,10 @@ class SearchCandidate extends StatelessWidget {
                                                 .value
                                                 .id!,
                                             PageTypeEnums.User.name,
-                                            isGeneralSearch: isGeneral);
+                                            isGeneralSearch: isGeneral,
+                                            pageType: PageTypeEnums
+                                                .Political_Party.name
+                                                .replaceAll("_", " "));
                                   }
                                 : null,
                           ),

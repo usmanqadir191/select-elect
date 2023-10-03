@@ -3,7 +3,12 @@ import 'dart:developer';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -47,6 +52,8 @@ class StatesController extends GetxController {
   List<Follower>? likers;
   List<Endorsement>? endorsements;
   List<EndorsedModel>? endorsedListing;
+  List<EndorsedModel>? volunteersListing;
+  List<EndorsedModel>? volunteeredListing;
   int? currentId;
 
   ///pagination models
@@ -57,6 +64,8 @@ class StatesController extends GetxController {
   GlobalPaginationModel followingsPagination = GlobalPaginationModel();
   GlobalPaginationModel endorsementsPagination = GlobalPaginationModel();
   GlobalPaginationModel endorsedPagination = GlobalPaginationModel();
+  GlobalPaginationModel volunteersPagination = GlobalPaginationModel();
+  GlobalPaginationModel volunteeredPagination = GlobalPaginationModel();
 
   ///scroll controllers
   ///
@@ -65,6 +74,7 @@ class StatesController extends GetxController {
   ScrollController endorsementsScrollController = ScrollController();
   ScrollController endorsedScrollController = ScrollController();
   ScrollController volunteeredScrollController = ScrollController();
+  ScrollController volunteersScrollController = ScrollController();
   ScrollController likersScrollController = ScrollController();
   ScrollController likingsScrollController = ScrollController();
 
@@ -108,8 +118,10 @@ class StatesController extends GetxController {
     followersCount.value = page.followersCount ?? 0;
     followingsCount.value = page.followingsCount ?? 0;
     endorsedCount.value = page.likesCount ?? 0;
-    volunteeredCount.value = page.volunteersCount ?? 0;
+    volunteeredCount.value = page.volunteeredCount ?? 0;
     endorsementsCount.value = page.endorsementsCount ?? 0;
+    endorsedCount.value = page.endorsedCount ?? 0;
+    volunteersCount.value = page.volunteersCount ?? 0;
     update();
   }
 
@@ -358,6 +370,26 @@ class StatesController extends GetxController {
     update();
   }
 
+  ///updating endorsements data
+  ///
+  addDataToVolunteersListing(GeneralResponseModel? generalResponseModel,
+      {bool? updatePage = false}) {
+    if (updatePage!) {
+      volunteersListing ??= [];
+      volunteersListing!.addAll(List<EndorsedModel>.from(
+              generalResponseModel?.data.map((e) => EndorsedModel.fromJson(e)))
+          .toList());
+    } else {
+      volunteersListing = List<EndorsedModel>.from(
+              generalResponseModel?.data.map((e) => EndorsedModel.fromJson(e)))
+          .toList();
+    }
+    volunteersPagination =
+        generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
+    volunteersListing ??= [];
+    update();
+  }
+
   ///get states listing
   ///
   getStatesListing(int id,
@@ -370,21 +402,22 @@ class StatesController extends GetxController {
       update();
       if (action == StatesEnums.Followers.name) {
         currentPage = (followersPagination.currentPage ?? 0) + 1;
-      }
-      if (action == StatesEnums.Followings.name) {
+      } else if (action == StatesEnums.Followings.name) {
         currentPage = (followingsPagination.currentPage ?? 0) + 1;
-      }
-      if (action == StatesEnums.Likers.name) {
+      } else if (action == StatesEnums.Likers.name) {
         currentPage = (likersPagination.currentPage ?? 0) + 1;
-      }
-      if (action == StatesEnums.Likings.name) {
+      } else if (action == StatesEnums.Likings.name) {
         currentPage = (likingsPagination.currentPage ?? 0) + 1;
-      }
-      if (action == StatesEnums.Endorsements.name) {
+      } else if (action == StatesEnums.Endorsements.name) {
         currentPage = (endorsementsPagination.currentPage ?? 0) + 1;
-      }
-      if (action == StatesEnums.Endorsed.name) {
+      } else if (action == StatesEnums.Endorsed.name) {
         currentPage = (endorsedPagination.currentPage ?? 0) + 1;
+      } else if (action == StatesEnums.Endorsed.name) {
+        currentPage = (endorsedPagination.currentPage ?? 0) + 1;
+      } else if (action == StatesEnums.Volunteers.name) {
+        currentPage = (volunteersPagination.currentPage ?? 0) + 1;
+      } else {
+        currentPage = (volunteeredPagination.currentPage ?? 0) + 1;
       }
     }
     try {
@@ -401,20 +434,21 @@ class StatesController extends GetxController {
       if (generalResponseModel?.status?.success == true) {
         if (action == StatesEnums.Followers.name) {
           addDataToFollowers(generalResponseModel, updatePage: updatePage);
-        }
-        if (action == StatesEnums.Followings.name) {
+        } else if (action == StatesEnums.Followings.name) {
           addDataToFollowings(generalResponseModel, updatePage: updatePage);
-        }
-        if (action == StatesEnums.Likers.name) {
+        } else if (action == StatesEnums.Likers.name) {
           addDataToLikers(generalResponseModel, updatePage: updatePage);
-        }
-        if (action == StatesEnums.Likings.name) {
+        } else if (action == StatesEnums.Likings.name) {
           addDataToLikings(generalResponseModel, updatePage: updatePage);
-        }
-        if (action == StatesEnums.Endorsements.name) {
+        } else if (action == StatesEnums.Endorsements.name) {
           addDataToEndorsements(generalResponseModel, updatePage: updatePage);
-        }
-        if (action == StatesEnums.Endorsed.name) {
+        } else if (action == StatesEnums.Endorsed.name) {
+          addDataToEndorsedListing(generalResponseModel,
+              updatePage: updatePage);
+        } else if (action == StatesEnums.Volunteers.name) {
+          addDataToEndorsedListing(generalResponseModel,
+              updatePage: updatePage);
+        } else if (action == StatesEnums.Volunteered.name) {
           addDataToEndorsedListing(generalResponseModel,
               updatePage: updatePage);
         }
@@ -434,6 +468,52 @@ class StatesController extends GetxController {
     followings ??= [];
     likers ??= [];
     likings ??= [];
+    update();
+  }
+
+  ///follow effect
+  ///
+  followEffectOnStatesListing(int followerableId, int followableId) {
+    int? index = followers
+        ?.indexWhere((element) => element.followerableId == followerableId);
+    if (index != null) {
+      followers?[index].followerable?.isFollowed = true;
+    }
+    if (Get.isRegistered<ProfileViewController>()) {
+      Get.find<ProfileViewController>().userGlobal.value.followingsCount =
+          Get.find<ProfileViewController>().userGlobal.value.followingsCount! +
+              1;
+    }
+    if (Get.isRegistered<PoliticianController>()) {
+      Get.find<PoliticianController>().getFollowingPoliticiansListing(
+          Get.find<UserController>().userModel.value.id!,
+          type: PageTypeEnums.User.name);
+    }
+    if (Get.isRegistered<PartyController>()) {
+      Get.find<PartyController>().getFollowingPartiesListing(
+          Get.find<UserController>().userModel.value.id!,
+          type: PageTypeEnums.User.name);
+    }
+    if (Get.isRegistered<VendorController>()) {
+      ///TODO of followings vendors listing
+    }
+    if (Get.isRegistered<DiscoverSearchController>()) {
+      DiscoverSearchController discoverSearchController =
+          Get.find<DiscoverSearchController>();
+
+      discoverSearchController
+          .followUnFollowEffectForOrganization(followableId);
+      discoverSearchController
+          .followUnFollowEffectForPoliticalParty(followableId);
+      discoverSearchController.followUnFollowEffectForUsers(followableId);
+      discoverSearchController.followUnFollowEffectForVendor(followableId);
+      discoverSearchController.followUnFollowEffectForPolitician(followableId);
+    }
+    update();
+  }
+
+  unFollowEffectOnFollowingsListing(int followableId) {
+    followings?.removeWhere((element) => element.followableId == followableId);
     update();
   }
 
@@ -489,12 +569,6 @@ class StatesController extends GetxController {
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         getStatesListing(followerableId, type: StatesEnums.Followings.name);
-        Get.find<ProfileViewController>().userGlobal.value.followingsCount =
-            Get.find<ProfileViewController>()
-                    .userGlobal
-                    .value
-                    .followingsCount! +
-                1;
         update();
       } else if (generalResponseModel?.status?.message != null) {
         Util.dismiss();

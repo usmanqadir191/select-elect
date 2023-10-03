@@ -763,14 +763,34 @@ class PoliticianController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       politicianDetail?.page?.isFollowed = true;
-      getPoliticianDetailRequest(politicianDetail!.id!);
-      Get.find<DiscoverSearchController>().getDiscoverMainData();
-      Get.find<DiscoverSearchController>().getDiscoverMainData(
-          searchText:
-              Get.find<DiscoverSearchController>().searchController.text);
-      Get.find<DiscoverSearchController>().getSuggestedSeeAllListing(
-        updatePage: false,
-      );
+      politicianDetail?.page?.followersCount =
+          politicianDetail?.page?.followersCount + 1;
+      // getPoliticianDetailRequest(politicianDetail!.id!);
+      if (Get.isRegistered<DiscoverSearchController>()) {
+        DiscoverSearchController discoverSearchController =
+            Get.find<DiscoverSearchController>();
+
+        discoverSearchController.followUnFollowEffectForOrganization(
+          politicianDetail!.page!.id!,
+          isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        );
+        discoverSearchController.followUnFollowEffectForPoliticalParty(
+          politicianDetail!.page!.id!,
+          isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        );
+        discoverSearchController.followUnFollowEffectForUsers(
+          politicianDetail!.page!.id!,
+          isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        );
+        discoverSearchController.followUnFollowEffectForVendor(
+          politicianDetail!.page!.id!,
+          isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        );
+        discoverSearchController.followUnFollowEffectForPolitician(
+          politicianDetail!.page!.id!,
+          isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        );
+      }
       update();
     }
   }
@@ -784,16 +804,34 @@ class PoliticianController extends GetxController
             politicianDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      politicianDetail?.page?.isFollowed = true;
-      getPoliticianDetailRequest(politicianDetail!.id!);
-      Get.find<DiscoverSearchController>().getDiscoverMainData();
-      Get.find<DiscoverSearchController>().getDiscoverMainData(
-          searchText:
-              Get.find<DiscoverSearchController>().searchController.text);
-      Get.find<DiscoverSearchController>()
-          .getSuggestedSeeAllListing(updatePage: false);
-      Get.find<DiscoverSearchController>().update();
-      update();
+      politicianDetail?.page?.isFollowed = false;
+      politicianDetail?.page?.followersCount =
+          politicianDetail?.page?.followersCount - 1;
+      // getPoliticianDetailRequest(politicianDetail!.id!);
+      if (Get.isRegistered<DiscoverSearchController>()) {
+        DiscoverSearchController discoverSearchController =
+            Get.find<DiscoverSearchController>();
+        discoverSearchController.followUnFollowEffectForOrganization(
+            politicianDetail!.page!.id!,
+            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+            isUnfollow: true);
+        discoverSearchController.followUnFollowEffectForPoliticalParty(
+            politicianDetail!.page!.id!,
+            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+            isUnfollow: true);
+        discoverSearchController.followUnFollowEffectForUsers(
+            politicianDetail!.page!.id!,
+            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+            isUnfollow: true);
+        discoverSearchController.followUnFollowEffectForVendor(
+            politicianDetail!.page!.id!,
+            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+            isUnfollow: true);
+        discoverSearchController.followUnFollowEffectForPolitician(
+            politicianDetail!.page!.id!,
+            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+            isUnfollow: true);
+      }
       update();
     }
   }
@@ -808,7 +846,8 @@ class PoliticianController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       politicianDetail?.page?.isLiked = true;
-      getPoliticianDetailRequest(politicianDetail!.id!);
+      politicianDetail?.page?.likesCount =
+          politicianDetail?.page?.likesCount + 1;
       update();
       update();
     }
@@ -824,7 +863,8 @@ class PoliticianController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       politicianDetail?.page?.isLiked = false;
-      getPoliticianDetailRequest(politicianDetail!.id!);
+      politicianDetail?.page?.likesCount =
+          politicianDetail?.page?.likesCount - 1;
       update();
     }
   }
@@ -1768,8 +1808,6 @@ class PoliticianController extends GetxController
                   perPage: 15));
       update();
       if (generalResponseModel?.status?.success == true) {
-        print("generalResponseModel?.data");
-        print(generalResponseModel?.data);
         if (updatePage) {
           followingPoliticians ??= [];
           followingPoliticians?.addAll(
@@ -1781,7 +1819,6 @@ class PoliticianController extends GetxController
                   generalResponseModel?.data.map((e) => Following.fromJson(e)))
               .toList();
         }
-        print("length: ${followingPoliticians?.length ?? 0}");
         followingPoliticiansPagination =
             generalResponseModel?.globalPaginationModel ??
                 GlobalPaginationModel();

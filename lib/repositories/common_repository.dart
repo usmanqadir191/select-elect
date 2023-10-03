@@ -230,7 +230,7 @@ class CommonRepository extends ApiHelper {
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("Exception in create position on issue => ${e.toString()}");
+      log("Exception in create position on issue in repo=> ${e.toString()}");
       return null;
     }
   }
@@ -245,14 +245,14 @@ class CommonRepository extends ApiHelper {
               "${super.getApiUrls()[updatePositionOnIssue]!}${positionOnIssueLocal.id}"),
           super.getAuthHeader(),
           <String, dynamic>{
-            "id": positionOnIssueLocal.id,
             "page_id": positionOnIssueLocal.pageId,
+            "order_id": positionOnIssueLocal.orderId,
             "description": positionOnIssueLocal.description?.description
           });
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("Exception in update position on issue => ${e.toString()}");
+      log("Exception in update position on issue in repo=> ${e.toString()}");
       return null;
     }
   }
@@ -268,7 +268,7 @@ class CommonRepository extends ApiHelper {
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("delete position exception => ${e.toString()}");
+      log("delete position exception in repo=> ${e.toString()}");
       return null;
     }
   }
@@ -285,7 +285,7 @@ class CommonRepository extends ApiHelper {
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("reorder position on issues => ${e.toString()}");
+      log("reorder position on issues in repo=> ${e.toString()}");
       return null;
     }
   }

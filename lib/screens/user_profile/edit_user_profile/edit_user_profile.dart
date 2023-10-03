@@ -14,6 +14,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/divider/common_divider_light_color.dart';
+import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/user_profile/components/edit_profile_detail.dart';
 import 'package:select_elect/screens/user_profile/components/edit_profile_header.dart';
@@ -126,15 +127,31 @@ class EditUserProfile extends StatelessWidget {
                         userController.userProfileUpdateDataAssignment();
                         Get.toNamed(routeEditUserAbout);
                       }),
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12.h),
-                    child: Text(
-                      userController.userModel.value.about ??
-                          "No About, Add something interesting about yourself by clicking on the edit button",
-                      style: AppTextStyle.bodyNormalRegular,
-                      textAlign: TextAlign.start,
-                    ),
-                  ),
+                  GetBuilder<UserController>(builder: (userController) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (userController.userModel.value.about != null &&
+                            (userController.userModel.value.about?.isNotEmpty ??
+                                false))
+                          GeneralExpandableText(
+                            onTap: () {
+                              userController.updateUserAboutSeeMore();
+                            },
+                            max:
+                                (userController.userModel.value.about?.length ??
+                                            0) >
+                                        150
+                                    ? 0.4
+                                    : 1,
+                            lessOnTap: userController.updateUserAboutSeeMore,
+                            isExpanded: userController.isSeeMoreAbout.value,
+                            text: userController.userModel.value.about ?? "",
+                            lineHeight: 1.5,
+                          ),
+                      ],
+                    );
+                  }),
                   WidgetSpacer(
                     height: 16.h,
                   ),

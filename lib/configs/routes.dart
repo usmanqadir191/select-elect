@@ -350,9 +350,7 @@ class Routes {
     ),
     GetPage(
         name: routeSearch,
-        page: () => TKDismiss(SearchScreen(
-              isGeneralSearch: Get.arguments as bool,
-            )),
+        page: () => const TKDismiss(SearchScreen()),
         binding: BindingsBuilder(() {
           Get.lazyPut<DiscoverSearchController>(
               () => DiscoverSearchController());

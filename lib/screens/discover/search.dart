@@ -18,11 +18,8 @@ import 'package:select_elect/screens/discover/search_tabs/search_post.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class SearchScreen extends StatelessWidget {
-  final bool? isGeneralSearch;
-
   const SearchScreen({
     super.key,
-    this.isGeneralSearch = false,
   });
 
   @override
@@ -56,7 +53,8 @@ class SearchScreen extends StatelessWidget {
               onChanged: (value) {
                 if (value != null && value.isNotEmpty) {
                   searchController.getDiscoverMainData(
-                      searchText: value, isGeneralSearch: isGeneralSearch);
+                      searchText: value,
+                      isGeneralSearch: searchController.isGeneralSearch.value);
                 } else {}
               },
               filled: true),
@@ -89,22 +87,24 @@ class SearchScreen extends StatelessWidget {
                         child: TabBarView(
                           children: [
                             const SearchPost(),
-                            SearchCandidate(isGeneral: isGeneralSearch),
+                            SearchCandidate(
+                                isGeneral:
+                                    searchController.isGeneralSearch.value),
                             SearchPeople(
-                              isGeneral: isGeneralSearch,
+                              isGeneral: searchController.isGeneralSearch.value,
                             ),
                             SearchCandidate(
                               pageType: PageTypeEnums.Organization.name,
-                              isGeneral: isGeneralSearch,
+                              isGeneral: searchController.isGeneralSearch.value,
                             ),
                             SearchCandidate(
                               pageType: PageTypeEnums.Political_Party.name
                                   .replaceAll("_", " "),
-                              isGeneral: isGeneralSearch,
+                              isGeneral: searchController.isGeneralSearch.value,
                             ),
                             SearchCandidate(
                               pageType: PageTypeEnums.Vendor.name,
-                              isGeneral: isGeneralSearch,
+                              isGeneral: searchController.isGeneralSearch.value,
                             ),
                             Container(),
                           ],

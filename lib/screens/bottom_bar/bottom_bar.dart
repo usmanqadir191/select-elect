@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/screens/discover/discover_screen.dart';
@@ -120,6 +121,11 @@ class _BottomNavBarState extends State<BottomNavBar> {
                 ),
                 InkWell(
                   onTap: () {
+                    if (Get.isRegistered<DiscoverSearchController>()) {
+                      Get.find<DiscoverSearchController>()
+                          .isGeneralSearch
+                          .value = false;
+                    }
                     dashboardController.updateCurrentIndex(3);
                   },
                   child: SvgPicture.asset(

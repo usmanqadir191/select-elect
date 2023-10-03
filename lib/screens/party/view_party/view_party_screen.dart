@@ -114,7 +114,8 @@ class ViewPartyScreen extends StatelessWidget {
                       headerSliverBuilder: (context, innerBoxIsScrolled) {
                         return [
                           if (partyController.partyDetail?.page?.status ==
-                              "non_verified")
+                                  "non_verified" &&
+                              isPrivateView!)
                             SliverToBoxAdapter(
                               child: Container(
                                 color: AppColors.primary100,
@@ -184,6 +185,11 @@ class ViewPartyScreen extends StatelessWidget {
                                         "${partyController.partyDetail?.page?.endorsementsCount}",
                                     likes:
                                         "${partyController.partyDetail?.page?.likesCount}",
+                                    isLiked: partyController
+                                                .partyDetail?.page?.isLiked ==
+                                            true
+                                        ? 1
+                                        : 0,
                                     isPosition: false,
                                     isPolitician: false,
                                     volunteers:
@@ -226,12 +232,16 @@ class ViewPartyScreen extends StatelessWidget {
                                     followOnTap: partyController.partyDetail
                                                 ?.page?.isFollowed ==
                                             true
-                                        ? partyController.followButtonOnTap
+                                        ? partyController.unfollowButtonOnTap
                                         : partyController.followButtonOnTap,
                                     endorseOnTap: () {
                                       Get.toNamed(routeEndorse);
                                     },
-                                    likeOnTap: () {},
+                                    likeOnTap: partyController
+                                                .partyDetail?.page?.isLiked ==
+                                            true
+                                        ? partyController.unlikeButtonOnTap
+                                        : partyController.likeButtonOnTap,
                                     becomeVolunteerOnTap: () {
                                       Get.toNamed(routeBecomeVolunteer);
                                     },
@@ -269,7 +279,11 @@ class ViewPartyScreen extends StatelessWidget {
                                       Get.toNamed(routeViewPartyStat,
                                           arguments: isPrivateView!);
                                     },
-                                    likeOnTap: () {},
+                                    likeOnTap: partyController
+                                                .partyDetail?.page?.isLiked ==
+                                            true
+                                        ? partyController.unlikeButtonOnTap
+                                        : partyController.likesOnTap,
                                     followerOnTap: () {
                                       partyController.updateStatInfoTab(0);
                                       Get.toNamed(routeViewPartyStat,

@@ -507,6 +507,7 @@ class AppTexts {
   static const candidateFor = "This candidate is";
   static const forText = "for";
   static const notAvailable = "Not Available";
+  static const noInformationAvailable = "No Information Available";
   static const website = "Website";
   static const socialMedia = "Social Media";
   static const readMore = "read more";

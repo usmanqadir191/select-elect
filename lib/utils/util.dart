@@ -1449,10 +1449,21 @@ class Util {
                         contentPadding: EdgeInsets.symmetric(
                             horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
-                          ///TODO of email on saved
+                          if (value.toString().trim().isNotEmpty) {
+                            commonApiController.positionOnIssueLocal?.value
+                                .description?.description = value!;
+                            commonApiController.update();
+                          }
                         },
                         validator: (value) {
                           return simpleValidator(value, null);
+                        },
+                        onChanged: (value) {
+                          if (value.toString().trim().isNotEmpty) {
+                            commonApiController.positionOnIssueLocal?.value
+                                .description?.description = value!;
+                            commonApiController.update();
+                          }
                         },
                         filled: false),
                     WidgetSpacer(
@@ -1473,9 +1484,11 @@ class Util {
                           width: 8.w,
                         ),
                         TextButtonWidget(
-                          label: AppTexts.add,
+                          label: AppTexts.save,
                           onTap: () {
-                            Get.back();
+                            commonApiController.updateCustomIssueRequest(
+                                positionOnIssueLocal,
+                                isCustom: false);
                           },
                           textStyle: AppTextStyle.bodySmallBold
                               .copyWith(color: AppColors.primary),

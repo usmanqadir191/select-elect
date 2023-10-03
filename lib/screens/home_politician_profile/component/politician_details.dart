@@ -184,11 +184,12 @@ class PoliticianDetails extends StatelessWidget {
                                   margin: EdgeInsets.only(bottom: 16.h),
                                   child: EducationAccordion(
                                     text: politicianController
-                                        .politicianDetail
-                                        ?.page
-                                        ?.positionOnIssues![index]
-                                        .description
-                                        ?.description,
+                                            .politicianDetail
+                                            ?.page
+                                            ?.positionOnIssues![index]
+                                            .description
+                                            ?.description ??
+                                        AppTexts.noInformationAvailable,
                                   ))
                               : const SizedBox(),
                           showBorder: index ==

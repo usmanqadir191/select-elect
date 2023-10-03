@@ -17,6 +17,7 @@ import 'package:select_elect/utils/util.dart';
 class CommonApiController extends GetxController implements GetxService {
   ///local variables
   Rx<PositionOnIssueLocal>? positionOnIssueLocal = PositionOnIssueLocal().obs;
+  RxString generalIssueDescription = "".obs;
   GlobalKey<FormState> issueFormKey = GlobalKey();
   RxBool isClose = false.obs;
   List<PositionOnIssueLocal> positionOnIssues = [];
@@ -24,6 +25,8 @@ class CommonApiController extends GetxController implements GetxService {
   List<PositionOnIssueLocal> customIssues = [];
   late PageTypeEnums pageType;
   int? pageId;
+  int? oldIndex = 0;
+  int newIndex = 0;
 
   ///
   /// close reorder issue popup
@@ -34,13 +37,27 @@ class CommonApiController extends GetxController implements GetxService {
     update();
   }
 
-  reorderItem(int oldIndex, int newIndex) {
-    if (oldIndex > newIndex) {
-      newIndex -= 1;
+  setReOrderIndexes(int oldIndex, int newIndex, {bool? isGeneral = true}) {
+    if (oldIndex < newIndex) {
+      newIndex = newIndex - 1;
     }
-    final PositionOnIssueLocal item = customIssues.elementAt(oldIndex);
-    customIssues.removeAt(oldIndex);
-    customIssues.insert(newIndex, item);
+    log("old index: $oldIndex");
+    log("new index: $newIndex");
+    if (isGeneral!) {
+      final PositionOnIssueLocal item = generalIssues.removeAt(oldIndex);
+      log("general issues length before adding${generalIssues.length}");
+      generalIssues.insert(newIndex, item);
+      log("general issues length before adding${generalIssues.length}");
+    } else {
+      final PositionOnIssueLocal item = customIssues.removeAt(oldIndex);
+      log("custom issues length before adding${generalIssues.length}");
+      customIssues.insert(newIndex, item);
+      log("custom issues length before adding${generalIssues.length}");
+    }
+    List<PositionOnIssueLocal> issues = [];
+    issues.addAll(generalIssues);
+    issues.addAll(customIssues);
+    reorderTheIssues(issues);
     update();
   }
 
@@ -446,7 +463,7 @@ class CommonApiController extends GetxController implements GetxService {
       issuesOrder.add({
         "page_id": issues[i].pageId,
         "position_issue_id": issues[i].id,
-        "order_id": issues[i].description?.orderId
+        "order_id": i,
       });
     }
     try {

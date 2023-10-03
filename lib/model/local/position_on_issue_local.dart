@@ -19,6 +19,9 @@ class PositionOnIssueLocal {
     title = json['title'];
     if (json['position_description'] != null) {
       description = IssueDescription.fromJson(json['position_description']);
+    } else if (json['position_issue_description'] != null) {
+      description =
+          IssueDescription.fromJson(json['position_issue_description']);
     }
   }
 

@@ -133,11 +133,10 @@ class PositionIssuesCustoms extends StatelessWidget {
                         ),
                       );
                     },
-                    onReorder: (newIndex, oldIndex) {
-                      commonApiController.reorderItem(oldIndex, newIndex);
-
-                      ///TODO of reorder
+                    onReorder: (oldIndex, newIndex) {
+                      commonApiController.setReOrderIndexes(oldIndex, newIndex);
                     },
+                    onReorderEnd: (newIndex) {},
                   ),
                 ),
                 Container(

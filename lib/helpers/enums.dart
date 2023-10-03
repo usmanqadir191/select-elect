@@ -81,5 +81,7 @@ enum StatesEnums {
   Likers,
   Likings,
   Endorsements,
-  Endorsed
+  Endorsed,
+  Volunteers,
+  Volunteered
 }

@@ -28,6 +28,14 @@ class ProfileIconText extends StatelessWidget {
           decoration: BoxDecoration(
               color: AppColors.background,
               borderRadius: BorderRadius.circular(kBorderRadius8),
+              boxShadow: const [
+                BoxShadow(
+                    offset: Offset(0.0, 3.0),
+                    blurRadius: 3,
+                    spreadRadius: 0.05,
+                    color: AppColors.generalDisabled,
+                    blurStyle: BlurStyle.normal)
+              ],
               border: Border.all(color: AppColors.generalTertiary)),
           child: Column(
             children: [
