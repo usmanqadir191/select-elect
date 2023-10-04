@@ -55,8 +55,19 @@ class CommonApiController extends GetxController implements GetxService {
       log("custom issues length before adding${generalIssues.length}");
     }
     List<PositionOnIssueLocal> issues = [];
+
     issues.addAll(generalIssues);
     issues.addAll(customIssues);
+    if (Get.isRegistered<PoliticianController>()) {
+      Get.find<PoliticianController>()
+          .politicianDetail
+          ?.page
+          ?.positionOnIssues = issues;
+      Get.find<PoliticianController>().update();
+    } else if (Get.isRegistered<PartyController>()) {
+      Get.find<PartyController>().partyDetail?.page?.positionOnIssues = issues;
+      Get.find<PartyController>().update();
+    }
     reorderTheIssues(issues);
     update();
   }
@@ -366,9 +377,19 @@ class CommonApiController extends GetxController implements GetxService {
         if (isCustom!) {
           int? index = customIssues
               .indexWhere((element) => element.id == positionOnIssue.id);
-          customIssues.removeAt(index);
-          customIssues.insert(index, positionOnIssue);
-          customIssues.first.isOpened = true;
+          if (index != -1) {
+            customIssues.removeAt(index);
+            customIssues.insert(index, positionOnIssue);
+            customIssues.first.isOpened = true;
+          }
+        } else {
+          int? index = generalIssues
+              .indexWhere((element) => element.id == positionOnIssue.id);
+          if (index != -1) {
+            generalIssues.removeAt(index);
+            generalIssues.insert(index, positionOnIssue);
+            generalIssues.first.isOpened = true;
+          }
         }
         positionOnIssueLocal =
             PositionOnIssueLocal(description: IssueDescription()).obs;
@@ -461,9 +482,9 @@ class CommonApiController extends GetxController implements GetxService {
     List<Map> issuesOrder = [];
     for (int i = 0; i < issues.length; i++) {
       issuesOrder.add({
-        "page_id": issues[i].pageId,
+        "page_id": issues[i].pageId ?? pageId,
         "position_issue_id": issues[i].id,
-        "order_id": i,
+        "order_id": i + 1,
       });
     }
     try {

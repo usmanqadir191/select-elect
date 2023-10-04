@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -84,10 +85,26 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                   errorImage: splitFullNameToFirstAndLastName(politicianController.followingPoliticians![index].followablePage!.displayName!),
                                   about: politicianController.followingPoliticians?[index].followablePage?.about,
                                   onTap: () {
-                                    ///TODO of go to profile details
+                                    politicianController.politicianDetail =
+                                        null;
+                                    politicianController
+                                        .clearLocaleExperiencesFormsAndListing();
+                                    politicianController
+                                        .getPoliticianDetailRequest(
+                                            politicianController
+                                                .followingPoliticians![index]
+                                                .followablePage!
+                                                .pageableId!,
+                                            isPrivate: false);
+                                    Get.toNamed(routeHomePoliticianProfile,
+                                        arguments: false);
                                   },
                                   followOnTap: () {
-                                    ///TODO of follow/unfollow on tap
+                                    politicianController.unfollowButtonOnTap(
+                                        fromFollowing: true,
+                                        id: politicianController
+                                            .followingPoliticians![index]
+                                            .followableId);
                                   }),
                             );
                           }),

@@ -37,7 +37,9 @@ class PartyVerifyDocument extends StatelessWidget {
                 height: 8.h,
               ),
               Text(
-                AppTexts.verifyDocuments,
+                showAppBar == true
+                    ? AppTexts.verifyDocumentsChooseOne
+                    : AppTexts.verifyDocuments,
                 style: AppTextStyle.headingsH5,
               ),
               WidgetSpacer(
@@ -193,53 +195,62 @@ class PartyVerifyDocument extends StatelessWidget {
                     ),
                   ],
                 ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              CommonRadioTile(
-                height: 28.h,
-                selectedValue:
-                    partyCon.localVerificationModel.value.documentType ?? "",
-                radioButtonValue: AppTexts.skip,
-                isImageRequired: false,
-                onPressed: () {
-                  partyCon.localVerificationModel.value.documentType =
-                      AppTexts.skip;
-                  partyCon.localVerificationModel.value.documentValue =
-                      AppTexts.skip;
-                  partyCon.update();
-                },
-              ),
-              if (showAppBar == true)
-                WidgetSpacer(
-                  height: 24.h,
+              if (showAppBar == false)
+                Column(
+                  children: [
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    CommonRadioTile(
+                      height: 28.h,
+                      selectedValue:
+                          partyCon.localVerificationModel.value.documentType ??
+                              "",
+                      radioButtonValue: AppTexts.skip,
+                      isImageRequired: false,
+                      onPressed: () {
+                        partyCon.localVerificationModel.value.documentType =
+                            AppTexts.skip;
+                        partyCon.localVerificationModel.value.documentValue =
+                            AppTexts.skip;
+                        partyCon.update();
+                      },
+                    ),
+                  ],
                 ),
               if (showAppBar == true)
-                SizedBox(
-                  width: double.infinity,
-                  child: MainButton(
-                      onTap: () {
-                        if (partyCon.localVerificationModel.value
-                                    .documentValue !=
-                                null &&
-                            partyCon.localVerificationModel.value
-                                    .documentValue !=
-                                AppTexts.skip) {
-                          partyCon.localVerificationModel.value.pageId =
-                              partyCon.currentPageId.value;
-                          partyCon.addUpdateVerificationDocumentsRequest(
-                              partyCon.localVerificationModel.value,
-                              isUpdate: true);
-                        }
-                      },
-                      isActive:
-                          partyCon.localVerificationModel.value.documentValue !=
+                Column(
+                  children: [
+                    WidgetSpacer(
+                      height: 24.h,
+                    ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: MainButton(
+                          onTap: () {
+                            if (partyCon.localVerificationModel.value
+                                        .documentValue !=
+                                    null &&
+                                partyCon.localVerificationModel.value
+                                        .documentValue !=
+                                    AppTexts.skip) {
+                              partyCon.localVerificationModel.value.pageId =
+                                  partyCon.currentPageId.value;
+                              partyCon.addUpdateVerificationDocumentsRequest(
+                                  partyCon.localVerificationModel.value,
+                                  isUpdate: true);
+                            }
+                          },
+                          isActive: partyCon.localVerificationModel.value
+                                      .documentValue !=
                                   null
                               ? true
                               : false,
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 20.w, vertical: 8.5.h),
-                      title: AppTexts.update),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 20.w, vertical: 8.5.h),
+                          title: AppTexts.update),
+                    ),
+                  ],
                 ),
               WidgetSpacer(
                 height: 40.h,

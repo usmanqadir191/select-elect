@@ -796,7 +796,7 @@ class PartyController extends GetxController
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
-//----------------------------POLITICIAN STATES ON TAPS---------------------------\\
+//----------------------------PARTY/ORGANIZATION STATES ON TAPS---------------------------\\
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 
 */
@@ -815,9 +815,15 @@ class PartyController extends GetxController
       if (Get.isRegistered<DiscoverSearchController>()) {
         DiscoverSearchController discoverSearchController =
             Get.find<DiscoverSearchController>();
-        discoverSearchController.followUnFollowEffectForPoliticalParty(
-            partyDetail!.page!.id!,
-            isGeneralSearch: discoverSearchController.isGeneralSearch.value);
+        if (isParty.isTrue) {
+          discoverSearchController.followUnFollowEffectForPoliticalParty(
+              partyDetail!.page!.id!,
+              isGeneralSearch: discoverSearchController.isGeneralSearch.value);
+        } else {
+          discoverSearchController.followUnFollowEffectForOrganization(
+              partyDetail!.page!.id!,
+              isGeneralSearch: discoverSearchController.isGeneralSearch.value);
+        }
       }
       update();
     }
@@ -825,22 +831,53 @@ class PartyController extends GetxController
 
   ///unfollow button On tap
   ///
-  unfollowButtonOnTap() async {
+  unfollowButtonOnTap({isOrganization = false, int? id}) async {
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().unfollowRequest(
             PageTypeEnums.Page.name,
-            partyDetail!.page!.id!,
+            id ?? partyDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      partyDetail?.page?.isFollowed = false;
-      partyDetail?.page?.followersCount = partyDetail?.page?.followersCount - 1;
+      if (id != null) {
+        if (isParty.isTrue) {
+          followingParties
+              ?.removeWhere((element) => element.followableId == id);
+        } else {
+          followingOrganizations
+              ?.removeWhere((element) => element.followableId == id);
+        }
+      } else {
+        partyDetail?.page?.isFollowed = false;
+        partyDetail?.page?.followersCount =
+            partyDetail?.page?.followersCount - 1;
+        if (isParty.isTrue) {
+          followingParties?.removeWhere(
+              (element) => element.followableId == partyDetail!.page!.id!);
+        } else {
+          followingOrganizations?.removeWhere(
+              (element) => element.followableId == partyDetail!.page!.id!);
+        }
+      }
       if (Get.isRegistered<DiscoverSearchController>()) {
         DiscoverSearchController discoverSearchController =
             Get.find<DiscoverSearchController>();
-        discoverSearchController.followUnFollowEffectForPoliticalParty(
-            partyDetail!.page!.id!,
-            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-            isUnfollow: true);
+        if (isParty.isTrue) {
+          discoverSearchController.followUnFollowEffectForPoliticalParty(
+              id ?? partyDetail!.page!.id!,
+              isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+              isUnfollow: true);
+        } else {
+          discoverSearchController.followUnFollowEffectForOrganization(
+              id ?? partyDetail!.page!.id!,
+              isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+              isUnfollow: true);
+        }
+      }
+      if (Get.isRegistered<StatesController>()) {
+        StatesController statesController = Get.find<StatesController>();
+        statesController.followUnFollowEffectForFollowings(
+            id ?? partyDetail!.page!.id!,
+            isFollow: false);
       }
       update();
     }
@@ -880,7 +917,7 @@ class PartyController extends GetxController
   ///likes listing on tap
   ///
   likesOnTap() {
-    isParty.isTrue ? tabController?.animateTo(4) : tabController?.animateTo(4);
+    isParty.isTrue ? tabController?.animateTo(4) : tabController?.animateTo(3);
     Get.put(StatesController());
     Get.find<StatesController>().currentId = partyDetail!.page!.id!;
     Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,

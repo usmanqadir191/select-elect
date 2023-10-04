@@ -10,6 +10,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/divider/common_divider.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class CompareData extends StatelessWidget {
@@ -208,118 +209,140 @@ class CompareData extends StatelessWidget {
                                   //         color: AppColors.generalTertiary,
                                   //         width: 1))
                                   ),
-                              child: GridView.builder(
-                                gridDelegate:
-                                    const SliverGridDelegateWithFixedCrossAxisCount(
-                                        crossAxisCount: 2,
-                                        childAspectRatio: 1 / 1.2),
-                                itemCount: homeController
-                                        .findYourBallotListing?[index]
-                                        .candidates
-                                        ?.length ??
-                                    0,
-                                shrinkWrap: true,
-                                padding: EdgeInsets.zero,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemBuilder: (context, dindex) {
-                                  return Stack(
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () {
-                                          if (homeController
-                                              .showCompare.isFalse) {
-                                            Get.put(PoliticianController(
-                                                isPrivateView: false.obs));
-                                            Get.find<PoliticianController>()
-                                                    .currentPoliticianId
-                                                    .value =
-                                                homeController
-                                                    .findYourBallotListing![
-                                                        index]
-                                                    .candidates![dindex]
-                                                    .politicianDetail!
-                                                    .id!;
-                                            Get.find<PoliticianController>()
-                                                    .currentPageId
-                                                    .value =
-                                                homeController
-                                                    .findYourBallotListing![
-                                                        index]
-                                                    .candidates![dindex]
-                                                    .politicianDetail!
-                                                    .page!
-                                                    .id!;
-                                            Get.find<PoliticianController>()
-                                                .getPoliticianDetailRequest(
-                                                    homeController
-                                                        .findYourBallotListing![
-                                                            index]
-                                                        .candidates![dindex]
-                                                        .politicianDetail!
-                                                        .id!);
-                                            Get.toNamed(
-                                                routeHomePoliticianProfile,
-                                                arguments: false);
-                                          } else {
-                                            homeController.updateCompareList(
-                                                homeController
-                                                    .findYourBallotListing![
-                                                        index]
-                                                    .candidates![dindex]);
-                                          }
-                                        },
-                                        child: CommonCandidateImage(
-                                          image: homeController
-                                                  .findYourBallotListing?[index]
-                                                  .candidates?[dindex]
-                                                  .politicianDetail
-                                                  ?.page
-                                                  ?.profileImage ??
-                                              "",
-                                          errorImage:
-                                              splitFullNameToFirstAndLastName(
-                                                  homeController
-                                                          .findYourBallotListing?[
-                                                              index]
-                                                          .candidates?[dindex]
-                                                          .politicianDetail
-                                                          ?.page
-                                                          ?.displayName ??
-                                                      ""),
-                                          name: homeController
+                              child: homeController
+                                          .findYourBallotListing?[index]
+                                          .candidates
+                                          ?.isEmpty ??
+                                      true
+                                  ? Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: 8.h, horizontal: 16.w),
+                                      child: NoPoliticianExist(
+                                          title: "No Candidates found",
+                                          titleSize: 16.sp,
+                                          subTitle:
+                                              "No one announce candidacy against this position"),
+                                    )
+                                  : GridView.builder(
+                                      gridDelegate:
+                                          const SliverGridDelegateWithFixedCrossAxisCount(
+                                              crossAxisCount: 2,
+                                              childAspectRatio: 1 / 1.2),
+                                      itemCount: homeController
                                               .findYourBallotListing?[index]
-                                              .candidates?[dindex]
-                                              .politicianDetail
-                                              ?.page
-                                              ?.displayName,
-                                          index: dindex,
-                                        ),
-                                      ),
-                                      if (homeController.showCompare.isTrue)
-                                        Positioned(
-                                            right: 30.w,
-                                            top: 23.h,
-                                            child: GestureDetector(
+                                              .candidates
+                                              ?.length ??
+                                          0,
+                                      shrinkWrap: true,
+                                      padding: EdgeInsets.zero,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      itemBuilder: (context, dindex) {
+                                        return Stack(
+                                          children: [
+                                            GestureDetector(
                                               onTap: () {
-                                                homeController.updateCompareList(
-                                                    homeController
-                                                        .findYourBallotListing![
-                                                            index]
-                                                        .candidates![dindex]);
-                                              },
-                                              child: SvgPicture.asset(homeController
-                                                      .compareList
-                                                      .contains(homeController
+                                                if (homeController
+                                                    .showCompare.isFalse) {
+                                                  Get.put(PoliticianController(
+                                                      isPrivateView:
+                                                          false.obs));
+                                                  Get.find<PoliticianController>()
+                                                          .currentPoliticianId
+                                                          .value =
+                                                      homeController
                                                           .findYourBallotListing![
                                                               index]
-                                                          .candidates![dindex])
-                                                  ? AppAssets.checkedRadio
-                                                  : AppAssets.unchecked),
-                                            ))
-                                    ],
-                                  );
-                                },
-                              ),
+                                                          .candidates![dindex]
+                                                          .politicianDetail!
+                                                          .id!;
+                                                  Get.find<PoliticianController>()
+                                                          .currentPageId
+                                                          .value =
+                                                      homeController
+                                                          .findYourBallotListing![
+                                                              index]
+                                                          .candidates![dindex]
+                                                          .politicianDetail!
+                                                          .page!
+                                                          .id!;
+                                                  Get.find<
+                                                          PoliticianController>()
+                                                      .getPoliticianDetailRequest(
+                                                          homeController
+                                                              .findYourBallotListing![
+                                                                  index]
+                                                              .candidates![
+                                                                  dindex]
+                                                              .politicianDetail!
+                                                              .id!);
+                                                  Get.toNamed(
+                                                      routeHomePoliticianProfile,
+                                                      arguments: false);
+                                                } else {
+                                                  homeController.updateCompareList(
+                                                      homeController
+                                                          .findYourBallotListing![
+                                                              index]
+                                                          .candidates![dindex]);
+                                                }
+                                              },
+                                              child: CommonCandidateImage(
+                                                image: homeController
+                                                        .findYourBallotListing?[
+                                                            index]
+                                                        .candidates?[dindex]
+                                                        .politicianDetail
+                                                        ?.page
+                                                        ?.profileImage ??
+                                                    "",
+                                                errorImage:
+                                                    splitFullNameToFirstAndLastName(
+                                                        homeController
+                                                                .findYourBallotListing?[
+                                                                    index]
+                                                                .candidates?[
+                                                                    dindex]
+                                                                .politicianDetail
+                                                                ?.page
+                                                                ?.displayName ??
+                                                            ""),
+                                                name: homeController
+                                                    .findYourBallotListing?[
+                                                        index]
+                                                    .candidates?[dindex]
+                                                    .politicianDetail
+                                                    ?.page
+                                                    ?.displayName,
+                                                index: dindex,
+                                              ),
+                                            ),
+                                            if (homeController
+                                                .showCompare.isTrue)
+                                              Positioned(
+                                                  right: 30.w,
+                                                  top: 23.h,
+                                                  child: GestureDetector(
+                                                    onTap: () {
+                                                      homeController.updateCompareList(
+                                                          homeController
+                                                              .findYourBallotListing![
+                                                                  index]
+                                                              .candidates![dindex]);
+                                                    },
+                                                    child: SvgPicture.asset(homeController
+                                                            .compareList
+                                                            .contains(homeController
+                                                                .findYourBallotListing![
+                                                                    index]
+                                                                .candidates![dindex])
+                                                        ? AppAssets.checkedRadio
+                                                        : AppAssets.unchecked),
+                                                  ))
+                                          ],
+                                        );
+                                      },
+                                    ),
                             ),
                           ),
                         ],

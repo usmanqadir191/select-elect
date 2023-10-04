@@ -17,17 +17,14 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/local/IssueDescription.dart';
-import 'package:select_elect/model/local/admin_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/buttons/text_button.dart';
-import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
 import 'package:select_elect/screens/components/divider/common_divider.dart';
-import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
@@ -544,7 +541,6 @@ class Util {
           content: StatefulBuilder(builder: (context, StateSetter setState) {
             return Container(
               width: 335.w,
-// height: 40.h,
               color: AppColors.white,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -558,99 +554,178 @@ class Util {
                   WidgetSpacer(
                     height: 16.h,
                   ),
-                  CommonDropdownFormField(
-                    dropdownIcon: const SizedBox(),
-                    itemHeight: 55.h,
-                    buttonHeight: 60.h,
-                    contentPadding: EdgeInsets.symmetric(horizontal: 0.h),
-                    hintText: Text(
-                      "Name or email",
-                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-                    ),
-                    items: AdminData.allAdminData.map((AdminData user) {
-                      return DropdownMenuItem(
-                        value: user,
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(vertical: 4.h),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Row(
-                                children: [
-                                  ClipRRect(
-                                    borderRadius:
-                                        BorderRadius.circular(kBorderRadius100),
-                                    child: CustomCachedNetworkImage(
-                                      imgUrl: "",
-                                      height: 40.h,
-                                      width: 40.h,
-                                      errorImg: user.images,
-                                      boxFit: BoxFit.cover,
-                                    ),
-                                  ),
-                                  WidgetSpacer(
-                                    width: 16.w,
-                                  ),
-                                  Text(
-                                    user.name ?? "",
-                                    style: AppTextStyle.bodyNormalRegular,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    }).toList(),
-                    selectedItemBuilder: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 4.h),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Row(
-                            children: [
-                              ClipRRect(
-                                borderRadius:
-                                    BorderRadius.circular(kBorderRadius100),
-                                child: CustomCachedNetworkImage(
-                                  imgUrl: "",
-                                  height: 40.h,
-                                  width: 40.h,
-                                  errorImg: Get.find<PoliticianController>()
-                                      .addAdmin
-                                      .value
-                                      .images,
-                                  boxFit: BoxFit.cover,
-                                ),
-                              ),
-                              WidgetSpacer(
-                                width: 16.w,
-                              ),
-                              Text(
-                                Get.find<PoliticianController>()
-                                        .addAdmin
-                                        .value
-                                        .name ??
-                                    "",
-                                style: AppTextStyle.bodyNormalRegular,
-                              ),
-                            ],
-                          ),
-                          const SvgDisplayComponent(iconPath: AppAssets.delete)
-                        ],
-                      ),
-                    ),
-                    onChanged: (dynamic value) {
-                      Get.find<PoliticianController>().isAdminSelect.value =
-                          true;
-                      Get.find<PoliticianController>().selectAdmin(value);
-                      Get.find<PoliticianController>().update();
-                      return null;
-                    },
+                  CommonTextFieldNewWithLabel(
+                      outerLabelText: AppTexts.name,
+                      autoFocused: true,
+                      textInputAction: TextInputAction.next,
+                      capitalization: TextCapitalization.none,
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 12.h),
+                      onSaved: (value) {
+                        ///TODO of name save
+                      },
+                      validator: (value) {
+                        return emailValidator(value, null);
+                      },
+                      onFieldSubmit: (_) => FocusScope.of(context).nextFocus(),
+                      onChanged: (value) {
+                        ///TODO of name change
+                      },
+                      filled: false),
+                  WidgetSpacer(
+                    height: 16.h,
                   ),
+                  CommonTextFieldNewWithLabel(
+                      outerLabelText: AppTexts.email,
+                      hintText: AppTexts.emailHintText,
+                      autoFocused: true,
+                      textInputAction: TextInputAction.next,
+                      capitalization: TextCapitalization.none,
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 12.h),
+                      onSaved: (value) {
+                        ///TODO of email save
+                      },
+                      validator: (value) {
+                        return emailValidator(value, null);
+                      },
+                      onFieldSubmit: (_) => FocusScope.of(context).nextFocus(),
+                      onChanged: (value) {
+                        ///TODO of email change
+                      },
+                      filled: false),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  Text(
+                    AppTexts.selectRole,
+                    style: AppTextStyle.bodySmallMedium,
+                  ),
+
+                  GetBuilder<PoliticianController>(
+                      builder: (politicianController) {
+                    return ListView.builder(
+                      itemCount: adminRoles.length,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        return Column(
+                          children: [
+                            Container(
+                              margin: EdgeInsets.only(top: 8.h),
+                              child: CommonRadioTile(
+                                isImageRequired: false,
+                                selectedValue: politicianController
+                                        .selectAdminRole.value.isNotEmpty
+                                    ? politicianController.selectAdminRole.value
+                                    : "",
+                                radioButtonValue: adminRoles[index],
+                                onPressed: () {
+                                  politicianController.selectAdminRole.value =
+                                      adminRoles[index];
+                                  politicianController.update();
+                                },
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  }),
+                  // CommonDropdownFormField(
+                  //   dropdownIcon: const SizedBox(),
+                  //   itemHeight: 55.h,
+                  //   buttonHeight: 60.h,
+                  //   contentPadding: EdgeInsets.symmetric(horizontal: 0.h),
+                  //   hintText: Text(
+                  //     "Name or email",
+                  //     style: AppTextStyle.bodyNormalRegular.copyWith(
+                  //         fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                  //   ),
+                  //   items: AdminData.allAdminData.map((AdminData user) {
+                  //     return DropdownMenuItem(
+                  //       value: user,
+                  //       child: Padding(
+                  //         padding: EdgeInsets.symmetric(vertical: 4.h),
+                  //         child: Row(
+                  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //           crossAxisAlignment: CrossAxisAlignment.center,
+                  //           children: [
+                  //             Row(
+                  //               children: [
+                  //                 ClipRRect(
+                  //                   borderRadius:
+                  //                       BorderRadius.circular(kBorderRadius100),
+                  //                   child: CustomCachedNetworkImage(
+                  //                     imgUrl: "",
+                  //                     height: 40.h,
+                  //                     width: 40.h,
+                  //                     errorImg: user.images,
+                  //                     boxFit: BoxFit.cover,
+                  //                   ),
+                  //                 ),
+                  //                 WidgetSpacer(
+                  //                   width: 16.w,
+                  //                 ),
+                  //                 Text(
+                  //                   user.name ?? "",
+                  //                   style: AppTextStyle.bodyNormalRegular,
+                  //                 ),
+                  //               ],
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       ),
+                  //     );
+                  //   }).toList(),
+                  //   selectedItemBuilder: Padding(
+                  //     padding: EdgeInsets.symmetric(vertical: 4.h),
+                  //     child: Row(
+                  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //       crossAxisAlignment: CrossAxisAlignment.center,
+                  //       children: [
+                  //         Row(
+                  //           children: [
+                  //             ClipRRect(
+                  //               borderRadius:
+                  //                   BorderRadius.circular(kBorderRadius100),
+                  //               child: CustomCachedNetworkImage(
+                  //                 imgUrl: "",
+                  //                 height: 40.h,
+                  //                 width: 40.h,
+                  //                 errorImg: Get.find<PoliticianController>()
+                  //                     .addAdmin
+                  //                     .value
+                  //                     .images,
+                  //                 boxFit: BoxFit.cover,
+                  //               ),
+                  //             ),
+                  //             WidgetSpacer(
+                  //               width: 16.w,
+                  //             ),
+                  //             Text(
+                  //               Get.find<PoliticianController>()
+                  //                       .addAdmin
+                  //                       .value
+                  //                       .name ??
+                  //                   "",
+                  //               style: AppTextStyle.bodyNormalRegular,
+                  //             ),
+                  //           ],
+                  //         ),
+                  //         const SvgDisplayComponent(iconPath: AppAssets.delete)
+                  //       ],
+                  //     ),
+                  //   ),
+                  //   onChanged: (dynamic value) {
+                  //     Get.find<PoliticianController>().isAdminSelect.value =
+                  //         true;
+                  //     Get.find<PoliticianController>().selectAdmin(value);
+                  //     Get.find<PoliticianController>().update();
+                  //     return null;
+                  //   },
+                  // ),
                   WidgetSpacer(
                     height: 16.h,
                   ),
@@ -659,7 +734,14 @@ class Util {
                     child: TextButtonWidget(
                       label: AppTexts.sendInvite,
                       onTap: () {
-                        Get.back();
+                        Util.showLoading(AppTexts.pleaseWait);
+                        Future.delayed(const Duration(milliseconds: 300), () {
+                          Util.dismiss();
+                          Util.showToast("Invite sent successfully");
+                          Future.delayed(const Duration(milliseconds: 300), () {
+                            Get.back();
+                          });
+                        });
                       },
                       textStyle: AppTextStyle.bodySmallBold
                           .copyWith(color: AppColors.primary),
@@ -1443,6 +1525,8 @@ class Util {
                     CommonTextFieldNewWithLabel(
                         outerLabelText: '',
                         showLabel: false,
+                        initialText:
+                            positionOnIssueLocal.description?.description,
                         hintText: AppTexts.writeYourPositionOnThisIssue,
                         maxLines: 5,
                         minLines: 5,

@@ -470,9 +470,9 @@ const List<Tab> politiciansTab = [
   Tab(
     child: Text(AppTexts.manage),
   ),
-  Tab(
-    child: Text(AppTexts.discover),
-  )
+  // Tab(
+  //   child: Text(AppTexts.discover),
+  // )
 ];
 
 const List<Tab> myInfoTabs = [
@@ -620,6 +620,13 @@ final List<String> volunteerTypeList = [
 ];
 final List<String> whoIsEndorsing = [
   "Me",
+  // "My Page",
+  // "My Parties",
+  // "My Organizations",
+];
+final List<String> adminRoles = [
+  "Editor",
+  "View Only",
   // "My Page",
   // "My Parties",
   // "My Organizations",

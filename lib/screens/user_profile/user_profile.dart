@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -11,6 +12,7 @@ import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
@@ -23,6 +25,7 @@ import 'package:select_elect/screens/user_profile/components/user_profile_image.
 import 'package:select_elect/screens/user_profile/components/user_states.dart';
 import 'package:select_elect/screens/user_profile/components/user_timeline.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 import 'components/user_media.dart';
 
@@ -61,6 +64,28 @@ class UserProfile extends StatelessWidget {
                         [AppTexts.share, AppAssets.share1],
                         [AppTexts.copyText, AppAssets.copy]
                       ],
+                onSelected: (int value) async {
+                  if (value == 0) {
+                    Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                        profileViewCon.userGlobal.value.id!,
+                        PageTypeEnums.User);
+                    await shareIndent(
+                        profileViewCon.userGlobal.value.firstName! +
+                            profileViewCon.userGlobal.value.lastName!,
+                        "${profileUrl?.toString()}");
+                  } else if (value == 1) {
+                    Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                        profileViewCon.userGlobal.value.id!,
+                        PageTypeEnums.Politician);
+                    FlutterClipboard.copy("${profileUrl?.toString()}")
+                        .then((value) {
+                      Util.showToast("Copied");
+                    });
+                  } else if (value == 2) {
+                    Get.toNamed(routeReport,
+                        arguments: {"reportFrom": "Politician"});
+                  }
+                },
               ),
               WidgetSpacer(
                 width: 16.w,

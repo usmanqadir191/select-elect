@@ -15,7 +15,6 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
@@ -44,26 +43,8 @@ class ViewPartyScreen extends StatelessWidget {
               ? partyController.partyDetail?.name ?? ""
               : "",
           centerTitle: false,
-          onLeadingTap: isPrivateView!
-              ? null
-              : () {
-                  Get.back();
-                  Get.delete<PartyController>();
-                },
           scrollUnderElevation: 0.0,
           actions: [
-            AppBarActionButton(
-                onTap: () {
-                  // Get.toNamed(routeProfileCompare);
-                  // homeController.compareList.insert(0, "joe Biden");
-                  // homeController.updateBallotCompareIndexOne(0);
-                  // homeController.update();
-                },
-                backgroundColor: Colors.transparent,
-                svg: AppAssets.compare),
-            WidgetSpacer(
-              width: 8.w,
-            ),
             SvgPicture.asset(
               AppAssets.search,
             ),
@@ -268,22 +249,30 @@ class ViewPartyScreen extends StatelessWidget {
                                     county: partyController
                                         .partyDetail?.county?.countyName,
                                     isPrivateView: isPrivateView,
-                                    followOnTap:
-                                        partyController.followButtonOnTap,
-                                    endorseOnTap: () {
-                                      Get.toNamed(routeEndorse);
-                                    },
+                                    isLiked: partyController
+                                        .partyDetail?.page?.isLiked,
+                                    isFollowed: partyController
+                                        .partyDetail?.page?.isFollowed,
+                                    isEndorsed: partyController
+                                        .partyDetail?.page?.isEndorsed,
+                                    isVolunteered: partyController
+                                        .partyDetail?.page?.isVolunteered,
                                     likesOnTap: () {
                                       partyController.updateIsParty(false);
                                       partyController.updateStatInfoTab(2);
                                       Get.toNamed(routeViewPartyStat,
                                           arguments: isPrivateView!);
                                     },
+                                    followOnTap:
+                                        partyController.followButtonOnTap,
+                                    endorseOnTap: () {
+                                      Get.toNamed(routeEndorse);
+                                    },
                                     likeOnTap: partyController
                                                 .partyDetail?.page?.isLiked ==
                                             true
                                         ? partyController.unlikeButtonOnTap
-                                        : partyController.likesOnTap,
+                                        : partyController.likeButtonOnTap,
                                     followerOnTap: () {
                                       partyController.updateStatInfoTab(0);
                                       Get.toNamed(routeViewPartyStat,

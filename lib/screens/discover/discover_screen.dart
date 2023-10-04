@@ -753,12 +753,12 @@ class DiscoverScreen extends StatelessWidget {
                                     .goToVendorDetailsScreen(
                                         discoverSearchController
                                             .discoverMainModel!
-                                            .suggestedOrganizations![index]
+                                            .suggestedVendors![index]
                                             .details!
                                             .id!,
                                         discoverSearchController
                                             .discoverMainModel!
-                                            .suggestedOrganizations![index]
+                                            .suggestedVendors![index]
                                             .page!
                                             .id!);
                               },

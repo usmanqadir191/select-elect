@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -13,7 +12,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class VendorStats extends StatelessWidget {
   final String vendorName, position;
   final String followers, likes;
-  final bool? isPrivateView;
+  final bool? isPrivateView, isFollowed, isLiked;
   final Function() followOnTap, likeOnTap, editProfileOnTap;
   final Function()? followerOnTap, likesOnTap;
 
@@ -29,6 +28,8 @@ class VendorStats extends StatelessWidget {
     this.followerOnTap,
     this.likesOnTap,
     required this.editProfileOnTap,
+    this.isFollowed = false,
+    this.isLiked = false,
   });
 
   @override
@@ -58,11 +59,6 @@ class VendorStats extends StatelessWidget {
         WidgetSpacer(
           height: 8.h,
         ),
-
-        //if (!isPrivateView!)
-
-        // ),
-
         Padding(
           padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
           child: Row(
@@ -72,14 +68,14 @@ class VendorStats extends StatelessWidget {
               ///in private view
               Expanded(
                 child: GestureDetector(
-                    onTap: followerOnTap,
+                    onTap: isPrivateView! ? followerOnTap : null,
                     child: commonStateCount(AppTexts.followers, followers)),
               ),
 
               ///endorsed count and on tap
               Expanded(
                 child: GestureDetector(
-                  onTap: likesOnTap,
+                  onTap: isPrivateView! ? likesOnTap : null,
                   child: commonStateCount(AppTexts.likes, likes),
                 ),
               ),
@@ -98,7 +94,8 @@ class VendorStats extends StatelessWidget {
                   children: [
                     Expanded(
                       child: MainButton(
-                          title: AppTexts.follow,
+                          title:
+                              isFollowed! ? AppTexts.unfollow : AppTexts.follow,
                           isActive: true,
                           titleStyle: AppTextStyle.bodySmallBold
                               .copyWith(color: AppColors.background),
@@ -110,13 +107,14 @@ class VendorStats extends StatelessWidget {
                     WidgetSpacer(
                       width: 8.w,
                     ),
-                    CommonIconButton(svg: AppAssets.linkSvg, onTap: likeOnTap),
+                    CommonIconButton(
+                        svg: isLiked! ? AppAssets.likedSvg : AppAssets.linkSvg,
+                        onTap: likeOnTap),
                   ],
                 ),
               ],
             ),
           ),
-
         if (isPrivateView == true)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
@@ -147,7 +145,8 @@ class VendorStats extends StatelessWidget {
         ),
         Text(
           title,
-          style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
+          style: AppTextStyle.captionRegular
+              .copyWith(color: AppColors.generalSecondary),
         ),
       ],
     );

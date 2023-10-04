@@ -6,6 +6,9 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/states_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -14,6 +17,7 @@ import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_party_detail_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
+import 'package:select_elect/model/global/states_models/following.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
@@ -36,6 +40,7 @@ class VendorController extends GetxController
   ///
   ScrollController? scrollController = ScrollController();
   ScrollController? myVendorsScrollController = ScrollController();
+  ScrollController? followingVendorsScrollController = ScrollController();
 
   ///form keys
   ///
@@ -45,18 +50,22 @@ class VendorController extends GetxController
   ///global variables and objects to hold data that
   ///we are getting from APIs or using or multiple screens
   List<GlobalVendorModel>? myVendors;
+  List<Following>? followingVendors;
   GlobalPartyDetailModel? vendorOrBusinessDetail;
   RxInt? currentVendorId = 0.obs;
   RxInt? currentPageId = 0.obs;
 
   ///my vendors pagination objects
   GlobalPaginationModel myVendorPagination = GlobalPaginationModel();
+  GlobalPaginationModel followingVendorPagination = GlobalPaginationModel();
 
   @override
   void onInit() {
     tabController = TabController(length: 2, vsync: this);
     getVendorsListingRequest();
+    getFollowingVendorsListing(Get.find<UserController>().userModel.value.id!);
     addListenerToMyVendorsScrolling();
+    addListenerToFollowingVendorsScrolling();
     super.onInit();
   }
 
@@ -76,6 +85,21 @@ class VendorController extends GetxController
         log("in if");
         if (myVendorPagination.currentPage! < myVendorPagination.lastPage!) {
           log("in inner if");
+          getVendorsListingRequest(updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///add listener to following vendors listing
+  ///scrolling controller
+  ///
+  addListenerToFollowingVendorsScrolling() {
+    myVendorsScrollController!.addListener(() {
+      if (followingVendorsScrollController!.position.maxScrollExtent ==
+          followingVendorsScrollController!.position.pixels) {
+        if (followingVendorPagination.currentPage! <
+            followingVendorPagination.lastPage!) {
           getVendorsListingRequest(updatePage: true);
         }
       }
@@ -485,6 +509,112 @@ class VendorController extends GetxController
     update();
   }
 
+  ///follow button On tap
+  ///
+  followButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().followRequest(
+            PageTypeEnums.Page.name,
+            vendorOrBusinessDetail!.page!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      vendorOrBusinessDetail?.page?.isFollowed = true;
+      vendorOrBusinessDetail?.page?.followersCount =
+          vendorOrBusinessDetail?.page?.followersCount + 1;
+      if (Get.isRegistered<DiscoverSearchController>()) {
+        DiscoverSearchController discoverSearchController =
+            Get.find<DiscoverSearchController>();
+        discoverSearchController.followUnFollowEffectForOrganization(
+            vendorOrBusinessDetail!.page!.id!,
+            isGeneralSearch: discoverSearchController.isGeneralSearch.value);
+      }
+      update();
+    }
+  }
+
+  /*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//----------------------------VENDOR STATISTICS ON TAPS---------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///unfollow button On tap
+  ///
+  unfollowButtonOnTap({isOrganization = false, int? id}) async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().unfollowRequest(
+            PageTypeEnums.Page.name,
+            id ?? vendorOrBusinessDetail!.page!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      if (id != null) {
+        followingVendors?.removeWhere((element) => element.followableId == id);
+      } else {
+        vendorOrBusinessDetail?.page?.isFollowed = false;
+        vendorOrBusinessDetail?.page?.followersCount =
+            vendorOrBusinessDetail?.page?.followersCount - 1;
+        followingVendors?.removeWhere((element) =>
+            element.followableId == vendorOrBusinessDetail!.page!.id!);
+        if ((followingVendors?.length ?? 0) < 15) {
+          getFollowingVendorsListing(
+              Get.find<UserController>().userModel.value.id!,
+              type: PageTypeEnums.User.name);
+        }
+      }
+      if (Get.isRegistered<DiscoverSearchController>()) {
+        DiscoverSearchController discoverSearchController =
+            Get.find<DiscoverSearchController>();
+
+        discoverSearchController.followUnFollowEffectForVendor(
+            id ?? vendorOrBusinessDetail!.page!.id!,
+            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+            isUnfollow: true);
+      }
+      if (Get.isRegistered<StatesController>()) {
+        StatesController statesController = Get.find<StatesController>();
+        statesController.followUnFollowEffectForFollowings(
+            id ?? vendorOrBusinessDetail!.page!.id!,
+            isFollow: false);
+      }
+      update();
+    }
+  }
+
+  ///like button On tap
+  ///
+  likeButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().likeRequest(
+            PageTypeEnums.Page.name,
+            vendorOrBusinessDetail!.page!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      vendorOrBusinessDetail?.page?.isLiked = true;
+      vendorOrBusinessDetail?.page?.likesCount =
+          vendorOrBusinessDetail?.page?.likesCount + 1;
+      update();
+      update();
+    }
+  }
+
+  ///like button On tap
+  ///
+  unlikeButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().unlikeRequest(
+            PageTypeEnums.Page.name,
+            vendorOrBusinessDetail!.page!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      vendorOrBusinessDetail?.page?.isLiked = false;
+      vendorOrBusinessDetail?.page?.likesCount =
+          vendorOrBusinessDetail?.page?.likesCount - 1;
+      update();
+    }
+  }
+
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -574,7 +704,7 @@ class VendorController extends GetxController
 
   ///get vendor/business detail request
   ///
-  getVendorOrBusinessDetailRequest(int id) async {
+  getVendorOrBusinessDetailRequest(int id, {bool? isPrivate = true}) async {
     try {
       GeneralResponseModel? generalResponseModel =
           await VendorRepository().getVendorOrBusinessDetailRepo(id);
@@ -756,5 +886,51 @@ class VendorController extends GetxController
       Util.dismiss();
       log("Exception in delete page request => ${e.toString()}");
     }
+  }
+
+  ///get following vendors/businesses listing
+  ///
+  getFollowingVendorsListing(int id,
+      {String? type, bool? updatePage = false}) async {
+    int currentPage = 1;
+    if (updatePage!) {
+      currentPage = followingVendorPagination.currentPage! + 1;
+    }
+    try {
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .getStatesListingRepoFunction(ApiHelper()
+              .getCustomStatesListingParams(
+                  action: StatesEnums.Followings.name,
+                  type: PageTypeEnums.User.name,
+                  actionType: PageTypeEnums.Vendor.name,
+                  id: id,
+                  page: currentPage,
+                  perPage: 15));
+      update();
+      if (generalResponseModel?.status?.success == true) {
+        if (updatePage) {
+          followingVendors ??= [];
+          followingVendors?.addAll(
+              List<Following>.from(generalResponseModel?.data)
+                  .map((e) => Following.fromJson(e))
+                  .toList());
+        } else {
+          followingVendors = List<Following>.from(
+                  generalResponseModel?.data.map((e) => Following.fromJson(e)))
+              .toList();
+        }
+        followingVendorPagination =
+            generalResponseModel?.globalPaginationModel ??
+                GlobalPaginationModel();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get following vendors => ${e.toString()}");
+    }
+    followingVendors ??= [];
   }
 }

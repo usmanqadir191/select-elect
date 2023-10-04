@@ -123,6 +123,7 @@ class AppTexts {
   static const String commentAs = "Comment as";
   static const String endorseMessage = "Endorse Message";
   static const String whoIsEndorsing = "Who is endorsing?";
+  static const String selectRole = "Select Role";
   static const String editVolunteerDetails = "Edit Volunteer Details";
   static const String ceaseVolunteering = "Cease Volunteering";
   static const String filter = "Filters";
@@ -515,4 +516,8 @@ class AppTexts {
   static const processing = "Processing";
   static const loading = "Loading";
   static const save = "Save";
+  static const goToDiscoverToFollowParties =
+      "Go to discover and follow the parties you like";
+  static const goToDiscoverToFollowOrganization =
+      "Go to discover and follow the organizations you like";
 }

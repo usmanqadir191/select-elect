@@ -6,10 +6,12 @@ import 'package:select_elect/helpers/app_text_style.dart';
 class NoPoliticianExist extends StatelessWidget {
   final String title;
   final String subTitle;
+  final double? titleSize;
   const NoPoliticianExist({
     Key? key,
     required this.title,
     required this.subTitle,
+    this.titleSize,
   }) : super(key: key);
 
   @override
@@ -20,7 +22,8 @@ class NoPoliticianExist extends StatelessWidget {
       children: [
         Text(
           title,
-          style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
+          style: AppTextStyle.headingsH5
+              .copyWith(fontSize: titleSize ?? 24.sp, height: 1.6),
           textAlign: TextAlign.center,
         ),
         Text(

@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
@@ -246,7 +245,6 @@ class CommonRepository extends ApiHelper {
           super.getAuthHeader(),
           <String, dynamic>{
             "page_id": positionOnIssueLocal.pageId,
-            "order_id": positionOnIssueLocal.orderId,
             "description": positionOnIssueLocal.description?.description
           });
       log(resultData.toString());
@@ -278,10 +276,12 @@ class CommonRepository extends ApiHelper {
   reOrderPositionOnIssuesRepo(List<Map> issuesOrders) async {
     try {
       dynamic resultData = await super.post(
-          "deletePositionOnIssue",
-          super.getApiUrls()[deleteIssue]!,
-          <String, String>{"orders": jsonEncode(issuesOrders)},
-          super.getAuthHeader());
+        "deletePositionOnIssue",
+        super.getApiUrls()[reorderIssues]!,
+        super.getAuthHeader(),
+        <String, dynamic>{"orders": issuesOrders},
+      );
+
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {

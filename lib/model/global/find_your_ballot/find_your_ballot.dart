@@ -11,7 +11,7 @@ class FindYourBallot {
       this.incumbents,
       this.candidates,
       this.googleTitles,
-      this.isOpened = true});
+      this.isOpened = false});
 
   FindYourBallot.fromJson(dynamic json) {
     id = json['id'];
@@ -34,6 +34,7 @@ class FindYourBallot {
         googleTitles?.add(GoogleTitles.fromJson(v));
       });
     }
+    isOpened = false;
   }
 
   int? id;

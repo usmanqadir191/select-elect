@@ -160,11 +160,18 @@ class ProfileViewController extends GetxController
       Get.find<DiscoverSearchController>()
           .followUnFollowEffectForUsers(followableId);
       Get.find<DiscoverSearchController>().update();
+      update();
+      if (Get.isRegistered<StatesController>()) {
+        if (isFollowed == 1) {
+          Get.find<StatesController>()
+              .followUnFollowEffectForFollowers(followableId, isFollow: false);
+        } else {
+          Get.find<StatesController>()
+              .followUnFollowEffectForFollowers(followableId, isFollow: true);
+          Get.find<StatesController>()
+              .followUnFollowEffectForFollowings(followableId, isFollow: true);
+        }
+      }
     }
-    Get.find<DiscoverSearchController>().getDiscoverMainData();
-    Get.find<DiscoverSearchController>().getDiscoverMainData(
-        searchText: Get.find<DiscoverSearchController>().searchController.text);
-    Get.find<DiscoverSearchController>().update();
-    update();
   }
 }

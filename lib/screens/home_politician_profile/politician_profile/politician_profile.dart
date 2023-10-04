@@ -290,7 +290,17 @@ class PoliticianProfile extends StatelessWidget {
                                 endorsementOnTap:
                                     politicianController.endorsedOnTap,
                                 becomeVolunteerOnTap: () {
-                                  politicianController.goToVolunteerRoute();
+                                  politicianController.politicianDetail?.page
+                                              ?.isVolunteered ==
+                                          true
+                                      ? politicianController
+                                          .goToUpdateVolunteerDetails(
+                                              politicianController
+                                                  .politicianDetail!
+                                                  .page!
+                                                  .volunteerModel!)
+                                      : politicianController
+                                          .goToVolunteerRoute();
                                 },
                                 editProfileOnTap: () {
                                   Get.toNamed(routeEditPoliticianProfile);
@@ -308,6 +318,8 @@ class PoliticianProfile extends StatelessWidget {
                                                     .id!);
                                       }
                                     : null,
+                                volunteerOnTap:
+                                    politicianController.volunteersOnTap,
                                 isOfficial: politicianController
                                             .politicianDetail
                                             ?.page

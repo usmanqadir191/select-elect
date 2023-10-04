@@ -178,7 +178,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
       {bool removeController = false, isPublicView = true}) {
     Get.put(ProfileViewController());
     Get.find<ProfileViewController>().userGlobal.value = UserGlobal();
-    Get.find<UserController>().getUserDetailsRequest(userGlobal.id!);
+    Get.find<UserController>()
+        .getUserDetailsRequest(userGlobal.id!, isPrivate: false);
     Get.find<ProfileViewController>().isPublicView.value = isPublicView;
     Get.find<ProfileViewController>().update();
     Get.toNamed(routesUserProfile, arguments: false)!.then((value) {
@@ -188,7 +189,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
         Get.put(ProfileViewController());
         Get.find<ProfileViewController>().isPublicView.value = false;
         Get.find<UserController>().getUserDetailsRequest(
-            Get.find<UserController>().userModel.value.id!);
+            Get.find<UserController>().userModel.value.id!,
+            isPrivate: true);
       }
     });
   }

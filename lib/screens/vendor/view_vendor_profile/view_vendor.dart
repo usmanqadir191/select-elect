@@ -37,12 +37,6 @@ class ViewVendorScreen extends StatelessWidget {
         appBar: customAppBar(
           showBackButton: true,
           title: "",
-          onLeadingTap: isPrivateView == true
-              ? null
-              : () {
-                  Get.back();
-                  Get.delete<VendorController>();
-                },
           centerTitle: false,
           scrollUnderElevation: 0.0,
           actions: [
@@ -159,10 +153,23 @@ class ViewVendorScreen extends StatelessWidget {
                                 "0",
                             likes: vendorController
                                     .vendorOrBusinessDetail?.page?.likesCount
+                                    ?.toString()
                                     .toString() ??
-                                "",
-                            followOnTap: () {},
-                            likeOnTap: () {},
+                                "0",
+                            isLiked: vendorController
+                                .vendorOrBusinessDetail?.page?.isLiked,
+                            isFollowed: vendorController
+                                .vendorOrBusinessDetail?.page?.isFollowed,
+                            followOnTap: vendorController.vendorOrBusinessDetail
+                                        ?.page?.isFollowed ==
+                                    true
+                                ? vendorController.unfollowButtonOnTap
+                                : vendorController.followButtonOnTap,
+                            likeOnTap: vendorController.vendorOrBusinessDetail
+                                        ?.page?.isLiked ==
+                                    true
+                                ? vendorController.unlikeButtonOnTap
+                                : vendorController.likeButtonOnTap,
                             editProfileOnTap: () {
                               Get.toNamed(routeEditVendorProfile);
                             },

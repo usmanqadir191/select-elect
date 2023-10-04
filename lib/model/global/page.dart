@@ -1,3 +1,4 @@
+import 'package:select_elect/model/global/states_models/GlobalVolunteerModel.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 
@@ -102,6 +103,9 @@ class Page {
         positionOnIssues?.first.isOpened = true;
       }
     }
+    if (json['volunteer'] != null && json['volunteer'] != "") {
+      volunteerModel = GlobalVolunteerModel.fromJson(json['volunteer']);
+    }
   }
 
   int? id;
@@ -141,6 +145,7 @@ class Page {
       isVolunteered = false,
       isUnderReview = false;
   List<PositionOnIssueLocal>? positionOnIssues;
+  GlobalVolunteerModel? volunteerModel;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
