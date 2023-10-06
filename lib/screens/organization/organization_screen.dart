@@ -39,7 +39,7 @@ class OrganizationsScreen extends StatelessWidget {
               )
             ]),
         body: DefaultTabController(
-          length: 3,
+          length: 2,
           child: Column(
             children: [
               commonTabBar(politiciansTab,
@@ -49,11 +49,11 @@ class OrganizationsScreen extends StatelessWidget {
               Expanded(
                 child: Container(
                   color: AppColors.background,
-                  child: TabBarView(
+                  child: const TabBarView(
                     // controller: partyController.tabController,
                     children: [
-                      const FollowingOrganizationsListing(),
-                      const OrganizationsListing(),
+                      FollowingOrganizationsListing(),
+                      OrganizationsListing(),
                       // DiscoverMore(
                       //   type: PageTypeEnums.Organization.name,
                       //   hideAppBar: true,

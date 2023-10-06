@@ -134,7 +134,7 @@ class EditPoliticianProfile extends StatelessWidget {
               ),
               const CommonDividerLightColor(),
               Text(
-                "${AppTexts.editDetailsOf} ${politicianController.politicianDetail?.firstName} ${politicianController.politicianDetail?.lastName}",
+                "${AppTexts.editDetailsOf} ${politicianController.politicianDetail?.page?.displayName}",
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(

@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
-import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -41,8 +40,9 @@ class FollowingPoliticiansListing extends StatelessWidget {
                       const Align(
                           alignment: Alignment.center,
                           child: NoPoliticianExist(
-                            title: AppTexts.noPoliticianFound,
-                            subTitle: AppTexts.addPolitician,
+                            title: "No data found",
+                            subTitle:
+                                "You are not following to any politicians yet, Please go to discover section and follow the politicians you like",
                           ))
                       : ListView.builder(
                           controller: politicianController

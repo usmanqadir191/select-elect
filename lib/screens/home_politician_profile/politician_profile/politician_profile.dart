@@ -211,7 +211,7 @@ class PoliticianProfile extends StatelessWidget {
                                             .partyAffiliationId!))
                                     : null,
                                 politicianName:
-                                    "${politicianController.politicianDetail?.firstName} ${politicianController.politicianDetail?.lastName}",
+                                    "${politicianController.politicianDetail?.page?.displayName}",
                                 position: politicianController
                                         .currentPositionStatus
                                         .value
@@ -310,12 +310,18 @@ class PoliticianProfile extends StatelessWidget {
                                             ?.candidacyDetails !=
                                         null
                                     ? () {
-                                        politicianController
-                                            .deletedCandidacyDetailsRequest(
-                                                politicianController
-                                                    .politicianDetail!
-                                                    .candidacyDetails!
-                                                    .id!);
+                                        Util.deletePoliticianPage(
+                                            "Remove Candidacy",
+                                            "Are you sure you want to remove your candidacy details",
+                                            () {
+                                          Get.back();
+                                          politicianController
+                                              .deletedCandidacyDetailsRequest(
+                                                  politicianController
+                                                      .politicianDetail!
+                                                      .candidacyDetails!
+                                                      .id!);
+                                        });
                                       }
                                     : null,
                                 volunteerOnTap:

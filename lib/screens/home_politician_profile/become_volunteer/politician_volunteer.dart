@@ -27,7 +27,9 @@ class PoliticianVolunteer extends StatelessWidget {
           appBar: customAppBar(
               showBackButton: true,
               centerTitle: false,
-              title: AppTexts.becomeAVolunteer,
+              title: (statesController.localVolunteerModel?.isUpdate ?? false)
+                  ? AppTexts.editVolunteerDetails
+                  : AppTexts.becomeAVolunteer,
               scrollUnderElevation: 4.0,
               actions: [
                 UnconstrainedBox(

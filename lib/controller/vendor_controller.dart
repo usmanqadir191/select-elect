@@ -524,7 +524,7 @@ class VendorController extends GetxController
       if (Get.isRegistered<DiscoverSearchController>()) {
         DiscoverSearchController discoverSearchController =
             Get.find<DiscoverSearchController>();
-        discoverSearchController.followUnFollowEffectForOrganization(
+        discoverSearchController.followUnFollowEffectForVendor(
             vendorOrBusinessDetail!.page!.id!,
             isGeneralSearch: discoverSearchController.isGeneralSearch.value);
       }
@@ -613,6 +613,46 @@ class VendorController extends GetxController
           vendorOrBusinessDetail?.page?.likesCount - 1;
       update();
     }
+  }
+
+  ///  ///likes listing on tap
+  //   ///
+  likesOnTap() {
+    tabController?.animateTo(1);
+    Get.put(StatesController());
+    Get.find<StatesController>().currentId = vendorOrBusinessDetail!.page!.id!;
+    Get.find<StatesController>()
+        .updatePageStatesTotalCount(vendorOrBusinessDetail!.page!);
+    Get.find<StatesController>().getStatesListing(
+        vendorOrBusinessDetail!.page!.id!,
+        action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(
+        vendorOrBusinessDetail!.page!.id!,
+        action: StatesEnums.Followers.name);
+    Get.toNamed(
+      routeViewVendorStats,
+      arguments: true,
+    );
+  }
+
+  ///followers Listing On tap
+  ///
+  followersOnTap() {
+    tabController?.animateTo(0);
+    Get.put(StatesController());
+    Get.find<StatesController>().currentId = vendorOrBusinessDetail!.page!.id!;
+    Get.find<StatesController>()
+        .updatePageStatesTotalCount(vendorOrBusinessDetail!.page!);
+    Get.find<StatesController>().getStatesListing(
+        vendorOrBusinessDetail!.page!.id!,
+        action: StatesEnums.Followers.name);
+    Get.find<StatesController>().getStatesListing(
+        vendorOrBusinessDetail!.page!.id!,
+        action: StatesEnums.Likers.name);
+    Get.toNamed(
+      routeViewVendorStats,
+      arguments: true,
+    );
   }
 
   /*

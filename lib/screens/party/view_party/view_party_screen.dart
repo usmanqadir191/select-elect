@@ -163,7 +163,7 @@ class ViewPartyScreen extends StatelessWidget {
                                     followers:
                                         "${partyController.partyDetail?.page?.followersCount}",
                                     endorsements:
-                                        "${partyController.partyDetail?.page?.endorsementsCount}",
+                                        "${partyController.partyDetail?.page?.endorsedCount}",
                                     likes:
                                         "${partyController.partyDetail?.page?.likesCount}",
                                     isLiked: partyController
@@ -173,6 +173,8 @@ class ViewPartyScreen extends StatelessWidget {
                                         : 0,
                                     isPosition: false,
                                     isPolitician: false,
+                                    isVolunteered: partyController
+                                        .partyDetail?.page?.isVolunteered,
                                     volunteers:
                                         "${partyController.partyDetail?.page?.volunteersCount}",
                                     isPrivateView: isPrivateView,
@@ -180,20 +182,16 @@ class ViewPartyScreen extends StatelessWidget {
                                         .partyDetail?.state?.state,
                                     county: partyController
                                         .partyDetail?.county?.countyName,
-                                    followerOnTap: () {
-                                      partyController.updateStatInfoTab(0);
-                                      Get.toNamed(routeViewPartyStat,
-                                          arguments: isPrivateView!);
-                                    },
+                                    followerOnTap:
+                                        partyController.followersOnTap,
                                     endorseByOnTap: () {
                                       partyController.updateStatInfoTab(2);
                                       Get.toNamed(routeViewPartyStat,
                                           arguments: isPrivateView!);
                                     },
                                     endorsementOnTap: () {
-                                      partyController.updateStatInfoTab(1);
-                                      Get.toNamed(routeViewPartyStat,
-                                          arguments: isPrivateView!);
+                                      partyController.endorsementsOnTap(
+                                          isPrivateView: isPrivateView);
                                     },
                                     likesOnTap: () {
                                       partyController.updateStatInfoTab(3);
@@ -210,21 +208,28 @@ class ViewPartyScreen extends StatelessWidget {
                                             true
                                         ? 1
                                         : 0,
+                                    isEndorsed: partyController
+                                        .partyDetail?.page?.isEndorsed,
                                     followOnTap: partyController.partyDetail
                                                 ?.page?.isFollowed ==
                                             true
                                         ? partyController.unfollowButtonOnTap
                                         : partyController.followButtonOnTap,
-                                    endorseOnTap: () {
-                                      Get.toNamed(routeEndorse);
-                                    },
+                                    endorseOnTap: partyController.partyDetail
+                                                ?.page?.isEndorsed ==
+                                            true
+                                        ? () {}
+                                        : () {
+                                            partyController
+                                                .goToEndorsementRoute();
+                                          },
                                     likeOnTap: partyController
                                                 .partyDetail?.page?.isLiked ==
                                             true
                                         ? partyController.unlikeButtonOnTap
                                         : partyController.likeButtonOnTap,
                                     becomeVolunteerOnTap: () {
-                                      Get.toNamed(routeBecomeVolunteer);
+                                      partyController.goToVolunteerRoute();
                                     },
                                     editProfileOnTap: () {
                                       Get.toNamed(routeEditPartyProfile);
@@ -260,36 +265,32 @@ class ViewPartyScreen extends StatelessWidget {
                                     likesOnTap: () {
                                       partyController.updateIsParty(false);
                                       partyController.updateStatInfoTab(2);
-                                      Get.toNamed(routeViewPartyStat,
-                                          arguments: isPrivateView!);
+                                      partyController.likesOnTap();
                                     },
-                                    followOnTap:
-                                        partyController.followButtonOnTap,
-                                    endorseOnTap: () {
-                                      Get.toNamed(routeEndorse);
-                                    },
+                                    followOnTap: partyController.partyDetail
+                                                ?.page?.isFollowed ==
+                                            true
+                                        ? partyController.unfollowButtonOnTap
+                                        : partyController.followButtonOnTap,
+                                    endorseOnTap: partyController.partyDetail
+                                                ?.page?.isEndorsed ==
+                                            true
+                                        ? () {}
+                                        : () {
+                                            partyController
+                                                .goToEndorsementRoute();
+                                          },
                                     likeOnTap: partyController
                                                 .partyDetail?.page?.isLiked ==
                                             true
                                         ? partyController.unlikeButtonOnTap
                                         : partyController.likeButtonOnTap,
-                                    followerOnTap: () {
-                                      partyController.updateStatInfoTab(0);
-                                      Get.toNamed(routeViewPartyStat,
-                                          arguments: isPrivateView!);
-                                    },
-                                    endorsedOnTap: () {
-                                      partyController.updateStatInfoTab(1);
-                                      Get.toNamed(routeViewPartyStat,
-                                          arguments: isPrivateView!);
-                                    },
-                                    volunteerOnTap: () {
-                                      partyController.updateStatInfoTab(3);
-                                      Get.toNamed(routeViewPartyStat,
-                                          arguments: isPrivateView!);
-                                    },
+                                    followerOnTap:
+                                        partyController.followersOnTap,
+                                    endorsedOnTap: partyController.endorsedOnTap,
+                                    volunteerOnTap: partyController.volunteers,
                                     becomeVolunteerOnTap: () {
-                                      Get.toNamed(routeBecomeVolunteer);
+                                      partyController.goToVolunteerRoute();
                                     },
                                     editProfileOnTap: () {
                                       partyController.updateIsParty(false);

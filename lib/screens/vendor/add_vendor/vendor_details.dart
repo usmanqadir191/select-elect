@@ -56,7 +56,7 @@ class VendorDetails extends StatelessWidget {
                     isRequired: true,
                     initialText: vendorController
                         .localAddVendor.value.vendorDetailModel?.vendorName,
-                    enabled: showAppBar == true ? false : true,
+                    enabled: true,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {

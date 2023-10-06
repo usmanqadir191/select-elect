@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -5,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -225,16 +228,20 @@ class CompareData extends StatelessWidget {
                                     )
                                   : GridView.builder(
                                       gridDelegate:
-                                          const SliverGridDelegateWithFixedCrossAxisCount(
-                                              crossAxisCount: 2,
-                                              childAspectRatio: 1 / 1.2),
+                                          SliverGridDelegateWithMaxCrossAxisExtent(
+                                        maxCrossAxisExtent: 240.w,
+                                        crossAxisSpacing: 16.h,
+                                        mainAxisSpacing: 16.h,
+                                        childAspectRatio: 1 / 1.2,
+                                      ),
                                       itemCount: homeController
                                               .findYourBallotListing?[index]
                                               .candidates
                                               ?.length ??
                                           0,
                                       shrinkWrap: true,
-                                      padding: EdgeInsets.zero,
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w, vertical: 12.h),
                                       physics:
                                           const NeverScrollableScrollPhysics(),
                                       itemBuilder: (context, dindex) {
@@ -242,11 +249,25 @@ class CompareData extends StatelessWidget {
                                           children: [
                                             GestureDetector(
                                               onTap: () {
+                                                log("id: ${homeController.findYourBallotListing![index].candidates![dindex].politicianDetail!.createdBy}");
                                                 if (homeController
                                                     .showCompare.isFalse) {
                                                   Get.put(PoliticianController(
-                                                      isPrivateView:
-                                                          false.obs));
+                                                      isPrivateView: (homeController
+                                                                  .findYourBallotListing![
+                                                                      index]
+                                                                  .candidates![
+                                                                      dindex]
+                                                                  .politicianDetail!
+                                                                  .page!
+                                                                  .createdBy !=
+                                                              Get.find<
+                                                                      UserController>()
+                                                                  .userModel
+                                                                  .value
+                                                                  .id)
+                                                          ? false.obs
+                                                          : true.obs));
                                                   Get.find<PoliticianController>()
                                                           .currentPoliticianId
                                                           .value =
@@ -268,17 +289,46 @@ class CompareData extends StatelessWidget {
                                                           .id!;
                                                   Get.find<
                                                           PoliticianController>()
-                                                      .getPoliticianDetailRequest(
-                                                          homeController
-                                                              .findYourBallotListing![
-                                                                  index]
-                                                              .candidates![
-                                                                  dindex]
-                                                              .politicianDetail!
-                                                              .id!);
+                                                      .politicianDetail = null;
+                                                  Get.find<PoliticianController>().getPoliticianDetailRequest(
+                                                      homeController
+                                                          .findYourBallotListing![
+                                                              index]
+                                                          .candidates![dindex]
+                                                          .politicianDetail!
+                                                          .id!,
+                                                      isPrivate: homeController
+                                                                  .findYourBallotListing![
+                                                                      index]
+                                                                  .candidates![
+                                                                      dindex]
+                                                                  .politicianDetail!
+                                                                  .page
+                                                                  ?.createdBy !=
+                                                              Get.find<
+                                                                      UserController>()
+                                                                  .userModel
+                                                                  .value
+                                                                  .id
+                                                          ? false
+                                                          : true);
                                                   Get.toNamed(
                                                       routeHomePoliticianProfile,
-                                                      arguments: false);
+                                                      arguments: (homeController
+                                                                  .findYourBallotListing![
+                                                                      index]
+                                                                  .candidates![
+                                                                      dindex]
+                                                                  .politicianDetail!
+                                                                  .page!
+                                                                  .createdBy !=
+                                                              Get.find<
+                                                                      UserController>()
+                                                                  .userModel
+                                                                  .value
+                                                                  .id)
+                                                          ? false
+                                                          : true);
                                                 } else {
                                                   homeController.updateCompareList(
                                                       homeController

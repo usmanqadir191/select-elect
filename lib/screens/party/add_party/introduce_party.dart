@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -53,49 +54,58 @@ class IntroduceParty extends StatelessWidget {
               WidgetSpacer(
                 height: 24.h,
               ),
-              Row(
-                children: [
-                  CommonCheckboxButton(
-                    onTap: () {
-                      partyController.localAddParty.value.is18YearsOld =
-                          !partyController.localAddParty.value.is18YearsOld!;
-                      partyController.localAddParty.value.partyDetails =
-                          PartyDetailModel();
-                      partyController.update();
-                    },
-                    svg: AppAssets.check,
-                    showBorder:
-                        partyController.localAddParty.value.is18YearsOld!
-                            ? false
-                            : true,
-                    fillColor: partyController.localAddParty.value.is18YearsOld!
-                        ? AppColors.primary
-                        : AppColors.background,
-                    boxShape: BoxShape.circle,
-                    splashRadius: 20,
-                    height: 24.h,
-                    width: 24.w,
-                  ),
-                  WidgetSpacer(
-                    width: 8.w,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      partyController.localAddParty.value.is18YearsOld =
-                          !partyController.localAddParty.value.is18YearsOld!;
-                      partyController.update();
-                    },
-                    child: Text(
-                      AppTexts.iAm18Years,
-                      style:
-                          AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+              if (Get.find<UserController>().userModel.value.dob == null ||
+                  Get.find<UserController>().userModel.value.dob == "")
+                Column(
+                  children: [
+                    Row(
+                      children: [
+                        CommonCheckboxButton(
+                          onTap: () {
+                            partyController.localAddParty.value.is18YearsOld =
+                                !partyController
+                                    .localAddParty.value.is18YearsOld!;
+                            partyController.localAddParty.value.partyDetails =
+                                PartyDetailModel();
+                            partyController.update();
+                          },
+                          svg: AppAssets.check,
+                          showBorder:
+                              partyController.localAddParty.value.is18YearsOld!
+                                  ? false
+                                  : true,
+                          fillColor:
+                              partyController.localAddParty.value.is18YearsOld!
+                                  ? AppColors.primary
+                                  : AppColors.background,
+                          boxShape: BoxShape.circle,
+                          splashRadius: 20,
+                          height: 24.h,
+                          width: 24.w,
+                        ),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            partyController.localAddParty.value.is18YearsOld =
+                                !partyController
+                                    .localAddParty.value.is18YearsOld!;
+                            partyController.update();
+                          },
+                          child: Text(
+                            AppTexts.iAm18Years,
+                            style: AppTextStyle.bodyNormalRegular
+                                .copyWith(fontSize: 16),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
-              ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                  ],
+                ),
               Row(
                 children: [
                   CommonCheckboxButton(
@@ -144,7 +154,11 @@ class IntroduceParty extends StatelessWidget {
                 width: double.infinity,
                 child: MainButton(
                   onTap: () {
-                    if (partyController.localAddParty.value.is18YearsOld!) {
+                    if (partyController.localAddParty.value.is18YearsOld! ||
+                        (Get.find<UserController>().userModel.value.dob !=
+                                null &&
+                            Get.find<UserController>().userModel.value.dob !=
+                                "")) {
                       if (partyController
                           .localAddParty.value.isAmericanCitizen!) {
                         partyController.localAddParty.value.profilePhoto = null;

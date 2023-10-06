@@ -59,12 +59,13 @@ class ProfileStateVolunteer extends StatelessWidget {
                     return Container(
                       margin: EdgeInsets.only(bottom: 24.h),
                       child: UsersListItemWidget(
-                        title: (statesController.volunteersListing?[index].user
-                                    ?.firstName ??
+                        title: (statesController.volunteersListing?[index]
+                                    .userGlobal?.firstName ??
                                 "") +
-                            (" ${statesController.volunteersListing?[index].user?.lastName ?? ""}"),
-                        subTitle:
-                            statesController.volunteersListing?[index].status,
+                            (" ${statesController.volunteersListing?[index].userGlobal?.lastName ?? ""}"),
+                        subTitle: statesController.volunteersListing?[index]
+                                .userGlobal?.address ??
+                            "",
                         isFollowed: index % 2 == 0 ? false : true,
                         onPressed: () {
                           ///TODO of accept or decline volunteer request

@@ -107,7 +107,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
     });
   }
 
-  ///function  to move to politician's details screen
+  ///function  to move to party or organization details screen
   ///
   goToPartyOrOrganizationDetailsScreen(int id, int pageId,
       {bool? removeController = true, isPublicView = true, isParty = true}) {
@@ -138,38 +138,44 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   ///function  to move to party's details screen
   ///
-  goToPartyDetailsScreen(int id, int pageId) {
+  goToPartyDetailsScreen(int id, int pageId, {bool? isPrivate = false}) {
     Get.put(PartyController(isParty: true.obs));
     Get.find<PartyController>().partyDetail = null;
     Get.find<PartyController>().update();
     Get.find<PartyController>().selectedPartyId.value = id;
     Get.find<PartyController>().currentPageId.value = pageId;
-    Get.find<PartyController>().getPartyDetailRequest(id);
-    Get.toNamed(routeViewPartyScreen, arguments: false);
+    Get.find<PartyController>().getPartyDetailRequest(id, isPrivate: false);
+    Get.toNamed(routeViewPartyScreen, arguments: isPrivate);
   }
 
   ///function  to move to organization's details screen
   ///
-  goToOrganizationDetailsScreen(int id, int pageId) {
+  goToOrganizationDetailsScreen(int id, int pageId, {bool? isPrivate = false}) {
     Get.put(PartyController(isParty: false.obs));
+    Get.find<PartyController>().isParty.value = false;
+    Get.find<PartyController>().update();
     Get.find<PartyController>().partyDetail = null;
     Get.find<PartyController>().update();
     Get.find<PartyController>().selectedPartyId.value = id;
     Get.find<PartyController>().currentPageId.value = pageId;
-    Get.find<PartyController>().getOrganizationDetailRequest(id);
-    Get.toNamed(routeViewPartyScreen, arguments: false);
+    Get.find<PartyController>()
+        .getOrganizationDetailRequest(id, isPrivate: isPrivate);
+    Get.toNamed(routeViewPartyScreen, arguments: isPrivate);
   }
 
   ///function  to move to vendor's details screen
   ///
-  goToVendorDetailsScreen(int id, int pageId) {
+  goToVendorDetailsScreen(int id, int pageId, {bool? isPrivate = false}) {
     Get.put(VendorController());
     Get.find<VendorController>().vendorOrBusinessDetail = null;
     Get.find<VendorController>().update();
     Get.find<VendorController>().currentVendorId?.value = id;
     Get.find<VendorController>().currentPageId?.value = pageId;
-    Get.find<VendorController>().getVendorOrBusinessDetailRequest(id);
-    Get.toNamed(routeViewVendor, arguments: false);
+    Get.find<VendorController>()
+        .getVendorOrBusinessDetailRequest(id, isPrivate: isPrivate);
+    Get.find<VendorController>().update();
+    Get.toNamed(routeViewVendor, arguments: isPrivate!)
+        ?.then((value) => Get.delete<VendorController>());
   }
 
   ///function  to move to vendor's details screen
@@ -206,8 +212,14 @@ class DiscoverSearchController extends GetxController implements GetxService {
           from: from, pageType: pageType, isGeneralSearch: isGeneralSearch);
     } else {
       followOnTap(
-          followableType, followableId, followerableType, followerableId,
-          from: from, pageType: pageType, isGeneralSearch: isGeneralSearch);
+        followableType,
+        followableId,
+        followerableType,
+        followerableId,
+        from: from,
+        pageType: pageType,
+        isGeneralSearch: isGeneralSearch,
+      );
     }
   }
 

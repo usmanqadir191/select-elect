@@ -1,6 +1,25 @@
-import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/model/global/page.dart';
 
-import 'VolunteerWorkTypes.dart';
+import 'volunteer_work_types.dart';
+
+class GlobalVolunteeredModel {
+  Page? page;
+  GlobalVolunteerModel? globalVolunteerModel;
+
+  GlobalVolunteeredModel({
+    this.page,
+    this.globalVolunteerModel,
+  });
+
+  GlobalVolunteeredModel.fromJson(dynamic json) {
+    page = Page.fromJson(json);
+    if (json['volunteers'] != null &&
+        (json['volunteers'].isNotEmpty ?? false)) {
+      globalVolunteerModel =
+          GlobalVolunteerModel.fromJson(json['volunteers'][0]);
+    }
+  }
+}
 
 class GlobalVolunteerModel {
   GlobalVolunteerModel({
@@ -13,7 +32,6 @@ class GlobalVolunteerModel {
     this.updatedBy,
     this.createdAt,
     this.updatedAt,
-    this.user,
     this.deletedAt,
     this.volunteerWorkTypes,
   });
@@ -35,9 +53,6 @@ class GlobalVolunteerModel {
         volunteerWorkTypes?.add(VolunteerWorkTypes.fromJson(v));
       });
     }
-    if (json['user'] != null) {
-      user = UserGlobal.fromJson(json['user']);
-    }
   }
 
   int? id;
@@ -49,7 +64,6 @@ class GlobalVolunteerModel {
   int? updatedBy;
   String? createdAt;
   String? updatedAt;
-  UserGlobal? user;
   dynamic deletedAt;
   List<VolunteerWorkTypes>? volunteerWorkTypes;
 
@@ -65,7 +79,6 @@ class GlobalVolunteerModel {
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
     map['deleted_at'] = deletedAt;
-    map['user'] = user?.toJson();
     if (volunteerWorkTypes != null) {
       map['volunteer_work_types'] =
           volunteerWorkTypes?.map((v) => v.toJson()).toList();

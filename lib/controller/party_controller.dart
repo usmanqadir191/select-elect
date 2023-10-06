@@ -9,6 +9,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
@@ -514,6 +515,47 @@ class PartyController extends GetxController
     });
   }
 
+  ///function to route the user to endorsement screen
+  ///with necessary data
+  goToEndorsementRoute() {
+    Get.put(StatesController());
+    Get.find<StatesController>().localEndorsementSetter(
+        partyDetail!.page!.id!,
+        partyDetail?.page?.partyAffiliationId != null &&
+                partyDetail?.page?.partyAffiliationId != 0
+            ? Get.find<AppConfigController>()
+                .getPartyNameFromId(partyDetail?.page?.partyAffiliationId)
+            : "",
+        partyDetail!.page!.displayName!,
+        partyDetail!.page!.profileImage ?? "",
+        null,
+        pageTypeEnums: PageTypeEnums.Political_Party);
+    Get.put(PoliticianController(isPrivateView: false.obs));
+    Get.toNamed(routeEndorse)
+        ?.then((value) => Get.delete<PoliticianController>());
+  }
+
+  ///function to route the user to become a volunteer screen
+  ///with necessary data
+  goToVolunteerRoute() {
+    Get.put(StatesController());
+    Get.find<StatesController>().localVolunteerSetter(
+        partyDetail!.id!,
+        partyDetail!.page!.id!,
+        partyDetail?.page?.partyAffiliationId != null &&
+                partyDetail?.page?.partyAffiliationId != 0
+            ? Get.find<AppConfigController>()
+                .getPartyNameFromId(partyDetail?.page?.partyAffiliationId)
+            : "",
+        partyDetail!.page!.displayName!,
+        partyDetail!.page!.profileImage ?? "",
+        null,
+        partyDetail?.page?.volunteerModel,
+        isUpdate: partyDetail?.page?.volunteerModel != null ? true : false);
+    Get.toNamed(routeBecomeVolunteer)
+        ?.then((value) => Get.delete<PoliticianController>());
+  }
+
   ///change profile picture on tap
   ///
   pickProfilePicture(String type) {
@@ -920,6 +962,7 @@ class PartyController extends GetxController
     isParty.isTrue ? tabController?.animateTo(4) : tabController?.animateTo(3);
     Get.put(StatesController());
     Get.find<StatesController>().currentId = partyDetail!.page!.id!;
+    Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
     Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
         action: StatesEnums.Likers.name);
     Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
@@ -928,19 +971,44 @@ class PartyController extends GetxController
         action: StatesEnums.Followings.name);
     Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
         action: StatesEnums.Endorsements.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Volunteers.name);
     Get.toNamed(
       routeViewPartyStat,
       arguments: true,
     );
   }
 
-  ///likes listing on tap
+  ///volunteers listing on tap
   ///
-  endorsedOnTap() {
-    isParty.isTrue ? tabController?.animateTo(3) : tabController?.animateTo(2);
+  volunteers() {
+    isParty.isTrue ? tabController?.animateTo(4) : tabController?.animateTo(3);
     Get.put(StatesController());
     Get.find<StatesController>().currentId = partyDetail!.page!.id!;
-    // if (isPrivateView.isTrue) {
+    Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Followers.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Followings.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Endorsements.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Volunteers.name);
+    Get.toNamed(
+      routeViewPartyStat,
+      arguments: true,
+    );
+  }
+
+  ///endorsed listing on tap
+  ///
+  endorsedOnTap() {
+    isParty.isTrue ? tabController?.animateTo(3) : tabController?.animateTo(1);
+    Get.put(StatesController());
+    Get.find<StatesController>().currentId = partyDetail!.page!.id!;
+    Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
     Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
         action: StatesEnums.Endorsed.name);
     Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
@@ -951,10 +1019,8 @@ class PartyController extends GetxController
         action: StatesEnums.Followings.name);
     Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
         action: StatesEnums.Endorsements.name);
-    // } else {
-    //   Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-    //       action: StatesEnums.Endorsements.name);
-    // }
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Volunteers.name);
     Get.toNamed(
       routeViewPartyStat,
       arguments: true,
@@ -964,7 +1030,7 @@ class PartyController extends GetxController
   ///followers Listing On tap
   ///
   followersOnTap() {
-    tabController?.animateTo(1);
+    tabController?.animateTo(0);
     Get.put(StatesController());
     Get.find<StatesController>().currentId = partyDetail!.page!.id!;
     Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
@@ -976,17 +1042,20 @@ class PartyController extends GetxController
         action: StatesEnums.Followings.name);
     Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
         action: StatesEnums.Endorsements.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Volunteers.name);
     Get.toNamed(
       routeViewPartyStat,
       arguments: true,
     );
   }
 
-  ///followers Listing On tap
+  ///endorsements Listing On tap
   ///
-  endorsementsOnTap() {
-    isParty.isTrue ? tabController?.animateTo(2) : null;
+  endorsementsOnTap({bool? isPrivateView = true}) {
+    isParty.isTrue ? tabController?.animateTo(1) : null;
     Get.find<StatesController>().currentId = partyDetail!.page!.id!;
+    Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
     Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
         action: StatesEnums.Endorsements.name);
     Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
@@ -995,9 +1064,11 @@ class PartyController extends GetxController
         action: StatesEnums.Followings.name);
     Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
         action: StatesEnums.Followers.name);
+    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
+        action: StatesEnums.Volunteers.name);
     Get.toNamed(
       routeViewPartyStat,
-      arguments: true,
+      arguments: isPrivateView,
     );
   }
 

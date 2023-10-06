@@ -42,10 +42,10 @@ class GeneralExpandableText extends StatelessWidget {
                   text: text,
                   style: mainTextStyle ??
                       AppTextStyle.bodySmallRegular.copyWith(
-                          color:
-                              expandableTextColor ?? AppColors.generalPrimary,
-                          fontSize: 14.sp,
-                          height: lineHeight),
+                        color: expandableTextColor ?? AppColors.generalPrimary,
+                        fontSize: 14.sp,
+                        height: lineHeight,
+                      ),
                   children: [
                     TextSpan(
                       recognizer: TapGestureRecognizer()..onTap = lessOnTap,

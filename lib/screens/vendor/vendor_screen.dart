@@ -47,11 +47,11 @@ class VendorScreen extends StatelessWidget {
               Expanded(
                 child: Container(
                   color: AppColors.background,
-                  child: TabBarView(
+                  child: const TabBarView(
                     // controller: partyController.tabController,
                     children: [
-                      const FollowingVendorsListing(),
-                      const VendorListing(),
+                      FollowingVendorsListing(),
+                      VendorListing(),
                       // DiscoverMore(
                       //   type: PageTypeEnums.Vendor.name,
                       //   hideAppBar: true,

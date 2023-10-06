@@ -163,12 +163,7 @@ class UserProfile extends StatelessWidget {
                       followingOnTap: profileViewCon.followingsOnTap,
                       followersOnTap: profileViewCon.followersOnTap,
                       endorsedOnTap: profileViewCon.endorsedOnTap,
-                      volunteeredOnTap: () {
-                        Get.find<UserController>()
-                            .timelineInfoTabController
-                            .animateTo(3);
-                        Get.toNamed(routeMyInfo);
-                      },
+                      volunteeredOnTap: profileViewCon.volunteeredONTap,
                       isPublicView: profileViewCon.isPublicView.value,
                     ),
                   ),

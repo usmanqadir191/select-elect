@@ -10,6 +10,7 @@ import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
 import 'package:select_elect/screens/components/common_info/common_info_tile.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_user_card.dart';
+import 'package:select_elect/screens/components/divider/common_divider_light_color.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/education_accordion.dart';
@@ -55,44 +56,47 @@ class ViewPartyDetailTab extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               padding: EdgeInsets.zero,
               itemBuilder: (context, index) {
-                return Container(
-                  margin: EdgeInsets.only(bottom: 16.h),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        partyController.detailList[index][0],
-                        style: AppTextStyle.headingH6
-                            .copyWith(fontSize: 20.w, height: 1.6),
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      partyController.detailList[index][0],
+                      style: AppTextStyle.headingH6
+                          .copyWith(fontSize: 20.w, height: 1.6),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(top: 4.h),
+                      child: GeneralExpandableText(
+                        max: partyController.detailList[index][1].length > 190
+                            ? 0.24
+                            : 1,
+                        mainTextStyle: AppTextStyle.bodyNormalRegular,
+                        seeTextStyle: AppTextStyle.bodyNormalBold
+                            .copyWith(color: AppColors.statesError500),
+                        isExpanded: partyController.selectIndex.value == index
+                            ? true
+                            : false,
+                        onTap: () {
+                          partyController.updateSelectedIndexOnPartyView(index);
+                        },
+                        lessOnTap: () {
+                          partyController.updateSelectedIndexOnPartyView(null);
+                        },
+                        text: partyController.detailList[index][1],
                       ),
-                      Padding(
-                        padding: EdgeInsets.only(top: 4.h),
-                        child: GeneralExpandableText(
-                          max: partyController.detailList[index][1].length > 190
-                              ? 0.24
-                              : 1,
-                          mainTextStyle: AppTextStyle.bodyNormalRegular,
-                          seeTextStyle: AppTextStyle.bodyNormalBold
-                              .copyWith(color: AppColors.statesError500),
-                          isExpanded: partyController.selectIndex.value == index
-                              ? true
-                              : false,
-                          onTap: () {
-                            partyController
-                                .updateSelectedIndexOnPartyView(index);
-                          },
-                          lessOnTap: () {
-                            partyController
-                                .updateSelectedIndexOnPartyView(null);
-                          },
-                          text: partyController.detailList[index][1],
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                    WidgetSpacer(
+                      height: 6.h,
+                    ),
+                    if (index < partyController.detailList.length - 1)
+                      const CommonDividerLightColor(),
+                  ],
                 );
               },
             ),
+          ),
+          CommonDividerLightColor(
+            padding: 16.w,
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -108,7 +112,11 @@ class ViewPartyDetailTab extends StatelessWidget {
                         true &&
                     (partyController.partyDetail?.page?.email?[0].isNotEmpty ??
                         false))
-                  CommonInfoTile(svg: AppAssets.envelope, data: emails() ?? ""),
+                  CommonInfoTile(
+                    svg: AppAssets.envelope,
+                    data: emails() ?? "",
+                    showAngleRight: false,
+                  ),
                 if (partyController
                             .partyDetail?.page?.phoneNumber?.isNotEmpty ==
                         true &&
@@ -116,12 +124,16 @@ class ViewPartyDetailTab extends StatelessWidget {
                             .partyDetail?.page?.phoneNumber?[0].isNotEmpty ??
                         false))
                   CommonInfoTile(
-                      svg: AppAssets.phoneSvg,
-                      data: partyController.partyDetail!.page!.phoneNumber![0]),
+                    svg: AppAssets.phoneSvg,
+                    data: partyController.partyDetail!.page!.phoneNumber![0],
+                    showAngleRight: false,
+                  ),
                 if (partyController.partyDetail?.page?.websiteLink != null)
                   CommonInfoTile(
-                      svg: AppAssets.globe,
-                      data: partyController.partyDetail!.page!.websiteLink!),
+                    svg: AppAssets.globe,
+                    data: partyController.partyDetail!.page!.websiteLink!,
+                    showAngleRight: false,
+                  ),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
                   child: SocialMediaAccordion(
@@ -136,13 +148,13 @@ class ViewPartyDetailTab extends StatelessWidget {
               ],
             ),
           ),
-          WidgetSpacer(
-            height: 16.h,
-          ),
           if (partyController.isParty.isTrue &&
               partyController.partyDetail?.manifesto != null)
             Column(
               children: [
+                CommonDividerLightColor(
+                  padding: 16.w,
+                ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -194,14 +206,14 @@ class ViewPartyDetailTab extends StatelessWidget {
                         ),
                       ],
                     )),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
               ],
             ),
           if (partyController.isParty.isTrue)
             Column(
               children: [
+                CommonDividerLightColor(
+                  padding: 16.w,
+                ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: Row(
@@ -250,14 +262,15 @@ class ViewPartyDetailTab extends StatelessWidget {
                     },
                   ),
                 ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      WidgetSpacer(
+                        height: 12.h,
+                      ),
+                      const CommonDividerLightColor(),
                       Text(
                         AppTexts.positionOnIssues,
                         style: AppTextStyle.headingH6

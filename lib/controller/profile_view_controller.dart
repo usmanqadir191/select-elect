@@ -85,7 +85,7 @@ class ProfileViewController extends GetxController
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
         action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
+        action: StatesEnums.Volunteered.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
@@ -130,7 +130,27 @@ class ProfileViewController extends GetxController
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
         action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
+        action: StatesEnums.Volunteers.name, type: PageTypeEnums.User.name);
+    Get.toNamed(
+      routeMyInfo,
+    );
+  }
+
+  ///likes listing on tap
+  ///
+  volunteeredONTap() {
+    Get.find<UserController>().timelineInfoTabController.animateTo(3);
+    Get.put(StatesController());
+    Get.find<StatesController>().currentId = userGlobal.value.id!;
+    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal.value);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Volunteered.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
+        action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
     Get.toNamed(
       routeMyInfo,
     );

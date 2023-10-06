@@ -277,7 +277,8 @@ class CommonApiController extends GetxController implements GetxService {
   ///
   Future<GeneralResponseModel?> endorseRequest(String endorsedableType,
       int endorsedableId, int endorsementableId, String comment,
-      {String? endorsementableType = "User"}) async {
+      {String? endorsementableType = "User",
+      PageTypeEnums? pageTypeEnums = PageTypeEnums.Politician}) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
@@ -287,9 +288,17 @@ class CommonApiController extends GetxController implements GetxService {
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         Get.put(PoliticianController(isPrivateView: false.obs));
-        if (Get.find<PoliticianController>().politicianDetail != null) {
+
+        if (Get.find<PoliticianController>().politicianDetail != null &&
+            pageTypeEnums == PageTypeEnums.Politician) {
           Get.find<PoliticianController>().getPoliticianDetailRequest(
               Get.find<PoliticianController>().politicianDetail!.id!);
+        } else if (Get.isRegistered<PartyController>() &&
+            Get.find<PartyController>().partyDetail != null &&
+            pageTypeEnums == PageTypeEnums.Political_Party) {
+          Get.find<PartyController>().getPartyDetailRequest(
+              Get.find<PartyController>().partyDetail!.id!,
+              isPrivate: false);
         }
         Util.dismiss();
         Get.back();

@@ -452,7 +452,8 @@ class DiscoverScreen extends StatelessWidget {
                                     discoverSearchController.discoverMainModel!
                                         .suggestedParties![index].details!.id!,
                                     discoverSearchController.discoverMainModel!
-                                        .suggestedParties![index].page!.id!);
+                                        .suggestedParties![index].page!.id!,
+                                    isPrivate: false);
                               },
                             ),
                           );
@@ -610,7 +611,8 @@ class DiscoverScreen extends StatelessWidget {
                                             .discoverMainModel!
                                             .suggestedOrganizations![index]
                                             .page!
-                                            .id!);
+                                            .id!,
+                                        isPrivate: false);
                               },
                             ),
                           );

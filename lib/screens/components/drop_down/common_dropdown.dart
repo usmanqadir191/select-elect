@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -166,13 +164,7 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
               cursorColor: AppColors.primary,
             ),
           ),
-          searchMatchFn: (item, test) {
-            log("search $test");
-            return item.value
-                .toString()
-                .toLowerCase()
-                .contains(test.toLowerCase());
-          },
+          searchMatchFn: widget.onSearch,
           //This to clear the search value when you close the menu
           onMenuStateChange: (isOpen) {
             if (!isOpen) {

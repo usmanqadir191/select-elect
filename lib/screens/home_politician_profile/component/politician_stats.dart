@@ -13,7 +13,6 @@ import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/common_info_note.dart';
-import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PoliticianStats extends StatelessWidget {
@@ -109,6 +108,7 @@ class PoliticianStats extends StatelessWidget {
                 ),
               isPolitician == true && state != null || county != null
                   ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         RichText(
                           text: TextSpan(
@@ -116,12 +116,12 @@ class PoliticianStats extends StatelessWidget {
                             style: AppTextStyle.captionRegular
                                 .copyWith(color: AppColors.generalPrimary),
                             children: <TextSpan>[
+                              // TextSpan(
+                              //     text: ,
+                              //     style: AppTextStyle.captionRegular.copyWith(
+                              //         color: AppColors.generalPrimary)),
                               TextSpan(
-                                  text: ' · ',
-                                  style: AppTextStyle.captionRegular.copyWith(
-                                      color: AppColors.generalPrimary)),
-                              TextSpan(
-                                  text: county ?? "",
+                                  text: county != null ? " ·  $county" : "",
                                   style: AppTextStyle.captionRegular.copyWith(
                                       color: AppColors.generalPrimary)),
                             ],
@@ -143,12 +143,13 @@ class PoliticianStats extends StatelessWidget {
             title:
                 "${AppTexts.contesting} ${AppTexts.inText} ${announceCandidacyModel?.electionYear} ${AppTexts.elections}",
             description:
-                "${AppTexts.candidateFor} ${AppTexts.contesting} ${AppTexts.forText} ${announceCandidacyModel?.position?.name ?? ""}, ${announceCandidacyModel?.stateId != null ? Get.find<AppConfigController>().getStateNameFromId(announceCandidacyModel!.stateId!) : ""}, ${announceCandidacyModel?.countyId != null ? Get.find<AppConfigController>().getCountyObjectFromStateAndCountyId(announceCandidacyModel!.stateId!, announceCandidacyModel!.countyId!)?.countyName ?? "" : ""}",
-            trailing: SvgDisplayComponent(
-              iconPath: AppAssets.arrowForward,
-              height: 11.67.h,
-              width: 5.89.w,
-            ),
+                "${AppTexts.candidateFor} ${AppTexts.contesting} ${AppTexts.forText} ${announceCandidacyModel?.position?.name ?? ""} ${announceCandidacyModel?.stateId != null ? " ${Get.find<AppConfigController>().getStateNameFromId(announceCandidacyModel!.stateId!)}" : ""} ${announceCandidacyModel?.countyId != null ? ", ${Get.find<AppConfigController>().getCountyObjectFromStateAndCountyId(announceCandidacyModel!.stateId!, announceCandidacyModel!.countyId!)?.countyName ?? " "}" : ""}",
+            // trailing:
+            // SvgDisplayComponent(
+            //   iconPath: AppAssets.arrowForward,
+            //   height: 11.67.h,
+            //   width: 5.89.w,
+            // ),
           ),
         Padding(
           padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),

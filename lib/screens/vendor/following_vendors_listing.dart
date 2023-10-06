@@ -42,7 +42,7 @@ class FollowingVendorsListing extends StatelessWidget {
                           alignment: Alignment.center,
                           child: NoPoliticianExist(
                             title: AppTexts.notFound,
-                            subTitle: AppTexts.goToDiscoverToFollowOrganization,
+                            subTitle: AppTexts.goToDiscoverToFollowVendor,
                           ))
                       : ListView.builder(
                           controller:

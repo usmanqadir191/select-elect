@@ -391,7 +391,7 @@ class AppTexts {
   static const String termsAndConditions = "Terms & Conditions";
   static const String reorderIssues = "Reorder issues";
   static const String taoAndHold =
-      "Tap & Hold to move issues up and down in your listing";
+      "Tap and hold the issues to move up and down according to your preference. You can also add a custom issue if that is not in the list";
   static const String introAnOrganization = "Introduce an Organization";
   static const String organizationGuideLine =
       "This form takes few minutes to fill. Please ensure you are providing correct information. Once the form is submitted, we’ll review it.\n\n"
@@ -520,4 +520,11 @@ class AppTexts {
       "Go to discover and follow the parties you like";
   static const goToDiscoverToFollowOrganization =
       "Go to discover and follow the organizations you like";
+  static const goToDiscoverToFollowVendor =
+      "Go to discover and follow the businesses you like";
+  static const noSuggestedOrganizationsFound =
+      "No suggested organizations found";
+  static const noSuggestedPartiesFound = "No suggested parties found";
+  static const noSuggestedVendorsFound = "No suggested businesses found";
+  static const noSuggestedUsersFound = "No suggested users found";
 }

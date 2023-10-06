@@ -19,10 +19,12 @@ import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/states_models/EndorsedModel.dart';
 import 'package:select_elect/model/global/states_models/Endorsement.dart';
-import 'package:select_elect/model/global/states_models/GlobalVolunteerModel.dart';
-import 'package:select_elect/model/global/states_models/VolunteerWorkTypes.dart';
 import 'package:select_elect/model/global/states_models/follower.dart';
 import 'package:select_elect/model/global/states_models/following.dart';
+import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
+import 'package:select_elect/model/global/states_models/global_volunteered_model.dart'
+    as volunteered;
+import 'package:select_elect/model/global/states_models/volunteer_work_types.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/endorsement_model.dart';
@@ -54,8 +56,8 @@ class StatesController extends GetxController {
   List<Follower>? likers;
   List<Endorsement>? endorsements;
   List<EndorsedModel>? endorsedListing;
-  List<GlobalVolunteerModel>? volunteersListing;
-  List<EndorsedModel>? volunteeredListing;
+  List<GlobalVolunteers>? volunteersListing;
+  List<volunteered.GlobalVolunteeredModel>? volunteeredListing;
   int? currentId;
 
   ///pagination models
@@ -121,7 +123,7 @@ class StatesController extends GetxController {
     followingsCount.value = page.followingsCount ?? 0;
     endorsedCount.value = page.likesCount ?? 0;
     volunteeredCount.value = page.volunteeredCount ?? 0;
-    endorsementsCount.value = page.endorsementsCount ?? 0;
+    endorsementsCount.value = page.endorsedCount ?? 0;
     endorsedCount.value = page.endorsedCount ?? 0;
     volunteersCount.value = page.volunteersCount ?? 0;
     update();
@@ -130,14 +132,20 @@ class StatesController extends GetxController {
   ///data assignment of user whom we are volunteering
   ///
   localEndorsementSetter(int id, String partyName, String displayName,
-      String profileImage, PoliticalExperienceModel politicalExperienceModel) {
-    localEndorsementModel?.endorseAbleModel = VolunteerAbleModel();
-    localEndorsementModel?.endorseAbleModel?.id = id;
-    localEndorsementModel?.endorseAbleModel?.partyName = partyName;
-    localEndorsementModel?.endorseAbleModel?.displayName = displayName;
-    localEndorsementModel?.endorseAbleModel?.profileImage = profileImage;
-    localEndorsementModel?.endorseAbleModel?.currentOrLastPosition =
-        politicalExperienceModel;
+      String profileImage, PoliticalExperienceModel? politicalExperienceModel,
+      {PageTypeEnums? pageTypeEnums = PageTypeEnums.Politician}) {
+    try {
+      localEndorsementModel?.endorseAbleModel = VolunteerAbleModel();
+      localEndorsementModel?.endorseAbleModel?.id = id;
+      localEndorsementModel?.endorseAbleModel?.partyName = partyName;
+      localEndorsementModel?.endorseAbleModel?.displayName = displayName;
+      localEndorsementModel?.endorseAbleModel?.profileImage = profileImage;
+      localEndorsementModel?.endorseAbleModel?.currentOrLastPosition =
+          politicalExperienceModel;
+      localEndorsementModel?.pageTypeEnums = pageTypeEnums;
+    } catch (e) {
+      log("exception in go to endorse => ${e.toString()}");
+    }
     update();
   }
 
@@ -149,9 +157,10 @@ class StatesController extends GetxController {
       String partyName,
       String displayName,
       String profileImage,
-      PoliticalExperienceModel politicalExperienceModel,
+      PoliticalExperienceModel? politicalExperienceModel,
       GlobalVolunteerModel? globalVolunteerModel,
-      {bool? isUpdate = false}) {
+      {bool? isUpdate = false,
+      PageTypeEnums? pageTypeEnums = PageTypeEnums.Politician}) {
     localVolunteerModel?.volunteerAbleModel = VolunteerAbleModel();
     localVolunteerModel?.volunteerAbleModel?.id = id;
     localVolunteerModel?.volunteerAbleModel?.pageId = pageId;
@@ -462,17 +471,38 @@ class StatesController extends GetxController {
       {bool? updatePage = false}) {
     if (updatePage!) {
       volunteersListing ??= [];
-      volunteersListing!.addAll(List<GlobalVolunteerModel>.from(
-          generalResponseModel?.data
-              .map((e) => GlobalVolunteerModel.fromJson(e))).toList());
-    } else {
-      volunteersListing = List<GlobalVolunteerModel>.from(generalResponseModel
+      volunteersListing!.addAll(List<GlobalVolunteers>.from(generalResponseModel
           ?.data
-          .map((e) => GlobalVolunteerModel.fromJson(e))).toList();
+          .map((e) => GlobalVolunteers.fromJson(e))).toList());
+    } else {
+      volunteersListing = List<GlobalVolunteers>.from(generalResponseModel?.data
+          .map((e) => GlobalVolunteers.fromJson(e))).toList();
     }
     volunteersPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
     volunteersListing ??= [];
+    update();
+  }
+
+  ///updating volunteered data
+  ///
+  addDataToVolunteeredListing(GeneralResponseModel? generalResponseModel,
+      {bool? updatePage = false}) {
+    if (updatePage!) {
+      volunteeredListing ??= [];
+      volunteeredListing!.addAll(List<volunteered.GlobalVolunteeredModel>.from(
+              generalResponseModel?.data
+                  .map((e) => volunteered.GlobalVolunteeredModel.fromJson(e)))
+          .toList());
+    } else {
+      volunteeredListing = List<volunteered.GlobalVolunteeredModel>.from(
+              generalResponseModel?.data
+                  .map((e) => volunteered.GlobalVolunteeredModel.fromJson(e)))
+          .toList();
+    }
+    volunteeredPagination =
+        generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
+    volunteeredListing ??= [];
     update();
   }
 
@@ -541,7 +571,7 @@ class StatesController extends GetxController {
           addDataToVolunteersListing(generalResponseModel,
               updatePage: updatePage);
         } else if (action == StatesEnums.Volunteered.name) {
-          addDataToEndorsedListing(generalResponseModel,
+          addDataToVolunteeredListing(generalResponseModel,
               updatePage: updatePage);
         }
       } else if (generalResponseModel?.status?.success == false &&
@@ -695,8 +725,15 @@ class StatesController extends GetxController {
               .becomeVolunteerRequest(localVolunteerModel);
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
-        if (Get.isRegistered<PoliticianController>()) {
+        if (Get.isRegistered<PoliticianController>() &&
+            localVolunteerModel.pageTypeEnums == PageTypeEnums.Politician) {
           Get.find<PoliticianController>().getPoliticianDetailRequest(
+              localVolunteerModel.volunteerAbleModel!.id!,
+              isPrivate: false);
+        } else if (Get.isRegistered<PartyController>() &&
+            localVolunteerModel.pageTypeEnums ==
+                PageTypeEnums.Political_Party) {
+          Get.find<PartyController>().getPartyDetailRequest(
               localVolunteerModel.volunteerAbleModel!.id!,
               isPrivate: false);
         }

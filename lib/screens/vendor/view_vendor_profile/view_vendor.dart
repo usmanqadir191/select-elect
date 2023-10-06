@@ -94,8 +94,9 @@ class ViewVendorScreen extends StatelessWidget {
                       headerSliverBuilder: (context, innerBoxIsScrolled) {
                         return [
                           if (vendorController
-                                  .vendorOrBusinessDetail?.page?.status ==
-                              "non_verified")
+                                      .vendorOrBusinessDetail?.page?.status ==
+                                  "non_verified" &&
+                              isPrivateView!)
                             SliverToBoxAdapter(
                               child: Container(
                                 color: AppColors.primary100,
@@ -173,14 +174,8 @@ class ViewVendorScreen extends StatelessWidget {
                             editProfileOnTap: () {
                               Get.toNamed(routeEditVendorProfile);
                             },
-                            followerOnTap: () {
-                              vendorController.updateStatInfoTab(0);
-                              Get.toNamed(routeViewVendorStats);
-                            },
-                            likesOnTap: () {
-                              vendorController.updateStatInfoTab(1);
-                              Get.toNamed(routeViewVendorStats);
-                            },
+                            followerOnTap: vendorController.followersOnTap,
+                            likesOnTap: vendorController.likesOnTap,
                             isPrivateView: isPrivateView!,
                           )),
                           SliverPersistentHeader(

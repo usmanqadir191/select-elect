@@ -86,7 +86,8 @@ class UsersListItemWidget extends StatelessWidget {
             ),
           ),
         ),
-        if (showArrowForward == false)
+        if (showArrowForward == false &&
+            (onFollowTap != null || unfollowOnTap != null))
           MainButton(
             onTap: isFollowed! ? unfollowOnTap : onFollowTap,
             title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
@@ -96,7 +97,7 @@ class UsersListItemWidget extends StatelessWidget {
                 .copyWith(color: AppColors.white, fontSize: 14.sp),
             isActive: true,
           )
-        else
+        else if (showArrowForward == true)
           SvgPicture.asset(AppAssets.arrowForward),
       ],
     );

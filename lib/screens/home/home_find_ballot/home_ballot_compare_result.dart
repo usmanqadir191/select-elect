@@ -6,6 +6,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -62,8 +63,15 @@ class HomeBallotCompareResult extends StatelessWidget {
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            Get.put(
-                                PoliticianController(isPrivateView: false.obs));
+                            Get.put(PoliticianController(
+                                isPrivateView:
+                                    homeController.compareResult.first.id! !=
+                                            Get.find<UserController>()
+                                                .userModel
+                                                .value
+                                                .id
+                                        ? false.obs
+                                        : true.obs));
                             Get.find<PoliticianController>()
                                 .currentPoliticianId
                                 .value = homeController.compareResult.first.id!;
@@ -71,11 +79,31 @@ class HomeBallotCompareResult extends StatelessWidget {
                                     .currentPageId
                                     .value =
                                 homeController.compareResult.first.page!.id!;
+                            Get.find<PoliticianController>().politicianDetail =
+                                null;
                             Get.find<PoliticianController>()
                                 .getPoliticianDetailRequest(
-                                    homeController.compareResult.first.id!);
-                            Get.toNamed(routeHomePoliticianProfile,
-                                arguments: false);
+                              homeController.compareResult.first.id!,
+                              isPrivate:
+                                  homeController.compareResult.first.id! !=
+                                          Get.find<UserController>()
+                                              .userModel
+                                              .value
+                                              .id
+                                      ? false
+                                      : true,
+                            );
+                            Get.toNamed(
+                              routeHomePoliticianProfile,
+                              arguments:
+                                  homeController.compareResult.first.id! !=
+                                          Get.find<UserController>()
+                                              .userModel
+                                              .value
+                                              .id
+                                      ? false
+                                      : true,
+                            );
                           },
                           child: Column(
                             children: [
@@ -136,8 +164,15 @@ class HomeBallotCompareResult extends StatelessWidget {
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            Get.put(
-                                PoliticianController(isPrivateView: false.obs));
+                            Get.put(PoliticianController(
+                                isPrivateView:
+                                    homeController.compareResult.last.id! !=
+                                            Get.find<UserController>()
+                                                .userModel
+                                                .value
+                                                .id
+                                        ? false.obs
+                                        : true.obs));
                             Get.find<PoliticianController>().politicianDetail =
                                 null;
                             Get.find<PoliticianController>().update();
@@ -148,11 +183,28 @@ class HomeBallotCompareResult extends StatelessWidget {
                                     .currentPageId
                                     .value =
                                 homeController.compareResult.last.page!.id!;
+                            Get.find<PoliticianController>().politicianDetail =
+                                null;
                             Get.find<PoliticianController>()
                                 .getPoliticianDetailRequest(
-                                    homeController.compareResult.last.id!);
+                                    homeController.compareResult.last.id!,
+                                    isPrivate: homeController
+                                                .compareResult.first.id! !=
+                                            Get.find<UserController>()
+                                                .userModel
+                                                .value
+                                                .id
+                                        ? false
+                                        : true);
                             Get.toNamed(routeHomePoliticianProfile,
-                                arguments: false);
+                                arguments:
+                                    homeController.compareResult.last.id! !=
+                                            Get.find<UserController>()
+                                                .userModel
+                                                .value
+                                                .id
+                                        ? false
+                                        : true);
                           },
                           child: Column(
                             children: [
@@ -540,8 +592,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.facebookSvg,
-                                                  height: 20.w,
-                                                  width: 20.w,
+                                                  height: 14.w,
+                                                  width: 14.w,
                                                 )),
                                               ),
                                             ),
@@ -564,38 +616,35 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.twitterSvg,
-                                                  height: 20.w,
-                                                  width: 20.w,
+                                                  height: 14.w,
+                                                  width: 14.w,
                                                 )),
                                               ),
                                             ),
                                           if (homeController.compareResult.first
                                                   .page?.youtubeLink !=
                                               null)
-                                            if (homeController.compareResult
-                                                    .first.page?.youtubeLink !=
-                                                null)
-                                              GestureDetector(
-                                                onTap: () {
-                                                  functionToLaunchURL(
-                                                      homeController
-                                                          .compareResult
-                                                          .first
-                                                          .page!
-                                                          .youtubeLink!);
-                                                },
-                                                child: Padding(
-                                                  padding: const EdgeInsets
-                                                          .symmetric(
-                                                      horizontal: 2.0),
-                                                  child: CircleBorderedBox(
-                                                      child: SvgPicture.asset(
-                                                    AppAssets.youtubeSvG,
-                                                    height: 20.h,
-                                                    width: 20.h,
-                                                  )),
-                                                ),
+                                            GestureDetector(
+                                              onTap: () {
+                                                functionToLaunchURL(
+                                                    homeController
+                                                        .compareResult
+                                                        .first
+                                                        .page!
+                                                        .youtubeLink!);
+                                              },
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 2.0),
+                                                child: CircleBorderedBox(
+                                                    child: SvgPicture.asset(
+                                                  AppAssets.youtubeSvG,
+                                                  height: 14.h,
+                                                  width: 14.h,
+                                                )),
                                               ),
+                                            ),
                                           if (homeController.compareResult.first
                                                   .page?.linkedInLink !=
                                               null)
@@ -615,8 +664,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.linkedIcon,
-                                                  height: 20.h,
-                                                  width: 20.h,
+                                                  height: 14.h,
+                                                  width: 14.h,
                                                 )),
                                               ),
                                             ),
@@ -630,7 +679,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                       margin: EdgeInsets.only(top: 2.h),
                                       child: Row(
                                         children: [
-                                          if (homeController.compareResult.first
+                                          if (homeController.compareResult.last
                                                   .page?.facebookLink !=
                                               null)
                                             GestureDetector(
@@ -638,7 +687,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 functionToLaunchURL(
                                                     homeController
                                                         .compareResult
-                                                        .first
+                                                        .last
                                                         .page!
                                                         .facebookLink!);
                                               },
@@ -649,8 +698,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.facebookSvg,
-                                                  height: 20.w,
-                                                  width: 20.w,
+                                                  height: 14.w,
+                                                  width: 14.w,
                                                 )),
                                               ),
                                             ),
@@ -662,7 +711,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 functionToLaunchURL(
                                                     homeController
                                                         .compareResult
-                                                        .first
+                                                        .last
                                                         .page!
                                                         .twitterLink!);
                                               },
@@ -673,38 +722,35 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.twitterSvg,
-                                                  height: 20.w,
-                                                  width: 20.w,
+                                                  height: 14.w,
+                                                  width: 14.w,
                                                 )),
                                               ),
                                             ),
                                           if (homeController.compareResult.last
                                                   .page?.youtubeLink !=
                                               null)
-                                            if (homeController.compareResult
-                                                    .last.page?.youtubeLink !=
-                                                null)
-                                              GestureDetector(
-                                                onTap: () {
-                                                  functionToLaunchURL(
-                                                      homeController
-                                                          .compareResult
-                                                          .first
-                                                          .page!
-                                                          .youtubeLink!);
-                                                },
-                                                child: Padding(
-                                                  padding: const EdgeInsets
-                                                          .symmetric(
-                                                      horizontal: 2.0),
-                                                  child: CircleBorderedBox(
-                                                      child: SvgPicture.asset(
-                                                    AppAssets.youtubeSvG,
-                                                    height: 20.h,
-                                                    width: 20.h,
-                                                  )),
-                                                ),
+                                            GestureDetector(
+                                              onTap: () {
+                                                functionToLaunchURL(
+                                                    homeController
+                                                        .compareResult
+                                                        .last
+                                                        .page!
+                                                        .youtubeLink!);
+                                              },
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 2.0),
+                                                child: CircleBorderedBox(
+                                                    child: SvgPicture.asset(
+                                                  AppAssets.youtubeSvG,
+                                                  height: 14.h,
+                                                  width: 14.h,
+                                                )),
                                               ),
+                                            ),
                                           if (homeController.compareResult.last
                                                   .page?.linkedInLink !=
                                               null)
@@ -713,7 +759,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 functionToLaunchURL(
                                                     homeController
                                                         .compareResult
-                                                        .first
+                                                        .last
                                                         .page!
                                                         .linkedInLink!);
                                               },
@@ -724,8 +770,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.linkedIcon,
-                                                  height: 20.h,
-                                                  width: 20.h,
+                                                  height: 14.h,
+                                                  width: 14.h,
                                                 )),
                                               ),
                                             ),

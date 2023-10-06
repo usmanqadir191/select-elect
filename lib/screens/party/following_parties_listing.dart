@@ -83,6 +83,7 @@ class FollowingPartiesListing extends StatelessWidget {
                                   errorImage: splitFullNameToFirstAndLastName(partyController.followingParties![index].followablePage!.displayName!),
                                   about: partyController.followingParties?[index].followablePage?.about,
                                   onTap: () {
+                                    partyController.partyDetail = null;
                                     partyController.getPartyDetailRequest(
                                         partyController.followingParties![index]
                                             .followablePage!.pageableId!,
