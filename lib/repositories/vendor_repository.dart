@@ -71,6 +71,7 @@ class VendorRepository extends ApiHelper {
             "${super.getApiUrls()[updateVendorOrBusinessDetail]!}${addVendorModel.selectedVendorId}"),
         super.getAuthHeader(),
         <String, dynamic>{
+          "name": addVendorModel.vendorDetailModel?.vendorName,
           "is_union_shop":
               addVendorModel.vendorDetailModel?.isUnionShop.toString(),
           "about": addVendorModel.vendorDetailModel?.about,

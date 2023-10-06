@@ -21,6 +21,7 @@ import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/states_models/following.dart';
+import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
 import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
@@ -79,6 +80,7 @@ class PoliticianController extends GetxController
   TextEditingController positionController = TextEditingController();
 
   Rx<PositionOnIssueLocal>? positionOnIssueLocal = PositionOnIssueLocal().obs;
+  RxString selectAdminRole = "Editor".obs;
 
   ///listing scroll controllers
   ///
@@ -99,7 +101,7 @@ class PoliticianController extends GetxController
 
   @override
   void onInit() {
-    tabController = TabController(length: 3, vsync: this);
+    tabController = TabController(length: 2, vsync: this);
     if (isPrivateView.isTrue) {
       getPoliticiansListingRequest();
       getFollowingPoliticiansListing(
@@ -791,23 +793,35 @@ class PoliticianController extends GetxController
           isGeneralSearch: discoverSearchController.isGeneralSearch.value,
         );
       }
+      if (Get.isRegistered<StatesController>()) {
+        Get.find<StatesController>().followUnFollowEffectForFollowers(
+          politicianDetail!.page!.id!,
+        );
+      }
       update();
     }
   }
 
   ///unfollow button On tap
   ///
-  unfollowButtonOnTap() async {
+  unfollowButtonOnTap({bool? fromFollowing = false, int? id}) async {
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().unfollowRequest(
             PageTypeEnums.Page.name,
-            politicianDetail!.page!.id!,
+            id ?? politicianDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      politicianDetail?.page?.isFollowed = false;
-      politicianDetail?.page?.followersCount =
-          politicianDetail?.page?.followersCount - 1;
-      // getPoliticianDetailRequest(politicianDetail!.id!);
+      if (fromFollowing!) {
+        followingPoliticians
+            ?.removeWhere((element) => element.followableId == id);
+      } else {
+        followingPoliticians?.removeWhere(
+            (element) => element.followableId == politicianDetail!.page!.id!);
+        politicianDetail?.page?.isFollowed = false;
+        politicianDetail?.page?.followersCount =
+            politicianDetail?.page?.followersCount - 1;
+      }
+      update();
       if (Get.isRegistered<DiscoverSearchController>()) {
         DiscoverSearchController discoverSearchController =
             Get.find<DiscoverSearchController>();
@@ -833,6 +847,14 @@ class PoliticianController extends GetxController
             isUnfollow: true);
       }
       update();
+    }
+    if (Get.isRegistered<StatesController>()) {
+      Get.find<StatesController>().followUnFollowEffectForFollowers(
+        politicianDetail!.page!.id!,
+      );
+      Get.find<StatesController>().followUnFollowEffectForFollowings(
+        politicianDetail!.page!.id!,
+      );
     }
   }
 
@@ -925,6 +947,7 @@ class PoliticianController extends GetxController
   ///followers Listing On tap
   ///
   followersOnTap() {
+    Get.find<HomeController>().tabController.animateTo(0);
     Get.put(StatesController());
     Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
     Get.find<StatesController>()
@@ -934,7 +957,32 @@ class PoliticianController extends GetxController
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
         action: StatesEnums.Likers.name);
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Followings.name);
+        action: StatesEnums.Volunteers.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Endorsements.name);
+    Get.toNamed(
+      routePoliticianProfileStats,
+      arguments: [
+        isPrivateView.value,
+        politicianDetail?.page?.displayName ?? ""
+      ],
+    );
+  }
+
+  ///volunteers  Listing On tap
+  ///
+  volunteersOnTap() {
+    Get.find<HomeController>().tabController.animateTo(4);
+    Get.put(StatesController());
+    Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
+    Get.find<StatesController>()
+        .updatePageStatesTotalCount(politicianDetail!.page!);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Followers.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
+        action: StatesEnums.Volunteers.name);
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
         action: StatesEnums.Endorsements.name);
     Get.toNamed(
@@ -1567,7 +1615,28 @@ class PoliticianController extends GetxController
             : "",
         politicianDetail!.page!.displayName!,
         politicianDetail!.page!.profileImage ?? "",
-        getPoliticalExperienceFromList() ?? PoliticalExperienceModel());
+        getPoliticalExperienceFromList() ?? PoliticalExperienceModel(),
+        null);
+    Get.toNamed(routeBecomeVolunteer);
+  }
+
+  ///function to route the user to become a volunteer screen
+  ///with necessary data
+  goToUpdateVolunteerDetails(GlobalVolunteerModel globalVolunteerModel) {
+    Get.put(StatesController());
+    Get.find<StatesController>().localVolunteerSetter(
+        politicianDetail!.id!,
+        politicianDetail!.page!.id!,
+        politicianDetail?.page?.partyAffiliationId != null &&
+                politicianDetail?.page?.partyAffiliationId != 0
+            ? Get.find<AppConfigController>()
+                .getPartyNameFromId(politicianDetail?.page?.partyAffiliationId)
+            : "",
+        politicianDetail!.page!.displayName!,
+        politicianDetail!.page!.profileImage ?? "",
+        getPoliticalExperienceFromList() ?? PoliticalExperienceModel(),
+        globalVolunteerModel,
+        isUpdate: true);
     Get.toNamed(routeBecomeVolunteer);
   }
 

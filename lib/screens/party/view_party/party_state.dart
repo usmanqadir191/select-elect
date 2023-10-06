@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_endorsement.dart';
-import 'package:select_elect/screens/party/view_party/party_state_pages/party_endorsements.dart';
-import 'package:select_elect/screens/party/view_party/party_state_pages/party_follower.dart';
-import 'package:select_elect/screens/party/view_party/party_state_pages/party_like.dart';
-import 'package:select_elect/screens/party/view_party/party_state_pages/party_volunteer.dart';
+import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_followers.dart';
+import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_likes.dart';
+import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_volunteer.dart';
+import 'package:select_elect/screens/user_profile/components/user_profile_state_endorsed.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class PartyStates extends StatelessWidget {
@@ -27,7 +28,9 @@ class PartyStates extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: customAppBar(
             showBackButton: true,
-            title: partyController.isParty.isTrue ? title : "New Organization Info",
+            title: !isPrivateView!
+                ? null
+                : partyController.partyDetail?.page?.displayName,
             titleWidget: title == null
                 ? RichText(
                     text: TextSpan(
@@ -35,7 +38,8 @@ class PartyStates extends StatelessWidget {
                       style: AppTextStyle.headingH6,
                       children: <TextSpan>[
                         TextSpan(
-                            text: ' (10)',
+                            text:
+                                " (${Get.find<StatesController>().endorsementsCount})",
                             style: AppTextStyle.bodySmallRegular
                                 .copyWith(color: AppColors.generalSecondary)),
                       ],
@@ -64,27 +68,24 @@ class PartyStates extends StatelessWidget {
                             : organizationTab,
                         controller: partyController.tabController,
                         isScrollable: true,
-                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 16.w, vertical: 8.h)),
                     Expanded(
                       child: TabBarView(
                         controller: partyController.tabController,
                         children: [
-                          const PartyFollowers(),
+                          const ProfileStateFollowers(),
                           Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 16.w),
-                            child: const PartyEndorsement(
-                              isPrivateView: true,
-                            ),
-                          ),
+                              padding: EdgeInsets.symmetric(horizontal: 16.w),
+                              child: ProfileStateEndorsement(
+                                title: AppTexts.endorsements,
+                                isPrivateView: isPrivateView,
+                              )),
                           Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 16.w),
-                            child: const PartyEndorsement(
-                              isPrivateView: true,
-                              title: AppTexts.endorsed,
-                            ),
-                          ),
-                          const PartyLikes(),
-                          const PartyVolunteers(),
+                              padding: EdgeInsets.symmetric(horizontal: 16.w),
+                              child: const UserProfileStateEndorsed()),
+                          const ProfileStateLikes(),
+                          const ProfileStateVolunteer(),
                         ],
                       ),
                     ),

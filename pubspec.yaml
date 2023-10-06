@@ -59,6 +59,7 @@ dependencies:
   autocomplete_textfield: ^2.0.1
   google_places_flutter: ^2.0.6
   geocoding: ^2.1.0
+  dropdown_search: ^5.0.6
 
   #device info package
   device_info_plus: ^9.0.3

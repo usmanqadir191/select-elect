@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -16,6 +18,7 @@ class UsersListItemWidget extends StatelessWidget {
   final Function()? onPressed;
   final Function()? onFollowTap;
   final Function()? unfollowOnTap;
+  final bool? showArrowForward;
 
   const UsersListItemWidget(
       {Key? key,
@@ -25,7 +28,8 @@ class UsersListItemWidget extends StatelessWidget {
       this.isFollowed,
       this.onPressed,
       this.onFollowTap,
-      this.unfollowOnTap})
+      this.unfollowOnTap,
+      this.showArrowForward = false})
       : super(key: key);
 
   @override
@@ -82,15 +86,19 @@ class UsersListItemWidget extends StatelessWidget {
             ),
           ),
         ),
-        MainButton(
-          onTap: isFollowed! ? unfollowOnTap : onFollowTap,
-          title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
-          padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
-          textColor: AppColors.white,
-          titleStyle: AppTextStyle.bodySmallBold
-              .copyWith(color: AppColors.white, fontSize: 14.sp),
-          isActive: true,
-        )
+        if (showArrowForward == false &&
+            (onFollowTap != null || unfollowOnTap != null))
+          MainButton(
+            onTap: isFollowed! ? unfollowOnTap : onFollowTap,
+            title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
+            padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+            textColor: AppColors.white,
+            titleStyle: AppTextStyle.bodySmallBold
+                .copyWith(color: AppColors.white, fontSize: 14.sp),
+            isActive: true,
+          )
+        else if (showArrowForward == true)
+          SvgPicture.asset(AppAssets.arrowForward),
       ],
     );
   }

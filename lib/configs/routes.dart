@@ -478,11 +478,13 @@ class Routes {
       )),
     ),
     GetPage(
-      name: routeViewPartyScreen,
-      page: () => TKDismiss(ViewPartyScreen(
-        isPrivateView: Get.arguments as bool,
-      )),
-    ),
+        name: routeViewPartyScreen,
+        page: () => TKDismiss(ViewPartyScreen(
+              isPrivateView: Get.arguments as bool,
+            )),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<StatesController>(() => StatesController());
+        })),
     GetPage(
       name: routeVerifyPartyDocuments,
       page: () => TKDismiss(PartyVerifyDocument(
@@ -491,9 +493,11 @@ class Routes {
     ),
     GetPage(
       name: routeViewPartyStat,
-      page: () => TKDismiss(PartyStates(
-        isPrivateView: Get.arguments as bool,
-      )),
+      page: () => TKDismiss(
+        PartyStates(
+          isPrivateView: Get.arguments as bool,
+        ),
+      ),
     ),
     GetPage(
       name: routeOrganizationDetail,
@@ -540,11 +544,13 @@ class Routes {
       )),
     ),
     GetPage(
-      name: routeViewVendor,
-      page: () => TKDismiss(ViewVendorScreen(
-        isPrivateView: Get.arguments as bool,
-      )),
-    ),
+        name: routeViewVendor,
+        page: () => TKDismiss(ViewVendorScreen(
+              isPrivateView: Get.arguments as bool,
+            )),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<StatesController>(() => StatesController());
+        })),
     GetPage(
       name: routeVendorVerificationDocs,
       page: () => TKDismiss(VendorVerifyDocument(

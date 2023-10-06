@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -144,27 +142,29 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
               expands: true,
               maxLines: null,
               controller: editingController,
+              style: AppTextStyle.bodySmallRegular,
               decoration: InputDecoration(
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 8,
-                ),
-                hintText: 'Search for an item...',
-                hintStyle: const TextStyle(fontSize: 12),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
+                  isDense: true,
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 0,
+                    vertical: 8.h,
+                  ),
+                  hintText: 'Search for an item...',
+                  hintStyle: const TextStyle(
+                    fontSize: 12,
+                  ),
+                  enabledBorder: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: AppColors.generalPlaceHolder)),
+                  focusedBorder: const UnderlineInputBorder(
+                      borderSide: BorderSide(color: AppColors.primary)),
+                  border: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: AppColors.generalPlaceHolder))),
+              cursorColor: AppColors.primary,
             ),
           ),
-          searchMatchFn: (item, test) {
-            log("search $test");
-            return item.value
-                .toString()
-                .toLowerCase()
-                .contains(test.toLowerCase());
-          },
+          searchMatchFn: widget.onSearch,
           //This to clear the search value when you close the menu
           onMenuStateChange: (isOpen) {
             if (!isOpen) {

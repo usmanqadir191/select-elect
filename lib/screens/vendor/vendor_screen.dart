@@ -6,11 +6,10 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
-import 'package:select_elect/screens/discover/discover_more.dart';
+import 'package:select_elect/screens/vendor/following_vendors_listing.dart';
 import 'package:select_elect/screens/vendor/vendor_listing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -38,7 +37,7 @@ class VendorScreen extends StatelessWidget {
               )
             ]),
         body: DefaultTabController(
-          length: 3,
+          length: 2,
           child: Column(
             children: [
               commonTabBar(politiciansTab,
@@ -48,15 +47,15 @@ class VendorScreen extends StatelessWidget {
               Expanded(
                 child: Container(
                   color: AppColors.background,
-                  child: TabBarView(
+                  child: const TabBarView(
                     // controller: partyController.tabController,
                     children: [
-                      const VendorListing(),
-                      Container(),
-                      DiscoverMore(
-                        type: PageTypeEnums.Vendor.name,
-                        hideAppBar: true,
-                      ),
+                      FollowingVendorsListing(),
+                      VendorListing(),
+                      // DiscoverMore(
+                      //   type: PageTypeEnums.Vendor.name,
+                      //   hideAppBar: true,
+                      // ),
                     ],
                   ),
                 ),

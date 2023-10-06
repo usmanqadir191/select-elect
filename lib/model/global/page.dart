@@ -1,3 +1,4 @@
+import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 
@@ -38,7 +39,11 @@ class Page {
       this.isLiked = false,
       this.isEndorsed = false,
       this.isVolunteered = false,
-      this.isUnderReview = false});
+      this.isUnderReview = false,
+      this.createdBy,
+      this.createdAt,
+      this.updatedBy,
+      this.updatedAt});
 
   Page.fromJson(dynamic json) {
     id = json['id'];
@@ -102,6 +107,13 @@ class Page {
         positionOnIssues?.first.isOpened = true;
       }
     }
+    if (json['volunteer'] != null && json['volunteer'] != "") {
+      volunteerModel = GlobalVolunteerModel.fromJson(json['volunteer']);
+    }
+    createdBy = json['created_by'];
+    updatedBy = json['updated_by'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
   }
 
   int? id;
@@ -141,6 +153,11 @@ class Page {
       isVolunteered = false,
       isUnderReview = false;
   List<PositionOnIssueLocal>? positionOnIssues;
+  GlobalVolunteerModel? volunteerModel;
+  int? createdBy;
+  int? updatedBy;
+  String? createdAt;
+  String? updatedAt;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -171,6 +188,10 @@ class Page {
     map['endorsements_count'] = endorsementsCount;
     map['likes_count'] = likesCount;
     map['volunteers_count'] = volunteersCount;
+    map['created_by'] = createdBy;
+    map['updated_by'] = updatedBy;
+    map['created_at'] = createdAt;
+    map['updated_at'] = updatedAt;
     return map;
   }
 }

@@ -38,7 +38,9 @@ class VendorVerifyDocument extends StatelessWidget {
                 height: 8.h,
               ),
               Text(
-                AppTexts.verifyDocuments,
+                showAppBar == false
+                    ? AppTexts.verifyDocuments
+                    : AppTexts.verifyDocumentsChooseOne,
                 style: AppTextStyle.headingsH5,
               ),
               WidgetSpacer(
@@ -209,53 +211,62 @@ class VendorVerifyDocument extends StatelessWidget {
                     ),
                   ],
                 ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              CommonRadioTile(
-                height: 28.h,
-                selectedValue:
-                    vendorCon.localVerificationModel.value.documentValue ?? "",
-                radioButtonValue: AppTexts.skip,
-                isImageRequired: false,
-                onPressed: () {
-                  vendorCon.localVerificationModel.value.documentType =
-                      AppTexts.skip;
-                  vendorCon.localVerificationModel.value.documentValue =
-                      AppTexts.skip;
-                  vendorCon.update();
-                },
-              ),
-              if (showAppBar == true)
-                WidgetSpacer(
-                  height: 24.h,
+              if (showAppBar == false)
+                Column(
+                  children: [
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    CommonRadioTile(
+                      height: 28.h,
+                      selectedValue: vendorCon
+                              .localVerificationModel.value.documentValue ??
+                          "",
+                      radioButtonValue: AppTexts.skip,
+                      isImageRequired: false,
+                      onPressed: () {
+                        vendorCon.localVerificationModel.value.documentType =
+                            AppTexts.skip;
+                        vendorCon.localVerificationModel.value.documentValue =
+                            AppTexts.skip;
+                        vendorCon.update();
+                      },
+                    ),
+                  ],
                 ),
               if (showAppBar == true)
-                SizedBox(
-                  width: double.infinity,
-                  child: MainButton(
-                      onTap: () {
-                        if (vendorCon.localVerificationModel.value
-                                    .documentValue !=
-                                null &&
-                            vendorCon.localVerificationModel.value
-                                    .documentValue !=
-                                AppTexts.skip) {
-                          vendorCon.localVerificationModel.value.pageId =
-                              vendorCon.currentPageId!.value;
-                          vendorCon.addUpdateVerificationDocumentsRequest(
-                              vendorCon.localVerificationModel.value,
-                              isUpdate: true);
-                        }
-                      },
-                      isActive: vendorCon
-                                  .localVerificationModel.value.documentValue !=
-                              null
-                          ? true
-                          : false,
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 20.w, vertical: 8.5.h),
-                      title: AppTexts.update),
+                Column(
+                  children: [
+                    WidgetSpacer(
+                      height: 24.h,
+                    ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: MainButton(
+                          onTap: () {
+                            if (vendorCon.localVerificationModel.value
+                                        .documentValue !=
+                                    null &&
+                                vendorCon.localVerificationModel.value
+                                        .documentValue !=
+                                    AppTexts.skip) {
+                              vendorCon.localVerificationModel.value.pageId =
+                                  vendorCon.currentPageId!.value;
+                              vendorCon.addUpdateVerificationDocumentsRequest(
+                                  vendorCon.localVerificationModel.value,
+                                  isUpdate: true);
+                            }
+                          },
+                          isActive: vendorCon.localVerificationModel.value
+                                      .documentValue !=
+                                  null
+                              ? true
+                              : false,
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 20.w, vertical: 8.5.h),
+                          title: AppTexts.update),
+                    ),
+                  ],
                 ),
               WidgetSpacer(
                 height: 40.h,

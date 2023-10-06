@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -36,8 +37,8 @@ class CommonCandidateImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: height ?? 220.h,
-      width: width ?? 167.w,
-      margin: EdgeInsets.only(left: 15.w, right: 12.w, top: 8.h),
+      width: width ?? Get.width,
+      // margin: EdgeInsets.only(left: 15.w, right: 12.w, top: 8.h),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(kBorderRadius8),
         border: border ??
@@ -65,7 +66,7 @@ class CommonCandidateImage extends StatelessWidget {
                         : BorderRadius.circular(kBorderRadius8),
                     child: Container(
                       width: height ?? 220.w,
-                      height: width ?? 167.w,
+                      height: width ?? Get.width,
                       alignment: alignment ?? Alignment.topCenter,
                       decoration: BoxDecoration(
                           color: AppColors.secondary100,
@@ -85,7 +86,7 @@ class CommonCandidateImage extends StatelessWidget {
                     ),
                   ),
                   height: height ?? 220.w,
-                  width: width ?? 167.w,
+                  width: width ?? Get.width,
                   fit: BoxFit.cover,
                 )),
           ),
@@ -117,11 +118,23 @@ class CommonCandidateImage extends StatelessWidget {
           showName == true
               ? Positioned(
                   bottom: 15.h,
-                  left: 25.w,
-                  child: Text(
-                    name ?? "",
-                    style: AppTextStyle.bodySmallBold
-                        .copyWith(color: AppColors.background, fontSize: 14.sp),
+                  left: 10.w,
+                  right: 10.w,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Center(
+                        child: Text(
+                          name ?? "",
+                          style: AppTextStyle.bodySmallBold.copyWith(
+                              color: AppColors.background, fontSize: 14.sp),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 2,
+                        ),
+                      ),
+                    ],
                   ),
                 )
               : const SizedBox()

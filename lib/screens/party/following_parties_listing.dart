@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -40,8 +41,8 @@ class FollowingPartiesListing extends StatelessWidget {
                       const Align(
                           alignment: Alignment.center,
                           child: NoPoliticianExist(
-                            title: AppTexts.noPoliticianFound,
-                            subTitle: AppTexts.addPolitician,
+                            title: AppTexts.notFound,
+                            subTitle: AppTexts.goToDiscoverToFollowParties,
                           ))
                       : ListView.builder(
                           controller:
@@ -82,10 +83,20 @@ class FollowingPartiesListing extends StatelessWidget {
                                   errorImage: splitFullNameToFirstAndLastName(partyController.followingParties![index].followablePage!.displayName!),
                                   about: partyController.followingParties?[index].followablePage?.about,
                                   onTap: () {
-                                    ///TODO of go to profile details
+                                    partyController.partyDetail = null;
+                                    partyController.getPartyDetailRequest(
+                                        partyController.followingParties![index]
+                                            .followablePage!.pageableId!,
+                                        isPrivate: false);
+                                    Get.toNamed(routeViewPartyScreen,
+                                        arguments: false);
                                   },
                                   followOnTap: () {
-                                    ///TODO of follow/unfollow on tap
+                                    partyController.unfollowButtonOnTap(
+                                        id: partyController
+                                            .followingParties![index]
+                                            .followablePage!
+                                            .id);
                                   }),
                             );
                           }),

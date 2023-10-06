@@ -129,7 +129,7 @@ class _SplashScreenState extends State<SplashScreen>
         PendingDynamicLinkData? data =
             await FirebaseDynamicLinks.instance.getInitialLink();
         final queryParams = data?.link.queryParameters;
-        if (queryParams == null) {
+        if (queryParams?['email'] == null) {
           Future.delayed(const Duration(milliseconds: 1000), () async {
             final box = Boxes.getIsLogin();
             bool? isLogin = box.get(AppTexts.hiveIsLogin);
@@ -162,18 +162,18 @@ class _SplashScreenState extends State<SplashScreen>
           });
         } else {
           log("in else route of splash");
-          if (queryParams['email'] != null) {
+          if (queryParams?['email'] != null) {
             Get.offAllNamed(routeChangePassword,
-                arguments: queryParams['email']);
-          } else if (queryParams['id'] != null &&
-              queryParams['pageType'] != null) {
-            if (queryParams['pageType'] == PageTypeEnums.Politician.name) {
+                arguments: queryParams?['email']);
+          } else if (queryParams?['id'] != null &&
+              queryParams?['pageType'] != null) {
+            if (queryParams?['pageType'] == PageTypeEnums.Politician.name) {
               Get.put(PoliticianController(isPrivateView: RxBool(false)));
               Get.put(HomeController());
               try {
-                log("id ${queryParams['id']}");
+                log("id ${queryParams?['id']}");
                 await Get.find<PoliticianController>()
-                    .getPoliticianDetailRequest(int.parse(queryParams['id']!),
+                    .getPoliticianDetailRequest(int.parse(queryParams!['id']!),
                         isPrivate: false);
                 Get.toNamed(routeHomePoliticianProfile, arguments: false)
                     ?.then((value) => Get.toNamed(routeOnBoarding));

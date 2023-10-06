@@ -515,14 +515,17 @@ class UserController extends GetxController
 
   ///API function to get user/voter profile details
   ///
-  Future<GeneralResponseModel?> getUserDetailsRequest(int id) async {
+  Future<GeneralResponseModel?> getUserDetailsRequest(int id,
+      {bool? isPrivate = false}) async {
     try {
       GeneralResponseModel? generalResponseModel =
           await UserRepository().getProfileDetailRepo(id);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),
-            isUpdate: true);
+        if (isPrivate!) {
+          saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),
+              isUpdate: true);
+        }
         Get.find<ProfileViewController>().userGlobal.value =
             UserGlobal.fromJson(generalResponseModel.data);
         Util.dismiss();

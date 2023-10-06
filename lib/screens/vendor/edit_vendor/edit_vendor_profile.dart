@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -12,6 +13,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
+import 'package:select_elect/screens/components/divider/common_divider_light_color.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/politicians/components/admin_list_item.dart';
 import 'package:select_elect/screens/politicians/components/edit_profile_of_list_item.dart';
@@ -85,7 +87,7 @@ class EditVendorProfile extends StatelessWidget {
                     isBefore: true,
                     color: Colors.transparent,
                     onTap: () {
-                      // Util.addNewAdmin();
+                      Util.addNewAdmin();
                     },
                     isActive: true,
                     padding:
@@ -98,15 +100,20 @@ class EditVendorProfile extends StatelessWidget {
               ),
               ListView.builder(
                 shrinkWrap: true,
-                itemCount: adminName.length,
+                itemCount: 1,
                 physics: const NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.zero,
                 itemBuilder: (context, index) {
                   return AdminListItem(
                     showIcon: true,
                     showBorder: true,
-                    name: adminName[index],
-                    imageUrl: "",
+                    name:
+                        "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!} (You)",
+                    imageUrl: Get.find<UserController>()
+                            .userModel
+                            .value
+                            .profileImage ??
+                        "",
                     onTap: () {
                       if (index == adminName.length - 1) {
                         Util().deleteAdmin();
@@ -116,12 +123,67 @@ class EditVendorProfile extends StatelessWidget {
                         Util().deleteOwner();
                       }
                     },
-                    secondText: adminPosition[index],
+                    secondText: "Owner",
                   );
                 },
               ),
+              const CommonDividerLightColor(),
+              // WidgetSpacer(
+              //   height: 18.h,
+              // ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     Text(
+              //       AppTexts.admins,
+              //       style: AppTextStyle.headingH6,
+              //     ),
+              //     MainButtonWithIcon(
+              //       mainAxisAlignment: MainAxisAlignment.spaceAround,
+              //       title: AppTexts.addAdmin,
+              //       textColor: AppColors.primary,
+              //       iconPath: AppAssets.addPrimary,
+              //       iconColor: AppColors.primary,
+              //       isBefore: true,
+              //       color: Colors.transparent,
+              //       onTap: () {
+              //         // Util.addNewAdmin();
+              //       },
+              //       isActive: true,
+              //       padding:
+              //           EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+              //     )
+              //   ],
+              // ),
+              // WidgetSpacer(
+              //   height: 12.h,
+              // ),
+              // ListView.builder(
+              //   shrinkWrap: true,
+              //   itemCount: adminName.length,
+              //   physics: const NeverScrollableScrollPhysics(),
+              //   padding: EdgeInsets.zero,
+              //   itemBuilder: (context, index) {
+              //     return AdminListItem(
+              //       showIcon: true,
+              //       showBorder: true,
+              //       name: adminName[index],
+              //       imageUrl: "",
+              //       onTap: () {
+              //         if (index == adminName.length - 1) {
+              //           Util().deleteAdmin();
+              //         } else if (index == adminName.length - 2) {
+              //           Util().deleteAdmin();
+              //         } else {
+              //           Util().deleteOwner();
+              //         }
+              //       },
+              //       secondText: adminPosition[index],
+              //     );
+              //   },
+              // ),
               WidgetSpacer(
-                height: 16.h,
+                height: 8.h,
               ),
               Text(
                 "${AppTexts.editDetailsOf} ${vendorController.vendorOrBusinessDetail?.name}",

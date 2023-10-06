@@ -211,7 +211,7 @@ class PoliticianProfile extends StatelessWidget {
                                             .partyAffiliationId!))
                                     : null,
                                 politicianName:
-                                    "${politicianController.politicianDetail?.firstName} ${politicianController.politicianDetail?.lastName}",
+                                    "${politicianController.politicianDetail?.page?.displayName}",
                                 position: politicianController
                                         .currentPositionStatus
                                         .value
@@ -290,7 +290,17 @@ class PoliticianProfile extends StatelessWidget {
                                 endorsementOnTap:
                                     politicianController.endorsedOnTap,
                                 becomeVolunteerOnTap: () {
-                                  politicianController.goToVolunteerRoute();
+                                  politicianController.politicianDetail?.page
+                                              ?.isVolunteered ==
+                                          true
+                                      ? politicianController
+                                          .goToUpdateVolunteerDetails(
+                                              politicianController
+                                                  .politicianDetail!
+                                                  .page!
+                                                  .volunteerModel!)
+                                      : politicianController
+                                          .goToVolunteerRoute();
                                 },
                                 editProfileOnTap: () {
                                   Get.toNamed(routeEditPoliticianProfile);
@@ -300,14 +310,22 @@ class PoliticianProfile extends StatelessWidget {
                                             ?.candidacyDetails !=
                                         null
                                     ? () {
-                                        politicianController
-                                            .deletedCandidacyDetailsRequest(
-                                                politicianController
-                                                    .politicianDetail!
-                                                    .candidacyDetails!
-                                                    .id!);
+                                        Util.deletePoliticianPage(
+                                            "Remove Candidacy",
+                                            "Are you sure you want to remove your candidacy details",
+                                            () {
+                                          Get.back();
+                                          politicianController
+                                              .deletedCandidacyDetailsRequest(
+                                                  politicianController
+                                                      .politicianDetail!
+                                                      .candidacyDetails!
+                                                      .id!);
+                                        });
                                       }
                                     : null,
+                                volunteerOnTap:
+                                    politicianController.volunteersOnTap,
                                 isOfficial: politicianController
                                             .politicianDetail
                                             ?.page

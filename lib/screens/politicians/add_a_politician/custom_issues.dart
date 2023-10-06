@@ -134,7 +134,8 @@ class PositionIssuesCustoms extends StatelessWidget {
                       );
                     },
                     onReorder: (oldIndex, newIndex) {
-                      commonApiController.setReOrderIndexes(oldIndex, newIndex);
+                      commonApiController.setReOrderIndexes(oldIndex, newIndex,
+                          isGeneral: false);
                     },
                     onReorderEnd: (newIndex) {},
                   ),

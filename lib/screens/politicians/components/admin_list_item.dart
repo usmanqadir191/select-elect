@@ -5,16 +5,19 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
-import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class AdminListItem extends StatelessWidget {
   final String name, imageUrl;
   final String? secondText;
+  final String? imageErrorText;
   final TextStyle? textStyle;
   final Function()? onTap, transferOnTap;
   final bool? selectIndex;
   final bool showIcon, showBorder;
+
   const AdminListItem({
     super.key,
     required this.name,
@@ -26,6 +29,7 @@ class AdminListItem extends StatelessWidget {
     this.textStyle,
     this.selectIndex,
     this.transferOnTap,
+    this.imageErrorText,
   });
 
   @override
@@ -49,12 +53,13 @@ class AdminListItem extends StatelessWidget {
             Row(
               children: [
                 ClipOval(
-                  child: CustomCachedNetworkImage(
+                  child: CommonCacheNetworkLetter(
                     imgUrl: imageUrl,
                     height: 40.h,
                     width: 40.h,
                     boxFit: BoxFit.cover,
-                    errorImg: AppAssets.userImage,
+                    errorImg: splitFullNameToFirstAndLastName(
+                        name.replaceAll("(You)", "")),
                   ),
                 ),
                 WidgetSpacer(

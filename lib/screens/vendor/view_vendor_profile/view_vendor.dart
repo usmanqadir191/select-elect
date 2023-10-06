@@ -37,12 +37,6 @@ class ViewVendorScreen extends StatelessWidget {
         appBar: customAppBar(
           showBackButton: true,
           title: "",
-          onLeadingTap: isPrivateView == true
-              ? null
-              : () {
-                  Get.back();
-                  Get.delete<VendorController>();
-                },
           centerTitle: false,
           scrollUnderElevation: 0.0,
           actions: [
@@ -100,8 +94,9 @@ class ViewVendorScreen extends StatelessWidget {
                       headerSliverBuilder: (context, innerBoxIsScrolled) {
                         return [
                           if (vendorController
-                                  .vendorOrBusinessDetail?.page?.status ==
-                              "non_verified")
+                                      .vendorOrBusinessDetail?.page?.status ==
+                                  "non_verified" &&
+                              isPrivateView!)
                             SliverToBoxAdapter(
                               child: Container(
                                 color: AppColors.primary100,
@@ -159,21 +154,28 @@ class ViewVendorScreen extends StatelessWidget {
                                 "0",
                             likes: vendorController
                                     .vendorOrBusinessDetail?.page?.likesCount
+                                    ?.toString()
                                     .toString() ??
-                                "",
-                            followOnTap: () {},
-                            likeOnTap: () {},
+                                "0",
+                            isLiked: vendorController
+                                .vendorOrBusinessDetail?.page?.isLiked,
+                            isFollowed: vendorController
+                                .vendorOrBusinessDetail?.page?.isFollowed,
+                            followOnTap: vendorController.vendorOrBusinessDetail
+                                        ?.page?.isFollowed ==
+                                    true
+                                ? vendorController.unfollowButtonOnTap
+                                : vendorController.followButtonOnTap,
+                            likeOnTap: vendorController.vendorOrBusinessDetail
+                                        ?.page?.isLiked ==
+                                    true
+                                ? vendorController.unlikeButtonOnTap
+                                : vendorController.likeButtonOnTap,
                             editProfileOnTap: () {
                               Get.toNamed(routeEditVendorProfile);
                             },
-                            followerOnTap: () {
-                              vendorController.updateStatInfoTab(0);
-                              Get.toNamed(routeViewVendorStats);
-                            },
-                            likesOnTap: () {
-                              vendorController.updateStatInfoTab(1);
-                              Get.toNamed(routeViewVendorStats);
-                            },
+                            followerOnTap: vendorController.followersOnTap,
+                            likesOnTap: vendorController.likesOnTap,
                             isPrivateView: isPrivateView!,
                           )),
                           SliverPersistentHeader(

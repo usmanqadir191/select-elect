@@ -16,6 +16,7 @@ class UserLocalModel {
       signUpBy,
       accessToken,
       accessId;
+  String? imagePath;
   GlobalPartyLevelModel? partyAffiliation;
   bool? isAgeFactorChecked, isTermsChecked;
 
@@ -35,6 +36,7 @@ class UserLocalModel {
       this.signUpBy,
       this.accessToken,
       this.accessId,
+      this.imagePath,
       this.isAgeFactorChecked = false,
       this.isTermsChecked = false});
 }

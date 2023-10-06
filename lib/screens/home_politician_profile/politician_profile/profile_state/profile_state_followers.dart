@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -33,7 +35,7 @@ class ProfileStateFollowers extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  "${isFollowers! ? statesController.followersCount ?? 0 : statesController.followingsCount ?? 0} ${isFollowers! ? AppTexts.followers : AppTexts.following}",
+                  "${isFollowers! ? statesController.followersCount : statesController.followingsCount} ${isFollowers! ? AppTexts.followers : AppTexts.following}",
                   style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                 ),
               ],
@@ -180,30 +182,34 @@ class ProfileStateFollowers extends StatelessWidget {
                                   Get.find<UserController>()
                                       .userModel
                                       .value
-                                      .id!);
+                                      .id!,
+                                  fromFollowers: true);
                             }
                           },
                           unfollowOnTap: () {
                             if (isFollowers!) {
+                              log("in unfollow");
                               statesController.unFollowOnTap(
                                   statesController
                                       .followers![index].followerableType!,
                                   statesController
                                       .followers![index].followerableId!,
-                                  statesController
-                                      .followers![index].followableType!,
-                                  statesController
-                                      .followers![index].followableId!);
+                                  PageTypeEnums.User.name,
+                                  Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .id!);
                             } else {
                               statesController.unFollowOnTap(
                                   statesController
                                       .followings![index].followableType!,
                                   statesController
                                       .followings![index].followableId!,
-                                  statesController
-                                      .followings![index].followerableType!,
-                                  statesController
-                                      .followings![index].followerableId!,
+                                  PageTypeEnums.User.name,
+                                  Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .id!,
                                   fromFollowers: false);
                             }
                           },

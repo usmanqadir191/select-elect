@@ -47,6 +47,8 @@ class SocialSignUpWidget extends StatelessWidget {
                 children: [
                   UserAvatar(
                     radius: 20.r,
+                    imagePath: authenticationController
+                        .userLocaleModel.value.imagePath,
                   ),
                   WidgetSpacer(
                     width: 16.w,
@@ -61,9 +63,8 @@ class SocialSignUpWidget extends StatelessWidget {
                             .copyWith(fontSize: 16.sp),
                       ),
                       Text(
-                        authenticationController
-                                .userLocaleModel.value.firstName ??
-                            "",
+                        "${authenticationController.userLocaleModel.value.firstName ?? ""} ${authenticationController.userLocaleModel.value.lastName ?? ""}"
+                        "",
                         style: AppTextStyle.bodySmallRegular.copyWith(
                             color: AppColors.generalSecondary, fontSize: 14.sp),
                       )

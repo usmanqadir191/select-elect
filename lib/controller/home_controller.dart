@@ -522,6 +522,8 @@ class HomeController extends GetxController
             ?.data
             .map((e) => FindYourBallot.fromJson(e))).toList();
         if (findYourBallotListing?.isNotEmpty ?? false) {
+          findYourBallotListing?.first.isOpened = true;
+          update();
           Get.toNamed(routeHomeBallotResult);
         } else {
           Util.dismiss();

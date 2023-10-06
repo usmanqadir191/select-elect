@@ -29,7 +29,7 @@ class ProfileStateEndorsement extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.only(top: 8.h),
                   child: Text(
-                    "${(title?.toLowerCase().contains("endorsed") ?? false) ? (statesController.endorsedListing?.length ?? 0) : (statesController.endorsements?.length ?? 0)} ${title ?? AppTexts.endorsements}",
+                    "${(title?.toLowerCase().contains("endorsed") ?? false) ? (statesController.endorsedCount) : (statesController.endorsementsCount)} ${title ?? AppTexts.endorsements}",
                     style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                   ),
                 ),

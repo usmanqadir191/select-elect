@@ -56,7 +56,9 @@ class PoliticianEndorse extends StatelessWidget {
                           stateController
                               .localEndorsementModel!.endorseAbleModel!.id!,
                           Get.find<UserController>().userModel.value.id!,
-                          stateController.localEndorsementModel!.message!);
+                          stateController.localEndorsementModel!.message!,
+                          pageTypeEnums: stateController
+                              .localEndorsementModel?.pageTypeEnums);
                     }
                   },
                 ),

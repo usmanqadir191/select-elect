@@ -163,6 +163,13 @@ class HomeFindBallot extends StatelessWidget {
                         validator: (value) {
                           return simpleValidator(value, null);
                         },
+                        onSearch: (DropdownMenuItem item, text) {
+                          return item.value
+                              .toString()
+                              .toLowerCase()
+                              .contains(text.toString().toLowerCase());
+                          homeController.update();
+                        },
                         onSaved: (dynamic value) {
                           homeController.findYourBallotYear = value;
                           homeController.update();

@@ -367,6 +367,7 @@ class AuthenticationRepository extends ApiHelper {
             email: result.email,
             accessId: result.id,
             accessToken: googleKey.accessToken,
+            imagePath: result.photoUrl,
             firstName: names?[0],
             lastName: (names?.length ?? 0) > 1 ? names![1] : null,
           );

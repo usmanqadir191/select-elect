@@ -368,6 +368,35 @@ class SearchCandidate extends StatelessWidget {
                                     .displayName!),
                             about: discoverSearchController.discoverSearchModel!
                                 .suggestedOrganizations![index].page?.about,
+                            onTap: () {
+                              discoverSearchController
+                                  .addListenerToSuggestedOrganizationsScrollController();
+                              discoverSearchController
+                                  .goToPartyOrOrganizationDetailsScreen(
+                                      discoverSearchController
+                                          .discoverSearchModel!
+                                          .suggestedOrganizations![index]
+                                          .details!
+                                          .id!,
+                                      discoverSearchController
+                                          .discoverSearchModel!
+                                          .suggestedOrganizations![index]
+                                          .page!
+                                          .id!,
+                                      isPublicView: discoverSearchController
+                                                  .discoverSearchModel!
+                                                  .suggestedOrganizations![
+                                                      index]
+                                                  .details
+                                                  ?.createdBy !=
+                                              Get.find<UserController>()
+                                                  .userModel
+                                                  .value
+                                                  .id
+                                          ? true
+                                          : false,
+                                      isParty: false);
+                            },
                             followOnTap: discoverSearchController
                                         .discoverSearchModel!
                                         .suggestedOrganizations![index]
@@ -400,7 +429,8 @@ class SearchCandidate extends StatelessWidget {
                                             .id!,
                                         PageTypeEnums.User.name,
                                         isGeneralSearch: isGeneral,
-                                        pageType: pageType);
+                                        pageType:
+                                            PageTypeEnums.Organization.name);
                                   }
                                 : null,
                           ),
@@ -485,6 +515,27 @@ class SearchCandidate extends StatelessWidget {
                                     .displayName!),
                             about: discoverSearchController.discoverSearchModel!
                                 .suggestedVendors![index].page?.about,
+                            onTap: () {
+                              discoverSearchController
+                                  .addListenerToSuggestedVendorsScrollController();
+
+                              discoverSearchController.goToVendorDetailsScreen(
+                                  discoverSearchController.discoverSearchModel!
+                                      .suggestedVendors![index].details!.id!,
+                                  discoverSearchController.discoverSearchModel!
+                                      .suggestedVendors![index].page!.id!,
+                                  isPrivate: discoverSearchController
+                                              .discoverSearchModel!
+                                              .suggestedVendors![index]
+                                              .details!
+                                              .createdBy! ==
+                                          Get.find<UserController>()
+                                              .userModel
+                                              .value
+                                              .id!
+                                      ? true
+                                      : false);
+                            },
                             followOnTap: discoverSearchController
                                         .discoverSearchModel!
                                         .suggestedVendors![index]
@@ -517,7 +568,11 @@ class SearchCandidate extends StatelessWidget {
                                                 .value
                                                 .id!,
                                             PageTypeEnums.User.name,
-                                            isGeneralSearch: isGeneral);
+                                            isGeneralSearch:
+                                                discoverSearchController
+                                                    .isGeneralSearch.value,
+                                            pageType:
+                                                PageTypeEnums.Vendor.name);
                                   }
                                 : null,
                           ),

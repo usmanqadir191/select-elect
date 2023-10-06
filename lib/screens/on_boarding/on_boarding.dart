@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
-import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -30,62 +29,61 @@ class OnBoarding extends StatelessWidget {
         resizeToAvoidBottomInset: false,
         body: SafeArea(
           child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 40.h),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20.w),
-                    child: SingleChildScrollView(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          RichText(
-                            text: TextSpan(
-                                text: "${AppTexts.welcomeTo}\n",
-                                style: AppTextStyle.headingsH4.copyWith(
-                                  fontSize: 32.sp,
+            padding: EdgeInsets.symmetric(vertical: 20.h),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        RichText(
+                          text: TextSpan(
+                              text: "${AppTexts.welcomeTo}\n",
+                              style: AppTextStyle.headingsH4.copyWith(
+                                fontSize: 32.sp,
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: AppTexts.select,
+                                  style: AppTextStyle.headingsH4.copyWith(
+                                      fontSize: 32.sp,
+                                      color: AppColors.primary),
                                 ),
-                                children: [
-                                  TextSpan(
-                                    text: AppTexts.select,
-                                    style: AppTextStyle.headingsH4.copyWith(
-                                        fontSize: 32.sp,
-                                        color: AppColors.primary),
-                                  ),
-                                  TextSpan(
-                                    text: AppTexts.n,
-                                    style: AppTextStyle.headingsH4.copyWith(
-                                        fontSize: 32.sp,
-                                        color: AppColors.accent),
-                                  ),
-                                  TextSpan(
-                                    text: AppTexts.elect,
-                                    style: AppTextStyle.headingsH4.copyWith(
-                                        fontSize: 32.sp,
-                                        color: AppColors.secondary500),
-                                  ),
-                                ]),
-                          ),
-                          WidgetSpacer(
-                            height: 12.h,
-                          ),
-                          Text(
-                            AppTexts.purpose,
-                            style: TextStyle(fontSize: 16.sp),
-                            // AppTextStyle.bodyNormalRegular.copyWith(
-                            //     color: AppColors.generalSecondary, fontSize: 16.sp),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
+                                TextSpan(
+                                  text: AppTexts.n,
+                                  style: AppTextStyle.headingsH4.copyWith(
+                                      fontSize: 32.sp, color: AppColors.accent),
+                                ),
+                                TextSpan(
+                                  text: AppTexts.elect,
+                                  style: AppTextStyle.headingsH4.copyWith(
+                                      fontSize: 32.sp,
+                                      color: AppColors.secondary500),
+                                ),
+                              ]),
+                        ),
+                        WidgetSpacer(
+                          height: 12.h,
+                        ),
+                        Text(
+                          AppTexts.purpose,
+                          style: TextStyle(fontSize: 16.sp),
+                          // AppTextStyle.bodyNormalRegular.copyWith(
+                          //     color: AppColors.generalSecondary, fontSize: 16.sp),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
                     ),
                   ),
-                  Container(
-                    height: Get.height * .56,
+                ),
+                Expanded(
+                  child: Container(
+                    // height: Get.height * .56,
                     padding: EdgeInsets.symmetric(
                       horizontal: 20.w,
                     ),
@@ -141,151 +139,154 @@ class OnBoarding extends StatelessWidget {
                           iconColor: AppColors.generalPrimary,
                         ),
 
+                        //       //spacer
+                        //       WidgetSpacer(
+                        //         height: 8.h,
+                        //       ),
+                        //
+                        //       ///continue as guest button widget
+                        //       MainButtonWithIcon(
+                        //         onTap: () async {
+                        //           bool navCheck = await Get.find<SplashController>()
+                        //               .guestIsLogin();
+                        //           if (navCheck) {
+                        //             Get.offAllNamed(routeDashboard);
+                        //             if (Get.context != null) {
+                        //               // await checkVersion(Get.context!);
+                        //             }
+                        //             authController.isSocialSignup.value = false;
+                        //             authController.update();
+                        //             Get.find<UserController>().updateIsGuest(true);
+                        //             Get.toNamed(routeDashboard);
+                        //           }
+                        //         },
+                        //         title: AppTexts.continueAsGuest,
+                        //         isActive: true,
+                        //         isBefore: true,
+                        //         isOutlined: true,
+                        //         textColor: AppColors.generalPrimary,
+                        //         iconPath: AppAssets.person,
+                        //         iconColor: AppColors.generalPrimary,
+                        //       ),
+                      ],
+                    ),
+                  ),
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+
+                ///social login and already have an account widget
+                ///
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            ///sign in with google button
+                            GestureDetector(
+                              onTap: () async {
+                                Util.showLoading(AppTexts.pleaseWait);
+                                UserLocalModel? userModel =
+                                    await authController.googleAuthSignIn();
+                                if (userModel?.email != null) {
+                                  GeneralResponseModel? generalResponseModel =
+                                      await Get.find<AuthApiController>()
+                                          .loginWithGoogle(userModel!);
+                                  if (generalResponseModel?.status?.success ==
+                                          false &&
+                                      (generalResponseModel?.status?.message
+                                              ?.contains(
+                                                  "User does not exists") ??
+                                          false)) {
+                                    Get.toNamed(routeSignUp);
+                                  }
+                                } else {
+                                  Util.dismiss();
+                                }
+                              },
+                              child: CircleBorderedBox(
+                                  child: ImageDisplayComponent(
+                                imagePath: AppAssets.googleLogo,
+                                height: 24.h,
+                                width: 24.w,
+                              )),
+                            ),
+
+                            //spacer
+                            WidgetSpacer(
+                              width: 16.h,
+                            ),
+
+                            //sign in with apple button GestureDetector
+                            GestureDetector(
+                              onTap: () async {
+                                authController.connectedWith.value =
+                                    AppTexts.connectedWithApple;
+                                authController.isSocialSignup.value = true;
+                                await authController.appleSignIn();
+                                authController.update();
+                                // Get.toNamed(routeSignUp);
+                              },
+                              child: CircleBorderedBox(
+                                  child: Center(
+                                child: ImageDisplayComponent(
+                                  imagePath: AppAssets.appleLogo,
+                                  height: 24.h,
+                                  width: 24.w,
+                                ),
+                              )),
+                            )
+                          ],
+                        ),
                         //spacer
                         WidgetSpacer(
-                          height: 8.h,
+                          height: 16.h,
                         ),
 
-                        ///continue as guest button widget
-                        MainButtonWithIcon(
-                          onTap: () async {
-                            bool navCheck = await Get.find<SplashController>()
-                                .guestIsLogin();
-                            if (navCheck) {
-                              Get.offAllNamed(routeDashboard);
-                              if (Get.context != null) {
-                                // await checkVersion(Get.context!);
-                              }
-                              authController.isSocialSignup.value = false;
-                              authController.update();
-                              Get.find<UserController>().updateIsGuest(true);
-                              Get.toNamed(routeDashboard);
-                            }
-                          },
-                          title: AppTexts.continueAsGuest,
-                          isActive: true,
-                          isBefore: true,
-                          isOutlined: true,
-                          textColor: AppColors.generalPrimary,
-                          iconPath: AppAssets.person,
-                          iconColor: AppColors.generalPrimary,
+                        ///already have an account widget
+                        ///
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              AppTexts.alreadyHaveAnAccount,
+                              style: AppTextStyle.bodyNormalRegular,
+                            ),
+                            WidgetSpacer(
+                              width: 2.w,
+                            ),
+                            InkWell(
+                              onTap: () {
+                                FCMNotifications().getFCMDeviceToken();
+                                Get.find<UserController>()
+                                    .addDeviceInfoRequest();
+                                authController.isSocialSignup.value = false;
+                                authController.update();
+                                Get.toNamed(routeLogin);
+                              },
+                              child: Text(
+                                AppTexts.login,
+                                style: AppTextStyle.headingsH4
+                                    .copyWith(color: AppColors.secondary),
+                              ),
+                            )
+                          ],
+                        ),
+                        WidgetSpacer(
+                          height: 16.h,
                         ),
                       ],
                     ),
                   ),
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
-
-                  ///social login and already have an account widget
-                  ///
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20.w),
-                    child: SingleChildScrollView(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              ///sign in with google button
-                              GestureDetector(
-                                onTap: () async {
-                                  Util.showLoading(AppTexts.pleaseWait);
-                                  UserLocalModel? userModel =
-                                      await authController.googleAuthSignIn();
-                                  if (userModel?.email != null) {
-                                    GeneralResponseModel? generalResponseModel =
-                                        await Get.find<AuthApiController>()
-                                            .loginWithGoogle(userModel!);
-                                    if (generalResponseModel?.status?.success ==
-                                            false &&
-                                        (generalResponseModel?.status?.message
-                                                ?.contains(
-                                                    "User does not exists") ??
-                                            false)) {
-                                      Get.toNamed(routeSignUp);
-                                    }
-                                  } else {
-                                    Util.dismiss();
-                                  }
-                                },
-                                child: CircleBorderedBox(
-                                    child: ImageDisplayComponent(
-                                  imagePath: AppAssets.googleLogo,
-                                  height: 24.h,
-                                  width: 24.w,
-                                )),
-                              ),
-
-                              //spacer
-                              WidgetSpacer(
-                                width: 16.h,
-                              ),
-
-                              //sign in with apple button GestureDetector
-                              GestureDetector(
-                                onTap: () async {
-                                  authController.connectedWith.value =
-                                      AppTexts.connectedWithApple;
-                                  authController.isSocialSignup.value = true;
-                                  await authController.appleSignIn();
-                                  authController.update();
-                                  // Get.toNamed(routeSignUp);
-                                },
-                                child: CircleBorderedBox(
-                                    child: Center(
-                                  child: ImageDisplayComponent(
-                                    imagePath: AppAssets.appleLogo,
-                                    height: 24.h,
-                                    width: 24.w,
-                                  ),
-                                )),
-                              )
-                            ],
-                          ),
-                          //spacer
-                          WidgetSpacer(
-                            height: 16.h,
-                          ),
-
-                          ///already have an account widget
-                          ///
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Text(
-                                AppTexts.alreadyHaveAnAccount,
-                                style: AppTextStyle.bodyNormalRegular,
-                              ),
-                              WidgetSpacer(
-                                width: 2.w,
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  FCMNotifications().getFCMDeviceToken();
-                                  Get.find<UserController>()
-                                      .addDeviceInfoRequest();
-                                  authController.isSocialSignup.value = false;
-                                  authController.update();
-                                  Get.toNamed(routeLogin);
-                                },
-                                child: Text(
-                                  AppTexts.login,
-                                  style: AppTextStyle.headingsH4
-                                      .copyWith(color: AppColors.secondary),
-                                ),
-                              )
-                            ],
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

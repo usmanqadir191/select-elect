@@ -27,7 +27,9 @@ class PoliticianVolunteer extends StatelessWidget {
           appBar: customAppBar(
               showBackButton: true,
               centerTitle: false,
-              title: AppTexts.becomeAVolunteer,
+              title: (statesController.localVolunteerModel?.isUpdate ?? false)
+                  ? AppTexts.editVolunteerDetails
+                  : AppTexts.becomeAVolunteer,
               scrollUnderElevation: 4.0,
               actions: [
                 UnconstrainedBox(
@@ -74,8 +76,21 @@ class PoliticianVolunteer extends StatelessWidget {
                         politicianName: statesController.localVolunteerModel
                                 ?.volunteerAbleModel?.displayName ??
                             "",
-                        position: "President of the United States",
-                        positionDate: "(Jan 20, 2021 – Present)"),
+                        position: statesController
+                                .localVolunteerModel
+                                ?.volunteerAbleModel
+                                ?.currentOrLastPosition
+                                ?.position
+                                ?.positionName ??
+                            "",
+                        positionDate: statesController
+                                    .localVolunteerModel
+                                    ?.volunteerAbleModel
+                                    ?.currentOrLastPosition
+                                    ?.startYear !=
+                                null
+                            ? "(${statesController.localVolunteerModel?.volunteerAbleModel?.currentOrLastPosition?.startYear} – ${checkForIsContinue(statesController.localVolunteerModel?.volunteerAbleModel?.currentOrLastPosition?.endYear ?? "2012")})"
+                            : ""),
                   ),
                   WidgetSpacer(
                     height: 24.h,
@@ -204,28 +219,28 @@ class PoliticianVolunteer extends StatelessWidget {
                                             .isOtherSelected!);
                                   }
 
-                                  statesController.updateSelectedVolunteerTypes(
-                                      e.id.toString());
+                                  statesController
+                                      .updateSelectedVolunteerTypes(e.id!);
                                 },
                                 child: VolunteerTypes(
                                   type: e.name ?? "",
                                   bgColor: (statesController.localVolunteerModel
                                               ?.volunteerType
-                                              ?.contains(e.id.toString()) ??
+                                              ?.contains(e.id) ??
                                           false)
                                       ? AppColors.primary
                                       : AppColors.white,
                                   textColor: (statesController
                                               .localVolunteerModel
                                               ?.volunteerType
-                                              ?.contains(e.id.toString()) ??
+                                              ?.contains(e.id) ??
                                           false)
                                       ? AppColors.white
                                       : AppColors.generalPrimary,
                                   borderColor: (statesController
                                               .localVolunteerModel
                                               ?.volunteerType
-                                              ?.contains(e.id.toString()) ??
+                                              ?.contains(e.id) ??
                                           false)
                                       ? AppColors.primary
                                       : AppColors.generalTertiary,
@@ -274,6 +289,8 @@ class PoliticianVolunteer extends StatelessWidget {
                         CommonTextFieldNewWithLabel(
                             outerLabelText: AppTexts.message,
                             hintText: "",
+                            initialText:
+                                statesController.localVolunteerModel?.message,
                             contentPadding: EdgeInsets.symmetric(
                                 horizontal: 12.w, vertical: 12.h),
                             onSaved: (value) {

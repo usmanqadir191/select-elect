@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:select_elect/constants/constants.dart';
 
 class CustomCachedNetworkImage extends StatelessWidget {
   final String imgUrl;
@@ -33,7 +34,8 @@ class CustomCachedNetworkImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return imgUrl.isNotEmpty
         ? CachedNetworkImage(
-            imageUrl: imgUrl,
+            imageUrl:
+                imgUrl.contains("http") ? imgUrl : "$imagesBaseUrl$imgUrl",
             progressIndicatorBuilder: (context, url, downloadProgress) =>
                 const Center(child: CircularProgressIndicator.adaptive()),
             errorWidget: (context, url, error) =>
