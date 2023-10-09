@@ -531,4 +531,8 @@ class AppTexts {
   static const noSuggestedPartiesFound = "No suggested parties found";
   static const noSuggestedVendorsFound = "No suggested businesses found";
   static const noSuggestedUsersFound = "No suggested users found";
+  static const removeCandidacyConfirmation =
+      "Are you sure you want to remove your candidacy details?";
+  static const alreadyVolunteering = "Already Volunteering";
+  static const removeVolunteer = "Remove Volunteer";
 }

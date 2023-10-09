@@ -996,7 +996,7 @@ class PoliticianController extends GetxController
 
   ///followers Listing On tap
   ///
-  endorsementsOnTap() {
+  endorsementsOnTap({bool? isPrivateView = false}) {
     Get.put(StatesController());
     Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
     Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
@@ -1009,10 +1009,7 @@ class PoliticianController extends GetxController
         action: StatesEnums.Followers.name);
     Get.toNamed(
       routePoliticianProfileStats,
-      arguments: [
-        isPrivateView.value,
-        politicianDetail?.page?.displayName ?? ""
-      ],
+      arguments: [isPrivateView, politicianDetail?.page?.displayName ?? ""],
     );
   }
 

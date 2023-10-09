@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -59,7 +60,12 @@ class UserProfileStateVolunteered extends StatelessWidget {
                               .volunteeredListing?[index].page?.displayName,
                           subTitle: statesController
                               .volunteeredListing?[index].page?.pageableType,
-                          onPressed: () {},
+                          onPressed: () {
+                            statesController.selectedVolunteered =
+                                statesController.volunteeredListing?[index];
+                            Get.toNamed(routeVolunteerInfo,
+                                arguments: [true, null]);
+                          },
                           showArrowForward: true,
                         ),
                       );

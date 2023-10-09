@@ -1,15 +1,19 @@
 import 'dart:developer';
+import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
+import 'package:select_elect/repositories/notifications_repository.dart';
 import 'package:select_elect/repositories/vendor_repository.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
-class NotificationController extends GetxController {
+class NotificationController extends GetxController implements GetxService {
   RxString selectedNotificationFilter = "".obs;
   RxString selectedSortFilter = "".obs;
 
@@ -41,7 +45,7 @@ class NotificationController extends GetxController {
 
   ///get notifications listing api function
   ///
-  getVendorsListingRequest({bool updatePage = false}) async {
+  getNotificationsListingRequest({bool updatePage = false}) async {
     try {
       if (updatePage == true) {
         notificationsPagination.currentPage =
@@ -77,5 +81,27 @@ class NotificationController extends GetxController {
     }
     notifications ??= [];
     update();
+  }
+
+  ///save user device info into db request
+  ///
+  saveUserDeviceInfoRequest(int userId, String fcmToken) async {
+    IosDeviceInfo? iosDeviceInfo;
+    AndroidDeviceInfo? androidDeviceInfo;
+    try {
+      if (Platform.isIOS) {
+        iosDeviceInfo = await getIOSDeviceInfo();
+      } else {
+        androidDeviceInfo = await getAndroidDeviceInfo();
+      }
+      GeneralResponseModel? generalResponseModel =
+          await NotificationsRepository().saveUserDeviceInfoRepo(
+              userId, androidDeviceInfo, iosDeviceInfo, fcmToken);
+      if (generalResponseModel?.status?.success == true) {
+        log("user device info saved successfully");
+      }
+    } catch (e) {
+      log("exception in save user info request: ${e.toString()}");
+    }
   }
 }

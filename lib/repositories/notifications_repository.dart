@@ -1,6 +1,8 @@
 import 'dart:developer';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:select_elect/helpers/api.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 
 class NotificationsRepository extends ApiHelper {
@@ -34,6 +36,34 @@ class NotificationsRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in mark as read notifications api repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///function to save device info backend for notifications
+  ///
+  Future<GeneralResponseModel?>? saveUserDeviceInfoRepo(
+      int? id,
+      AndroidDeviceInfo? androidDeviceInfo,
+      IosDeviceInfo? iosDeviceInfo,
+      String deviceToken) async {
+    try {
+      dynamic resultData = await super.post(
+          "saveDeviceInfo",
+          super.getApiUrls()[saveUserDevice]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "udid": androidDeviceInfo == null
+            ? iosDeviceInfo?.identifierForVendor
+            : androidDeviceInfo.id,
+        "device_token": deviceToken,
+        "type": androidDeviceInfo == null
+            ? DeviceTypeEnums.ios.name
+            : DeviceTypeEnums.android.name
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in save device info repo => ${e.toString()}");
       return null;
     }
   }

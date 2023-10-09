@@ -3,6 +3,9 @@ import 'dart:developer';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/notificaion_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 
 // TODO: Define the background message handler
@@ -82,5 +85,18 @@ class FCMNotifications extends ApiHelper {
       }
     });
     print((response));
+  }
+
+  /// listen for fcm token changes
+  ///
+  functionToListenForFCMChanges() {
+    FirebaseMessaging.instance.setAutoInitEnabled(true);
+    FirebaseMessaging.instance.onTokenRefresh.first.then((value) {
+      if (Get.isRegistered<UserController>() &&
+          Get.find<UserController>().token.value != "") {
+        Get.find<NotificationController>().saveUserDeviceInfoRequest(
+            Get.find<UserController>().userModel.value.id!, value.toString());
+      }
+    });
   }
 }

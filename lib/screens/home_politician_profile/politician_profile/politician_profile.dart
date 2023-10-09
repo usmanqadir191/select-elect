@@ -234,8 +234,11 @@ class PoliticianProfile extends StatelessWidget {
                                     .politicianDetail!.page!.followersCount
                                     .toString(),
                                 endorsements: politicianController
-                                    .politicianDetail!.page!.endorsedCount
-                                    .toString(),
+                                        .politicianDetail!
+                                        .page!
+                                        .endorsementsCount
+                                        ?.toString() ??
+                                    "0",
                                 likes: politicianController
                                     .politicianDetail!.page!.likesCount
                                     .toString(),
@@ -287,8 +290,10 @@ class PoliticianProfile extends StatelessWidget {
                                     ? politicianController.unlikeButtonOnTap
                                     : politicianController.likeButtonOnTap,
                                 likesOnTap: politicianController.likesOnTap,
-                                endorsementOnTap:
-                                    politicianController.endorsedOnTap,
+                                endorsementOnTap: () {
+                                  politicianController.endorsementsOnTap(
+                                      isPrivateView: isPrivateView);
+                                },
                                 becomeVolunteerOnTap: () {
                                   politicianController.politicianDetail?.page
                                               ?.isVolunteered ==
@@ -311,8 +316,9 @@ class PoliticianProfile extends StatelessWidget {
                                         null
                                     ? () {
                                         Util.deletePoliticianPage(
-                                            "Remove Candidacy",
-                                            "Are you sure you want to remove your candidacy details",
+                                            AppTexts.removeCandidacy,
+                                            AppTexts
+                                                .removeCandidacyConfirmation,
                                             () {
                                           Get.back();
                                           politicianController

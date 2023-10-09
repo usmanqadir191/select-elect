@@ -48,11 +48,15 @@ class ProfileStateEndorsement extends StatelessWidget {
                 : ((title?.toLowerCase().contains("endorsed") ?? false)
                         ? statesController.endorsedListing!.isEmpty
                         : statesController.endorsements!.isEmpty)
-                    ? const Align(
+                    ? Align(
                         alignment: Alignment.center,
                         child: NoPoliticianExist(
                           title: "No data found",
-                          subTitle: "You didn't endorse to anyone yet",
+                          subTitle:
+                              (title?.toLowerCase().contains("endorsed") ??
+                                      false)
+                                  ? "You didn't endorse to anyone yet"
+                                  : "You don't have any endorsements yet",
                         ))
                     : ListView.builder(
                         controller:

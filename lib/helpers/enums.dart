@@ -85,3 +85,5 @@ enum StatesEnums {
   Volunteers,
   Volunteered
 }
+
+enum DeviceTypeEnums { ios, android }

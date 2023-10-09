@@ -1,8 +1,10 @@
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/auth_controller.dart';
+import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/fcm_notifications.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
@@ -75,6 +77,9 @@ class AuthApiController extends GetxController implements GetxService {
           UserGlobal.fromJson(generalResponseModel?.data!['user']),
           generalResponseModel?.data!['token']);
       Util.dismiss();
+      Get.find<NotificationController>().saveUserDeviceInfoRequest(
+          generalResponseModel!.data!['user']['id'],
+          await FCMNotifications().getFCMDeviceToken() ?? "");
       Get.offAllNamed(routeDashboard);
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&

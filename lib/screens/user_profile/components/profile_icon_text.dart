@@ -30,9 +30,9 @@ class ProfileIconText extends StatelessWidget {
               borderRadius: BorderRadius.circular(kBorderRadius8),
               boxShadow: const [
                 BoxShadow(
-                    offset: Offset(0.0, 3.0),
-                    blurRadius: 3,
-                    spreadRadius: 0.05,
+                    offset: Offset(1.0, 5.0),
+                    blurRadius: 5,
+                    spreadRadius: 0.02,
                     color: AppColors.generalDisabled,
                     blurStyle: BlurStyle.normal)
               ],

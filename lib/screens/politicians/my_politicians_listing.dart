@@ -37,11 +37,14 @@ class MyPoliticiansListing extends StatelessWidget {
 
                       ///no politician
                       ///found widget
-                      const Align(
+                      Align(
                           alignment: Alignment.center,
-                          child: NoPoliticianExist(
-                            title: AppTexts.noPoliticianFound,
-                            subTitle: AppTexts.addPolitician,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            child: const NoPoliticianExist(
+                              title: AppTexts.noPoliticianFound,
+                              subTitle: AppTexts.addPolitician,
+                            ),
                           ))
                       : ListView.builder(
                           controller: politicianController

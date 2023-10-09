@@ -88,7 +88,7 @@ class UserStates extends StatelessWidget {
                       Text(
                         AppTexts.followers,
                         style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 12.sp, color: AppColors.generalSecondary),
+                            fontSize: 13.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   ),
@@ -102,7 +102,7 @@ class UserStates extends StatelessWidget {
                       Text(
                         AppTexts.endorsing,
                         style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 12.sp, color: AppColors.generalSecondary),
+                            fontSize: 13.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   ),
@@ -116,7 +116,7 @@ class UserStates extends StatelessWidget {
                       Text(
                         AppTexts.volunteering,
                         style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 12.sp, color: AppColors.generalSecondary),
+                            fontSize: 13.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   ),
@@ -141,7 +141,7 @@ class UserStates extends StatelessWidget {
                         Text(
                           AppTexts.followers,
                           style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 12.sp,
+                              fontSize: 13.sp,
                               color: AppColors.generalSecondary),
                         ),
                       ],
@@ -159,7 +159,7 @@ class UserStates extends StatelessWidget {
                         Text(
                           AppTexts.following,
                           style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 12.sp,
+                              fontSize: 13.sp,
                               color: AppColors.generalSecondary),
                         ),
                       ],
@@ -177,7 +177,7 @@ class UserStates extends StatelessWidget {
                         Text(
                           AppTexts.endorsed,
                           style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 12.sp,
+                              fontSize: 13.sp,
                               color: AppColors.generalSecondary),
                         ),
                       ],
@@ -195,7 +195,7 @@ class UserStates extends StatelessWidget {
                         Text(
                           AppTexts.volunteered,
                           style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 12.sp,
+                              fontSize: 13.sp,
                               color: AppColors.generalSecondary),
                         ),
                       ],

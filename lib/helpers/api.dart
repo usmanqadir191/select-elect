@@ -122,6 +122,7 @@ class ApiHelper {
   ///
   String notificationsListing = "notifications";
   String markAsReadNotification = "notifications/";
+  String saveUserDevice = "user/device";
 
   ///position on issues end points
   ///
@@ -231,6 +232,7 @@ class ApiHelper {
       ///
       notificationsListing: Uri.parse("$testingUrl/$notificationsListing"),
       markAsReadNotification: Uri.parse("$testingUrl/$markAsReadNotification"),
+      saveUserDevice: Uri.parse("$testingUrl/$saveUserDevice"),
 
       ///position on issues repo
       ///

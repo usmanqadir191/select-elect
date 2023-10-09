@@ -34,4 +34,5 @@ Future<void> init() async {
   await Hive.openBox(AppTexts.configGetTime);
   await Hive.openBox(AppTexts.discoverSearchBox);
   await FCMNotifications().notificationsPermission();
+  await FCMNotifications().functionToListenForFCMChanges();
 }

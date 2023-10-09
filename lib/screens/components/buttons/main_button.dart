@@ -59,13 +59,16 @@ class MainButton extends StatelessWidget {
               borderRadius:
                   BorderRadius.circular(borderRadius ?? kBorderRadius8),
             )),
-        child: Text(
-          title,
-          style: titleStyle ??
-              AppTextStyle.bodyNormalBold.copyWith(
-                  color: isActive != true
-                      ? AppColors.generalOnDisabled
-                      : textColor ?? AppColors.white),
+        child: Center(
+          child: Text(
+            title,
+            style: titleStyle ??
+                AppTextStyle.bodyNormalBold.copyWith(
+                    color: isActive != true
+                        ? AppColors.generalOnDisabled
+                        : textColor ?? AppColors.white),
+            textAlign: TextAlign.center,
+          ),
         ));
   }
 }

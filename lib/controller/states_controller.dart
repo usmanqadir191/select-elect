@@ -58,6 +58,8 @@ class StatesController extends GetxController {
   List<EndorsedModel>? endorsedListing;
   List<GlobalVolunteers>? volunteersListing;
   List<volunteered.GlobalVolunteeredModel>? volunteeredListing;
+  volunteered.GlobalVolunteeredModel? selectedVolunteered;
+  GlobalVolunteers? selectedVolunteer;
   int? currentId;
 
   ///pagination models

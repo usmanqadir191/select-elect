@@ -14,6 +14,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/states_models/volunteer_work_types.dart';
 import 'package:select_elect/screens/components/position_badges/elected.dart';
 import 'package:select_elect/screens/components/position_badges/running.dart';
 import 'package:share_plus/share_plus.dart';
@@ -169,6 +170,23 @@ Future<Uri?> generateDynamicLink(String email) async {
     }
     return null;
   }
+}
+
+///function to format volunteer types into single string
+///
+String formatVolunteerTypesToSingleString(
+    List<VolunteerWorkTypes> volunteerTypes) {
+  String volunteerTypesString = '';
+  for (int i = 0; i < volunteerTypes.length; i++) {
+    if (i < volunteerTypes.length - 1) {
+      volunteerTypesString =
+          "$volunteerTypesString${volunteerTypes[i].name!}, ";
+    } else {
+      volunteerTypesString =
+          "$volunteerTypesString & ${volunteerTypes[i].name}";
+    }
+  }
+  return volunteerTypesString;
 }
 
 ///generate dynamic link for reset password
