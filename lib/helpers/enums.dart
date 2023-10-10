@@ -86,4 +86,12 @@ enum StatesEnums {
   Volunteered
 }
 
+///device type enums
 enum DeviceTypeEnums { ios, android }
+
+///post media type enums
+enum MediaTypeEnum { image, video }
+
+///post privacy enums
+//
+enum PostPrivacyEnum { public, followers, private }

@@ -35,6 +35,7 @@ class ApiHelper {
   String updateUserProfile = "auth/update_profile";
   String addUserDevice = "user/device";
   String userDetails = "user/";
+  String logout = "logout";
 
   ///politician related end points
   ///
@@ -136,6 +137,12 @@ class ApiHelper {
   String becomeVolunteer = "volunteers";
   String updateVolunteerStatus = "approve-volunteer";
 
+  ///posts end points
+  ///
+  String createPost = 'posts';
+  String updatePost = 'posts/';
+  String deletePost = 'posts/';
+
   ///function to get request URI
   ///
   Map<String, Uri> getApiUrls() {
@@ -157,6 +164,7 @@ class ApiHelper {
       updateUserProfile: Uri.parse("$testingUrl/$updateUserProfile"),
       addUserDevice: Uri.parse("$testingUrl/$addUserDevice"),
       userDetails: Uri.parse("$testingUrl/$userDetails"),
+      logout: Uri.parse("$testingUrl/$logout"),
 
       ///politician URIs
       createPolitician: Uri.parse("$testingUrl/$createPolitician"),
@@ -244,6 +252,11 @@ class ApiHelper {
       ///volunteer URIs
       becomeVolunteer: Uri.parse("$testingUrl/$becomeVolunteer"),
       updateVolunteerStatus: Uri.parse("$testingUrl/$updateVolunteerStatus"),
+
+      ///posts related URIs
+      createPost: Uri.parse("$testingUrl/$createPost"),
+      updatePost: Uri.parse("$testingUrl/$updatePost"),
+      deletePost: Uri.parse("$testingUrl/$deletePost"),
     };
   }
 
@@ -335,7 +348,7 @@ class ApiHelper {
 
   ///default query params for listing/index apis
   ///
-  static const Map<String, dynamic> defaultQueryParams = {
+  static const Map<String, String> defaultQueryParams = {
     "sortField": "created_at",
     "sortOrder": "Desc",
     "perPage": "10",
@@ -380,7 +393,7 @@ class ApiHelper {
       String? sortingOrder = "Desc",
       String? sortField = "created_at",
       int? isPublic}) {
-    Map<String, dynamic> params = {};
+    Map<String, String> params = {};
     params.addAll(defaultQueryParams);
     params.update("page", (value) => pageNumber.toString());
     params.update("perPage", (value) => perPage.toString());
@@ -431,7 +444,7 @@ class ApiHelper {
 
   ///get customQueryParams For listing pagination
   ///
-  getCustomQueryParams({Map<String, dynamic>? customQueryParams}) {
+  getCustomQueryParams({Map<String, String>? customQueryParams}) {
     defaultQueryParams.addAll(customQueryParams ?? {});
   }
 
@@ -652,6 +665,57 @@ class ApiHelper {
       } catch (e) {
         Util.dismiss();
         log("Exception in upload profile and banner images${e.toString()}");
+        if (e.toString().contains("Failed host lookup")) {
+          Util.showErrorSnackBar("internet_not_available".tr);
+          return null;
+        }
+      }
+    } else {
+      return null;
+    }
+  }
+
+  Future<dynamic> createPostMultiPartRequest(
+      Uri uri,
+      Map<String, String>? header,
+      List<File> files,
+      Map<String, String>? fieldsData) async {
+    bool internetAvailable = await internetAvailabilityCheck(false);
+    if (internetAvailable) {
+      try {
+        http.MultipartRequest request = http.MultipartRequest("POST", uri);
+        for (int i = 0; i < files.length; i++) {
+          String temp = p.extension(files[i].path).replaceAll(".", "");
+          http.MultipartFile multipartFile = await http.MultipartFile.fromPath(
+            'media[$i][media_file]',
+            files[i].path,
+            contentType: MediaType(
+              'image',
+              temp,
+            ),
+          );
+          request.files.add(multipartFile);
+        }
+        if (fieldsData != null) {
+          request.fields.addAll(fieldsData);
+        }
+        request.headers.addAll(header!);
+        if (kDebugMode) {
+          print("Files");
+          print(request.files.map((e) => e.field));
+          print("Fields");
+          print(request.fields);
+        }
+        http.StreamedResponse streamedResponse = await request.send();
+        var response = await http.Response.fromStream(streamedResponse);
+        if (kDebugMode) {
+          print(response.body);
+          print(response.statusCode);
+        }
+        return jsonDecode(response.body);
+      } catch (e) {
+        Util.dismiss();
+        log("Exception in create post repo${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
           Util.showErrorSnackBar("internet_not_available".tr);
           return null;

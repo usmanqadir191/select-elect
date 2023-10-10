@@ -2,6 +2,7 @@ import 'package:select_elect/constants/constants.dart';
 
 class AppAssets {
   static const logo = "${assetsIcon}logo.svg";
+  static const appIcon = "${assetsImage}app_icon.png";
   static const name = "${assetsImage}name.png";
   static const email = "${assetsIcon}email_icon.svg";
   static const phone = "${assetsIcon}phone_icon.svg";

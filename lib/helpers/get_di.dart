@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
@@ -7,7 +8,7 @@ import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/fcm_notifications.dart';
+import 'package:select_elect/helpers/fcm_config.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
 import '../controller/dashboard_controller.dart';
@@ -33,6 +34,10 @@ Future<void> init() async {
   await Hive.openBox(AppTexts.appConfig);
   await Hive.openBox(AppTexts.configGetTime);
   await Hive.openBox(AppTexts.discoverSearchBox);
-  await FCMNotifications().notificationsPermission();
-  await FCMNotifications().functionToListenForFCMChanges();
+  await checkPermissions();
+  await initAndroidForegroundFcm();
+  await enableIOSForeground();
+  await requestDeviceFcmPermissions();
+  await FirebaseMessaging.instance.getInitialMessage();
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 }

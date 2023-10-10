@@ -2,6 +2,7 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,6 +17,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/fcm_config.dart';
 import 'package:select_elect/model/local/IssueDescription.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
@@ -478,6 +480,57 @@ class Util {
 //     ),
 //   );
 // }
+
+  static void showNotificationOnAndroid(
+      RemoteMessage message, String title, String body, BuildContext context,
+      {required String payload}) {
+    Get.snackbar(
+      "",
+      "",
+      snackPosition: SnackPosition.TOP,
+      titleText: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(
+          title,
+          textAlign: TextAlign.left,
+          style: AppTextStyle.bodyNormalBold.copyWith(),
+        ),
+      ),
+      messageText: body.isEmpty
+          ? const SizedBox()
+          : Text(
+              body,
+              textAlign: TextAlign.left,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyle.bodyNormalRegular.copyWith(),
+            ),
+      onTap: (value) async {
+        await onTapFgNotification(message, context);
+      },
+      boxShadows: [
+        BoxShadow(
+          color: Colors.grey.withOpacity(0.5),
+          spreadRadius: 5,
+          blurRadius: 7,
+          offset: const Offset(0, 3), // changes position of shadow
+        ),
+      ],
+      borderRadius: 12.r,
+      padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 12.w),
+      margin: EdgeInsets.only(top: 44.h, left: 16.w, right: 16.w),
+      backgroundColor: AppColors.white,
+      icon: Align(
+        alignment: Alignment.topCenter,
+        child: Container(
+          margin: EdgeInsets.only(right: 8.w, left: 8.w),
+          child: Image.asset(
+            AppAssets.appIcon,
+          ),
+        ),
+      ),
+    );
+  }
 
   ///loading dialog
   ///

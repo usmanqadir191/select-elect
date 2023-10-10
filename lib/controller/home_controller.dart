@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -9,6 +10,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/find_your_ballot/candidate.dart';
 import 'package:select_elect/model/global/find_your_ballot/find_your_ballot.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
@@ -16,6 +18,7 @@ import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
+import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/home_repository.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
@@ -154,8 +157,8 @@ class HomeController extends GetxController
 
   ///change post privacy
   ///
-  changePostPrivacyFunction(bool value) {
-    createPostModel.value.isPublic = value;
+  changePostPrivacyFunction(PostPrivacyEnum value) {
+    createPostModel.value.postPrivacy = value;
     update();
   }
 
@@ -166,9 +169,14 @@ class HomeController extends GetxController
     update();
   }
 
-  addedSelectedImagesToPostModel(List<XFile> files) {
+  addedSelectedImagesToPostModel(
+    List<XFile> files,
+  ) {
     createPostModel.value.postMedia ??= [];
-    createPostModel.value.postMedia!.addAll(files);
+    files.map((e) {
+      createPostModel.value.postMedia!.add(LocalPostMediaModel(
+          mediaType: MediaTypeEnum.image, mediaFile: File(e.path)));
+    }).toList();
     update();
   }
 
@@ -572,6 +580,31 @@ class HomeController extends GetxController
     } catch (e) {
       Util.dismiss();
       log("Exception in compare request => ${e.toString()}");
+    }
+    Util.dismiss();
+    update();
+  }
+
+  ///get parties listing added by me
+  ///
+  createPostRequest(CreatePostModel createPostModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await HomeRepository().createPostRequest(createPostModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in create post request => ${e.toString()}");
     }
     Util.dismiss();
     update();

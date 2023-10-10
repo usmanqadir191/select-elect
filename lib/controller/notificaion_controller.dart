@@ -6,10 +6,9 @@ import 'package:get/get.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_notification_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
-import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/repositories/notifications_repository.dart';
-import 'package:select_elect/repositories/vendor_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -21,7 +20,13 @@ class NotificationController extends GetxController implements GetxService {
   ///we are getting from server
   ///
   GlobalPaginationModel notificationsPagination = GlobalPaginationModel();
-  List<GlobalVendorModel>? notifications;
+  List<GlobalNotificationModel>? notifications;
+
+  @override
+  onInit() {
+    getNotificationsListingRequest(updatePage: false);
+    super.onInit();
+  }
 
   updateSelectSortFilter(String value) {
     selectedSortFilter.value = value;
@@ -51,19 +56,20 @@ class NotificationController extends GetxController implements GetxService {
         notificationsPagination.currentPage =
             notificationsPagination.currentPage! + 1;
       }
-      GeneralResponseModel? generalResponseModel = await VendorRepository()
-          .getMyVendorsRepo(
-              queryParams: ApiHelper.getQueryParamsWithCustomPage(
-                  notificationsPagination.currentPage!));
+      GeneralResponseModel? generalResponseModel =
+          await NotificationsRepository().getNotificationsListingRepo(
+              params: ApiHelper.getQueryParamsWithCustomPage(
+                  notificationsPagination.currentPage!,
+                  perPage: 15));
       if (generalResponseModel?.status?.success == true) {
         if (notificationsPagination.currentPage != 1) {
-          notifications?.addAll(List<GlobalVendorModel>.from(
+          notifications?.addAll(List<GlobalNotificationModel>.from(
               generalResponseModel?.data
-                  .map((e) => GlobalVendorModel.fromJson(e))).toList());
+                  .map((e) => GlobalNotificationModel.fromJson(e))).toList());
         } else {
-          notifications = List<GlobalVendorModel>.from(generalResponseModel
-              ?.data
-              .map((e) => GlobalVendorModel.fromJson(e))).toList();
+          notifications = List<GlobalNotificationModel>.from(
+              generalResponseModel?.data
+                  .map((e) => GlobalNotificationModel.fromJson(e))).toList();
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           notificationsPagination =

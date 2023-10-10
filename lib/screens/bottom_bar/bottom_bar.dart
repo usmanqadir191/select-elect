@@ -9,6 +9,7 @@ import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/fcm_config.dart';
 import 'package:select_elect/screens/discover/discover_screen.dart';
 import 'package:select_elect/screens/home/home.dart';
 import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
@@ -45,6 +46,26 @@ class _BottomNavBarState extends State<BottomNavBar> {
     AppAssets.exploreBorder,
     AppAssets.profileBorder,
   ];
+
+  ///init state
+  ///
+
+  @override
+  void initState() {
+    checkNotification();
+    super.initState();
+  }
+
+  checkNotification() async {
+    if (Get.find<DashboardController>()
+        .foregroundNotificationListenerCalled
+        .isFalse) {
+      onFgNotification(context);
+      Get.find<DashboardController>()
+          .updateForegroundNotificationListenerCalled(true);
+      await handleInitialFcmMessage(context);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

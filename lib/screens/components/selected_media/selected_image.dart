@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -14,7 +13,7 @@ import '../buttons/icon_button.dart';
 class ImageSelectedWidget extends StatelessWidget {
   final double? height;
   final double? width;
-  final XFile image;
+  final File image;
   final Function()? onTap;
   final Function()? previewOnTap;
 
@@ -41,7 +40,7 @@ class ImageSelectedWidget extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(kBorderRadius8),
               image: DecorationImage(
-                  image: FileImage(File(image.path)), fit: BoxFit.cover),
+                  image: FileImage(File(image!.path)), fit: BoxFit.cover),
             ),
           ),
         ),

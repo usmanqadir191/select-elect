@@ -6,6 +6,7 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/custom_radio_button/custom_radio_button.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -34,7 +35,8 @@ class CreatePostPrivacyWidget extends StatelessWidget {
           children: [
             InkWell(
               onTap: () {
-                homeController.changePostPrivacyFunction(true);
+                homeController
+                    .changePostPrivacyFunction(PostPrivacyEnum.public);
               },
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
@@ -42,7 +44,9 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   CustomRadioButton(
-                    isActive: homeController.createPostModel.value.isPublic,
+                    isActive:
+                        homeController.createPostModel.value.postPrivacy ==
+                            PostPrivacyEnum.public,
                   ),
                   WidgetSpacer(
                     width: 16.w,
@@ -81,7 +85,8 @@ class CreatePostPrivacyWidget extends StatelessWidget {
             ),
             InkWell(
               onTap: () {
-                homeController.changePostPrivacyFunction(false);
+                homeController
+                    .changePostPrivacyFunction(PostPrivacyEnum.followers);
               },
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
@@ -89,7 +94,58 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   CustomRadioButton(
-                    isActive: !homeController.createPostModel.value.isPublic!,
+                    isActive:
+                        homeController.createPostModel.value.postPrivacy ==
+                            PostPrivacyEnum.followers,
+                  ),
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
+                  SvgDisplayComponent(
+                    iconPath: AppAssets.lock,
+                    height: 24.h,
+                    width: 24.h,
+                  ),
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppTexts.followers,
+                        style: AppTextStyle.bodySmallRegular
+                            .copyWith(fontSize: 14.sp),
+                      ),
+                      Text(
+                        AppTexts.onlyYouCanViewPost,
+                        style: AppTextStyle.bodySmallRegular.copyWith(
+                            fontSize: 14.sp, color: AppColors.generalSecondary),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+            Divider(
+              color: AppColors.generalTertiary,
+              height: 20.h,
+              thickness: 1.h,
+            ),
+            InkWell(
+              onTap: () {
+                homeController
+                    .changePostPrivacyFunction(PostPrivacyEnum.private);
+              },
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  CustomRadioButton(
+                    isActive:
+                        homeController.createPostModel.value.postPrivacy ==
+                            PostPrivacyEnum.private,
                   ),
                   WidgetSpacer(
                     width: 16.w,

@@ -5,10 +5,14 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class NotificationWidget extends StatelessWidget {
   final String? imageUrl, iconUrl;
-  final String? notificationText;
+  final String? name;
+  final String? title;
+  final String? description;
+  final String? date;
 
   final bool? unRead;
 
@@ -16,8 +20,11 @@ class NotificationWidget extends StatelessWidget {
       {super.key,
       this.imageUrl,
       this.iconUrl,
-      this.notificationText,
-      this.unRead});
+      this.unRead,
+      this.name,
+      this.title,
+      this.description,
+      this.date});
 
   @override
   Widget build(BuildContext context) {
@@ -27,11 +34,11 @@ class NotificationWidget extends StatelessWidget {
       child: Row(
         children: [
           CommonCacheNetworkLetter(
-            imgUrl: imageUrl ??
-                "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGh1bWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+            imgUrl: imageUrl ?? "",
             height: 40.w,
             width: 40.w,
             isPending: true,
+            errorImg: splitFullNameToFirstAndLastName(name ?? ""),
             secImage: iconUrl ?? AppAssets.commentSvg,
           ),
           WidgetSpacer(
@@ -40,22 +47,13 @@ class NotificationWidget extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                width: 295.w,
-                child: RichText(
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  text: TextSpan(
-                    text: 'Corry Skinner',
-                    style: AppTextStyle.bodyNormalBold,
-                    children: <TextSpan>[
-                      TextSpan(
-                          text:
-                              ' replied on your comment: ”Its okay, we need to go there anyways so lets bring him along and have no worries, hope this finds you well”',
-                          style: AppTextStyle.bodyNormalRegular),
-                    ],
-                  ),
-                ),
+              Text(
+                title ?? "",
+                style: AppTextStyle.bodyNormalBold,
+              ),
+              Text(
+                description ?? "",
+                style: AppTextStyle.bodyNormalRegular,
               ),
               WidgetSpacer(
                 height: 2.h,

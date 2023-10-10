@@ -77,7 +77,7 @@ class UserRepository extends ApiHelper {
     try {
       dynamic resultData = await super.post(
           "addDeviceToUserList",
-          super.getApiUrls()[deleteUserImages]!,
+          super.getApiUrls()[addUserDevice]!,
           super.getAuthHeader(), <String, String>{
         "udid": deviceId.toString(),
         "device_token": deviceToken.toString(),

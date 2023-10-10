@@ -1,9 +1,13 @@
-import 'package:image_picker/image_picker.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/local/local_post_media.dart';
 
 class CreatePostModel {
   String? postText;
-  bool? isPublic;
-  List<XFile>? postMedia;
+  PostPrivacyEnum? postPrivacy;
+  List<LocalPostMediaModel>? postMedia;
 
-  CreatePostModel({this.postText, this.isPublic = true, this.postMedia});
+  CreatePostModel(
+      {this.postText,
+      this.postPrivacy = PostPrivacyEnum.public,
+      this.postMedia});
 }

@@ -15,8 +15,10 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/filter_chip/common_filter_chip.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/notification/component/notification_widget.dart';
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -77,7 +79,8 @@ class NotificationScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Row(
                 children: [
-                  if (notificationCon.selectedNotificationFilter.value.isNotEmpty ||
+                  if (notificationCon
+                          .selectedNotificationFilter.value.isNotEmpty ||
                       notificationCon.selectedSortFilter.value.isNotEmpty)
                     InkWell(
                       onTap: () {
@@ -100,21 +103,21 @@ class NotificationScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(40.r),
                       ),
                       onTap: () {
-                        notificationCon
-                            .updateSelectedNotificationFilter(AppTexts.unReadAll);
+                        notificationCon.updateSelectedNotificationFilter(
+                            AppTexts.unReadAll);
                       },
                       child: Container(
                         margin: EdgeInsets.only(right: 8.h),
                         child: CommonFilterChip(
                           text: AppTexts.unReadAll,
-                          bgColor:
-                              notificationCon.selectedNotificationFilter.value.isEmpty
-                                  ? AppColors.white
-                                  : AppColors.primary,
-                          textColor:
-                              notificationCon.selectedNotificationFilter.value.isEmpty
-                                  ? AppColors.generalPrimary
-                                  : AppColors.white,
+                          bgColor: notificationCon
+                                  .selectedNotificationFilter.value.isEmpty
+                              ? AppColors.white
+                              : AppColors.primary,
+                          textColor: notificationCon
+                                  .selectedNotificationFilter.value.isEmpty
+                              ? AppColors.generalPrimary
+                              : AppColors.white,
                         ),
                       ),
                     ),
@@ -124,11 +127,13 @@ class NotificationScreen extends StatelessWidget {
                       Util.notificationPagesSort();
                     },
                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
                       decoration: BoxDecoration(
-                          color: notificationCon.selectedSortFilter.value.isEmpty
-                              ? AppColors.white
-                              : AppColors.primary,
+                          color:
+                              notificationCon.selectedSortFilter.value.isEmpty
+                                  ? AppColors.white
+                                  : AppColors.primary,
                           borderRadius: BorderRadius.circular(50.r),
                           border: Border.all(color: AppColors.generalTertiary)),
                       child: Row(
@@ -138,7 +143,8 @@ class NotificationScreen extends StatelessWidget {
                                 ? AppTexts.sort
                                 : notificationCon.selectedSortFilter.value,
                             style: AppTextStyle.captionMedium.copyWith(
-                              color: notificationCon.selectedSortFilter.value.isEmpty
+                              color: notificationCon
+                                      .selectedSortFilter.value.isEmpty
                                   ? AppColors.generalPrimary
                                   : AppColors.white,
                             ),
@@ -148,9 +154,10 @@ class NotificationScreen extends StatelessWidget {
                           ),
                           Icon(
                             Icons.arrow_drop_down,
-                            color: notificationCon.selectedSortFilter.value.isEmpty
-                                ? AppColors.generalPrimary
-                                : AppColors.white,
+                            color:
+                                notificationCon.selectedSortFilter.value.isEmpty
+                                    ? AppColors.generalPrimary
+                                    : AppColors.white,
                           )
                         ],
                       ),
@@ -162,24 +169,52 @@ class NotificationScreen extends StatelessWidget {
             WidgetSpacer(
               height: 12.h,
             ),
-            Expanded(
-              child: ListView.builder(
-                shrinkWrap: true,
-                itemCount: 10,
-                physics: const ScrollPhysics(),
-                padding: EdgeInsets.only(bottom: Platform.isIOS ? 32.h : 16.h),
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    onTap: () {
-                      Get.toNamed(routeAccountAccessBlock);
-                    },
-                    child: NotificationWidget(
-                      unRead: index == 0 || index == 1 || index == 2,
-                    ),
-                  );
-                },
+            if (notificationCon.notifications == null)
+              const Expanded(
+                child: ListViewShimmer(
+                  totalItems: 8,
+                ),
+              )
+            else if (notificationCon.notifications!.isEmpty)
+
+              ///no politician
+              ///found widget
+              Expanded(
+                child: Align(
+                    alignment: Alignment.center,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const NoPoliticianExist(
+                        title: "No data found",
+                        subTitle: "No notifications yet",
+                      ),
+                    )),
+              )
+            else
+              Expanded(
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: notificationCon.notifications?.length ?? 0,
+                  physics: const ScrollPhysics(),
+                  padding:
+                      EdgeInsets.only(bottom: Platform.isIOS ? 32.h : 16.h),
+                  itemBuilder: (context, index) {
+                    return GestureDetector(
+                      onTap: () {
+                        Get.toNamed(routeAccountAccessBlock);
+                      },
+                      child: NotificationWidget(
+                        imageUrl: notificationCon.notifications?[index].image,
+                        title: notificationCon.notifications?[index].title,
+                        description:
+                            notificationCon.notifications?[index].description,
+                        name:
+                            notificationCon.notifications?[index].resourceName,
+                      ),
+                    );
+                  },
+                ),
               ),
-            ),
           ],
         ),
       );

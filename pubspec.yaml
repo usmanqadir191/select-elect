@@ -60,6 +60,7 @@ dependencies:
   google_places_flutter: ^2.0.6
   geocoding: ^2.1.0
   dropdown_search: ^5.0.6
+  flutter_local_notifications: ^16.1.0
 
   #device info package
   device_info_plus: ^9.0.3

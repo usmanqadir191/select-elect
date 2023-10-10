@@ -8,7 +8,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 class NotificationsRepository extends ApiHelper {
   ///function to get notifications listing
   ///
-  Future<GeneralResponseModel?>? getNotificationsListingRepo(String pageType,
+  Future<GeneralResponseModel?>? getNotificationsListingRepo(
       {Map<String, String>? params}) async {
     try {
       dynamic resultData = await super.get("notificationsListing",

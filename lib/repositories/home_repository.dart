@@ -1,7 +1,10 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/create_post_model.dart';
+import 'package:select_elect/repositories/common_repository.dart';
 
 class HomeRepository extends ApiHelper {
   ///API function to get ballot details
@@ -36,6 +39,32 @@ class HomeRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get compare results repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///API function to create a post
+  ///
+  Future<GeneralResponseModel?> createPostRequest(
+      CreatePostModel createPostModel) async {
+    try {
+      final fields = <String, String>{
+        "status": createPostModel.postPrivacy?.name ?? "",
+        "description": createPostModel.postText ?? "",
+      };
+      List<File> files = [];
+      for (int i = 0; i < (createPostModel.postMedia?.length ?? 0); i++) {
+        fields.addAll({
+          "media[$i][media_type]": createPostModel.postMedia![i].mediaType!.name
+        });
+        files.add(createPostModel.postMedia![i].mediaFile!);
+      }
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .createPostMultiPartRequest(super.getApiUrls()[createPost]!,
+              super.getAuthHeader(), files, fields);
+      return generalResponseModel;
+    } catch (e) {
+      log("exception in create post request => ${e.toString()}");
       return null;
     }
   }
