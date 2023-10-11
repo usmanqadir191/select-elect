@@ -14,7 +14,9 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/find_your_ballot/candidate.dart';
 import 'package:select_elect/model/global/find_your_ballot/find_your_ballot.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
@@ -69,6 +71,8 @@ class HomeController extends GetxController
 
   ///home global variables // global mean which hold values that we are getting from backend/server
   List<FindYourBallot>? findYourBallotListing;
+  GlobalPaginationModel? newsFeedPagination = GlobalPaginationModel();
+  List<GlobalTimelineModel>? newsFeedListing;
 
   @override
   Future<void> onInit() async {
@@ -145,6 +149,8 @@ class HomeController extends GetxController
   ///
   onPageViewChange(int page) {
     currentPage.value = page;
+    pageController.animateToPage(page,
+        duration: const Duration(milliseconds: 40), curve: Curves.easeIn);
     update();
   }
 
@@ -593,6 +599,8 @@ class HomeController extends GetxController
       GeneralResponseModel? generalResponseModel =
           await HomeRepository().createPostRequest(createPostModel);
       if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Get.back();
         Util.dismiss();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -607,6 +615,32 @@ class HomeController extends GetxController
       log("Exception in create post request => ${e.toString()}");
     }
     Util.dismiss();
+    update();
+  }
+
+  ///get parties listing added by me
+  ///
+  getNewsFeedListingRequest(String address, String year,
+      {bool? updatePage = false}) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await HomeRepository().findYourBallotGetRepo(address, year);
+      if (generalResponseModel?.status?.success == true) {
+        findYourBallotListing = List<FindYourBallot>.from(generalResponseModel
+            ?.data
+            .map((e) => FindYourBallot.fromJson(e))).toList();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in news feed listing request => ${e.toString()}");
+    }
+    Util.dismiss();
+    findYourBallotListing ??= [];
     update();
   }
 }

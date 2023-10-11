@@ -506,7 +506,7 @@ class UserController extends GetxController
   goToUserProfileDetailsScreen({int? id, bool? removeController = true}) {
     Get.put(ProfileViewController());
     Get.find<ProfileViewController>().userGlobal.value = UserGlobal();
-    getUserDetailsRequest(id ?? userModel.value.id!);
+    getUserDetailsRequest(id ?? userModel.value.id!, isPrivate: true);
     Get.toNamed(routesUserProfile)?.then((value) {
       Get.delete<ProfileViewController>();
       Get.delete<MediaPreviewController>();
@@ -528,6 +528,9 @@ class UserController extends GetxController
         }
         Get.find<ProfileViewController>().userGlobal.value =
             UserGlobal.fromJson(generalResponseModel.data);
+        if (isPrivate) {
+          Get.find<ProfileViewController>().getTimelineListingRequest();
+        }
         Util.dismiss();
         Get.find<ProfileViewController>().update();
         update();

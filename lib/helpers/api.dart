@@ -131,6 +131,7 @@ class ApiHelper {
   String deleteIssue = "position-issue/";
   String updatePositionOnIssue = "position-issue/";
   String reorderIssues = "sort-position-issues";
+  String positionOnIssuesRelated = "position-issue/related?";
 
   ///volunteer apis
   ///
@@ -140,6 +141,7 @@ class ApiHelper {
   ///posts end points
   ///
   String createPost = 'posts';
+  String postListing = 'posts';
   String updatePost = 'posts/';
   String deletePost = 'posts/';
 
@@ -248,6 +250,8 @@ class ApiHelper {
       deleteIssue: Uri.parse("$testingUrl/$deleteIssue"),
       reorderIssues: Uri.parse("$testingUrl/$reorderIssues"),
       updatePositionOnIssue: Uri.parse("$testingUrl/$updatePositionOnIssue"),
+      positionOnIssuesRelated:
+          Uri.parse("$testingUrl/$positionOnIssuesRelated"),
 
       ///volunteer URIs
       becomeVolunteer: Uri.parse("$testingUrl/$becomeVolunteer"),
@@ -257,6 +261,7 @@ class ApiHelper {
       createPost: Uri.parse("$testingUrl/$createPost"),
       updatePost: Uri.parse("$testingUrl/$updatePost"),
       deletePost: Uri.parse("$testingUrl/$deletePost"),
+      postListing: Uri.parse("$testingUrl/$postListing"),
     };
   }
 

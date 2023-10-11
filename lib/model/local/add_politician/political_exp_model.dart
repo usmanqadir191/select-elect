@@ -1,5 +1,5 @@
-import 'package:select_elect/model/global/GlobalPosition.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
+import 'package:select_elect/model/global/global_position.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
 
 class PoliticalExperienceModel {

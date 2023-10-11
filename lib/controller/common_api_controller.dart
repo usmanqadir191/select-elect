@@ -21,6 +21,7 @@ class CommonApiController extends GetxController implements GetxService {
   GlobalKey<FormState> issueFormKey = GlobalKey();
   RxBool isClose = false.obs;
   List<PositionOnIssueLocal> positionOnIssues = [];
+  List<PositionOnIssueLocal> relatedIssues = [];
   List<PositionOnIssueLocal> generalIssues = [];
   List<PositionOnIssueLocal> customIssues = [];
   late PageTypeEnums pageType;
@@ -90,6 +91,7 @@ class CommonApiController extends GetxController implements GetxService {
       }
     }
     update();
+    getRelatedIssues(id);
   }
 
   ///
@@ -481,6 +483,31 @@ class CommonApiController extends GetxController implements GetxService {
       log("exception in delete position on issue request => ${e.toString()}");
       Util.dismiss();
     }
+    return null;
+  }
+
+  ///get page related issues
+  ///
+  Future<GeneralResponseModel?> getRelatedIssues(int id) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().getRelatedIssues(id);
+      if (generalResponseModel?.status?.success == true) {
+        relatedIssues = List<PositionOnIssueLocal>.from(generalResponseModel
+            ?.data
+            .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
+        update();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get related issues => ${e.toString()}");
+    }
+    relatedIssues ??= [];
     return null;
   }
 

@@ -46,13 +46,14 @@ class HomeFindBallot extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Text(
-                    //   AppTexts.findYourBallot,
-                    //   style: AppTextStyle.headingH6,                         ///commenting this section on the behalf of Sir Wasim
-                    // ),
-                    // WidgetSpacer(
-                    //   height: 24.h,
-                    // ),
+                    Text(
+                      AppTexts.location,
+                      style: AppTextStyle.bodySmallMedium
+                          .copyWith(fontSize: 14.sp),
+                    ),
+                    WidgetSpacer(
+                      height: 8.h,
+                    ),
                     SizedBox(
                       height: 50.h,
                       child: GooglePlaceAutoCompleteTextField(

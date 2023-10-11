@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
 
 class ImageDisplayComponent extends StatelessWidget {
   final String imagePath;
@@ -23,12 +25,12 @@ class ImageDisplayComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (type?.toLowerCase() == "network") {
-      return Image.network(
-        imagePath,
-        height: height,
-        width: width,
-        color: color,
-        fit: fit ?? BoxFit.contain,
+      return CustomCachedNetworkImage(
+        imgUrl: imagePath,
+        height: height ?? 0.0,
+        width: width ?? 0.0,
+        errorImgColor: color,
+        boxFit: fit ?? BoxFit.cover,
       );
     } else if (type?.toLowerCase() == "memory") {
       return Image.memory(

@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
-import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
+import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/post_caption_widget.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/post_media_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -19,6 +20,7 @@ class NewsFeedWidget extends StatelessWidget {
   final bool? fromProfile;
   final String? title, issueTxt;
   final bool? isLocked, isIssue;
+  final GlobalTimelineModel? globalTimelineModel;
 
   const NewsFeedWidget(
       {Key? key,
@@ -26,7 +28,8 @@ class NewsFeedWidget extends StatelessWidget {
       this.title,
       this.isLocked = true,
       this.issueTxt,
-      this.isIssue})
+      this.isIssue,
+      this.globalTimelineModel})
       : super(key: key);
 
   @override
@@ -84,9 +87,10 @@ class NewsFeedWidget extends StatelessWidget {
                                       onTap: () {},
                                       child: Text(
                                         AppTexts.follow,
-                                        style: AppTextStyle.bodySmallBold.copyWith(
-                                            color: AppColors.secondary500,
-                                            fontSize: 14.sp),
+                                        style: AppTextStyle.bodySmallBold
+                                            .copyWith(
+                                                color: AppColors.secondary500,
+                                                fontSize: 14.sp),
                                       ),
                                     ),
                                   )
@@ -101,7 +105,8 @@ class NewsFeedWidget extends StatelessWidget {
                             Text(
                               "23m",
                               style: AppTextStyle.captionRegular.copyWith(
-                                  fontSize: 12.sp, color: AppColors.generalSecondary),
+                                  fontSize: 12.sp,
+                                  color: AppColors.generalSecondary),
                             ),
                             WidgetSpacer(
                               width: 4.w,
@@ -117,8 +122,9 @@ class NewsFeedWidget extends StatelessWidget {
                               width: 4.w,
                             ),
                             SvgDisplayComponent(
-                              iconPath:
-                                  isLocked == true ? AppAssets.lock : AppAssets.global,
+                              iconPath: isLocked == true
+                                  ? AppAssets.lock
+                                  : AppAssets.global,
                               height: 12.h,
                               width: 12.w,
                               color: AppColors.generalSecondary,
@@ -131,7 +137,8 @@ class NewsFeedWidget extends StatelessWidget {
                 ),
                 CommonIconButton(
                   onTap: () {
-                    Util.feedPostActionButtonSheet(context, fromProfile: fromProfile);
+                    Util.feedPostActionButtonSheet(context,
+                        fromProfile: fromProfile);
                   },
                   svg: AppAssets.menu,
                   showBorder: false,
@@ -144,12 +151,15 @@ class NewsFeedWidget extends StatelessWidget {
             ),
             PostCaptionWidget(
               isIssue: isIssue,
-              issueText: issueTxt,
+              issueText: globalTimelineModel?.description ?? "",
             ),
             WidgetSpacer(
               height: 12.h,
             ),
-            const PostMediaWidget(),
+            if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
+              PostMediaWidget(
+                postMedia: globalTimelineModel!.postMedia!,
+              ),
             WidgetSpacer(
               height: 5.h,
             ),

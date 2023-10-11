@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/helpers/app_colors.dart';
 
 class CustomCachedNetworkImage extends StatelessWidget {
   final String imgUrl;
@@ -37,7 +38,10 @@ class CustomCachedNetworkImage extends StatelessWidget {
             imageUrl:
                 imgUrl.contains("http") ? imgUrl : "$imagesBaseUrl$imgUrl",
             progressIndicatorBuilder: (context, url, downloadProgress) =>
-                const Center(child: CircularProgressIndicator.adaptive()),
+                Container(
+              color: AppColors.generalPlaceHolder,
+              child: const Center(child: CircularProgressIndicator.adaptive()),
+            ),
             errorWidget: (context, url, error) =>
                 errorImage ??
                 ClipRRect(

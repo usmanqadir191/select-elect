@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
@@ -6,9 +8,14 @@ import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/repositories/user_repository.dart';
+import 'package:select_elect/utils/util.dart';
 
 class ProfileViewController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -20,6 +27,9 @@ class ProfileViewController extends GetxController
   ScrollController? scrollController = ScrollController();
   RxBool isSeeMoreAbout = false.obs;
   RxBool isProfileScroll = false.obs;
+
+  GlobalPaginationModel? timelinePagination = GlobalPaginationModel();
+  List<GlobalTimelineModel>? timelineListing;
 
   @override
   Future<void> onInit() async {
@@ -193,5 +203,32 @@ class ProfileViewController extends GetxController
         }
       }
     }
+  }
+
+  ///get listing of timeline posts
+  ///
+  getTimelineListingRequest({bool? updatePage = false}) async {
+    try {
+      GeneralResponseModel? generalResponseModel = await UserRepository()
+          .getMyTimeLineListing(
+              page:
+                  updatePage! ? (timelinePagination!.currentPage! + 1) : null);
+      if (generalResponseModel?.status?.success == true) {
+        timelineListing = List<GlobalTimelineModel>.from(generalResponseModel
+            ?.data
+            .map((e) => GlobalTimelineModel.fromJson(e))).toList();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in timeline listing request => ${e.toString()}");
+    }
+    Util.dismiss();
+    timelineListing ??= [];
+    update();
   }
 }

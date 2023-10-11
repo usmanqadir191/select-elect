@@ -7,6 +7,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class PostCaptionWidget extends StatelessWidget {
   final bool? isIssue;
   final String? issueText;
+
   const PostCaptionWidget({Key? key, this.isIssue = false, this.issueText})
       : super(key: key);
 
@@ -35,9 +36,15 @@ class PostCaptionWidget extends StatelessWidget {
           WidgetSpacer(
             height: 8.h,
           ),
-        Text(
-          "We are introducing new construction policies w.e.f 23rd of August 2023, in Ohio",
-          style: AppTextStyle.bodyNormalRegular,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Text(
+              issueText!,
+              style: AppTextStyle.bodyNormalRegular,
+              textAlign: TextAlign.start,
+            ),
+          ],
         ),
       ],
     );

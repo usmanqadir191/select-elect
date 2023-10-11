@@ -271,6 +271,24 @@ class CommonRepository extends ApiHelper {
     }
   }
 
+  ///delete position on issue
+  ///
+  getRelatedIssues(int id) async {
+    try {
+      dynamic resultData = await super.get(
+          "positionOnIssuesRelated",
+          super
+              .getApiUrls()[positionOnIssuesRelated]!
+              .replace(queryParameters: {"page_id": id.toString()}),
+          super.getAuthHeader());
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("delete position exception in repo=> ${e.toString()}");
+      return null;
+    }
+  }
+
   ///reorder position on issue
   ///
   reOrderPositionOnIssuesRepo(List<Map> issuesOrders) async {

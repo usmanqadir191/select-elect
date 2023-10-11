@@ -59,12 +59,34 @@ class HomeRepository extends ApiHelper {
         });
         files.add(createPostModel.postMedia![i].mediaFile!);
       }
-      GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .createPostMultiPartRequest(super.getApiUrls()[createPost]!,
-              super.getAuthHeader(), files, fields);
-      return generalResponseModel;
+      var data = await CommonRepository().createPostMultiPartRequest(
+          super.getApiUrls()[createPost]!,
+          super.getAuthHeader(),
+          files,
+          fields);
+      return GeneralResponseModel.fromJson(data);
     } catch (e) {
       log("exception in create post request => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///API function to get news feed listing
+  ///
+  Future<GeneralResponseModel?> getNewsFeedListing(
+      {int? page = 1, int? perPage = 15}) async {
+    try {
+      dynamic resultData = await super.get(
+          "postsListing",
+          super.getApiUrls()[postListing]!.replace(queryParameters: {
+            "page": page.toString(),
+            "perPage": perPage.toString()
+          }),
+          super.defaultHeader);
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exceptionn in get newsfeed repo => ${e.toString()}");
       return null;
     }
   }
