@@ -45,9 +45,8 @@ class AddNewVendor extends StatelessWidget {
               actions: [
                 Center(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                    ),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                     child: MainButton(
                         onTap: () {
                           if (vendorController.checkForAddVendorState() ==
@@ -93,9 +92,8 @@ class AddNewVendor extends StatelessWidget {
                                   vendorController.currentStep.value + 1);
                             }
                           } else {
-                            vendorController
-                                    .localVerificationModel.value.pageId =
-                                vendorController.currentPageId!.value;
+                            vendorController.localVerificationModel.value
+                                .pageId = vendorController.currentPageId!.value;
                             vendorController
                                 .addUpdateVerificationDocumentsRequest(
                                     vendorController

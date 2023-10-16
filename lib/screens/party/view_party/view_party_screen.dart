@@ -21,8 +21,8 @@ import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_stats.dart';
-import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
 import 'package:select_elect/screens/organization/organization_states.dart';
+import 'package:select_elect/screens/party/view_party/party_timeline.dart';
 import 'package:select_elect/screens/party/view_party/view_party_detail_tab.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -317,9 +317,10 @@ class ViewPartyScreen extends StatelessWidget {
                                   const ViewPartyDetailTab(),
                                   Container(
                                       color: AppColors.generalBG1,
-                                      child: PoliticianTimeLine(
+                                      child: PartyTimeLine(
                                         fromProfile:
                                             isPrivateView! ? true : false,
+                                        isPrivateView: isPrivateView,
                                       )),
                                 ],
                               ),

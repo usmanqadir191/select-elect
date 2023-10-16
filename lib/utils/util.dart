@@ -32,6 +32,7 @@ import 'package:select_elect/screens/components/icon_image_component/svg_compone
 import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/screens/components/text_field/position_on_issues_title_field.dart';
 import 'package:select_elect/screens/notification/component/notification_sheet.dart';
 import 'package:select_elect/screens/politicians/components/admin_list_item.dart';
 import 'package:select_elect/screens/politicians/components/ownership_item.dart';
@@ -1425,31 +1426,52 @@ class Util {
                           : AppTexts.addIssue,
                       style: AppTextStyle.headingsH5,
                     ),
-                    WidgetSpacer(
-                      height: 16.h,
+                    // WidgetSpacer(
+                    //   height: 16.h,
+                    // ),
+                    // CommonTextFieldNewWithLabel(
+                    //     outerLabelText: '',
+                    //     showLabel: false,
+                    //     initialText: commonApiController
+                    //         .positionOnIssueLocal?.value.title,
+                    //     hintText: AppTexts.issueTitleHint,
+                    //     contentPadding: EdgeInsets.symmetric(
+                    //         horizontal: 12.w, vertical: 12.h),
+                    //     onSaved: (value) {
+                    //       commonApiController
+                    //           .positionOnIssueLocal?.value.title = value;
+                    //       commonApiController.update();
+                    //     },
+                    //     onChanged: (value) {
+                    //       commonApiController
+                    //           .positionOnIssueLocal?.value.title = value;
+                    //       commonApiController.update();
+                    //     },
+                    //     validator: (value) {
+                    //       return simpleValidator(value, null);
+                    //     },
+                    //     filled: false),
+
+                    ///position o issue title text field
+                    PositionOnIssuesTitleField(
+                      controller: commonApiController.issueTitle,
+                      outerLabelText: AppTexts.position,
+                      isRequired: true,
+                      showLabel: true,
+                      hintText: AppTexts.issueTitleHint,
+                      onSaved: (String? newValue) {},
+                      onChanged: (String? newValue) {},
+                      onItemSubmitted: (PositionOnIssueLocal value) {
+                        commonApiController.positionOnIssueLocal?.value
+                            .generalIssueId = value.id;
+                        commonApiController.issueTitle.text = value.title ?? "";
+                        print(value.id);
+                        commonApiController.update();
+                      },
+                      validator: (value) {
+                        return simpleValidator(value, null);
+                      },
                     ),
-                    CommonTextFieldNewWithLabel(
-                        outerLabelText: '',
-                        showLabel: false,
-                        initialText: commonApiController
-                            .positionOnIssueLocal?.value.title,
-                        hintText: AppTexts.issueTitleHint,
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
-                        onSaved: (value) {
-                          commonApiController
-                              .positionOnIssueLocal?.value.title = value;
-                          commonApiController.update();
-                        },
-                        onChanged: (value) {
-                          commonApiController
-                              .positionOnIssueLocal?.value.title = value;
-                          commonApiController.update();
-                        },
-                        validator: (value) {
-                          return simpleValidator(value, null);
-                        },
-                        filled: false),
                     WidgetSpacer(
                       height: 16.h,
                     ),
@@ -1522,6 +1544,8 @@ class Util {
                               .positionOnIssueLocal?.value.isGeneral = 0;
                           commonApiController.positionOnIssueLocal?.value
                               .pageId = commonApiController.pageId;
+                          commonApiController.positionOnIssueLocal?.value
+                              .title = commonApiController.issueTitle.text;
                           log("description => ${commonApiController.positionOnIssueLocal?.value.description?.description}");
                           commonApiController.createCustomIssueRequest(
                               commonApiController.positionOnIssueLocal!.value);

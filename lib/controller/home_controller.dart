@@ -7,6 +7,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -77,6 +80,7 @@ class HomeController extends GetxController
   @override
   Future<void> onInit() async {
     tabController = TabController(length: 5, vsync: this);
+    getNewsFeedListingRequest();
     scrollController!.addListener(() {
       if (scrollController!.position.userScrollDirection ==
           ScrollDirection.forward) {
@@ -147,10 +151,34 @@ class HomeController extends GetxController
 
   ///on page view change function
   ///
-  onPageViewChange(int page) {
-    currentPage.value = page;
-    pageController.animateToPage(page,
-        duration: const Duration(milliseconds: 40), curve: Curves.easeIn);
+  onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel) {
+    int? index = newsFeedListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != -1) {
+      newsFeedListing?[index].currentVisibleMedia = page + 1;
+    }
+    update();
+  }
+
+  ///post caption read more on tap to read the complete caption of post
+  ///
+  readMorePostCaption(GlobalTimelineModel? globalTimelineModel) {
+    int? index = newsFeedListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != -1) {
+      newsFeedListing?[index].isExpanded = true;
+    }
+    update();
+  }
+
+  ///post caption read less on tap to hide the most part of caption
+  ///
+  readLessPostCaption(GlobalTimelineModel? globalTimelineModel) {
+    int? index = newsFeedListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != -1) {
+      newsFeedListing?[index].isExpanded = false;
+    }
     update();
   }
 
@@ -593,15 +621,55 @@ class HomeController extends GetxController
 
   ///get parties listing added by me
   ///
-  createPostRequest(CreatePostModel createPostModel) async {
+  createPostRequest(CreatePostModel postModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
-          await HomeRepository().createPostRequest(createPostModel);
+          await HomeRepository().createPostRequest(postModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        Get.back();
+        newsFeedListing ??= [];
+        try {
+          print(GlobalTimelineModel.fromJson(generalResponseModel.data)
+              .toJson()
+              .toString());
+        } catch (e) {
+          log("e.toString()");
+          log(e.toString());
+        }
+        newsFeedListing!
+            .insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+        if (postModel.pageType == PageTypeEnums.Politician) {
+          Get.find<PoliticianController>().timelineListing ??= [];
+          Get.find<PoliticianController>().timelineListing?.insert(
+              0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+          Get.find<PoliticianController>().myTimelineListing?.insert(
+              0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+          Get.find<PoliticianController>().update();
+
+          ///adding post to politician details
+        } else if (postModel.pageType == PageTypeEnums.Political_Party ||
+            postModel.pageType == PageTypeEnums.Organization) {
+          Get.find<PartyController>().timelineListing ??= [];
+          Get.find<PartyController>().timelineListing?.insert(
+              0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+          Get.find<PartyController>().myTimelineListing?.insert(
+              0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+          Get.find<PartyController>().update();
+
+          ///adding post to politician details
+        } else if (postModel.pageType == PageTypeEnums.User) {
+          ///adding post to user details
+          if (Get.isRegistered<ProfileViewController>()) {
+            Get.find<ProfileViewController>().timelineListing ??= [];
+            Get.find<ProfileViewController>().timelineListing!.insert(
+                0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+            Get.find<ProfileViewController>().update();
+          }
+        }
         Util.dismiss();
+        Get.back();
+        createPostModel.value = CreatePostModel();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);
@@ -618,17 +686,25 @@ class HomeController extends GetxController
     update();
   }
 
-  ///get parties listing added by me
+  ///function to get news feed listing for home page
   ///
-  getNewsFeedListingRequest(String address, String year,
-      {bool? updatePage = false}) async {
+  getNewsFeedListingRequest({bool? updatePage = false}) async {
     try {
-      GeneralResponseModel? generalResponseModel =
-          await HomeRepository().findYourBallotGetRepo(address, year);
+      GeneralResponseModel? generalResponseModel = await HomeRepository()
+          .getNewsFeedListing(
+              page: updatePage! ? newsFeedPagination!.currentPage! + 1 : 1);
       if (generalResponseModel?.status?.success == true) {
-        findYourBallotListing = List<FindYourBallot>.from(generalResponseModel
-            ?.data
-            .map((e) => FindYourBallot.fromJson(e))).toList();
+        if (updatePage) {
+          newsFeedListing ??= [];
+          newsFeedListing!.addAll(List<GlobalTimelineModel>.from(
+              generalResponseModel?.data
+                  .map((e) => GlobalTimelineModel.fromJson(e))).toList());
+        } else {
+          newsFeedListing = List<GlobalTimelineModel>.from(generalResponseModel
+              ?.data
+              .map((e) => GlobalTimelineModel.fromJson(e))).toList();
+        }
+        newsFeedPagination = generalResponseModel?.globalPaginationModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);
@@ -640,7 +716,7 @@ class HomeController extends GetxController
       log("Exception in news feed listing request => ${e.toString()}");
     }
     Util.dismiss();
-    findYourBallotListing ??= [];
+    newsFeedListing ??= [];
     update();
   }
 }

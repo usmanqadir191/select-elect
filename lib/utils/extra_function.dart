@@ -9,12 +9,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/states_models/volunteer_work_types.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/position_badges/elected.dart';
 import 'package:select_elect/screens/components/position_badges/running.dart';
 import 'package:share_plus/share_plus.dart';
@@ -189,6 +193,46 @@ String formatVolunteerTypesToSingleString(
   return volunteerTypesString;
 }
 
+///return name for post
+///
+///return name for post
+///
+String returnNameForPost(UserGlobal? user, page.Page? page) {
+  if (page != null) {
+    return page.displayName!;
+  } else if (user != null) {
+    return "${user.firstName!} ${user.lastName!}";
+  } else {
+    return "@user";
+  }
+}
+
+///return image for post
+///
+String? returnImageForPost(UserGlobal? user, page.Page? page) {
+  if (page != null) {
+    return page.profileImage;
+  } else if (user != null) {
+    return user.profileImage;
+  } else {
+    return null;
+  }
+}
+
+///return image for post
+///
+bool isShowFollowOnTimeLine(UserGlobal? user, page.Page? page) {
+  if (page != null &&
+      page.createdBy != Get.find<UserController>().userModel.value.id) {
+    return !(page.isFollowed!);
+  } else if (user != null &&
+      user.id != Get.find<UserController>().userModel.value.id) {
+    return !(user.isFollowed!);
+  } else {
+    return false;
+  }
+}
+
 ///generate dynamic link for reset password
 ///
 Future<Uri?> generateDynamicLinkForPageProfile(
@@ -341,7 +385,6 @@ formatTheDateTime(String date) {
   String formatsDate = "";
   var parse = DateTime.parse(date);
   log(parse.toString());
-
   formatsDate = formatDate(parse, [
     yyyy,
     '-',
@@ -350,6 +393,56 @@ formatTheDateTime(String date) {
     dd,
   ]);
   return formatsDate;
+}
+
+///format the date
+///
+formatTheDateTimeForPostIfDifferenceIsMoreThanTowDays(String date) {
+  String formatsDate = "";
+  var parse = DateTime.parse(date);
+  log(parse.toString());
+  formatsDate = formatDate(parse, [
+    MM,
+    " ",
+    dd,
+    " , ",
+    yyyy,
+  ]);
+  return formatsDate;
+}
+
+///format the post time
+///
+String postTimeFormat(String date) {
+  DateTime dateTime = DateTime.parse(date).toLocal();
+  DateTime currentDate = DateTime.now();
+  print("post time : ${dateTime}");
+  print("current date time in utc : ${currentDate}");
+  print(currentDate.difference(dateTime).inDays);
+  print(currentDate.difference(dateTime).inHours);
+  print(currentDate.difference(dateTime).inMinutes);
+  if (currentDate.difference(dateTime).inMinutes < 1) {
+    return TimeDifferenceEnums.now.name;
+  } else if (currentDate.difference(dateTime).inDays < 1) {
+    if (currentDate.difference(dateTime).inMinutes < 60) {
+      if (currentDate.difference(dateTime).inMinutes <= 1) {
+        return "${currentDate.difference(dateTime).inMinutes} ${TimeDifferenceEnums.min.name}";
+      } else {
+        return "${currentDate.difference(dateTime).inMinutes} ${TimeDifferenceEnums.mins.name}";
+      }
+    } else if (currentDate.difference(dateTime).inHours < 24) {
+      if (currentDate.difference(dateTime).inHours <= 1) {
+        return "${currentDate.difference(dateTime).inHours} ${TimeDifferenceEnums.hr.name}";
+      } else {
+        return "${currentDate.difference(dateTime).inHours} ${TimeDifferenceEnums.hrs.name}";
+      }
+    }
+  } else if (currentDate.difference(dateTime).inDays == 1) {
+    return TimeDifferenceEnums.yesterday.name;
+  } else {
+    return formatTheDateTimeForPostIfDifferenceIsMoreThanTowDays(date);
+  }
+  return "";
 }
 
 ///launch url

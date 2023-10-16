@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -184,10 +185,12 @@ class UserProfile extends StatelessWidget {
                 if (profileViewCon.isProfileLocked.value == false) {
                   return Container(
                     color: AppColors.background,
-                    child: const TabBarView(
+                    child: TabBarView(
                       // controller: _tabController,
                       children: [
-                        UserTimeLine(),
+                        UserTimeLine(
+                          isPrivateView: !(profileViewCon.isPublicView.value),
+                        ),
                         UserMedia(),
                       ],
                     ),
@@ -220,6 +223,18 @@ class UserProfile extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
+                          Get.find<HomeController>()
+                              .createPostModel
+                              .value
+                              .typeId = profileViewCon.userGlobal.value.id!;
+                          Get.find<HomeController>()
+                              .createPostModel
+                              .value
+                              .type = PageTypeEnums.User;
+                          Get.find<HomeController>()
+                              .createPostModel
+                              .value
+                              .pageType = PageTypeEnums.User;
                           Get.toNamed(routeCreatePost);
                         },
                         svg: AppAssets.add,

@@ -104,6 +104,9 @@ class Page {
       positionOnIssues = List<PositionOnIssueLocal>.from(json['position_issues']
           .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
       if (positionOnIssues?.isNotEmpty ?? false) {
+        positionOnIssues!.sort((issueFirst, issueSecond) => issueFirst
+            .positionIssueOrder!.orderId!
+            .compareTo(issueSecond.positionIssueOrder!.orderId!));
         positionOnIssues?.first.isOpened = true;
       }
     }

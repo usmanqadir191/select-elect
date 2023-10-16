@@ -109,15 +109,14 @@ class UserRepository extends ApiHelper {
   ///
   ///API function to get my timeline listing
   ///
-  Future<GeneralResponseModel?> getMyTimeLineListing(
-      {int? page = 1, int? perPage = 15}) async {
+  Future<GeneralResponseModel?> getMyTimeLineListing(int id,
+      {int? page = 1, int? perPage = 15, bool? isGeneral = false}) async {
     try {
       dynamic resultData = await super.get(
           "postsListing",
-          super.getApiUrls()[postListing]!.replace(queryParameters: {
-            "page": page.toString(),
-            "perPage": perPage.toString()
-          }),
+          super.getApiUrls()[postListing]!.replace(
+              queryParameters:
+                  super.getNewsFeedParams(id, isGeneral: isGeneral)),
           super.getAuthHeader());
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);

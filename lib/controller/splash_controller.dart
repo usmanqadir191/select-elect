@@ -11,13 +11,12 @@ class SplashController extends GetxController implements GetxService {
     final tokenBox = Boxes.getToken();
 
     UserGlobal? userModel = userModelBox.get(AppTexts.hiveUserModel);
-    String? token = tokenBox.get(AppTexts.hiveToken);
+    String? token = await tokenBox.get(AppTexts.hiveToken);
 
     //Setting Values in AuthController
     Get.find<UserController>().changeUserModel(userModel ?? UserGlobal());
     Get.find<UserController>().changeIsLogin(true);
     Get.find<UserController>().changeToken(token ?? "");
-
     return true;
   }
 

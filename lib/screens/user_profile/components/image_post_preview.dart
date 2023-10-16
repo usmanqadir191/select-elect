@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 import '../../../configs/routes.dart';
 
@@ -27,19 +28,37 @@ class ImagePostPreviewScreen extends StatelessWidget {
           backgroundColor: Colors.transparent,
           body: Stack(
             children: [
-              Container(
-                color: AppColors.black,
-                width: Get.width,
-                height: Get.height,
-                alignment: Alignment.center,
-                child: mediaPreviewCon.imageURL.value != ""
-                    ? PhotoView(
-                        imageProvider:
-                            NetworkImage(mediaPreviewCon.imageURL.value),
-                      )
-                    : PhotoView(
-                        imageProvider: const AssetImage(AppAssets.postImage),
-                      ),
+              Column(
+                children: [
+                  Expanded(
+                    child: Container(
+                      color: AppColors.black,
+                      width: Get.width,
+                      height: Get.height,
+                      alignment: Alignment.center,
+                      child: mediaPreviewCon.globalTimelineModel?.postMedia?[
+                                  (mediaPreviewCon.globalTimelineModel
+                                              ?.currentVisibleMedia ??
+                                          1) -
+                                      1] !=
+                              null
+                          ? PhotoView(
+                              imageProvider: NetworkImage(mediaPreviewCon
+                                  .globalTimelineModel!
+                                  .postMedia![(mediaPreviewCon
+                                              .globalTimelineModel
+                                              ?.currentVisibleMedia ??
+                                          1) -
+                                      1]
+                                  .mediaPath!),
+                            )
+                          : PhotoView(
+                              imageProvider:
+                                  const AssetImage(AppAssets.postImage),
+                            ),
+                    ),
+                  ),
+                ],
               ),
               Positioned(
                   top: 0,
@@ -81,7 +100,9 @@ class ImagePostPreviewScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Text(
-                              "Cory Skinner",
+                              returnNameForPost(
+                                  mediaPreviewCon.globalTimelineModel?.user,
+                                  mediaPreviewCon.globalTimelineModel?.page),
                               style: AppTextStyle.bodyNormalBold.copyWith(
                                   fontSize: 14.sp, color: AppColors.white),
                             )
@@ -89,15 +110,18 @@ class ImagePostPreviewScreen extends StatelessWidget {
                         ),
                         GeneralExpandableText(
                           onTap: () {
-                            mediaPreviewCon.updateUserAboutSeeMore();
+                            mediaPreviewCon.updatePostCaptionReadMore();
+                          },
+                          lessOnTap: () {
+                            mediaPreviewCon.updatePostCaptionReadMore();
                           },
                           max: 0.205,
                           expandableTextColor: AppColors.white,
                           actionTextColor: AppColors.white,
-                          isExpanded: mediaPreviewCon.isSeeMoreAbout.value,
-                          text:
-                              "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president"
-                              " from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009 Joseph Robinette Biden Jr. (/ˈbaɪdən/ (listen) BY-dən; born November 20, 1942) is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009.",
+                          isExpanded: mediaPreviewCon.isReadMoreCaption.value,
+                          text: mediaPreviewCon
+                                  .globalTimelineModel?.description ??
+                              "",
                         ),
                         Align(
                           alignment: Alignment.centerLeft,
@@ -123,7 +147,10 @@ class ImagePostPreviewScreen extends StatelessWidget {
                               iconWidth: 22.w,
                               iconHeight: 19.04.h,
                               iconPath: AppAssets.like,
-                              countWithUnit: "200k",
+                              countWithUnit: mediaPreviewCon
+                                      .globalTimelineModel?.likesCount
+                                      ?.toString() ??
+                                  "0",
                               color: AppColors.white,
                               textOnTap: () {
                                 Get.toNamed(routePostInfo);
@@ -136,7 +163,10 @@ class ImagePostPreviewScreen extends StatelessWidget {
                               iconWidth: 20.w,
                               iconHeight: 17.04.h,
                               iconPath: AppAssets.comment,
-                              countWithUnit: "200k",
+                              countWithUnit: mediaPreviewCon
+                                      .globalTimelineModel?.commentsCount
+                                      ?.toString() ??
+                                  "0",
                               color: AppColors.white,
                             ),
                             IconButtonWithCount(
@@ -146,7 +176,10 @@ class ImagePostPreviewScreen extends StatelessWidget {
                               iconWidth: 30.w,
                               iconHeight: 30.h,
                               iconPath: AppAssets.share,
-                              countWithUnit: "200k",
+                              countWithUnit: mediaPreviewCon
+                                      .globalTimelineModel?.sharesCount
+                                      ?.toString() ??
+                                  "0",
                               color: AppColors.white,
                             ),
                           ],

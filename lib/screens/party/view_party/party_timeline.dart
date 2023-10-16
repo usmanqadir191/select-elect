@@ -1,0 +1,147 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/screens/components/box_shadow.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
+import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/utils/extra_function.dart';
+
+class PartyTimeLine extends StatelessWidget {
+  final bool? fromProfile;
+  final bool? isPrivateView;
+
+  const PartyTimeLine(
+      {super.key, this.fromProfile, this.isPrivateView = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<PartyController>(builder: (partyController) {
+      return Stack(
+        children: [
+          if (partyController.timelineListing == null)
+            const Column(
+              children: [
+                Expanded(
+                  child: ListViewShimmer(
+                    totalItems: 8,
+                  ),
+                ),
+              ],
+            )
+          else if (partyController.timelineListing!.isEmpty)
+
+            ///no politician
+            ///found widget
+            Column(
+              children: [
+                Expanded(
+                  child: Align(
+                      alignment: Alignment.center,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: NoPoliticianExist(
+                          title: AppTexts.noPostsHeading,
+                          subTitle: isPrivateView!
+                              ? AppTexts.tapOnPlusButtonToCreatePost
+                              : AppTexts.nothingPostedYetFromThisUser,
+                        ),
+                      )),
+                ),
+              ],
+            )
+          else
+            Column(
+              children: [
+                Expanded(
+                  child: ListView.builder(
+                      itemCount: partyController.timelineListing?.length ?? 0,
+                      physics: const ClampingScrollPhysics(),
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.only(bottom: 8.h),
+                          child: NewsFeedWidget(
+                            fromProfile: true,
+                            title: returnNameForPost(
+                                partyController.timelineListing?[index].user,
+                                partyController.timelineListing?[index].page),
+                            globalTimelineModel:
+                                partyController.timelineListing?[index],
+                            captionReadMoreOnTap: () {
+                              partyController.readMorePostCaption(
+                                  partyController.timelineListing?[index]);
+                            },
+                            captionReadLessOnTap: () {
+                              partyController.readLessPostCaption(
+                                  partyController.timelineListing?[index]);
+                            },
+                            pageTypeEnums: partyController.isParty.isTrue
+                                ? PageTypeEnums.Political_Party
+                                : PageTypeEnums.Organization,
+                          ),
+                        );
+                      }),
+                ),
+              ],
+            ),
+          Positioned(
+              bottom: 20.h,
+              left: 0,
+              right: 16.w,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Container(
+                    decoration:
+                        BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      CustomBoxShadow.boxShadow(
+                          color: AppColors.primary700.withOpacity(
+                            0.32,
+                          ),
+                          blurRadius: 40,
+                          spreadRadius: 0,
+                          offset: const Offset(0, 12)),
+                    ]),
+                    child: CommonIconButton(
+                      onTap: () {
+                        Get.find<HomeController>()
+                            .createPostModel
+                            .value
+                            .typeId = partyController.partyDetail?.page?.id!;
+                        Get.find<HomeController>().createPostModel.value.type =
+                            PageTypeEnums.Page;
+                        Get.find<HomeController>()
+                                .createPostModel
+                                .value
+                                .pageType =
+                            partyController.isParty.isTrue
+                                ? PageTypeEnums.Political_Party
+                                : PageTypeEnums.Organization;
+                        Get.toNamed(routeCreatePost);
+                      },
+                      svg: AppAssets.add,
+                      showBorder: false,
+                      boxShape: BoxShape.circle,
+                      iconSize: 20.h,
+                      padding: EdgeInsets.all(18.h),
+                      fillColor: AppColors.primary,
+                      iconColor: AppColors.white,
+                    ),
+                  ),
+                ],
+              ))
+        ],
+      );
+    });
+  }
+}

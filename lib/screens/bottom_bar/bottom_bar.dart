@@ -7,8 +7,11 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/helpers/fcm_config.dart';
 import 'package:select_elect/screens/discover/discover_screen.dart';
 import 'package:select_elect/screens/home/home.dart';
@@ -130,6 +133,12 @@ class _BottomNavBarState extends State<BottomNavBar> {
                 InkWell(
                   onTap: () {
                     dashboardController.updateCurrentIndex(0);
+                    Get.find<HomeController>().createPostModel.value.typeId =
+                        Get.find<UserController>().userModel.value.id!;
+                    Get.find<HomeController>().createPostModel.value.type =
+                        PageTypeEnums.User;
+                    Get.find<HomeController>().createPostModel.value.pageType =
+                        PageTypeEnums.User;
                     Get.toNamed(routeCreatePost);
                   },
                   child: SvgPicture.asset(

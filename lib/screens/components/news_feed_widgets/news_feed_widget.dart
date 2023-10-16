@@ -6,6 +6,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
@@ -14,13 +15,17 @@ import 'package:select_elect/screens/components/news_feed_widgets/post_caption_w
 import 'package:select_elect/screens/components/news_feed_widgets/post_media_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class NewsFeedWidget extends StatelessWidget {
   final bool? fromProfile;
   final String? title, issueTxt;
   final bool? isLocked, isIssue;
+  final Function()? captionReadLessOnTap;
+  final Function()? captionReadMoreOnTap;
   final GlobalTimelineModel? globalTimelineModel;
+  final PageTypeEnums? pageTypeEnums;
 
   const NewsFeedWidget(
       {Key? key,
@@ -29,7 +34,10 @@ class NewsFeedWidget extends StatelessWidget {
       this.isLocked = true,
       this.issueTxt,
       this.isIssue,
-      this.globalTimelineModel})
+      this.globalTimelineModel,
+      this.captionReadLessOnTap,
+      this.captionReadMoreOnTap,
+      this.pageTypeEnums})
       : super(key: key);
 
   @override
@@ -52,6 +60,9 @@ class NewsFeedWidget extends StatelessWidget {
                   children: [
                     UserAvatar(
                       radius: 20.h,
+                      imagePath: returnImageForPost(
+                          globalTimelineModel?.user, globalTimelineModel?.page),
+                      errorText: splitFullNameToFirstAndLastName(title ?? ""),
                     ),
                     WidgetSpacer(
                       width: 8.w,
@@ -63,9 +74,12 @@ class NewsFeedWidget extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            Text(title ?? "Cory Skinner",
+                            Text(title ?? "@user",
                                 style: AppTextStyle.bodySmallBold),
-                            if (fromProfile != true)
+                            if (fromProfile != true &&
+                                isShowFollowOnTimeLine(
+                                    globalTimelineModel?.user,
+                                    globalTimelineModel?.page))
                               Row(
                                 children: [
                                   WidgetSpacer(
@@ -103,7 +117,8 @@ class NewsFeedWidget extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              "23m",
+                              postTimeFormat(globalTimelineModel!.updatedAt ??
+                                  DateTime.now().toUtc().toString()),
                               style: AppTextStyle.captionRegular.copyWith(
                                   fontSize: 12.sp,
                                   color: AppColors.generalSecondary),
@@ -152,6 +167,9 @@ class NewsFeedWidget extends StatelessWidget {
             PostCaptionWidget(
               isIssue: isIssue,
               issueText: globalTimelineModel?.description ?? "",
+              readLessOnTap: captionReadLessOnTap,
+              isExpanded: globalTimelineModel?.isExpanded,
+              readMoreOnTap: captionReadMoreOnTap,
             ),
             WidgetSpacer(
               height: 12.h,
@@ -159,6 +177,8 @@ class NewsFeedWidget extends StatelessWidget {
             if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
               PostMediaWidget(
                 postMedia: globalTimelineModel!.postMedia!,
+                globalTimelineModel: globalTimelineModel,
+                pageTypeEnums: pageTypeEnums,
               ),
             WidgetSpacer(
               height: 5.h,
@@ -171,7 +191,8 @@ class NewsFeedWidget extends StatelessWidget {
                   iconWidth: 22.w,
                   iconHeight: 19.04.h,
                   iconPath: AppAssets.like,
-                  countWithUnit: "200k",
+                  countWithUnit:
+                      globalTimelineModel?.likesCount?.toString() ?? "0",
                   color: AppColors.generalSecondary,
                   textOnTap: () {
                     Get.toNamed(routePostInfo);
@@ -187,7 +208,8 @@ class NewsFeedWidget extends StatelessWidget {
                   iconWidth: 20.w,
                   iconHeight: 17.04.h,
                   iconPath: AppAssets.comment,
-                  countWithUnit: "200k",
+                  countWithUnit:
+                      globalTimelineModel?.commentsCount?.toString() ?? "0",
                   color: AppColors.generalSecondary,
                 ),
                 WidgetSpacer(
@@ -200,7 +222,8 @@ class NewsFeedWidget extends StatelessWidget {
                   iconWidth: 30.w,
                   iconHeight: 30.h,
                   iconPath: AppAssets.share,
-                  countWithUnit: "200k",
+                  countWithUnit:
+                      globalTimelineModel?.sharesCount?.toString() ?? "0",
                   color: AppColors.generalSecondary,
                 ),
               ],

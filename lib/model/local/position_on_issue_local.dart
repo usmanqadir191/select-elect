@@ -1,4 +1,5 @@
 import 'package:select_elect/model/local/IssueDescription.dart';
+import 'package:select_elect/model/local/position_issue_order.dart';
 
 class PositionOnIssueLocal {
   PositionOnIssueLocal({
@@ -6,8 +7,10 @@ class PositionOnIssueLocal {
     this.pageId,
     this.orderId,
     this.isGeneral,
+    this.generalIssueId,
     this.title,
     this.isOpened = false,
+    this.positionIssueOrder,
     this.description,
   });
 
@@ -23,10 +26,15 @@ class PositionOnIssueLocal {
       description =
           IssueDescription.fromJson(json['position_issue_description']);
     }
+    if (json['position_issue_order'] != null) {
+      positionIssueOrder =
+          PositionIssueOrder.fromJson(json['position_issue_order']);
+    }
   }
 
-  int? id, pageId, orderId, isGeneral;
+  int? id, pageId, orderId, isGeneral, generalIssueId;
   bool? isOpened;
   String? title;
+  PositionIssueOrder? positionIssueOrder;
   IssueDescription? description = IssueDescription();
 }

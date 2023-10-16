@@ -7,9 +7,12 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/not_logged_in/not_logged_in_widget.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 import '../../../configs/routes.dart';
 
@@ -32,64 +35,103 @@ class HomeNewsFeed extends StatelessWidget {
             Expanded(
                 child: Container(
               color: AppColors.generalBG1,
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    Container(
-                      color: AppColors.background,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 16.w, vertical: 12.h),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            UserAvatar(
-                              radius: 20.h,
-                            ),
-                            WidgetSpacer(
-                              width: 12.w,
-                            ),
-                            Expanded(
-                              child: GestureDetector(
-                                onTap: () {
-                                  Get.toNamed(routeCreatePost);
+              child: Column(
+                children: [
+                  Container(
+                    color: AppColors.background,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 12.h),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          UserAvatar(
+                            radius: 20.h,
+                            imagePath: Get.find<UserController>()
+                                .userModel
+                                .value
+                                .profileImage,
+                          ),
+                          WidgetSpacer(
+                            width: 12.w,
+                          ),
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () {
+                                Get.toNamed(routeCreatePost);
+                              },
+                              child: CommonTextFieldNewWithLabel(
+                                showLabel: false,
+                                borderRadius: 80.r,
+                                enabled: false,
+                                hintText: AppTexts.whatIsOnYourMind,
+                                onSaved: (value) {
+                                  ///TODO of search on saved
                                 },
-                                child: CommonTextFieldNewWithLabel(
-                                  showLabel: false,
-                                  borderRadius: 80.r,
-                                  enabled: false,
-                                  hintText: AppTexts.whatIsOnYourMind,
-                                  onSaved: (value) {
-                                    ///TODO of search on saved
-                                  },
-                                  validator: (value) {
-                                    ///TODO of search field validator
-                                    return null;
-                                  },
-                                  outerLabelText: '',
-                                ),
+                                validator: (value) {
+                                  ///TODO of search field validator
+                                  return null;
+                                },
+                                outerLabelText: '',
                               ),
-                            )
-                          ],
-                        ),
+                            ),
+                          )
+                        ],
                       ),
                     ),
-                    ListView.builder(
-                        itemCount: 10,
-                        physics: const NeverScrollableScrollPhysics(),
-                        shrinkWrap: true,
-                        padding: EdgeInsets.symmetric(vertical: 4.h),
-                        itemBuilder: (context, index) {
-                          return Padding(
-                            padding: EdgeInsets.symmetric(vertical: 4.h),
-                            child: NewsFeedWidget(
-                              fromProfile: false,
-                              title: index % 2 == 0 ? "Joseph R. Biden" : null,
+                  ),
+                  if (homeController.newsFeedListing == null)
+                    const Expanded(
+                      child: ListViewShimmer(
+                        totalItems: 8,
+                      ),
+                    )
+                  else if (homeController.newsFeedListing!.isEmpty)
+
+                    ///no politician
+                    ///found widget
+                    Expanded(
+                      child: Align(
+                          alignment: Alignment.center,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            child: const NoPoliticianExist(
+                              title: "No posts found",
+                              subTitle: "No posts found yet",
                             ),
-                          );
-                        }),
-                  ],
-                ),
+                          )),
+                    )
+                  else
+                    Expanded(
+                      child: ListView.builder(
+                          itemCount:
+                              homeController.newsFeedListing?.length ?? 0,
+                          physics: const ClampingScrollPhysics(),
+                          padding: EdgeInsets.symmetric(vertical: 4.h),
+                          itemBuilder: (context, index) {
+                            return Padding(
+                              padding: EdgeInsets.symmetric(vertical: 4.h),
+                              child: NewsFeedWidget(
+                                fromProfile: false,
+                                globalTimelineModel:
+                                    homeController.newsFeedListing![index],
+                                title: returnNameForPost(
+                                    homeController.newsFeedListing?[index].user,
+                                    homeController
+                                        .newsFeedListing?[index].page),
+                                captionReadLessOnTap: () {
+                                  homeController.readLessPostCaption(
+                                      homeController.newsFeedListing?[index]);
+                                },
+                                captionReadMoreOnTap: () {
+                                  homeController.readMorePostCaption(
+                                      homeController.newsFeedListing?[index]);
+                                },
+                              ),
+                            );
+                          }),
+                    ),
+                ],
               ),
             ))
           ],

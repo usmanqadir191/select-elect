@@ -98,6 +98,10 @@ class DiscoverSearchController extends GetxController implements GetxService {
       } else {
         Get.find<PoliticianController>().politicianDetail =
             Get.find<PoliticianController>().myProfileDetails;
+        Get.find<PoliticianController>().timelineListing =
+            Get.find<PoliticianController>().myTimelineListing;
+        Get.find<PoliticianController>().timelinePagination =
+            Get.find<PoliticianController>().myTimelinePagination;
         Get.find<PoliticianController>().currentPoliticianId.value =
             Get.find<PoliticianController>().myProfileDetails!.id!;
         Get.find<PoliticianController>().currentPageId.value =
@@ -184,8 +188,9 @@ class DiscoverSearchController extends GetxController implements GetxService {
       {bool removeController = false, isPublicView = true}) {
     Get.put(ProfileViewController());
     Get.find<ProfileViewController>().userGlobal.value = UserGlobal();
-    Get.find<UserController>()
-        .getUserDetailsRequest(userGlobal.id!, isPrivate: false);
+    Get.find<ProfileViewController>().timelineListing = null;
+    Get.find<UserController>().getUserDetailsRequest(userGlobal.id!,
+        isPrivate: !(isPublicView!), getUserTimeline: true);
     Get.find<ProfileViewController>().isPublicView.value = isPublicView;
     Get.find<ProfileViewController>().update();
     Get.toNamed(routesUserProfile, arguments: false)!.then((value) {
@@ -194,9 +199,14 @@ class DiscoverSearchController extends GetxController implements GetxService {
       } else {
         Get.put(ProfileViewController());
         Get.find<ProfileViewController>().isPublicView.value = false;
+        Get.find<ProfileViewController>().timelineListing =
+            Get.find<ProfileViewController>().myTimelineListing;
+        Get.find<ProfileViewController>().timelinePagination =
+            Get.find<ProfileViewController>().myTimelinePagination;
         Get.find<UserController>().getUserDetailsRequest(
             Get.find<UserController>().userModel.value.id!,
-            isPrivate: true);
+            isPrivate: true,
+            getUserTimeline: false);
       }
     });
   }

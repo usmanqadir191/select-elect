@@ -98,59 +98,47 @@ class AddPolitician extends StatelessWidget {
               showBackButton: true,
               centerTitle: false,
               actions: [
-                Center(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                    ),
-                    child: MainButton(
-                        onTap: () {
-                          if (politiciansController
-                                      .checkForAddPoliticianButtonState() ==
-                                  AppTexts.next ||
+                Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                  child: MainButton(
+                      onTap: () {
+                        if (politiciansController
+                                    .checkForAddPoliticianButtonState() ==
+                                AppTexts.next ||
+                            politiciansController
+                                    .checkForAddPoliticianButtonState() ==
+                                AppTexts.skip) {
+                          if (politiciansController.currentStep.value == 1) {
+                            if (politiciansController
+                                .validatePoliticianNamesForm()) {
+                              politiciansController.updateStep(
+                                  politiciansController.currentStep.value + 1);
+                            }
+                          } else if (politiciansController.currentStep.value ==
+                              2) {
+                            Get.find<AppConfigController>()
+                                .getConfigDataRequest(getFromServer: true);
+                            if (politiciansController
+                                .validatePoliticianOfficialInfoForm()) {
+                              politiciansController.createPoliticianRequest(
+                                  politiciansController
+                                      .localPoliticianModel.value);
+                            }
+                          } else if (politiciansController.currentStep.value ==
+                              8) {
+                            if (politiciansController.localPoliticianModel.value
+                                        .profilePhoto !=
+                                    null ||
+                                politiciansController.localPoliticianModel.value
+                                        .coverPhoto !=
+                                    null) {
+                              log("in upload images function");
                               politiciansController
-                                      .checkForAddPoliticianButtonState() ==
-                                  AppTexts.skip) {
-                            if (politiciansController.currentStep.value == 1) {
-                              if (politiciansController
-                                  .validatePoliticianNamesForm()) {
-                                politiciansController.updateStep(
-                                    politiciansController.currentStep.value +
-                                        1);
-                              }
-                            } else if (politiciansController
-                                    .currentStep.value ==
-                                2) {
-                              Get.find<AppConfigController>()
-                                  .getConfigDataRequest(getFromServer: true);
-                              if (politiciansController
-                                  .validatePoliticianOfficialInfoForm()) {
-                                politiciansController.createPoliticianRequest(
-                                    politiciansController
-                                        .localPoliticianModel.value);
-                              }
-                            } else if (politiciansController
-                                    .currentStep.value ==
-                                8) {
-                              if (politiciansController.localPoliticianModel
-                                          .value.profilePhoto !=
-                                      null ||
-                                  politiciansController.localPoliticianModel
-                                          .value.coverPhoto !=
-                                      null) {
-                                log("in upload images function");
-                                politiciansController
-                                    .uploadProfileAndBannerImagesRequest(
-                                        politiciansController
-                                            .localPoliticianModel.value,
-                                        type: PageTypeEnums.Politician.name);
-                              } else {
-                                Get.find<AppConfigController>()
-                                    .clearPositionsData();
-                                politiciansController.updateStep(
-                                    politiciansController.currentStep.value +
-                                        1);
-                              }
+                                  .uploadProfileAndBannerImagesRequest(
+                                      politiciansController
+                                          .localPoliticianModel.value,
+                                      type: PageTypeEnums.Politician.name);
                             } else {
                               Get.find<AppConfigController>()
                                   .clearPositionsData();
@@ -158,44 +146,48 @@ class AddPolitician extends StatelessWidget {
                                   politiciansController.currentStep.value + 1);
                             }
                           } else {
-                            if (politiciansController.localVerificationModel
-                                    .value.documentValue !=
-                                null) {
-                              if (politiciansController.localVerificationModel
-                                          .value.documentType !=
-                                      null ||
-                                  politiciansController.localVerificationModel
-                                          .value.documentValue !=
-                                      null) {
-                                politiciansController
-                                        .localVerificationModel.value.pageId =
-                                    politiciansController.currentPageId.value;
-                                politiciansController
-                                    .addUpdateVerificationDocumentsRequest(
-                                        politiciansController
-                                            .localVerificationModel.value);
-                              } else {
-                                Get.find<AppConfigController>()
-                                    .clearPositionsData();
-                                politiciansController.updateStep(
-                                    politiciansController.currentStep.value +
-                                        1);
-                              }
-                            } else {
-                              Get.toNamed(routeAddPoliticianRequestSubmitted);
-                            }
+                            Get.find<AppConfigController>()
+                                .clearPositionsData();
+                            politiciansController.updateStep(
+                                politiciansController.currentStep.value + 1);
                           }
-                        },
-                        padding: EdgeInsets.symmetric(
-                            vertical: 6.h, horizontal: 12.w),
-                        textColor: AppColors.white,
-                        isActive: true,
-                        titleStyle: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.white),
-                        title: politiciansController
-                                .checkForAddPoliticianButtonState() ??
-                            AppTexts.next),
-                  ),
+                        } else {
+                          if (politiciansController
+                                  .localVerificationModel.value.documentValue !=
+                              null) {
+                            if (politiciansController.localVerificationModel
+                                        .value.documentType !=
+                                    null ||
+                                politiciansController.localVerificationModel
+                                        .value.documentValue !=
+                                    null) {
+                              politiciansController
+                                      .localVerificationModel.value.pageId =
+                                  politiciansController.currentPageId.value;
+                              politiciansController
+                                  .addUpdateVerificationDocumentsRequest(
+                                      politiciansController
+                                          .localVerificationModel.value);
+                            } else {
+                              Get.find<AppConfigController>()
+                                  .clearPositionsData();
+                              politiciansController.updateStep(
+                                  politiciansController.currentStep.value + 1);
+                            }
+                          } else {
+                            Get.toNamed(routeAddPoliticianRequestSubmitted);
+                          }
+                        }
+                      },
+                      padding:
+                          EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                      textColor: AppColors.white,
+                      isActive: true,
+                      titleStyle: AppTextStyle.bodySmallBold
+                          .copyWith(color: AppColors.white),
+                      title: politiciansController
+                              .checkForAddPoliticianButtonState() ??
+                          AppTexts.next),
                 )
               ]),
           body: SafeArea(

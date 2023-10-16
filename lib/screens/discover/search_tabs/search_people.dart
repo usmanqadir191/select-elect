@@ -68,10 +68,11 @@ class SearchPeople extends StatelessWidget {
                                     .suggestedUsers![index].id !=
                                 Get.find<UserController>().userModel.value.id) {
                               discoverSearchController.goToUserDetailsScreen(
-                                  discoverSearchController.discoverSearchModel!
-                                      .suggestedUsers![index],
-                                  removeController: true,
-                                  isPublicView: true);
+                                discoverSearchController.discoverSearchModel!
+                                    .suggestedUsers![index],
+                                removeController: true,
+                                isPublicView: true,
+                              );
                             } else {
                               discoverSearchController.goToUserDetailsScreen(
                                   discoverSearchController.discoverSearchModel!

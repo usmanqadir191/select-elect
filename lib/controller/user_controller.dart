@@ -516,7 +516,7 @@ class UserController extends GetxController
   ///API function to get user/voter profile details
   ///
   Future<GeneralResponseModel?> getUserDetailsRequest(int id,
-      {bool? isPrivate = false}) async {
+      {bool? isPrivate = false, bool? getUserTimeline = true}) async {
     try {
       GeneralResponseModel? generalResponseModel =
           await UserRepository().getProfileDetailRepo(id);
@@ -528,8 +528,9 @@ class UserController extends GetxController
         }
         Get.find<ProfileViewController>().userGlobal.value =
             UserGlobal.fromJson(generalResponseModel.data);
-        if (isPrivate) {
-          Get.find<ProfileViewController>().getTimelineListingRequest();
+        if (getUserTimeline!) {
+          Get.find<ProfileViewController>()
+              .getTimelineListingRequest(id, isPrivate: isPrivate);
         }
         Util.dismiss();
         Get.find<ProfileViewController>().update();

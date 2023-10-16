@@ -535,4 +535,9 @@ class AppTexts {
       "Are you sure you want to remove your candidacy details?";
   static const alreadyVolunteering = "Already Volunteering";
   static const removeVolunteer = "Remove Volunteer";
+  static const noPostsHeading = "No posts yet";
+  static const tapOnPlusButtonToCreatePost =
+      "Tap on plus button to create post.";
+  static const nothingPostedYetFromThisUser =
+      "Nothing is posted yet from this user";
 }

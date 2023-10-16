@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,6 +18,7 @@ import 'package:select_elect/screens/components/video_player_controls/mute_unmut
 import 'package:select_elect/screens/components/video_player_controls/seek_bar.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:video_player/video_player.dart';
+
 import '../../../configs/routes.dart';
 
 class VideoPostPreviewScreen extends StatelessWidget {
@@ -225,12 +227,12 @@ class VideoPostPreviewScreen extends StatelessWidget {
                           ),
                           GeneralExpandableText(
                             onTap: () {
-                              mediaPreviewCon.updateUserAboutSeeMore();
+                              mediaPreviewCon.updatePostCaptionReadMore();
                             },
                             max: 0.205,
                             expandableTextColor: AppColors.white,
                             actionTextColor: AppColors.white,
-                            isExpanded: mediaPreviewCon.isSeeMoreAbout.value,
+                            isExpanded: mediaPreviewCon.isReadMoreCaption.value,
                             text:
                                 "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president"
                                 " from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009 Joseph Robinette Biden Jr. (/ˈbaɪdən/ (listen) BY-dən; born November 20, 1942) is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously served as the 47th vice president from 2009 to 2017 under President Barack Obama and represented Delaware in the United States Senate from 1973 to 2009.",

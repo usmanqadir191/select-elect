@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -234,13 +232,10 @@ class CreatePostScreen extends StatelessWidget {
                                     image: homeController.createPostModel.value
                                         .postMedia![index].mediaFile!,
                                     previewOnTap: () {
-                                      mediaPreviewCon.updateFile(File(
-                                          homeController
-                                              .createPostModel
-                                              .value
-                                              .postMedia![index]
-                                              .mediaFile!
-                                              .path));
+                                      mediaPreviewCon.updateFile(homeController
+                                          .createPostModel
+                                          .value
+                                          .postMedia![index]);
                                       mediaPreviewCon.update();
                                       Get.toNamed(routeImagePreview);
                                     },

@@ -22,6 +22,7 @@ import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/states_models/following.dart';
 import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
 import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
@@ -96,6 +97,11 @@ class PoliticianController extends GetxController
   GlobalPoliticianModel? myProfileDetails;
   Rx<PoliticalExperienceModel> currentPositionStatus =
       PoliticalExperienceModel().obs;
+
+  GlobalPaginationModel? timelinePagination = GlobalPaginationModel();
+  GlobalPaginationModel? myTimelinePagination = GlobalPaginationModel();
+  List<GlobalTimelineModel>? myTimelineListing;
+  List<GlobalTimelineModel>? timelineListing;
 
   RxInt currentPoliticianId = 0.obs;
 
@@ -173,6 +179,39 @@ class PoliticianController extends GetxController
   ///
   updateGenderSelection(String value) {
     gender.value = value;
+    update();
+  }
+
+  ///on page view change function
+  ///
+  onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel) {
+    int? index = timelineListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != -1) {
+      timelineListing?[index].currentVisibleMedia = page + 1;
+    }
+    update();
+  }
+
+  ///post caption read more on tap to read the complete caption of post
+  ///
+  readMorePostCaption(GlobalTimelineModel? globalTimelineModel) {
+    int? index = timelineListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != -1) {
+      timelineListing?[index].isExpanded = true;
+    }
+    update();
+  }
+
+  ///post caption read less on tap to hide the most part of caption
+  ///
+  readLessPostCaption(GlobalTimelineModel? globalTimelineModel) {
+    int? index = timelineListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != -1) {
+      timelineListing?[index].isExpanded = false;
+    }
     update();
   }
 
@@ -1281,6 +1320,7 @@ class PoliticianController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         politicianDetail =
             GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
+
         if (isPrivate!) {
           myProfileDetails =
               GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
@@ -1289,6 +1329,8 @@ class PoliticianController extends GetxController
         currentPageId.value = politicianDetail!.page!.id!;
         currentPoliticianId.value = politicianDetail!.id!;
         update();
+        getPoliticiansTimelineListing(politicianDetail!.page!.id!,
+            isPrivate: isPrivate);
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         politicianDetail = GlobalPoliticianModel();
@@ -1302,6 +1344,52 @@ class PoliticianController extends GetxController
       politicianDetail = GlobalPoliticianModel();
     }
     update();
+  }
+
+  ///get timeline listing
+  ///
+  getPoliticiansTimelineListing(int id,
+      {bool? updatePage = false, isPrivate = false}) async {
+    GeneralResponseModel? generalResponseModel = await CommonApiController()
+        .getTimelineRequestForAllTypeOfPages(id,
+            updatePage: updatePage,
+            pageNumber: updatePage! ? timelinePagination!.currentPage : 1);
+    if (generalResponseModel != null) {
+      if (generalResponseModel.data != null) {
+        if (updatePage) {
+          timelineListing ??= [];
+          timelineListing!.addAll(List<GlobalTimelineModel>.from(
+                  generalResponseModel.data
+                      .map((element) => GlobalTimelineModel.fromJson(element)))
+              .toList());
+          if (isPrivate!) {
+            myTimelineListing ??= [];
+            myTimelineListing!.addAll(List<GlobalTimelineModel>.from(
+                    generalResponseModel.data.map(
+                        (element) => GlobalTimelineModel.fromJson(element)))
+                .toList());
+          }
+        } else {
+          timelineListing = List<GlobalTimelineModel>.from(generalResponseModel
+                  .data
+                  .map((element) => GlobalTimelineModel.fromJson(element)))
+              .toList();
+          if (isPrivate!) {
+            myTimelineListing = List<GlobalTimelineModel>.from(
+                    generalResponseModel.data.map(
+                        (element) => GlobalTimelineModel.fromJson(element)))
+                .toList();
+          }
+        }
+        if (isPrivate!) {
+          myTimelinePagination = generalResponseModel.globalPaginationModel;
+        }
+        timelinePagination = generalResponseModel.globalPaginationModel;
+      }
+      timelineListing ??= [];
+      myTimelineListing ??= [];
+      update();
+    }
   }
 
   ///add professional experience

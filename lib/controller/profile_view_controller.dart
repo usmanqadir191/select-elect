@@ -29,6 +29,8 @@ class ProfileViewController extends GetxController
   RxBool isProfileScroll = false.obs;
 
   GlobalPaginationModel? timelinePagination = GlobalPaginationModel();
+  GlobalPaginationModel? myTimelinePagination = GlobalPaginationModel();
+  List<GlobalTimelineModel>? myTimelineListing;
   List<GlobalTimelineModel>? timelineListing;
 
   @override
@@ -80,6 +82,39 @@ class ProfileViewController extends GetxController
   ///
   setUserModel() {
     userGlobal.value = Get.find<UserController>().userModel.value;
+    update();
+  }
+
+  ///on page view change function
+  ///
+  onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel) {
+    int? index = timelineListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != -1) {
+      timelineListing?[index].currentVisibleMedia = page + 1;
+    }
+    update();
+  }
+
+  ///post caption read more on tap to read the complete caption of post
+  ///
+  readMorePostCaption(GlobalTimelineModel? globalTimelineModel) {
+    int? index = timelineListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != -1) {
+      timelineListing?[index].isExpanded = true;
+    }
+    update();
+  }
+
+  ///post caption read less on tap to hide the most part of caption
+  ///
+  readLessPostCaption(GlobalTimelineModel? globalTimelineModel) {
+    int? index = timelineListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != -1) {
+      timelineListing?[index].isExpanded = false;
+    }
     update();
   }
 
@@ -207,16 +242,37 @@ class ProfileViewController extends GetxController
 
   ///get listing of timeline posts
   ///
-  getTimelineListingRequest({bool? updatePage = false}) async {
+  getTimelineListingRequest(int id,
+      {bool? updatePage = false, isPrivate = false}) async {
     try {
       GeneralResponseModel? generalResponseModel = await UserRepository()
-          .getMyTimeLineListing(
-              page:
-                  updatePage! ? (timelinePagination!.currentPage! + 1) : null);
+          .getMyTimeLineListing(id,
+              page: updatePage! ? (timelinePagination!.currentPage! + 1) : null,
+              isGeneral: false);
       if (generalResponseModel?.status?.success == true) {
-        timelineListing = List<GlobalTimelineModel>.from(generalResponseModel
-            ?.data
-            .map((e) => GlobalTimelineModel.fromJson(e))).toList();
+        if (updatePage) {
+          timelineListing ??= [];
+          timelineListing!.addAll(List<GlobalTimelineModel>.from(
+              generalResponseModel?.data
+                  .map((e) => GlobalTimelineModel.fromJson(e))).toList());
+          if (isPrivate!) {
+            myTimelineListing ??= [];
+            myTimelineListing!.addAll(List<GlobalTimelineModel>.from(
+                generalResponseModel?.data
+                    .map((e) => GlobalTimelineModel.fromJson(e))).toList());
+            myTimelinePagination = generalResponseModel?.globalPaginationModel;
+          }
+        } else {
+          timelineListing = List<GlobalTimelineModel>.from(generalResponseModel
+              ?.data
+              .map((e) => GlobalTimelineModel.fromJson(e))).toList();
+          if (isPrivate!) {
+            myTimelineListing = List<GlobalTimelineModel>.from(
+                generalResponseModel?.data
+                    .map((e) => GlobalTimelineModel.fromJson(e))).toList();
+            myTimelinePagination = generalResponseModel?.globalPaginationModel;
+          }
+        }
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);
@@ -229,6 +285,7 @@ class ProfileViewController extends GetxController
     }
     Util.dismiss();
     timelineListing ??= [];
+    myTimelineListing ??= [];
     update();
   }
 }

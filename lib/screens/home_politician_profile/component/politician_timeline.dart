@@ -1,6 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/screens/components/box_shadow.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class PoliticianTimeLine extends StatelessWidget {
   final bool? fromProfile;
@@ -9,24 +22,121 @@ class PoliticianTimeLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(
-        bottom: 28.h,
-      ),
-      child: ListView.builder(
-          itemCount: 5,
-          // physics: const NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          padding: EdgeInsets.zero,
-          itemBuilder: (context, index) {
-            return Padding(
-              padding: EdgeInsets.only(bottom: 8.h),
-              child: NewsFeedWidget(
-                title: "Joseph R. Biden",
-                fromProfile: fromProfile,
-              ),
-            );
-          }),
-    );
+    return GetBuilder<PoliticianController>(builder: (politicianController) {
+      return Stack(
+        children: [
+          if (politicianController.timelineListing == null)
+            const Column(
+              children: [
+                Expanded(
+                  child: ListViewShimmer(
+                    totalItems: 8,
+                  ),
+                ),
+              ],
+            )
+          else if (politicianController.timelineListing!.isEmpty)
+
+            ///no politician
+            ///found widget
+            Column(
+              children: [
+                Expanded(
+                  child: Align(
+                      alignment: Alignment.center,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: const NoPoliticianExist(
+                          title: AppTexts.noPostsHeading,
+                          subTitle: AppTexts.tapOnPlusButtonToCreatePost,
+                        ),
+                      )),
+                ),
+              ],
+            )
+          else
+            Column(
+              children: [
+                Expanded(
+                  child: ListView.builder(
+                      itemCount:
+                          politicianController.timelineListing?.length ?? 0,
+                      physics: const ClampingScrollPhysics(),
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.only(bottom: 8.h),
+                          child: NewsFeedWidget(
+                            fromProfile: true,
+                            title: returnNameForPost(
+                                politicianController
+                                    .timelineListing?[index].user,
+                                politicianController
+                                    .timelineListing?[index].page),
+                            globalTimelineModel:
+                                politicianController.timelineListing?[index],
+                            captionReadMoreOnTap: () {
+                              politicianController.readMorePostCaption(
+                                  politicianController.timelineListing?[index]);
+                            },
+                            captionReadLessOnTap: () {
+                              politicianController.readLessPostCaption(
+                                  politicianController.timelineListing?[index]);
+                            },
+                            pageTypeEnums: PageTypeEnums.Politician,
+                          ),
+                        );
+                      }),
+                ),
+              ],
+            ),
+          Positioned(
+              bottom: 20.h,
+              left: 0,
+              right: 16.w,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Container(
+                    decoration:
+                        BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      CustomBoxShadow.boxShadow(
+                          color: AppColors.primary700.withOpacity(
+                            0.32,
+                          ),
+                          blurRadius: 40,
+                          spreadRadius: 0,
+                          offset: const Offset(0, 12)),
+                    ]),
+                    child: CommonIconButton(
+                      onTap: () {
+                        Get.find<HomeController>()
+                                .createPostModel
+                                .value
+                                .typeId =
+                            politicianController.politicianDetail?.page?.id!;
+                        Get.find<HomeController>().createPostModel.value.type =
+                            PageTypeEnums.Page;
+                        Get.find<HomeController>()
+                            .createPostModel
+                            .value
+                            .pageType = PageTypeEnums.Politician;
+                        Get.toNamed(routeCreatePost);
+                      },
+                      svg: AppAssets.add,
+                      showBorder: false,
+                      boxShape: BoxShape.circle,
+                      iconSize: 20.h,
+                      padding: EdgeInsets.all(18.h),
+                      fillColor: AppColors.primary,
+                      iconColor: AppColors.white,
+                    ),
+                  ),
+                ],
+              ))
+        ],
+      );
+    });
   }
 }

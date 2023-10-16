@@ -12,18 +12,18 @@ import 'package:select_elect/model/local/IssueDescription.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/model/local/volunteer_model.dart';
 import 'package:select_elect/repositories/common_repository.dart';
+import 'package:select_elect/repositories/user_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
 class CommonApiController extends GetxController implements GetxService {
   ///local variables
   Rx<PositionOnIssueLocal>? positionOnIssueLocal = PositionOnIssueLocal().obs;
+  TextEditingController issueTitle = TextEditingController();
   RxString generalIssueDescription = "".obs;
   GlobalKey<FormState> issueFormKey = GlobalKey();
   RxBool isClose = false.obs;
   List<PositionOnIssueLocal> positionOnIssues = [];
   List<PositionOnIssueLocal> relatedIssues = [];
-  List<PositionOnIssueLocal> generalIssues = [];
-  List<PositionOnIssueLocal> customIssues = [];
   late PageTypeEnums pageType;
   int? pageId;
   int? oldIndex = 0;
@@ -45,20 +45,14 @@ class CommonApiController extends GetxController implements GetxService {
     log("old index: $oldIndex");
     log("new index: $newIndex");
     if (isGeneral!) {
-      final PositionOnIssueLocal item = generalIssues.removeAt(oldIndex);
-      log("general issues length before adding${generalIssues.length}");
-      generalIssues.insert(newIndex, item);
-      log("general issues length before adding${generalIssues.length}");
-    } else {
-      final PositionOnIssueLocal item = customIssues.removeAt(oldIndex);
-      log("custom issues length before adding${generalIssues.length}");
-      customIssues.insert(newIndex, item);
-      log("custom issues length before adding${generalIssues.length}");
+      final PositionOnIssueLocal item = positionOnIssues.removeAt(oldIndex);
+      log("general issues length before adding${positionOnIssues.length}");
+      positionOnIssues.insert(newIndex, item);
+      log("general issues length before adding${positionOnIssues.length}");
     }
     List<PositionOnIssueLocal> issues = [];
-
-    issues.addAll(generalIssues);
-    issues.addAll(customIssues);
+    positionOnIssues.first.isOpened = true;
+    issues.addAll(positionOnIssues);
     if (Get.isRegistered<PoliticianController>()) {
       Get.find<PoliticianController>()
           .politicianDetail
@@ -78,18 +72,9 @@ class CommonApiController extends GetxController implements GetxService {
   updateIssuesFunction(
       List<PositionOnIssueLocal> issues, PageTypeEnums type, int id) {
     positionOnIssues = [];
-    generalIssues = [];
-    customIssues = [];
     positionOnIssues = issues;
     pageType = type;
     pageId = id;
-    for (PositionOnIssueLocal issue in issues) {
-      if (issue.isGeneral == 1) {
-        generalIssues.add(issue);
-      } else {
-        customIssues.add(issue);
-      }
-    }
     update();
     getRelatedIssues(id);
   }
@@ -326,32 +311,28 @@ class CommonApiController extends GetxController implements GetxService {
   ///
   Future<GeneralResponseModel?> createCustomIssueRequest(
       PositionOnIssueLocal positionOnIssue) async {
+    if (positionOnIssue.generalIssueId != null) {
+      positionOnIssue.id = positionOnIssue.generalIssueId;
+    }
     try {
       Util.showLoading(AppTexts.pleaseWait);
-      GeneralResponseModel? generalResponseModel =
-          await CommonRepository().createPositionOnIssueRepo(positionOnIssue);
+      GeneralResponseModel? generalResponseModel = positionOnIssue
+                  .generalIssueId !=
+              null
+          ? await CommonRepository().updatePositionOnIssueRepo(positionOnIssue)
+          : await CommonRepository().createPositionOnIssueRepo(positionOnIssue);
       log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
         Util.showToast(generalResponseModel.status!.message!);
-        customIssues
+        positionOnIssues
             .add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
-        customIssues.first.isOpened = true;
+        positionOnIssues.first.isOpened = true;
         positionOnIssueLocal =
             PositionOnIssueLocal(description: IssueDescription()).obs;
-        if (pageType == PageTypeEnums.Politician) {
-          Get.find<PoliticianController>()
-              .politicianDetail
-              ?.page
-              ?.positionOnIssues ??= [];
-          Get.find<PoliticianController>()
-              .politicianDetail
-              ?.page
-              ?.positionOnIssues
-              ?.add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
-          Get.find<PoliticianController>().update();
-        } else if (pageType == PageTypeEnums.Political_Party) {}
+        positionOnIssueLocal?.value.description?.description = null;
+        issueTitle.clear();
         update();
         Get.back();
         return generalResponseModel;
@@ -385,25 +366,17 @@ class CommonApiController extends GetxController implements GetxService {
         PositionOnIssueLocal? positionOnIssue =
             PositionOnIssueLocal.fromJson(generalResponseModel?.data);
         Util.showToast(generalResponseModel!.status!.message!);
-        if (isCustom!) {
-          int? index = customIssues
-              .indexWhere((element) => element.id == positionOnIssue.id);
-          if (index != -1) {
-            customIssues.removeAt(index);
-            customIssues.insert(index, positionOnIssue);
-            customIssues.first.isOpened = true;
-          }
-        } else {
-          int? index = generalIssues
-              .indexWhere((element) => element.id == positionOnIssue.id);
-          if (index != -1) {
-            generalIssues.removeAt(index);
-            generalIssues.insert(index, positionOnIssue);
-            generalIssues.first.isOpened = true;
-          }
+        int? index = positionOnIssues
+            .indexWhere((element) => element.id == positionOnIssue.id);
+        issueTitle.clear();
+        if (index != -1) {
+          positionOnIssues.removeAt(index);
+          positionOnIssues.insert(index, positionOnIssue);
+          positionOnIssues.first.isOpened = true;
         }
         positionOnIssueLocal =
             PositionOnIssueLocal(description: IssueDescription()).obs;
+        positionOnIssueLocal?.value.description?.description = null;
         if (pageType == PageTypeEnums.Politician) {
           Get.find<PoliticianController>()
               .politicianDetail
@@ -447,6 +420,7 @@ class CommonApiController extends GetxController implements GetxService {
       Util.dismiss();
     }
     update();
+
     return null;
   }
 
@@ -461,11 +435,8 @@ class CommonApiController extends GetxController implements GetxService {
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
-        customIssues.removeWhere((element) => element.id == id);
         positionOnIssues.removeWhere((element) => element.id == id);
-        if (customIssues.isNotEmpty) {
-          customIssues.first.isOpened = true;
-        }
+        positionOnIssues.removeWhere((element) => element.id == id);
         if (positionOnIssues.isNotEmpty) {
           positionOnIssues.first.isOpened = true;
         }
@@ -575,6 +546,31 @@ class CommonApiController extends GetxController implements GetxService {
       log("exception in become a volunteer request => ${e.toString()}");
       Util.dismiss();
     }
+    return null;
+  }
+
+  ///common function to get timeline listing of any page
+  ///
+  Future<GeneralResponseModel?> getTimelineRequestForAllTypeOfPages(int id,
+      {bool? updatePage = false, pageNumber}) async {
+    try {
+      GeneralResponseModel? generalResponseModel = await UserRepository()
+          .getMyTimeLineListing(id, page: updatePage! ? pageNumber : 1);
+      if (generalResponseModel?.status?.success == true) {
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        return generalResponseModel;
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in getting timeline request => ${e.toString()}");
+    }
+    Util.dismiss();
+    update();
     return null;
   }
 }

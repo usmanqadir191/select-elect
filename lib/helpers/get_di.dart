@@ -38,6 +38,5 @@ Future<void> init() async {
   await initAndroidForegroundFcm();
   await enableIOSForeground();
   await requestDeviceFcmPermissions();
-  await FirebaseMessaging.instance.getInitialMessage();
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 }

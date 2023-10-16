@@ -11,6 +11,7 @@ class ImageDisplayComponent extends StatelessWidget {
   final double? width;
   final Color? color;
   final BoxFit? fit;
+  final Function()? onTap;
 
   const ImageDisplayComponent(
       {Key? key,
@@ -19,26 +20,33 @@ class ImageDisplayComponent extends StatelessWidget {
       this.height,
       this.width,
       this.color,
-      this.fit})
+      this.fit,
+      this.onTap})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     if (type?.toLowerCase() == "network") {
-      return CustomCachedNetworkImage(
-        imgUrl: imagePath,
-        height: height ?? 0.0,
-        width: width ?? 0.0,
-        errorImgColor: color,
-        boxFit: fit ?? BoxFit.cover,
+      return GestureDetector(
+        onTap: onTap,
+        child: CustomCachedNetworkImage(
+          imgUrl: imagePath,
+          height: height ?? 0.0,
+          width: width ?? 0.0,
+          errorImgColor: color,
+          boxFit: fit ?? BoxFit.cover,
+        ),
       );
     } else if (type?.toLowerCase() == "memory") {
-      return Image.memory(
-        base64Decode(imagePath),
-        height: height,
-        width: width,
-        color: color,
-        fit: fit ?? BoxFit.contain,
+      return GestureDetector(
+        onTap: onTap,
+        child: Image.memory(
+          base64Decode(imagePath),
+          height: height,
+          width: width,
+          color: color,
+          fit: fit ?? BoxFit.contain,
+        ),
       );
     } else if (type?.toLowerCase() == "file") {
       return Image.file(

@@ -1,11 +1,12 @@
 import 'dart:async';
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:chewie/chewie.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/model/local/video_seek_bar.dart';
 import 'package:video_player/video_player.dart';
 
@@ -23,10 +24,11 @@ class MediaPreviewController extends GetxController
       .obs;
   ChewieController? chewieController;
   VideoPlayerController? videoPlayerController;
-  RxBool isSeeMoreAbout = false.obs;
+  RxBool isReadMoreCaption = false.obs;
   RxString imageURL = "".obs;
   RxString videoURL = "".obs;
-  File? file;
+  GlobalTimelineModel? globalTimelineModel;
+  LocalPostMediaModel? file;
   Timer? timer;
   RxBool isInitialized = false.obs;
   RxBool showControls = true.obs;
@@ -41,13 +43,20 @@ class MediaPreviewController extends GetxController
     update();
   }
 
-  updateFile(File mediaFile) {
+  updateFile(LocalPostMediaModel mediaFile) {
     file = mediaFile;
     update();
   }
 
-  updateUserAboutSeeMore() {
-    isSeeMoreAbout.value = !isSeeMoreAbout.value;
+  ///update global timeline model
+  ///
+  updateGlobalTimelineModel(GlobalTimelineModel timelinePost) {
+    globalTimelineModel = timelinePost;
+    update();
+  }
+
+  updatePostCaptionReadMore() {
+    isReadMoreCaption.value = !isReadMoreCaption.value;
     update();
   }
 

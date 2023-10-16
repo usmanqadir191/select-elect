@@ -49,9 +49,8 @@ class AddNewParty extends StatelessWidget {
               actions: [
                 Center(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                    ),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                     child: MainButton(
                         onTap: () {
                           if (partyController

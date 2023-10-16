@@ -51,6 +51,8 @@ class HomeRepository extends ApiHelper {
       final fields = <String, String>{
         "status": createPostModel.postPrivacy?.name ?? "",
         "description": createPostModel.postText ?? "",
+        "userable_type": createPostModel.type?.name ?? "",
+        "userable_id": createPostModel.typeId.toString(),
       };
       List<File> files = [];
       for (int i = 0; i < (createPostModel.postMedia?.length ?? 0); i++) {
@@ -78,15 +80,13 @@ class HomeRepository extends ApiHelper {
     try {
       dynamic resultData = await super.get(
           "postsListing",
-          super.getApiUrls()[postListing]!.replace(queryParameters: {
-            "page": page.toString(),
-            "perPage": perPage.toString()
-          }),
-          super.defaultHeader);
+          super.getApiUrls()[postListing]!.replace(
+              queryParameters: super.getNewsFeedParams(null, isGeneral: true)),
+          super.getAuthHeader());
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("Exceptionn in get newsfeed repo => ${e.toString()}");
+      log("Exception in get newsfeed repo => ${e.toString()}");
       return null;
     }
   }

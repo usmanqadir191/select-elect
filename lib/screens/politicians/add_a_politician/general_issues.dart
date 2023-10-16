@@ -44,7 +44,7 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                 child: ReorderableListView.builder(
                   itemCount: commonAPiController.positionOnIssues.length,
                   shrinkWrap: true,
-                  physics: const BouncingScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     return CommonExpandable(
                       key: Key('$index'),

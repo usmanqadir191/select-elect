@@ -308,6 +308,29 @@ class ApiHelper {
     "type": "Page",
   };
 
+  Map<String, String> newsFeedParams = {"page": "1", "perPage": "15"};
+
+  ///get newsFeedParams
+  ///
+  Map<String, String> getNewsFeedParams(int? id,
+      {int? page, int? perPage, bool? isGeneral}) {
+    Map<String, String> params = {};
+    params.addAll(newsFeedParams);
+    if (page != null) {
+      params.update("page", (value) => page.toString());
+    }
+    if (perPage != null) {
+      params.update("perPage", (value) => perPage.toString());
+    }
+    if (isGeneral != null && isGeneral) {
+      params.addAll({"is_general": "1"});
+    }
+    if (id != null) {
+      params.addAll({"user_id": "$id"});
+    }
+    return params;
+  }
+
   /// get custom states listing params
   ///
   getCustomStatesListingParams(

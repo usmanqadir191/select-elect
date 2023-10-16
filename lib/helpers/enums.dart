@@ -95,3 +95,14 @@ enum MediaTypeEnum { image, video }
 ///post privacy enums
 //
 enum PostPrivacyEnum { public, followers, private }
+
+enum TimeDifferenceEnums {
+  now,
+  sec,
+  secs,
+  min,
+  mins,
+  hr,
+  hrs,
+  yesterday,
+}
