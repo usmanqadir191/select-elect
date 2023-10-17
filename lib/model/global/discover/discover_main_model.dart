@@ -1,5 +1,6 @@
 import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
 class DiscoverMainModel {
@@ -9,6 +10,7 @@ class DiscoverMainModel {
       suggestedOrganizations,
       suggestedIssues;
   List<UserGlobal>? suggestedUsers;
+  List<GlobalTimelineModel>? searchedPosts;
 
   ///default constructor
   DiscoverMainModel({
@@ -17,6 +19,7 @@ class DiscoverMainModel {
     this.suggestedOrganizations,
     this.suggestedVendors,
     this.suggestedIssues,
+    this.searchedPosts,
   });
 
   ///from json method to format data from json to dart
@@ -43,6 +46,10 @@ class DiscoverMainModel {
       suggestedUsers =
           List<UserGlobal>.from(json['User'].map((e) => UserGlobal.fromJson(e)))
               .toList();
+    }
+    if (json['Posts'] != null) {
+      searchedPosts = List<GlobalTimelineModel>.from(
+          json['Posts'].map((e) => GlobalTimelineModel.fromJson(e))).toList();
     }
   }
 }

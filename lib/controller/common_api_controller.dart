@@ -294,6 +294,12 @@ class CommonApiController extends GetxController implements GetxService {
           Get.find<PartyController>().getPartyDetailRequest(
               Get.find<PartyController>().partyDetail!.id!,
               isPrivate: false);
+        } else if (Get.isRegistered<PartyController>() &&
+            Get.find<PartyController>().partyDetail != null &&
+            pageTypeEnums == PageTypeEnums.Organization) {
+          Get.find<PartyController>().getOrganizationDetailRequest(
+              Get.find<PartyController>().partyDetail!.id!,
+              isPrivate: false);
         }
         Util.dismiss();
         Get.back();
@@ -385,33 +391,34 @@ class CommonApiController extends GetxController implements GetxService {
         positionOnIssueLocal =
             PositionOnIssueLocal(description: IssueDescription()).obs;
         positionOnIssueLocal?.value.description?.description = null;
-        if (pageType == PageTypeEnums.Politician) {
-          Get.find<PoliticianController>()
-              .politicianDetail
-              ?.page
-              ?.positionOnIssues ??= [];
-          int? index = Get.find<PoliticianController>()
-              .politicianDetail
-              ?.page
-              ?.positionOnIssues
-              ?.indexWhere((element) => element.id == positionOnIssue.id);
-          if (index != null) {
-            Get.find<PoliticianController>()
-                .politicianDetail
-                ?.page
-                ?.positionOnIssues
-                ?.removeAt(index);
-            Get.find<PoliticianController>()
-                .politicianDetail
-                ?.page
-                ?.positionOnIssues
-                ?.insert(index,
-                    PositionOnIssueLocal.fromJson(generalResponseModel.data));
-          }
-          Get.find<PoliticianController>().update();
-        } else if (pageType == PageTypeEnums.Political_Party) {}
+        // if (Get.isRegistered<PoliticianController>()) {
+        //   Get.find<PoliticianController>()
+        //       .politicianDetail
+        //       ?.page
+        //       ?.positionOnIssues ??= [];
+        //   int? index = Get.find<PoliticianController>()
+        //       .politicianDetail
+        //       ?.page
+        //       ?.positionOnIssues
+        //       ?.indexWhere((element) => element.id == positionOnIssue.id);
+        //   if (index != null) {
+        //     Get.find<PoliticianController>()
+        //         .politicianDetail
+        //         ?.page
+        //         ?.positionOnIssues
+        //         ?.removeAt(index);
+        //     Get.find<PoliticianController>()
+        //         .politicianDetail
+        //         ?.page
+        //         ?.positionOnIssues
+        //         ?.insert(index,
+        //             PositionOnIssueLocal.fromJson(generalResponseModel.data));
+        //   }
+        //   Get.find<PoliticianController>().update();
+        // } else if (pageType == PageTypeEnums.Political_Party) {}
         positionOnIssueLocal =
             PositionOnIssueLocal(description: IssueDescription()).obs;
+        Util.dismiss();
         update();
         Get.back();
         return generalResponseModel;

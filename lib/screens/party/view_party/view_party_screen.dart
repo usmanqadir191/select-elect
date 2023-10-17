@@ -163,7 +163,7 @@ class ViewPartyScreen extends StatelessWidget {
                                     followers:
                                         "${partyController.partyDetail?.page?.followersCount}",
                                     endorsements:
-                                        "${partyController.partyDetail?.page?.endorsedCount}",
+                                        "${partyController.partyDetail?.page?.endorsementsCount}",
                                     likes:
                                         "${partyController.partyDetail?.page?.likesCount}",
                                     isLiked: partyController
@@ -218,10 +218,12 @@ class ViewPartyScreen extends StatelessWidget {
                                     endorseOnTap: partyController.partyDetail
                                                 ?.page?.isEndorsed ==
                                             true
-                                        ? () {}
+                                        ? null
                                         : () {
                                             partyController
-                                                .goToEndorsementRoute();
+                                                .goToEndorsementRoute(
+                                                    PageTypeEnums
+                                                        .Political_Party);
                                           },
                                     likeOnTap: partyController
                                                 .partyDetail?.page?.isLiked ==
@@ -229,7 +231,9 @@ class ViewPartyScreen extends StatelessWidget {
                                         ? partyController.unlikeButtonOnTap
                                         : partyController.likeButtonOnTap,
                                     becomeVolunteerOnTap: () {
-                                      partyController.goToVolunteerRoute();
+                                      print(partyController.isParty.value);
+                                      partyController.goToVolunteerRoute(
+                                          PageTypeEnums.Political_Party);
                                     },
                                     editProfileOnTap: () {
                                       Get.toNamed(routeEditPartyProfile);
@@ -275,10 +279,11 @@ class ViewPartyScreen extends StatelessWidget {
                                     endorseOnTap: partyController.partyDetail
                                                 ?.page?.isEndorsed ==
                                             true
-                                        ? () {}
+                                        ? null
                                         : () {
                                             partyController
-                                                .goToEndorsementRoute();
+                                                .goToEndorsementRoute(
+                                                    PageTypeEnums.Organization);
                                           },
                                     likeOnTap: partyController
                                                 .partyDetail?.page?.isLiked ==
@@ -290,7 +295,8 @@ class ViewPartyScreen extends StatelessWidget {
                                     endorsedOnTap: partyController.endorsedOnTap,
                                     volunteerOnTap: partyController.volunteers,
                                     becomeVolunteerOnTap: () {
-                                      partyController.goToVolunteerRoute();
+                                      partyController.goToVolunteerRoute(
+                                          PageTypeEnums.Organization);
                                     },
                                     editProfileOnTap: () {
                                       partyController.updateIsParty(false);

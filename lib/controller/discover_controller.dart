@@ -144,6 +144,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
   ///
   goToPartyDetailsScreen(int id, int pageId, {bool? isPrivate = false}) {
     Get.put(PartyController(isParty: true.obs));
+    Get.find<PartyController>().isParty.value = true;
     Get.find<PartyController>().partyDetail = null;
     Get.find<PartyController>().update();
     Get.find<PartyController>().selectedPartyId.value = id;
@@ -717,6 +718,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
     discoverSearchModel?.suggestedParties ??= [];
     discoverSearchModel?.suggestedUsers ??= [];
     discoverSearchModel?.suggestedOrganizations ??= [];
+    discoverSearchModel?.searchedPosts ??= [];
     update();
   }
 

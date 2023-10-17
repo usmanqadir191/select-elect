@@ -74,13 +74,15 @@ class HomeController extends GetxController
 
   ///home global variables // global mean which hold values that we are getting from backend/server
   List<FindYourBallot>? findYourBallotListing;
-  GlobalPaginationModel? newsFeedPagination = GlobalPaginationModel();
+  GlobalPaginationModel newsFeedPagination = GlobalPaginationModel();
+  ScrollController newsFeedScrollController = ScrollController();
   List<GlobalTimelineModel>? newsFeedListing;
 
   @override
   Future<void> onInit() async {
     tabController = TabController(length: 5, vsync: this);
     getNewsFeedListingRequest();
+    addListenerToNewsFeedScrolling();
     scrollController!.addListener(() {
       if (scrollController!.position.userScrollDirection ==
           ScrollDirection.forward) {
@@ -158,6 +160,20 @@ class HomeController extends GetxController
       newsFeedListing?[index].currentVisibleMedia = page + 1;
     }
     update();
+  }
+
+  ///adding scrolling listener to news feed listing
+  ///listing scroll controller
+  ///
+  addListenerToNewsFeedScrolling() {
+    newsFeedScrollController.addListener(() {
+      if (newsFeedScrollController.position.maxScrollExtent ==
+          newsFeedScrollController.position.pixels) {
+        if (newsFeedPagination.currentPage! < newsFeedPagination.lastPage!) {
+          getNewsFeedListingRequest(updatePage: true);
+        }
+      }
+    });
   }
 
   ///post caption read more on tap to read the complete caption of post
@@ -692,7 +708,7 @@ class HomeController extends GetxController
     try {
       GeneralResponseModel? generalResponseModel = await HomeRepository()
           .getNewsFeedListing(
-              page: updatePage! ? newsFeedPagination!.currentPage! + 1 : 1);
+              page: updatePage! ? newsFeedPagination.currentPage! + 1 : 1);
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           newsFeedListing ??= [];
@@ -704,7 +720,8 @@ class HomeController extends GetxController
               ?.data
               .map((e) => GlobalTimelineModel.fromJson(e))).toList();
         }
-        newsFeedPagination = generalResponseModel?.globalPaginationModel;
+        newsFeedPagination = generalResponseModel?.globalPaginationModel ??
+            GlobalPaginationModel();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);

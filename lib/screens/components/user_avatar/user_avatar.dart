@@ -44,7 +44,7 @@ class _UserAvatarState extends State<UserAvatar> {
                 child: Text(
                   widget.errorText ?? "",
                   style: AppTextStyle.bodySmallBold.copyWith(
-                    fontSize: 18.sp,
+                    fontSize: 16.sp,
                     color: AppColors.secondary500,
                   ),
                   textAlign: TextAlign.center,

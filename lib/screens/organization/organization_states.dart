@@ -20,7 +20,7 @@ class OrganizationStats extends StatelessWidget {
       isEndorsed,
       isVolunteered;
   final String? state, county;
-  final Function() followOnTap,
+  final Function()? followOnTap,
       endorseOnTap,
       likeOnTap,
       becomeVolunteerOnTap,
@@ -125,7 +125,8 @@ class OrganizationStats extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                     onTap: endorsedOnTap,
-                    child: commonStateCount(AppTexts.endorsed, endorsements)),
+                    child:
+                        commonStateCount(AppTexts.endorsements, endorsements)),
               ),
 
               ///endorsed count and on tap
@@ -184,7 +185,7 @@ class OrganizationStats extends StatelessWidget {
                     ),
                     CommonIconButton(
                         svg: isLiked! ? AppAssets.likedSvg : AppAssets.linkSvg,
-                        onTap: likeOnTap),
+                        onTap: likeOnTap ?? () {}),
                   ],
                 ),
               ],

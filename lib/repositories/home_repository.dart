@@ -81,7 +81,8 @@ class HomeRepository extends ApiHelper {
       dynamic resultData = await super.get(
           "postsListing",
           super.getApiUrls()[postListing]!.replace(
-              queryParameters: super.getNewsFeedParams(null, isGeneral: true)),
+              queryParameters: super.getNewsFeedParams(null,
+                  page: page, perPage: perPage, isGeneral: true)),
           super.getAuthHeader());
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);

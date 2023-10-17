@@ -28,7 +28,7 @@ class PoliticianStats extends StatelessWidget {
       isEndorsed,
       isVolunteered;
   final int? isFollowed, isLiked;
-  final Function() followOnTap,
+  final Function()? followOnTap,
       endorseOnTap,
       likeOnTap,
       becomeVolunteerOnTap,
@@ -241,7 +241,7 @@ class PoliticianStats extends StatelessWidget {
                         svg: isLiked == 1
                             ? AppAssets.likedSvg
                             : AppAssets.linkSvg,
-                        onTap: likeOnTap),
+                        onTap: likeOnTap ?? () {}),
                   ],
                 ),
               ],

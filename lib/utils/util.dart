@@ -1543,8 +1543,14 @@ class Util {
                           commonApiController
                                   .positionOnIssueLocal?.value.orderId =
                               commonApiController.positionOnIssues.length + 1;
-                          commonApiController
-                              .positionOnIssueLocal?.value.isGeneral = 0;
+                          commonApiController.positionOnIssueLocal?.value
+                              .isGeneral = commonApiController
+                                      .positionOnIssueLocal
+                                      ?.value
+                                      .generalIssueId ==
+                                  null
+                              ? 0
+                              : 1;
                           commonApiController.positionOnIssueLocal?.value
                               .pageId = commonApiController.pageId;
                           commonApiController.positionOnIssueLocal?.value
@@ -1556,7 +1562,11 @@ class Util {
                           commonApiController.issueFormKey.currentState!.save();
                           commonApiController.updateCustomIssueRequest(
                               commonApiController.positionOnIssueLocal!.value,
-                              isCustom: true);
+                              isCustom: commonApiController.positionOnIssueLocal
+                                          ?.value.generalIssueId ==
+                                      null
+                                  ? true
+                                  : false);
                         }
                       }
                     },

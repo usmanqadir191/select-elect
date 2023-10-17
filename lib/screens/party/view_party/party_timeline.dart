@@ -94,52 +94,55 @@ class PartyTimeLine extends StatelessWidget {
                 ),
               ],
             ),
-          Positioned(
-              bottom: 20.h,
-              left: 0,
-              right: 16.w,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Container(
-                    decoration:
-                        BoxDecoration(shape: BoxShape.circle, boxShadow: [
-                      CustomBoxShadow.boxShadow(
-                          color: AppColors.primary700.withOpacity(
-                            0.32,
-                          ),
-                          blurRadius: 40,
-                          spreadRadius: 0,
-                          offset: const Offset(0, 12)),
-                    ]),
-                    child: CommonIconButton(
-                      onTap: () {
-                        Get.find<HomeController>()
-                            .createPostModel
-                            .value
-                            .typeId = partyController.partyDetail?.page?.id!;
-                        Get.find<HomeController>().createPostModel.value.type =
-                            PageTypeEnums.Page;
-                        Get.find<HomeController>()
-                                .createPostModel
-                                .value
-                                .pageType =
-                            partyController.isParty.isTrue
-                                ? PageTypeEnums.Political_Party
-                                : PageTypeEnums.Organization;
-                        Get.toNamed(routeCreatePost);
-                      },
-                      svg: AppAssets.add,
-                      showBorder: false,
-                      boxShape: BoxShape.circle,
-                      iconSize: 20.h,
-                      padding: EdgeInsets.all(18.h),
-                      fillColor: AppColors.primary,
-                      iconColor: AppColors.white,
+          if (isPrivateView!)
+            Positioned(
+                bottom: 20.h,
+                left: 0,
+                right: 16.w,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Container(
+                      decoration:
+                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                        CustomBoxShadow.boxShadow(
+                            color: AppColors.primary700.withOpacity(
+                              0.32,
+                            ),
+                            blurRadius: 40,
+                            spreadRadius: 0,
+                            offset: const Offset(0, 12)),
+                      ]),
+                      child: CommonIconButton(
+                        onTap: () {
+                          Get.find<HomeController>()
+                              .createPostModel
+                              .value
+                              .typeId = partyController.partyDetail?.page?.id!;
+                          Get.find<HomeController>()
+                              .createPostModel
+                              .value
+                              .type = PageTypeEnums.Page;
+                          Get.find<HomeController>()
+                                  .createPostModel
+                                  .value
+                                  .pageType =
+                              partyController.isParty.isTrue
+                                  ? PageTypeEnums.Political_Party
+                                  : PageTypeEnums.Organization;
+                          Get.toNamed(routeCreatePost);
+                        },
+                        svg: AppAssets.add,
+                        showBorder: false,
+                        boxShape: BoxShape.circle,
+                        iconSize: 20.h,
+                        padding: EdgeInsets.all(18.h),
+                        fillColor: AppColors.primary,
+                        iconColor: AppColors.white,
+                      ),
                     ),
-                  ),
-                ],
-              ))
+                  ],
+                ))
         ],
       );
     });

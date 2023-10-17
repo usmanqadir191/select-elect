@@ -556,7 +556,7 @@ class PartyController extends GetxController
 
   ///function to route the user to endorsement screen
   ///with necessary data
-  goToEndorsementRoute() {
+  goToEndorsementRoute(PageTypeEnums pageTypeEnums) {
     Get.put(StatesController());
     Get.find<StatesController>().localEndorsementSetter(
         partyDetail!.page!.id!,
@@ -568,7 +568,7 @@ class PartyController extends GetxController
         partyDetail!.page!.displayName!,
         partyDetail!.page!.profileImage ?? "",
         null,
-        pageTypeEnums: PageTypeEnums.Political_Party);
+        pageTypeEnums: pageTypeEnums);
     Get.put(PoliticianController(isPrivateView: false.obs));
     Get.toNamed(routeEndorse)
         ?.then((value) => Get.delete<PoliticianController>());
@@ -576,7 +576,8 @@ class PartyController extends GetxController
 
   ///function to route the user to become a volunteer screen
   ///with necessary data
-  goToVolunteerRoute() {
+  goToVolunteerRoute(PageTypeEnums pageTypeEnums) {
+    print(pageTypeEnums);
     Get.put(StatesController());
     Get.find<StatesController>().localVolunteerSetter(
         partyDetail!.id!,
@@ -590,7 +591,8 @@ class PartyController extends GetxController
         partyDetail!.page!.profileImage ?? "",
         null,
         partyDetail?.page?.volunteerModel,
-        isUpdate: partyDetail?.page?.volunteerModel != null ? true : false);
+        isUpdate: partyDetail?.page?.volunteerModel != null ? true : false,
+        pageTypeEnums: pageTypeEnums);
     Get.toNamed(routeBecomeVolunteer)
         ?.then((value) => Get.delete<PoliticianController>());
   }
@@ -1140,9 +1142,7 @@ class PartyController extends GetxController
     localAddParty.value.partyDetails.missionStatement =
         partyDetail?.missionStatement;
     if (localAddParty.value.partyDetails.ideology != null) {
-      localAddParty.value.partyDetails.ideology =
-          Get.find<AppConfigController>().getOrganizationIdeologyFromId(
-              int.parse(partyDetail!.ideology!.id!.toString()));
+      localAddParty.value.partyDetails.ideology = partyDetail?.ideology;
     } else if (partyDetail?.ideologyId != null) {
       localAddParty.value.partyDetails.ideology =
           Get.find<AppConfigController>().getOrganizationIdeologyFromId(
@@ -1212,7 +1212,20 @@ class PartyController extends GetxController
   ///
   dataAssignmentToEditUpdateVerificationDocument(
       VerificationModel verificationModel) {
-    localVerificationModel.value = verificationModel;
+    try {
+      localVerificationModel.value.documentType =
+          verificationModel.documentType ??
+              VerificationDocumentsEnums.passport_id.name;
+      localVerificationModel.value.documentValue =
+          verificationModel.documentValue;
+      localVerificationModel.value.id = verificationModel.id;
+      localVerificationModel.value.pageId = verificationModel.pageId;
+      localVerificationModel.value.comment = verificationModel.comment;
+      localVerificationModel.value.status = verificationModel.status;
+      log("verification data => ${localVerificationModel.value.toJson()}");
+    } catch (e) {
+      log("exception in => ${e.toString()}");
+    }
     update();
   }
 

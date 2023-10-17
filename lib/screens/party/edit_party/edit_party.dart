@@ -231,7 +231,7 @@ class EditPartyDetail extends StatelessWidget {
                     Get.find<CommonApiController>().updateIssuesFunction(
                         partyController.partyDetail?.page?.positionOnIssues ??
                             [],
-                        PageTypeEnums.Politician,
+                        PageTypeEnums.Political_Party,
                         partyController.partyDetail!.page!.id!);
                     Get.toNamed(routePoliticianPositionIssues);
                   },
@@ -243,9 +243,9 @@ class EditPartyDetail extends StatelessWidget {
                   onTap: () {
                     if (partyController.partyDetail?.page?.pageDocument !=
                         null) {
-                      partyController.localVerificationModel.value =
-                          partyController.partyDetail!.page!.pageDocument!;
-                      partyController.update();
+                      partyController
+                          .dataAssignmentToEditUpdateVerificationDocument(
+                              partyController.partyDetail!.page!.pageDocument!);
                     }
                     Get.toNamed(routeVerifyPartyDocuments, arguments: true);
                   },

@@ -96,7 +96,8 @@ class OrganizationDetailPage extends StatelessWidget {
                             ),
                           ))
                       .toList(),
-                  value: Get.find<AppConfigController>().levels.first,
+                  value: partyController
+                      .localAddParty.value.partyDetails.partyLevel,
                   onChanged: (dynamic value) {
                     partyController.addUpPartyDetailsToLocal(
                         value, PartyDetailEnums.partyLevel);
@@ -202,9 +203,8 @@ class OrganizationDetailPage extends StatelessWidget {
                             ),
                           ))
                       .toList(),
-                  value: Get.find<AppConfigController>()
-                      .organizationIdeology
-                      .first,
+                  value:
+                      partyController.localAddParty.value.partyDetails.ideology,
                   onChanged: (dynamic value) {
                     partyController.addUpPartyDetailsToLocal(
                         value, PartyDetailEnums.organizationIdeology);
@@ -238,8 +238,8 @@ class OrganizationDetailPage extends StatelessWidget {
                             ),
                           ))
                       .toList(),
-                  value:
-                      Get.find<AppConfigController>().organizationTypes.first,
+                  value: partyController
+                      .localAddParty.value.partyDetails.organizationType,
                   onChanged: (dynamic value) {
                     partyController.addUpPartyDetailsToLocal(
                         value, PartyDetailEnums.typeOfOrganization);

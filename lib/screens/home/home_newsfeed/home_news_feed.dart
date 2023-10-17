@@ -51,6 +51,8 @@ class HomeNewsFeed extends StatelessWidget {
                                 .userModel
                                 .value
                                 .profileImage,
+                            errorText: splitFullNameToFirstAndLastName(
+                                "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!}"),
                           ),
                           WidgetSpacer(
                             width: 12.w,
@@ -104,6 +106,7 @@ class HomeNewsFeed extends StatelessWidget {
                   else
                     Expanded(
                       child: ListView.builder(
+                          controller: homeController.newsFeedScrollController,
                           itemCount:
                               homeController.newsFeedListing?.length ?? 0,
                           physics: const ClampingScrollPhysics(),

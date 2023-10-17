@@ -40,11 +40,15 @@ class GlobalTimelineModel {
     if (json['userable_type'] == PageTypeEnums.User.name) {
       if (json['userable_object'] != null) {
         user = UserGlobal.fromJson(json['userable_object']);
+      } else {
+        user = UserGlobal.fromJson(json['userable']);
       }
     }
     if (json['userable_type'] == PageTypeEnums.Page.name) {
       if (json['userable_object'] != null) {
         page = Page.fromJson(json['userable_object']);
+      } else {
+        page = Page.fromJson(json['userable']);
       }
     }
     createdAt = json['created_at'];

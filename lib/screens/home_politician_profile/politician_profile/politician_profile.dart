@@ -276,7 +276,7 @@ class PoliticianProfile extends StatelessWidget {
                                             ?.page
                                             ?.isEndorsed ==
                                         true
-                                    ? () {}
+                                    ? null
                                     : () {
                                         politicianController
                                             .goToEndorsementRoute();

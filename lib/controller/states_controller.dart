@@ -170,6 +170,7 @@ class StatesController extends GetxController {
     localVolunteerModel?.volunteerAbleModel?.displayName = displayName;
     localVolunteerModel?.volunteerAbleModel?.profileImage = profileImage;
     localVolunteerModel?.isUpdate = isUpdate;
+    localVolunteerModel?.pageTypeEnums = pageTypeEnums;
     localVolunteerModel?.volunteerAbleModel?.currentOrLastPosition =
         politicalExperienceModel;
     if (globalVolunteerModel != null) {
@@ -721,6 +722,7 @@ class StatesController extends GetxController {
 
   becomeAVolunteerRequest(LocalVolunteerModel localVolunteerModel) async {
     Util.showLoading(AppTexts.processing);
+    print(localVolunteerModel.pageTypeEnums);
     try {
       GeneralResponseModel? generalResponseModel =
           await Get.find<CommonApiController>()
@@ -736,6 +738,11 @@ class StatesController extends GetxController {
             localVolunteerModel.pageTypeEnums ==
                 PageTypeEnums.Political_Party) {
           Get.find<PartyController>().getPartyDetailRequest(
+              localVolunteerModel.volunteerAbleModel!.id!,
+              isPrivate: false);
+        } else if (Get.isRegistered<PartyController>() &&
+            localVolunteerModel.pageTypeEnums == PageTypeEnums.Organization) {
+          Get.find<PartyController>().getOrganizationDetailRequest(
               localVolunteerModel.volunteerAbleModel!.id!,
               isPrivate: false);
         }

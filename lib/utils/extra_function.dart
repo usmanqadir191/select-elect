@@ -414,8 +414,8 @@ formatTheDateTimeForPostIfDifferenceIsMoreThanTowDays(String date) {
 ///format the post time
 ///
 String postTimeFormat(String date) {
-  DateTime dateTime = DateTime.parse(date).toLocal();
-  DateTime currentDate = DateTime.now();
+  DateTime dateTime = DateTime.parse(date);
+  DateTime currentDate = DateTime.now().toUtc();
   print("post time : ${dateTime}");
   print("current date time in utc : ${currentDate}");
   print(currentDate.difference(dateTime).inDays);

@@ -77,6 +77,11 @@ class PartyVerifyDocument extends StatelessWidget {
                       outerLabelText: "",
                       showLabel: false,
                       isRequired: false,
+                      initialText: partyCon.partyDetail?.page?.pageDocument
+                                  ?.documentType ==
+                              VerificationDocumentsEnums.passport_id.name
+                          ? partyCon.localVerificationModel.value.documentValue
+                          : null,
                       hintText: AppTexts.passportId,
                       capitalization: TextCapitalization.none,
                       contentPadding: EdgeInsets.symmetric(
@@ -127,6 +132,11 @@ class PartyVerifyDocument extends StatelessWidget {
                       showLabel: false,
                       isRequired: false,
                       hintText: AppTexts.drivingLicenceId,
+                      initialText: partyCon.partyDetail?.page?.pageDocument
+                                  ?.documentType ==
+                              VerificationDocumentsEnums.driving_license_id.name
+                          ? partyCon.localVerificationModel.value.documentValue
+                          : null,
                       capitalization: TextCapitalization.none,
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 12.h),
@@ -175,6 +185,11 @@ class PartyVerifyDocument extends StatelessWidget {
                       showLabel: false,
                       isRequired: false,
                       hintText: AppTexts.stateID,
+                      initialText: partyCon.partyDetail?.page?.pageDocument
+                                  ?.documentType ==
+                              VerificationDocumentsEnums.state_id.name
+                          ? partyCon.localVerificationModel.value.documentValue
+                          : null,
                       capitalization: TextCapitalization.none,
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 12.h),

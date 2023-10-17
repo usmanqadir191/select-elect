@@ -18,7 +18,7 @@ import 'package:select_elect/utils/extra_function.dart';
 class PoliticianTimeLine extends StatelessWidget {
   final bool? fromProfile;
 
-  const PoliticianTimeLine({super.key, this.fromProfile});
+  const PoliticianTimeLine({super.key, this.fromProfile = false});
 
   @override
   Widget build(BuildContext context) {
@@ -46,9 +46,11 @@ class PoliticianTimeLine extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: const NoPoliticianExist(
+                        child: NoPoliticianExist(
                           title: AppTexts.noPostsHeading,
-                          subTitle: AppTexts.tapOnPlusButtonToCreatePost,
+                          subTitle: fromProfile!
+                              ? AppTexts.tapOnPlusButtonToCreatePost
+                              : AppTexts.nothingPostedYetFromThisUser,
                         ),
                       )),
                 ),
@@ -91,50 +93,53 @@ class PoliticianTimeLine extends StatelessWidget {
                 ),
               ],
             ),
-          Positioned(
-              bottom: 20.h,
-              left: 0,
-              right: 16.w,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Container(
-                    decoration:
-                        BoxDecoration(shape: BoxShape.circle, boxShadow: [
-                      CustomBoxShadow.boxShadow(
-                          color: AppColors.primary700.withOpacity(
-                            0.32,
-                          ),
-                          blurRadius: 40,
-                          spreadRadius: 0,
-                          offset: const Offset(0, 12)),
-                    ]),
-                    child: CommonIconButton(
-                      onTap: () {
-                        Get.find<HomeController>()
-                                .createPostModel
-                                .value
-                                .typeId =
-                            politicianController.politicianDetail?.page?.id!;
-                        Get.find<HomeController>().createPostModel.value.type =
-                            PageTypeEnums.Page;
-                        Get.find<HomeController>()
-                            .createPostModel
-                            .value
-                            .pageType = PageTypeEnums.Politician;
-                        Get.toNamed(routeCreatePost);
-                      },
-                      svg: AppAssets.add,
-                      showBorder: false,
-                      boxShape: BoxShape.circle,
-                      iconSize: 20.h,
-                      padding: EdgeInsets.all(18.h),
-                      fillColor: AppColors.primary,
-                      iconColor: AppColors.white,
+          if (fromProfile!)
+            Positioned(
+                bottom: 20.h,
+                left: 0,
+                right: 16.w,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Container(
+                      decoration:
+                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                        CustomBoxShadow.boxShadow(
+                            color: AppColors.primary700.withOpacity(
+                              0.32,
+                            ),
+                            blurRadius: 40,
+                            spreadRadius: 0,
+                            offset: const Offset(0, 12)),
+                      ]),
+                      child: CommonIconButton(
+                        onTap: () {
+                          Get.find<HomeController>()
+                                  .createPostModel
+                                  .value
+                                  .typeId =
+                              politicianController.politicianDetail?.page?.id!;
+                          Get.find<HomeController>()
+                              .createPostModel
+                              .value
+                              .type = PageTypeEnums.Page;
+                          Get.find<HomeController>()
+                              .createPostModel
+                              .value
+                              .pageType = PageTypeEnums.Politician;
+                          Get.toNamed(routeCreatePost);
+                        },
+                        svg: AppAssets.add,
+                        showBorder: false,
+                        boxShape: BoxShape.circle,
+                        iconSize: 20.h,
+                        padding: EdgeInsets.all(18.h),
+                        fillColor: AppColors.primary,
+                        iconColor: AppColors.white,
+                      ),
                     ),
-                  ),
-                ],
-              ))
+                  ],
+                ))
         ],
       );
     });

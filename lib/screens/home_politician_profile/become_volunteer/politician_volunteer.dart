@@ -46,7 +46,8 @@ class PoliticianVolunteer extends StatelessWidget {
                           .validate()) {
                         statesController.statesFormKey.currentState!.save();
                         statesController.becomeAVolunteerRequest(
-                            statesController.localVolunteerModel!);
+                          statesController.localVolunteerModel!,
+                        );
                       }
                     },
                   ),
@@ -289,6 +290,7 @@ class PoliticianVolunteer extends StatelessWidget {
                         CommonTextFieldNewWithLabel(
                             outerLabelText: AppTexts.message,
                             hintText: "",
+                            isRequired: true,
                             initialText:
                                 statesController.localVolunteerModel?.message,
                             contentPadding: EdgeInsets.symmetric(
@@ -299,7 +301,7 @@ class PoliticianVolunteer extends StatelessWidget {
                               statesController.update();
                             },
                             validator: (value) {
-                              return null;
+                              return simpleValidator(value, null);
                             },
                             onChanged: (value) {
                               statesController.localVolunteerModel?.message =

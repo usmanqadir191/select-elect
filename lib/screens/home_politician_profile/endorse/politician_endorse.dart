@@ -106,6 +106,7 @@ class PoliticianEndorse extends StatelessWidget {
                     CommonTextFieldNewWithLabel(
                         outerLabelText: AppTexts.endorseMessage,
                         hintText: "",
+                        // isRequired: true,
                         contentPadding: EdgeInsets.symmetric(
                             horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
