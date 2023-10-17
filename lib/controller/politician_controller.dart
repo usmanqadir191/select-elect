@@ -1320,21 +1320,22 @@ class PoliticianController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         politicianDetail =
             GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
-
         if (isPrivate!) {
           myProfileDetails =
               GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
         }
+        update();
         getPoliticalExperienceFromList();
         currentPageId.value = politicianDetail!.page!.id!;
         currentPoliticianId.value = politicianDetail!.id!;
-        update();
+
         getPoliticiansTimelineListing(politicianDetail!.page!.id!,
             isPrivate: isPrivate);
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         politicianDetail = GlobalPoliticianModel();
-        Util.showToast(generalResponseModel!.status!.message!);
+        Util.showToast(
+            generalResponseModel?.status?.message ?? "Here is an error");
       } else {
         politicianDetail = GlobalPoliticianModel();
         Util.showToast(AppTexts.errorTryAGainLater);

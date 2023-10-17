@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
@@ -100,7 +102,10 @@ class Page {
     isEndorsed = json['is_endorsed'] ?? false;
     isVolunteered = json['is_voluntered'] ?? false;
     isUnderReview = json['is_official'] == 1 ? false : true;
-    if (json['position_issues'] != null) {
+    if (json['position_issues'] != null &&
+        (json['position_issues'].isNotEmpty ?? false)) {
+      log("in position on issues section");
+      positionOnIssues ??= [];
       positionOnIssues = List<PositionOnIssueLocal>.from(json['position_issues']
           .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
       if (positionOnIssues?.isNotEmpty ?? false) {

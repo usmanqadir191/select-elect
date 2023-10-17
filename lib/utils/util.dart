@@ -1414,99 +1414,102 @@ class Util {
               color: AppColors.white,
               child: Form(
                 key: commonApiController.issueFormKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      isUpdate!
-                          ? (commonApiController
-                                  .positionOnIssueLocal?.value.title ??
-                              "")
-                          : AppTexts.addIssue,
-                      style: AppTextStyle.headingsH5,
-                    ),
-                    // WidgetSpacer(
-                    //   height: 16.h,
-                    // ),
-                    // CommonTextFieldNewWithLabel(
-                    //     outerLabelText: '',
-                    //     showLabel: false,
-                    //     initialText: commonApiController
-                    //         .positionOnIssueLocal?.value.title,
-                    //     hintText: AppTexts.issueTitleHint,
-                    //     contentPadding: EdgeInsets.symmetric(
-                    //         horizontal: 12.w, vertical: 12.h),
-                    //     onSaved: (value) {
-                    //       commonApiController
-                    //           .positionOnIssueLocal?.value.title = value;
-                    //       commonApiController.update();
-                    //     },
-                    //     onChanged: (value) {
-                    //       commonApiController
-                    //           .positionOnIssueLocal?.value.title = value;
-                    //       commonApiController.update();
-                    //     },
-                    //     validator: (value) {
-                    //       return simpleValidator(value, null);
-                    //     },
-                    //     filled: false),
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        isUpdate!
+                            ? (commonApiController
+                                    .positionOnIssueLocal?.value.title ??
+                                "")
+                            : AppTexts.addIssue,
+                        style: AppTextStyle.headingsH5,
+                      ),
+                      // WidgetSpacer(
+                      //   height: 16.h,
+                      // ),
+                      // CommonTextFieldNewWithLabel(
+                      //     outerLabelText: '',
+                      //     showLabel: false,
+                      //     initialText: commonApiController
+                      //         .positionOnIssueLocal?.value.title,
+                      //     hintText: AppTexts.issueTitleHint,
+                      //     contentPadding: EdgeInsets.symmetric(
+                      //         horizontal: 12.w, vertical: 12.h),
+                      //     onSaved: (value) {
+                      //       commonApiController
+                      //           .positionOnIssueLocal?.value.title = value;
+                      //       commonApiController.update();
+                      //     },
+                      //     onChanged: (value) {
+                      //       commonApiController
+                      //           .positionOnIssueLocal?.value.title = value;
+                      //       commonApiController.update();
+                      //     },
+                      //     validator: (value) {
+                      //       return simpleValidator(value, null);
+                      //     },
+                      //     filled: false),
 
-                    ///position o issue title text field
-                    PositionOnIssuesTitleField(
-                      controller: commonApiController.issueTitle,
-                      outerLabelText: AppTexts.position,
-                      isRequired: true,
-                      showLabel: true,
-                      hintText: AppTexts.issueTitleHint,
-                      onSaved: (String? newValue) {},
-                      onChanged: (String? newValue) {},
-                      onItemSubmitted: (PositionOnIssueLocal value) {
-                        commonApiController.positionOnIssueLocal?.value
-                            .generalIssueId = value.id;
-                        commonApiController.issueTitle.text = value.title ?? "";
-                        print(value.id);
-                        commonApiController.update();
-                      },
-                      validator: (value) {
-                        return simpleValidator(value, null);
-                      },
-                    ),
-                    WidgetSpacer(
-                      height: 16.h,
-                    ),
-                    CommonTextFieldNewWithLabel(
-                        outerLabelText: '',
-                        showLabel: false,
-                        initialText: commonApiController.positionOnIssueLocal
-                            ?.value.description?.description,
-                        hintText: AppTexts.writeYourPositionOnThisIssue,
-                        maxLines: 5,
-                        minLines: 5,
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
-                        onSaved: (value) {
+                      ///position o issue title text field
+                      PositionOnIssuesTitleField(
+                        controller: commonApiController.issueTitle,
+                        outerLabelText: AppTexts.position,
+                        isRequired: true,
+                        showLabel: true,
+                        hintText: AppTexts.issueTitleHint,
+                        onSaved: (String? newValue) {},
+                        onChanged: (String? newValue) {},
+                        onItemSubmitted: (PositionOnIssueLocal value) {
                           commonApiController.positionOnIssueLocal?.value
-                              .description ??= IssueDescription();
-                          commonApiController.positionOnIssueLocal?.value
-                              .description?.description = value;
+                              .generalIssueId = value.id;
+                          commonApiController.issueTitle.text =
+                              value.title ?? "";
+                          print(value.id);
                           commonApiController.update();
                         },
                         validator: (value) {
                           return simpleValidator(value, null);
                         },
-                        onChanged: (value) {
-                          commonApiController.positionOnIssueLocal?.value
-                              .description ??= IssueDescription();
-                          commonApiController.positionOnIssueLocal?.value
-                              .description?.description = value;
-                          commonApiController.update();
-                        },
-                        filled: false),
-                    WidgetSpacer(
-                      height: 16.h,
-                    ),
-                  ],
+                      ),
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                      CommonTextFieldNewWithLabel(
+                          outerLabelText: '',
+                          showLabel: false,
+                          initialText: commonApiController.positionOnIssueLocal
+                              ?.value.description?.description,
+                          hintText: AppTexts.writeYourPositionOnThisIssue,
+                          maxLines: 5,
+                          minLines: 5,
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12.w, vertical: 12.h),
+                          onSaved: (value) {
+                            commonApiController.positionOnIssueLocal?.value
+                                .description ??= IssueDescription();
+                            commonApiController.positionOnIssueLocal?.value
+                                .description?.description = value;
+                            commonApiController.update();
+                          },
+                          validator: (value) {
+                            return simpleValidator(value, null);
+                          },
+                          onChanged: (value) {
+                            commonApiController.positionOnIssueLocal?.value
+                                .description ??= IssueDescription();
+                            commonApiController.positionOnIssueLocal?.value
+                                .description?.description = value;
+                            commonApiController.update();
+                          },
+                          filled: false),
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );

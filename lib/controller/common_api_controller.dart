@@ -20,6 +20,7 @@ class CommonApiController extends GetxController implements GetxService {
   Rx<PositionOnIssueLocal>? positionOnIssueLocal = PositionOnIssueLocal().obs;
   TextEditingController issueTitle = TextEditingController();
   RxString generalIssueDescription = "".obs;
+  RxBool isParty = false.obs;
   GlobalKey<FormState> issueFormKey = GlobalKey();
   RxBool isClose = false.obs;
   List<PositionOnIssueLocal> positionOnIssues = [];
@@ -35,6 +36,13 @@ class CommonApiController extends GetxController implements GetxService {
 
   closeHomePopUp(bool value) {
     isClose.value = value;
+    update();
+  }
+
+  ///function to update the page type
+  ///
+  updateCurrentPageType(bool value) {
+    isParty.value = value;
     update();
   }
 

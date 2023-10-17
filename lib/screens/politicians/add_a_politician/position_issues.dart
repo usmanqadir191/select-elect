@@ -46,9 +46,11 @@ class PositionOnIssues extends StatelessWidget {
           ]),
       body: Column(
         children: [
-          Container(
-            color: AppColors.background,
-            child: const PositionOnIssuesGeneral(),
+          Expanded(
+            child: Container(
+              color: AppColors.background,
+              child: const PositionOnIssuesGeneral(),
+            ),
           ),
         ],
       ),

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -225,7 +226,14 @@ class EditPartyDetail extends StatelessWidget {
                   heading: AppTexts.positionOnIssues,
                   items: AppTexts.yourStanceOnDifferentPoliticalIssue,
                   onTap: () {
-                    Get.toNamed(routePoliticianPositionIssues, arguments: true);
+                    Get.find<CommonApiController>().getRelatedIssues(
+                        partyController.partyDetail!.page!.id!);
+                    Get.find<CommonApiController>().updateIssuesFunction(
+                        partyController.partyDetail?.page?.positionOnIssues ??
+                            [],
+                        PageTypeEnums.Politician,
+                        partyController.partyDetail!.page!.id!);
+                    Get.toNamed(routePoliticianPositionIssues);
                   },
                 ),
               if (partyController.partyDetail?.page?.isOfficial != 1)

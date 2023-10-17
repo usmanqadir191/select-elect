@@ -538,6 +538,8 @@ class AppTexts {
   static const noPostsHeading = "No posts yet";
   static const tapOnPlusButtonToCreatePost =
       "Tap on plus button to create post.";
+  static const tapOnAddIssueButtonToCreateIssue =
+      "Tap on 'Add Issue' button to create issue";
   static const nothingPostedYetFromThisUser =
       "Nothing is posted yet from this user";
 }
