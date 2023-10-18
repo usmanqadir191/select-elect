@@ -36,6 +36,11 @@ class GlobalTimelineModel {
       json['post_media'].forEach((v) {
         postMedia?.add(PostMedia.fromJson(v));
       });
+    } else if (json['post_medias'] != null) {
+      postMedia = [];
+      json['post_medias'].forEach((v) {
+        postMedia?.add(PostMedia.fromJson(v));
+      });
     }
     if (json['userable_type'] == PageTypeEnums.User.name) {
       if (json['userable_object'] != null) {

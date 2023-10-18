@@ -4,12 +4,10 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/fcm_notifications.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
@@ -264,9 +262,6 @@ class OnBoarding extends StatelessWidget {
                             ),
                             InkWell(
                               onTap: () {
-                                FCMNotifications().getFCMDeviceToken();
-                                Get.find<UserController>()
-                                    .addDeviceInfoRequest();
                                 authController.isSocialSignup.value = false;
                                 authController.update();
                                 Get.toNamed(routeLogin);

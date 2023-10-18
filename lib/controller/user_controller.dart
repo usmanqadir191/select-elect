@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
@@ -14,6 +15,7 @@ import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/fcm_notifications.dart';
+import 'package:select_elect/helpers/get_di.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
@@ -132,7 +134,7 @@ class UserController extends GetxController
     final isLoginBox = Boxes.getIsLogin();
     final isGuestBox = Boxes.getIsGuest();
     if (isUpdate!) {
-      userModelBox.delete(AppTexts.hiveUserModel);
+      await userModelBox.clear();
       await userModelBox.put(AppTexts.hiveUserModel, userModel);
     } else {
       await userModelBox.put(AppTexts.hiveUserModel, userModel);
@@ -163,11 +165,11 @@ class UserController extends GetxController
     await isLoginBox.put(AppTexts.hiveIsLogin, false);
     await isGuestBox.put(AppTexts.hiveIsGuest, false);
     await tokenBox.put(AppTexts.hiveToken, "");
-
     isLogin.value = false;
     isGuest.value = false;
     token.value = "";
-    Get.back();
+    await Hive.deleteFromDisk();
+    await hiveInIt();
     Util.dismiss();
     Get.offAllNamed(routeSplash);
     changeUserModel(UserGlobal());
@@ -389,9 +391,27 @@ class UserController extends GetxController
   removeUserImagesFromUserObjects(int profile, int cover) async {
     if (profile == 1) {
       userModel.value.profileImage = null;
+      if (Get.isRegistered<ProfileViewController>()) {
+        ProfileViewController profileViewController =
+            Get.find<ProfileViewController>();
+        if (profileViewController.isPublicView.value == false) {
+          profileViewController.userGlobal.value.profileImage = null;
+          profileViewController.update();
+          profileViewController.getTimelineListingRequest(userModel.value.id!);
+        }
+      }
     }
     if (cover == 1) {
       userModel.value.coverImage = null;
+      if (Get.isRegistered<ProfileViewController>()) {
+        ProfileViewController profileViewController =
+            Get.find<ProfileViewController>();
+        if (profileViewController.isPublicView.value == false) {
+          profileViewController.userGlobal.value.coverImage = null;
+          profileViewController.update();
+          profileViewController.getTimelineListingRequest(userModel.value.id!);
+        }
+      }
     }
     await saveInfoInHive(userModel.value, isUpdate: true);
     update();

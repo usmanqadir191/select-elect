@@ -98,9 +98,15 @@ class Page {
     likingsCount = json['likings_count'] ?? 0;
     volunteersCount = json['volunteers_count'] ?? 0;
     isLiked = json['is_liked'] ?? false;
-    isFollowed = json['is_followed'] ?? false;
+    if (json['is_followed'] != null) {
+      if (json['is_followed'].runtimeType == int) {
+        isFollowed = json['is_followed'] == 1 ? true : false;
+      } else {
+        isFollowed = json['is_followed'] ?? false;
+      }
+    }
     isEndorsed = json['is_endorsed'] ?? false;
-    isVolunteered = json['is_voluntered'] ?? false;
+    isVolunteered = json['is_volunteered'] ?? false;
     isUnderReview = json['is_official'] == 1 ? false : true;
     if (json['position_issues'] != null &&
         (json['position_issues'].isNotEmpty ?? false)) {

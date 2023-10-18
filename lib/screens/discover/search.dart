@@ -81,7 +81,7 @@ class SearchScreen extends StatelessWidget {
                     ),
                     Expanded(
                       child: Container(
-                        margin: EdgeInsets.only(top: 16.h),
+                        margin: EdgeInsets.only(top: 8.h),
                         color: AppColors.background,
                         height: MediaQuery.of(context).size.height,
                         child: TabBarView(

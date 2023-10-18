@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
@@ -35,41 +36,44 @@ class SearchPost extends StatelessWidget {
                 ))
           else
             Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(
-                  bottom: 46.h,
+              child: Container(
+                color: AppColors.generalBG1,
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    bottom: 46.h,
+                  ),
+                  child: ListView.builder(
+                      itemCount: discoverSearchController
+                              .discoverSearchModel?.searchedPosts?.length ??
+                          0,
+                      physics: const ScrollPhysics(),
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.only(bottom: 8.h),
+                          child: NewsFeedWidget(
+                            fromProfile: false,
+                            globalTimelineModel: discoverSearchController
+                                .discoverSearchModel?.searchedPosts?[index],
+                            title: returnNameForPost(
+                                discoverSearchController.discoverSearchModel
+                                    ?.searchedPosts?[index].user,
+                                discoverSearchController.discoverSearchModel
+                                    ?.searchedPosts?[index].page),
+                            // captionReadLessOnTap: () {
+                            //   homeController.readLessPostCaption(
+                            //       discoverSearchController
+                            //           .discoverSearchModel?.searchedPosts[index]);
+                            // },
+                            // captionReadMoreOnTap: () {
+                            //   homeController.readMorePostCaption(
+                            //       homeController.newsFeedListing?[index]);
+                            // },
+                          ),
+                        );
+                      }),
                 ),
-                child: ListView.builder(
-                    itemCount: discoverSearchController
-                            .discoverSearchModel?.searchedPosts?.length ??
-                        0,
-                    physics: const ScrollPhysics(),
-                    shrinkWrap: true,
-                    padding: EdgeInsets.zero,
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: EdgeInsets.only(bottom: 8.h),
-                        child: NewsFeedWidget(
-                          fromProfile: false,
-                          globalTimelineModel: discoverSearchController
-                              .discoverSearchModel?.searchedPosts?[index],
-                          title: returnNameForPost(
-                              discoverSearchController.discoverSearchModel
-                                  ?.searchedPosts?[index].user,
-                              discoverSearchController.discoverSearchModel
-                                  ?.searchedPosts?[index].page),
-                          // captionReadLessOnTap: () {
-                          //   homeController.readLessPostCaption(
-                          //       discoverSearchController
-                          //           .discoverSearchModel?.searchedPosts[index]);
-                          // },
-                          // captionReadMoreOnTap: () {
-                          //   homeController.readMorePostCaption(
-                          //       homeController.newsFeedListing?[index]);
-                          // },
-                        ),
-                      );
-                    }),
               ),
             ),
         ],

@@ -137,7 +137,8 @@ class NewsFeedWidget extends StatelessWidget {
                               width: 4.w,
                             ),
                             SvgDisplayComponent(
-                              iconPath: isLocked == true
+                              iconPath: globalTimelineModel?.status !=
+                                      PostPrivacyEnum.public.name
                                   ? AppAssets.lock
                                   : AppAssets.global,
                               height: 12.h,

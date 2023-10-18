@@ -301,7 +301,6 @@ class AuthenticationRepository extends ApiHelper {
         },
         codeAutoRetrievalTimeout: (String verificationId) {
           Util.dismiss();
-          Util.showToast("Code retrieval timeout");
         });
     if (kDebugMode) {
       print(receivedId);
