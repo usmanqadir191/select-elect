@@ -45,7 +45,13 @@ class UserGlobal {
     followingsCount = json['followings_count'];
     volunteeredCount = json['volunteered_count'];
     endorsedCount = json['endorsements_count'];
-    isFollowed = json['is_followed'];
+    if (json['is_followed'] != null) {
+      if (json['is_followed'].runtimeType == int) {
+        isFollowed = json['is_followed'] == 1 ? true : false;
+      } else {
+        isFollowed = json['is_followed'] ?? false;
+      }
+    }
     isLiked = json['is_liked'];
     coverImage = json['banner_image'];
     createdAt = json['created_at'];

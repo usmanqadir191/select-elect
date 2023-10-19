@@ -31,9 +31,9 @@ class UserRepository extends ApiHelper {
       dynamic resultData = await super.post(
           "removeUserImages",
           super.getApiUrls()[deleteUserImages]!,
-          super.getAuthHeader(), <String, String>{
-        "is_profile": profileImage.toString(),
-        "is_banner": bannerImage.toString()
+          super.getAuthHeader(), <String, dynamic>{
+        "is_profile": profileImage,
+        "is_banner": bannerImage
       });
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);

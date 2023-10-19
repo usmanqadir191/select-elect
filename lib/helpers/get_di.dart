@@ -40,3 +40,14 @@ Future<void> init() async {
   await requestDeviceFcmPermissions();
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 }
+
+Future<void> hiveInIt() async {
+  await Hive.initFlutter();
+  await Hive.openBox<UserGlobal>(AppTexts.hiveUserModel);
+  await Hive.openBox(AppTexts.hiveIsLogin);
+  await Hive.openBox(AppTexts.hiveIsGuest);
+  await Hive.openBox(AppTexts.hiveToken);
+  await Hive.openBox(AppTexts.appConfig);
+  await Hive.openBox(AppTexts.configGetTime);
+  await Hive.openBox(AppTexts.discoverSearchBox);
+}
