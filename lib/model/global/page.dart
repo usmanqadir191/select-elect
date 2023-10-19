@@ -67,8 +67,7 @@ class Page {
         phoneNumber ??= [];
         phoneNumber?.add(json['phone_number']);
       } else {
-        phoneNumber =
-            List<String>.from(json['phone_number'].map((e) => e)).toList();
+        phoneNumber = List<String>.from(json['phone_number'].map((e) => e)).toList();
       }
     }
     if (json['page_document'] != null) {
@@ -98,7 +97,13 @@ class Page {
     likingsCount = json['likings_count'] ?? 0;
     volunteersCount = json['volunteers_count'] ?? 0;
     isLiked = json['is_liked'] ?? false;
-    isFollowed = json['is_followed'] ?? false;
+    if (json['is_followed'] != null) {
+      if (json['is_followed'].runtimeType == int) {
+        isFollowed = json['is_followed'] == 1 ? true : false;
+      } else {
+        isFollowed = json['is_followed'] ?? false;
+      }
+    }
     isEndorsed = json['is_endorsed'] ?? false;
     isVolunteered = json['is_voluntered'] ?? false;
     isUnderReview = json['is_official'] == 1 ? false : true;
@@ -106,8 +111,8 @@ class Page {
         (json['position_issues'].isNotEmpty ?? false)) {
       log("in position on issues section");
       positionOnIssues ??= [];
-      positionOnIssues = List<PositionOnIssueLocal>.from(json['position_issues']
-          .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
+      positionOnIssues = List<PositionOnIssueLocal>.from(
+          json['position_issues'].map((e) => PositionOnIssueLocal.fromJson(e))).toList();
       if (positionOnIssues?.isNotEmpty ?? false) {
         positionOnIssues!.sort((issueFirst, issueSecond) => issueFirst
             .positionIssueOrder!.orderId!

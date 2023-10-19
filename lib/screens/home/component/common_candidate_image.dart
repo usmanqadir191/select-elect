@@ -56,8 +56,7 @@ class CommonCandidateImage extends StatelessWidget {
             child: ClipRRect(
                 borderRadius: BorderRadius.circular(kBorderRadius8),
                 child: CachedNetworkImage(
-                  imageUrl:
-                      image.contains("http") ? image : imagesBaseUrl + image,
+                  imageUrl: image.contains("http") ? image : imagesBaseUrl + image,
                   progressIndicatorBuilder: (context, url, downloadProgress) =>
                       const Center(child: CircularProgressIndicator.adaptive()),
                   errorWidget: (context, url, error) => ClipRRect(
@@ -72,8 +71,7 @@ class CommonCandidateImage extends StatelessWidget {
                           color: AppColors.secondary100,
                           borderRadius: BorderRadius.circular(kBorderRadius8)),
                       child: Padding(
-                        padding:
-                            EdgeInsets.only(top: alignment != null ? 0 : 15.h),
+                        padding: EdgeInsets.only(top: alignment != null ? 0 : 15.h),
                         child: Text(
                           errorImage?.toString() ?? "",
                           textAlign: TextAlign.center,
@@ -119,20 +117,18 @@ class CommonCandidateImage extends StatelessWidget {
               ? Positioned(
                   bottom: 15.h,
                   left: 10.w,
-                  right: 10.w,
+                  right: 7.w,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Center(
-                        child: Text(
-                          name ?? "",
-                          style: AppTextStyle.bodySmallBold.copyWith(
-                              color: AppColors.background, fontSize: 14.sp),
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 2,
-                        ),
+                      Text(
+                        name ?? "",
+                        style: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.background, fontSize: 14.sp),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
                       ),
                     ],
                   ),

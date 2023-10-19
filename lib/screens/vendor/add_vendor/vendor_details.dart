@@ -54,6 +54,7 @@ class VendorDetails extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.vendorName,
                     isRequired: true,
+                    hintText: "Name",
                     initialText: vendorController
                         .localAddVendor.value.vendorDetailModel?.vendorName,
                     enabled: true,
@@ -84,8 +85,8 @@ class VendorDetails extends StatelessWidget {
                     Container(
                       height: 40.h,
                       decoration: BoxDecoration(
-                          color: vendorController.localAddVendor.value
-                                      .vendorDetailModel?.isUnionShop ==
+                          color: vendorController.localAddVendor.value.vendorDetailModel
+                                      ?.isUnionShop ==
                                   1
                               ? AppColors.primary
                               : AppColors.white,
@@ -98,15 +99,14 @@ class VendorDetails extends StatelessWidget {
                               width: 1),
                           borderRadius: BorderRadius.circular(100.r)),
                       child: CustomSwitch(
-                          value: vendorController.localAddVendor.value
-                                      .vendorDetailModel?.isUnionShop ==
+                          value: vendorController.localAddVendor.value.vendorDetailModel
+                                      ?.isUnionShop ==
                                   1
                               ? true
                               : false,
                           onChanged: (value) {
                             vendorController.addUpVendorDetailToLocal(
-                                value == true ? 1 : 0,
-                                VendorDetailEnums.unionShop);
+                                value == true ? 1 : 0, VendorDetailEnums.unionShop);
                           }),
                     )
                   ],
@@ -116,9 +116,10 @@ class VendorDetails extends StatelessWidget {
                 ),
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.address,
+                    hintText: "Arizona, USA",
                     isRequired: true,
-                    initialText: vendorController
-                        .localAddVendor.value.vendorDetailModel?.address,
+                    initialText:
+                        vendorController.localAddVendor.value.vendorDetailModel?.address,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     suffixSvg: AppAssets.marker,
@@ -140,10 +141,11 @@ class VendorDetails extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.about,
                     isRequired: false,
+                    hintText: AppTexts.writeHere,
                     minLines: 4,
                     maxLines: 4,
-                    initialText: vendorController
-                        .localAddVendor.value.vendorDetailModel?.about,
+                    initialText:
+                        vendorController.localAddVendor.value.vendorDetailModel?.about,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -170,29 +172,24 @@ class VendorDetails extends StatelessWidget {
                         width: double.infinity,
                         child: MainButton(
                             onTap: () {
-                              if (vendorController
-                                  .validateVendorDetailsForm()) {
+                              if (vendorController.validateVendorDetailsForm()) {
                                 if (showAppBar ?? false) {
-                                  if (vendorController
-                                      .vendorDetailsFormKey.currentState!
+                                  if (vendorController.vendorDetailsFormKey.currentState!
                                       .validate()) {
-                                    vendorController
-                                        .vendorDetailsFormKey.currentState!
+                                    vendorController.vendorDetailsFormKey.currentState!
                                         .save();
-                                    vendorController.localAddVendor.value
-                                            .selectedVendorId =
-                                        vendorController.currentVendorId?.value;
                                     vendorController
-                                        .updateVendorPersonalInfoRequest(
-                                            vendorController
-                                                .localAddVendor.value);
+                                            .localAddVendor.value.selectedVendorId =
+                                        vendorController.currentVendorId?.value;
+                                    vendorController.updateVendorPersonalInfoRequest(
+                                        vendorController.localAddVendor.value);
                                   }
                                 }
                               }
                             },
                             isActive: true,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 20.w, vertical: 8.5.h),
+                            padding:
+                                EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
                             title: AppTexts.update),
                       ),
                     ],

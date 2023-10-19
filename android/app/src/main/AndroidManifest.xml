@@ -11,6 +11,8 @@
         android:icon="@mipmap/launcher_icon"
         android:label="SelectnElect"
         android:usesCleartextTraffic="true">
+        <meta-data android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyCNbXXyMiOPWI58Rxm6Pj8AxnJ_ytYKToU"/>
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@mipmap/launcher_icon" />

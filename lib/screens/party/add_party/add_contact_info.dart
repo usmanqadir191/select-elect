@@ -55,6 +55,7 @@ class AddContactInfoScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.officialSite,
                     isRequired: false,
+                    hintText: "https://www.exofficialwebsite.com",
                     capitalization: TextCapitalization.none,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -77,6 +78,7 @@ class AddContactInfoScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.facebookLink,
                     isRequired: false,
+                    hintText: "https://www.facebook.com/username",
                     prefixSvg: AppAssets.fbIconWithoutCircle,
                     capitalization: TextCapitalization.none,
                     contentPadding:
@@ -100,6 +102,7 @@ class AddContactInfoScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.twitterLink,
                     isRequired: false,
+                    hintText: "https://www.twitter.com/username",
                     prefixSvg: AppAssets.twitterIcon,
                     capitalization: TextCapitalization.none,
                     contentPadding:
@@ -123,6 +126,7 @@ class AddContactInfoScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.linkedInLink,
                     isRequired: false,
+                    hintText: "https://www.linkedin.com/in/username",
                     prefixSvg: AppAssets.linkedIcon,
                     capitalization: TextCapitalization.none,
                     contentPadding:
@@ -146,6 +150,7 @@ class AddContactInfoScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.youTubeLink,
                     isRequired: false,
+                    hintText: "https://www.youtube.com/user/username",
                     prefixSvg: AppAssets.youtubeSvG,
                     capitalization: TextCapitalization.none,
                     contentPadding:
@@ -220,15 +225,13 @@ class AddContactInfoScreen extends StatelessWidget {
                       partyController.addNewEmailField();
                     },
                     isActive: true,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                   ),
                 ),
                 WidgetSpacer(
                   height: 16.h,
                 ),
-                PhoneFieldWidgets.phoneFieldLabel(
-                    labelText: AppTexts.phoneNumbers),
+                PhoneFieldWidgets.phoneFieldLabel(labelText: AppTexts.phoneNumbers),
                 WidgetSpacer(
                   height: 8.h,
                 ),
@@ -281,8 +284,7 @@ class AddContactInfoScreen extends StatelessWidget {
                       partyController.addNewPhoneField();
                     },
                     isActive: true,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                   ),
                 ),
 
@@ -297,33 +299,29 @@ class AddContactInfoScreen extends StatelessWidget {
                         width: double.infinity,
                         child: MainButton(
                             onTap: () {
-                              if (partyController
-                                  .validatePartyContactInfoForm()) {
+                              if (partyController.validatePartyContactInfoForm()) {
                                 if (showAppBar ?? false) {
                                   if (partyController
                                       .partyContactInfoFormKey.currentState!
                                       .validate()) {
-                                    partyController
-                                        .partyContactInfoFormKey.currentState!
+                                    partyController.partyContactInfoFormKey.currentState!
                                         .save();
-                                    partyController.localAddParty.value
-                                            .currentPartyId =
+                                    partyController.localAddParty.value.currentPartyId =
                                         partyController.selectedPartyId.value;
                                     if (partyController.isParty.isTrue) {
                                       ///TODO of update party contact info
                                     } else {
                                       partyController
                                           .updateOrganizationContactsInfoRequest(
-                                              partyController
-                                                  .localAddParty.value);
+                                              partyController.localAddParty.value);
                                     }
                                   }
                                 }
                               }
                             },
                             isActive: true,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 20.w, vertical: 8.5.h),
+                            padding:
+                                EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
                             title: AppTexts.update),
                       ),
                     ],

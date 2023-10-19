@@ -33,8 +33,7 @@ class IntroduceVendor extends StatelessWidget {
             children: [
               Text(
                 AppTexts.introVendor,
-                style: AppTextStyle.headingsH5
-                    .copyWith(fontSize: 24.sp, height: 1.6),
+                style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
               ),
               WidgetSpacer(
                 height: 8.h,
@@ -42,9 +41,7 @@ class IntroduceVendor extends StatelessWidget {
               Text(
                 AppTexts.vendorGuideLine,
                 style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 16.sp,
-                    color: AppColors.generalSecondary,
-                    height: 1.5),
+                    fontSize: 16.sp, color: AppColors.generalSecondary, height: 1.5),
               ),
               WidgetSpacer(
                 height: 24.h,
@@ -53,92 +50,90 @@ class IntroduceVendor extends StatelessWidget {
                   Get.find<UserController>().userModel.value.dob == "")
                 Column(
                   children: [
-                    Row(
-                      children: [
-                        CommonCheckboxButton(
-                          onTap: () {
-                            vendorController.localAddVendor.value.is18YearsOld =
-                                !vendorController
-                                    .localAddVendor.value.is18YearsOld!;
-                            vendorController.update();
-                          },
-                          svg: AppAssets.check,
-                          showBorder: vendorController
-                                  .localAddVendor.value.is18YearsOld!
-                              ? false
-                              : true,
-                          fillColor: vendorController
-                                  .localAddVendor.value.is18YearsOld!
-                              ? AppColors.primary
-                              : AppColors.background,
-                          boxShape: BoxShape.circle,
-                          splashRadius: 20,
-                          height: 24.h,
-                          width: 24.w,
-                        ),
-                        WidgetSpacer(
-                          width: 8.w,
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            vendorController.localAddVendor.value.is18YearsOld =
-                                !vendorController
-                                    .localAddVendor.value.is18YearsOld!;
-                            vendorController.update();
-                          },
-                          child: Text(
-                            AppTexts.iAm18Years,
-                            style: AppTextStyle.bodyNormalRegular
-                                .copyWith(fontSize: 16),
+                    Padding(
+                      padding: EdgeInsets.only(top: 8.h, bottom: 8.h),
+                      child: Row(
+                        children: [
+                          CommonCheckboxButton(
+                            onTap: () {
+                              vendorController.localAddVendor.value.is18YearsOld =
+                                  !vendorController.localAddVendor.value.is18YearsOld!;
+                              vendorController.update();
+                            },
+                            svg: AppAssets.check,
+                            showBorder:
+                                vendorController.localAddVendor.value.is18YearsOld!
+                                    ? false
+                                    : true,
+                            fillColor: vendorController.localAddVendor.value.is18YearsOld!
+                                ? AppColors.primary
+                                : AppColors.background,
+                            boxShape: BoxShape.circle,
+                            splashRadius: 20,
+                            height: 24.h,
+                            width: 24.w,
                           ),
-                        ),
-                      ],
+                          WidgetSpacer(
+                            width: 8.w,
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              vendorController.localAddVendor.value.is18YearsOld =
+                                  !vendorController.localAddVendor.value.is18YearsOld!;
+                              vendorController.update();
+                            },
+                            child: Text(
+                              AppTexts.iAm18Years,
+                              style:
+                                  AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // WidgetSpacer(
+                    //   height: 8.h,
+                    // ),
+                  ],
+                ),
+              Padding(
+                padding: EdgeInsets.only(top: 8.h, bottom: 4.h),
+                child: Row(
+                  children: [
+                    CommonCheckboxButton(
+                      onTap: () {
+                        vendorController.localAddVendor.value.isAmericanCitizen =
+                            !vendorController.localAddVendor.value.isAmericanCitizen!;
+                        vendorController.update();
+                      },
+                      svg: AppAssets.check,
+                      showBorder: vendorController.localAddVendor.value.isAmericanCitizen!
+                          ? false
+                          : true,
+                      fillColor: vendorController.localAddVendor.value.isAmericanCitizen!
+                          ? AppColors.primary
+                          : AppColors.background,
+                      boxShape: BoxShape.circle,
+                      splashRadius: 20,
+                      height: 24.h,
+                      width: 24.w,
                     ),
                     WidgetSpacer(
-                      height: 16.h,
+                      width: 8.w,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        vendorController.localAddVendor.value.isAmericanCitizen =
+                            !vendorController.localAddVendor.value.isAmericanCitizen!;
+                        vendorController.update();
+                      },
+                      child: Text(
+                        AppTexts.usaCitizen,
+                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                      ),
                     ),
                   ],
                 ),
-              Row(
-                children: [
-                  CommonCheckboxButton(
-                    onTap: () {
-                      vendorController.localAddVendor.value.isAmericanCitizen =
-                          !vendorController
-                              .localAddVendor.value.isAmericanCitizen!;
-                      vendorController.update();
-                    },
-                    svg: AppAssets.check,
-                    showBorder:
-                        vendorController.localAddVendor.value.isAmericanCitizen!
-                            ? false
-                            : true,
-                    fillColor:
-                        vendorController.localAddVendor.value.isAmericanCitizen!
-                            ? AppColors.primary
-                            : AppColors.background,
-                    boxShape: BoxShape.circle,
-                    splashRadius: 20,
-                    height: 24.h,
-                    width: 24.w,
-                  ),
-                  WidgetSpacer(
-                    width: 8.w,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      vendorController.localAddVendor.value.isAmericanCitizen =
-                          !vendorController
-                              .localAddVendor.value.isAmericanCitizen!;
-                      vendorController.update();
-                    },
-                    child: Text(
-                      AppTexts.usaCitizen,
-                      style:
-                          AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
-                    ),
-                  ),
-                ],
               ),
               WidgetSpacer(
                 height: 24.h,
@@ -148,12 +143,9 @@ class IntroduceVendor extends StatelessWidget {
                 child: MainButton(
                   onTap: () {
                     if (vendorController.localAddVendor.value.is18YearsOld! ||
-                        (Get.find<UserController>().userModel.value.dob !=
-                                null &&
-                            Get.find<UserController>().userModel.value.dob !=
-                                "")) {
-                      if (vendorController
-                          .localAddVendor.value.isAmericanCitizen!) {
+                        (Get.find<UserController>().userModel.value.dob != null &&
+                            Get.find<UserController>().userModel.value.dob != "")) {
+                      if (vendorController.localAddVendor.value.isAmericanCitizen!) {
                         Get.toNamed(routeAddAnVendor);
                       } else {
                         Util.showToast(AppTexts.citizenCheckMark);

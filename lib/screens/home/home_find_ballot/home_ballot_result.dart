@@ -65,11 +65,10 @@ class HomeBallotResult extends StatelessWidget {
                           Util.showErrorSnackBar(AppTexts.selectTwoCandidate);
                         },
                         borderRadius: 8.r,
-                        titleStyle: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.white),
+                        titleStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                         textColor: AppColors.white,
-                        padding:
-                            EdgeInsets.only(left: 8.w, right: 8.w, bottom: 3.h),
+                        padding: EdgeInsets.only(left: 8.w, right: 8.w, bottom: 3.h),
                       ),
                     ),
                   ),
@@ -116,20 +115,8 @@ class HomeBallotResult extends StatelessWidget {
         //     : const SizedBox(),
         body: const Column(
           children: [
-            // Container(
-            //   c
-            // )
-
-            // commonTabBar(compareTAbs, isScrollable: true, showShadow: false),
-
             Expanded(
-              child:
-                  // TabBarView(children: [
-                  CompareData(),
-              // const CompareData(),
-              // Container(),
-              // ]
-              // ),
+              child: CompareData(),
             )
           ],
         ),
@@ -143,14 +130,13 @@ class HomeBallotResult extends StatelessWidget {
                 child: Column(
                   children: [
                     Padding(
-                      padding:
-                          EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
+                      padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Text(
-                            homeController.compareList.first.politicianDetail
-                                    ?.page?.displayName ??
+                            homeController.compareList.first.politicianDetail?.page
+                                    ?.displayName ??
                                 "",
                             style: AppTextStyle.bodySmallRegular,
                           ),
@@ -164,8 +150,8 @@ class HomeBallotResult extends StatelessWidget {
                           Text(
                             homeController.compareList.length < 2
                                 ? "@second candidate"
-                                : (homeController.compareList.last
-                                        .politicianDetail?.page?.displayName ??
+                                : (homeController.compareList.last.politicianDetail?.page
+                                        ?.displayName ??
                                     ""),
                             style: AppTextStyle.bodySmallRegular,
                           )
@@ -180,16 +166,12 @@ class HomeBallotResult extends StatelessWidget {
                             : homeController.compareList.length == 2
                                 ? AppTexts.compare
                                 : "",
-                        isActive: homeController.compareList.length == 2
-                            ? true
-                            : false,
+                        isActive: homeController.compareList.length == 2 ? true : false,
                         onTap: () {
                           if (homeController.compareList.length == 2) {
                             homeController.compareTwoCandidates([
-                              homeController
-                                  .compareList.first.politicianDetail!.id!,
-                              homeController
-                                  .compareList.last.politicianDetail!.id!
+                              homeController.compareList.first.politicianDetail!.id!,
+                              homeController.compareList.last.politicianDetail!.id!
                             ]);
                           }
                         },

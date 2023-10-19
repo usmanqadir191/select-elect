@@ -32,8 +32,7 @@ class IntroduceAPoliticianGuidelines extends StatelessWidget {
             children: [
               Text(
                 AppTexts.introducePolitician,
-                style: AppTextStyle.headingsH5
-                    .copyWith(fontSize: 24.sp, height: 1.6),
+                style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
               ),
               WidgetSpacer(
                 height: 8.h,
@@ -41,122 +40,112 @@ class IntroduceAPoliticianGuidelines extends StatelessWidget {
               Text(
                 AppTexts.politicianIntroduceGuidelines,
                 style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 16.sp,
-                    color: AppColors.generalSecondary,
-                    height: 1.5),
+                    fontSize: 16.sp, color: AppColors.generalSecondary, height: 1.5),
               ),
               WidgetSpacer(
                 height: 12.h,
               ),
               if (Get.find<UserController>().userModel.value.dob == null)
-                Column(
+                Padding(
+                  padding: EdgeInsets.only(top: 8.h, bottom: 8.h),
+                  child: Row(
+                    children: [
+                      CommonCheckboxButton(
+                        onTap: () {
+                          politicianController.localPoliticianModel.value.is18YearsOld =
+                              !politicianController
+                                  .localPoliticianModel.value.is18YearsOld!;
+                          politicianController.update();
+                        },
+                        svg: AppAssets.check,
+                        showBorder:
+                            politicianController.localPoliticianModel.value.is18YearsOld!
+                                ? false
+                                : true,
+                        fillColor:
+                            politicianController.localPoliticianModel.value.is18YearsOld!
+                                ? AppColors.primary
+                                : AppColors.background,
+                        boxShape: BoxShape.circle,
+                        splashRadius: 20,
+                        height: 24.h,
+                        width: 24.w,
+                      ),
+                      WidgetSpacer(
+                        width: 8.w,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          politicianController.localPoliticianModel.value.is18YearsOld =
+                              !politicianController
+                                  .localPoliticianModel.value.is18YearsOld!;
+                          politicianController.update();
+                        },
+                        child: Text(
+                          AppTexts.iAm18Years,
+                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              Padding(
+                padding: EdgeInsets.only(top: 8.h, bottom: 8.h),
+                child: Row(
                   children: [
-                    Row(
-                      children: [
-                        CommonCheckboxButton(
-                          onTap: () {
-                            politicianController
-                                    .localPoliticianModel.value.is18YearsOld =
-                                !politicianController
-                                    .localPoliticianModel.value.is18YearsOld!;
-                            politicianController.update();
-                          },
-                          svg: AppAssets.check,
-                          showBorder: politicianController
-                                  .localPoliticianModel.value.is18YearsOld!
-                              ? false
-                              : true,
-                          fillColor: politicianController
-                                  .localPoliticianModel.value.is18YearsOld!
-                              ? AppColors.primary
-                              : AppColors.background,
-                          boxShape: BoxShape.circle,
-                          splashRadius: 20,
-                          height: 24.h,
-                          width: 24.w,
-                        ),
-                        WidgetSpacer(
-                          width: 8.w,
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            politicianController
-                                    .localPoliticianModel.value.is18YearsOld =
-                                !politicianController
-                                    .localPoliticianModel.value.is18YearsOld!;
-                            politicianController.update();
-                          },
-                          child: Text(
-                            AppTexts.iAm18Years,
-                            style: AppTextStyle.bodyNormalRegular
-                                .copyWith(fontSize: 16),
-                          ),
-                        ),
-                      ],
+                    CommonCheckboxButton(
+                      onTap: () {
+                        politicianController
+                                .localPoliticianModel.value.isAmericanCitizen =
+                            !politicianController
+                                .localPoliticianModel.value.isAmericanCitizen!;
+                        politicianController.update();
+                      },
+                      svg: AppAssets.check,
+                      showBorder: politicianController
+                              .localPoliticianModel.value.isAmericanCitizen!
+                          ? false
+                          : true,
+                      fillColor: politicianController
+                              .localPoliticianModel.value.isAmericanCitizen!
+                          ? AppColors.primary
+                          : AppColors.background,
+                      boxShape: BoxShape.circle,
+                      splashRadius: 20,
+                      height: 24.h,
+                      width: 24.w,
                     ),
                     WidgetSpacer(
-                      height: 16.h,
+                      width: 8.w,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        politicianController
+                                .localPoliticianModel.value.isAmericanCitizen =
+                            !politicianController
+                                .localPoliticianModel.value.isAmericanCitizen!;
+                        politicianController.update();
+                      },
+                      child: Text(
+                        AppTexts.usaCitizen,
+                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                      ),
                     ),
                   ],
                 ),
-              Row(
-                children: [
-                  CommonCheckboxButton(
-                    onTap: () {
-                      politicianController
-                              .localPoliticianModel.value.isAmericanCitizen =
-                          !politicianController
-                              .localPoliticianModel.value.isAmericanCitizen!;
-                      politicianController.update();
-                    },
-                    svg: AppAssets.check,
-                    showBorder: politicianController
-                            .localPoliticianModel.value.isAmericanCitizen!
-                        ? false
-                        : true,
-                    fillColor: politicianController
-                            .localPoliticianModel.value.isAmericanCitizen!
-                        ? AppColors.primary
-                        : AppColors.background,
-                    boxShape: BoxShape.circle,
-                    splashRadius: 20,
-                    height: 24.h,
-                    width: 24.w,
-                  ),
-                  WidgetSpacer(
-                    width: 8.w,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      politicianController
-                              .localPoliticianModel.value.isAmericanCitizen =
-                          !politicianController
-                              .localPoliticianModel.value.isAmericanCitizen!;
-                      politicianController.update();
-                    },
-                    child: Text(
-                      AppTexts.usaCitizen,
-                      style:
-                          AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
-                    ),
-                  ),
-                ],
               ),
               WidgetSpacer(
-                height: 24.h,
+                height: 20.h,
               ),
               SizedBox(
                 width: double.infinity,
                 child: MainButton(
                   onTap: () {
-                    if (politicianController
-                            .localPoliticianModel.value.is18YearsOld! ||
-                        (Get.find<UserController>().userModel.value.dob !=
-                            null)) {
+                    if (politicianController.localPoliticianModel.value.is18YearsOld! ||
+                        (Get.find<UserController>().userModel.value.dob != null)) {
                       if (politicianController
                           .localPoliticianModel.value.isAmericanCitizen!) {
-                        Get.find<AppConfigController>()
-                            .getCandidacyRelatedData();
+                        Get.find<AppConfigController>().getCandidacyRelatedData();
                         Get.find<AppConfigController>().clearPositionsData();
                         Get.toNamed(routeAddPolitician);
                       } else {

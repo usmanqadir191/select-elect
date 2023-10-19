@@ -58,8 +58,9 @@ class AddPartyDetailScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.partyName,
                     isRequired: true,
-                    initialText: partyController
-                        .localAddParty.value.partyDetails.partyName,
+                    hintText: "Liberty Vanguard Party",
+                    initialText:
+                        partyController.localAddParty.value.partyDetails.partyName,
                     inputType: TextInputType.name,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -82,13 +83,12 @@ class AddPartyDetailScreen extends StatelessWidget {
                 ///party level dropdown
                 CommonDropdownFormField(
                   label: AppTexts.partyLevel,
-                  value: partyController
-                      .localAddParty.value.partyDetails.partyLevel,
+                  value: partyController.localAddParty.value.partyDetails.partyLevel,
                   isRequired: true,
                   hintText: Text(
                     AppTexts.partyLevel,
-                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: Get.find<AppConfigController>()
                       .levels
@@ -123,13 +123,13 @@ class AddPartyDetailScreen extends StatelessWidget {
                 ///party affiliation dropdown
                 CommonDropdownFormField(
                     label: AppTexts.addPartyAffiliation,
-                    value: partyController
-                        .localAddParty.value.partyDetails.partyAffiliation,
+                    value:
+                        partyController.localAddParty.value.partyDetails.partyAffiliation,
                     isRequired: false,
                     hintText: Text(
                       AppTexts.partyAffiliation,
-                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: Get.find<AppConfigController>()
                         .partyAffiliations
@@ -158,13 +158,12 @@ class AddPartyDetailScreen extends StatelessWidget {
                 ),
                 CommonDropdownFormField(
                   label: AppTexts.ideology,
-                  value:
-                      partyController.localAddParty.value.partyDetails.ideology,
+                  value: partyController.localAddParty.value.partyDetails.ideology,
                   isRequired: true,
                   hintText: Text(
                     AppTexts.ideology,
-                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: Get.find<AppConfigController>()
                       .organizationIdeology
@@ -203,13 +202,12 @@ class AddPartyDetailScreen extends StatelessWidget {
                   isRequired: true,
                   hintText: Text(
                     AppTexts.stateName,
-                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: Get.find<AppConfigController>()
                       .states
-                      .map((GlobalStateModel item) =>
-                          DropdownMenuItem<GlobalStateModel>(
+                      .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
                             value: item,
                             child: Text(
                               item.state!,
@@ -240,27 +238,26 @@ class AddPartyDetailScreen extends StatelessWidget {
 
                 ///county name dropdown
                 CommonDropdownFormField(
-                  value:
-                      partyController.localAddParty.value.partyDetails.county,
+                  value: partyController.localAddParty.value.partyDetails.county,
                   label: AppTexts.countyName,
                   isRequired: true,
                   hintText: Text(
                     AppTexts.countyName,
-                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
-                  items: (partyController.localAddParty.value.partyDetails.state
-                              ?.stateCounties ??
+                  items: (partyController
+                              .localAddParty.value.partyDetails.state?.stateCounties ??
                           [])
-                      .map((GlobalCountyModel item) =>
-                          DropdownMenuItem<GlobalCountyModel>(
-                            value: item,
-                            child: Text(
-                              item.countyName ?? "",
-                              style: AppTextStyle.bodyNormalRegular,
-                              // overflow: TextOverflow.ellipsis,
-                            ),
-                          ))
+                      .map(
+                          (GlobalCountyModel item) => DropdownMenuItem<GlobalCountyModel>(
+                                value: item,
+                                child: Text(
+                                  item.countyName ?? "",
+                                  style: AppTextStyle.bodyNormalRegular,
+                                  // overflow: TextOverflow.ellipsis,
+                                ),
+                              ))
                       .toList(),
                   validator: (value) {
                     return simpleValidator(value?.countyName, null);
@@ -284,12 +281,12 @@ class AddPartyDetailScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.about,
                     isRequired: false,
+                    hintText: AppTexts.writeHere,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     minLines: 5,
                     maxLines: 5,
-                    initialText:
-                        partyController.localAddParty.value.partyDetails.about,
+                    initialText: partyController.localAddParty.value.partyDetails.about,
                     onSaved: (value) {
                       partyController.addUpPartyDetailsToLocal(
                           value, PartyDetailEnums.about);
@@ -309,10 +306,11 @@ class AddPartyDetailScreen extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.missionStatement,
                     isRequired: false,
+                    hintText: AppTexts.writeHere,
                     minLines: 5,
                     maxLines: 5,
-                    initialText: partyController
-                        .localAddParty.value.partyDetails.missionStatement,
+                    initialText:
+                        partyController.localAddParty.value.partyDetails.missionStatement,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
