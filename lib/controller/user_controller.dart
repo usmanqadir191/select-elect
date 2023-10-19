@@ -6,6 +6,8 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:image_picker/image_picker.dart';
@@ -40,6 +42,8 @@ class UserController extends GetxController
   GlobalKey<FormState> userDetailsKey = GlobalKey();
   Rx<UserGlobal> userModel = UserGlobal().obs;
   TextEditingController dobController = TextEditingController();
+  RxString currentAddress = "".obs;
+  Position? currentPosition;
 
   ///local user model
   ///
@@ -48,6 +52,7 @@ class UserController extends GetxController
   @override
   Future<void> onInit() async {
     timelineInfoTabController = TabController(length: 4, vsync: this);
+    await getCurrentPosition();
     super.onInit();
     listenToUserProfileScrollingState();
   }
@@ -68,13 +73,11 @@ class UserController extends GetxController
   listenToUserProfileScrollingState() {
     scrollController = ScrollController();
     scrollController!.addListener(() {
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.forward) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
         isProfileScroll.value = false;
         update();
       }
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.reverse) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
         isProfileScroll.value = true;
         update();
       }
@@ -128,8 +131,7 @@ class UserController extends GetxController
     await tokenBox.put(AppTexts.hiveToken, tempToken);
   }
 
-  Future<void> saveInfoInHive(UserGlobal userModel,
-      {bool? isUpdate = false}) async {
+  Future<void> saveInfoInHive(UserGlobal userModel, {bool? isUpdate = false}) async {
     final userModelBox = Boxes.getUserModel();
     final isLoginBox = Boxes.getIsLogin();
     final isGuestBox = Boxes.getIsGuest();
@@ -344,8 +346,7 @@ class UserController extends GetxController
           .uploadProfileOrBannerImagesRepo(profileImage, bannerImage);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        addUpImagesToUserProfile(
-            generalResponseModel.data['profile_image_full_url'],
+        addUpImagesToUserProfile(generalResponseModel.data['profile_image_full_url'],
             generalResponseModel.data['banner_image_full_url']);
         Util.dismiss();
         update();
@@ -392,8 +393,7 @@ class UserController extends GetxController
     if (profile == 1) {
       userModel.value.profileImage = null;
       if (Get.isRegistered<ProfileViewController>()) {
-        ProfileViewController profileViewController =
-            Get.find<ProfileViewController>();
+        ProfileViewController profileViewController = Get.find<ProfileViewController>();
         if (profileViewController.isPublicView.value == false) {
           profileViewController.userGlobal.value.profileImage = null;
           profileViewController.update();
@@ -404,8 +404,7 @@ class UserController extends GetxController
     if (cover == 1) {
       userModel.value.coverImage = null;
       if (Get.isRegistered<ProfileViewController>()) {
-        ProfileViewController profileViewController =
-            Get.find<ProfileViewController>();
+        ProfileViewController profileViewController = Get.find<ProfileViewController>();
         if (profileViewController.isPublicView.value == false) {
           profileViewController.userGlobal.value.coverImage = null;
           profileViewController.update();
@@ -423,8 +422,8 @@ class UserController extends GetxController
       int profile, int banner) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      GeneralResponseModel? generalResponseModel = await UserRepository()
-          .removeProfileOrBannerImagesRepo(profile, banner);
+      GeneralResponseModel? generalResponseModel =
+          await UserRepository().removeProfileOrBannerImagesRepo(profile, banner);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         removeUserImagesFromUserObjects(profile, banner);
@@ -448,16 +447,14 @@ class UserController extends GetxController
 
   ///API function to update user/voter profile
   ///
-  Future<GeneralResponseModel?> updateUserVoterProfile(
-      UserLocalModel localModel) async {
+  Future<GeneralResponseModel?> updateUserVoterProfile(UserLocalModel localModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
           await UserRepository().updateUserProfileRepo(localModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),
-            isUpdate: true);
+        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data), isUpdate: true);
         userModel.value = UserGlobal.fromJson(generalResponseModel.data);
         Util.dismiss();
         update();
@@ -494,15 +491,12 @@ class UserController extends GetxController
     try {
       GeneralResponseModel? generalResponseModel = await UserRepository()
           .addDeviceToUserList(
-              androidDeviceInfo != null
-                  ? androidDeviceInfo.id
-                  : iosDeviceInfo!.name,
+              androidDeviceInfo != null ? androidDeviceInfo.id : iosDeviceInfo!.name,
               fcmToken!,
               Platform.isAndroid ? "Android" : "IOS");
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),
-            isUpdate: true);
+        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data), isUpdate: true);
         userModel.value = UserGlobal.fromJson(generalResponseModel.data);
         Util.dismiss();
         update();
@@ -543,8 +537,7 @@ class UserController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         if (isPrivate!) {
-          saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),
-              isUpdate: true);
+          saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data), isUpdate: true);
         }
         Get.find<ProfileViewController>().userGlobal.value =
             UserGlobal.fromJson(generalResponseModel.data);
@@ -569,5 +562,59 @@ class UserController extends GetxController
       Util.dismiss();
       return null;
     }
+  }
+
+  Future<bool> _handleLocationPermission() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      Util.showErrorSnackBar(
+          "Location services are disabled. Please enable the services");
+      return false;
+    }
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        Util.showErrorSnackBar("Location permissions are denied");
+        return false;
+      }
+    }
+    if (permission == LocationPermission.deniedForever) {
+      Util.showErrorSnackBar(
+          "Location permissions are permanently denied, we cannot request permissions.");
+      return false;
+    }
+    return true;
+  }
+
+  Future<void> getCurrentPosition() async {
+    final hasPermission = await _handleLocationPermission();
+
+    if (!hasPermission) return;
+    await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high)
+        .then((Position position) {
+      currentPosition = position;
+      update();
+      _getAddressFromLatLng(position);
+    }).catchError((e) {
+      debugPrint(e);
+    });
+  }
+
+  Future<void> _getAddressFromLatLng(Position position) async {
+    await placemarkFromCoordinates(currentPosition!.latitude, currentPosition!.longitude)
+        .then((List<Placemark> placemarks) {
+      Placemark place = placemarks[0];
+
+      currentAddress.value =
+          '${place.street}, ${place.subLocality}, ${place.subAdministrativeArea}, ${place.postalCode}';
+      log("address==>> ${currentAddress.value}");
+      update();
+    }).catchError((e) {
+      debugPrint(e);
+    });
   }
 }

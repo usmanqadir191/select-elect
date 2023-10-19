@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -261,7 +262,8 @@ class OrganizationDetailPage extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonTextFieldNewWithLabel(
-                  initialText: partyController.localAddParty.value.partyDetails.address,
+                  initialText: partyController.localAddParty.value.partyDetails.address ??
+                      Get.find<UserController>().currentAddress.value,
                   isRequired: true,
                   hintText: "Arizona,USA",
                   outerLabelText: AppTexts.address,
@@ -275,6 +277,9 @@ class OrganizationDetailPage extends StatelessWidget {
                   onChanged: (value) {
                     partyController.addUpPartyDetailsToLocal(
                         value, PartyDetailEnums.address);
+                  },
+                  suffixOnTap: () {
+                    Get.find<UserController>().getCurrentPosition();
                   },
                   suffixSvg: AppAssets.marker,
                 ),

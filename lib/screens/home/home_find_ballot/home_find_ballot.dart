@@ -8,7 +8,9 @@ import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -76,7 +78,7 @@ class HomeFindBallot extends StatelessWidget {
                             errorBorder: InputBorder.none,
                             suffixIcon: GestureDetector(
                               onTap: () {
-                                Get.toNamed(routeGoogleMap);
+                                Get.find<UserController>().getCurrentPosition();
                               },
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.end,

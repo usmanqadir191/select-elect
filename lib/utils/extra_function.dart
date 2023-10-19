@@ -616,6 +616,27 @@ const List<Tab> searchTabs = [
   )
 ];
 
+const List<Tab> discoverTabs = [
+  Tab(
+    child: Text(AppTexts.politicians),
+  ),
+  Tab(
+    child: Text(AppTexts.people),
+  ),
+  Tab(
+    child: Text(AppTexts.parties),
+  ),
+  Tab(
+    child: Text(AppTexts.organizations),
+  ),
+  Tab(
+    child: Text(AppTexts.vendors),
+  ),
+  Tab(
+    child: Text(AppTexts.issues),
+  )
+];
+
 const List<Tab> compareTAbs = [
   Tab(
     child: Text(AppTexts.generalElection),

@@ -2,19 +2,21 @@ import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/auth_repository.dart';
-
+import 'package:geolocator/geolocator.dart';
+import 'package:select_elect/utils/util.dart';
 import '../helpers/enums.dart';
 
 class AuthenticationController extends GetxController implements GetxService {
   Rx<UserLocalModel> userLocaleModel = UserLocalModel().obs;
 
-  AuthenticationRepository authenticationRepository =
-      AuthenticationRepository();
+  AuthenticationRepository authenticationRepository = AuthenticationRepository();
   RxBool isEmailSelected = true.obs;
   RxBool isSocialSignup = false.obs;
   RxBool showPassword = false.obs;
@@ -26,6 +28,7 @@ class AuthenticationController extends GetxController implements GetxService {
 
   @override
   Future<void> onInit() async {
+    //  await getCurrentPosition();
     super.onInit();
   }
 
@@ -121,15 +124,13 @@ class AuthenticationController extends GetxController implements GetxService {
 
   ///toggle age factor button state
   toggleAgeFactorCheck() {
-    userLocaleModel.value.isAgeFactorChecked =
-        !userLocaleModel.value.isAgeFactorChecked!;
+    userLocaleModel.value.isAgeFactorChecked = !userLocaleModel.value.isAgeFactorChecked!;
     update();
   }
 
   ///toggle terms and conditions button state
   toggleTermsChecked() {
-    userLocaleModel.value.isTermsChecked =
-        !userLocaleModel.value.isTermsChecked!;
+    userLocaleModel.value.isTermsChecked = !userLocaleModel.value.isTermsChecked!;
     update();
   }
 
@@ -191,8 +192,7 @@ class AuthenticationController extends GetxController implements GetxService {
   ///googleAuthSignIn
   ///
   Future<UserLocalModel?> googleAuthSignIn() async {
-    UserLocalModel? userModel =
-        await AuthenticationRepository.googleAuthenticator();
+    UserLocalModel? userModel = await AuthenticationRepository.googleAuthenticator();
     if (userModel != null) {
       connectedWith.value = AppTexts.connectedWithGoogle;
       isSocialSignup.value = true;
@@ -205,8 +205,7 @@ class AuthenticationController extends GetxController implements GetxService {
   ///googleAuthSignIn
   ///
   Future<UserLocalModel?> appleSignIn() async {
-    UserLocalModel? userModel =
-        await AuthenticationRepository().appleAuthenticator();
+    UserLocalModel? userModel = await AuthenticationRepository().appleAuthenticator();
     if (userModel != null) {
       connectedWith.value = AppTexts.connectedWithApple;
       isSocialSignup.value = true;
@@ -228,8 +227,7 @@ class AuthenticationController extends GetxController implements GetxService {
   ///
   verifyPhoneNumber(String otp, {bool? isLogin = false}) async {
     isVerified.value =
-        await authenticationRepository.verifyPhoneOTP(phoneReceivedId!, otp) ??
-            false;
+        await authenticationRepository.verifyPhoneOTP(phoneReceivedId!, otp) ?? false;
     if (isVerified.isTrue) {
       if (isLogin!) {
         Get.find<AuthApiController>().loginWithPhone(userLocaleModel.value);

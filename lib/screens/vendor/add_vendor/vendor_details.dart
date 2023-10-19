@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -118,11 +119,15 @@ class VendorDetails extends StatelessWidget {
                     outerLabelText: AppTexts.address,
                     hintText: "Arizona, USA",
                     isRequired: true,
-                    initialText:
-                        vendorController.localAddVendor.value.vendorDetailModel?.address,
+                    initialText: vendorController
+                            .localAddVendor.value.vendorDetailModel?.address ??
+                        Get.find<UserController>().currentAddress.value,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     suffixSvg: AppAssets.marker,
+                    suffixOnTap: () {
+                      Get.find<UserController>().getCurrentPosition();
+                    },
                     onSaved: (value) {
                       vendorController.addUpVendorDetailToLocal(
                           value, VendorDetailEnums.address);
