@@ -148,6 +148,14 @@ class ApiHelper {
   String postListing = 'posts';
   String updatePost = 'posts/';
   String deletePost = 'posts/';
+  String userMedia = 'posts-media/';
+
+  ///comments end points
+  ///
+  String addComment = "comments";
+  String updateComment = "comments/";
+  String deleteComment = "comments/";
+  String getComments = "get-post-comments";
 
   ///function to change update the base url
   ///
@@ -277,6 +285,11 @@ class ApiHelper {
       updatePost: Uri.parse("$baseURL/$updatePost"),
       deletePost: Uri.parse("$baseURL/$deletePost"),
       postListing: Uri.parse("$baseURL/$postListing"),
+      userMedia: Uri.parse("$baseURL/$userMedia"),
+      addComment: Uri.parse("$baseURL/$addComment"),
+      updateComment: Uri.parse("$baseURL/$updateComment"),
+      getComments: Uri.parse("$baseURL/$getComments"),
+      deleteComment: Uri.parse("$baseURL/$deleteComment")
     };
   }
 
@@ -491,6 +504,16 @@ class ApiHelper {
     defaultQueryParams.addAll(customQueryParams ?? {});
   }
 
+  ///
+  getCommentsQueryParams(int? page) {
+    Map<String, String> params = {};
+    params.addAll(defaultQueryParams);
+    if (page != null) {
+      params.update("page", (value) => page.toString());
+    }
+    return params;
+  }
+
   ///get type request
   ///
   Future<dynamic> get(
@@ -541,6 +564,44 @@ class ApiHelper {
       try {
         log("body data => ${body.toString()}");
         http.Response response = await http.put(uri,
+            headers: header ?? defaultHeader, body: jsonEncode(body));
+        log("API => Put => Link => ${uri.toString()}");
+        log("API => Put => data => ${response.body}");
+        bool responseGood = await responseIsGoodCheck(apiName, response);
+        if (responseGood) {
+          return jsonDecode(response.body);
+        } else if (jsonDecode(response.body)['message'] != null) {
+          return {
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
+          };
+        } else {
+          return null;
+        }
+      } catch (e) {
+        log("exception in putt => ${e.toString()}");
+        if (e.toString().contains("Failed host lookup")) {
+          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          return null;
+        }
+      }
+    } else {
+      return null;
+    }
+  }
+
+  ///path type request
+  ///
+  Future<dynamic> patch(String apiName, Uri uri, Map<String, String>? header,
+      Map<String, dynamic>? body) async {
+    bool internetAvailable = await internetAvailabilityCheck(false);
+
+    if (internetAvailable) {
+      try {
+        log("body data => ${body.toString()}");
+        http.Response response = await http.patch(uri,
             headers: header ?? defaultHeader, body: jsonEncode(body));
         log("API => Put => Link => ${uri.toString()}");
         log("API => Put => data => ${response.body}");

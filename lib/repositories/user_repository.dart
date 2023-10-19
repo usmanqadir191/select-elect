@@ -125,4 +125,41 @@ class UserRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///
+  ///API function to get my timeline listing
+  ///
+  Future<GeneralResponseModel?> getUserMediaRepo(int id,
+      {int? page = 1, int? perPage = 15}) async {
+    try {
+      dynamic resultData = await super.get(
+          "postsListing",
+          super
+              .getApiUrls()[userMedia]!
+              .replace(queryParameters: {"userable_id": id.toString()}),
+          super.getAuthHeader());
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in get timeline repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///logout user from server
+  ///
+  ///function to remove profile, banner image or both
+  Future<GeneralResponseModel?>? logoutFromServerRepo(String deviceId) async {
+    try {
+      dynamic resultData = await super.post("logout",
+          super.getApiUrls()[logout]!, super.getAuthHeader(), <String, String>{
+        "udid": deviceId.toString(),
+      });
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in logout repo => ${e.toString()}");
+      return null;
+    }
+  }
 }

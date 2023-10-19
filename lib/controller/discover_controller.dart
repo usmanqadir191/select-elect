@@ -202,8 +202,10 @@ class DiscoverSearchController extends GetxController implements GetxService {
         Get.find<ProfileViewController>().isPublicView.value = false;
         Get.find<ProfileViewController>().timelineListing =
             Get.find<ProfileViewController>().myTimelineListing;
-        Get.find<ProfileViewController>().timelinePagination =
-            Get.find<ProfileViewController>().myTimelinePagination;
+        Get.find<ProfileViewController>().mediaListing =
+            Get.find<ProfileViewController>().myMediaListing;
+        Get.find<ProfileViewController>().mediaPagination =
+            Get.find<ProfileViewController>().myMediaPagination;
         Get.find<UserController>().getUserDetailsRequest(
             Get.find<UserController>().userModel.value.id!,
             isPrivate: true,

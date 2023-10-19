@@ -48,6 +48,7 @@ class UserTimeLine extends StatelessWidget {
             else
               Expanded(
                 child: ListView.builder(
+                    controller: profileViewController.timelineScrollController,
                     itemCount:
                         profileViewController.timelineListing?.length ?? 0,
                     physics: const BouncingScrollPhysics(),

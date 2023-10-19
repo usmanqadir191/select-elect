@@ -106,7 +106,7 @@ class Page {
       }
     }
     isEndorsed = json['is_endorsed'] ?? false;
-    isVolunteered = json['is_volunteered'] ?? false;
+    isVolunteered = json['is_voluntered'] ?? false;
     isUnderReview = json['is_official'] == 1 ? false : true;
     if (json['position_issues'] != null &&
         (json['position_issues'].isNotEmpty ?? false)) {

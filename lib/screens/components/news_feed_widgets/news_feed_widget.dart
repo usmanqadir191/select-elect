@@ -21,9 +21,10 @@ import 'package:select_elect/utils/util.dart';
 class NewsFeedWidget extends StatelessWidget {
   final bool? fromProfile;
   final String? title, issueTxt;
-  final bool? isLocked, isIssue;
+  final bool? isLocked, isIssue, isLiked;
   final Function()? captionReadLessOnTap;
   final Function()? captionReadMoreOnTap;
+  final Function()? likeOnTap, commentOnTap;
   final GlobalTimelineModel? globalTimelineModel;
   final PageTypeEnums? pageTypeEnums;
 
@@ -37,7 +38,10 @@ class NewsFeedWidget extends StatelessWidget {
       this.globalTimelineModel,
       this.captionReadLessOnTap,
       this.captionReadMoreOnTap,
-      this.pageTypeEnums})
+      this.pageTypeEnums,
+      this.likeOnTap,
+      this.isLiked = false,
+      this.commentOnTap})
       : super(key: key);
 
   @override
@@ -137,8 +141,8 @@ class NewsFeedWidget extends StatelessWidget {
                               width: 4.w,
                             ),
                             SvgDisplayComponent(
-                              iconPath: globalTimelineModel?.status !=
-                                      PostPrivacyEnum.public.name
+                              iconPath: globalTimelineModel?.status ==
+                                      PostPrivacyEnum.private.name
                                   ? AppAssets.lock
                                   : AppAssets.global,
                               height: 12.h,
@@ -191,27 +195,28 @@ class NewsFeedWidget extends StatelessWidget {
                 IconButtonWithCount(
                   iconWidth: 22.w,
                   iconHeight: 19.04.h,
-                  iconPath: AppAssets.like,
+                  iconPath: isLiked! ? AppAssets.likedSvg : AppAssets.like,
                   countWithUnit:
                       globalTimelineModel?.likesCount?.toString() ?? "0",
                   color: AppColors.generalSecondary,
                   textOnTap: () {
                     Get.toNamed(routePostInfo);
                   },
+                  iconOnTap: likeOnTap,
                 ),
                 WidgetSpacer(
                   width: 30.w,
                 ),
-                IconButtonWithCount(
-                  textOnTap: () {
-                    Get.toNamed(routeCommentsScreen);
-                  },
-                  iconWidth: 20.w,
-                  iconHeight: 17.04.h,
-                  iconPath: AppAssets.comment,
-                  countWithUnit:
-                      globalTimelineModel?.commentsCount?.toString() ?? "0",
-                  color: AppColors.generalSecondary,
+                GestureDetector(
+                  onTap: commentOnTap,
+                  child: IconButtonWithCount(
+                    iconWidth: 20.w,
+                    iconHeight: 17.04.h,
+                    iconPath: AppAssets.comment,
+                    countWithUnit:
+                        globalTimelineModel?.commentsCount?.toString() ?? "0",
+                    color: AppColors.generalSecondary,
+                  ),
                 ),
                 WidgetSpacer(
                   width: 30.w,

@@ -1,10 +1,24 @@
+import 'dart:io';
+
 class CommentModel {
   String? id;
+  int? postId;
+  int? parentId;
+  File? commentImage;
   bool? isReply;
   bool? isLongPress;
   String? replyingTo;
   String? text;
+  String? previousRoute;
 
   CommentModel(
-      {this.id, this.isReply, this.isLongPress, this.replyingTo, this.text});
+      {this.id,
+      this.postId,
+      this.parentId,
+      this.commentImage,
+      this.isReply,
+      this.isLongPress,
+      this.replyingTo,
+      this.text,
+      this.previousRoute});
 }

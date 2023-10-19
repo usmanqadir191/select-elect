@@ -551,6 +551,8 @@ class UserController extends GetxController
         if (getUserTimeline!) {
           Get.find<ProfileViewController>()
               .getTimelineListingRequest(id, isPrivate: isPrivate);
+          Get.find<ProfileViewController>()
+              .getUserMediaRequest(id, isPrivate: isPrivate);
         }
         Util.dismiss();
         Get.find<ProfileViewController>().update();
@@ -566,6 +568,44 @@ class UserController extends GetxController
       return null;
     } catch (e) {
       log("Exception in get user profile details $e");
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///API function to logout the user
+  ///
+  Future<GeneralResponseModel?> logoutFromServerRequest() async {
+    AndroidDeviceInfo? androidDeviceInfo;
+    IosDeviceInfo? iosDeviceInfo;
+    if (Platform.isAndroid) {
+      androidDeviceInfo = await getAndroidDeviceInfo();
+    } else if (Platform.isIOS) {
+      iosDeviceInfo = await getIOSDeviceInfo();
+    }
+    try {
+      GeneralResponseModel? generalResponseModel = await UserRepository()
+          .logoutFromServerRepo(androidDeviceInfo != null
+              ? androidDeviceInfo.id
+              : iosDeviceInfo!.name);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        update();
+        await Get.find<UserController>().updateIsGuest(false);
+        await Get.find<UserController>().logoutLocally();
+        Get.offAllNamed(routeSplash);
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log("Exception in logout request $e");
       Util.dismiss();
       return null;
     }

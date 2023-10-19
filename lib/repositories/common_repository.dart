@@ -1,12 +1,18 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
+import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/model/local/volunteer_model.dart';
+
+import '../utils/util.dart';
 
 class CommonRepository extends ApiHelper {
   ///Documents common api functions
@@ -308,7 +314,7 @@ class CommonRepository extends ApiHelper {
     }
   }
 
-  ///reorder position on issue
+  ///become a volunteer repo
   ///
   becomeVolunteerRepo(LocalVolunteerModel volunteerLocal) async {
     LocalVolunteerModel localVolunteer = volunteerLocal;
@@ -332,6 +338,89 @@ class CommonRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("become volunteer repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///add comment multi part request
+  Future<dynamic> multiPartRequestRepoFunction(
+      http.MultipartRequest multiPartRequest) async {
+    bool internetAvailable = await internetAvailabilityCheck(false);
+    if (internetAvailable) {
+      try {
+        log("fields:${multiPartRequest.fields}");
+        log("files:${multiPartRequest.files}");
+        http.StreamedResponse streamedResponse = await multiPartRequest.send();
+        var response = await http.Response.fromStream(streamedResponse);
+        return jsonDecode(response.body);
+      } catch (e) {
+        Util.dismiss();
+        log("Exception in multipart request repo${e.toString()}");
+        if (e.toString().contains("Failed host lookup")) {
+          Util.showErrorSnackBar("internet_not_available".tr);
+          return null;
+        }
+      }
+    } else {
+      return null;
+    }
+  }
+
+  ///delete comment request
+  ///
+
+  deleteCommentRepoRequest(int id) async {
+    try {
+      dynamic resultData = await super.delete(
+        "delete comment",
+        Uri.parse("${super.getApiUrls()[deleteComment]!}$id"),
+        super.getAuthHeader(),
+      );
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in delete a comment repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///Repo function to update the comment
+  ///
+
+  updateCommentRepoFunction(CommentModel commentModel) async {
+    try {
+      Map<String, dynamic> body = {
+        "post_id": commentModel.postId,
+        "comment_text": commentModel.text,
+      };
+      if (commentModel.parentId != null) {
+        body.addAll({"parent_id": commentModel.parentId});
+      }
+      dynamic resultData = await super.patch("updateComment",
+          super.getApiUrls()[updateComment]!, super.getAuthHeader(), body);
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("exception in update comment repo=> ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///get Comments listing on a post
+  ///
+
+  Future<GeneralResponseModel?>? getCommentListingRepo(int? page) async {
+    try {
+      dynamic resultData = await super.get(
+        "getComments",
+        super
+            .getApiUrls()[getComments]!
+            .replace(queryParameters: super.getCommentsQueryParams(page)),
+        super.getAuthHeader(),
+      );
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in getting comments listing repo => ${e.toString()}");
       return null;
     }
   }

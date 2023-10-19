@@ -400,7 +400,6 @@ formatTheDateTime(String date) {
 formatTheDateTimeForPostIfDifferenceIsMoreThanTowDays(String date) {
   String formatsDate = "";
   var parse = DateTime.parse(date);
-  log(parse.toString());
   formatsDate = formatDate(parse, [
     MM,
     " ",
@@ -416,11 +415,6 @@ formatTheDateTimeForPostIfDifferenceIsMoreThanTowDays(String date) {
 String postTimeFormat(String date) {
   DateTime dateTime = DateTime.parse(date);
   DateTime currentDate = DateTime.now().toUtc();
-  print("post time : ${dateTime}");
-  print("current date time in utc : ${currentDate}");
-  print(currentDate.difference(dateTime).inDays);
-  print(currentDate.difference(dateTime).inHours);
-  print(currentDate.difference(dateTime).inMinutes);
   if (currentDate.difference(dateTime).inMinutes < 1) {
     return TimeDifferenceEnums.now.name;
   } else if (currentDate.difference(dateTime).inDays < 1) {

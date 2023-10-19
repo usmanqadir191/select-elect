@@ -64,7 +64,9 @@ enum PageTypeEnums {
   Organization,
   Vendor,
   User,
-  Page
+  Page,
+  Post,
+  Comment,
 }
 
 ///verification documents enums

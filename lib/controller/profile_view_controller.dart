@@ -13,6 +13,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/repositories/user_repository.dart';
 import 'package:select_elect/utils/util.dart';
@@ -25,26 +26,33 @@ class ProfileViewController extends GetxController
 
   late TabController timelineInfoTabController;
   ScrollController? scrollController = ScrollController();
+  ScrollController mediaScrollController = ScrollController();
+  ScrollController timelineScrollController = ScrollController();
   RxBool isSeeMoreAbout = false.obs;
   RxBool isProfileScroll = false.obs;
 
   GlobalPaginationModel? timelinePagination = GlobalPaginationModel();
+  GlobalPaginationModel? mediaPagination = GlobalPaginationModel();
   GlobalPaginationModel? myTimelinePagination = GlobalPaginationModel();
+  GlobalPaginationModel? myMediaPagination = GlobalPaginationModel();
   List<GlobalTimelineModel>? myTimelineListing;
+  List<PostMedia>? myMediaListing;
   List<GlobalTimelineModel>? timelineListing;
+  List<PostMedia>? mediaListing;
 
   @override
   Future<void> onInit() async {
     setUserModel();
     timelineInfoTabController = TabController(length: 4, vsync: this);
     listenToUserProfileScrollingState();
+    addListenerToTimelineScrollController();
+    addListenerToMediaScrollController();
     super.onInit();
   }
 
   ///function to add listener to listen the
   ///profile scrolling state
   listenToUserProfileScrollingState() {
-    scrollController = ScrollController();
     scrollController!.addListener(() {
       if (scrollController!.position.userScrollDirection ==
           ScrollDirection.forward) {
@@ -83,6 +91,38 @@ class ProfileViewController extends GetxController
   setUserModel() {
     userGlobal.value = Get.find<UserController>().userModel.value;
     update();
+  }
+
+  ///add listener to user timeline scroll controller
+  ///
+  addListenerToTimelineScrollController() {
+    timelineScrollController.addListener(() {
+      if (timelineScrollController.hasClients) {
+        if (timelineScrollController.position.pixels ==
+            timelineScrollController.position.maxScrollExtent) {
+          if ((timelinePagination?.currentPage ?? 0) <
+              (timelinePagination?.lastPage ?? 0)) {
+            getTimelineListingRequest(userGlobal.value.id!, updatePage: true);
+          }
+        }
+      }
+    });
+  }
+
+  ///add listener to user media scroll controller
+  ///
+  addListenerToMediaScrollController() {
+    mediaScrollController.addListener(() {
+      if (mediaScrollController.hasClients) {
+        if (mediaScrollController.position.pixels ==
+            mediaScrollController.position.maxScrollExtent) {
+          if ((mediaPagination?.currentPage ?? 0) <
+              (mediaPagination?.lastPage ?? 0)) {
+            getUserMediaRequest(userGlobal.value.id!, updatePage: true);
+          }
+        }
+      }
+    });
   }
 
   ///on page view change function
@@ -273,6 +313,7 @@ class ProfileViewController extends GetxController
             myTimelinePagination = generalResponseModel?.globalPaginationModel;
           }
         }
+        timelinePagination = generalResponseModel?.globalPaginationModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);
@@ -286,6 +327,57 @@ class ProfileViewController extends GetxController
     Util.dismiss();
     timelineListing ??= [];
     myTimelineListing ??= [];
+    update();
+  }
+
+  ///get listing of user's uploaded media
+  ///
+  getUserMediaRequest(int id,
+      {bool? updatePage = false, isPrivate = false}) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await UserRepository().getUserMediaRepo(
+        id,
+        page: updatePage! ? (mediaPagination!.currentPage! + 1) : null,
+      );
+      if (generalResponseModel?.status?.success == true) {
+        if (updatePage) {
+          mediaListing ??= [];
+          mediaListing!.addAll(List<PostMedia>.from(
+                  generalResponseModel?.data.map((e) => PostMedia.fromJson(e)))
+              .toList());
+          if (isPrivate!) {
+            myMediaListing ??= [];
+            myMediaListing!.addAll(List<PostMedia>.from(generalResponseModel
+                ?.data
+                .map((e) => PostMedia.fromJson(e))).toList());
+            myMediaPagination = generalResponseModel?.globalPaginationModel;
+          }
+        } else {
+          mediaListing = List<PostMedia>.from(
+                  generalResponseModel?.data.map((e) => PostMedia.fromJson(e)))
+              .toList();
+          if (isPrivate!) {
+            myMediaListing = List<PostMedia>.from(generalResponseModel?.data
+                .map((e) => PostMedia.fromJson(e))).toList();
+            myMediaPagination = generalResponseModel?.globalPaginationModel;
+          }
+        }
+        mediaPagination = generalResponseModel?.globalPaginationModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in getting user media request"
+          " => ${e.toString()}");
+    }
+    Util.dismiss();
+    mediaListing ??= [];
+    myMediaListing ??= [];
     update();
   }
 }

@@ -2,13 +2,18 @@ import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
+import 'package:path/path.dart' as p;
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
+import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/IssueDescription.dart';
+import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/model/local/volunteer_model.dart';
 import 'package:select_elect/repositories/common_repository.dart';
@@ -586,6 +591,125 @@ class CommonApiController extends GetxController implements GetxService {
     }
     Util.dismiss();
     update();
+    return null;
+  }
+
+  ///add comment to a post
+  ///
+  Future<GeneralResponseModel?> addCommentRequest(
+      CommentModel commentModel) async {
+    try {
+      final fields = <String, String>{
+        "post_id": commentModel.postId.toString(),
+        "comment_text": commentModel.text ?? "",
+      };
+      if (commentModel.parentId != null) {
+        fields.addAll({"parent_id": "${commentModel.parentId}"});
+      }
+      http.MultipartRequest request = http.MultipartRequest(
+          "POST", ApiHelper().getApiUrls()[ApiHelper().addComment]!);
+      if (commentModel.commentImage != null) {
+        String temp =
+            p.extension(commentModel.commentImage!.path).replaceAll(".", "");
+        http.MultipartFile multipartFile = await http.MultipartFile.fromPath(
+          'comment_image',
+          commentModel.commentImage!.path,
+          contentType: MediaType(
+            'image',
+            temp,
+          ),
+        );
+        request.files.add(multipartFile);
+      }
+      request.fields.addAll(fields);
+      dynamic response =
+          await CommonRepository().multiPartRequestRepoFunction(request);
+      return GeneralResponseModel.fromJson(response);
+    } catch (e) {
+      log("exception in add comment request => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///function to update the comment
+  ///
+  Future<GeneralResponseModel?> updateCommentRequest(
+      CommentModel commentModel) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().updateCommentRepoFunction(commentModel);
+      log('general response model => ${generalResponseModel?.toJson()}');
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in updating comment request => ${e.toString()}");
+      Util.dismiss();
+    }
+    return null;
+  }
+
+  ///function to update the comment
+  ///
+  Future<GeneralResponseModel?> deleteCommentRequest(int id) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().deleteCommentRepoRequest(id);
+      log('general response model => ${generalResponseModel?.toJson()}');
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in delete a comment request => ${e.toString()}");
+      Util.dismiss();
+    }
+    return null;
+  }
+
+  ///function to get comments listing on a post
+  ///
+  Future<GeneralResponseModel?> getCommentsListingRequest(int id) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().getCommentListingRepo(id);
+      log('general response model => ${generalResponseModel?.toJson()}');
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in getting comments listing => ${e.toString()}");
+      Util.dismiss();
+    }
     return null;
   }
 }

@@ -17,6 +17,7 @@ class GlobalTimelineModel {
     this.isExpanded = false,
     this.currentVisibleMedia = 1,
     this.user,
+    this.isLiked = false,
   });
 
   GlobalTimelineModel.fromJson(dynamic json) {
@@ -58,6 +59,7 @@ class GlobalTimelineModel {
     }
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    isLiked = json['is_liked'] ?? false;
   }
 
   int? id;
@@ -76,6 +78,7 @@ class GlobalTimelineModel {
   String? createdAt;
   String? updatedAt;
   Page? page;
+  bool? isLiked;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

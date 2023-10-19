@@ -7,9 +7,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -22,6 +24,7 @@ import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
+import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
@@ -281,6 +284,66 @@ class HomeController extends GetxController
     final String item = accordionHeading.removeAt(oldIndex);
     accordionHeading.insert(newIndex, item);
     update();
+  }
+
+  ////news feed states on taps
+  ///
+
+  ///like button On tap
+  ///
+  likeAPost(int postId) async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().likeRequest(
+            PageTypeEnums.Post.name,
+            postId,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      int? index =
+          newsFeedListing?.indexWhere((element) => element.id == postId);
+      if (index != null && index != -1) {
+        newsFeedListing?[index].likesCount =
+            (newsFeedListing?[index].likesCount ?? 0) + 1;
+        newsFeedListing?[index].isLiked = true;
+      }
+      update();
+    }
+  }
+
+  ///un like button On tap
+  ///
+  unlikeAPost(int postId) async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().unlikeRequest(
+            PageTypeEnums.Post.name,
+            postId,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      int? index =
+          newsFeedListing?.indexWhere((element) => element.id == postId);
+      if (index != null && index != -1) {
+        newsFeedListing?[index].likesCount =
+            (newsFeedListing?[index].likesCount ?? 0) - 1;
+        newsFeedListing?[index].isLiked = false;
+      }
+      update();
+    }
+  }
+
+  ///add comment  on tap
+  ///
+  addCommentOnTap(CommentModel commentModel) async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().addCommentRequest(commentModel);
+    if (generalResponse?.status?.success == true) {
+      int? index = newsFeedListing
+          ?.indexWhere((element) => element.id == commentModel.postId);
+      if (index != null && index != -1) {
+        newsFeedListing?[index].commentsCount =
+            (newsFeedListing?[index].commentsCount ?? 0) + 1;
+        newsFeedListing?[index].isLiked = false;
+      }
+      update();
+    }
   }
 
   ///get current position if any

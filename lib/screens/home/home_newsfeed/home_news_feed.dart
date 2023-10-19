@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -122,6 +123,8 @@ class HomeNewsFeed extends StatelessWidget {
                                     homeController.newsFeedListing?[index].user,
                                     homeController
                                         .newsFeedListing?[index].page),
+                                isLiked: homeController
+                                    .newsFeedListing?[index].isLiked,
                                 captionReadLessOnTap: () {
                                   homeController.readLessPostCaption(
                                       homeController.newsFeedListing?[index]);
@@ -129,6 +132,31 @@ class HomeNewsFeed extends StatelessWidget {
                                 captionReadMoreOnTap: () {
                                   homeController.readMorePostCaption(
                                       homeController.newsFeedListing?[index]);
+                                },
+                                likeOnTap: () {
+                                  if (homeController
+                                          .newsFeedListing?[index].isLiked ==
+                                      true) {
+                                    homeController.unlikeAPost(homeController
+                                        .newsFeedListing![index].id!);
+                                  } else {
+                                    homeController.likeAPost(homeController
+                                        .newsFeedListing![index].id!);
+                                  }
+                                },
+                                commentOnTap: () {
+                                  Get.put(CommentsController());
+                                  Get.find<CommentsController>()
+                                          .commentLocaleModel
+                                          .value
+                                          .postId =
+                                      homeController
+                                          .newsFeedListing![index].id!;
+                                  Get.find<CommentsController>()
+                                      .commentLocaleModel
+                                      .value
+                                      .previousRoute = "Home";
+                                  Get.toNamed(routeCommentsScreen);
                                 },
                               ),
                             );

@@ -22,11 +22,11 @@ class ProfileMediaWidget extends StatelessWidget {
       child: Stack(
         children: [
           ImageDisplayComponent(
-            imagePath: path ?? AppAssets.postImage,
+            imagePath: path ?? "",
             height: height ?? 128.h,
             width: 128.w,
             fit: BoxFit.cover,
-            type: (path?.contains("http") ?? false) ? "network" : "asset",
+            type: "network",
           ),
           if (isVideo == true)
             Positioned(
