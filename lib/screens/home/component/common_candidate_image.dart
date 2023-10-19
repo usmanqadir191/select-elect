@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class CommonCandidateImage extends StatelessWidget {
   final String image;
@@ -56,8 +57,9 @@ class CommonCandidateImage extends StatelessWidget {
             child: ClipRRect(
                 borderRadius: BorderRadius.circular(kBorderRadius8),
                 child: CachedNetworkImage(
-                  imageUrl:
-                      image.contains("http") ? image : imagesBaseUrl + image,
+                  imageUrl: image.contains("http")
+                      ? image
+                      : addBaseUrlToImagePath(image),
                   progressIndicatorBuilder: (context, url, downloadProgress) =>
                       const Center(child: CircularProgressIndicator.adaptive()),
                   errorWidget: (context, url, error) => ClipRRect(

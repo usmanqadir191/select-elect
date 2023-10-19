@@ -1,8 +1,11 @@
 // Radius
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-const baseUrl = "http://selectnelect.themeheap.com/api/v1";
-const imagesBaseUrl = "http://selectnelect.themeheap.com/storage/";
+///base urls
+const baseUrlForStaging = "http://dev.selectnelect.com/api/v1";
+const baseUrlForDevelopment = "http://selectnelect.themeheap.com/api/v1";
+const imagesBaseUrlDev = "http://selectnelect.themeheap.com/storage/";
+const imagesBaseUrlTestingStaging = "http://dev.selectnelect.com/storage/";
 
 const kManRope = "manrope";
 const kRoboto = "roboto";

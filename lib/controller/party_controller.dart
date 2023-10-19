@@ -80,6 +80,7 @@ class PartyController extends GetxController
   GlobalPartyDetailModel? partyDetail;
   GlobalPartyDetailModel? myPartyDetails;
   List<List<String>> detailList = [];
+  Following? lastUnfollowedObject;
 
   GlobalPaginationModel? timelinePagination = GlobalPaginationModel();
   GlobalPaginationModel? myTimelinePagination = GlobalPaginationModel();
@@ -577,7 +578,6 @@ class PartyController extends GetxController
   ///function to route the user to become a volunteer screen
   ///with necessary data
   goToVolunteerRoute(PageTypeEnums pageTypeEnums) {
-    print(pageTypeEnums);
     Get.put(StatesController());
     Get.find<StatesController>().localVolunteerSetter(
         partyDetail!.id!,
@@ -895,6 +895,19 @@ class PartyController extends GetxController
     if (generalResponse?.status?.success == true) {
       partyDetail?.page?.isFollowed = true;
       partyDetail?.page?.followersCount = partyDetail?.page?.followersCount + 1;
+      try {
+        if (lastUnfollowedObject?.followableId == partyDetail?.page?.id) {
+          if (isParty.isTrue) {
+            followingParties?.insert(0, lastUnfollowedObject!);
+            lastUnfollowedObject = null;
+          } else {
+            followingOrganizations?.insert(0, lastUnfollowedObject!);
+            lastUnfollowedObject = null;
+          }
+        }
+      } catch (e) {
+        log("Exception: ${e.toString()}");
+      }
       if (Get.isRegistered<DiscoverSearchController>()) {
         DiscoverSearchController discoverSearchController =
             Get.find<DiscoverSearchController>();
@@ -923,9 +936,19 @@ class PartyController extends GetxController
     if (generalResponse?.status?.success == true) {
       if (id != null) {
         if (isParty.isTrue) {
+          int? index = followingParties
+              ?.indexWhere((element) => element.followableId == id);
+          if (index != null && index != -1) {
+            lastUnfollowedObject = followingParties?[index];
+          }
           followingParties
               ?.removeWhere((element) => element.followableId == id);
         } else {
+          int? index = followingOrganizations
+              ?.indexWhere((element) => element.followableId == id);
+          if (index != null && index != -1) {
+            lastUnfollowedObject = followingOrganizations?[index];
+          }
           followingOrganizations
               ?.removeWhere((element) => element.followableId == id);
         }
@@ -934,9 +957,19 @@ class PartyController extends GetxController
         partyDetail?.page?.followersCount =
             partyDetail?.page?.followersCount - 1;
         if (isParty.isTrue) {
+          int? index = followingParties?.indexWhere(
+              (element) => element.followableId == partyDetail?.page?.id);
+          if (index != null && index != -1) {
+            lastUnfollowedObject = followingParties?[index];
+          }
           followingParties?.removeWhere(
               (element) => element.followableId == partyDetail!.page!.id!);
         } else {
+          int? index = followingOrganizations?.indexWhere(
+              (element) => element.followableId == partyDetail!.page!.id!);
+          if (index != null && index != -1) {
+            lastUnfollowedObject = followingOrganizations?[index];
+          }
           followingOrganizations?.removeWhere(
               (element) => element.followableId == partyDetail!.page!.id!);
         }
@@ -1202,7 +1235,6 @@ class PartyController extends GetxController
       varPhones = phones;
     }
     for (String phone in varPhones) {
-      log(phone);
       addNewPhoneField(initialText: phone);
     }
   }
@@ -1222,7 +1254,6 @@ class PartyController extends GetxController
       localVerificationModel.value.pageId = verificationModel.pageId;
       localVerificationModel.value.comment = verificationModel.comment;
       localVerificationModel.value.status = verificationModel.status;
-      log("verification data => ${localVerificationModel.value.toJson()}");
     } catch (e) {
       log("exception in => ${e.toString()}");
     }
@@ -1378,7 +1409,7 @@ class PartyController extends GetxController
       }
       return null;
     } catch (e) {
-      log(e.toString());
+      log("Exception in upload profile or banner image request => ${e.toString()}");
       Util.dismiss();
       return null;
     }

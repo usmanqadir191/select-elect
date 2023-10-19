@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:select_elect/helpers/api.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
 
@@ -40,7 +41,7 @@ class PartyRepository extends ApiHelper {
       "twitter_link": addPartyModel.partyContactInfo?.twitterLink,
       "linked_in_link": addPartyModel.partyContactInfo?.linkedinLink,
       "youtube_link": addPartyModel.partyContactInfo?.ytLink,
-      "page_type": "Political Party"
+      "page_type": PageTypeEnums.Political_Party.name.replaceAll("_", " ")
     });
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);

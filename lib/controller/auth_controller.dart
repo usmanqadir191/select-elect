@@ -3,7 +3,9 @@ import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
+import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/auth_repository.dart';
@@ -15,6 +17,7 @@ class AuthenticationController extends GetxController implements GetxService {
 
   AuthenticationRepository authenticationRepository =
       AuthenticationRepository();
+  int baseUrlShiftingCounter = 0;
   RxBool isEmailSelected = true.obs;
   RxBool isSocialSignup = false.obs;
   RxBool showPassword = false.obs;
@@ -27,6 +30,20 @@ class AuthenticationController extends GetxController implements GetxService {
   @override
   Future<void> onInit() async {
     super.onInit();
+  }
+
+  ///update baseURLShiftingCounterValue
+  ///
+  updateBaseUrlShiftingCounter() {
+    if (baseUrlShiftingCounter < 10) {
+      baseUrlShiftingCounter += 1;
+    }
+    if (baseUrlShiftingCounter == 10) {
+      ApiHelper().updateBaseUrl(ApiHelper().devBaseURL);
+      ApiHelper().updateImagesBaseUrl(ApiHelper().imagesDevBaseURL);
+      Get.offAllNamed(routeSplash);
+    }
+    update();
   }
 
   ///update user locale model

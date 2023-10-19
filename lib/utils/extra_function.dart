@@ -10,8 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -137,7 +137,7 @@ addBaseUrlToImagePath(String? imagePath) {
         (imagePath?.contains("https://") ?? false)) {
       return imagePath;
     } else {
-      return "$imagesBaseUrl$imagePath";
+      return "${ApiHelper().imagesBaseUrl}$imagePath";
     }
   } else {
     return "";

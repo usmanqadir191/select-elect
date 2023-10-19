@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:select_elect/helpers/api.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
 
@@ -35,7 +36,7 @@ class OrganizationRepository extends ApiHelper {
       "twitter_link": addOrganizationModel.partyContactInfo?.twitterLink,
       "linked_in_link": addOrganizationModel.partyContactInfo?.linkedinLink,
       "youtube_link": addOrganizationModel.partyContactInfo?.ytLink,
-      "page_type": "Organization"
+      "page_type": PageTypeEnums.Organization.name
     });
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
@@ -104,7 +105,7 @@ class OrganizationRepository extends ApiHelper {
           "about": addOrganizationModel.partyDetails.about,
           "mission_statement":
               addOrganizationModel.partyDetails.missionStatement,
-          "page_type": "Organization"
+          "page_type": PageTypeEnums.Organization.name
         });
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
@@ -128,7 +129,7 @@ class OrganizationRepository extends ApiHelper {
           "twitter_link": addOrganizationModel.partyContactInfo?.twitterLink,
           "linked_in_link": addOrganizationModel.partyContactInfo?.linkedinLink,
           "youtube_link": addOrganizationModel.partyContactInfo?.ytLink,
-          "page_type": "Organization"
+          "page_type": PageTypeEnums.Organization.name
         });
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);

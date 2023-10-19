@@ -1,11 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class UserProfileImage extends StatelessWidget {
   final String coverImage, profile;
@@ -37,7 +37,7 @@ class UserProfileImage extends StatelessWidget {
           child: CachedNetworkImage(
             imageUrl: coverImage.contains("http")
                 ? (coverImage)
-                : imagesBaseUrl + coverImage,
+                : addBaseUrlToImagePath(coverImage),
             fit: BoxFit.cover,
             progressIndicatorBuilder: (context, url, downloadProgress) =>
                 Container(
@@ -70,7 +70,7 @@ class UserProfileImage extends StatelessWidget {
                   child: CachedNetworkImage(
                     imageUrl: profile.contains("http")
                         ? profile
-                        : imagesBaseUrl + profile,
+                        : addBaseUrlToImagePath(profile),
                     height: 100.h,
                     width: 100.h,
                     fit: BoxFit.cover,

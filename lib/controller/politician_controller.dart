@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
@@ -91,6 +90,7 @@ class PoliticianController extends GetxController
   ///global models or variables list => that we use to hold server/APIs output
   ///no object or variable yet
   ///
+  Following? lastUnFollowedObject;
   List<GlobalPoliticianModel>? globalPoliticians;
   List<Following>? followingPoliticians;
   GlobalPoliticianModel? politicianDetail;
@@ -107,6 +107,7 @@ class PoliticianController extends GetxController
 
   @override
   void onInit() {
+    lastUnFollowedObject = null;
     tabController = TabController(length: 2, vsync: this);
     if (isPrivateView.isTrue) {
       getPoliticiansListingRequest();
@@ -810,23 +811,28 @@ class PoliticianController extends GetxController
       if (Get.isRegistered<DiscoverSearchController>()) {
         DiscoverSearchController discoverSearchController =
             Get.find<DiscoverSearchController>();
-
-        discoverSearchController.followUnFollowEffectForOrganization(
-          politicianDetail!.page!.id!,
-          isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-        );
-        discoverSearchController.followUnFollowEffectForPoliticalParty(
-          politicianDetail!.page!.id!,
-          isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-        );
-        discoverSearchController.followUnFollowEffectForUsers(
-          politicianDetail!.page!.id!,
-          isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-        );
-        discoverSearchController.followUnFollowEffectForVendor(
-          politicianDetail!.page!.id!,
-          isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-        );
+        // discoverSearchController.followUnFollowEffectForOrganization(
+        //   politicianDetail!.page!.id!,
+        //   isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        // );
+        // discoverSearchController.followUnFollowEffectForPoliticalParty(
+        //   politicianDetail!.page!.id!,
+        //   isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        // );
+        // discoverSearchController.followUnFollowEffectForUsers(
+        //   politicianDetail!.page!.id!,
+        //   isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        // );
+        // discoverSearchController.followUnFollowEffectForVendor(
+        //   politicianDetail!.page!.id!,
+        //   isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        // );
+        if (politicianDetail?.page?.id == lastUnFollowedObject?.followableId) {
+          followingPoliticians?.insert(0, lastUnFollowedObject!);
+        } else {
+          getFollowingPoliticiansListing(
+              Get.find<UserController>().userModel.value.id!);
+        }
         discoverSearchController.followUnFollowEffectForPolitician(
           politicianDetail!.page!.id!,
           isGeneralSearch: discoverSearchController.isGeneralSearch.value,
@@ -854,6 +860,11 @@ class PoliticianController extends GetxController
         followingPoliticians
             ?.removeWhere((element) => element.followableId == id);
       } else {
+        int? index = followingPoliticians?.indexWhere(
+            (element) => element.followableId == politicianDetail!.page!.id!);
+        if (index != null && index != -1) {
+          lastUnFollowedObject = followingPoliticians?[index];
+        }
         followingPoliticians?.removeWhere(
             (element) => element.followableId == politicianDetail!.page!.id!);
         politicianDetail?.page?.isFollowed = false;
@@ -864,22 +875,22 @@ class PoliticianController extends GetxController
       if (Get.isRegistered<DiscoverSearchController>()) {
         DiscoverSearchController discoverSearchController =
             Get.find<DiscoverSearchController>();
-        discoverSearchController.followUnFollowEffectForOrganization(
-            politicianDetail!.page!.id!,
-            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-            isUnfollow: true);
-        discoverSearchController.followUnFollowEffectForPoliticalParty(
-            politicianDetail!.page!.id!,
-            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-            isUnfollow: true);
-        discoverSearchController.followUnFollowEffectForUsers(
-            politicianDetail!.page!.id!,
-            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-            isUnfollow: true);
-        discoverSearchController.followUnFollowEffectForVendor(
-            politicianDetail!.page!.id!,
-            isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-            isUnfollow: true);
+        // discoverSearchController.followUnFollowEffectForOrganization(
+        //     politicianDetail!.page!.id!,
+        //     isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        //     isUnfollow: true);
+        // discoverSearchController.followUnFollowEffectForPoliticalParty(
+        //     politicianDetail!.page!.id!,
+        //     isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        //     isUnfollow: true);
+        // discoverSearchController.followUnFollowEffectForUsers(
+        //     politicianDetail!.page!.id!,
+        //     isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        //     isUnfollow: true);
+        // discoverSearchController.followUnFollowEffectForVendor(
+        //     politicianDetail!.page!.id!,
+        //     isGeneralSearch: discoverSearchController.isGeneralSearch.value,
+        //     isUnfollow: true);
         discoverSearchController.followUnFollowEffectForPolitician(
             politicianDetail!.page!.id!,
             isGeneralSearch: discoverSearchController.isGeneralSearch.value,
@@ -1608,18 +1619,18 @@ class PoliticianController extends GetxController
             politicianDetail?.page?.profileImage = generalResponseModel
                 .data["profile_image_full_url"]
                 .toString()
-                .replaceAll(imagesBaseUrl, "");
+                .replaceAll(ApiHelper().imagesBaseUrl, "");
             addUpProfileImage(
                 generalResponseModel.data["user_id"],
                 generalResponseModel.data["profile_image_full_url"]
                     .toString()
-                    .replaceAll(imagesBaseUrl, ""));
+                    .replaceAll(ApiHelper().imagesBaseUrl, ""));
           } else {
             addUpProfileImage(
                 generalResponseModel.data["user_id"],
                 generalResponseModel.data["profile_image_full_url"]
                     .toString()
-                    .replaceAll(imagesBaseUrl, ""));
+                    .replaceAll(ApiHelper().imagesBaseUrl, ""));
             if (generalResponseModel.data["banner_image_full_url"]
                     ?.toString()
                     .isEmpty ??
@@ -1638,18 +1649,18 @@ class PoliticianController extends GetxController
             politicianDetail?.page?.bannerImage = generalResponseModel
                 .data["banner_image_full_url"]
                 .toString()
-                .replaceAll(imagesBaseUrl, "");
+                .replaceAll(ApiHelper().imagesBaseUrl, "");
             addUpBannerImage(
                 generalResponseModel.data["user_id"],
                 generalResponseModel.data["banner_image_full_url"]
                     .toString()
-                    .replaceAll(imagesBaseUrl, ""));
+                    .replaceAll(ApiHelper().imagesBaseUrl, ""));
           } else {
             addUpBannerImage(
                 generalResponseModel.data["user_id"],
                 generalResponseModel.data["banner_image_full_url"]
                     .toString()
-                    .replaceAll(imagesBaseUrl, ""));
+                    .replaceAll(ApiHelper().imagesBaseUrl, ""));
             updateStep(currentStep.value + 1);
           }
         }

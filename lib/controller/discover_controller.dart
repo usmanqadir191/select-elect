@@ -688,8 +688,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
           .getDiscoverData(ApiHelper.getDiscoverQueryParams(
               searchKeyword: searchText, isGeneralSearch: isGeneralSearch));
       if (generalResponseModel?.status?.success == true &&
-          generalResponseModel?.data != null &&
-          (generalResponseModel?.data.isNotEmpty ?? false)) {
+          generalResponseModel?.data != null) {
         if (searchText?.isNotEmpty ?? false) {
           discoverSearchModel =
               DiscoverMainModel.fromJson(generalResponseModel?.data);

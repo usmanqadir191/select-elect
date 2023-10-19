@@ -16,7 +16,11 @@ import 'package:select_elect/utils/util.dart';
 class ApiHelper {
   ///base url for APIs request
   ///
-  String testingUrl = baseUrl;
+  String baseURL = baseUrlForDevelopment;
+  String devBaseURL = baseUrlForDevelopment;
+  String stagingTestingBaseURL = baseUrlForStaging;
+  String imagesBaseUrl = imagesBaseUrlDev;
+  String imagesDevBaseURL = imagesBaseUrlDev;
 
   ///Authentication API's end points
   ///
@@ -145,123 +149,134 @@ class ApiHelper {
   String updatePost = 'posts/';
   String deletePost = 'posts/';
 
+  ///function to change update the base url
+  ///
+  updateBaseUrl(String? url) {
+    baseURL = url ?? stagingTestingBaseURL;
+  }
+
+  ///function to change update the base url
+  ///
+  updateImagesBaseUrl(String? url) {
+    imagesBaseUrl = url ?? imagesBaseUrlTestingStaging;
+  }
+
   ///function to get request URI
   ///
   Map<String, Uri> getApiUrls() {
     return <String, Uri>{
       ///authentication URIs
-      loginWithEmail: Uri.parse("$testingUrl/$loginWithEmail"),
-      signUpWithEmail: Uri.parse("$testingUrl/$signUpWithEmail"),
-      signUpWithGoogle: Uri.parse("$testingUrl/$signUpWithGoogle"),
-      loginWithGoogle: Uri.parse("$testingUrl/$loginWithGoogle"),
-      signUpWithPhone: Uri.parse("$testingUrl/$signUpWithPhone"),
-      loginWithPhone: Uri.parse("$testingUrl/$loginWithPhone"),
-      forgotPassword: Uri.parse("$testingUrl/$forgotPassword"),
-      changePassword: Uri.parse("$testingUrl/$changePassword"),
-      resetPassword: Uri.parse("$testingUrl/$resetPassword"),
-      isPhoneSignedUp: Uri.parse("$testingUrl/$isPhoneSignedUp"),
+      loginWithEmail: Uri.parse("$baseURL/$loginWithEmail"),
+      signUpWithEmail: Uri.parse("$baseURL/$signUpWithEmail"),
+      signUpWithGoogle: Uri.parse("$baseURL/$signUpWithGoogle"),
+      loginWithGoogle: Uri.parse("$baseURL/$loginWithGoogle"),
+      signUpWithPhone: Uri.parse("$baseURL/$signUpWithPhone"),
+      loginWithPhone: Uri.parse("$baseURL/$loginWithPhone"),
+      forgotPassword: Uri.parse("$baseURL/$forgotPassword"),
+      changePassword: Uri.parse("$baseURL/$changePassword"),
+      resetPassword: Uri.parse("$baseURL/$resetPassword"),
+      isPhoneSignedUp: Uri.parse("$baseURL/$isPhoneSignedUp"),
       uploadProfileBannerImages:
-          Uri.parse("$testingUrl/$uploadProfileBannerImages"),
-      deleteUserImages: Uri.parse("$testingUrl/$deleteUserImages"),
-      updateUserProfile: Uri.parse("$testingUrl/$updateUserProfile"),
-      addUserDevice: Uri.parse("$testingUrl/$addUserDevice"),
-      userDetails: Uri.parse("$testingUrl/$userDetails"),
-      logout: Uri.parse("$testingUrl/$logout"),
+          Uri.parse("$baseURL/$uploadProfileBannerImages"),
+      deleteUserImages: Uri.parse("$baseURL/$deleteUserImages"),
+      updateUserProfile: Uri.parse("$baseURL/$updateUserProfile"),
+      addUserDevice: Uri.parse("$baseURL/$addUserDevice"),
+      userDetails: Uri.parse("$baseURL/$userDetails"),
+      logout: Uri.parse("$baseURL/$logout"),
 
       ///politician URIs
-      createPolitician: Uri.parse("$testingUrl/$createPolitician"),
-      getPoliticiansListing: Uri.parse("$testingUrl/$getPoliticiansListing"),
-      getPoliticianDetail: Uri.parse("$testingUrl/$getPoliticianDetail"),
-      updatePoliticianDetail: Uri.parse("$testingUrl/$updatePoliticianDetail"),
+      createPolitician: Uri.parse("$baseURL/$createPolitician"),
+      getPoliticiansListing: Uri.parse("$baseURL/$getPoliticiansListing"),
+      getPoliticianDetail: Uri.parse("$baseURL/$getPoliticianDetail"),
+      updatePoliticianDetail: Uri.parse("$baseURL/$updatePoliticianDetail"),
       addProfessionalExperience:
-          Uri.parse("$testingUrl/$addProfessionalExperience"),
+          Uri.parse("$baseURL/$addProfessionalExperience"),
       updateProfessionalExperience:
-          Uri.parse("$testingUrl/$updateProfessionalExperience"),
-      addEducation: Uri.parse("$testingUrl/$addEducation"),
-      updateEducationDetail: Uri.parse("$testingUrl/$updateEducationDetail"),
-      addVolunteerExperience: Uri.parse("$testingUrl/$addVolunteerExperience"),
-      updateVolunteer: Uri.parse("$testingUrl/$updateVolunteer"),
-      addPoliticalExperience: Uri.parse("$testingUrl/$addPoliticalExperience"),
+          Uri.parse("$baseURL/$updateProfessionalExperience"),
+      addEducation: Uri.parse("$baseURL/$addEducation"),
+      updateEducationDetail: Uri.parse("$baseURL/$updateEducationDetail"),
+      addVolunteerExperience: Uri.parse("$baseURL/$addVolunteerExperience"),
+      updateVolunteer: Uri.parse("$baseURL/$updateVolunteer"),
+      addPoliticalExperience: Uri.parse("$baseURL/$addPoliticalExperience"),
       updatePoliticalExperience:
-          Uri.parse("$testingUrl/$updatePoliticalExperience"),
-      announceCandidacy: Uri.parse("$testingUrl/$announceCandidacy"),
-      deleteCandidacy: Uri.parse("$testingUrl/$deleteCandidacy"),
-      candidacyRelatedData: Uri.parse("$testingUrl/$candidacyRelatedData"),
-      compareCandidates: Uri.parse("$testingUrl/$compareCandidates"),
+          Uri.parse("$baseURL/$updatePoliticalExperience"),
+      announceCandidacy: Uri.parse("$baseURL/$announceCandidacy"),
+      deleteCandidacy: Uri.parse("$baseURL/$deleteCandidacy"),
+      candidacyRelatedData: Uri.parse("$baseURL/$candidacyRelatedData"),
+      compareCandidates: Uri.parse("$baseURL/$compareCandidates"),
 
       ///App config URIs
       ///
-      appConfig: Uri.parse("$testingUrl/$appConfig"),
-      getCounties: Uri.parse("$testingUrl/$getCounties"),
-      partyDetailsRelated: Uri.parse("$testingUrl/$partyDetailsRelated"),
+      appConfig: Uri.parse("$baseURL/$appConfig"),
+      getCounties: Uri.parse("$baseURL/$getCounties"),
+      partyDetailsRelated: Uri.parse("$baseURL/$partyDetailsRelated"),
 
       ///party related URIs
-      createParty: Uri.parse("$testingUrl/$createParty"),
-      getMyParties: Uri.parse("$testingUrl/$getMyParties"),
-      getPartyDetail: Uri.parse("$testingUrl/$getPartyDetail"),
+      createParty: Uri.parse("$baseURL/$createParty"),
+      getMyParties: Uri.parse("$baseURL/$getMyParties"),
+      getPartyDetail: Uri.parse("$baseURL/$getPartyDetail"),
 
       ///Vendors(businesses) related URIs
-      createVendor: Uri.parse("$testingUrl/$createVendor"),
-      myVendorsListing: Uri.parse("$testingUrl/$myVendorsListing"),
+      createVendor: Uri.parse("$baseURL/$createVendor"),
+      myVendorsListing: Uri.parse("$baseURL/$myVendorsListing"),
 
       ///organization related URIs
-      createOrganization: Uri.parse("$testingUrl/$createOrganization"),
-      getOrganizations: Uri.parse("$testingUrl/$getOrganizations"),
-      getOrganizationDetail: Uri.parse("$testingUrl/$getOrganizationDetail"),
+      createOrganization: Uri.parse("$baseURL/$createOrganization"),
+      getOrganizations: Uri.parse("$baseURL/$getOrganizations"),
+      getOrganizationDetail: Uri.parse("$baseURL/$getOrganizationDetail"),
 
       ///common end point uris
       ///
       uploadProfileOrBannerImage:
-          Uri.parse("$testingUrl/$uploadProfileOrBannerImage"),
+          Uri.parse("$baseURL/$uploadProfileOrBannerImage"),
       uploadVerificationDocument:
-          Uri.parse("$testingUrl/$uploadVerificationDocument"),
+          Uri.parse("$baseURL/$uploadVerificationDocument"),
       updateVerificationDocument:
-          Uri.parse("$testingUrl/$updateVerificationDocument"),
-      deletePage: Uri.parse("$testingUrl/$deletePage"),
-      removePageImages: Uri.parse("$testingUrl/$removePageImages"),
-      follow: Uri.parse("$testingUrl/$follow"),
-      unFollow: Uri.parse("$testingUrl/$unFollow"),
-      like: Uri.parse("$testingUrl/$like"),
-      unlike: Uri.parse("$testingUrl/$unlike"),
-      statesData: Uri.parse("$testingUrl/$statesData"),
-      endorse: Uri.parse("$testingUrl/$endorse"),
+          Uri.parse("$baseURL/$updateVerificationDocument"),
+      deletePage: Uri.parse("$baseURL/$deletePage"),
+      removePageImages: Uri.parse("$baseURL/$removePageImages"),
+      follow: Uri.parse("$baseURL/$follow"),
+      unFollow: Uri.parse("$baseURL/$unFollow"),
+      like: Uri.parse("$baseURL/$like"),
+      unlike: Uri.parse("$baseURL/$unlike"),
+      statesData: Uri.parse("$baseURL/$statesData"),
+      endorse: Uri.parse("$baseURL/$endorse"),
 
       ///positions or candidate related Uris
       ///
-      getPositions: Uri.parse("$testingUrl/$getPositions"),
+      getPositions: Uri.parse("$baseURL/$getPositions"),
 
       ///find your ballot api end point
       ///
-      findYourBallot: Uri.parse("$testingUrl/$findYourBallot"),
+      findYourBallot: Uri.parse("$baseURL/$findYourBallot"),
 
       ///discover section apis
       ///
-      discover: Uri.parse("$testingUrl/$discover"),
+      discover: Uri.parse("$baseURL/$discover"),
 
       ///notification section api uris
       ///
-      notificationsListing: Uri.parse("$testingUrl/$notificationsListing"),
-      markAsReadNotification: Uri.parse("$testingUrl/$markAsReadNotification"),
-      saveUserDevice: Uri.parse("$testingUrl/$saveUserDevice"),
+      notificationsListing: Uri.parse("$baseURL/$notificationsListing"),
+      markAsReadNotification: Uri.parse("$baseURL/$markAsReadNotification"),
+      saveUserDevice: Uri.parse("$baseURL/$saveUserDevice"),
 
       ///position on issues repo
       ///
-      createIssue: Uri.parse("$testingUrl/$createIssue"),
-      deleteIssue: Uri.parse("$testingUrl/$deleteIssue"),
-      reorderIssues: Uri.parse("$testingUrl/$reorderIssues"),
-      updatePositionOnIssue: Uri.parse("$testingUrl/$updatePositionOnIssue"),
-      positionOnIssuesRelated:
-          Uri.parse("$testingUrl/$positionOnIssuesRelated"),
+      createIssue: Uri.parse("$baseURL/$createIssue"),
+      deleteIssue: Uri.parse("$baseURL/$deleteIssue"),
+      reorderIssues: Uri.parse("$baseURL/$reorderIssues"),
+      updatePositionOnIssue: Uri.parse("$baseURL/$updatePositionOnIssue"),
+      positionOnIssuesRelated: Uri.parse("$baseURL/$positionOnIssuesRelated"),
 
       ///volunteer URIs
-      becomeVolunteer: Uri.parse("$testingUrl/$becomeVolunteer"),
-      updateVolunteerStatus: Uri.parse("$testingUrl/$updateVolunteerStatus"),
+      becomeVolunteer: Uri.parse("$baseURL/$becomeVolunteer"),
+      updateVolunteerStatus: Uri.parse("$baseURL/$updateVolunteerStatus"),
 
       ///posts related URIs
-      createPost: Uri.parse("$testingUrl/$createPost"),
-      updatePost: Uri.parse("$testingUrl/$updatePost"),
-      deletePost: Uri.parse("$testingUrl/$deletePost"),
-      postListing: Uri.parse("$testingUrl/$postListing"),
+      createPost: Uri.parse("$baseURL/$createPost"),
+      updatePost: Uri.parse("$baseURL/$updatePost"),
+      deletePost: Uri.parse("$baseURL/$deletePost"),
+      postListing: Uri.parse("$baseURL/$postListing"),
     };
   }
 

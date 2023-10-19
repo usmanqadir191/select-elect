@@ -7,6 +7,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class CommonDiscoverCard extends StatelessWidget {
   final String name, followers, imageUrl, errorImage;
@@ -55,7 +56,7 @@ class CommonDiscoverCard extends StatelessWidget {
                         child: CommonCacheNetworkLetter(
                           imgUrl: imageUrl.contains("http")
                               ? imageUrl
-                              : imagesBaseUrl + imageUrl,
+                              : addBaseUrlToImagePath(imageUrl),
                           height: 40.w,
                           width: 40.w,
                           errorImg: errorImage,

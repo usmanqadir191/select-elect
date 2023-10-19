@@ -49,6 +49,7 @@ class VendorController extends GetxController
 
   ///global variables and objects to hold data that
   ///we are getting from APIs or using or multiple screens
+  Following? lastUnFollowedObject;
   List<GlobalVendorModel>? myVendors;
   List<Following>? followingVendors;
   GlobalPartyDetailModel? vendorOrBusinessDetail;
@@ -61,6 +62,7 @@ class VendorController extends GetxController
 
   @override
   void onInit() {
+    lastUnFollowedObject = null;
     tabController = TabController(length: 2, vsync: this);
     getVendorsListingRequest();
     getFollowingVendorsListing(Get.find<UserController>().userModel.value.id!);
@@ -521,6 +523,11 @@ class VendorController extends GetxController
       vendorOrBusinessDetail?.page?.isFollowed = true;
       vendorOrBusinessDetail?.page?.followersCount =
           vendorOrBusinessDetail?.page?.followersCount + 1;
+      if (lastUnFollowedObject?.followableId ==
+          vendorOrBusinessDetail?.page?.id) {
+        followingVendors?.insert(0, lastUnFollowedObject!);
+        lastUnFollowedObject = null;
+      }
       if (Get.isRegistered<DiscoverSearchController>()) {
         DiscoverSearchController discoverSearchController =
             Get.find<DiscoverSearchController>();
@@ -550,6 +557,11 @@ class VendorController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       if (id != null) {
+        int? index = followingVendors
+            ?.indexWhere((element) => element.followableId == id);
+        if (index != null && index != -1) {
+          lastUnFollowedObject = followingVendors?[index];
+        }
         followingVendors?.removeWhere((element) => element.followableId == id);
       } else {
         vendorOrBusinessDetail?.page?.isFollowed = false;
