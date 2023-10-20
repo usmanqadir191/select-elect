@@ -57,7 +57,9 @@ class CommonCandidateImage extends StatelessWidget {
             child: ClipRRect(
                 borderRadius: BorderRadius.circular(kBorderRadius8),
                 child: CachedNetworkImage(
-                  imageUrl: image.contains("http") ? image : imagesBaseUrl + image,
+                  imageUrl: image.contains("http")
+                      ? image
+                      : addBaseUrlToImagePath(image),
                   progressIndicatorBuilder: (context, url, downloadProgress) =>
                       const Center(child: CircularProgressIndicator.adaptive()),
                   errorWidget: (context, url, error) => ClipRRect(
