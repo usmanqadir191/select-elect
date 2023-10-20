@@ -4,25 +4,29 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/comments_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/model/global/timeline_models/global_comment_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class CommentWidget extends StatelessWidget {
   final bool? hasChild;
+  final GlobalCommentModel? comment;
 
-  const CommentWidget({Key? key, this.hasChild}) : super(key: key);
+  const CommentWidget({Key? key, this.hasChild, this.comment})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return CommentTreeWidget(const [
       1,
-    ], hasChild == true ? const [1, 2, 3] : [],
+    ], hasChild == true ? comment!.replies! : [],
         treeThemeData: TreeThemeData(
             lineColor: hasChild == true
                 ? AppColors.generalTertiary
@@ -49,6 +53,7 @@ class CommentWidget extends StatelessWidget {
           return Padding(
             padding: EdgeInsets.only(bottom: 8.0.h),
             child: CommentContent(
+                commentModel: comment,
                 id: DateTime.now().microsecondsSinceEpoch.toString()),
           );
         });
@@ -57,8 +62,10 @@ class CommentWidget extends StatelessWidget {
 
 class CommentContent extends StatelessWidget {
   final String? id;
+  final GlobalCommentModel? commentModel;
 
-  const CommentContent({Key? key, this.id}) : super(key: key);
+  const CommentContent({Key? key, this.id, this.commentModel})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +120,8 @@ class CommentContent extends StatelessWidget {
                         width: 5.w,
                       ),
                       Text(
-                        "23m",
+                        postTimeFormat(commentModel?.updatedAt?.toString() ??
+                            DateTime.now().toUtc().toString()),
                         style: AppTextStyle.captionRegular
                             .copyWith(color: AppColors.generalSecondary),
                       ),
@@ -123,7 +131,7 @@ class CommentContent extends StatelessWidget {
                     height: 2.h,
                   ),
                   Text(
-                    "Congratulations, Let’s have some fun together, jfgf",
+                    commentModel?.commentText ?? "",
                     style: AppTextStyle.bodyNormalRegular
                         .copyWith(fontSize: 16.sp),
                   )

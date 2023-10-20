@@ -31,6 +31,7 @@ import 'package:select_elect/repositories/organization_repository.dart';
 import 'package:select_elect/repositories/party_repository.dart';
 import 'package:select_elect/screens/party/add_party/new_email.dart';
 import 'package:select_elect/screens/party/add_party/new_phone_number.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class PartyController extends GetxController
@@ -396,6 +397,8 @@ class PartyController extends GetxController
         break;
       case PartyDetailEnums.partyAffiliation:
         localAddParty.value.partyDetails.partyAffiliation = value;
+        log("party affiliation: ${value.toJson()}");
+        log("party affiliation id: ${localAddParty.value.partyDetails.partyAffiliation?.id}");
         update();
         break;
       case PartyDetailEnums.organizationIdeology:
@@ -1156,38 +1159,59 @@ class PartyController extends GetxController
   ///Data Assignments to edit/update details
   ///
   dataAssignmentToEditUpdatePartyDetail() {
-    localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
-    localAddParty.value.partyDetails.partyName = partyDetail?.name;
-    localAddParty.value.partyDetails.address = partyDetail?.page?.address;
-    localAddParty.value.partyDetails.partyLevel =
-        Get.find<AppConfigController>()
-            .getLevelObjectFromId(partyDetail!.level!.id!);
-    if (partyDetail?.state != null) {
-      localAddParty.value.partyDetails.state = Get.find<AppConfigController>()
-          .getStateObjectFromId(partyDetail!.state!.id!);
-    }
-    if (partyDetail?.state != null && partyDetail?.county != null) {
-      localAddParty.value.partyDetails.county = Get.find<AppConfigController>()
-          .getCountyObjectFromStateAndCountyId(
-              partyDetail!.state!.id!, partyDetail!.county!.id!);
-    }
-    localAddParty.value.partyDetails.about = partyDetail?.page?.about;
-    localAddParty.value.partyDetails.missionStatement =
-        partyDetail?.missionStatement;
-    if (localAddParty.value.partyDetails.ideology != null) {
-      localAddParty.value.partyDetails.ideology = partyDetail?.ideology;
-    } else if (partyDetail?.ideologyId != null) {
-      localAddParty.value.partyDetails.ideology =
-          Get.find<AppConfigController>().getOrganizationIdeologyFromId(
-              int.parse(partyDetail!.ideologyId.toString()));
-    }
-    if (partyDetail?.partyAffiliationId != null) {
-      localAddParty.value.partyDetails.partyAffiliation =
-          Get.find<AppConfigController>().getAffiliationObjectFromId(
-              int.parse(partyDetail!.partyAffiliationId.toString()));
-    } else {
-      localAddParty.value.partyDetails.partyAffiliation =
-          Get.find<AppConfigController>().partyAffiliations.first;
+    try {
+      localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
+      localAddParty.value.partyDetails.partyName = partyDetail?.name;
+      localAddParty.value.partyDetails.address = partyDetail?.page?.address;
+      if (partyDetail?.level != null) {
+        localAddParty.value.partyDetails.partyLevel =
+            Get.find<AppConfigController>()
+                .getLevelObjectFromId(partyDetail!.level!.id!);
+      }
+      if (partyDetail?.state != null) {
+        localAddParty.value.partyDetails.state = Get.find<AppConfigController>()
+            .getStateObjectFromId(partyDetail!.state!.id!);
+      }
+      if (partyDetail?.state != null && partyDetail?.county != null) {
+        localAddParty.value.partyDetails.county =
+            Get.find<AppConfigController>().getCountyObjectFromStateAndCountyId(
+                partyDetail!.state!.id!, partyDetail!.county!.id!);
+      }
+      localAddParty.value.partyDetails.about = partyDetail?.page?.about;
+      localAddParty.value.partyDetails.missionStatement =
+          partyDetail?.missionStatement;
+      if (partyDetail?.partisanship != null) {
+        if (partyDetail?.partisanship == 1) {
+          localAddParty.value.partyDetails.partisanship = partisanship[0];
+        } else {
+          localAddParty.value.partyDetails.partisanship = partisanship[1];
+        }
+      }
+      if (partyDetail?.ideology != null) {
+        localAddParty.value.partyDetails.ideology =
+            Get.find<AppConfigController>().getOrganizationIdeologyFromId(
+                int.parse(partyDetail!.ideology!.id.toString()));
+      }
+      if (partyDetail?.ideologyId != null) {
+        localAddParty.value.partyDetails.ideology =
+            Get.find<AppConfigController>().getOrganizationIdeologyFromId(
+                int.parse(partyDetail!.ideologyId.toString()));
+      }
+      if (partyDetail?.type != null) {
+        localAddParty.value.partyDetails.organizationType =
+            Get.find<AppConfigController>().getOrganizationTypeFromId(
+                int.parse(partyDetail!.type!.id.toString()));
+      }
+      if (partyDetail?.page?.partyAffiliationId != null) {
+        localAddParty.value.partyDetails.partyAffiliation =
+            Get.find<AppConfigController>().getAffiliationObjectFromId(
+                int.parse(partyDetail!.page!.partyAffiliationId.toString()));
+      } else {
+        localAddParty.value.partyDetails.partyAffiliation =
+            Get.find<AppConfigController>().partyAffiliations.first;
+      }
+    } catch (e) {
+      log("Exception => ${e.toString()}");
     }
     update();
   }
@@ -1198,6 +1222,8 @@ class PartyController extends GetxController
     localAddParty.value = AddPartyModel(
         partyDetails: PartyDetailModel(),
         partyContactInfo: PartyContactInfoModel());
+    localAddParty.value.partyContactInfo?.officialWebsite =
+        partyDetail?.page?.websiteLink;
     localAddParty.value.partyContactInfo?.fbLink =
         partyDetail?.page?.facebookLink;
     localAddParty.value.partyContactInfo?.twitterLink =

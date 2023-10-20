@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -145,18 +144,9 @@ class HomeNewsFeed extends StatelessWidget {
                                   }
                                 },
                                 commentOnTap: () {
-                                  Get.put(CommentsController());
-                                  Get.find<CommentsController>()
-                                          .commentLocaleModel
-                                          .value
-                                          .postId =
-                                      homeController
-                                          .newsFeedListing![index].id!;
-                                  Get.find<CommentsController>()
-                                      .commentLocaleModel
-                                      .value
-                                      .previousRoute = "Home";
-                                  Get.toNamed(routeCommentsScreen);
+                                  Get.toNamed(routeCommentsScreen,
+                                      arguments: homeController
+                                          .newsFeedListing![index]);
                                 },
                               ),
                             );

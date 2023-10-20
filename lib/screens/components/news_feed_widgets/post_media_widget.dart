@@ -37,7 +37,7 @@ class PostMediaWidget extends StatelessWidget {
           children: [
             SizedBox(
               width: double.infinity,
-              height: 160.h,
+              height: 170.h,
               child: PageView(
                 controller: homeController.pageController,
                 scrollDirection: Axis.horizontal,

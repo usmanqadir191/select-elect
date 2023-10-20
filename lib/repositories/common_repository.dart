@@ -352,6 +352,7 @@ class CommonRepository extends ApiHelper {
         log("files:${multiPartRequest.files}");
         http.StreamedResponse streamedResponse = await multiPartRequest.send();
         var response = await http.Response.fromStream(streamedResponse);
+        responseIsGoodCheck("multipart request", response);
         return jsonDecode(response.body);
       } catch (e) {
         Util.dismiss();
@@ -409,15 +410,16 @@ class CommonRepository extends ApiHelper {
   ///get Comments listing on a post
   ///
 
-  Future<GeneralResponseModel?>? getCommentListingRepo(int? page) async {
+  Future<GeneralResponseModel?>? getCommentListingRepo(
+      int postId, int? page) async {
     try {
-      dynamic resultData = await super.get(
-        "getComments",
-        super
-            .getApiUrls()[getComments]!
-            .replace(queryParameters: super.getCommentsQueryParams(page)),
-        super.getAuthHeader(),
-      );
+      dynamic resultData = await super.post(
+          "getComments",
+          super
+              .getApiUrls()[getComments]!
+              .replace(queryParameters: super.getCommentsQueryParams(page)),
+          super.getAuthHeader(),
+          <String, dynamic>{"post_id": postId});
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in getting comments listing repo => ${e.toString()}");

@@ -12,7 +12,10 @@ class AddNewEmailField extends StatelessWidget {
   final String? initialText;
 
   const AddNewEmailField(
-      {super.key, required this.removeCard, required this.index, this.initialText});
+      {super.key,
+      required this.removeCard,
+      required this.index,
+      this.initialText});
 
   @override
   Widget build(BuildContext context) {
@@ -28,14 +31,16 @@ class AddNewEmailField extends StatelessWidget {
           suffixOnTap: () {
             partyController.removeEmail(this);
           },
-          contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+          contentPadding:
+              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
           onSaved: (value) {
             partyController.localAddParty.value.partyContactInfo?.emails ??= [];
             if (value != null &&
                 !(partyController.localAddParty.value.partyContactInfo?.emails
                         ?.contains(value) ??
                     false)) {
-              partyController.localAddParty.value.partyContactInfo?.emails?.add(value);
+              partyController.localAddParty.value.partyContactInfo?.emails
+                  ?.add(value);
               partyController.update();
             }
           },
