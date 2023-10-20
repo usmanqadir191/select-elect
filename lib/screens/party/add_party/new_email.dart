@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -12,7 +14,7 @@ class AddNewEmailField extends StatelessWidget {
   final String? initialText;
 
   const AddNewEmailField(
-      {super.key, required this.removeCard, required this.index, this.initialText});
+      {super.key, this.initialText, required this.removeCard, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,9 @@ class AddNewEmailField extends StatelessWidget {
           suffixSvg: AppAssets.delete,
           capitalization: TextCapitalization.none,
           suffixOnTap: () {
-            partyController.removeEmail(this);
+            // log("indexONTAP => $index");
+            // partyController.removeEmail(this);
+            removeCard(this);
           },
           contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
           onSaved: (value) {

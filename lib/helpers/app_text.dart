@@ -82,6 +82,8 @@ class AppTexts {
   static const String about = "About";
   static const String details = "Details";
   static const String timeline = "Timeline";
+  static const String products = "Products";
+  static const String services = "Services";
   static const String compareResult = "Compare Results";
   static const String userEngagement = "User Engagement";
   static const String positionOnIssues = "Positions on Issues";

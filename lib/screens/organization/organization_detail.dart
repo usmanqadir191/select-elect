@@ -64,7 +64,6 @@ class OrganizationDetailPage extends StatelessWidget {
                     outerLabelText: AppTexts.organizationName,
                     isRequired: true,
                     hintText: "American Renewal Initiative",
-                    enabled: showAppBar! ? false : true,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {

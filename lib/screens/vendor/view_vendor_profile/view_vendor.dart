@@ -60,8 +60,7 @@ class ViewVendorScreen extends StatelessWidget {
               onSelected: (value) async {
                 if (value == 0) {
                   await shareIndent(
-                      vendorController.vendorOrBusinessDetail?.name ?? " ",
-                      "text");
+                      vendorController.vendorOrBusinessDetail?.name ?? " ", "text");
                 } else if (value == 1) {
                   FlutterClipboard.copy(
                           vendorController.vendorOrBusinessDetail?.name ?? " ")
@@ -87,14 +86,13 @@ class ViewVendorScreen extends StatelessWidget {
                     showDataNotFound: true,
                   )
                 : DefaultTabController(
-                    length: 2,
+                    length: 3,
                     child: NestedScrollView(
                       controller: vendorController.scrollController,
                       floatHeaderSlivers: false,
                       headerSliverBuilder: (context, innerBoxIsScrolled) {
                         return [
-                          if (vendorController
-                                      .vendorOrBusinessDetail?.page?.status ==
+                          if (vendorController.vendorOrBusinessDetail?.page?.status ==
                                   "non_verified" &&
                               isPrivateView!)
                             SliverToBoxAdapter(
@@ -123,12 +121,10 @@ class ViewVendorScreen extends StatelessWidget {
                                   .vendorOrBusinessDetail?.page?.bannerImage,
                               profile: vendorController
                                   .vendorOrBusinessDetail?.page?.profileImage,
-                              errorImage: splitFullNameToFirstAndLastName(
-                                  vendorController.vendorOrBusinessDetail?.page
-                                          ?.displayName ??
-                                      ""),
-                              profilePicOnTap:
-                                  vendorController.pickProfilePicture,
+                              errorImage: splitFullNameToFirstAndLastName(vendorController
+                                      .vendorOrBusinessDetail?.page?.displayName ??
+                                  ""),
+                              profilePicOnTap: vendorController.pickProfilePicture,
                               coverPicOnTap: vendorController.pickCoverPicture,
                               isPublicView: !(isPrivateView!),
                             ),
@@ -141,15 +137,13 @@ class ViewVendorScreen extends StatelessWidget {
                           SliverToBoxAdapter(
                               child: VendorStats(
                             vendorName:
-                                vendorController.vendorOrBusinessDetail?.name ??
-                                    "",
-                            position: vendorController
-                                        .vendorOrBusinessDetail?.isUnionShop ==
-                                    1
-                                ? "Union shop"
-                                : "",
-                            followers: vendorController.vendorOrBusinessDetail
-                                    ?.page?.followersCount
+                                vendorController.vendorOrBusinessDetail?.name ?? "",
+                            position:
+                                vendorController.vendorOrBusinessDetail?.isUnionShop == 1
+                                    ? "Union shop"
+                                    : "",
+                            followers: vendorController
+                                    .vendorOrBusinessDetail?.page?.followersCount
                                     .toString() ??
                                 "0",
                             likes: vendorController
@@ -157,20 +151,20 @@ class ViewVendorScreen extends StatelessWidget {
                                     ?.toString()
                                     .toString() ??
                                 "0",
-                            isLiked: vendorController
-                                .vendorOrBusinessDetail?.page?.isLiked,
-                            isFollowed: vendorController
-                                .vendorOrBusinessDetail?.page?.isFollowed,
-                            followOnTap: vendorController.vendorOrBusinessDetail
-                                        ?.page?.isFollowed ==
+                            isLiked:
+                                vendorController.vendorOrBusinessDetail?.page?.isLiked,
+                            isFollowed:
+                                vendorController.vendorOrBusinessDetail?.page?.isFollowed,
+                            followOnTap: vendorController
+                                        .vendorOrBusinessDetail?.page?.isFollowed ==
                                     true
                                 ? vendorController.unfollowButtonOnTap
                                 : vendorController.followButtonOnTap,
-                            likeOnTap: vendorController.vendorOrBusinessDetail
-                                        ?.page?.isLiked ==
-                                    true
-                                ? vendorController.unlikeButtonOnTap
-                                : vendorController.likeButtonOnTap,
+                            likeOnTap:
+                                vendorController.vendorOrBusinessDetail?.page?.isLiked ==
+                                        true
+                                    ? vendorController.unlikeButtonOnTap
+                                    : vendorController.likeButtonOnTap,
                             editProfileOnTap: () {
                               Get.toNamed(routeEditVendorProfile);
                             },
@@ -184,7 +178,7 @@ class ViewVendorScreen extends StatelessWidget {
                             delegate: _SliverAppBarDelegate(
                                 maxHeight: 60.h,
                                 minHeight: 60.h,
-                                child: commonTabBar(homePoliticianProfile)),
+                                child: commonTabBar(businessProfileTab)),
                           ),
                         ];
                       },
@@ -196,12 +190,8 @@ class ViewVendorScreen extends StatelessWidget {
                               child: TabBarView(
                                 children: [
                                   const VendorViewDetailTab(),
-                                  Container(
-                                      color: AppColors.generalBG1,
-                                      child: PoliticianTimeLine(
-                                        fromProfile:
-                                            isPrivateView! ? true : false,
-                                      )),
+                                  Container(),
+                                  Container(),
                                 ],
                               ),
                             ),
@@ -233,8 +223,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

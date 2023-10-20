@@ -26,13 +26,11 @@ import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/vendor_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
-class VendorController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+class VendorController extends GetxController with GetSingleTickerProviderStateMixin {
   TabController? tabController;
   RxInt currentStep = 1.obs;
-  Rx<VerificationModel> localVerificationModel = VerificationModel(
-          documentType: VerificationDocumentsEnums.passport_id.name)
-      .obs;
+  Rx<VerificationModel> localVerificationModel =
+      VerificationModel(documentType: VerificationDocumentsEnums.passport_id.name).obs;
   Rx<AddVendorModel> localAddVendor = AddVendorModel().obs;
   RxBool isAboutShowMore = false.obs;
 
@@ -253,8 +251,8 @@ class VendorController extends GetxController
           .then((value) {
         if (value != null) {
           localAddVendor.value.coverPhoto = File(value[0].path);
-          uploadProfileAndBannerImagesRequest(localAddVendor.value,
-              fromProfile: true);
+          uploadProfileAndBannerImagesRequest(localAddVendor.value, fromProfile: true);
+          update();
         }
         Get.back();
       });
@@ -263,8 +261,7 @@ class VendorController extends GetxController
           .then((value) {
         if (value != null) {
           localAddVendor.value.coverPhoto = File(value[0].path);
-          uploadProfileAndBannerImagesRequest(localAddVendor.value,
-              fromProfile: true);
+          uploadProfileAndBannerImagesRequest(localAddVendor.value, fromProfile: true);
         }
         Get.back();
         return null;
@@ -287,8 +284,7 @@ class VendorController extends GetxController
         if (value != null) {
           localAddVendor.value.profilePhoto = File(value[0].path);
           localAddVendor.value.selectedVendorId = currentVendorId!.value;
-          uploadProfileAndBannerImagesRequest(localAddVendor.value,
-              fromProfile: true);
+          uploadProfileAndBannerImagesRequest(localAddVendor.value, fromProfile: true);
         }
         Get.back();
       });
@@ -298,8 +294,7 @@ class VendorController extends GetxController
         if (value != null) {
           localAddVendor.value.profilePhoto = File(value[0].path);
           localAddVendor.value.selectedVendorId = currentVendorId!.value;
-          uploadProfileAndBannerImagesRequest(localAddVendor.value,
-              fromProfile: true);
+          uploadProfileAndBannerImagesRequest(localAddVendor.value, fromProfile: true);
         }
         Get.back();
         return null;
@@ -391,11 +386,10 @@ class VendorController extends GetxController
   addUpProfileOrBannerImages(
       GeneralResponseModel generalResponseModel, bool fromProfile) {
     try {
-      if (generalResponseModel.data['profile_image_full_url']
-              ?.toString()
-              .isNotEmpty ??
+      if (generalResponseModel.data['profile_image_full_url']?.toString().isNotEmpty ??
           false) {
         if (fromProfile) {
+          log("fromProfile");
           vendorOrBusinessDetail?.page?.profileImage =
               generalResponseModel.data['profile_image_full_url'];
         } else if (generalResponseModel.data['banner_image_full_url']
@@ -407,10 +401,8 @@ class VendorController extends GetxController
         addUpProfileImageVendor(generalResponseModel.data['user_id'],
             generalResponseModel.data['profile_image_full_url']);
       }
-      if (generalResponseModel.data['banner_image_full_url']
-              ?.toString()
-              .isEmpty ??
-          true) {
+      if (generalResponseModel.data['banner_image_full_url']?.toString().isNotEmpty ??
+          false) {
         if (fromProfile) {
           vendorOrBusinessDetail?.page?.bannerImage =
               generalResponseModel.data['banner_image_full_url'];
@@ -461,12 +453,10 @@ class VendorController extends GetxController
       localAddVendor.value.vendorDetailModel = VendorDetailModel();
       localAddVendor.value.vendorDetailModel?.isUnionShop =
           vendorOrBusinessDetail?.isUnionShop ?? 0;
-      localAddVendor.value.vendorDetailModel?.vendorName =
-          vendorOrBusinessDetail?.name;
+      localAddVendor.value.vendorDetailModel?.vendorName = vendorOrBusinessDetail?.name;
       localAddVendor.value.vendorDetailModel?.address =
           vendorOrBusinessDetail?.page?.address;
-      localAddVendor.value.vendorDetailModel?.about =
-          vendorOrBusinessDetail?.page?.about;
+      localAddVendor.value.vendorDetailModel?.about = vendorOrBusinessDetail?.page?.about;
     } catch (e) {
       log("exception in vendor details data assignment => ${e.toString()}");
     }
@@ -500,8 +490,7 @@ class VendorController extends GetxController
   ///verification document data assignment to edit
   ///verification data
   ///
-  dataAssignmentToEditUpdateVerificationDocument(
-      VerificationModel verificationModel) {
+  dataAssignmentToEditUpdateVerificationDocument(VerificationModel verificationModel) {
     try {
       localVerificationModel.value = verificationModel;
       log("locale verification model => ${localVerificationModel.value.toJson()}");
@@ -514,17 +503,14 @@ class VendorController extends GetxController
   ///follow button On tap
   ///
   followButtonOnTap() async {
-    GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().followRequest(
-            PageTypeEnums.Page.name,
-            vendorOrBusinessDetail!.page!.id!,
+    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>()
+        .followRequest(PageTypeEnums.Page.name, vendorOrBusinessDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       vendorOrBusinessDetail?.page?.isFollowed = true;
       vendorOrBusinessDetail?.page?.followersCount =
           vendorOrBusinessDetail?.page?.followersCount + 1;
-      if (lastUnFollowedObject?.followableId ==
-          vendorOrBusinessDetail?.page?.id) {
+      if (lastUnFollowedObject?.followableId == vendorOrBusinessDetail?.page?.id) {
         followingVendors?.insert(0, lastUnFollowedObject!);
         lastUnFollowedObject = null;
       }
@@ -550,15 +536,13 @@ class VendorController extends GetxController
   ///unfollow button On tap
   ///
   unfollowButtonOnTap({isOrganization = false, int? id}) async {
-    GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().unfollowRequest(
-            PageTypeEnums.Page.name,
-            id ?? vendorOrBusinessDetail!.page!.id!,
+    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>()
+        .unfollowRequest(PageTypeEnums.Page.name, id ?? vendorOrBusinessDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       if (id != null) {
-        int? index = followingVendors
-            ?.indexWhere((element) => element.followableId == id);
+        int? index =
+            followingVendors?.indexWhere((element) => element.followableId == id);
         if (index != null && index != -1) {
           lastUnFollowedObject = followingVendors?[index];
         }
@@ -567,11 +551,10 @@ class VendorController extends GetxController
         vendorOrBusinessDetail?.page?.isFollowed = false;
         vendorOrBusinessDetail?.page?.followersCount =
             vendorOrBusinessDetail?.page?.followersCount - 1;
-        followingVendors?.removeWhere((element) =>
-            element.followableId == vendorOrBusinessDetail!.page!.id!);
+        followingVendors?.removeWhere(
+            (element) => element.followableId == vendorOrBusinessDetail!.page!.id!);
         if ((followingVendors?.length ?? 0) < 15) {
-          getFollowingVendorsListing(
-              Get.find<UserController>().userModel.value.id!,
+          getFollowingVendorsListing(Get.find<UserController>().userModel.value.id!,
               type: PageTypeEnums.User.name);
         }
       }
@@ -597,10 +580,8 @@ class VendorController extends GetxController
   ///like button On tap
   ///
   likeButtonOnTap() async {
-    GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().likeRequest(
-            PageTypeEnums.Page.name,
-            vendorOrBusinessDetail!.page!.id!,
+    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>()
+        .likeRequest(PageTypeEnums.Page.name, vendorOrBusinessDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       vendorOrBusinessDetail?.page?.isLiked = true;
@@ -614,10 +595,8 @@ class VendorController extends GetxController
   ///like button On tap
   ///
   unlikeButtonOnTap() async {
-    GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().unlikeRequest(
-            PageTypeEnums.Page.name,
-            vendorOrBusinessDetail!.page!.id!,
+    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>()
+        .unlikeRequest(PageTypeEnums.Page.name, vendorOrBusinessDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       vendorOrBusinessDetail?.page?.isLiked = false;
@@ -635,11 +614,9 @@ class VendorController extends GetxController
     Get.find<StatesController>().currentId = vendorOrBusinessDetail!.page!.id!;
     Get.find<StatesController>()
         .updatePageStatesTotalCount(vendorOrBusinessDetail!.page!);
-    Get.find<StatesController>().getStatesListing(
-        vendorOrBusinessDetail!.page!.id!,
+    Get.find<StatesController>().getStatesListing(vendorOrBusinessDetail!.page!.id!,
         action: StatesEnums.Likers.name);
-    Get.find<StatesController>().getStatesListing(
-        vendorOrBusinessDetail!.page!.id!,
+    Get.find<StatesController>().getStatesListing(vendorOrBusinessDetail!.page!.id!,
         action: StatesEnums.Followers.name);
     Get.toNamed(
       routeViewVendorStats,
@@ -655,11 +632,9 @@ class VendorController extends GetxController
     Get.find<StatesController>().currentId = vendorOrBusinessDetail!.page!.id!;
     Get.find<StatesController>()
         .updatePageStatesTotalCount(vendorOrBusinessDetail!.page!);
-    Get.find<StatesController>().getStatesListing(
-        vendorOrBusinessDetail!.page!.id!,
+    Get.find<StatesController>().getStatesListing(vendorOrBusinessDetail!.page!.id!,
         action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(
-        vendorOrBusinessDetail!.page!.id!,
+    Get.find<StatesController>().getStatesListing(vendorOrBusinessDetail!.page!.id!,
         action: StatesEnums.Likers.name);
     Get.toNamed(
       routeViewVendorStats,
@@ -677,8 +652,7 @@ class VendorController extends GetxController
 
   ///create vendor or business request
   ///
-  Future<GeneralResponseModel?> createVendorRequest(
-      AddVendorModel addVendorModel) async {
+  Future<GeneralResponseModel?> createVendorRequest(AddVendorModel addVendorModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
@@ -694,8 +668,7 @@ class VendorController extends GetxController
         GlobalVendorModel? globalVendorModel =
             GlobalVendorModel.fromJson(generalResponseModel.data);
         globalVendorModel.page ??= page.Page();
-        globalVendorModel.page?.address =
-            addVendorModel.vendorDetailModel?.address;
+        globalVendorModel.page?.address = addVendorModel.vendorDetailModel?.address;
         myVendors ??= [];
         myVendors!.insert(0, globalVendorModel);
         localAddVendor.value = AddVendorModel();
@@ -730,12 +703,13 @@ class VendorController extends GetxController
                   myVendorPagination.currentPage!));
       if (generalResponseModel?.status?.success == true) {
         if (myVendorPagination.currentPage != 1) {
-          myVendors?.addAll(List<GlobalVendorModel>.from(generalResponseModel
-              ?.data
-              .map((e) => GlobalVendorModel.fromJson(e))).toList());
+          myVendors?.addAll(List<GlobalVendorModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
+              .toList());
         } else {
-          myVendors = List<GlobalVendorModel>.from(generalResponseModel?.data
-              .map((e) => GlobalVendorModel.fromJson(e))).toList();
+          myVendors = List<GlobalVendorModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
+              .toList();
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           myVendorPagination = generalResponseModel!.globalPaginationModel!;
@@ -852,8 +826,8 @@ class VendorController extends GetxController
       AddVendorModel addVendorModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      GeneralResponseModel? generalResponseModel = await VendorRepository()
-          .updateVendorBusinessContactInfoRepo(addVendorModel);
+      GeneralResponseModel? generalResponseModel =
+          await VendorRepository().updateVendorBusinessContactInfoRepo(addVendorModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         localAddVendor.value.vendorContactInfo = PartyContactInfoModel();
@@ -884,12 +858,11 @@ class VendorController extends GetxController
       {bool? isUpdate = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel = await CommonRepository()
-        .addUpdateVerificationDocumentsRepo(verificationModel,
-            isUpdate: isUpdate);
+        .addUpdateVerificationDocumentsRepo(verificationModel, isUpdate: isUpdate);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
-      localVerificationModel.value = VerificationModel(
-          documentType: VerificationDocumentsEnums.passport_id.name);
+      localVerificationModel.value =
+          VerificationModel(documentType: VerificationDocumentsEnums.passport_id.name);
       Util.dismiss();
       update();
       if (isUpdate == false) {
@@ -942,38 +915,33 @@ class VendorController extends GetxController
 
   ///get following vendors/businesses listing
   ///
-  getFollowingVendorsListing(int id,
-      {String? type, bool? updatePage = false}) async {
+  getFollowingVendorsListing(int id, {String? type, bool? updatePage = false}) async {
     int currentPage = 1;
     if (updatePage!) {
       currentPage = followingVendorPagination.currentPage! + 1;
     }
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .getStatesListingRepoFunction(ApiHelper()
-              .getCustomStatesListingParams(
-                  action: StatesEnums.Followings.name,
-                  type: PageTypeEnums.User.name,
-                  actionType: PageTypeEnums.Vendor.name,
-                  id: id,
-                  page: currentPage,
-                  perPage: 15));
+          .getStatesListingRepoFunction(ApiHelper().getCustomStatesListingParams(
+              action: StatesEnums.Followings.name,
+              type: PageTypeEnums.User.name,
+              actionType: PageTypeEnums.Vendor.name,
+              id: id,
+              page: currentPage,
+              perPage: 15));
       update();
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           followingVendors ??= [];
-          followingVendors?.addAll(
-              List<Following>.from(generalResponseModel?.data)
-                  .map((e) => Following.fromJson(e))
-                  .toList());
+          followingVendors?.addAll(List<Following>.from(generalResponseModel?.data)
+              .map((e) => Following.fromJson(e))
+              .toList());
         } else {
           followingVendors = List<Following>.from(
-                  generalResponseModel?.data.map((e) => Following.fromJson(e)))
-              .toList();
+              generalResponseModel?.data.map((e) => Following.fromJson(e))).toList();
         }
         followingVendorPagination =
-            generalResponseModel?.globalPaginationModel ??
-                GlobalPaginationModel();
+            generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);

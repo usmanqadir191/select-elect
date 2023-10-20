@@ -490,6 +490,18 @@ const List<Tab> homePoliticianProfile = [
   ),
 ];
 
+const List<Tab> businessProfileTab = [
+  Tab(
+    child: Text(AppTexts.details),
+  ),
+  Tab(
+    child: Text(AppTexts.products),
+  ),
+  Tab(
+    child: Text(AppTexts.services),
+  ),
+];
+
 const List<Tab> userProfileTabs = [
   Tab(
     child: Text(AppTexts.timeline),
