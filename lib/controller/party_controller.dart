@@ -184,8 +184,9 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   }
 
   void removeEmail(index) {
+    localAddParty.value.partyContactInfo?.emails?.removeAt(emailLists.indexOf(index));
+
     emailLists.remove(index);
-    emailLists.removeWhere((element) => index);
     update();
   }
 
@@ -200,6 +201,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   }
 
   void removePhone(index) {
+    localAddParty.value.partyContactInfo?.phone?.removeAt(phoneList.indexOf(index));
     phoneList.remove(index);
     update();
   }
@@ -1202,8 +1204,10 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///
   dataAssignmentToEmailFields(List<String> emails) {
     emailLists = [];
-    for (String email in emails) {
-      addNewEmailField(initialText: email);
+    if (emails.isNotEmpty) {
+      for (String email in emails) {
+        addNewEmailField(initialText: email);
+      }
     }
   }
 
@@ -1212,13 +1216,15 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   dataAssignmentToPhoneFields(List<String> phones) {
     phoneList = [];
     List<String> varPhones = [];
-    if (phones.length == 1) {
-      varPhones = phones[0].split(",");
-    } else {
-      varPhones = phones;
-    }
-    for (String phone in varPhones) {
-      addNewPhoneField(initialText: phone);
+    if (phones.isNotEmpty) {
+      if (phones.length == 1) {
+        varPhones = phones[0].split("-");
+      } else {
+        varPhones = phones;
+      }
+      for (String phone in varPhones) {
+        addNewPhoneField(initialText: phone);
+      }
     }
   }
 
