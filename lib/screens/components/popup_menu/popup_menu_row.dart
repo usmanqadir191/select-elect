@@ -16,7 +16,7 @@ class PopUpMenuItemRow extends StatelessWidget {
       children: [
         SvgPicture.asset(
           svg,
-          color: AppColors.white,
+          color: AppColors.generalPrimary,
           height: 24.h,
           width: 24.w,
         ),
@@ -28,7 +28,7 @@ class PopUpMenuItemRow extends StatelessWidget {
           child: Text(
             title,
             style: AppTextStyle.bodyNormalRegular
-                .copyWith(fontSize: 16.sp, color: AppColors.white),
+                .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
           ),
         ),
       ],

@@ -67,8 +67,7 @@ class CommonUserCard extends StatelessWidget {
                     width: 200.w,
                     height: 240.w,
                     alignment: Alignment.center,
-                    decoration:
-                        const BoxDecoration(color: AppColors.secondary100),
+                    decoration: const BoxDecoration(color: AppColors.secondary100),
                     child: Text(
                       splitFullNameToFirstAndLastName(name),
                       textAlign: TextAlign.center,
@@ -142,3 +141,131 @@ class CommonUserCard extends StatelessWidget {
     );
   }
 }
+
+// class CommonUCard extends StatelessWidget {
+//   final String? partyName;
+//   final bool isPolitician;
+//   final String name;
+//   final String imageUrl;
+//   final String followers;
+//   final int? isFollowed;
+//   final EdgeInsetsGeometry? margin;
+//   final Function()? onTap, followOnTap;
+//
+//   const CommonUCard({
+//     super.key,
+//     required this.isPolitician,
+//     required this.name,
+//     required this.followers,
+//     required this.imageUrl,
+//     this.partyName,
+//     this.margin,
+//     this.onTap,
+//     this.followOnTap,
+//     this.isFollowed = 0,
+//   });
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return GestureDetector(
+//       onTap: onTap,
+//       child: Container(
+//         decoration: BoxDecoration(
+//             border: Border.all(color: AppColors.generalTertiary),
+//             borderRadius: BorderRadius.circular(kBorderRadius8)),
+//         margin: margin ?? EdgeInsets.only(left: 16.w),
+//         child: Column(
+//           crossAxisAlignment: CrossAxisAlignment.start,
+//           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//           children: [
+//             ClipRRect(
+//               borderRadius: const BorderRadius.only(
+//                   topLeft: Radius.circular(6), topRight: Radius.circular(6)),
+//               child: CustomCachedNetworkImage(
+//                 imgUrl: imageUrl.contains("http") ? imageUrl : "$imagesBaseUrl$imageUrl",
+//                 height: 110.h,
+//                 width: 167.w,
+//                 errorImg: AppAssets.candidate,
+//                 boxFit: BoxFit.cover,
+//                 borderRadius: kBorderRadius8,
+//                 imageBorder: BorderRadius.only(
+//                   topLeft: Radius.circular(kBorderRadius8),
+//                   topRight: Radius.circular(kBorderRadius8),
+//                 ),
+//                 errorImage: Container(
+//                   height: 110.h,
+//                   width: 167.w,
+//                   alignment: Alignment.center,
+//                   decoration: const BoxDecoration(color: AppColors.secondary100),
+//                   child: Text(
+//                     splitFullNameToFirstAndLastName(name),
+//                     textAlign: TextAlign.center,
+//                     style: AppTextStyle.bodySmallBold.copyWith(
+//                       fontSize: 20.sp,
+//                       color: AppColors.secondary500,
+//                     ),
+//                   ),
+//                 ),
+//               ),
+//             ),
+//             Column(
+//               mainAxisAlignment: MainAxisAlignment.end,
+//               children: [
+//                 Container(
+//                   width: 100.w,
+//                   padding: EdgeInsets.symmetric(horizontal: 12.w),
+//                   child: Column(
+//                     crossAxisAlignment: CrossAxisAlignment.start,
+//                     children: [
+//                       if (isPolitician && partyName != null)
+//                         Text(
+//                           partyName ?? "",
+//                           style:
+//                               AppTextStyle.captionBold.copyWith(color: AppColors.primary),
+//                           maxLines: 1,
+//                         ),
+//                       Text(
+//                         name,
+//                         style: AppTextStyle.bodyNormalBold
+//                             .copyWith(color: AppColors.generalPrimary),
+//                         maxLines: 1,
+//                       ),
+//                       WidgetSpacer(
+//                         height: partyName == null ? 4 : 0.h,
+//                       ),
+//                       Text(
+//                         "$followers followers",
+//                         style: AppTextStyle.bodySmallRegular
+//                             .copyWith(color: AppColors.generalSecondary),
+//                       ),
+//                     ],
+//                   ),
+//                 ),
+//               ],
+//             ),
+//             WidgetSpacer(
+//               height: partyName == null ? 18.h : 16.h,
+//             ),
+//             SizedBox(
+//               height: 23.h,
+//               child: Padding(
+//                 padding: EdgeInsets.symmetric(horizontal: 12.w),
+//                 child: MainButton(
+//                   title: isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
+//                   isActive: true,
+//                   //  padding: EdgeInsets.symmetric(horizontal: 80.w, vertical: 6.h),
+//                   titleStyle: AppTextStyle.bodyNormalBold
+//                       .copyWith(fontSize: 16.sp, color: AppColors.background),
+//                   onTap: followOnTap,
+//                 ),
+//               ),
+//             ),
+//             WidgetSpacer(
+//               height: 8.h,
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }

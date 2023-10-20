@@ -1,11 +1,16 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -48,8 +53,7 @@ class HomeFindBallot extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.location,
-                      style: AppTextStyle.bodySmallMedium
-                          .copyWith(fontSize: 14.sp),
+                      style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
                     ),
                     WidgetSpacer(
                       height: 8.h,
@@ -57,43 +61,45 @@ class HomeFindBallot extends StatelessWidget {
                     SizedBox(
                       height: 50.h,
                       child: GooglePlaceAutoCompleteTextField(
-                        textEditingController:
-                            homeController.addressSearchController,
+                        textEditingController: homeController.addressSearchController,
                         googleAPIKey: "AIzaSyCNbXXyMiOPWI58Rxm6Pj8AxnJ_ytYKToU",
-                        textStyle: AppTextStyle.bodyNormalRegular
-                            .copyWith(height: 1.6),
+                        textStyle: AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
+
                         inputDecoration: InputDecoration(
                             isDense: true,
                             focusedBorder: InputBorder.none,
                             hintStyle: AppTextStyle.bodyNormalRegular.copyWith(
-                                color: AppColors.generalPlaceHolder,
-                                fontSize: 14.sp),
+                                color: AppColors.generalPlaceHolder, fontSize: 14.sp),
                             hintText: "Kansas, USA",
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 6.w, vertical: 4.h),
+                            contentPadding:
+                                EdgeInsets.symmetric(horizontal: 6.w, vertical: 4.h),
                             enabledBorder: InputBorder.none,
                             border: InputBorder.none,
                             errorBorder: InputBorder.none,
-                            suffixIcon: Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                SizedBox(
-                                  child: Center(
-                                    child: SvgPicture.asset(
-                                      AppAssets.marker,
-                                      height: 18.w,
-                                      width: 18.w,
+                            suffixIcon: GestureDetector(
+                              onTap: () {
+                                Get.find<UserController>().getCurrentPosition();
+                              },
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SizedBox(
+                                    child: Center(
+                                      child: SvgPicture.asset(
+                                        AppAssets.marker,
+                                        height: 18.w,
+                                        width: 18.w,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             )),
                         isCrossBtnShown: false,
-                        debounceTime: 800,
+                        debounceTime: 200,
                         // default 600 ms,
                         countries: const ["US"],
-                        // optional by default null is set
                         isLatLngRequired: true,
                         // if you required coordinates from place detail
                         getPlaceDetailWithLatLng: (Prediction prediction) {
@@ -101,7 +107,6 @@ class HomeFindBallot extends StatelessWidget {
                           print("placeDetails ${prediction.lng}");
                           homeController.update();
                         },
-                        // this callb
                         // ack is called when isLatLngRequired is true
                         itemClick: (Prediction prediction) {
                           homeController.addressSearchController.text =
@@ -117,11 +122,10 @@ class HomeFindBallot extends StatelessWidget {
                             child: Row(
                               children: [
                                 const Icon(Icons.location_on),
-                                const SizedBox(
-                                  width: 7,
+                                SizedBox(
+                                  width: 7.w,
                                 ),
-                                Expanded(
-                                    child: Text(prediction.description ?? ""))
+                                Expanded(child: Text(prediction.description ?? ""))
                               ],
                             ),
                           );
@@ -134,15 +138,13 @@ class HomeFindBallot extends StatelessWidget {
                     WidgetSpacer(
                       height: 16.h,
                     ),
-                    GetBuilder<AppConfigController>(
-                        builder: (appConfigController) {
+                    GetBuilder<AppConfigController>(builder: (appConfigController) {
                       return CommonDropdownFormField(
                         label: AppTexts.electionYear,
                         hintText: Text(
                           AppTexts.yearY,
                           style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 14.sp,
-                              color: AppColors.generalPlaceHolder),
+                              fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                         ),
                         items: (appConfigController.dbYears)
                             .map((String item) => DropdownMenuItem<String>(
@@ -186,24 +188,21 @@ class HomeFindBallot extends StatelessWidget {
                       child: MainButton(
                         title: AppTexts.search,
                         isActive: true,
-                        titleStyle: AppTextStyle.bodyNormalBold.copyWith(
-                            fontSize: 16.sp, color: AppColors.background),
+                        titleStyle: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.background),
                         onTap: () {
                           if (homeController.formKey.currentState!.validate()) {
                             homeController.formKey.currentState!.save();
                             homeController.findYourBallotListing = [];
                             homeController.update();
-                            if (homeController
-                                    .addressSearchController.text.isNotEmpty &&
-                                (homeController
-                                        .findYourBallotYear?.isNotEmpty ??
+                            if (homeController.addressSearchController.text.isNotEmpty &&
+                                (homeController.findYourBallotYear?.isNotEmpty ??
                                     false)) {
                               homeController.getFindYourBallotRequest(
                                   homeController.addressSearchController.text,
                                   homeController.findYourBallotYear!);
                             } else {
-                              Util.showErrorSnackBar(
-                                  "Add an address to proceed");
+                              Util.showErrorSnackBar("Add an address to proceed");
                             }
                           }
                         },

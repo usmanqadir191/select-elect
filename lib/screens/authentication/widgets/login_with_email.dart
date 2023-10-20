@@ -17,13 +17,11 @@ import 'package:select_elect/utils/extra_function.dart';
 class EmailLoginWidget extends StatelessWidget {
   final GlobalKey<FormState> emailFormKey;
 
-  const EmailLoginWidget({Key? key, required this.emailFormKey})
-      : super(key: key);
+  const EmailLoginWidget({Key? key, required this.emailFormKey}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(
-        builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
       return Form(
         key: emailFormKey,
         child: Column(
@@ -39,8 +37,7 @@ class EmailLoginWidget extends StatelessWidget {
                 autoFocused: true,
                 textInputAction: TextInputAction.next,
                 capitalization: TextCapitalization.none,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.email);
@@ -61,10 +58,10 @@ class EmailLoginWidget extends StatelessWidget {
                 outerLabelText: AppTexts.password,
                 capitalization: TextCapitalization.none,
                 textInputAction: TextInputAction.done,
-                obscure:
-                    authenticationController.checkPasswordEyeIconVisibility(),
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                hintText: "••••••",
+                helperText: AppTexts.passwordLength,
+                obscure: authenticationController.checkPasswordEyeIconVisibility(),
+                contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 onSaved: (value) {
                   authenticationController.updateUserLocaleModel(
                       value, UserDataEnums.password);
@@ -89,8 +86,7 @@ class EmailLoginWidget extends StatelessWidget {
                 children: [
                   Text(
                     AppTexts.forgotPassword,
-                    style: AppTextStyle.bodySmallBold
-                        .copyWith(color: AppColors.primary),
+                    style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
                   )
                 ],
               ),
@@ -105,8 +101,8 @@ class EmailLoginWidget extends StatelessWidget {
                   FocusScope.of(context).unfocus();
                   if (emailFormKey.currentState!.validate()) {
                     emailFormKey.currentState!.save();
-                    Get.find<AuthApiController>().loginWithEmail(
-                        authenticationController.userLocaleModel.value);
+                    Get.find<AuthApiController>()
+                        .loginWithEmail(authenticationController.userLocaleModel.value);
                   }
                 },
                 isActive: authenticationController.isEmailLoginButtonActive(),

@@ -53,8 +53,8 @@ class MyApp extends StatelessWidget {
               },
               getPages: Routes.routes,
               initialRoute: routeSplash,
-              defaultTransition: Transition.rightToLeft,
-              transitionDuration: const Duration(milliseconds: 300),
+              defaultTransition: Transition.fade,
+              transitionDuration: const Duration(milliseconds: 200),
             );
           }),
     );

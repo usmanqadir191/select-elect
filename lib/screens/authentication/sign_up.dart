@@ -20,13 +20,16 @@ class SignUpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(
-        builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
-          showBackButton: true,
-        ),
+            showBackButton: true,
+            onLeadingTap: () {
+              Get.back();
+              authenticationController.userLocaleModel.value.isTermsChecked = false;
+              authenticationController.userLocaleModel.value.isAgeFactorChecked = false;
+            }),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
           child: SingleChildScrollView(
