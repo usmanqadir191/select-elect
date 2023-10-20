@@ -293,14 +293,11 @@ class HomeController extends GetxController
   ///like button On tap
   ///
   likeAPost(int postId) async {
-    GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().likeRequest(
-            PageTypeEnums.Post.name,
-            postId,
+    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>()
+        .likeRequest(PageTypeEnums.Post.name, postId,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      int? index =
-          newsFeedListing?.indexWhere((element) => element.id == postId);
+      int? index = newsFeedListing?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
         newsFeedListing?[index].likesCount =
             (newsFeedListing?[index].likesCount ?? 0) + 1;
@@ -313,14 +310,11 @@ class HomeController extends GetxController
   ///un like button On tap
   ///
   unlikeAPost(int postId) async {
-    GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().unlikeRequest(
-            PageTypeEnums.Post.name,
-            postId,
+    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>()
+        .unlikeRequest(PageTypeEnums.Post.name, postId,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      int? index =
-          newsFeedListing?.indexWhere((element) => element.id == postId);
+      int? index = newsFeedListing?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
         newsFeedListing?[index].likesCount =
             (newsFeedListing?[index].likesCount ?? 0) - 1;
@@ -336,8 +330,8 @@ class HomeController extends GetxController
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().addCommentRequest(commentModel);
     if (generalResponse?.status?.success == true) {
-      int? index = newsFeedListing
-          ?.indexWhere((element) => element.id == commentModel.postId);
+      int? index =
+          newsFeedListing?.indexWhere((element) => element.id == commentModel.postId);
       if (index != null && index != -1) {
         newsFeedListing?[index].commentsCount =
             (newsFeedListing?[index].commentsCount ?? 0) + 1;
@@ -537,7 +531,7 @@ class HomeController extends GetxController
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "${compareResult.first.volunteerWorks?[i].volunteerTitle ?? ""} – ${compareResult.first.volunteerWorks?[i].organization ?? ""}",
+                        "${compareResult.first.volunteerWorks?[i].volunteerTitle ?? ""}${compareResult.first.volunteerWorks![i].volunteerTitle != null && compareResult.first.volunteerWorks![i].volunteerTitle!.isNotEmpty && compareResult.first.volunteerWorks?[i].organization != null ? " - " : ""}${compareResult.first.volunteerWorks?[i].organization ?? ""}",
                         style: AppTextStyle.bodySmallBold,
                       ),
                       GeneralExpandableText(
@@ -573,7 +567,7 @@ class HomeController extends GetxController
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "${compareResult.last.volunteerWorks?[i].volunteerTitle ?? ""} – ${compareResult.last.volunteerWorks?[i].organization ?? ""}",
+                        "${compareResult.last.volunteerWorks?[i].volunteerTitle ?? ""}${compareResult.last.volunteerWorks![i].volunteerTitle != null && compareResult.last.volunteerWorks![i].volunteerTitle!.isNotEmpty && compareResult.last.volunteerWorks![i].organization != null ? " - " : ""}${compareResult.last.volunteerWorks?[i].organization ?? ""}",
                         style: AppTextStyle.bodySmallBold,
                       ),
                       GeneralExpandableText(

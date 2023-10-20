@@ -52,6 +52,8 @@ class PartyController extends GetxController
   Rx<VerificationModel> localVerificationModel = VerificationModel(
           documentType: VerificationDocumentsEnums.passport_id.name)
       .obs;
+  Rx<VerificationModel> localVerificationModel =
+      VerificationModel(documentType: VerificationDocumentsEnums.passport_id.name).obs;
   List<AddNewEmailField> emailLists = [];
   List<AddNewPhoneNumber> phoneList = [];
   RxBool partyISPublic = true.obs;
@@ -191,8 +193,9 @@ class PartyController extends GetxController
   }
 
   void removeEmail(index) {
+    localAddParty.value.partyContactInfo?.emails?.removeAt(emailLists.indexOf(index));
+
     emailLists.remove(index);
-    emailLists.removeWhere((element) => index);
     update();
   }
 
@@ -207,6 +210,7 @@ class PartyController extends GetxController
   }
 
   void removePhone(index) {
+    localAddParty.value.partyContactInfo?.phone?.removeAt(phoneList.indexOf(index));
     phoneList.remove(index);
     update();
   }
@@ -285,8 +289,7 @@ class PartyController extends GetxController
     partyListingScrollController!.addListener(() {
       if (partyListingScrollController!.position.maxScrollExtent ==
           partyListingScrollController!.position.pixels) {
-        if (myPartiesPaginationModel.currentPage! <
-            myPartiesPaginationModel.lastPage!) {
+        if (myPartiesPaginationModel.currentPage! < myPartiesPaginationModel.lastPage!) {
           getMyPartiesListingRequest(updatePage: true);
         }
       }
@@ -302,8 +305,7 @@ class PartyController extends GetxController
           followingPartiesScrollController.position.pixels) {
         if (followingPartiesPagination.currentPage! <
             followingPartiesPagination.lastPage!) {
-          getFollowingPartiesListing(
-              Get.find<UserController>().userModel.value.id!,
+          getFollowingPartiesListing(Get.find<UserController>().userModel.value.id!,
               updatePage: true);
         }
       }
@@ -319,8 +321,7 @@ class PartyController extends GetxController
           followingOrgScrollController.position.pixels) {
         if (followingOrganizationsPagination.currentPage! <
             followingOrganizationsPagination.lastPage!) {
-          getFollowingOrganizationsListing(
-              Get.find<UserController>().userModel.value.id!,
+          getFollowingOrganizationsListing(Get.find<UserController>().userModel.value.id!,
               updatePage: true);
         }
       }
@@ -513,8 +514,7 @@ class PartyController extends GetxController
         Get.find<AppConfigController>().partyAffiliations.first;
     localAddParty.value.partyDetails.organizationIdeology =
         Get.find<AppConfigController>().organizationIdeology.first;
-    localAddParty.value.partyDetails.state =
-        Get.find<AppConfigController>().states.first;
+    localAddParty.value.partyDetails.state = Get.find<AppConfigController>().states.first;
     localAddParty.value.partyDetails.county =
         localAddParty.value.partyDetails.state?.stateCounties?.first;
   }
@@ -524,8 +524,7 @@ class PartyController extends GetxController
   pickCoverPicture(String type) {
     localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
     Util.editProfilePicture(AppTexts.editCoverPicture, () async {
-      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
-          .then(
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false).then(
         (value) {
           if (value != null) {
             localAddParty.value.coverPhoto = File(value[0].path);
@@ -577,8 +576,7 @@ class PartyController extends GetxController
         null,
         pageTypeEnums: pageTypeEnums);
     Get.put(PoliticianController(isPrivateView: false.obs));
-    Get.toNamed(routeEndorse)
-        ?.then((value) => Get.delete<PoliticianController>());
+    Get.toNamed(routeEndorse)?.then((value) => Get.delete<PoliticianController>());
   }
 
   ///function to route the user to become a volunteer screen
@@ -1249,21 +1247,19 @@ class PartyController extends GetxController
       localAddParty.value.partyDetails.address = partyDetail?.page?.address;
       if (partyDetail?.level != null) {
         localAddParty.value.partyDetails.partyLevel =
-            Get.find<AppConfigController>()
-                .getLevelObjectFromId(partyDetail!.level!.id!);
+            Get.find<AppConfigController>().getLevelObjectFromId(partyDetail!.level!.id!);
       }
       if (partyDetail?.state != null) {
-        localAddParty.value.partyDetails.state = Get.find<AppConfigController>()
-            .getStateObjectFromId(partyDetail!.state!.id!);
+        localAddParty.value.partyDetails.state =
+            Get.find<AppConfigController>().getStateObjectFromId(partyDetail!.state!.id!);
       }
       if (partyDetail?.state != null && partyDetail?.county != null) {
-        localAddParty.value.partyDetails.county =
-            Get.find<AppConfigController>().getCountyObjectFromStateAndCountyId(
+        localAddParty.value.partyDetails.county = Get.find<AppConfigController>()
+            .getCountyObjectFromStateAndCountyId(
                 partyDetail!.state!.id!, partyDetail!.county!.id!);
       }
       localAddParty.value.partyDetails.about = partyDetail?.page?.about;
-      localAddParty.value.partyDetails.missionStatement =
-          partyDetail?.missionStatement;
+      localAddParty.value.partyDetails.missionStatement = partyDetail?.missionStatement;
       if (partyDetail?.partisanship != null) {
         if (partyDetail?.partisanship == 1) {
           localAddParty.value.partyDetails.partisanship = partisanship[0];
@@ -1272,19 +1268,18 @@ class PartyController extends GetxController
         }
       }
       if (partyDetail?.ideology != null) {
-        localAddParty.value.partyDetails.ideology =
-            Get.find<AppConfigController>().getOrganizationIdeologyFromId(
+        localAddParty.value.partyDetails.ideology = Get.find<AppConfigController>()
+            .getOrganizationIdeologyFromId(
                 int.parse(partyDetail!.ideology!.id.toString()));
       }
       if (partyDetail?.ideologyId != null) {
-        localAddParty.value.partyDetails.ideology =
-            Get.find<AppConfigController>().getOrganizationIdeologyFromId(
-                int.parse(partyDetail!.ideologyId.toString()));
+        localAddParty.value.partyDetails.ideology = Get.find<AppConfigController>()
+            .getOrganizationIdeologyFromId(int.parse(partyDetail!.ideologyId.toString()));
       }
       if (partyDetail?.type != null) {
         localAddParty.value.partyDetails.organizationType =
-            Get.find<AppConfigController>().getOrganizationTypeFromId(
-                int.parse(partyDetail!.type!.id.toString()));
+            Get.find<AppConfigController>()
+                .getOrganizationTypeFromId(int.parse(partyDetail!.type!.id.toString()));
       }
       if (partyDetail?.page?.partyAffiliationId != null) {
         localAddParty.value.partyDetails.partyAffiliation =
@@ -1329,8 +1324,10 @@ class PartyController extends GetxController
   ///
   dataAssignmentToEmailFields(List<String> emails) {
     emailLists = [];
-    for (String email in emails) {
-      addNewEmailField(initialText: email);
+    if (emails.isNotEmpty) {
+      for (String email in emails) {
+        addNewEmailField(initialText: email);
+      }
     }
   }
 
@@ -1339,13 +1336,15 @@ class PartyController extends GetxController
   dataAssignmentToPhoneFields(List<String> phones) {
     phoneList = [];
     List<String> varPhones = [];
-    if (phones.length == 1) {
-      varPhones = phones[0].split(",");
-    } else {
-      varPhones = phones;
-    }
-    for (String phone in varPhones) {
-      addNewPhoneField(initialText: phone);
+    if (phones.isNotEmpty) {
+      if (phones.length == 1) {
+        varPhones = phones[0].split("-");
+      } else {
+        varPhones = phones;
+      }
+      for (String phone in varPhones) {
+        addNewPhoneField(initialText: phone);
+      }
     }
   }
 
@@ -1472,8 +1471,7 @@ class PartyController extends GetxController
         }
         checkForDetailList(partyDetail);
         update();
-        getPoliticiansTimelineListing(partyDetail!.page!.id!,
-            isPrivate: isPrivate);
+        getPartyOrgTimelineListing(partyDetail!.page!.id!, isPrivate: isPrivate);
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         partyDetail = GlobalPartyDetailModel();
@@ -1576,7 +1574,7 @@ class PartyController extends GetxController
   ///
   ///get timeline listing
   ///
-  getPoliticiansTimelineListing(int id,
+  getPartyOrgTimelineListing(int id,
       {bool? updatePage = false, isPrivate = false}) async {
     GeneralResponseModel? generalResponseModel = await CommonApiController()
         .getTimelineRequestForAllTypeOfPages(id,
@@ -1719,8 +1717,7 @@ class PartyController extends GetxController
         }
         checkForDetailList(partyDetail);
         update();
-        getPoliticiansTimelineListing(partyDetail!.page!.id!,
-            isPrivate: isPrivate);
+        getPartyOrgTimelineListing(partyDetail!.page!.id!, isPrivate: isPrivate);
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         partyDetail = GlobalPartyDetailModel();
