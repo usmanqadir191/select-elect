@@ -60,6 +60,8 @@ class ProfileStateVolunteer extends StatelessWidget {
                     return Container(
                       margin: EdgeInsets.only(bottom: 24.h),
                       child: UsersListItemWidget(
+                        imagePath: statesController
+                            .volunteersListing?[index].userGlobal?.profileImage,
                         title: (statesController.volunteersListing?[index]
                                     .userGlobal?.firstName ??
                                 "") +

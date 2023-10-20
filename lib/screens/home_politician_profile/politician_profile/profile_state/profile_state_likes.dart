@@ -82,6 +82,8 @@ class ProfileStateLikes extends StatelessWidget {
                       return Container(
                         margin: EdgeInsets.only(bottom: 22.h),
                         child: UsersListItemWidget(
+                          imagePath: statesController
+                              .likers?[index].followerable?.profileImage,
                           title:
                               "${statesController.likers?[index].followerable?.firstName ?? ""} ${statesController.likers?[index].followerable?.lastName ?? ""}",
                           isFollowed: index % 2 == 0 ? false : true,

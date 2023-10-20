@@ -19,7 +19,7 @@ class PoliticianStats extends StatelessWidget {
   final String? partyName, state, county;
   final String politicianName, positionDate;
   final String? position;
-  final String followers, endorsements, likes, volunteers;
+  final String followers, endorsements, likes, volunteers, endorsedCount;
   final AnnounceCandidacyModel? announceCandidacyModel;
   final bool? isPrivateView,
       isPosition,
@@ -72,6 +72,7 @@ class PoliticianStats extends StatelessWidget {
     this.isLiked = 0,
     this.isEndorsed = false,
     this.isVolunteered = false,
+    required this.endorsedCount,
   });
 
   @override
@@ -174,6 +175,14 @@ class PoliticianStats extends StatelessWidget {
                         onTap: endorsementOnTap,
                         child: commonStateCount(
                             AppTexts.endorsements, endorsements)),
+                  ),
+
+                  ///endorsements count and on tap
+                  Expanded(
+                    child: GestureDetector(
+                        onTap: endorseByOnTap,
+                        child:
+                            commonStateCount(AppTexts.endorsed, endorsedCount)),
                   ),
 
                   ///endorsed count and on tap

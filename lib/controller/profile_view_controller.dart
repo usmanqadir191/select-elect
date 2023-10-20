@@ -262,6 +262,7 @@ class ProfileViewController extends GetxController
         userGlobal.value.followersCount ??= 0;
         userGlobal.value.followersCount = userGlobal.value.followersCount! + 1;
       }
+      addBackToDiscoverOnUnFollow();
       Get.find<DiscoverSearchController>()
           .followUnFollowEffectForUsers(followableId);
       Get.find<DiscoverSearchController>().update();
@@ -278,6 +279,39 @@ class ProfileViewController extends GetxController
         }
       }
     }
+  }
+
+  ///add profile back to discover on unfollow
+  ///
+  addBackToDiscoverOnUnFollow() {
+    DiscoverSearchController discoverSearchController =
+        Get.find<DiscoverSearchController>();
+
+    try {
+      UserGlobal? discoverModel = userGlobal.value;
+      discoverSearchController.discoverMainModel?.suggestedUsers
+          ?.add(discoverModel);
+      if (discoverSearchController.searchController.text.isNotEmpty) {
+        log(discoverSearchController.searchController.text);
+        if (("${userGlobal.value.firstName!} ${userGlobal.value.lastName!}")
+            .toLowerCase()
+            .contains(
+                discoverSearchController.searchController.text.toLowerCase())) {
+          discoverSearchController.discoverSearchModel?.suggestedUsers ??= [];
+          discoverSearchController.discoverSearchModel?.suggestedUsers
+              ?.add(discoverModel);
+        }
+      }
+
+      if ((discoverSearchController.suggestedUsersListing?.length ?? 0) <
+          (discoverSearchController.suggestedUsersPagination.currentPage! *
+              10)) {
+        discoverSearchController.suggestedUsersListing?.add(discoverModel);
+      }
+    } catch (e) {
+      log("exception in adding back to discover: ${e.toString()}");
+    }
+    discoverSearchController.update();
   }
 
   ///get listing of timeline posts

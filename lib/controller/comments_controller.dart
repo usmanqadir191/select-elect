@@ -25,6 +25,7 @@ class CommentsController extends GetxController {
     if (globalTimelineModel != null) {
       log("getting comments");
       getCommentsListingRequest(globalTimelineModel!.id!);
+      commentLocaleModel.value.postId = globalTimelineModel!.id!;
     }
     super.onInit();
     ever(isBottomSheetOpened, (value) {

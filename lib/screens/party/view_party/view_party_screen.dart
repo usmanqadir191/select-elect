@@ -164,6 +164,8 @@ class ViewPartyScreen extends StatelessWidget {
                                         "${partyController.partyDetail?.page?.followersCount}",
                                     endorsements:
                                         "${partyController.partyDetail?.page?.endorsementsCount}",
+                                    endorsedCount:
+                                        "${partyController.partyDetail?.page?.endorsedCount ?? 0}",
                                     likes:
                                         "${partyController.partyDetail?.page?.likesCount}",
                                     isLiked: partyController
@@ -195,13 +197,11 @@ class ViewPartyScreen extends StatelessWidget {
                                     },
                                     likesOnTap: () {
                                       partyController.updateStatInfoTab(3);
-                                      Get.toNamed(routeViewPartyStat,
-                                          arguments: isPrivateView!);
+                                      partyController.likesOnTap();
                                     },
                                     volunteerOnTap: () {
                                       partyController.updateStatInfoTab(4);
-                                      Get.toNamed(routeViewPartyStat,
-                                          arguments: isPrivateView!);
+                                      partyController.volunteers();
                                     },
                                     isFollowed: partyController.partyDetail
                                                 ?.page?.isFollowed ==
@@ -248,7 +248,7 @@ class ViewPartyScreen extends StatelessWidget {
                                     followers:
                                         "${partyController.partyDetail?.page?.followersCount}",
                                     endorsements:
-                                        "${partyController.partyDetail?.page?.endorsementsCount}",
+                                        "${partyController.partyDetail?.page?.endorsedCount}",
                                     likes:
                                         "${partyController.partyDetail?.page?.likesCount}",
                                     volunteers:
@@ -268,7 +268,7 @@ class ViewPartyScreen extends StatelessWidget {
                                         .partyDetail?.page?.isVolunteered,
                                     likesOnTap: () {
                                       partyController.updateIsParty(false);
-                                      partyController.updateStatInfoTab(2);
+
                                       partyController.likesOnTap();
                                     },
                                     followOnTap: partyController.partyDetail
@@ -290,9 +290,11 @@ class ViewPartyScreen extends StatelessWidget {
                                             true
                                         ? partyController.unlikeButtonOnTap
                                         : partyController.likeButtonOnTap,
-                                    followerOnTap:
-                                        partyController.followersOnTap,
-                                    endorsedOnTap: partyController.endorsedOnTap,
+                                    followerOnTap: () {
+                                      partyController.followersOnTap();
+                                    },
+                                    endorsedOnTap:
+                                        partyController.endorsedOnTap,
                                     volunteerOnTap: partyController.volunteers,
                                     becomeVolunteerOnTap: () {
                                       partyController.goToVolunteerRoute(

@@ -15,6 +15,7 @@ import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/discover/discover_politician.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
@@ -875,22 +876,7 @@ class PoliticianController extends GetxController
       if (Get.isRegistered<DiscoverSearchController>()) {
         DiscoverSearchController discoverSearchController =
             Get.find<DiscoverSearchController>();
-        // discoverSearchController.followUnFollowEffectForOrganization(
-        //     politicianDetail!.page!.id!,
-        //     isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-        //     isUnfollow: true);
-        // discoverSearchController.followUnFollowEffectForPoliticalParty(
-        //     politicianDetail!.page!.id!,
-        //     isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-        //     isUnfollow: true);
-        // discoverSearchController.followUnFollowEffectForUsers(
-        //     politicianDetail!.page!.id!,
-        //     isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-        //     isUnfollow: true);
-        // discoverSearchController.followUnFollowEffectForVendor(
-        //     politicianDetail!.page!.id!,
-        //     isGeneralSearch: discoverSearchController.isGeneralSearch.value,
-        //     isUnfollow: true);
+        addBackToDiscoverOnUnFollow();
         discoverSearchController.followUnFollowEffectForPolitician(
             politicianDetail!.page!.id!,
             isGeneralSearch: discoverSearchController.isGeneralSearch.value,
@@ -906,6 +892,53 @@ class PoliticianController extends GetxController
         politicianDetail!.page!.id!,
       );
     }
+  }
+
+  ///add profile back to discover on unfollow
+  ///
+  addBackToDiscoverOnUnFollow() {
+    DiscoverSearchController discoverSearchController =
+        Get.find<DiscoverSearchController>();
+    log("in add back model");
+    try {
+      if (politicianDetail != null) {
+        log("in discover main model");
+        DiscoverPolitician? discoverPolitician = DiscoverPolitician(
+            politicianDetails: politicianDetail!,
+            page: politicianDetail!.page!,
+            followers: politicianDetail!.page!.followersCount ?? 0);
+        log("politician: ${discoverPolitician.politicianDetails?.toJson()}");
+        log("in discover main model");
+        discoverSearchController.discoverMainModel?.suggestedPoliticians
+            ?.add(discoverPolitician);
+        if (discoverSearchController.searchController.text.isNotEmpty) {
+          log("in discover search model");
+          log(discoverSearchController.searchController.text);
+          if (politicianDetail?.page?.displayName?.toLowerCase().contains(
+                  discoverSearchController.searchController.text
+                      .toLowerCase()) ??
+              false) {
+            log("in discover search model");
+            discoverSearchController
+                .discoverSearchModel?.suggestedPoliticians ??= [];
+            discoverSearchController.discoverSearchModel?.suggestedPoliticians
+                ?.add(discoverPolitician);
+          }
+        }
+        if ((discoverSearchController.suggestedPoliticiansListing?.length ??
+                0) <
+            (discoverSearchController
+                    .suggestedPoliticiansPagination.currentPage! *
+                10)) {
+          log("in discover see all model");
+          discoverSearchController.suggestedPoliticiansListing
+              ?.add(discoverPolitician);
+        }
+      }
+    } catch (e) {
+      log("exception in adding back to discover: ${e.toString()}");
+    }
+    discoverSearchController.update();
   }
 
   ///like button On tap

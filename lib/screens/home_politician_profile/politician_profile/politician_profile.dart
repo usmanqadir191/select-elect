@@ -233,6 +233,10 @@ class PoliticianProfile extends StatelessWidget {
                                 followers: politicianController
                                     .politicianDetail!.page!.followersCount
                                     .toString(),
+                                endorsedCount: politicianController
+                                        .politicianDetail!.page!.endorsedCount
+                                        ?.toString() ??
+                                    "0",
                                 endorsements: politicianController
                                         .politicianDetail!
                                         .page!

@@ -389,18 +389,22 @@ class DiscoverSearchController extends GetxController implements GetxService {
               ?.removeWhere((element) => element.page?.id == followableId);
         }
       } else {
-        discoverMainModel?.suggestedPoliticians
-            ?.removeWhere((element) => element.page?.id == followableId);
-        discoverSearchModel?.suggestedPoliticians
-            ?.removeWhere((element) => element.page?.id == followableId);
-        suggestedPoliticiansListing
-            ?.removeWhere((element) => element.page?.id == followableId);
+        if (isUnfollow == false) {
+          discoverMainModel?.suggestedPoliticians
+              ?.removeWhere((element) => element.page?.id == followableId);
+          discoverSearchModel?.suggestedPoliticians
+              ?.removeWhere((element) => element.page?.id == followableId);
+          suggestedPoliticiansListing
+              ?.removeWhere((element) => element.page?.id == followableId);
+        }
       }
-      if ((discoverMainModel?.suggestedPoliticians?.length ?? 0) < 10) {
-        getDiscoverMainData();
-      }
-      if ((suggestedPoliticiansListing?.length ?? 0) < 10) {
-        getSuggestedSeeAllListing(pageType: PageTypeEnums.Politician.name);
+      if (isUnfollow == false) {
+        if ((discoverMainModel?.suggestedPoliticians?.length ?? 0) < 10) {
+          getDiscoverMainData();
+        }
+        if ((suggestedPoliticiansListing?.length ?? 0) < 10) {
+          getSuggestedSeeAllListing(pageType: PageTypeEnums.Politician.name);
+        }
       }
     } catch (e) {
       log("exception in follow/unfollow effect for politician");
@@ -438,18 +442,22 @@ class DiscoverSearchController extends GetxController implements GetxService {
               ?.removeWhere((element) => element.page?.id == followableId);
         }
       } else {
-        discoverMainModel?.suggestedOrganizations
-            ?.removeWhere((element) => element.page?.id == followableId);
-        discoverSearchModel?.suggestedOrganizations
-            ?.removeWhere((element) => element.page?.id == followableId);
-        suggestedOrganizationsListing
-            ?.removeWhere((element) => element.page?.id == followableId);
+        if (isUnfollow == false) {
+          discoverMainModel?.suggestedOrganizations
+              ?.removeWhere((element) => element.page?.id == followableId);
+          discoverSearchModel?.suggestedOrganizations
+              ?.removeWhere((element) => element.page?.id == followableId);
+          suggestedOrganizationsListing
+              ?.removeWhere((element) => element.page?.id == followableId);
+        }
       }
-      if ((discoverMainModel?.suggestedOrganizations?.length ?? 0) < 10) {
-        getDiscoverMainData();
-      }
-      if ((suggestedOrganizationsListing?.length ?? 0) < 10) {
-        getSuggestedSeeAllListing(pageType: PageTypeEnums.Organization.name);
+      if (isUnfollow == false) {
+        if ((discoverMainModel?.suggestedOrganizations?.length ?? 0) < 10) {
+          getDiscoverMainData();
+        }
+        if ((suggestedOrganizationsListing?.length ?? 0) < 10) {
+          getSuggestedSeeAllListing(pageType: PageTypeEnums.Organization.name);
+        }
       }
     } catch (e) {
       log("exception in follow/unfollow effect for organizations");
@@ -486,18 +494,22 @@ class DiscoverSearchController extends GetxController implements GetxService {
               ?.removeWhere((element) => element.page?.id == followableId);
         }
       } else {
-        discoverMainModel?.suggestedVendors
-            ?.removeWhere((element) => element.page?.id == followableId);
-        discoverSearchModel?.suggestedVendors
-            ?.removeWhere((element) => element.page?.id == followableId);
-        suggestedVendorsListing
-            ?.removeWhere((element) => element.page?.id == followableId);
+        if (isUnfollow == false) {
+          discoverMainModel?.suggestedVendors
+              ?.removeWhere((element) => element.page?.id == followableId);
+          discoverSearchModel?.suggestedVendors
+              ?.removeWhere((element) => element.page?.id == followableId);
+          suggestedVendorsListing
+              ?.removeWhere((element) => element.page?.id == followableId);
+        }
       }
-      if ((discoverMainModel?.suggestedVendors?.length ?? 0) < 10) {
-        getDiscoverMainData();
-      }
-      if ((suggestedVendorsListing?.length ?? 0) < 10) {
-        getSuggestedSeeAllListing(pageType: PageTypeEnums.Vendor.name);
+      if (isUnfollow == false) {
+        if ((discoverMainModel?.suggestedVendors?.length ?? 0) < 10) {
+          getDiscoverMainData();
+        }
+        if ((suggestedVendorsListing?.length ?? 0) < 10) {
+          getSuggestedSeeAllListing(pageType: PageTypeEnums.Vendor.name);
+        }
       }
     } catch (e) {
       log("exception in follow/unfollow effect for vendor");
@@ -528,21 +540,25 @@ class DiscoverSearchController extends GetxController implements GetxService {
               ?.removeWhere((element) => element.id == followableId);
         }
       } else {
-        discoverMainModel?.suggestedUsers
-            ?.removeWhere((element) => element.id == followableId);
-        discoverSearchModel?.suggestedUsers
-            ?.removeWhere((element) => element.id == followableId);
-        suggestedUsersListing
-            ?.removeWhere((element) => element.id == followableId);
-        getDiscoverMainData();
-        getDiscoverMainData(searchText: searchController.text);
-        getSuggestedSeeAllListing(pageType: PageTypeEnums.User.name);
+        if (isUnfollow == false) {
+          discoverMainModel?.suggestedUsers
+              ?.removeWhere((element) => element.id == followableId);
+          discoverSearchModel?.suggestedUsers
+              ?.removeWhere((element) => element.id == followableId);
+          suggestedUsersListing
+              ?.removeWhere((element) => element.id == followableId);
+          getDiscoverMainData();
+          getDiscoverMainData(searchText: searchController.text);
+          getSuggestedSeeAllListing(pageType: PageTypeEnums.User.name);
+        }
       }
-      if ((discoverMainModel?.suggestedUsers?.length ?? 0) < 10) {
-        getDiscoverMainData();
-      }
-      if ((suggestedUsersListing?.length ?? 0) < 10) {
-        getSuggestedSeeAllListing(pageType: PageTypeEnums.User.name);
+      if (isUnfollow == false) {
+        if ((discoverMainModel?.suggestedUsers?.length ?? 0) < 10) {
+          getDiscoverMainData();
+        }
+        if ((suggestedUsersListing?.length ?? 0) < 10) {
+          getSuggestedSeeAllListing(pageType: PageTypeEnums.User.name);
+        }
       }
     } catch (e) {
       log("exception in follow/unfollow effect for users");

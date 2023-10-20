@@ -424,13 +424,13 @@ class HomeBallotCompareResult extends StatelessWidget {
                                 TableRow(children: [
                                   TableRowTile(
                                     value:
-                                        "${homeController.compareResult.first.page?.endorsedCount ?? 0}",
+                                        "${homeController.compareResult.first.page?.endorsementsCount ?? 0}",
                                     heading: AppTexts.endorsements,
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                   TableRowTile(
                                     value:
-                                        "${homeController.compareResult.last.page?.endorsedCount ?? 0}",
+                                        "${homeController.compareResult.last.page?.endorsementsCount ?? 0}",
                                     heading: AppTexts.endorsements,
                                     style: AppTextStyle.bodySmallBold,
                                   ),

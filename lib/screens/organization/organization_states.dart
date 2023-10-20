@@ -125,8 +125,7 @@ class OrganizationStats extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                     onTap: endorsedOnTap,
-                    child:
-                        commonStateCount(AppTexts.endorsements, endorsements)),
+                    child: commonStateCount(AppTexts.endorsed, endorsements)),
               ),
 
               ///endorsed count and on tap
@@ -169,20 +168,20 @@ class OrganizationStats extends StatelessWidget {
                     WidgetSpacer(
                       width: 8.w,
                     ),
-                    Expanded(
-                      child: MainButton(
-                          title: isEndorsed!
-                              ? AppTexts.endorsed
-                              : AppTexts.endorse,
-                          isActive: true,
-                          isOutlined: true,
-                          titleStyle: AppTextStyle.bodySmallBold
-                              .copyWith(color: AppColors.generalPrimary),
-                          onTap: isEndorsed! ? null : endorseOnTap),
-                    ),
-                    WidgetSpacer(
-                      width: 8.w,
-                    ),
+                    // Expanded(
+                    //   child: MainButton(
+                    //       title: isEndorsed!
+                    //           ? AppTexts.endorsed
+                    //           : AppTexts.endorse,
+                    //       isActive: true,
+                    //       isOutlined: true,
+                    //       titleStyle: AppTextStyle.bodySmallBold
+                    //           .copyWith(color: AppColors.generalPrimary),
+                    //       onTap: isEndorsed! ? null : endorseOnTap),
+                    // ),
+                    // WidgetSpacer(
+                    //   width: 8.w,
+                    // ),
                     CommonIconButton(
                         svg: isLiked! ? AppAssets.likedSvg : AppAssets.linkSvg,
                         onTap: likeOnTap ?? () {}),

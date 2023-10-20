@@ -75,12 +75,13 @@ class PartyStates extends StatelessWidget {
                         controller: partyController.tabController,
                         children: [
                           const ProfileStateFollowers(),
-                          Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 16.w),
-                              child: ProfileStateEndorsement(
-                                title: AppTexts.endorsements,
-                                isPrivateView: isPrivateView,
-                              )),
+                          if (partyController.isParty.isTrue)
+                            Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                child: ProfileStateEndorsement(
+                                  title: AppTexts.endorsements,
+                                  isPrivateView: isPrivateView,
+                                )),
                           Padding(
                               padding: EdgeInsets.symmetric(horizontal: 16.w),
                               child: const UserProfileStateEndorsed()),
