@@ -622,6 +622,7 @@ class CommonApiController extends GetxController implements GetxService {
         request.files.add(multipartFile);
       }
       request.fields.addAll(fields);
+      request.headers.addAll(ApiHelper().getAuthHeader());
       dynamic response =
           await CommonRepository().multiPartRequestRepoFunction(request);
       return GeneralResponseModel.fromJson(response);
@@ -688,11 +689,12 @@ class CommonApiController extends GetxController implements GetxService {
 
   ///function to get comments listing on a post
   ///
-  Future<GeneralResponseModel?> getCommentsListingRequest(int id) async {
+  Future<GeneralResponseModel?> getCommentsListingRequest(
+      int id, int? page) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
-          await CommonRepository().getCommentListingRepo(id);
+          await CommonRepository().getCommentListingRepo(id, page);
       log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();

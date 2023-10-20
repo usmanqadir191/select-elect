@@ -7,11 +7,13 @@ class GlobalPartyDetailModel {
   GlobalPartyDetailModel({
     this.id,
     this.name,
+    this.partisanship = 0,
     this.isUnionShop,
     this.level,
     this.partyAffiliationId,
     this.state,
     this.county,
+    this.type,
     this.ideologyId,
     this.missionStatement,
     this.manifesto,
@@ -39,7 +41,13 @@ class GlobalPartyDetailModel {
     } else {
       ideology = null;
     }
+    if (json['organization_type_id'] != null) {
+      type = GlobalPartyLevelModel.fromJson(json['organization_type_id']);
+    } else {
+      type = null;
+    }
     missionStatement = json['mission_statement'];
+    partisanship = json['partisanship'] ?? 0;
     manifesto = json['manifesto'];
     page = json['page'] != null ? Page.fromJson(json['page']) : null;
   }
@@ -47,12 +55,14 @@ class GlobalPartyDetailModel {
   int? id;
   String? name;
   int? isUnionShop;
+  int? partisanship;
   GlobalPartyLevelModel? level;
   dynamic partyAffiliationId;
   GlobalStateModel? state;
   GlobalCountyModel? county;
   String? ideologyId;
   GlobalPartyLevelModel? ideology;
+  GlobalPartyLevelModel? type;
   dynamic missionStatement;
   dynamic manifesto;
   Page? page;

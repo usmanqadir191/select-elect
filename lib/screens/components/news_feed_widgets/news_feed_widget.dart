@@ -166,9 +166,10 @@ class NewsFeedWidget extends StatelessWidget {
                 )
               ],
             ),
-            WidgetSpacer(
-              height: 12.h,
-            ),
+            if (globalTimelineModel?.description?.isNotEmpty ?? false)
+              WidgetSpacer(
+                height: 12.h,
+              ),
             PostCaptionWidget(
               isIssue: isIssue,
               issueText: globalTimelineModel?.description ?? "",
@@ -176,9 +177,10 @@ class NewsFeedWidget extends StatelessWidget {
               isExpanded: globalTimelineModel?.isExpanded,
               readMoreOnTap: captionReadMoreOnTap,
             ),
-            WidgetSpacer(
-              height: 12.h,
-            ),
+            if (globalTimelineModel?.description?.isNotEmpty ?? false)
+              WidgetSpacer(
+                height: 12.h,
+              ),
             if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
               PostMediaWidget(
                 postMedia: globalTimelineModel!.postMedia!,

@@ -1,0 +1,63 @@
+class GlobalCommentModel {
+  GlobalCommentModel({
+    this.id,
+    this.postId,
+    this.commentText,
+    this.commentImage,
+    this.parentId,
+    this.likesCount,
+    this.createdBy,
+    this.updatedBy,
+    this.deletedAt,
+    this.createdAt,
+    this.updatedAt,
+    this.replies,
+  });
+
+  GlobalCommentModel.fromJson(dynamic json) {
+    id = json['id'];
+    postId = json['post_id'];
+    commentText = json['comment_text'];
+    commentImage = json['comment_image'];
+    parentId = json['parent_id'];
+    likesCount = json['likes_count'];
+    createdBy = json['created_by'];
+    updatedBy = json['updated_by'];
+    deletedAt = json['deleted_at'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+    if (json['replies'] != null) {
+      replies = List<GlobalCommentModel>.from(json['replies']!
+          .map((reply) => GlobalCommentModel.fromJson(reply))).toList();
+    }
+  }
+
+  int? id;
+  int? postId;
+  String? commentText;
+  dynamic commentImage;
+  int? parentId;
+  dynamic likesCount;
+  int? createdBy;
+  int? updatedBy;
+  dynamic deletedAt;
+  String? createdAt;
+  String? updatedAt;
+  List<GlobalCommentModel>? replies;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['id'] = id;
+    map['post_id'] = postId;
+    map['comment_text'] = commentText;
+    map['comment_image'] = commentImage;
+    map['parent_id'] = parentId;
+    map['likes_count'] = likesCount;
+    map['created_by'] = createdBy;
+    map['updated_by'] = updatedBy;
+    map['deleted_at'] = deletedAt;
+    map['created_at'] = createdAt;
+    map['updated_at'] = updatedAt;
+    return map;
+  }
+}
