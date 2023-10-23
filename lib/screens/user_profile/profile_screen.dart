@@ -37,14 +37,17 @@ class ProfileScreen extends StatelessWidget {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
                                   AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>().isLogin.isTrue) {
+                            } else if (Get.find<UserController>()
+                                .isLogin
+                                .isTrue) {
                               if (Get.find<DiscoverSearchController>()
                                       .suggestedPoliticiansListing
                                       ?.isEmpty ??
                                   true) {
                                 Get.find<DiscoverSearchController>()
                                     .getSuggestedSeeAllListing(
-                                        pageType: PageTypeEnums.Politician.name);
+                                        pageType:
+                                            PageTypeEnums.Politician.name);
                               }
                               Get.toNamed(routePoliticiansScreen);
                             }
@@ -60,14 +63,17 @@ class ProfileScreen extends StatelessWidget {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
                                   AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>().isLogin.isTrue) {
+                            } else if (Get.find<UserController>()
+                                .isLogin
+                                .isTrue) {
                               if (Get.find<DiscoverSearchController>()
                                       .suggestedOrganizationsListing
                                       ?.isEmpty ??
                                   true) {
                                 Get.find<DiscoverSearchController>()
                                     .getSuggestedSeeAllListing(
-                                        pageType: PageTypeEnums.Organization.name);
+                                        pageType:
+                                            PageTypeEnums.Organization.name);
                               }
                               Get.toNamed(routeOrganizations, arguments: false);
                             }
@@ -87,14 +93,17 @@ class ProfileScreen extends StatelessWidget {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
                                   AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>().isLogin.isTrue) {
+                            } else if (Get.find<UserController>()
+                                .isLogin
+                                .isTrue) {
                               if (Get.find<DiscoverSearchController>()
                                       .suggestedPartiesListing
                                       ?.isEmpty ??
                                   true) {
                                 Get.find<DiscoverSearchController>()
                                     .getSuggestedSeeAllListing(
-                                        pageType: PageTypeEnums.Political_Party.name
+                                        pageType: PageTypeEnums
+                                            .Political_Party.name
                                             .replaceAll("_", " "));
                               }
                               Get.toNamed(routeParties, arguments: true);
@@ -111,7 +120,9 @@ class ProfileScreen extends StatelessWidget {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
                                   AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>().isLogin.isTrue) {
+                            } else if (Get.find<UserController>()
+                                .isLogin
+                                .isTrue) {
                               if (Get.find<DiscoverSearchController>()
                                       .suggestedVendorsListing
                                       ?.isEmpty ??
@@ -138,7 +149,9 @@ class ProfileScreen extends StatelessWidget {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
                                   AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>().isLogin.isTrue) {
+                            } else if (Get.find<UserController>()
+                                .isLogin
+                                .isTrue) {
                               // Get.toNamed(routeIssuesScreen);
                             }
                           },
@@ -153,7 +166,9 @@ class ProfileScreen extends StatelessWidget {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(
                                   AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>().isLogin.isTrue) {
+                            } else if (Get.find<UserController>()
+                                .isLogin
+                                .isTrue) {
                               // Get.toNamed(routeIssuesScreen);
                             }
                           },
@@ -193,7 +208,6 @@ class ProfileScreen extends StatelessWidget {
                   WidgetSpacer(
                     width: 16.w,
                   ),
-                  const Expanded(child: SizedBox())
                 ],
               ),
               WidgetSpacer(
