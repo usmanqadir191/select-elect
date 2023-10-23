@@ -95,6 +95,7 @@ class AppAssets {
   static const partiesSvg = "${assetsIcon}parties.svg";
   static const vendorSvg = "${assetsIcon}vendor.svg";
   static const issuesSvg = "${assetsIcon}issues.svg";
+  static const jobBoardSvg = "${assetsIcon}jobBoard.svg";
   static const settingsSvg = "${assetsIcon}settings.svg";
   static const logoutSvg = "${assetsIcon}logout.svg";
   static const check = "${assetsIcon}check.svg";

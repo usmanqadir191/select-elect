@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
@@ -22,6 +23,7 @@ import 'package:select_elect/helpers/fcm_config.dart';
 import 'package:select_elect/model/local/IssueDescription.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
@@ -91,6 +93,268 @@ class Util {
         pickedImages.add(image);
       }
       return pickedImages;
+    }
+  }
+
+  Future<File?> cropImage(
+    XFile pickedImage,
+    bool? isCover,
+    bool? isProfile,
+  ) async {
+    log("pickedImage ${pickedImage.path}");
+    CroppedFile? croppedFile = await ImageCropper().cropImage(
+        sourcePath: pickedImage.path,
+        aspectRatio: isCover == true
+            ? CropAspectRatio(ratioX: 390.w, ratioY: 160.h)
+            : isProfile == true
+                ? CropAspectRatio(ratioX: 100.w, ratioY: 100.h)
+                : null,
+        cropStyle: isProfile == true ? CropStyle.circle : CropStyle.rectangle,
+        uiSettings: [
+          AndroidUiSettings(
+            toolbarTitle: "Crop Image",
+            toolbarColor: Colors.black,
+            toolbarWidgetColor: Colors.white,
+            initAspectRatio: CropAspectRatioPreset.original,
+            lockAspectRatio: false,
+          ),
+          WebUiSettings(
+            context: Get.context!,
+            enableZoom: true,
+            showZoomer: true,
+            presentStyle: CropperPresentStyle.dialog,
+            barrierColor: AppColors.black.withOpacity(0.3),
+            boundary: CroppieBoundary(
+              height: (Get.size.height * 0.6).toInt(),
+              width: (Get.size.width * 0.7).toInt(),
+            ),
+            viewPort: CroppieViewPort(
+              height: (isCover == true)
+                  ? 500
+                  : (isProfile == true)
+                      ? 100
+                      : null,
+              width: (isCover == true)
+                  ? 920
+                  : (isProfile == true)
+                      ? 100
+                      : null,
+            ),
+            customDialogBuilder: (cropper, crop, rotate) {
+              return Dialog(
+                child: Builder(
+                  builder: (context) {
+                    return SizedBox(
+                      height: (Get.size.height * 0.9),
+                      width: (Get.size.width * 0.9),
+                      child: Column(children: [
+                        Container(
+                          height: Get.size.height * 0.08,
+                          width: double.infinity,
+                          color: AppColors.generalPrimary,
+                          alignment: Alignment.center,
+                          child: Text(
+                            "Crop Image",
+                            style: AppTextStyle.headingsH5.copyWith(
+                              color: AppColors.white,
+                            ),
+                          ),
+                        ),
+                        WidgetSpacer(
+                          height: Get.size.height * 0.02,
+                        ),
+                        Expanded(
+                          child: Padding(
+                            padding:
+                                EdgeInsets.symmetric(horizontal: Get.size.width * 0.02),
+                            child: cropper,
+                          ),
+                        ),
+                        const Spacer(),
+                        SizedBox(
+                          height: Get.size.height * 0.05,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              WidgetSpacer(
+                                width: Get.size.width * 0.02,
+                              ),
+                              Expanded(
+                                child: IconButton(
+                                  onPressed: () {
+                                    rotate(RotationAngle.counterClockwise90);
+                                  },
+                                  iconSize: Get.size.height * 0.03,
+                                  icon: Icon(
+                                    Icons.rotate_90_degrees_ccw_outlined,
+                                    color: AppColors.black.withOpacity(0.7),
+                                  ),
+                                ),
+                              ),
+                              WidgetSpacer(
+                                width: Get.size.width * 0.02,
+                              ),
+                              Expanded(
+                                child: IconButton(
+                                  onPressed: () {
+                                    rotate(RotationAngle.clockwise90);
+                                  },
+                                  iconSize: Get.size.height * 0.03,
+                                  icon: Icon(
+                                    Icons.rotate_90_degrees_cw_outlined,
+                                    color: AppColors.black.withOpacity(0.7),
+                                  ),
+                                ),
+                              ),
+                              WidgetSpacer(
+                                width: Get.size.width * 0.02,
+                              ),
+                            ],
+                          ),
+                        ),
+                        WidgetSpacer(
+                          height: Get.size.height * 0.02,
+                        ),
+                        SizedBox(
+                          height: Get.size.height * 0.05,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              WidgetSpacer(
+                                height: Get.size.width * 0.02,
+                              ),
+                              Expanded(
+                                child: MainButton(
+                                  title: AppTexts.search,
+                                  isActive: true,
+                                  titleStyle: AppTextStyle.bodyNormalBold.copyWith(
+                                      fontSize: 16.sp, color: AppColors.background),
+                                  onTap: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                ),
+                              ),
+                              // Expanded(
+                              //   child: CustomButton(
+                              //     onPressed: () async {
+                              //       Navigator.of(context).pop();
+                              //     },
+                              //     textAlign: TextAlign.center,
+                              //     isFill: true,
+                              //     filledColor: AppColors.otherErrorDefault,
+                              //     textColor: AppColors.otherOtherWhite,
+                              //     borderColor: AppColors.otherErrorDefault,
+                              //     title: AppTexts.cancel,
+                              //     buttonShouldDisable: false,
+                              //   ),
+                              // ),
+                              WidgetSpacer(
+                                width: Get.size.width * 0.02,
+                              ),
+                              Expanded(
+                                child: MainButton(
+                                  title: AppTexts.search,
+                                  isActive: true,
+                                  titleStyle: AppTextStyle.bodyNormalBold.copyWith(
+                                      fontSize: 16.sp, color: AppColors.background),
+                                  onTap: () async {
+                                    final result = await crop();
+                                    Navigator.of(context).pop(result);
+                                  },
+                                ),
+                              ),
+
+                              // Expanded(
+                              //   child: CustomButton(
+                              //     onPressed: () async {
+                              //       final result = await crop();
+                              //       Navigator.of(context).pop(result);
+                              //     },
+                              //     textAlign: TextAlign.center,
+                              //     isFill: true,
+                              //     filledColor: AppColors.mainPrimary90,
+                              //     textColor: AppColors.otherOtherWhite,
+                              //     title: AppTexts.crop,
+                              //     buttonShouldDisable: false,
+                              //   ),
+                              // ),
+                              WidgetSpacer(
+                                height: Get.size.width * 0.02,
+                              ),
+                            ],
+                          ),
+                        ),
+                        WidgetSpacer(
+                          height: Get.size.height * 0.02,
+                        ),
+                      ]),
+                    );
+                  },
+                ),
+              );
+            },
+          ),
+        ]);
+    if (croppedFile != null) {
+      File file = File(croppedFile.path);
+
+      log("fileDAta--->> ${file.path}");
+      // Uint8List bytes = await croppedFile.readAsBytes();
+      // IMG.Image? img = IMG.decodeImage(bytes);
+      // IMG.Image resized = IMG.copyResize(
+      //   img!,
+      //   interpolation: IMG.Interpolation.cubic,
+      //   width: (isCover == true && isLogo == false)
+      //       ? 920
+      //       : (isCover == false && isLogo == false)
+      //       ? 260
+      //       : (isLogo == true && isCover == false)
+      //       ? 288
+      //       : null,
+      //   height: (isCover == true && isLogo == false)
+      //       ? 360
+      //       : (isCover == false && isLogo == false)
+      //       ? 260
+      //       : (isLogo == true && isCover == false)
+      //       ? 80
+      //       : null,
+      // );
+      // Uint8List resizedImg = Uint8List.fromList(IMG.encodePng(resized));
+      // if (kIsWeb == false) {
+      //   final tempDir = await getTemporaryDirectory();
+      //   File file = await File(
+      //       '${tempDir.path}/${generateMemberPassword("IONCARD")}.png')
+      //       .create();
+      //   file.writeAsBytesSync(resizedImg);
+      //   if (isCover == true && isLogo == false) {
+      //     cover = file;
+      //   } else if (isCover == false && isLogo == false) {
+      //     profileImage = file;
+      //   } else if (isLogo == true && isCover == false) {
+      //     logo = file;
+      //   }
+      // }
+      // if (kIsWeb) {
+      //   if (isCover == true && isLogo == false) {
+      //     cover = File(croppedFile.path);
+      //   } else if (isCover == false && isLogo == false) {
+      //     profileImage = File(croppedFile.path);
+      //   } else if (isLogo == true && isCover == false) {
+      //     logo = File(croppedFile.path);
+      //   }
+      //   //For Web
+      //   if (isCover == true && isLogo == false) {
+      //     coverData = resizedImg;
+      //   } else if (isCover == false && isLogo == false) {
+      //     profileData = resizedImg;
+      //   } else if (isLogo == true && isCover == false) {
+      //     logoData = resizedImg;
+      //   }
+      // }
+      // setState(() {});
+      return file;
+    } else {
+      return null;
     }
   }
 
@@ -1216,11 +1480,11 @@ class Util {
             WidgetSpacer(
               height: 8.h,
             ),
-            OwnerShipItem(
-              onTap: () {},
-              svg: AppAssets.delete,
-              heading: AppTexts.deleteAdmin,
-            ),
+            // OwnerShipItem(
+            //   onTap: () {},
+            //   svg: AppAssets.delete,
+            //   heading: AppTexts.deleteAdmin,
+            // ),
             OwnerShipItem(
               onTap: () {
                 Get.back();
@@ -1230,7 +1494,7 @@ class Util {
               heading: AppTexts.transferOwner,
             ),
             WidgetSpacer(
-              height: Platform.isIOS ? 28.h : 15.h,
+              height: Platform.isIOS ? 32.h : 16.h,
             )
           ],
         );
@@ -1283,7 +1547,11 @@ class Util {
                           setState(() {
                             choosenIndex = index;
                           });
-                          Get.back();
+                          Future.delayed(const Duration(milliseconds: 500), () {
+                            Get.back();
+                            transferOwnerShipConfirm();
+                          });
+                          //  Get.back();
                         },
                       ),
                       if (index != 2 - 1)

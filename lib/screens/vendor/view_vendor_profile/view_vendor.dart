@@ -190,8 +190,18 @@ class ViewVendorScreen extends StatelessWidget {
                               child: TabBarView(
                                 children: [
                                   const VendorViewDetailTab(),
-                                  Container(),
-                                  Container(),
+                                  Center(
+                                    child: Text(
+                                      "No products available",
+                                      style: AppTextStyle.headingH6,
+                                    ),
+                                  ),
+                                  Center(
+                                    child: Text(
+                                      "No services available",
+                                      style: AppTextStyle.headingH6,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),

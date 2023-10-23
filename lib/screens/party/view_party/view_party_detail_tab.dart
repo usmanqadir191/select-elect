@@ -61,21 +61,17 @@ class ViewPartyDetailTab extends StatelessWidget {
                   children: [
                     Text(
                       partyController.detailList[index][0],
-                      style: AppTextStyle.headingH6
-                          .copyWith(fontSize: 20.w, height: 1.6),
+                      style: AppTextStyle.headingH6.copyWith(fontSize: 20.w, height: 1.6),
                     ),
                     Padding(
                       padding: EdgeInsets.only(top: 4.h),
                       child: GeneralExpandableText(
-                        max: partyController.detailList[index][1].length > 190
-                            ? 0.24
-                            : 1,
+                        max: partyController.detailList[index][1].length > 190 ? 0.24 : 1,
                         mainTextStyle: AppTextStyle.bodyNormalRegular,
                         seeTextStyle: AppTextStyle.bodyNormalBold
                             .copyWith(color: AppColors.statesError500),
-                        isExpanded: partyController.selectIndex.value == index
-                            ? true
-                            : false,
+                        isExpanded:
+                            partyController.selectIndex.value == index ? true : false,
                         onTap: () {
                           partyController.updateSelectedIndexOnPartyView(index);
                         },
@@ -105,23 +101,17 @@ class ViewPartyDetailTab extends StatelessWidget {
               children: [
                 Text(
                   AppTexts.contactInfo,
-                  style: AppTextStyle.headingH6
-                      .copyWith(fontSize: 20.sp, height: 1.6),
+                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
                 ),
-                if (partyController.partyDetail?.page?.email?.isNotEmpty ==
-                        true &&
-                    (partyController.partyDetail?.page?.email?[0].isNotEmpty ??
-                        false))
+                if (partyController.partyDetail?.page?.email?.isNotEmpty == true &&
+                    (partyController.partyDetail?.page?.email?[0].isNotEmpty ?? false))
                   CommonInfoTile(
                     svg: AppAssets.envelope,
                     data: emails() ?? "",
                     showAngleRight: false,
                   ),
-                if (partyController
-                            .partyDetail?.page?.phoneNumber?.isNotEmpty ==
-                        true &&
-                    (partyController
-                            .partyDetail?.page?.phoneNumber?[0].isNotEmpty ??
+                if (partyController.partyDetail?.page?.phoneNumber?.isNotEmpty == true &&
+                    (partyController.partyDetail?.page?.phoneNumber?[0].isNotEmpty ??
                         false))
                   CommonInfoTile(
                     svg: AppAssets.phoneSvg,
@@ -137,11 +127,9 @@ class ViewPartyDetailTab extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
                   child: SocialMediaAccordion(
-                    facebookLink:
-                        partyController.partyDetail?.page?.facebookLink,
+                    facebookLink: partyController.partyDetail?.page?.facebookLink,
                     twitterLink: partyController.partyDetail?.page?.twitterLink,
-                    linkedInLink:
-                        partyController.partyDetail?.page?.linkedInLink,
+                    linkedInLink: partyController.partyDetail?.page?.linkedInLink,
                     youtubeLink: partyController.partyDetail?.page?.youtubeLink,
                   ),
                 )
@@ -162,15 +150,14 @@ class ViewPartyDetailTab extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Text(
                         AppTexts.manifesto,
-                        style: AppTextStyle.headingH6
-                            .copyWith(fontSize: 20.sp, height: 1.6),
+                        style:
+                            AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
                       ),
                     ),
                   ],
                 ),
                 Container(
-                    margin:
-                        EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                    margin: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
                     decoration: BoxDecoration(
                         border: Border.all(
                           color: AppColors.generalTertiary,
@@ -180,8 +167,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                       alignment: Alignment.center,
                       children: [
                         Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 2.w, vertical: 2.h),
+                          padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
                           child: Image.asset(
                             "assets/images/pdf.png",
                             height: 160.h,
@@ -201,8 +187,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                           boxShape: BoxShape.circle,
                           fillColor: AppColors.primary100,
                           iconSize: 28.h,
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 14.w, vertical: 14.h),
+                          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
                         ),
                       ],
                     )),
@@ -271,49 +256,128 @@ class ViewPartyDetailTab extends StatelessWidget {
                         height: 12.h,
                       ),
                       const CommonDividerLightColor(),
-                      Text(
-                        AppTexts.positionOnIssues,
-                        style: AppTextStyle.headingH6
-                            .copyWith(fontSize: 20.sp, height: 1.6),
-                      ),
-                      Container(
-                        margin: EdgeInsets.symmetric(vertical: 12.h),
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 16.w, vertical: 0.h),
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            border:
-                                Border.all(color: AppColors.generalTertiary)),
-                        child: ListView.builder(
-                          itemCount: accordionHeading.length,
-                          shrinkWrap: true,
-                          physics: const ClampingScrollPhysics(),
-                          itemBuilder: (context, index) {
-                            return CommonExpandable(
-                              isBgRequired: false,
-                              onExpand: () {
-                                // homeController.isSocialOpen.value =
-                                //     homeController.isSocialOpen.value;
-                                // homeController.update();
-                              },
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 0.w, vertical: 12.h),
-                              heading: accordionHeading[index],
-                              svgImg: AppAssets.angleUp,
-                              expandData: accordionHeading[index] == "Education"
-                                  ? Container(
-                                      margin: EdgeInsets.only(bottom: 16.h),
-                                      child: const EducationAccordion())
-                                  : const SizedBox(
-                                      height: 0,
-                                    ),
-                              showBorder: index == accordionHeading.length - 1
-                                  ? false
-                                  : true,
-                            );
-                          },
+
+                      if (partyController
+                              .partyDetail?.page?.positionOnIssues?.isNotEmpty ??
+                          false)
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            WidgetSpacer(
+                              height: 6.h,
+                            ),
+                            CommonDividerLightColor(
+                              height: 16.h,
+                            ),
+                            Text(
+                              AppTexts.positionOnIssues,
+                              style: AppTextStyle.headingH6
+                                  .copyWith(fontSize: 20.sp, height: 1.6),
+                            ),
+                            Container(
+                              margin: EdgeInsets.symmetric(vertical: 12.h),
+                              padding:
+                                  EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(color: AppColors.generalTertiary)),
+                              child: ListView.builder(
+                                itemCount: partyController
+                                        .partyDetail?.page?.positionOnIssues?.length ??
+                                    0,
+                                shrinkWrap: true,
+                                physics: const ClampingScrollPhysics(),
+                                itemBuilder: (context, index) {
+                                  return CommonExpandable(
+                                    isBgRequired: false,
+                                    onExpand: () {
+                                      partyController.partyDetail?.page
+                                              ?.positionOnIssues![index].isOpened =
+                                          !(partyController.partyDetail!.page!
+                                              .positionOnIssues![index].isOpened!);
+                                      partyController.update();
+                                    },
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 0.w, vertical: 12.h),
+                                    heading: partyController.partyDetail?.page
+                                            ?.positionOnIssues?[index].title ??
+                                        "",
+                                    svgImg: partyController.partyDetail?.page
+                                                ?.positionOnIssues![index].isOpened ==
+                                            true
+                                        ? AppAssets.angleUp
+                                        : AppAssets.angleDown,
+                                    expandData: partyController.partyDetail?.page
+                                                ?.positionOnIssues![index].isOpened ==
+                                            true
+                                        ? Container(
+                                            margin: EdgeInsets.only(bottom: 16.h),
+                                            child: EducationAccordion(
+                                              text: partyController
+                                                      .partyDetail
+                                                      ?.page
+                                                      ?.positionOnIssues![index]
+                                                      .description
+                                                      ?.description ??
+                                                  AppTexts.noInformationAvailable,
+                                            ))
+                                        : const SizedBox(),
+                                    showBorder: index ==
+                                            partyController.partyDetail!.page!
+                                                    .positionOnIssues!.length -
+                                                1
+                                        ? false
+                                        : true,
+                                  );
+                                },
+                              ),
+                            )
+                          ],
                         ),
-                      )
+
+                      // Text(
+                      //   AppTexts.positionOnIssues,
+                      //   style: AppTextStyle.headingH6
+                      //       .copyWith(fontSize: 20.sp, height: 1.6),
+                      // ),
+                      // Container(
+                      //   margin: EdgeInsets.symmetric(vertical: 12.h),
+                      //   padding: EdgeInsets.symmetric(
+                      //       horizontal: 16.w, vertical: 0.h),
+                      //   decoration: BoxDecoration(
+                      //       borderRadius: BorderRadius.circular(8),
+                      //       border:
+                      //           Border.all(color: AppColors.generalTertiary)),
+                      //   child: ListView.builder(
+                      //     itemCount: accordionHeading.length,
+                      //     shrinkWrap: true,
+                      //     physics: const ClampingScrollPhysics(),
+                      //     itemBuilder: (context, index) {
+                      //       return CommonExpandable(
+                      //         isBgRequired: false,
+                      //         onExpand: () {
+                      //           // homeController.isSocialOpen.value =
+                      //           //     homeController.isSocialOpen.value;
+                      //           // homeController.update();
+                      //         },
+                      //         padding: EdgeInsets.symmetric(
+                      //             horizontal: 0.w, vertical: 12.h),
+                      //         heading: accordionHeading[index],
+                      //         svgImg: AppAssets.angleUp,
+                      //         expandData: accordionHeading[index] == "Education"
+                      //             ? Container(
+                      //                 margin: EdgeInsets.only(bottom: 16.h),
+                      //                 child: const EducationAccordion())
+                      //             : const SizedBox(
+                      //                 height: 0,
+                      //               ),
+                      //         showBorder: index == accordionHeading.length - 1
+                      //             ? false
+                      //             : true,
+                      //       );
+                      //     },
+                      //   ),
+                      // )
                     ],
                   ),
                 ),
