@@ -61,15 +61,16 @@ class SearchPost extends StatelessWidget {
                                     ?.searchedPosts?[index].user,
                                 discoverSearchController.discoverSearchModel
                                     ?.searchedPosts?[index].page),
-                            // captionReadLessOnTap: () {
-                            //   homeController.readLessPostCaption(
-                            //       discoverSearchController
-                            //           .discoverSearchModel?.searchedPosts[index]);
-                            // },
-                            // captionReadMoreOnTap: () {
-                            //   homeController.readMorePostCaption(
-                            //       homeController.newsFeedListing?[index]);
-                            // },
+                            captionReadLessOnTap: () {
+                              discoverSearchController.readLessPostCaption(
+                                  discoverSearchController.discoverSearchModel
+                                      ?.searchedPosts?[index]);
+                            },
+                            captionReadMoreOnTap: () {
+                              discoverSearchController.readMorePostCaption(
+                                  discoverSearchController.discoverSearchModel
+                                      ?.searchedPosts?[index]);
+                            },
                           ),
                         );
                       }),

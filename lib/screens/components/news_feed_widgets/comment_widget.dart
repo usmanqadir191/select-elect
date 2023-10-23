@@ -46,6 +46,8 @@ class CommentWidget extends StatelessWidget {
             ),
         contentChild: (context, data) {
           return CommentContent(
+            commentModel: data,
+            isChild: true,
             id: DateTime.now().microsecondsSinceEpoch.toString(),
           );
         },
@@ -62,9 +64,11 @@ class CommentWidget extends StatelessWidget {
 
 class CommentContent extends StatelessWidget {
   final String? id;
+  final bool? isChild;
   final GlobalCommentModel? commentModel;
 
-  const CommentContent({Key? key, this.id, this.commentModel})
+  const CommentContent(
+      {Key? key, this.id, this.commentModel, this.isChild = false})
       : super(key: key);
 
   @override
@@ -149,28 +153,46 @@ class CommentContent extends StatelessWidget {
               IconButtonWithCount(
                 iconWidth: 20.w,
                 iconHeight: 19.04.h,
-                iconPath: AppAssets.like,
-                countWithUnit: "200k",
+                iconPath: commentModel!.isLiked == true
+                    ? AppAssets.likedSvg
+                    : AppAssets.like,
+                countWithUnit: commentModel?.likesCount?.toString() ?? "0",
                 color: AppColors.generalSecondary,
-              ),
-              WidgetSpacer(
-                width: 20.w,
-              ),
-              IconButtonWithCount(
-                textOnTap: () {
-                  commentsCon.commentLocaleModel.value.isLongPress = false;
-                  commentsCon.commentLocaleModel.value.isReply = true;
-                  commentsCon.commentLocaleModel.value.id = id;
-                  commentsCon.commentLocaleModel.value.replyingTo =
-                      "Emma Watson";
-                  commentsCon.update();
+                iconOnTap: () {
+                  commentModel!.isLiked == true
+                      ? commentsCon.unlikeAComment(
+                          commentModel!.id!, commentModel?.parentId)
+                      : commentsCon.likeAComment(
+                          commentModel!.id!, commentModel?.parentId);
                 },
-                iconWidth: 20.w,
-                iconHeight: 17.04.h,
-                iconPath: AppAssets.comment,
-                countWithUnit: AppTexts.reply,
-                color: AppColors.generalSecondary,
               ),
+              if (isChild == false)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    WidgetSpacer(
+                      width: 20.w,
+                    ),
+                    IconButtonWithCount(
+                      textOnTap: () {
+                        commentsCon.commentLocaleModel.value.isLongPress =
+                            false;
+                        commentsCon.commentLocaleModel.value.isReply = true;
+                        commentsCon.commentLocaleModel.value.parentId =
+                            commentModel!.id!;
+                        commentsCon.commentLocaleModel.value.id = id;
+                        commentsCon.commentLocaleModel.value.replyingTo =
+                            "Emma Watson";
+                        commentsCon.update();
+                      },
+                      iconWidth: 20.w,
+                      iconHeight: 17.04.h,
+                      iconPath: AppAssets.comment,
+                      countWithUnit: AppTexts.reply,
+                      color: AppColors.generalSecondary,
+                    ),
+                  ],
+                ),
             ],
           )
         ],

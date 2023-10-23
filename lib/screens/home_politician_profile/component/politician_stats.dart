@@ -176,35 +176,61 @@ class PoliticianStats extends StatelessWidget {
                         child: commonStateCount(
                             AppTexts.endorsements, endorsements)),
                   ),
+                  if (isPrivateView!)
 
-                  ///endorsements count and on tap
-                  Expanded(
-                    child: GestureDetector(
-                        onTap: endorseByOnTap,
-                        child:
-                            commonStateCount(AppTexts.endorsed, endorsedCount)),
-                  ),
+                    ///endorsed count and on tap
+                    Expanded(
+                      child: GestureDetector(
+                          onTap: endorseByOnTap,
+                          child: commonStateCount(
+                              AppTexts.endorsed, endorsedCount)),
+                    ),
 
-                  ///endorsed count and on tap
-                  Expanded(
-                    child: GestureDetector(
-                        onTap: isPrivateView! ? likesOnTap : null,
-                        child: commonStateCount(AppTexts.likes, likes)),
-                  ),
+                  if (!isPrivateView!)
 
-                  ///endorsed count and on tap
-                  Expanded(
-                    child: GestureDetector(
-                        onTap: isPrivateView! ? volunteerOnTap : null,
-                        child:
-                            commonStateCount(AppTexts.volunteers, volunteers)),
-                  ),
+                    ///public view likes count and on tap
+                    Expanded(
+                      child: GestureDetector(
+                          onTap: isPrivateView! ? likesOnTap : null,
+                          child: commonStateCount(AppTexts.likes, likes)),
+                    ),
+
+                  if (!isPrivateView!)
+
+                    ///volunteers public view count and on tap
+                    Expanded(
+                      child: GestureDetector(
+                          onTap: isPrivateView! ? volunteerOnTap : null,
+                          child: commonStateCount(
+                              AppTexts.volunteers, volunteers)),
+                    ),
                 ],
               ),
 
               ///likes and volunteers count, and listing
               ///display on tap in private view
               ///
+              if (isPrivateView!)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    ///likes private view count and on tap
+                    Expanded(
+                      child: GestureDetector(
+                          onTap: isPrivateView! ? likesOnTap : null,
+                          child: commonStateCount(AppTexts.likes, likes)),
+                    ),
+
+                    ///volunteeres private view count and on tap
+                    Expanded(
+                      child: GestureDetector(
+                          onTap: isPrivateView! ? volunteerOnTap : null,
+                          child: commonStateCount(
+                              AppTexts.volunteers, volunteers)),
+                    ),
+                    const Expanded(child: SizedBox())
+                  ],
+                ),
             ],
           ),
         ),

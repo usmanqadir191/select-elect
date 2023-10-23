@@ -3,16 +3,21 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/timeline_models/global_comment_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/comment_widget.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 import 'package:select_elect/utils/util.dart';
 
 class CommentsScreen extends StatelessWidget {
@@ -43,22 +48,44 @@ class CommentsScreen extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
-                  child: ListView.builder(
-                      itemCount:
-                          commentsController.commentsListing?.length ?? 0,
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 12.h),
-                      itemBuilder: (context, index) {
-                        return CommentWidget(
-                          hasChild: (commentsController.commentsListing?[index]
-                                      .replies?.isNotEmpty ??
-                                  false)
-                              ? true
-                              : false,
-                          comment: commentsController.commentsListing?[index],
-                        );
-                      }))
+              if (commentsController.commentsListing == null)
+                const ListViewShimmer(
+                  totalItems: 8,
+                )
+              else if (commentsController.commentsListing?.isEmpty ?? false)
+
+                ///no politician
+                ///found widget
+                Expanded(
+                  child: Align(
+                      alignment: Alignment.center,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: const NoPoliticianExist(
+                          title: AppTexts.noCommentsFound,
+                          subTitle: AppTexts.addCommentToThePost,
+                        ),
+                      )),
+                )
+              else
+                Expanded(
+                    child: ListView.builder(
+                        itemCount:
+                            commentsController.commentsListing?.length ?? 0,
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 16.w, vertical: 12.h),
+                        itemBuilder: (context, index) {
+                          return CommentWidget(
+                            hasChild: (commentsController
+                                        .commentsListing?[index]
+                                        .replies
+                                        ?.isNotEmpty ??
+                                    false)
+                                ? true
+                                : false,
+                            comment: commentsController.commentsListing?[index],
+                          );
+                        }))
             ],
           ),
         ),
@@ -139,6 +166,7 @@ class CommentsScreen extends StatelessWidget {
                           children: [
                             Expanded(
                               child: CommonTextFieldNewWithLabel(
+                                controller: commentsCon.commentTextController,
                                 outerLabelText: "",
                                 onSaved: (v) {},
                                 validator: (v) {
@@ -151,7 +179,8 @@ class CommentsScreen extends StatelessWidget {
                                         true
                                     ? true
                                     : false,
-                                hintText: "${AppTexts.commentAs} Cory Skinner",
+                                hintText:
+                                    "${AppTexts.commentAs} ${Get.find<UserController>().userModel.value.firstName} ${Get.find<UserController>().userModel.value.lastName}",
                                 contentPadding: EdgeInsets.symmetric(
                                     vertical: 8.5.h, horizontal: 16.w),
                                 showLabel: false,
@@ -171,9 +200,30 @@ class CommentsScreen extends StatelessWidget {
                             ),
                             CommonIconButton(
                               svg: AppAssets.send,
-                              onTap: () {
-                                Get.find<HomeController>().addCommentOnTap(
-                                    commentsCon.commentLocaleModel.value);
+                              onTap: () async {
+                                if (commentsCon.commentLocaleModel.value
+                                            .parentId !=
+                                        null &&
+                                    commentsCon.commentLocaleModel.value
+                                            .parentId !=
+                                        0) {
+                                  commentsCon.addAReplyToAComment(
+                                      commentsCon.commentLocaleModel.value);
+                                } else {
+                                  GeneralResponseModel? generaLResponse =
+                                      await Get.find<HomeController>()
+                                          .addCommentOnTap(commentsCon
+                                              .commentLocaleModel.value);
+                                  if (generaLResponse != null) {
+                                    commentsCon.commentTextController.clear();
+                                    commentsCon.commentsListing ??= [];
+                                    commentsCon.commentsListing?.insert(
+                                        0,
+                                        GlobalCommentModel.fromJson(
+                                            generaLResponse.data));
+                                    commentsCon.update();
+                                  }
+                                }
                               },
                               showBorder: false,
                               padding: EdgeInsets.symmetric(

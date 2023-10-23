@@ -189,11 +189,11 @@ class CommonApiController extends GetxController implements GetxService {
   ///api request to like a page, user or anything else
   ///
   Future<GeneralResponseModel?> likeRequest(
-      String followableType, int followableId, int followerableId) async {
+      String likeableType, int likeableId, int likerableId) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .likeRepoFunction(followableType, followableId, followerableId);
+          .likeRepoFunction(likeableType, likeableId, likerableId);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         Util.dismiss();
@@ -692,20 +692,15 @@ class CommonApiController extends GetxController implements GetxService {
   Future<GeneralResponseModel?> getCommentsListingRequest(
       int id, int? page) async {
     try {
-      Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().getCommentListingRepo(id, page);
       log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
-        Util.dismiss();
-        Util.showToast(generalResponseModel!.status!.message!);
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
-        Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
       } else {
-        Util.dismiss();
         Util.showToast(AppTexts.errorTryAGainLater);
       }
     } catch (e) {

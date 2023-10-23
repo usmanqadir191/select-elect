@@ -17,6 +17,7 @@ import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/repositories/discover_repository.dart';
 import 'package:select_elect/utils/util.dart';
@@ -234,6 +235,28 @@ class DiscoverSearchController extends GetxController implements GetxService {
         isGeneralSearch: isGeneralSearch,
       );
     }
+  }
+
+  ///post caption read more on tap to read the complete caption of post
+  ///
+  readMorePostCaption(GlobalTimelineModel? globalTimelineModel) {
+    int? index = discoverSearchModel?.searchedPosts
+        ?.indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != null && index != -1) {
+      discoverSearchModel?.searchedPosts![index].isExpanded = true;
+    }
+    update();
+  }
+
+  ///post caption read less on tap to hide the most part of caption
+  ///
+  readLessPostCaption(GlobalTimelineModel? globalTimelineModel) {
+    int? index = discoverSearchModel?.searchedPosts!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != null && index != -1) {
+      discoverSearchModel?.searchedPosts?[index].isExpanded = false;
+    }
+    update();
   }
 
   ///put search query to hive

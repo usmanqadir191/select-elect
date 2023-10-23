@@ -177,8 +177,13 @@ class ProfileScreen extends StatelessWidget {
                           ? ProfileIconText(
                               onTap: () async {
                                 Util.showLoading(AppTexts.pleaseWait);
-                                Get.find<UserController>()
-                                    .logoutFromServerRequest();
+                                // Get.find<UserController>()
+                                //     .logoutFromServerRequest();
+                                await Get.find<UserController>()
+                                    .updateIsGuest(false);
+                                await Get.find<UserController>()
+                                    .logoutLocally();
+                                Get.offAllNamed(routeSplash);
                               },
                               svg: AppAssets.logoutSvg,
                               heading: AppTexts.logout)

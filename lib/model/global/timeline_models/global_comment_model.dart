@@ -12,6 +12,7 @@ class GlobalCommentModel {
     this.createdAt,
     this.updatedAt,
     this.replies,
+    this.isLiked = false,
   });
 
   GlobalCommentModel.fromJson(dynamic json) {
@@ -21,6 +22,7 @@ class GlobalCommentModel {
     commentImage = json['comment_image'];
     parentId = json['parent_id'];
     likesCount = json['likes_count'];
+    isLiked = json['is_liked'] ?? false;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
     deletedAt = json['deleted_at'];
@@ -43,6 +45,7 @@ class GlobalCommentModel {
   dynamic deletedAt;
   String? createdAt;
   String? updatedAt;
+  bool? isLiked;
   List<GlobalCommentModel>? replies;
 
   Map<String, dynamic> toJson() {
