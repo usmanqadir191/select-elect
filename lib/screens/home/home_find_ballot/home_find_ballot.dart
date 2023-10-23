@@ -15,6 +15,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/ad/ads.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -207,6 +208,13 @@ class HomeFindBallot extends StatelessWidget {
                           }
                         },
                       ),
+                    ),
+                    WidgetSpacer(
+                      height: 30.h,
+                    ),
+                    CommonAds(),
+                    WidgetSpacer(
+                      height: 48.h,
                     ),
                   ],
                 ),

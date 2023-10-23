@@ -1216,11 +1216,11 @@ class Util {
             WidgetSpacer(
               height: 8.h,
             ),
-            OwnerShipItem(
-              onTap: () {},
-              svg: AppAssets.delete,
-              heading: AppTexts.deleteAdmin,
-            ),
+            // OwnerShipItem(
+            //   onTap: () {},
+            //   svg: AppAssets.delete,
+            //   heading: AppTexts.deleteAdmin,
+            // ),
             OwnerShipItem(
               onTap: () {
                 Get.back();

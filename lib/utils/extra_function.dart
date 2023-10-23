@@ -820,3 +820,18 @@ final List<String> notificationPageFilter = [
 ];
 
 final List<String> natureOfIssue = ["Issue 1", "Issue 2", "Issue 3", "Issue 4", "Other"];
+
+final List<Map<String, dynamic>> adsData = [
+  {
+    "type": "image",
+    "data": "assets/images/ad1.png",
+  },
+  {
+    "type": "image",
+    "data": "assets/images/ad2.png",
+  },
+  {
+    "type": "video",
+    "data": "assets/images/ad3.mp4",
+  },
+];
