@@ -12,8 +12,11 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/helpers/fcm_config.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/discover/discover_screen.dart';
 import 'package:select_elect/screens/home/home.dart';
 import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
@@ -76,7 +79,6 @@ class _BottomNavBarState extends State<BottomNavBar> {
         onWillPop: () async {
           if (dashboardController.currentIndex.value != 0) {
             dashboardController.updateCurrentIndex(0);
-            log("message1");
             return false;
           } else {
             Util.closeAppDialog();
@@ -91,7 +93,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
             children: buildScreens,
           ),
           bottomNavigationBar: Container(
-            height: ((GetPlatform.isIOS ? 50.h : 54.h) +
+            height: ((GetPlatform.isIOS ? 62.h : 58.h) +
                 MediaQuery.of(context).padding.bottom),
             width: Get.width,
             padding: EdgeInsets.only(bottom: Platform.isIOS ? 30.h : 0.h, top: 3.h),
@@ -110,24 +112,58 @@ class _BottomNavBarState extends State<BottomNavBar> {
                   onTap: () {
                     dashboardController.updateCurrentIndex(0);
                   },
-                  child: SvgPicture.asset(
-                    0 == dashboardController.currentIndex.value
-                        ? listOfIconsFilled[0]
-                        : listOfIconsBorder[0],
-                    width: 24.w,
-                    height: 24.w,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset(
+                        0 == dashboardController.currentIndex.value
+                            ? listOfIconsFilled[0]
+                            : listOfIconsBorder[0],
+                        width: 24.w,
+                        height: 24.w,
+                      ),
+                      WidgetSpacer(
+                        height: 6.h,
+                      ),
+                      Text(
+                        AppTexts.home,
+                        style: AppTextStyle.captionRegular.copyWith(
+                          fontSize: 10.sp,
+                          color: 0 == dashboardController.currentIndex.value
+                              ? AppColors.generalPrimary
+                              : AppColors.generalSecondary,
+                        ),
+                      )
+                    ],
                   ),
                 ),
                 GestureDetector(
                   onTap: () {
                     dashboardController.updateCurrentIndex(1);
                   },
-                  child: SvgPicture.asset(
-                    1 == dashboardController.currentIndex.value
-                        ? listOfIconsFilled[1]
-                        : listOfIconsBorder[1],
-                    width: 24.w,
-                    height: 24.w,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset(
+                        1 == dashboardController.currentIndex.value
+                            ? listOfIconsFilled[1]
+                            : listOfIconsBorder[1],
+                        width: 24.w,
+                        height: 24.w,
+                      ),
+                      WidgetSpacer(
+                        height: 6.h,
+                      ),
+                      Text(
+                        AppTexts.notification,
+                        style: AppTextStyle.captionRegular.copyWith(
+                          fontSize: 10.sp,
+                          color: 1 == dashboardController.currentIndex.value
+                              ? AppColors.generalPrimary
+                              : AppColors.generalSecondary,
+                        ),
+                      )
+                    ],
                   ),
                 ),
                 InkWell(
@@ -141,12 +177,29 @@ class _BottomNavBarState extends State<BottomNavBar> {
                         PageTypeEnums.User;
                     Get.toNamed(routeCreatePost);
                   },
-                  child: SvgPicture.asset(
-                    2 == dashboardController.currentIndex.value
-                        ? listOfIconsFilled[2]
-                        : listOfIconsBorder[2],
-                    width: 24.w,
-                    height: 24.w,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset(
+                        2 == dashboardController.currentIndex.value
+                            ? listOfIconsFilled[2]
+                            : listOfIconsBorder[2],
+                        width: 24.w,
+                        height: 24.w,
+                      ),
+                      WidgetSpacer(
+                        height: 6.h,
+                      ),
+                      Text(
+                        AppTexts.createPost,
+                        style: AppTextStyle.captionRegular.copyWith(
+                          fontSize: 10.sp,
+                          color: 2 == dashboardController.currentIndex.value
+                              ? AppColors.generalPrimary
+                              : AppColors.generalSecondary,
+                        ),
+                      )
+                    ],
                   ),
                 ),
                 InkWell(
@@ -156,24 +209,58 @@ class _BottomNavBarState extends State<BottomNavBar> {
                     }
                     dashboardController.updateCurrentIndex(3);
                   },
-                  child: SvgPicture.asset(
-                    3 == dashboardController.currentIndex.value
-                        ? listOfIconsFilled[3]
-                        : listOfIconsBorder[3],
-                    width: 24.w,
-                    height: 24.w,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset(
+                        3 == dashboardController.currentIndex.value
+                            ? listOfIconsFilled[3]
+                            : listOfIconsBorder[3],
+                        width: 24.w,
+                        height: 24.w,
+                      ),
+                      WidgetSpacer(
+                        height: 6.h,
+                      ),
+                      Text(
+                        AppTexts.explore,
+                        style: AppTextStyle.captionRegular.copyWith(
+                          fontSize: 10.sp,
+                          color: 3 == dashboardController.currentIndex.value
+                              ? AppColors.generalPrimary
+                              : AppColors.generalSecondary,
+                        ),
+                      )
+                    ],
                   ),
                 ),
                 InkWell(
                   onTap: () {
                     dashboardController.updateCurrentIndex(4);
                   },
-                  child: SvgPicture.asset(
-                    4 == dashboardController.currentIndex.value
-                        ? listOfIconsFilled[4]
-                        : listOfIconsBorder[4],
-                    width: 24.w,
-                    height: 24.w,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset(
+                        4 == dashboardController.currentIndex.value
+                            ? listOfIconsFilled[4]
+                            : listOfIconsBorder[4],
+                        width: 24.w,
+                        height: 24.w,
+                      ),
+                      WidgetSpacer(
+                        height: 6.h,
+                      ),
+                      Text(
+                        AppTexts.profile,
+                        style: AppTextStyle.captionRegular.copyWith(
+                          fontSize: 10.sp,
+                          color: 2 == dashboardController.currentIndex.value
+                              ? AppColors.generalPrimary
+                              : AppColors.generalSecondary,
+                        ),
+                      )
+                    ],
                   ),
                 ),
               ],

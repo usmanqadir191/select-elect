@@ -67,10 +67,7 @@ class CommonApiController extends GetxController implements GetxService {
     positionOnIssues.first.isOpened = true;
     issues.addAll(positionOnIssues);
     if (Get.isRegistered<PoliticianController>()) {
-      Get.find<PoliticianController>()
-          .politicianDetail
-          ?.page
-          ?.positionOnIssues = issues;
+      Get.find<PoliticianController>().politicianDetail?.page?.positionOnIssues = issues;
       Get.find<PoliticianController>().update();
     } else if (Get.isRegistered<PartyController>()) {
       Get.find<PartyController>().partyDetail?.page?.positionOnIssues = issues;
@@ -82,8 +79,7 @@ class CommonApiController extends GetxController implements GetxService {
 
   ///updateIssuesListing function
   ///
-  updateIssuesFunction(
-      List<PositionOnIssueLocal> issues, PageTypeEnums type, int id) {
+  updateIssuesFunction(List<PositionOnIssueLocal> issues, PageTypeEnums type, int id) {
     positionOnIssues = [];
     positionOnIssues = issues;
     pageType = type;
@@ -103,8 +99,7 @@ class CommonApiController extends GetxController implements GetxService {
           .removePageProfileOrBannerImagesRepo(userId, profile, banner, type);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        removeProfileOrBannerImageFromSelectedPageType(
-            userId, profile, banner, type);
+        removeProfileOrBannerImageFromSelectedPageType(userId, profile, banner, type);
         Util.dismiss();
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -129,31 +124,24 @@ class CommonApiController extends GetxController implements GetxService {
     if (pageType.name == PageTypeEnums.Politician.name) {
       if (profile == 1) {
         if (Get.find<PoliticianController>().politicianDetail != null) {
-          Get.find<PoliticianController>()
-              .politicianDetail
-              ?.page
-              ?.profileImage = null;
+          Get.find<PoliticianController>().politicianDetail?.page?.profileImage = null;
         }
         Get.find<PoliticianController>().removeProfileImage(userId);
       }
       if (banner == 1) {
         if (Get.find<PoliticianController>().politicianDetail != null) {
-          Get.find<PoliticianController>().politicianDetail?.page?.bannerImage =
-              null;
+          Get.find<PoliticianController>().politicianDetail?.page?.bannerImage = null;
         }
         Get.find<PoliticianController>().removeBannerImage(userId);
       }
     } else if (pageType.name == PageTypeEnums.Political_Party.name) {
-      Get.find<PartyController>()
-          .removeProfileOrBannerImagesForPartyOrOrganization(
-              userId, profile, banner, "Party");
+      Get.find<PartyController>().removeProfileOrBannerImagesForPartyOrOrganization(
+          userId, profile, banner, "Party");
     } else if (pageType.name == PageTypeEnums.Organization.name) {
-      Get.find<PartyController>()
-          .removeProfileOrBannerImagesForPartyOrOrganization(
-              userId, profile, banner, "Organization");
+      Get.find<PartyController>().removeProfileOrBannerImagesForPartyOrOrganization(
+          userId, profile, banner, "Organization");
     } else if (pageType.name == PageTypeEnums.Vendor.name) {
-      Get.find<VendorController>()
-          .removeProfileOrBannerImages(userId, profile, banner);
+      Get.find<VendorController>().removeProfileOrBannerImages(userId, profile, banner);
     }
   }
 
@@ -275,8 +263,8 @@ class CommonApiController extends GetxController implements GetxService {
 
   ///api request to endorse a page, user or anything else
   ///
-  Future<GeneralResponseModel?> endorseRequest(String endorsedableType,
-      int endorsedableId, int endorsementableId, String comment,
+  Future<GeneralResponseModel?> endorseRequest(
+      String endorsedableType, int endorsedableId, int endorsementableId, String comment,
       {String? endorsementableType = "User",
       PageTypeEnums? pageTypeEnums = PageTypeEnums.Politician}) async {
     Util.showLoading(AppTexts.pleaseWait);
@@ -335,9 +323,7 @@ class CommonApiController extends GetxController implements GetxService {
     }
     try {
       Util.showLoading(AppTexts.pleaseWait);
-      GeneralResponseModel? generalResponseModel = positionOnIssue
-                  .generalIssueId !=
-              null
+      GeneralResponseModel? generalResponseModel = positionOnIssue.generalIssueId != null
           ? await CommonRepository().updatePositionOnIssueRepo(positionOnIssue)
           : await CommonRepository().createPositionOnIssueRepo(positionOnIssue);
       log('general response model => ${generalResponseModel?.toJson()}');
@@ -345,11 +331,10 @@ class CommonApiController extends GetxController implements GetxService {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
         Util.showToast(generalResponseModel.status!.message!);
-        positionOnIssues
-            .add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
+        positionOnIssues.add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
         positionOnIssues.first.isOpened = true;
-        positionOnIssueLocal =
-            PositionOnIssueLocal(description: IssueDescription()).obs;
+        updatePositionOnIssuesLocally(positionOnIssue.id, generalResponseModel);
+        positionOnIssueLocal = PositionOnIssueLocal(description: IssueDescription()).obs;
         positionOnIssueLocal?.value.description?.description = null;
         issueTitle.clear();
         update();
@@ -385,22 +370,21 @@ class CommonApiController extends GetxController implements GetxService {
         PositionOnIssueLocal? positionOnIssue =
             PositionOnIssueLocal.fromJson(generalResponseModel?.data);
         Util.showToast(generalResponseModel!.status!.message!);
-        int? index = positionOnIssues
-            .indexWhere((element) => element.id == positionOnIssue.id);
+        int? index =
+            positionOnIssues.indexWhere((element) => element.id == positionOnIssue.id);
         issueTitle.clear();
         if (index != -1) {
           positionOnIssues.removeAt(index);
           positionOnIssues.insert(index, positionOnIssue);
           positionOnIssues.first.isOpened = true;
         }
-        positionOnIssueLocal =
-            PositionOnIssueLocal(description: IssueDescription()).obs;
+        positionOnIssueLocal = PositionOnIssueLocal(description: IssueDescription()).obs;
         positionOnIssueLocal?.value.description?.description = null;
+        updatePositionOnIssuesLocally(positionOnIssue.id, generalResponseModel);
+
         // if (Get.isRegistered<PoliticianController>()) {
-        //   Get.find<PoliticianController>()
-        //       .politicianDetail
-        //       ?.page
-        //       ?.positionOnIssues ??= [];
+        //   Get.find<PoliticianController>().politicianDetail?.page?.positionOnIssues ??=
+        //       [];
         //   int? index = Get.find<PoliticianController>()
         //       .politicianDetail
         //       ?.page
@@ -416,13 +400,31 @@ class CommonApiController extends GetxController implements GetxService {
         //         .politicianDetail
         //         ?.page
         //         ?.positionOnIssues
-        //         ?.insert(index,
-        //             PositionOnIssueLocal.fromJson(generalResponseModel.data));
+        //         ?.insert(index, PositionOnIssueLocal.fromJson(generalResponseModel.data));
         //   }
         //   Get.find<PoliticianController>().update();
-        // } else if (pageType == PageTypeEnums.Political_Party) {}
-        positionOnIssueLocal =
-            PositionOnIssueLocal(description: IssueDescription()).obs;
+        // } else if (pageType == PageTypeEnums.Political_Party) {
+        //   log("party");
+        //   if (Get.isRegistered<PartyController>()) {
+        //     Get.find<PartyController>().partyDetail?.page?.positionOnIssues ??= [];
+        //     int? index = Get.find<PartyController>()
+        //         .partyDetail
+        //         ?.page
+        //         ?.positionOnIssues
+        //         ?.indexWhere((element) => element.id == positionOnIssue.id);
+        //     if (index != null) {
+        //       Get.find<PartyController>()
+        //           .partyDetail
+        //           ?.page
+        //           ?.positionOnIssues
+        //           ?.removeAt(index);
+        //       Get.find<PartyController>().partyDetail?.page?.positionOnIssues?.insert(
+        //           index, PositionOnIssueLocal.fromJson(generalResponseModel.data));
+        //     }
+        //     Get.find<PartyController>().update();
+        //   }
+        // }
+        positionOnIssueLocal = PositionOnIssueLocal(description: IssueDescription()).obs;
         Util.dismiss();
         update();
         Get.back();
@@ -484,9 +486,9 @@ class CommonApiController extends GetxController implements GetxService {
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().getRelatedIssues(id);
       if (generalResponseModel?.status?.success == true) {
-        relatedIssues = List<PositionOnIssueLocal>.from(generalResponseModel
-            ?.data
-            .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
+        relatedIssues = List<PositionOnIssueLocal>.from(
+                generalResponseModel?.data.map((e) => PositionOnIssueLocal.fromJson(e)))
+            .toList();
         update();
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
@@ -596,8 +598,7 @@ class CommonApiController extends GetxController implements GetxService {
 
   ///add comment to a post
   ///
-  Future<GeneralResponseModel?> addCommentRequest(
-      CommentModel commentModel) async {
+  Future<GeneralResponseModel?> addCommentRequest(CommentModel commentModel) async {
     try {
       final fields = <String, String>{
         "post_id": commentModel.postId.toString(),
@@ -609,8 +610,7 @@ class CommonApiController extends GetxController implements GetxService {
       http.MultipartRequest request = http.MultipartRequest(
           "POST", ApiHelper().getApiUrls()[ApiHelper().addComment]!);
       if (commentModel.commentImage != null) {
-        String temp =
-            p.extension(commentModel.commentImage!.path).replaceAll(".", "");
+        String temp = p.extension(commentModel.commentImage!.path).replaceAll(".", "");
         http.MultipartFile multipartFile = await http.MultipartFile.fromPath(
           'comment_image',
           commentModel.commentImage!.path,
@@ -623,8 +623,7 @@ class CommonApiController extends GetxController implements GetxService {
       }
       request.fields.addAll(fields);
       request.headers.addAll(ApiHelper().getAuthHeader());
-      dynamic response =
-          await CommonRepository().multiPartRequestRepoFunction(request);
+      dynamic response = await CommonRepository().multiPartRequestRepoFunction(request);
       return GeneralResponseModel.fromJson(response);
     } catch (e) {
       log("exception in add comment request => ${e.toString()}");
@@ -634,8 +633,7 @@ class CommonApiController extends GetxController implements GetxService {
 
   ///function to update the comment
   ///
-  Future<GeneralResponseModel?> updateCommentRequest(
-      CommentModel commentModel) async {
+  Future<GeneralResponseModel?> updateCommentRequest(CommentModel commentModel) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
@@ -689,8 +687,7 @@ class CommonApiController extends GetxController implements GetxService {
 
   ///function to get comments listing on a post
   ///
-  Future<GeneralResponseModel?> getCommentsListingRequest(
-      int id, int? page) async {
+  Future<GeneralResponseModel?> getCommentsListingRequest(int id, int? page) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
@@ -713,5 +710,64 @@ class CommonApiController extends GetxController implements GetxService {
       Util.dismiss();
     }
     return null;
+  }
+
+  void updatePositionOnIssuesLocally(
+      int? positionOnIssueId, GeneralResponseModel generalResponseModel) {
+    if (Get.isRegistered<PoliticianController>()) {
+      Get.find<PoliticianController>().politicianDetail?.page?.positionOnIssues ??= [];
+      int? index = Get.find<PoliticianController>()
+          .politicianDetail
+          ?.page
+          ?.positionOnIssues
+          ?.indexWhere((element) => element.id == positionOnIssueId);
+      if (index != null && index != -1) {
+        Get.find<PoliticianController>()
+            .politicianDetail
+            ?.page
+            ?.positionOnIssues
+            ?.removeAt(index);
+        Get.find<PoliticianController>()
+            .politicianDetail
+            ?.page
+            ?.positionOnIssues
+            ?.insert(index, PositionOnIssueLocal.fromJson(generalResponseModel.data));
+      } else {
+        Get.find<PoliticianController>()
+            .politicianDetail
+            ?.page
+            ?.positionOnIssues
+            ?.add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
+      }
+      Get.find<PoliticianController>().update();
+    } else if (pageType == PageTypeEnums.Political_Party) {
+      if (Get.isRegistered<PartyController>()) {
+        Get.find<PartyController>().partyDetail?.page?.positionOnIssues ??= [];
+        int? index = Get.find<PartyController>()
+            .partyDetail
+            ?.page
+            ?.positionOnIssues
+            ?.indexWhere((element) => element.id == positionOnIssueId);
+        if (index != null && index != -1) {
+          Get.find<PartyController>()
+              .partyDetail
+              ?.page
+              ?.positionOnIssues
+              ?.removeAt(index);
+          Get.find<PartyController>()
+              .partyDetail
+              ?.page
+              ?.positionOnIssues
+              ?.insert(index, PositionOnIssueLocal.fromJson(generalResponseModel.data));
+        } else {
+          Get.find<PartyController>()
+              .partyDetail
+              ?.page
+              ?.positionOnIssues
+              ?.add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
+        }
+        Get.find<PartyController>().update();
+      }
+    }
   }
 }

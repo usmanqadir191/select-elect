@@ -97,7 +97,7 @@ class _CommonAdsState extends State<CommonAds> {
                   activeDotDecoration: DotDecoration(
                     width: 32.w,
                     height: 8.h,
-                    color: AppColors.generalPrimary,
+                    color: AppColors.primary,
                     borderRadius: BorderRadius.circular(50.r),
                   ),
                 ),

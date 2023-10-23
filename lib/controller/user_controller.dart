@@ -253,19 +253,28 @@ class UserController extends GetxController
   pickCoverPicture() {
     Util.editProfilePicture(AppTexts.editCoverPicture, () async {
       await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
-          .then((value) {
+          .then((value) async {
         if (value != null) {
-          coverImage = File(value[0].path);
-          uploadProfileAndBannerImagesRequest(null, coverImage);
+          coverImage = await Util().cropImage(value[0], true, false);
+          if (coverImage != null && coverImage!.path.isNotEmpty) {
+            uploadProfileAndBannerImagesRequest(null, coverImage);
+          }
+
+          // coverImage = File(value[0].path);
         }
         Get.back();
       });
     }, () async {
       await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
-          .then((value) {
+          .then((value) async {
         if (value != null) {
-          coverImage = File(value[0].path);
-          uploadProfileAndBannerImagesRequest(null, coverImage);
+          coverImage = await Util().cropImage(value[0], true, false);
+          if (coverImage != null && coverImage!.path.isNotEmpty) {
+            uploadProfileAndBannerImagesRequest(null, coverImage);
+          }
+
+          //  coverImage = File(value[0].path);
+          //
         }
         Get.back();
         return null;
@@ -281,19 +290,25 @@ class UserController extends GetxController
   pickProfilePicture() {
     Util.editProfilePicture(AppTexts.editCoverPicture, () async {
       await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
-          .then((value) {
+          .then((value) async {
         if (value != null) {
-          profileImage = File(value[0].path);
-          uploadProfileAndBannerImagesRequest(profileImage, null);
+          profileImage = await Util().cropImage(value[0], false, true);
+          if (profileImage != null && profileImage!.path.isNotEmpty) {
+            uploadProfileAndBannerImagesRequest(profileImage, null);
+          }
         }
         Get.back();
       });
     }, () async {
       await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
-          .then((value) {
+          .then((value) async {
         if (value != null) {
-          profileImage = File(value[0].path);
-          uploadProfileAndBannerImagesRequest(profileImage, null);
+          profileImage = await Util().cropImage(value[0], false, true);
+          if (profileImage != null && profileImage!.path.isNotEmpty) {
+            uploadProfileAndBannerImagesRequest(profileImage, null);
+          }
+          // profileImage = File(value[0].path);
+          //
         }
         Get.back();
         return null;
@@ -544,8 +559,7 @@ class UserController extends GetxController
         if (getUserTimeline!) {
           Get.find<ProfileViewController>()
               .getTimelineListingRequest(id, isPrivate: isPrivate);
-          Get.find<ProfileViewController>()
-              .getUserMediaRequest(id, isPrivate: isPrivate);
+          Get.find<ProfileViewController>().getUserMediaRequest(id, isPrivate: isPrivate);
         }
         Util.dismiss();
         Get.find<ProfileViewController>().update();
@@ -578,9 +592,8 @@ class UserController extends GetxController
     }
     try {
       GeneralResponseModel? generalResponseModel = await UserRepository()
-          .logoutFromServerRepo(androidDeviceInfo != null
-              ? androidDeviceInfo.id
-              : iosDeviceInfo!.name);
+          .logoutFromServerRepo(
+              androidDeviceInfo != null ? androidDeviceInfo.id : iosDeviceInfo!.name);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         Util.dismiss();
@@ -604,7 +617,6 @@ class UserController extends GetxController
     }
   }
 
-  
   Future<bool> _handleLocationPermission() async {
     bool serviceEnabled;
     LocationPermission permission;

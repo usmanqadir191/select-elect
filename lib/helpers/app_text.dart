@@ -530,4 +530,6 @@ class AppTexts {
       "Tap on 'Add Issue' button to create issue";
   static const nothingPostedYetFromThisUser = "Nothing is posted yet from this user";
   static const jobBoard = "Job Board";
+  static const explore = "Explore";
+  static const profile = "Profile";
 }

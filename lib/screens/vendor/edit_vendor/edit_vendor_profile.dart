@@ -90,8 +90,7 @@ class EditVendorProfile extends StatelessWidget {
                       Util.addNewAdmin();
                     },
                     isActive: true,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                   )
                 ],
               ),
@@ -109,19 +108,17 @@ class EditVendorProfile extends StatelessWidget {
                     showBorder: true,
                     name:
                         "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!} (You)",
-                    imageUrl: Get.find<UserController>()
-                            .userModel
-                            .value
-                            .profileImage ??
-                        "",
+                    imageUrl:
+                        Get.find<UserController>().userModel.value.profileImage ?? "",
                     onTap: () {
-                      if (index == adminName.length - 1) {
-                        Util().deleteAdmin();
-                      } else if (index == adminName.length - 2) {
-                        Util().deleteAdmin();
-                      } else {
-                        Util().deleteOwner();
-                      }
+                      Util().deleteAdmin();
+                      // if (index == adminName.length - 1) {
+                      //   Util().deleteAdmin();
+                      // } else if (index == adminName.length - 2) {
+                      //   Util().deleteAdmin();
+                      // } else {
+                      //   Util().deleteOwner();
+                      // }
                     },
                     secondText: "Owner",
                   );
@@ -193,8 +190,7 @@ class EditVendorProfile extends StatelessWidget {
                 heading: AppTexts.vendorDetail,
                 items: AppTexts.nameAboutMission,
                 onTap: () {
-                  vendorController
-                      .dataAssignmentsToEditVendorOrBusinessDetails();
+                  vendorController.dataAssignmentsToEditVendorOrBusinessDetails();
                   Get.toNamed(routeVendorDetailForm, arguments: true);
                 },
               ),
@@ -202,24 +198,19 @@ class EditVendorProfile extends StatelessWidget {
                 heading: AppTexts.contactInfo,
                 items: AppTexts.emailPhoneLink,
                 onTap: () {
-                  vendorController
-                      .dataAssignmentsToEditVendorOrBusinessContactInfo();
+                  vendorController.dataAssignmentsToEditVendorOrBusinessContactInfo();
                   Get.toNamed(routeVendorContactInfo, arguments: true);
                 },
               ),
-              if (vendorController.vendorOrBusinessDetail?.page?.isOfficial !=
-                  1)
+              if (vendorController.vendorOrBusinessDetail?.page?.isOfficial != 1)
                 EditProfileOfListItem(
                   heading: AppTexts.verifyDocument,
                   items: AppTexts.makeYourPageOfficial,
                   onTap: () {
-                    if (vendorController
-                            .vendorOrBusinessDetail?.page?.pageDocument !=
+                    if (vendorController.vendorOrBusinessDetail?.page?.pageDocument !=
                         null) {
-                      vendorController
-                          .dataAssignmentToEditUpdateVerificationDocument(
-                              vendorController
-                                  .vendorOrBusinessDetail!.page!.pageDocument!);
+                      vendorController.dataAssignmentToEditUpdateVerificationDocument(
+                          vendorController.vendorOrBusinessDetail!.page!.pageDocument!);
                     }
                     Get.toNamed(routeVendorVerificationDocs, arguments: true);
                   },
@@ -233,8 +224,7 @@ class EditVendorProfile extends StatelessWidget {
                   onTap: () {
                     Util.deletePoliticianPage(
                       AppTexts.deleteVendorPage,
-                      vendorController
-                              .vendorOrBusinessDetail!.page!.displayName! +
+                      vendorController.vendorOrBusinessDetail!.page!.displayName! +
                           AppTexts.vendorDeleteWaning,
                       () {
                         Get.back();
