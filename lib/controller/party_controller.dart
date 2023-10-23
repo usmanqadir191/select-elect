@@ -61,7 +61,6 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   RxBool isParty = true.obs;
   RxInt selectedPartyId = 0.obs;
   RxInt currentPageId = 0.obs;
-
   Rx<int> currentStateId = 0.obs;
 
   ///form keys
