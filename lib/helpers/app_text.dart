@@ -307,7 +307,7 @@ class AppTexts {
   static const String yes = "Exit";
   static const String doYouWantToExitThisApp = "Do you want to exit this app?";
   static const String ownershipWarning =
-      "Are you sure you want to remove ownership?";
+      "Are you sure you want to transfer ownership?";
   static const String deletePoliticianPageWarning =
       "will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
   static const String youWillAskedToTransferOwnership =
@@ -554,4 +554,6 @@ class AppTexts {
   static const noCommentsFound = "No comments yet";
   static const addCommentToThePost =
       "Add a comment to become the first commenter";
+  static const transferOwnershipRequestSubmission =
+      "Your request submitted successfully, you will be notified once it will be approved";
 }

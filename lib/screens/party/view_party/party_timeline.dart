@@ -77,6 +77,8 @@ class PartyTimeLine extends StatelessWidget {
                                 partyController.timelineListing?[index].page),
                             globalTimelineModel:
                                 partyController.timelineListing?[index],
+                            isLiked:
+                                partyController.timelineListing?[index].isLiked,
                             captionReadMoreOnTap: () {
                               partyController.readMorePostCaption(
                                   partyController.timelineListing?[index]);
@@ -84,6 +86,21 @@ class PartyTimeLine extends StatelessWidget {
                             captionReadLessOnTap: () {
                               partyController.readLessPostCaption(
                                   partyController.timelineListing?[index]);
+                            },
+                            likeOnTap: () {
+                              partyController.timelineListing?[index].isLiked ==
+                                      true
+                                  ? Get.find<HomeController>().unlikeAPost(
+                                      partyController
+                                          .timelineListing![index].id!)
+                                  : Get.find<HomeController>().likeAPost(
+                                      partyController
+                                          .timelineListing![index].id!);
+                            },
+                            commentOnTap: () {
+                              Get.toNamed(routeCommentsScreen,
+                                  arguments:
+                                      partyController.timelineListing![index]);
                             },
                             pageTypeEnums: partyController.isParty.isTrue
                                 ? PageTypeEnums.Political_Party

@@ -3,6 +3,9 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
@@ -184,5 +187,54 @@ class CommentsController extends GetxController {
     commentLocaleModel.value.replyingTo = null;
     commentTextController.clear();
     update();
+  }
+
+  ///add comment effect on politician timeline's post
+  ///
+  commentEffectOnPoliticianTimeline(postId) {
+    if (Get.isRegistered<PoliticianController>()) {
+      PoliticianController politicianController =
+          Get.find<PoliticianController>();
+      int? index = politicianController.timelineListing
+          ?.indexWhere((element) => element.id == postId);
+      if (index != null && index != -1) {
+        politicianController.timelineListing?[index].commentsCount =
+            (politicianController.timelineListing?[index].commentsCount ?? 0) +
+                1;
+      }
+      politicianController.update();
+    }
+  }
+
+  ///add comment effect on politician timeline's post
+  ///
+  commentEffectOnPartyOrgaTimeline(postId) {
+    if (Get.isRegistered<PartyController>()) {
+      PartyController partyController = Get.find<PartyController>();
+      int? index = partyController.timelineListing
+          ?.indexWhere((element) => element.id == postId);
+      if (index != null && index != -1) {
+        partyController.timelineListing?[index].commentsCount =
+            (partyController.timelineListing?[index].commentsCount ?? 0) + 1;
+      }
+      partyController.update();
+    }
+  }
+
+  ///add comment effect on user's timeline's post
+  ///
+  commentEffectOnUsersTimeline(postId) {
+    if (Get.isRegistered<ProfileViewController>()) {
+      ProfileViewController profileViewController =
+          Get.find<ProfileViewController>();
+      int? index = profileViewController.timelineListing
+          ?.indexWhere((element) => element.id == postId);
+      if (index != null && index != -1) {
+        profileViewController.timelineListing?[index].commentsCount =
+            (profileViewController.timelineListing?[index].commentsCount ?? 0) +
+                1;
+      }
+      profileViewController.update();
+    }
   }
 }

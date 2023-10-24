@@ -82,9 +82,27 @@ class PoliticianTimeLine extends StatelessWidget {
                               politicianController.readMorePostCaption(
                                   politicianController.timelineListing?[index]);
                             },
+                            isLiked: politicianController
+                                .timelineListing?[index].isLiked,
                             captionReadLessOnTap: () {
                               politicianController.readLessPostCaption(
                                   politicianController.timelineListing?[index]);
+                            },
+                            likeOnTap: () {
+                              politicianController
+                                          .timelineListing?[index].isLiked ==
+                                      true
+                                  ? Get.find<HomeController>().unlikeAPost(
+                                      politicianController
+                                          .timelineListing![index].id!)
+                                  : Get.find<HomeController>().likeAPost(
+                                      politicianController
+                                          .timelineListing![index].id!);
+                            },
+                            commentOnTap: () {
+                              Get.toNamed(routeCommentsScreen,
+                                  arguments: politicianController
+                                      .timelineListing![index]);
                             },
                             pageTypeEnums: PageTypeEnums.Politician,
                           ),

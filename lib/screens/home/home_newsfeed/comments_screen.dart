@@ -221,6 +221,17 @@ class CommentsScreen extends StatelessWidget {
                                         0,
                                         GlobalCommentModel.fromJson(
                                             generaLResponse.data));
+                                    commentsCon
+                                        .commentEffectOnPoliticianTimeline(
+                                            commentsCon.commentLocaleModel.value
+                                                .postId);
+                                    commentsCon
+                                        .commentEffectOnPartyOrgaTimeline(
+                                            commentsCon.commentLocaleModel.value
+                                                .postId);
+                                    commentsCon.commentEffectOnUsersTimeline(
+                                        commentsCon
+                                            .commentLocaleModel.value.postId);
                                     commentsCon.update();
                                   }
                                 }

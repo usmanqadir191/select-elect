@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -68,9 +70,27 @@ class UserTimeLine extends StatelessWidget {
                             profileViewController.readMorePostCaption(
                                 profileViewController.timelineListing?[index]);
                           },
+                          isLiked: profileViewController
+                              .timelineListing?[index].isLiked,
                           captionReadLessOnTap: () {
                             profileViewController.readLessPostCaption(
                                 profileViewController.timelineListing?[index]);
+                          },
+                          likeOnTap: () {
+                            profileViewController
+                                        .timelineListing?[index].isLiked ==
+                                    true
+                                ? Get.find<HomeController>().unlikeAPost(
+                                    profileViewController
+                                        .timelineListing![index].id!)
+                                : Get.find<HomeController>().likeAPost(
+                                    profileViewController
+                                        .timelineListing![index].id!);
+                          },
+                          commentOnTap: () {
+                            Get.toNamed(routeCommentsScreen,
+                                arguments: profileViewController
+                                    .timelineListing?[index]);
                           },
                           pageTypeEnums: PageTypeEnums.User,
                         ),
