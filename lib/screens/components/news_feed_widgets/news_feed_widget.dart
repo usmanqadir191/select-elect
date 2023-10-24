@@ -187,16 +187,17 @@ class NewsFeedWidget extends StatelessWidget {
                 globalTimelineModel: globalTimelineModel,
                 pageTypeEnums: pageTypeEnums,
               ),
-            WidgetSpacer(
-              height: 5.h,
-            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 IconButtonWithCount(
-                  iconWidth: 22.w,
-                  iconHeight: 19.04.h,
+                  iconWidth: 25.w,
+                  iconHeight: 22.h,
+                  iconPadding: EdgeInsets.only(
+                      left: 7.5.w, top: 7.h, right: 7.w, bottom: 5.h),
+                  textPadding: EdgeInsets.only(
+                      left: 7.w, top: 7.h, right: 22.w, bottom: 5.h),
                   iconPath: isLiked! ? AppAssets.likedSvg : AppAssets.like,
                   countWithUnit:
                       globalTimelineModel?.likesCount?.toString() ?? "0",
@@ -206,30 +207,32 @@ class NewsFeedWidget extends StatelessWidget {
                   },
                   iconOnTap: likeOnTap,
                 ),
-                WidgetSpacer(
-                  width: 30.w,
-                ),
                 GestureDetector(
                   onTap: commentOnTap,
                   child: IconButtonWithCount(
-                    iconWidth: 20.w,
-                    iconHeight: 17.04.h,
+                    iconWidth: 25.w,
+                    iconHeight: 22.h,
                     iconPath: AppAssets.comment,
+                    iconPadding: EdgeInsets.only(
+                        left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
+                    textPadding: EdgeInsets.only(
+                        left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
                     countWithUnit:
                         globalTimelineModel?.commentsCount?.toString() ?? "0",
                     color: AppColors.generalSecondary,
                   ),
                 ),
-                WidgetSpacer(
-                  width: 30.w,
-                ),
                 IconButtonWithCount(
                   textOnTap: () {
                     Get.toNamed(routePostInfo);
                   },
-                  iconWidth: 30.w,
-                  iconHeight: 30.h,
+                  iconWidth: 40.w,
+                  iconHeight: 38.h,
                   iconPath: AppAssets.share,
+                  iconPadding: EdgeInsets.only(
+                      left: 10.w, top: 7.h, right: 7.w, bottom: 5.h),
+                  textPadding: EdgeInsets.only(
+                      left: 7.w, top: 7.h, right: 15.w, bottom: 5.h),
                   countWithUnit:
                       globalTimelineModel?.sharesCount?.toString() ?? "0",
                   color: AppColors.generalSecondary,

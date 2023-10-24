@@ -11,6 +11,8 @@ class IconButtonWithCount extends StatelessWidget {
   final double? iconWidth;
   final Color? color;
   final Function()? iconOnTap;
+  final EdgeInsets? iconPadding;
+  final EdgeInsets? textPadding;
   final Function()? textOnTap;
 
   const IconButtonWithCount(
@@ -21,7 +23,9 @@ class IconButtonWithCount extends StatelessWidget {
       this.color,
       this.iconOnTap,
       this.textOnTap,
-      required this.iconPath})
+      required this.iconPath,
+      this.iconPadding,
+      this.textPadding})
       : super(key: key);
 
   @override
@@ -30,10 +34,11 @@ class IconButtonWithCount extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        GestureDetector(
+        InkWell(
           onTap: iconOnTap,
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 1.w, vertical: 5.h),
+            padding: iconPadding ??
+                EdgeInsets.symmetric(horizontal: 1.w, vertical: 5.h),
             child: SvgDisplayComponent(
               iconPath: iconPath,
               height: iconHeight ?? 20.h,
@@ -42,14 +47,16 @@ class IconButtonWithCount extends StatelessWidget {
             ),
           ),
         ),
-        WidgetSpacer(
-          width: 8.w,
-        ),
+        if (iconPadding == null)
+          WidgetSpacer(
+            width: 8.w,
+          ),
         if (countWithUnit != null)
-          GestureDetector(
+          InkWell(
             onTap: textOnTap,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 1.w, vertical: 5.h),
+              padding: textPadding ??
+                  EdgeInsets.symmetric(horizontal: 1.w, vertical: 5.h),
               child: Text(
                 countWithUnit!,
                 style: AppTextStyle.bodySmallMedium.copyWith(color: color),

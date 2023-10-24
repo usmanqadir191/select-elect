@@ -1,12 +1,12 @@
 import 'dart:developer';
 
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:video_player/video_player.dart';
 
 class CommonAds extends StatefulWidget {
@@ -19,16 +19,26 @@ class CommonAds extends StatefulWidget {
 class _CommonAdsState extends State<CommonAds> {
   VideoPlayerController? videoPlayerController;
   int carouselActiveIndex = 0;
+
   @override
   void initState() {
     log("adsVideo");
     log("-->${adsData[2]['data']}");
     videoPlayerController = VideoPlayerController.asset(
       adsData[2]['data'],
-    )..initialize();
+    )
+      ..initialize()
+      ..setLooping(true)
+      ..setVolume(0.5);
     videoPlayerController?.play();
     // TODO: implement initState
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    videoPlayerController?.dispose();
+    super.dispose();
   }
 
   @override

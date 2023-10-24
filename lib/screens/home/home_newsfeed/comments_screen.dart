@@ -49,8 +49,10 @@ class CommentsScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (commentsController.commentsListing == null)
-                const ListViewShimmer(
-                  totalItems: 8,
+                const Expanded(
+                  child: ListViewShimmer(
+                    totalItems: 8,
+                  ),
                 )
               else if (commentsController.commentsListing?.isEmpty ?? false)
 
@@ -76,6 +78,8 @@ class CommentsScreen extends StatelessWidget {
                             horizontal: 16.w, vertical: 12.h),
                         itemBuilder: (context, index) {
                           return CommentWidget(
+                            index: index,
+                            comments: commentsController.commentsListing,
                             hasChild: (commentsController
                                         .commentsListing?[index]
                                         .replies
@@ -201,6 +205,11 @@ class CommentsScreen extends StatelessWidget {
                             CommonIconButton(
                               svg: AppAssets.send,
                               onTap: () async {
+                                commentsCon.commentLocaleModel.value.userId =
+                                    Get.find<UserController>()
+                                        .userModel
+                                        .value
+                                        .id!;
                                 if (commentsCon.commentLocaleModel.value
                                             .parentId !=
                                         null &&

@@ -1738,6 +1738,10 @@ class Util {
                         onItemSubmitted: (PositionOnIssueLocal value) {
                           commonApiController.positionOnIssueLocal?.value
                               .generalIssueId = value.id;
+                          commonApiController
+                              .positionOnIssueLocal?.value.orderId = value
+                                  .orderId ??
+                              commonApiController.positionOnIssues.length + 1;
                           commonApiController.positionOnIssueLocal?.value
                               .isGeneral = value.isGeneral;
                           commonApiController.issueTitle.text =
@@ -1832,6 +1836,9 @@ class Util {
                         } else {
                           log("in update request");
                           commonApiController.issueFormKey.currentState!.save();
+                          commonApiController
+                                  .positionOnIssueLocal?.value.orderId =
+                              commonApiController.positionOnIssues.length + 1;
                           commonApiController.updateCustomIssueRequest(
                               commonApiController.positionOnIssueLocal!.value,
                               isCustom: commonApiController.positionOnIssueLocal

@@ -1,3 +1,5 @@
+import 'package:select_elect/model/global/user_global.dart';
+
 class GlobalCommentModel {
   GlobalCommentModel({
     this.id,
@@ -22,6 +24,9 @@ class GlobalCommentModel {
     commentImage = json['comment_image'];
     parentId = json['parent_id'];
     likesCount = json['likes_count'];
+    userId = json["user_id"].runtimeType == int
+        ? json["user_id"]
+        : int.parse(json["user_id"].toString());
     isLiked = json['is_liked'] ?? false;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
@@ -31,6 +36,9 @@ class GlobalCommentModel {
     if (json['replies'] != null) {
       replies = List<GlobalCommentModel>.from(json['replies']!
           .map((reply) => GlobalCommentModel.fromJson(reply))).toList();
+    }
+    if (json['user'] != null) {
+      user = UserGlobal.fromJson(json['user']);
     }
   }
 
@@ -46,12 +54,15 @@ class GlobalCommentModel {
   String? createdAt;
   String? updatedAt;
   bool? isLiked;
+  int? userId;
+  UserGlobal? user;
   List<GlobalCommentModel>? replies;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['id'] = id;
     map['post_id'] = postId;
+    map['user_id'] = userId;
     map['comment_text'] = commentText;
     map['comment_image'] = commentImage;
     map['parent_id'] = parentId;
@@ -61,6 +72,7 @@ class GlobalCommentModel {
     map['deleted_at'] = deletedAt;
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
+    map['user'] = user?.toJson();
     return map;
   }
 }

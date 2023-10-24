@@ -468,7 +468,6 @@ class HomeController extends GetxController
         newsFeedListing?[index].commentsCount =
             (newsFeedListing?[index].commentsCount ?? 0) + 1;
       }
-      if (Get.isRegistered<PoliticianController>()) {}
       resetLocalCommentModel();
       update();
       return generalResponse;

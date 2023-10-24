@@ -42,13 +42,15 @@ class ProfileStateVolunteer extends StatelessWidget {
                 ),
               )
             else if (statesController.volunteersListing?.isEmpty ?? true)
-              const Align(
-                  alignment: Alignment.center,
-                  child: NoPoliticianExist(
-                    title: "No data found",
-                    subTitle:
-                        "You don't have volunteers yet, Make sure your profile is completed as it affects your reach",
-                  ))
+              const Expanded(
+                child: Align(
+                    alignment: Alignment.center,
+                    child: NoPoliticianExist(
+                      title: "No data found",
+                      subTitle:
+                          "You don't have volunteers yet, Make sure your profile is completed as it affects your reach",
+                    )),
+              )
             else
               Expanded(
                 child: ListView.builder(

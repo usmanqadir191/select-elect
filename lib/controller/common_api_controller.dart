@@ -344,10 +344,10 @@ class CommonApiController extends GetxController implements GetxService {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
         Util.showToast(generalResponseModel.status!.message!);
+
         positionOnIssues
             .add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
         positionOnIssues.first.isOpened = true;
-        updatePositionOnIssuesLocally(positionOnIssue.id, generalResponseModel);
         positionOnIssueLocal =
             PositionOnIssueLocal(description: IssueDescription()).obs;
         positionOnIssueLocal?.value.description?.description = null;
@@ -620,6 +620,7 @@ class CommonApiController extends GetxController implements GetxService {
     try {
       final fields = <String, String>{
         "post_id": commentModel.postId.toString(),
+        "user_id": commentModel.userId.toString(),
         "comment_text": commentModel.text ?? "",
       };
       if (commentModel.parentId != null) {

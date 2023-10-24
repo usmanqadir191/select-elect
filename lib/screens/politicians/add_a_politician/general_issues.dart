@@ -99,6 +99,12 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                                             commonAPiController
                                                 .positionOnIssues[index].id;
                                         commonAPiController.positionOnIssueLocal
+                                                ?.value.orderId =
+                                            commonAPiController
+                                                .positionOnIssues[index]
+                                                .positionIssueOrder
+                                                ?.orderId;
+                                        commonAPiController.positionOnIssueLocal
                                             ?.value.pageId = commonAPiController
                                                 .positionOnIssues[index]
                                                 .pageId ??

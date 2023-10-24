@@ -57,6 +57,7 @@ class PartyController extends GetxController
   ScrollController? partyProfileScrollController = ScrollController();
   ScrollController followingPartiesScrollController = ScrollController();
   ScrollController? partyListingScrollController = ScrollController();
+  ScrollController? associatedPoliticiansScrollController = ScrollController();
   ScrollController? organizationsListingScrollController = ScrollController();
   ScrollController followingOrgScrollController = ScrollController();
   RxnInt selectIndex = RxnInt();
@@ -75,6 +76,7 @@ class PartyController extends GetxController
   ///
   List<GlobalVendorModel>? myOrganizations;
   List<GlobalVendorModel>? myParties;
+  List<page.Page>? associatedPoliticians;
   List<Following>? followingParties;
   List<Following>? followingOrganizations;
   GlobalPartyDetailModel? partyDetail;
@@ -84,6 +86,7 @@ class PartyController extends GetxController
 
   GlobalPaginationModel? timelinePagination = GlobalPaginationModel();
   GlobalPaginationModel? myTimelinePagination = GlobalPaginationModel();
+  GlobalPaginationModel associatedPoliticiansPag = GlobalPaginationModel();
   List<GlobalTimelineModel>? myTimelineListing;
   List<GlobalTimelineModel>? timelineListing;
 
@@ -104,6 +107,7 @@ class PartyController extends GetxController
     addListenerToPartiesScrolling();
     addListenerToFollowingPartiesScrolling();
     addListenerToOrganizationsScrolling();
+    addListenerToAssociatedPoliticiansScrolling();
     log(isParty.value.toString());
     if (isParty.isTrue) {
       getMyPartiesListingRequest();
@@ -290,6 +294,22 @@ class PartyController extends GetxController
         if (myPartiesPaginationModel.currentPage! <
             myPartiesPaginationModel.lastPage!) {
           getMyPartiesListingRequest(updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///add listener to associated politicians
+  ///scrolling controller
+  ///
+  addListenerToAssociatedPoliticiansScrolling() {
+    associatedPoliticiansScrollController!.addListener(() {
+      if (associatedPoliticiansScrollController!.position.maxScrollExtent ==
+          associatedPoliticiansScrollController!.position.pixels) {
+        if (associatedPoliticiansPag.currentPage! <
+            associatedPoliticiansPag.lastPage!) {
+          getAssociatedPoliticiansListingRequest(partyDetail?.id ?? 0,
+              updatePage: true);
         }
       }
     });
@@ -1511,6 +1531,7 @@ class PartyController extends GetxController
               GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
         }
         checkForDetailList(partyDetail);
+        getAssociatedPoliticiansListingRequest(partyDetail!.id!);
         update();
         getPartyOrgTimelineListing(partyDetail!.page!.id!,
             isPrivate: isPrivate);
@@ -1658,6 +1679,42 @@ class PartyController extends GetxController
       myTimelineListing ??= [];
       update();
     }
+  }
+
+  ///get associated politicians lsiting
+  ///
+
+  getAssociatedPoliticiansListingRequest(int partyId,
+      {bool? updatePage = false}) async {
+    if (updatePage == true) {
+      associatedPoliticiansPag.currentPage =
+          associatedPoliticiansPag.currentPage! + 1;
+    }
+    GeneralResponseModel? generalResponseModel = await PartyRepository()
+        .getAssociatePolitician(
+            queryParams: ApiHelper.getQueryParamsWithCustomPage(
+                associatedPoliticiansPag.currentPage!,
+                partyAffiliationId: partyId.toString()));
+    if (generalResponseModel?.status?.success == true) {
+      if (associatedPoliticiansPag.currentPage == 1) {
+        associatedPoliticians = List<page.Page>.from(
+                generalResponseModel?.data.map((e) => page.Page.fromJson(e)))
+            .toList();
+      } else {
+        associatedPoliticians ??= [];
+        associatedPoliticians!.addAll(List<page.Page>.from(
+                generalResponseModel?.data.map((e) => page.Page.fromJson(e)))
+            .toList());
+      }
+      associatedPoliticiansPag = generalResponseModel!.globalPaginationModel!;
+    } else if (generalResponseModel?.status?.success == false &&
+        generalResponseModel?.status?.message != null) {
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    associatedPoliticians ??= [];
+    update();
   }
 
 /*

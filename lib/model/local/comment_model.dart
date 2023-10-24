@@ -3,6 +3,7 @@ import 'dart:io';
 class CommentModel {
   String? id;
   int? postId;
+  int? userId;
   int? parentId;
   File? commentImage;
   bool? isReply;
@@ -14,6 +15,7 @@ class CommentModel {
   CommentModel(
       {this.id,
       this.postId,
+      this.userId,
       this.parentId,
       this.commentImage,
       this.isReply,

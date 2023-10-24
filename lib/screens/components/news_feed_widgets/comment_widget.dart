@@ -17,16 +17,18 @@ import 'package:select_elect/utils/util.dart';
 
 class CommentWidget extends StatelessWidget {
   final bool? hasChild;
+  final List<GlobalCommentModel>? comments;
+  final int? index;
   final GlobalCommentModel? comment;
 
-  const CommentWidget({Key? key, this.hasChild, this.comment})
+  const CommentWidget(
+      {Key? key, this.hasChild, this.comment, this.comments, this.index = 0})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return CommentTreeWidget(const [
-      1,
-    ], hasChild == true ? comment!.replies! : [],
+    return CommentTreeWidget(
+        comments, hasChild == true ? comment!.replies! : [],
         treeThemeData: TreeThemeData(
             lineColor: hasChild == true
                 ? AppColors.generalTertiary
@@ -36,12 +38,20 @@ class CommentWidget extends StatelessWidget {
               preferredSize: Size(40.w, 40.h),
               child: UserAvatar(
                 radius: 20.h,
+                imagePath: data?[index!].user?.profileImage,
+                errorText: splitFullNameToFirstAndLastName(
+                    "${data?[index!].user?.firstName ?? ""} ${data?[index!].user?.lastName ?? ""}"),
               ),
             ),
         avatarChild: (context, data) => PreferredSize(
               preferredSize: Size(40.w, 40.h),
               child: UserAvatar(
                 radius: 20.h,
+                imagePath: data.user?.profileImage,
+                errorText: splitFullNameToFirstAndLastName(
+                    (data.user?.firstName ?? "@") +
+                        " " +
+                        (data.user?.firstName ?? "")),
               ),
             ),
         contentChild: (context, data) {
@@ -106,7 +116,7 @@ class CommentContent extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        "Cory Skinner",
+                        "${commentModel?.user?.firstName ?? "@"} ${commentModel?.user?.lastName ?? "user"}",
                         style: AppTextStyle.bodySmallBold
                             .copyWith(fontSize: 14.sp),
                       ),

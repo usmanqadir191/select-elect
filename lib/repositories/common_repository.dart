@@ -243,6 +243,7 @@ class CommonRepository extends ApiHelper {
   ///function to create a position on issue
   Future<GeneralResponseModel?>? updatePositionOnIssueRepo(
       PositionOnIssueLocal positionOnIssueLocal) async {
+    log(positionOnIssueLocal.orderId.toString());
     try {
       dynamic resultData = await super.put(
           "updatePositionOnIssue",
@@ -251,6 +252,7 @@ class CommonRepository extends ApiHelper {
           super.getAuthHeader(),
           <String, dynamic>{
             "page_id": positionOnIssueLocal.pageId,
+            "order_id": positionOnIssueLocal.orderId,
             "description": positionOnIssueLocal.description?.description
           });
       log(resultData.toString());
