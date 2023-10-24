@@ -106,161 +106,177 @@ class _BottomNavBarState extends State<BottomNavBar> {
               )
             ]),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              //  mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                InkWell(
-                  onTap: () {
-                    dashboardController.updateCurrentIndex(0);
-                  },
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        0 == dashboardController.currentIndex.value
-                            ? listOfIconsFilled[0]
-                            : listOfIconsBorder[0],
-                        width: 24.w,
-                        height: 24.w,
-                      ),
-                      WidgetSpacer(
-                        height: 6.h,
-                      ),
-                      Text(
-                        AppTexts.home,
-                        style: AppTextStyle.captionRegular.copyWith(
-                          fontSize: 10.sp,
-                          color: 0 == dashboardController.currentIndex.value
-                              ? AppColors.generalPrimary
-                              : AppColors.generalSecondary,
+                Expanded(
+                  flex: 2,
+                  child: InkWell(
+                    onTap: () {
+                      dashboardController.updateCurrentIndex(0);
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          0 == dashboardController.currentIndex.value
+                              ? listOfIconsFilled[0]
+                              : listOfIconsBorder[0],
+                          width: 24.w,
+                          height: 24.w,
                         ),
-                      )
-                    ],
+                        WidgetSpacer(
+                          height: 6.h,
+                        ),
+                        Text(
+                          AppTexts.home,
+                          style: AppTextStyle.captionRegular.copyWith(
+                            fontSize: 10.sp,
+                            color: 0 == dashboardController.currentIndex.value
+                                ? AppColors.generalPrimary
+                                : AppColors.generalSecondary,
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                 ),
-                GestureDetector(
-                  onTap: () {
-                    dashboardController.updateCurrentIndex(1);
-                  },
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        1 == dashboardController.currentIndex.value
-                            ? listOfIconsFilled[1]
-                            : listOfIconsBorder[1],
-                        width: 24.w,
-                        height: 24.w,
-                      ),
-                      WidgetSpacer(
-                        height: 6.h,
-                      ),
-                      Text(
-                        AppTexts.notification,
-                        style: AppTextStyle.captionRegular.copyWith(
-                          fontSize: 10.sp,
-                          color: 1 == dashboardController.currentIndex.value
-                              ? AppColors.generalPrimary
-                              : AppColors.generalSecondary,
+                Expanded(
+                  flex: 2,
+                  child: GestureDetector(
+                    onTap: () {
+                      dashboardController.updateCurrentIndex(1);
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          1 == dashboardController.currentIndex.value
+                              ? listOfIconsFilled[1]
+                              : listOfIconsBorder[1],
+                          width: 24.w,
+                          height: 24.w,
                         ),
-                      )
-                    ],
+                        WidgetSpacer(
+                          height: 6.h,
+                        ),
+                        Text(
+                          AppTexts.notification,
+                          style: AppTextStyle.captionRegular.copyWith(
+                            fontSize: 10.sp,
+                            color: 1 == dashboardController.currentIndex.value
+                                ? AppColors.generalPrimary
+                                : AppColors.generalSecondary,
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                 ),
-                InkWell(
-                  onTap: () {
-                    dashboardController.updateCurrentIndex(0);
-                    Get.find<HomeController>().createPostModel.value.typeId =
-                        Get.find<UserController>().userModel.value.id!;
-                    Get.find<HomeController>().createPostModel.value.type =
-                        PageTypeEnums.User;
-                    Get.find<HomeController>().createPostModel.value.pageType =
-                        PageTypeEnums.User;
-                    Get.toNamed(routeCreatePost);
-                  },
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        2 == dashboardController.currentIndex.value
-                            ? listOfIconsFilled[2]
-                            : listOfIconsBorder[2],
-                        width: 24.w,
-                        height: 24.w,
-                      ),
-                      WidgetSpacer(
-                        height: 6.h,
-                      ),
-                      Text(
-                        AppTexts.createPost,
-                        style: AppTextStyle.captionRegular.copyWith(
-                          fontSize: 10.sp,
-                          color: 2 == dashboardController.currentIndex.value
-                              ? AppColors.generalPrimary
-                              : AppColors.generalSecondary,
+                Expanded(
+                  flex: 2,
+                  child: InkWell(
+                    onTap: () {
+                      dashboardController.updateCurrentIndex(0);
+                      Get.find<HomeController>().createPostModel.value.typeId =
+                          Get.find<UserController>().userModel.value.id!;
+                      Get.find<HomeController>().createPostModel.value.type =
+                          PageTypeEnums.User;
+                      Get.find<HomeController>().createPostModel.value.pageType =
+                          PageTypeEnums.User;
+                      Get.toNamed(routeCreatePost);
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          2 == dashboardController.currentIndex.value
+                              ? listOfIconsFilled[2]
+                              : listOfIconsBorder[2],
+                          width: 24.w,
+                          height: 24.w,
                         ),
-                      )
-                    ],
+                        WidgetSpacer(
+                          height: 6.h,
+                        ),
+                        Text(
+                          AppTexts.createPost,
+                          style: AppTextStyle.captionRegular.copyWith(
+                            fontSize: 10.sp,
+                            color: 2 == dashboardController.currentIndex.value
+                                ? AppColors.generalPrimary
+                                : AppColors.generalSecondary,
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                 ),
-                InkWell(
-                  onTap: () {
-                    if (Get.isRegistered<DiscoverSearchController>()) {
-                      Get.find<DiscoverSearchController>().isGeneralSearch.value = false;
-                    }
-                    dashboardController.updateCurrentIndex(3);
-                  },
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        3 == dashboardController.currentIndex.value
-                            ? listOfIconsFilled[3]
-                            : listOfIconsBorder[3],
-                        width: 24.w,
-                        height: 24.w,
-                      ),
-                      WidgetSpacer(
-                        height: 6.h,
-                      ),
-                      Text(
-                        AppTexts.explore,
-                        style: AppTextStyle.captionRegular.copyWith(
-                          fontSize: 10.sp,
-                          color: 3 == dashboardController.currentIndex.value
-                              ? AppColors.generalPrimary
-                              : AppColors.generalSecondary,
+                Expanded(
+                  flex: 2,
+                  child: InkWell(
+                    onTap: () {
+                      if (Get.isRegistered<DiscoverSearchController>()) {
+                        Get.find<DiscoverSearchController>().isGeneralSearch.value =
+                            false;
+                      }
+                      dashboardController.updateCurrentIndex(3);
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          3 == dashboardController.currentIndex.value
+                              ? listOfIconsFilled[3]
+                              : listOfIconsBorder[3],
+                          width: 24.w,
+                          height: 24.w,
                         ),
-                      )
-                    ],
+                        WidgetSpacer(
+                          height: 6.h,
+                        ),
+                        Text(
+                          AppTexts.explore,
+                          style: AppTextStyle.captionRegular.copyWith(
+                            fontSize: 10.sp,
+                            color: 3 == dashboardController.currentIndex.value
+                                ? AppColors.generalPrimary
+                                : AppColors.generalSecondary,
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                 ),
-                InkWell(
-                  onTap: () {
-                    dashboardController.updateCurrentIndex(4);
-                  },
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        4 == dashboardController.currentIndex.value
-                            ? listOfIconsFilled[4]
-                            : listOfIconsBorder[4],
-                        width: 24.w,
-                        height: 24.w,
-                      ),
-                      WidgetSpacer(
-                        height: 6.h,
-                      ),
-                      Text(
-                        AppTexts.profile,
-                        style: AppTextStyle.captionRegular.copyWith(
-                          fontSize: 10.sp,
-                          color: 2 == dashboardController.currentIndex.value
-                              ? AppColors.generalPrimary
-                              : AppColors.generalSecondary,
+                Expanded(
+                  flex: 2,
+                  child: InkWell(
+                    onTap: () {
+                      dashboardController.updateCurrentIndex(4);
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          4 == dashboardController.currentIndex.value
+                              ? listOfIconsFilled[4]
+                              : listOfIconsBorder[4],
+                          width: 24.w,
+                          height: 24.w,
                         ),
-                      )
-                    ],
+                        WidgetSpacer(
+                          height: 6.h,
+                        ),
+                        Text(
+                          AppTexts.profile,
+                          style: AppTextStyle.captionRegular.copyWith(
+                            fontSize: 10.sp,
+                            color: 2 == dashboardController.currentIndex.value
+                                ? AppColors.generalPrimary
+                                : AppColors.generalSecondary,
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                 ),
               ],
