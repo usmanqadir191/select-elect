@@ -230,7 +230,7 @@ class CommonRepository extends ApiHelper {
         "title": positionOnIssueLocal.title,
         "description": positionOnIssueLocal.description?.description,
         "order_id": positionOnIssueLocal.orderId,
-        "is_general": positionOnIssueLocal.isGeneral
+        "is_general": positionOnIssueLocal.isGeneral ?? 0,
       });
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);

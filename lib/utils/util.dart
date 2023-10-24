@@ -1738,6 +1738,8 @@ class Util {
                         onItemSubmitted: (PositionOnIssueLocal value) {
                           commonApiController.positionOnIssueLocal?.value
                               .generalIssueId = value.id;
+                          commonApiController.positionOnIssueLocal?.value
+                              .isGeneral = value.isGeneral;
                           commonApiController.issueTitle.text =
                               value.title ?? "";
                           print(value.id);
@@ -1816,14 +1818,10 @@ class Util {
                           commonApiController
                                   .positionOnIssueLocal?.value.orderId =
                               commonApiController.positionOnIssues.length + 1;
-                          commonApiController.positionOnIssueLocal?.value
-                              .isGeneral = commonApiController
-                                      .positionOnIssueLocal
-                                      ?.value
-                                      .generalIssueId ==
-                                  null
-                              ? 0
-                              : 1;
+                          commonApiController
+                                  .positionOnIssueLocal?.value.isGeneral =
+                              commonApiController
+                                  .positionOnIssueLocal?.value.isGeneral;
                           commonApiController.positionOnIssueLocal?.value
                               .pageId = commonApiController.pageId;
                           commonApiController.positionOnIssueLocal?.value
@@ -1832,14 +1830,15 @@ class Util {
                           commonApiController.createCustomIssueRequest(
                               commonApiController.positionOnIssueLocal!.value);
                         } else {
+                          log("in update request");
                           commonApiController.issueFormKey.currentState!.save();
                           commonApiController.updateCustomIssueRequest(
                               commonApiController.positionOnIssueLocal!.value,
                               isCustom: commonApiController.positionOnIssueLocal
-                                          ?.value.generalIssueId ==
-                                      null
-                                  ? true
-                                  : false);
+                                          ?.value.isGeneral ==
+                                      1
+                                  ? false
+                                  : true);
                         }
                       }
                     },
