@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,6 +29,7 @@ class EditPartyDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PartyController>(builder: (partyController) {
+      print(partyController.partyDetail?.page?.displayName);
       return Scaffold(
         backgroundColor: AppColors.white,
         appBar: customAppBar(),
@@ -184,7 +187,7 @@ class EditPartyDetail extends StatelessWidget {
                 height: 8.h,
               ),
               Text(
-                "${AppTexts.editDetailsOf} ${partyController.partyDetail?.page?.displayName}",
+                "${AppTexts.editDetailsOf} ${partyController.partyDetail?.page?.name}",
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(

@@ -42,6 +42,22 @@ class ViewPartyDetailTab extends StatelessWidget {
         }
       }
 
+      String? phones() {
+        if (partyController.partyDetail?.page?.phoneNumber?.isNotEmpty ?? false) {
+          String phones = '';
+          partyController.partyDetail?.page?.phoneNumber?.map((e) {
+            if (phones == "") {
+              phones = e;
+            } else {
+              phones = "$phones\n$e";
+            }
+          }).toList();
+          return phones;
+        } else {
+          return null;
+        }
+      }
+
       return ListView(
         shrinkWrap: true,
         clipBehavior: Clip.none,
@@ -126,7 +142,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                         false))
                   CommonInfoTile(
                     svg: AppAssets.phoneSvg,
-                    data: partyController.partyDetail!.page!.phoneNumber![0],
+                    data: phones() ?? "",
                     showAngleRight: false,
                   ),
                 if (partyController.partyDetail?.page?.websiteLink != null)
