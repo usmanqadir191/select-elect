@@ -24,8 +24,8 @@ class EditProfileDetail extends StatelessWidget {
           WidgetSpacer(
             width: 16.w,
           ),
-          SizedBox(
-            width: width ?? 322.w,
+          Expanded(
+            // width: width ?? 310.w,
             child: Text(
               mainText,
               style: AppTextStyle.bodyNormalRegular,

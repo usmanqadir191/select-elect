@@ -35,15 +35,14 @@ class UserGlobal {
     phoneNumber = json['phone_number'];
     dob = json['dob'];
     gender = json['gender'];
-    partyAffiliationId =
-        int.parse(json['party_affiliation_id']?.toString() ?? "0");
+    partyAffiliationId = int.parse(json['party_affiliation_id']?.toString() ?? "0");
     address = json['address'];
     about = json['about'];
     profileImage = json['profile_image'];
     coverImage = json['banner_image'];
     followersCount = json['followers_count'];
     followingsCount = json['followings_count'];
-    volunteeredCount = json['volunteered_count'];
+    volunteeredCount = json['volunteered_count'] ?? json['volunteers_count'];
     endorsedCount = json['endorsements_count'];
     if (json['is_followed'] != null) {
       if (json['is_followed'].runtimeType == int) {

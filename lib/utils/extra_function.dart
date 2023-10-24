@@ -92,6 +92,7 @@ String? simpleValidator(String? value, String? validationMsg) {
 ///into first and last name
 dynamic splitFullNameToFirstAndLastName(String fullName, {bool? isSplitOnly = false}) {
   var names = fullName.split(" ");
+  names.removeWhere((element) => element == "");
   if (names.length <= 2) {
     if (isSplitOnly!) {
       return names;
