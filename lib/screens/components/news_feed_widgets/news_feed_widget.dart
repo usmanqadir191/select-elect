@@ -209,7 +209,7 @@ class NewsFeedWidget extends StatelessWidget {
                   iconPadding: EdgeInsets.only(
                       left: 7.5.w, top: 7.h, right: 7.w, bottom: 5.h),
                   textPadding: EdgeInsets.only(
-                      left: 7.w, top: 7.h, right: 22.w, bottom: 5.h),
+                      left: 7.w, top: 7.h, right: 25.w, bottom: 5.h),
                   iconPath: isLiked! ? AppAssets.likedSvg : AppAssets.like,
                   countWithUnit:
                       globalTimelineModel?.likesCount?.toString() ?? "0",
@@ -222,8 +222,8 @@ class NewsFeedWidget extends StatelessWidget {
                 GestureDetector(
                   onTap: commentOnTap,
                   child: IconButtonWithCount(
-                    iconWidth: 25.w,
-                    iconHeight: 22.h,
+                    iconWidth: 22.w,
+                    iconHeight: 20.h,
                     iconPath: AppAssets.comment,
                     iconPadding: EdgeInsets.only(
                         left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),

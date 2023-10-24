@@ -53,6 +53,7 @@ class UserController extends GetxController
   Future<void> onInit() async {
     timelineInfoTabController = TabController(length: 4, vsync: this);
     await getCurrentPosition();
+    Get.find<AppConfigController>().getCandidacyRelatedData();
     super.onInit();
     listenToUserProfileScrollingState();
   }
@@ -64,7 +65,6 @@ class UserController extends GetxController
 
   updateProfilePrivacy(bool value) {
     isProfilePublic.value = value;
-    log("value: ${value}");
     update();
   }
 

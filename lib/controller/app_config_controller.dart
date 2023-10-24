@@ -35,6 +35,11 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalPartyLevelModel> positions = [];
   List<GlobalPartyLevelModel> pageTypes = [];
 
+  @override
+  onInit() {
+    super.onInit();
+  }
+
   ///load years data from assets
   loadYearsJsonFile(BuildContext context) async {
     String data = await DefaultAssetBundle.of(context)

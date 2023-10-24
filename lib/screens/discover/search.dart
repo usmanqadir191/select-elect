@@ -52,6 +52,8 @@ class SearchScreen extends StatelessWidget {
               },
               onChanged: (value) {
                 if (value != null && value.isNotEmpty) {
+                  searchController.discoverSearchModel = null;
+                  searchController.update();
                   searchController.getDiscoverMainData(
                       searchText: value,
                       isGeneralSearch: searchController.isGeneralSearch.value);

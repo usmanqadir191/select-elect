@@ -99,8 +99,6 @@ class HomeController extends GetxController
         update();
       }
     });
-    int currentYear = DateTime.now().year;
-    findYourBallotYear = currentYear.toString();
     update();
     super.onInit();
   }

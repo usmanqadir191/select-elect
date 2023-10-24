@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/not_logged_in/not_logged_in_widget.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
@@ -60,6 +62,24 @@ class HomeNewsFeed extends StatelessWidget {
                           Expanded(
                             child: GestureDetector(
                               onTap: () {
+                                Get.find<DashboardController>()
+                                    .updateCurrentIndex(0);
+                                Get.find<HomeController>()
+                                        .createPostModel
+                                        .value
+                                        .typeId =
+                                    Get.find<UserController>()
+                                        .userModel
+                                        .value
+                                        .id!;
+                                Get.find<HomeController>()
+                                    .createPostModel
+                                    .value
+                                    .type = PageTypeEnums.User;
+                                Get.find<HomeController>()
+                                    .createPostModel
+                                    .value
+                                    .pageType = PageTypeEnums.User;
                                 Get.toNamed(routeCreatePost);
                               },
                               child: CommonTextFieldNewWithLabel(

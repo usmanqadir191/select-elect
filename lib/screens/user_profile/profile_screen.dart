@@ -205,9 +205,6 @@ class ProfileScreen extends StatelessWidget {
                               svg: AppAssets.logoutSvg,
                               heading: AppTexts.logout)
                           : const SizedBox()),
-                  WidgetSpacer(
-                    width: 16.w,
-                  ),
                 ],
               ),
               WidgetSpacer(

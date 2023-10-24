@@ -22,18 +22,22 @@ class SearchPost extends StatelessWidget {
         children: [
           if (discoverSearchController.discoverSearchModel?.searchedPosts ==
               null)
-            const ListViewShimmer(
-              totalItems: 6,
+            const Expanded(
+              child: ListViewShimmer(
+                totalItems: 6,
+              ),
             )
           else if (discoverSearchController
                   .discoverSearchModel?.searchedPosts?.isEmpty ??
               true)
-            const Align(
-                alignment: Alignment.center,
-                child: NoPoliticianExist(
-                  title: AppTexts.noPostsHeading,
-                  subTitle: "No records found against your search",
-                ))
+            const Expanded(
+              child: Align(
+                  alignment: Alignment.center,
+                  child: NoPoliticianExist(
+                    title: AppTexts.noPostsHeading,
+                    subTitle: "No records found against your search",
+                  )),
+            )
           else
             Expanded(
               child: Container(

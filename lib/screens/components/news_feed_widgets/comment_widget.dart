@@ -192,7 +192,7 @@ class CommentContent extends StatelessWidget {
                             commentModel!.id!;
                         commentsCon.commentLocaleModel.value.id = id;
                         commentsCon.commentLocaleModel.value.replyingTo =
-                            "Emma Watson";
+                            "${commentModel?.user?.firstName ?? ""} ${commentModel?.user?.lastName ?? ""}";
                         commentsCon.update();
                       },
                       iconWidth: 20.w,
