@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -62,11 +64,16 @@ class NewsFeedWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    UserAvatar(
-                      radius: 20.h,
-                      imagePath: returnImageForPost(
-                          globalTimelineModel?.user, globalTimelineModel?.page),
-                      errorText: splitFullNameToFirstAndLastName(title ?? ""),
+                    GestureDetector(
+                      onTap: fromProfile == false
+                          ? goToProfileDetailsFromPosts
+                          : null,
+                      child: UserAvatar(
+                        radius: 20.h,
+                        imagePath: returnImageForPost(globalTimelineModel?.user,
+                            globalTimelineModel?.page),
+                        errorText: splitFullNameToFirstAndLastName(title ?? ""),
+                      ),
                     ),
                     WidgetSpacer(
                       width: 8.w,
@@ -78,8 +85,13 @@ class NewsFeedWidget extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            Text(title ?? "@user",
-                                style: AppTextStyle.bodySmallBold),
+                            GestureDetector(
+                              onTap: fromProfile == false
+                                  ? goToProfileDetailsFromPosts
+                                  : null,
+                              child: Text(title ?? "@user",
+                                  style: AppTextStyle.bodySmallBold),
+                            ),
                             if (fromProfile != true &&
                                 isShowFollowOnTimeLine(
                                     globalTimelineModel?.user,
@@ -243,5 +255,59 @@ class NewsFeedWidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  ///goto profile details
+  ///
+  goToProfileDetailsFromPosts() {
+    if (globalTimelineModel?.user != null) {
+      Get.find<DiscoverSearchController>().goToUserDetailsScreen(
+          globalTimelineModel!.user!,
+          isPublicView: globalTimelineModel!.user!.id !=
+                  Get.find<UserController>().userModel.value.id!
+              ? true
+              : false,
+          removeController: true);
+    } else if (globalTimelineModel?.page?.pageableType ==
+        PageTypeEnums.Politician.name) {
+      Get.find<DiscoverSearchController>().goToPoliticiansDetailsScreen(
+          globalTimelineModel!.page!.pageableId!,
+          globalTimelineModel!.page!.id!,
+          isPublicView: globalTimelineModel!.page!.createdBy !=
+                  Get.find<UserController>().userModel.value.id!
+              ? true
+              : false,
+          removeController: true);
+    } else if (globalTimelineModel?.page?.pageableType ==
+        PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+      Get.find<DiscoverSearchController>().goToPartyDetailsScreen(
+        globalTimelineModel!.page!.pageableId!,
+        globalTimelineModel!.page!.id!,
+        isPrivate: globalTimelineModel!.page!.createdBy !=
+                Get.find<UserController>().userModel.value.id!
+            ? false
+            : true,
+      );
+    } else if (globalTimelineModel?.page?.pageableType ==
+        PageTypeEnums.Organization.name) {
+      Get.find<DiscoverSearchController>().goToOrganizationDetailsScreen(
+        globalTimelineModel!.page!.pageableId!,
+        globalTimelineModel!.page!.id!,
+        isPrivate: globalTimelineModel!.page!.createdBy !=
+                Get.find<UserController>().userModel.value.id!
+            ? false
+            : true,
+      );
+    } else if (globalTimelineModel?.page?.pageableType ==
+        PageTypeEnums.Vendor.name) {
+      Get.find<DiscoverSearchController>().goToVendorDetailsScreen(
+        globalTimelineModel!.page!.pageableId!,
+        globalTimelineModel!.page!.id!,
+        isPrivate: globalTimelineModel!.page!.createdBy !=
+                Get.find<UserController>().userModel.value.id!
+            ? false
+            : true,
+      );
+    }
   }
 }

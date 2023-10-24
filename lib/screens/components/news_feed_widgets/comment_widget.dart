@@ -51,7 +51,7 @@ class CommentWidget extends StatelessWidget {
                 errorText: splitFullNameToFirstAndLastName(
                     (data.user?.firstName ?? "@") +
                         " " +
-                        (data.user?.firstName ?? "")),
+                        (data.user?.lastName ?? "")),
               ),
             ),
         contentChild: (context, data) {
