@@ -836,3 +836,15 @@ final List<Map<String, dynamic>> adsData = [
     "data": "assets/images/ad3.mp4",
   },
 ];
+
+const List<Tab> userJobBoardTabs = [
+  Tab(
+    child: Text(AppTexts.explore),
+  ),
+  Tab(
+    child: Text(AppTexts.applied),
+  ),
+  Tab(
+    child: Text(AppTexts.myCv),
+  )
+];

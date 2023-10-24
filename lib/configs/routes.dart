@@ -42,6 +42,8 @@ import 'package:select_elect/screens/home_politician_profile/politician_profile/
 import 'package:select_elect/screens/issues/issue_screen.dart';
 import 'package:select_elect/screens/issues/view_issue/issue_stats.dart';
 import 'package:select_elect/screens/issues/view_issue/view_issue_screen.dart';
+import 'package:select_elect/screens/jobBoard/jobBoard_Home.dart';
+import 'package:select_elect/screens/jobBoard/job_details.dart';
 import 'package:select_elect/screens/map/google_map.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/organization/organization_detail.dart';
@@ -190,6 +192,10 @@ const routeEditUserDetail = '/routeEditUserDetail';
 ///terms & condition
 const routeTermsCondition = '/routeTermsCondition';
 const routeGoogleMap = '/routeGoogleMap';
+
+///Job-Board
+const routeProfileJobBoard = '/routeProfileJobBoard';
+const routeJobDetail = '/routeJobDetail';
 
 class Routes {
   static final routes = [
@@ -627,6 +633,14 @@ class Routes {
     GetPage(
       name: routeGoogleMap,
       page: () => const TKDismiss(GoogleMapScreen()),
+    ),
+    GetPage(
+      name: routeProfileJobBoard,
+      page: () => TKDismiss(JobBoardHome()),
+    ),
+    GetPage(
+      name: routeJobDetail,
+      page: () => TKDismiss(JobDetails()),
     ),
   ];
 }
