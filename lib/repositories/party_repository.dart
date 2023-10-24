@@ -18,16 +18,12 @@ class PartyRepository extends ApiHelper {
 
   ///add politician api function
   ///
-  Future<GeneralResponseModel?> createPartyRepo(
-      AddPartyModel addPartyModel) async {
-    dynamic resultData = await super.post(
-        "create party",
-        super.getApiUrls()[createParty]!,
-        super.getAuthHeader(), <String, dynamic>{
+  Future<GeneralResponseModel?> createPartyRepo(AddPartyModel addPartyModel) async {
+    dynamic resultData = await super.post("create party",
+        super.getApiUrls()[createParty]!, super.getAuthHeader(), <String, dynamic>{
       "name": addPartyModel.partyDetails.partyName,
       "level_id": addPartyModel.partyDetails.partyLevel?.id.toString(),
-      "party_affiliation_id":
-          addPartyModel.partyDetails.partyAffiliation?.id.toString(),
+      "party_affiliation_id": addPartyModel.partyDetails.partyAffiliation?.id.toString(),
       "state_id": addPartyModel.partyDetails.state?.id.toString(),
       "county_id": addPartyModel.partyDetails.county?.id.toString(),
       "ideology": addPartyModel.partyDetails.ideology?.id.toString(),
@@ -50,8 +46,7 @@ class PartyRepository extends ApiHelper {
   ///get parties listing api function
   ///
   Future<GeneralResponseModel?> getMyPartiesRepo(
-      {Map<String, dynamic>? queryParams =
-          ApiHelper.defaultQueryParams}) async {
+      {Map<String, dynamic>? queryParams = ApiHelper.defaultQueryParams}) async {
     dynamic resultData = await super.get(
         "get my parties",
         super.getApiUrls()[getMyParties]!.replace(queryParameters: queryParams),
@@ -63,9 +58,21 @@ class PartyRepository extends ApiHelper {
   ///get party detail api function
   ///
   Future<GeneralResponseModel?> getPartyDetailRepo(int id) async {
+    dynamic resultData = await super.get("get party detail",
+        Uri.parse("${super.getApiUrls()[getPartyDetail]!}$id"), super.getAuthHeader());
+    log(resultData.toString());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+
+  ///get Associated Politician
+
+  Future<GeneralResponseModel?> getAssociatePolitician(
+      {Map<String, dynamic>? queryParams = ApiHelper.defaultQueryParams}) async {
     dynamic resultData = await super.get(
-        "get party detail",
-        Uri.parse("${super.getApiUrls()[getPartyDetail]!}$id"),
+        "get party Associated Politicians",
+        super
+            .getApiUrls()[getAssociatedPolitician]!
+            .replace(queryParameters: queryParams),
         super.getAuthHeader());
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
