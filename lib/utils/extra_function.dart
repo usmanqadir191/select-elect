@@ -848,3 +848,19 @@ const List<Tab> userJobBoardTabs = [
     child: Text(AppTexts.myCv),
   )
 ];
+
+const List<Tab> manageJobDetailTabs = [
+  Tab(
+    child: Text(AppTexts.details),
+  ),
+  Tab(
+    child: Text(AppTexts.applicant),
+  ),
+];
+final List<String> jobFilter = [AppTexts.active, AppTexts.expired];
+final List<String> applicantsFilter = [
+  AppTexts.all,
+  AppTexts.pending,
+  AppTexts.approved,
+  AppTexts.declined
+];

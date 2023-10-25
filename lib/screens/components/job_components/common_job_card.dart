@@ -10,6 +10,7 @@ import 'package:select_elect/utils/extra_function.dart';
 
 class CommonJobCard extends StatelessWidget {
   final String title, cityState, field, salary, jobType;
+  final double? width;
   final Function() applyOnTap;
   const CommonJobCard(
       {super.key,
@@ -18,11 +19,13 @@ class CommonJobCard extends StatelessWidget {
       required this.field,
       required this.salary,
       required this.jobType,
-      required this.applyOnTap});
+      required this.applyOnTap,
+      this.width});
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: width,
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       decoration: BoxDecoration(
@@ -30,6 +33,7 @@ class CommonJobCard extends StatelessWidget {
         border: Border.all(color: AppColors.generalTertiary, width: 1),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -127,6 +131,7 @@ class CommonJobCard extends StatelessWidget {
                 width: 16.w,
               ),
               Expanded(
+                //width: 200,
                 child: Text(
                   "Poster name",
                   style: AppTextStyle.bodyNormalMedium,

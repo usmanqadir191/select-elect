@@ -42,8 +42,14 @@ import 'package:select_elect/screens/home_politician_profile/politician_profile/
 import 'package:select_elect/screens/issues/issue_screen.dart';
 import 'package:select_elect/screens/issues/view_issue/issue_stats.dart';
 import 'package:select_elect/screens/issues/view_issue/view_issue_screen.dart';
+import 'package:select_elect/screens/jobBoard/apply_job.dart';
 import 'package:select_elect/screens/jobBoard/jobBoard_Home.dart';
 import 'package:select_elect/screens/jobBoard/job_details.dart';
+import 'package:select_elect/screens/jobBoard/manage_job/applicants_info.dart';
+import 'package:select_elect/screens/jobBoard/manage_job/create_job.dart';
+import 'package:select_elect/screens/jobBoard/manage_job/job_post_sccuess.dart';
+import 'package:select_elect/screens/jobBoard/manage_job/manage_job_detail.dart';
+import 'package:select_elect/screens/jobBoard/manage_job/manage_jobboard.dart';
 import 'package:select_elect/screens/map/google_map.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/organization/organization_detail.dart';
@@ -196,6 +202,12 @@ const routeGoogleMap = '/routeGoogleMap';
 ///Job-Board
 const routeProfileJobBoard = '/routeProfileJobBoard';
 const routeJobDetail = '/routeJobDetail';
+const routeCreateJob = '/routeCreateJob';
+const routeApplyJob = '/routeApplyJob';
+const routeMangeJobBoard = '/routeMangeJobBoard';
+const routePostSuccess = '/routePostSuccess';
+const routeManageJobDetails = '/routeManageJobDetails';
+const routeApplicantInfo = '/routeApplicantInfo';
 
 class Routes {
   static final routes = [
@@ -640,7 +652,31 @@ class Routes {
     ),
     GetPage(
       name: routeJobDetail,
-      page: () => TKDismiss(JobDetails()),
+      page: () => const TKDismiss(JobDetails()),
+    ),
+    GetPage(
+      name: routeCreateJob,
+      page: () => const TKDismiss(CreateJob()),
+    ),
+    GetPage(
+      name: routeApplyJob,
+      page: () => const TKDismiss(ApplyForJob()),
+    ),
+    GetPage(
+      name: routeMangeJobBoard,
+      page: () => const TKDismiss(ManageJobBoard()),
+    ),
+    GetPage(
+      name: routePostSuccess,
+      page: () => const TKDismiss(JobPostSuccess()),
+    ),
+    GetPage(
+      name: routeManageJobDetails,
+      page: () => const TKDismiss(ManageJobDetails()),
+    ),
+    GetPage(
+      name: routeApplicantInfo,
+      page: () => const TKDismiss(ApplicantInfo()),
     ),
   ];
 }

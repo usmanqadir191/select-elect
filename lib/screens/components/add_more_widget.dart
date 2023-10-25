@@ -9,15 +9,17 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class AddMoreWidget extends StatelessWidget {
   final Function()? onPressed;
   final String? title;
+  final EdgeInsetsGeometry? padding;
 
-  const AddMoreWidget({Key? key, this.onPressed, this.title}) : super(key: key);
+  const AddMoreWidget({Key? key, this.onPressed, this.title, this.padding})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onPressed,
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+        padding: padding ?? EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
