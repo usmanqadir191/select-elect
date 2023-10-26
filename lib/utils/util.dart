@@ -13,6 +13,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -2408,6 +2409,7 @@ class Util {
   }
 
   static void jobAddEducation() {
+    GlobalKey<FormState> formKey = GlobalKey();
     Get.dialog(
         AlertDialog(
           backgroundColor: AppColors.background,
@@ -2420,208 +2422,241 @@ class Util {
               Radius.circular(8.r),
             ),
           ),
-          content: Container(
-            width: 390.w,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  AppTexts.addEducation,
-                  style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp),
-                ),
-                WidgetSpacer(
-                  height: 12.h,
-                ),
-                Row(
+          content: GetBuilder<JobBoardController>(builder: (jobController) {
+            return SizedBox(
+              width: 390.w,
+              child: Form(
+                key: formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Expanded(
-                      child: CommonDropdownFormField(
-                        value: null,
-                        label: AppTexts.startYear,
-                        isRequired: true,
-                        hintText: Text(
-                          AppTexts.startYear,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-                        ),
-                        items: years
-                            .map((String item) => DropdownMenuItem<String>(
-                                  value: item,
-                                  child: Text(
-                                    item,
-                                    style: AppTextStyle.bodyNormalRegular,
-                                    // overflow: TextOverflow.ellipsis,
-                                  ),
-                                ))
-                            .toList(),
-                        validator: (value) {
-                          return simpleValidator(value, null);
-                        },
-                        onSaved: (value) {
-                          if (value != null) {
-                            // politicianController
-                            //     .localVolunteerExperienceModel.value.startYear = value;
-                            // politicianController.update();
-                          }
-                          return null;
-                        },
-                        onChanged: (dynamic value) {
-                          if (value != null) {
-                            // politicianController
-                            //     .localVolunteerExperienceModel.value.startYear = value;
-                            // politicianController
-                            //     .localVolunteerExperienceModel.value.endYear = null;
-                            // Get.find<AppConfigController>()
-                            //     .getEndYearList(int.parse(value));
-                            // politicianController.update();
-                          }
-                          return null;
-                        },
-                      ),
+                    Text(
+                      AppTexts.addEducation,
+                      style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp),
                     ),
                     WidgetSpacer(
-                      width: 8.w,
+                      height: 12.h,
                     ),
-                    Expanded(
-                      child: CommonDropdownFormField(
-                        value: null,
-                        label: AppTexts.endYear,
-                        isRequired: true,
-                        hintText: Text(
-                          AppTexts.endYear,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CommonDropdownFormField(
+                            value: null,
+                            label: AppTexts.startYear,
+                            isRequired: true,
+                            hintText: Text(
+                              AppTexts.startYear,
+                              style: AppTextStyle.bodyNormalRegular.copyWith(
+                                  fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                            ),
+                            items: years
+                                .map((String item) => DropdownMenuItem<String>(
+                                      value: item,
+                                      child: Text(
+                                        item,
+                                        style: AppTextStyle.bodyNormalRegular,
+                                      ),
+                                    ))
+                                .toList(),
+                            validator: (value) {
+                              return simpleValidator(value, null);
+                            },
+                            onSaved: (value) {
+                              if (value != null) {
+                                jobController.localJobEducation.value.startYear = value;
+                                jobController.update();
+                              }
+                              return null;
+                            },
+                            onChanged: (dynamic value) {
+                              if (value != null) {
+                                jobController.localJobEducation.value.startYear = value;
+                                jobController.localJobEducation.value.endYear = null;
+                                // Get.find<AppConfigController>()
+                                //     .getEndYearList(int.parse(value));
+                                jobController.update();
+                              }
+                              return null;
+                            },
+                          ),
                         ),
-                        items: years
-                            .map((String item) => DropdownMenuItem<String>(
-                                  value: item,
-                                  child: Text(
-                                    item,
-                                    style: AppTextStyle.bodyNormalRegular,
-                                    // overflow: TextOverflow.ellipsis,
-                                  ),
-                                ))
-                            .toList(),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        Expanded(
+                          child: CommonDropdownFormField(
+                            value: null,
+                            label: AppTexts.endYear,
+                            isRequired: true,
+                            hintText: Text(
+                              AppTexts.endYear,
+                              style: AppTextStyle.bodyNormalRegular.copyWith(
+                                  fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                            ),
+                            items: years
+                                .map((String item) => DropdownMenuItem<String>(
+                                      value: item,
+                                      child: Text(
+                                        item,
+                                        style: AppTextStyle.bodyNormalRegular,
+                                      ),
+                                    ))
+                                .toList(),
+                            validator: (value) {
+                              return simpleValidator(value, null);
+                            },
+                            onSaved: (value) {
+                              if (value != null) {
+                                jobController.localJobEducation.value.endYear = value;
+                                jobController.update();
+                              }
+                              return null;
+                            },
+                            onChanged: (dynamic value) {
+                              if (value != null) {
+                                jobController.localJobEducation.value.startYear = value;
+                                jobController.update();
+                              }
+                              return null;
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    WidgetSpacer(
+                      height: 12.h,
+                    ),
+                    Row(
+                      children: [
+                        CommonCheckboxButton(
+                          onTap: () {
+                            if (jobController.localJobEducation.value.iStillStudy ==
+                                true) {
+                              jobController.localJobEducation.value.iStillStudy = false;
+                            } else {
+                              jobController.localJobEducation.value.iStillStudy = true;
+                            }
+                            jobController.update();
+                          },
+                          svg: AppAssets.check,
+                          // showBorder: false,
+                          // fillColor: AppColors.primary,
+                          showBorder: jobController.localJobEducation.value.iStillStudy!
+                              ? false
+                              : true,
+                          fillColor: jobController.localJobEducation.value.iStillStudy!
+                              ? AppColors.primary
+                              : AppColors.background,
+                          boxShape: BoxShape.circle,
+                          splashRadius: 20,
+                          height: 24.h,
+                          width: 24.w,
+                        ),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            if (jobController.localJobEducation.value.iStillStudy ==
+                                true) {
+                              jobController.localJobEducation.value.iStillStudy = false;
+                            } else {
+                              jobController.localJobEducation.value.iStillStudy = true;
+                            }
+                            jobController.update();
+                          },
+                          child: Text(
+                            AppTexts.iStillStudyHere,
+                            style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                          ),
+                        ),
+                      ],
+                    ),
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    CommonTextFieldNewWithLabel(
+                        outerLabelText: AppTexts.degreeName,
+                        isRequired: true,
+                        hintText: "e.g. Lawyer",
+                        contentPadding:
+                            EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                        onSaved: (value) {
+                          jobController.localJobEducation.value.degreeName = value;
+                        },
                         validator: (value) {
                           return simpleValidator(value, null);
                         },
-                        onSaved: (value) {
-                          if (value != null) {
-                            // politicianController
-                            //     .localVolunteerExperienceModel.value.endYear = value;
-                            // politicianController.update();
-                          }
-                          return null;
+                        onChanged: (value) {
+                          jobController.localJobEducation.value.degreeName = value;
                         },
-                        onChanged: (dynamic value) {
-                          if (value != null) {
-                            // politicianController
-                            //     .localVolunteerExperienceModel.value.endYear = value;
-                            // politicianController.update();
-                          }
-                          return null;
-                        },
-                      ),
+                        filled: false),
+                    WidgetSpacer(
+                      height: 16.h,
                     ),
-                  ],
-                ),
-                WidgetSpacer(
-                  height: 12.h,
-                ),
-                Row(
-                  children: [
-                    CommonCheckboxButton(
-                      onTap: () {
-                        // partyController.localAddParty.value.isAmericanCitizen =
-                        // !partyController.localAddParty.value.isAmericanCitizen!;
-                        // partyController.update();
-                      },
-                      svg: AppAssets.check,
-                      showBorder: false,
-                      fillColor: AppColors.primary,
-                      boxShape: BoxShape.circle,
-                      splashRadius: 20,
+                    CommonTextFieldNewWithLabel(
+                        outerLabelText: AppTexts.instituteName,
+                        isRequired: true,
+                        hintText: "e.g. Yale",
+                        contentPadding:
+                            EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                        onSaved: (value) {
+                          jobController.localJobEducation.value.instituteName = value;
+                        },
+                        validator: (value) {
+                          return simpleValidator(value, null);
+                        },
+                        onChanged: (value) {
+                          jobController.localJobEducation.value.instituteName = value;
+                        },
+                        filled: false),
+                    WidgetSpacer(
                       height: 24.h,
-                      width: 24.w,
                     ),
-                    WidgetSpacer(
-                      width: 8.w,
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        // partyController.localAddParty.value.isAmericanCitizen =
-                        // !partyController.localAddParty.value.isAmericanCitizen!;
-                        // partyController.update();
-                      },
-                      child: Text(
-                        AppTexts.iStillStudyHere,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
-                      ),
-                    ),
-                  ],
-                ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                CommonTextFieldNewWithLabel(
-                    outerLabelText: AppTexts.degreeName,
-                    isRequired: true,
-                    hintText: "e.g. Lawyer",
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                    onSaved: (value) {},
-                    validator: (value) {
-                      return null;
-                    },
-                    onChanged: (value) {},
-                    filled: false),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                CommonTextFieldNewWithLabel(
-                    outerLabelText: AppTexts.instituteName,
-                    isRequired: true,
-                    hintText: "e.g. Yale",
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                    onSaved: (value) {},
-                    validator: (value) {
-                      return null;
-                    },
-                    onChanged: (value) {},
-                    filled: false),
-                WidgetSpacer(
-                  height: 24.h,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: MainButton(
-                        title: AppTexts.addEducation,
-                        isActive: true,
-                        padding: EdgeInsets.symmetric(vertical: 10.h),
-                        titleStyle: AppTextStyle.bodyNormalBold
-                            .copyWith(fontSize: 16.sp, color: AppColors.background),
-                        onTap: () {
-                          Get.toNamed(routeApplyJob);
-                        },
-                      ),
-                    ),
-                    WidgetSpacer(
-                      width: 8.w,
-                    ),
-                    CommonIconButton(
-                      svg: AppAssets.delete,
-                      onTap: () {},
-                      iconColor: AppColors.generalPrimary,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: MainButton(
+                            title: AppTexts.addEducation,
+                            isActive: true,
+                            padding: EdgeInsets.symmetric(vertical: 10.h),
+                            titleStyle: AppTextStyle.bodyNormalBold
+                                .copyWith(fontSize: 16.sp, color: AppColors.background),
+                            onTap: () {
+                              jobController.addEducationToList();
+                              // if (formKey.currentState!.validate()) {
+                              //   formKey.currentState!.save();
+                              //   log(jobController.localJobEducation.value.toString());
+                              //   log(jobController.localJobEducation.value.instituteName ??
+                              //       "");
+                              //   log(jobController.localJobEducation.value.degreeName ??
+                              //       "");
+                              //
+                              //
+                              //   // Get.back();
+                              // }
+
+                              //   Get.toNamed(routeApplyJob);
+                            },
+                          ),
+                        ),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        CommonIconButton(
+                          svg: AppAssets.delete,
+                          onTap: () {},
+                          iconColor: AppColors.generalPrimary,
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
-          ),
+              ),
+            );
+          }),
         ),
         barrierColor: AppColors.generalPrimary.withOpacity(0.6),
         barrierDismissible: true);

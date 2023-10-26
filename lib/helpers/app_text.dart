@@ -562,6 +562,7 @@ class AppTexts {
   static const expiresAt = "Expires at";
   static const jobDescription = "Job Description";
   static const goToJob = "Go to Jobs";
+  static const goToJobBoard = "Go to Job Board";
   static const jobPosted = "Job posted";
   static const applicant = "Applicants";
   static const applicantInfo = "Applicant Info";
@@ -578,6 +579,9 @@ class AppTexts {
   static const String cvMediaTitle =
       "Upload a your CV/Resume in PDF format. Max file size: 10MB";
   static const jobHasBeenPosted = "Your job has been posted successfully";
+  static const jobApplicationSubmitted = "Job application submitted";
+  static const youApplicationHasBeenSubmitted =
+      "Your application has been submitted to the Donald J. Trump successfully";
   static const iStillStudyHere = "I still study here";
   static const degreeName = "Degree Name";
   static const instituteName = "Institute Name";

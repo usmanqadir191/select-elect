@@ -6,6 +6,7 @@ import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
+import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
@@ -647,9 +648,12 @@ class Routes {
       page: () => const TKDismiss(GoogleMapScreen()),
     ),
     GetPage(
-      name: routeProfileJobBoard,
-      page: () => TKDismiss(JobBoardHome()),
-    ),
+        name: routeProfileJobBoard,
+        page: () => TKDismiss(JobBoardHome()),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<JobBoardController>(() => JobBoardController());
+          Get.find<JobBoardController>();
+        })),
     GetPage(
       name: routeJobDetail,
       page: () => const TKDismiss(JobDetails()),

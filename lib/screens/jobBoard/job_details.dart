@@ -211,7 +211,9 @@ class JobDetails extends StatelessWidget {
                             field: "Marketing",
                             salary: "\$50k-\$70k/year",
                             jobType: "Full Time",
-                            applyOnTap: () {}),
+                            applyOnTap: () {
+                              Get.toNamed(routeApplyJob);
+                            }),
                       ),
                     );
                   }),

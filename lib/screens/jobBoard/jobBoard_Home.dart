@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -10,6 +12,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/jobBoard/jobboard_home_drawer.dart';
 import 'package:select_elect/screens/jobBoard/jobboard_home_tab/jobboard_applied.dart';
 import 'package:select_elect/screens/jobBoard/jobboard_home_tab/jobboard_explore.dart';
+import 'package:select_elect/screens/jobBoard/jobboard_home_tab/my_cv.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class JobBoardHome extends StatelessWidget {
@@ -17,50 +20,54 @@ class JobBoardHome extends StatelessWidget {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: _scaffoldKey,
-      backgroundColor: AppColors.background,
-      endDrawer: Drawer(
-          backgroundColor: Colors.white, width: 318.w, child: const JobBoardHomeDrawer()),
-      appBar: customAppBar(
-          showBackButton: true,
-          title: AppTexts.jobBoard,
-          centerTitle: false,
-          actions: [
-            GestureDetector(
-              onTap: () {
-                _scaffoldKey.currentState!.openEndDrawer();
-              },
-              child: SvgPicture.asset(
-                AppAssets.filterSvg,
-              ),
-            ),
-            WidgetSpacer(
-              width: 10.w,
-            )
-          ]),
-      body: DefaultTabController(
-        length: 3,
-        child: Column(
-          children: [
-            commonTabBar(userJobBoardTabs,
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
-            Expanded(
-              child: Container(
-                color: AppColors.background,
-                child: TabBarView(
-                  // controller: partyController.tabController,
-                  children: [
-                    JobBoardExplore(),
-                    JobBoardApplied(),
-                    Container(),
-                  ],
+    return GetBuilder<JobBoardController>(builder: (jobController) {
+      return Scaffold(
+        key: _scaffoldKey,
+        backgroundColor: AppColors.background,
+        endDrawer: Drawer(
+            backgroundColor: Colors.white,
+            width: 318.w,
+            child: const JobBoardHomeDrawer()),
+        appBar: customAppBar(
+            showBackButton: true,
+            title: AppTexts.jobBoard,
+            centerTitle: false,
+            actions: [
+              GestureDetector(
+                onTap: () {
+                  _scaffoldKey.currentState!.openEndDrawer();
+                },
+                child: SvgPicture.asset(
+                  AppAssets.filterSvg,
                 ),
               ),
-            ),
-          ],
+              WidgetSpacer(
+                width: 10.w,
+              )
+            ]),
+        body: DefaultTabController(
+          length: 3,
+          child: Column(
+            children: [
+              commonTabBar(userJobBoardTabs,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+              Expanded(
+                child: Container(
+                  color: AppColors.background,
+                  child: TabBarView(
+                    // controller: partyController.tabController,
+                    children: [
+                      JobBoardExplore(),
+                      JobBoardApplied(),
+                      MyCV(),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

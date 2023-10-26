@@ -32,7 +32,9 @@ class JobBoardExplore extends StatelessWidget {
                     field: "Marketing",
                     salary: "\$50k-\$70k/year",
                     jobType: "Full Time",
-                    applyOnTap: () {}),
+                    applyOnTap: () {
+                      Get.toNamed(routeApplyJob);
+                    }),
               );
             }),
         WidgetSpacer(height: Platform.isIOS ? 32.h : 16.h),
