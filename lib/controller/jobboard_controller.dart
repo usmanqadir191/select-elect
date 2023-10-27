@@ -1,10 +1,9 @@
-import 'dart:developer';
-
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/model/local/apply_job_model.dart';
+import 'package:select_elect/model/local/JobMd/apply_job_model.dart';
+import 'package:select_elect/model/local/JobMd/create_job_model.dart';
 
 class JobBoardController extends GetxController {
+  Rx<CreateJobModel> localCreateJob = CreateJobModel().obs;
   Rx<JobEducationMD> localJobEducation = JobEducationMD().obs;
   Rx<JobExperienceMd> localJobExperience = JobExperienceMd().obs;
   List<JobEducationMD> list = <JobEducationMD>[].obs;
@@ -20,7 +19,5 @@ class JobBoardController extends GetxController {
     update();
     localApplyJob.value.educationList = list;
     update();
-
-    log("--> ${localApplyJob.value.educationList}");
   }
 }

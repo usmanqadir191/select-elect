@@ -660,16 +660,20 @@ class Routes {
     ),
     GetPage(
       name: routeCreateJob,
-      page: () => const TKDismiss(CreateJob()),
+      page: () => TKDismiss(CreateJob()),
     ),
     GetPage(
       name: routeApplyJob,
-      page: () => const TKDismiss(ApplyForJob()),
+      page: () => TKDismiss(ApplyForJob()),
     ),
     GetPage(
-      name: routeMangeJobBoard,
-      page: () => const TKDismiss(ManageJobBoard()),
-    ),
+        name: routeMangeJobBoard,
+        page: () => const TKDismiss(ManageJobBoard()),
+        binding: BindingsBuilder(() {
+          Get.put(JobBoardController());
+          // Get.lazyPut<JobBoardController>(() => JobBoardController());
+          // Get.find<JobBoardController>();
+        })),
     GetPage(
       name: routePostSuccess,
       page: () => const TKDismiss(JobPostSuccess()),
