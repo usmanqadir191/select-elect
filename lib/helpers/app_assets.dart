@@ -139,4 +139,8 @@ class AppAssets {
 
   ///politician profile
   static const editPencilWhite = "${assetsIcon}editWhite.svg";
+  static const gridSvg = "${assetsIcon}grid.svg";
+  static const eventSvg = "${assetsIcon}event.svg";
+  static const adSvg = "${assetsIcon}ads.svg";
+  static const volunteerSvg = "${assetsIcon}volunteer.svg";
 }
