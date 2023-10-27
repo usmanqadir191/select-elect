@@ -663,27 +663,46 @@ class CommonApiController extends GetxController implements GetxService {
   Future<GeneralResponseModel?> updateCommentRequest(
       CommentModel commentModel) async {
     try {
-      Util.showLoading(AppTexts.pleaseWait);
-      GeneralResponseModel? generalResponseModel =
-          await CommonRepository().updateCommentRepoFunction(commentModel);
-      log('general response model => ${generalResponseModel?.toJson()}');
-      if (generalResponseModel?.status?.success == true) {
-        Util.dismiss();
-        Util.showToast(generalResponseModel!.status!.message!);
-        return generalResponseModel;
-      } else if (generalResponseModel?.status?.success == false &&
-          generalResponseModel?.status?.message != null) {
-        Util.dismiss();
-        Util.showToast(generalResponseModel!.status!.message!);
-      } else {
-        Util.dismiss();
-        Util.showToast(AppTexts.errorTryAGainLater);
+      final fields = <String, String>{
+        "post_id": commentModel.postId.toString(),
+        "user_id": commentModel.userId.toString(),
+        "comment_text": commentModel.text ?? "",
+        "_method": "put"
+      };
+      if (commentModel.parentId != null && commentModel.parentId != 0) {
+        fields.addAll({"parent_id": "${commentModel.parentId}"});
       }
+      http.MultipartRequest request = http.MultipartRequest(
+          "POST",
+          Uri.parse(
+              "${ApiHelper().getApiUrls()[ApiHelper().updateComment]!}${commentModel.id}"));
+      if (commentModel.commentImage != null) {
+        String temp =
+            p.extension(commentModel.commentImage!.path).replaceAll(".", "");
+        http.MultipartFile multipartFile = await http.MultipartFile.fromPath(
+          'comment_image',
+          commentModel.commentImage!.path,
+          contentType: MediaType(
+            'image',
+            temp,
+          ),
+        );
+        request.files.add(multipartFile);
+      }
+      request.fields.addAll(fields);
+      request.headers.addAll(ApiHelper().getAuthHeader());
+      log(request.method);
+      log(request.url.toString());
+      log(request.url.toString());
+      log(request.fields.toString());
+      dynamic response =
+          await CommonRepository().multiPartRequestRepoFunction(request);
+      log(response.toString());
+      return GeneralResponseModel.fromJson(response);
     } catch (e) {
-      log("exception in updating comment request => ${e.toString()}");
-      Util.dismiss();
+      log("exception in add comment request => ${e.toString()}");
+      return null;
     }
-    return null;
   }
 
   ///function to update the comment

@@ -210,39 +210,48 @@ class CommentsScreen extends StatelessWidget {
                                         .userModel
                                         .value
                                         .id!;
-                                if (commentsCon.commentLocaleModel.value
-                                            .parentId !=
-                                        null &&
-                                    commentsCon.commentLocaleModel.value
-                                            .parentId !=
-                                        0) {
-                                  commentsCon.addAReplyToAComment(
-                                      commentsCon.commentLocaleModel.value);
+                                if (commentsController
+                                        .commentLocaleModel.value.id ==
+                                    null) {
+                                  if (commentsCon.commentLocaleModel.value
+                                              .parentId !=
+                                          null &&
+                                      commentsCon.commentLocaleModel.value
+                                              .parentId !=
+                                          0) {
+                                    commentsCon.addAReplyToAComment(
+                                        commentsCon.commentLocaleModel.value);
+                                  } else {
+                                    GeneralResponseModel? generaLResponse =
+                                        await Get.find<HomeController>()
+                                            .addCommentOnTap(commentsCon
+                                                .commentLocaleModel.value);
+                                    if (generaLResponse != null) {
+                                      commentsCon.commentTextController.clear();
+                                      commentsCon.commentsListing ??= [];
+                                      commentsCon.commentsListing?.insert(
+                                          0,
+                                          GlobalCommentModel.fromJson(
+                                              generaLResponse.data));
+                                      commentsCon
+                                          .commentEffectOnPoliticianTimeline(
+                                              commentsCon.commentLocaleModel
+                                                  .value.postId);
+                                      commentsCon
+                                          .commentEffectOnPartyOrgaTimeline(
+                                              commentsCon.commentLocaleModel
+                                                  .value.postId);
+                                      commentsCon.commentEffectOnUsersTimeline(
+                                          commentsCon
+                                              .commentLocaleModel.value.postId);
+                                      commentsCon.update();
+                                    }
+                                  }
                                 } else {
                                   GeneralResponseModel? generaLResponse =
-                                      await Get.find<HomeController>()
-                                          .addCommentOnTap(commentsCon
+                                      await commentsController
+                                          .updateCommentRequest(commentsCon
                                               .commentLocaleModel.value);
-                                  if (generaLResponse != null) {
-                                    commentsCon.commentTextController.clear();
-                                    commentsCon.commentsListing ??= [];
-                                    commentsCon.commentsListing?.insert(
-                                        0,
-                                        GlobalCommentModel.fromJson(
-                                            generaLResponse.data));
-                                    commentsCon
-                                        .commentEffectOnPoliticianTimeline(
-                                            commentsCon.commentLocaleModel.value
-                                                .postId);
-                                    commentsCon
-                                        .commentEffectOnPartyOrgaTimeline(
-                                            commentsCon.commentLocaleModel.value
-                                                .postId);
-                                    commentsCon.commentEffectOnUsersTimeline(
-                                        commentsCon
-                                            .commentLocaleModel.value.postId);
-                                    commentsCon.update();
-                                  }
                                 }
                               },
                               showBorder: false,

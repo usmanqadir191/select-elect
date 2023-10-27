@@ -608,6 +608,8 @@ class AppTexts {
   static const iStillWorkHere = "I still work here";
   static const designation = "Designation";
   static const business = "Business";
-  static const pending = "Pending";
   static const verified = "Verified";
+  static const editComment = "Edit Comment";
+  static const hideComment = "Hide Comment";
+  static const deleteComment = "Delete Comment";
 }

@@ -85,7 +85,8 @@ enum StatesEnums {
   Endorsements,
   Endorsed,
   Volunteers,
-  Volunteered
+  Volunteered,
+  Shares,
 }
 
 ///device type enums

@@ -195,6 +195,26 @@ class CommonRepository extends ApiHelper {
     }
   }
 
+  ///function to get states listing according to the
+  ///type of state or all states
+
+  Future<GeneralResponseModel?>? getPostCommentsLikesListing(
+      Map<String, String> queryParams) async {
+    try {
+      dynamic resultData = await super.get(
+        "get post comments Likes listing",
+        super
+            .getApiUrls()[getPostCommentsLikes]!
+            .replace(queryParameters: queryParams),
+        super.getAuthHeader(),
+      );
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in getting post or comments likes listing => ${e.toString()}");
+      return null;
+    }
+  }
+
   ///function to endorse a page
   Future<GeneralResponseModel?>? endorseRepoFunction(String endorseableType,
       int endorsedableId, int endorsementableId, String comment,
@@ -399,8 +419,11 @@ class CommonRepository extends ApiHelper {
       if (commentModel.parentId != null) {
         body.addAll({"parent_id": commentModel.parentId});
       }
-      dynamic resultData = await super.patch("updateComment",
-          super.getApiUrls()[updateComment]!, super.getAuthHeader(), body);
+      dynamic resultData = await super.patch(
+          "updateComment",
+          Uri.parse("${super.getApiUrls()[updateComment]!}${commentModel.id}"),
+          super.getAuthHeader(),
+          body);
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {

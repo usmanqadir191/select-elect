@@ -214,9 +214,23 @@ class NewsFeedWidget extends StatelessWidget {
                   countWithUnit:
                       globalTimelineModel?.likesCount?.toString() ?? "0",
                   color: AppColors.generalSecondary,
-                  textOnTap: () {
-                    Get.toNamed(routePostInfo);
-                  },
+                  textOnTap: (globalTimelineModel?.user != null &&
+                              globalTimelineModel?.user?.id ==
+                                  Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .id!) ||
+                          (globalTimelineModel?.page != null &&
+                              globalTimelineModel?.page?.createdBy ==
+                                  Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .id!)
+                      ? () {
+                          Get.toNamed(routePostInfo,
+                              arguments: [null, globalTimelineModel]);
+                        }
+                      : null,
                   iconOnTap: likeOnTap,
                 ),
                 GestureDetector(

@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +19,9 @@ class CommonPopUpMenuButton extends StatelessWidget {
   final List<dynamic>? items;
   final Function(int value)? onSelected;
   final double? width;
-  const CommonPopUpMenuButton({super.key, this.items, this.onSelected, this.width});
+
+  const CommonPopUpMenuButton(
+      {super.key, this.items, this.onSelected, this.width});
 
   @override
   Widget build(BuildContext context) {
@@ -29,8 +29,8 @@ class CommonPopUpMenuButton extends StatelessWidget {
         color: AppColors.white,
         padding: EdgeInsets.zero,
         icon: SvgPicture.asset(AppAssets.menu),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: items != null
             ? (context) => List.generate(
                 items!.length,
@@ -97,11 +97,11 @@ class CommonGrid extends StatelessWidget {
         padding: EdgeInsets.zero,
         position: PopupMenuPosition.under,
         constraints: BoxConstraints.expand(width: Get.width, height: 220),
-        // offset: Offset(0, ),
+        offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: (context) {
           return [
             PopupMenuItem<int>(
@@ -110,87 +110,103 @@ class CommonGrid extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          width: 100.w,
-                          child: Column(
-                            children: [
-                              SvgPicture.asset(AppAssets.campaignSvg),
-                              Text(
-                                AppTexts.campaign,
-                                style: AppTextStyle.bodySmallRegular,
-                              ),
-                            ],
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            Get.back();
-                            Get.toNamed(routeMangeJobBoard);
-                          },
-                          child: SizedBox(
-                            width: 100.w,
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
                             child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                SvgPicture.asset(AppAssets.jobBoardSvg),
+                                SvgPicture.asset(AppAssets.campaignSvg),
                                 Text(
-                                  AppTexts.jobBoard,
+                                  AppTexts.campaign,
                                   style: AppTextStyle.bodySmallRegular,
                                 ),
                               ],
                             ),
                           ),
-                        ),
-                        SizedBox(
-                          width: 100.w,
-                          child: Column(
-                            children: [
-                              SvgPicture.asset(AppAssets.eventSvg),
-                              Text(
-                                AppTexts.event,
-                                style: AppTextStyle.bodySmallRegular,
-                              ),
-                            ],
+                          SizedBox(
+                            width: 30.w,
                           ),
-                        ),
-                      ],
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () {
+                                Get.back();
+                                Get.toNamed(routeMangeJobBoard);
+                              },
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  SvgPicture.asset(AppAssets.jobBoardSvg),
+                                  Text(
+                                    AppTexts.jobBoard,
+                                    style: AppTextStyle.bodySmallRegular,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SvgPicture.asset(AppAssets.eventSvg),
+                                Text(
+                                  AppTexts.event,
+                                  style: AppTextStyle.bodySmallRegular,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     WidgetSpacer(
                       height: 32.h,
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        SizedBox(
-                          width: 100.w,
-                          child: Column(
-                            children: [
-                              SvgPicture.asset(AppAssets.adSvg),
-                              Text(
-                                AppTexts.ads,
-                                style: AppTextStyle.bodySmallRegular,
-                              ),
-                            ],
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SvgPicture.asset(AppAssets.adSvg),
+                                Text(
+                                  AppTexts.ads,
+                                  style: AppTextStyle.bodySmallRegular,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        SizedBox(
-                          width: 100.w,
-                          child: Column(
-                            children: [
-                              SvgPicture.asset(AppAssets.volunteerSvg),
-                              Text(
-                                AppTexts.volunteers,
-                                style: AppTextStyle.bodySmallRegular,
-                              ),
-                            ],
+                          SizedBox(
+                            width: 30.w,
                           ),
-                        ),
-                        SizedBox(
-                          width: 100.w,
-                        ),
-                      ],
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SvgPicture.asset(AppAssets.volunteerSvg),
+                                Text(
+                                  AppTexts.volunteers,
+                                  style: AppTextStyle.bodySmallRegular,
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          const Expanded(child: SizedBox()),
+                        ],
+                      ),
                     ),
                   ],
                 )),

@@ -6,11 +6,11 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/filter_chip/common_filter_chip.dart';
 import 'package:select_elect/screens/components/job_components/common_job_card.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/jobBoard/jobboard_home_drawer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class ManageJobBoard extends StatelessWidget {
@@ -18,11 +18,26 @@ class ManageJobBoard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
     return Scaffold(
+      key: _scaffoldKey,
+      endDrawer: Drawer(
+          backgroundColor: Colors.white,
+          width: 318.w,
+          child: const JobBoardHomeDrawer()),
       backgroundColor: AppColors.white,
-      appBar: customAppBar(title: AppTexts.manageJob, centerTitle: false, actions: [
-        SvgPicture.asset(
-          AppAssets.filterSvg,
+      appBar:
+          customAppBar(title: AppTexts.manageJob, centerTitle: false, actions: [
+        GestureDetector(
+          onTap: () {
+            _scaffoldKey.currentState!.openEndDrawer();
+          },
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: SvgPicture.asset(
+              AppAssets.filterSvg,
+            ),
+          ),
         ),
         WidgetSpacer(
           width: 6.w,
@@ -35,7 +50,7 @@ class ManageJobBoard extends StatelessWidget {
             AppAssets.add,
             width: 16.w,
             height: 16.w,
-            color: AppColors.primary,
+            color: AppColors.generalPrimary,
           ),
         ),
         WidgetSpacer(

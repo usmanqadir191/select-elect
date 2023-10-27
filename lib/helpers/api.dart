@@ -150,6 +150,7 @@ class ApiHelper {
   String updatePost = 'posts/';
   String deletePost = 'posts/';
   String userMedia = 'posts-media/';
+  String getPostCommentsLikes = 'get-post-comment-likers';
 
   ///comments end points
   ///
@@ -291,7 +292,8 @@ class ApiHelper {
       addComment: Uri.parse("$baseURL/$addComment"),
       updateComment: Uri.parse("$baseURL/$updateComment"),
       getComments: Uri.parse("$baseURL/$getComments"),
-      deleteComment: Uri.parse("$baseURL/$deleteComment")
+      deleteComment: Uri.parse("$baseURL/$deleteComment"),
+      getPostCommentsLikes: Uri.parse("$baseURL/$getPostCommentsLikes")
     };
   }
 
@@ -526,6 +528,33 @@ class ApiHelper {
     params.addAll(defaultQueryParams);
     if (page != null) {
       params.update("page", (value) => page.toString());
+    }
+    return params;
+  }
+
+  ///get post or comments likes listing query params
+  ///
+  ///
+  getPostCommentsLikesQueryParams(
+    int typeId, {
+    int? page,
+    int? perPage = 15,
+    String? type = "Post",
+  }) {
+    Map<String, String> params = {};
+    params.addAll(defaultQueryParams);
+    params.addAll({"type_id": typeId.toString()});
+    if (page != null) {
+      params.update("page", (value) => page.toString());
+    }
+    if (page != null) {
+      params.update("page", (value) => page.toString());
+    }
+    if (perPage != null) {
+      params.update("perPage", (value) => perPage.toString());
+    }
+    if (type != null) {
+      params.addAll({"type": type});
     }
     return params;
   }

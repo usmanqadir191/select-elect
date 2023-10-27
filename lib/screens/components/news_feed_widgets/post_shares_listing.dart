@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/post_statistics_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
+import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 
 ///post sharers listing widget
 ///
@@ -12,11 +16,12 @@ class PostSharersListing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: 16.0.w,
-      ),
-      child: SingleChildScrollView(
+    return GetBuilder<PostStatisticsController>(
+        builder: (postStatisticsController) {
+      return Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: 16.0.w,
+        ),
         child: Column(
           children: [
             WidgetSpacer(
@@ -26,7 +31,7 @@ class PostSharersListing extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  "24343434 ${AppTexts.shares}",
+                  "${postStatisticsController.sharesCount} ${AppTexts.shares}",
                   style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                 ),
               ],
@@ -34,24 +39,44 @@ class PostSharersListing extends StatelessWidget {
             WidgetSpacer(
               height: 12.h,
             ),
-            ListView.builder(
-                itemCount: 10,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8.h),
-                    child: UsersListItemWidget(
-                      title: "Cory Skinner",
-                      isFollowed: (index % 2) == 0 ? false : true,
-                      onPressed: () {},
-                      onFollowTap: () {},
-                    ),
-                  );
-                }),
+            if (postStatisticsController.shares == null)
+              const Expanded(
+                child: ListViewShimmer(
+                  totalItems: 10,
+                ),
+              )
+            else if (postStatisticsController.shares?.isEmpty ?? true)
+              const Expanded(
+                child: Center(
+                  child: NoPoliticianExist(
+                    title: "No Data Found",
+                    subTitle: "There's nothing here",
+                  ),
+                ),
+              )
+            else if (postStatisticsController.likers?.isNotEmpty ?? false)
+              Expanded(
+                child: ListView.builder(
+                    itemCount: postStatisticsController.shares?.length ?? 0,
+                    shrinkWrap: false,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8.h),
+                        child: UsersListItemWidget(
+                          title:
+                              "${postStatisticsController.shares![index].firstName!} ${postStatisticsController.shares![index].lastName!}",
+                          isFollowed: postStatisticsController
+                              .shares![index].isFollowed,
+                          onPressed: () {},
+                          onFollowTap: () {},
+                        ),
+                      );
+                    }),
+              ),
           ],
         ),
-      ),
-    );
+      );
+    });
   }
 }

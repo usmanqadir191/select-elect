@@ -2,8 +2,10 @@ import 'package:comment_tree/comment_tree.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/comments_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -95,9 +97,15 @@ class CommentContent extends StatelessWidget {
             onLongPress: () {
               commentsCon.commentLocaleModel.value.isLongPress = true;
               commentsCon.commentLocaleModel.value.isReply = false;
-              commentsCon.commentLocaleModel.value.id = id;
               commentsCon.update();
-              Util.selectedCommentOptionBottomSheet(context);
+              if (commentModel?.createdBy ==
+                  Get.find<UserController>().userModel.value.id) {
+                Util.selectedCommentOptionBottomSheet(context, commentModel!,
+                    isPublic: false);
+              } else {
+                Util.selectedCommentOptionBottomSheet(context, commentModel!,
+                    isPublic: true);
+              }
             },
             child: Container(
               padding: EdgeInsets.all(8.h),
@@ -175,6 +183,9 @@ class CommentContent extends StatelessWidget {
                       : commentsCon.likeAComment(
                           commentModel!.id!, commentModel?.parentId);
                 },
+                textOnTap: () {
+                  Get.toNamed(routePostInfo, arguments: [commentModel, null]);
+                },
               ),
               if (isChild == false)
                 Row(
@@ -190,7 +201,6 @@ class CommentContent extends StatelessWidget {
                         commentsCon.commentLocaleModel.value.isReply = true;
                         commentsCon.commentLocaleModel.value.parentId =
                             commentModel!.id!;
-                        commentsCon.commentLocaleModel.value.id = id;
                         commentsCon.commentLocaleModel.value.replyingTo =
                             "${commentModel?.user?.firstName ?? ""} ${commentModel?.user?.lastName ?? ""}";
                         commentsCon.update();
