@@ -53,6 +53,7 @@ class PartyListing extends StatelessWidget {
                                 partyController.partyDetail = null;
                                 partyController.selectedPartyId.value =
                                     partyController.myParties![index].id!;
+                                partyController.isPublic.value = false;
                                 partyController.update();
                                 partyController.getPartyDetailRequest(
                                     partyController.myParties![index].id!);
@@ -61,7 +62,10 @@ class PartyListing extends StatelessWidget {
                                 Get.find<PartyController>().updateIsParty(true);
                               },
                               subTitle: partyController
-                                  .myParties?[index].page?.address,
+                                          .myParties?[index].page?.status ==
+                                      "non_verified"
+                                  ? AppTexts.pending
+                                  : AppTexts.verified,
                               isImage: true,
                               errorImage: splitFullNameToFirstAndLastName(
                                   partyController.myParties?[index].name ?? ""),
@@ -78,16 +82,6 @@ class PartyListing extends StatelessWidget {
                             );
                           }),
             ),
-
-            ///no politician
-            ///found widget
-            // const Expanded(
-            //     child: Align(
-            //         alignment: Alignment.center,
-            //         child: NoPoliticianExist(
-            //           title: AppTexts.noPartyFound,
-            //           subTitle: AppTexts.addParty,
-            //         ))),
           ],
         ),
       );

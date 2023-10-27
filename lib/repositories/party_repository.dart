@@ -34,7 +34,6 @@ class PartyRepository extends ApiHelper {
       "mission_statement": addPartyModel.partyDetails.missionStatement,
       "email": addPartyModel.partyContactInfo?.emails ?? [],
       "phone_number": addPartyModel.partyContactInfo?.phone ?? [],
-      "address": "Johar Town, Lahore",
       "about": addPartyModel.partyDetails.about,
       "website_link": addPartyModel.partyContactInfo?.officialWebsite,
       "facebook_link": addPartyModel.partyContactInfo?.fbLink,

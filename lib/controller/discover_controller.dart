@@ -6,6 +6,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
@@ -117,26 +118,30 @@ class DiscoverSearchController extends GetxController implements GetxService {
   goToPartyOrOrganizationDetailsScreen(int id, int pageId,
       {bool? removeController = true, isPublicView = true, isParty = true}) {
     Get.put(PartyController(isParty: RxBool(isParty)));
-    Get.find<PartyController>().partyDetail = null;
-    Get.find<PartyController>().update();
-    Get.find<PartyController>().selectedPartyId.value = id;
-    Get.find<PartyController>().currentPageId.value = pageId;
+    PartyController partyController = Get.find<PartyController>();
+    partyController.partyDetail = null;
+    partyController.isPublic.value = isPublicView;
+    partyController.update();
+    partyController.selectedPartyId.value = id;
+    partyController.currentPageId.value = pageId;
     if (isParty!) {
-      Get.find<PartyController>().getPartyDetailRequest(id);
+      partyController.getPartyDetailRequest(id);
     } else {
-      Get.find<PartyController>().getOrganizationDetailRequest(id);
+      partyController.getOrganizationDetailRequest(id);
     }
     Get.toNamed(routeViewPartyScreen, arguments: !isPublicView)?.then((value) {
       if (removeController!) {
         Get.delete<PartyController>();
       } else {
-        Get.find<PartyController>().partyDetail =
-            Get.find<PartyController>().myPartyDetails;
-        Get.find<PartyController>().currentPageId.value =
-            Get.find<PartyController>().myPartyDetails!.page!.id!;
-        Get.find<PartyController>().selectedPartyId.value =
-            Get.find<PartyController>().myPartyDetails!.id!;
-        Get.find<PartyController>().update();
+        partyController.partyDetail = partyController.myPartyDetails;
+        partyController.currentPageId.value =
+            partyController.myPartyDetails!.page!.id!;
+        partyController.selectedPartyId.value =
+            partyController.myPartyDetails!.id!;
+        partyController.timelineListing = partyController.myTimelineListing;
+        partyController.timelinePagination =
+            partyController.myTimelinePagination;
+        partyController.update();
       }
     });
   }
@@ -159,6 +164,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
   goToOrganizationDetailsScreen(int id, int pageId, {bool? isPrivate = false}) {
     Get.put(PartyController(isParty: false.obs));
     Get.find<PartyController>().isParty.value = false;
+    Get.find<PartyController>().isPublic.value = !isPrivate!;
     Get.find<PartyController>().update();
     Get.find<PartyController>().partyDetail = null;
     Get.find<PartyController>().update();
@@ -343,6 +349,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 discoverSearchModel!
                         .suggestedParties![index].page?.followersCount! -
                     1;
+            followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
             discoverSearchModel?.suggestedParties?[index].page?.isFollowed =
                 true;
@@ -350,6 +357,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 discoverSearchModel!
                         .suggestedParties![index].page?.followersCount! +
                     1;
+            followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
           discoverMainModel?.suggestedParties
               ?.removeWhere((element) => element.page?.id == followableId);
@@ -369,6 +377,9 @@ class DiscoverSearchController extends GetxController implements GetxService {
         getDiscoverMainData(searchText: searchController.text);
         getSuggestedSeeAllListing(
             pageType: PageTypeEnums.Political_Party.name.replaceAll("_", " "));
+
+        followUnFollowEffectOnUSerFollowingsList(
+            isUnfollow: isUnfollow! ? true : false);
       }
       if ((discoverMainModel?.suggestedParties?.length ?? 0) < 10) {
         getDiscoverMainData();
@@ -398,6 +409,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 ?.followersCount = discoverSearchModel!
                     .suggestedPoliticians![index].page?.followersCount! -
                 1;
+            followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
             discoverSearchModel?.suggestedPoliticians?[index].page?.isFollowed =
                 true;
@@ -405,6 +417,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 ?.followersCount = discoverSearchModel!
                     .suggestedPoliticians![index].page?.followersCount! +
                 1;
+            followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
           discoverMainModel?.suggestedPoliticians
               ?.removeWhere((element) => element.page?.id == followableId);
@@ -419,6 +432,9 @@ class DiscoverSearchController extends GetxController implements GetxService {
               ?.removeWhere((element) => element.page?.id == followableId);
           suggestedPoliticiansListing
               ?.removeWhere((element) => element.page?.id == followableId);
+          followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
+        } else {
+          followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
         }
       }
       if (isUnfollow == false) {
@@ -451,6 +467,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 ?.followersCount = discoverSearchModel!
                     .suggestedOrganizations![index].page?.followersCount! -
                 1;
+            followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
             discoverSearchModel
                 ?.suggestedOrganizations?[index].page?.isFollowed = true;
@@ -458,6 +475,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 ?.followersCount = discoverSearchModel!
                     .suggestedOrganizations![index].page?.followersCount! +
                 1;
+            followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
           discoverMainModel?.suggestedOrganizations
               ?.removeWhere((element) => element.page?.id == followableId);
@@ -472,6 +490,9 @@ class DiscoverSearchController extends GetxController implements GetxService {
               ?.removeWhere((element) => element.page?.id == followableId);
           suggestedOrganizationsListing
               ?.removeWhere((element) => element.page?.id == followableId);
+          followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
+        } else {
+          followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
         }
       }
       if (isUnfollow == false) {
@@ -481,7 +502,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
         if ((suggestedOrganizationsListing?.length ?? 0) < 10) {
           getSuggestedSeeAllListing(pageType: PageTypeEnums.Organization.name);
         }
-      }
+      } else {}
     } catch (e) {
       log("exception in follow/unfollow effect for organizations");
       update();
@@ -491,6 +512,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   followUnFollowEffectForVendor(int followableId,
       {bool? isGeneralSearch = false, isUnfollow = false}) {
+    log("in vendor effect");
     try {
       if (isGeneralSearch!) {
         int? index = discoverSearchModel?.suggestedVendors
@@ -503,6 +525,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 discoverSearchModel!
                         .suggestedVendors![index].page?.followersCount! -
                     1;
+            followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
             discoverSearchModel?.suggestedVendors?[index].page?.isFollowed =
                 true;
@@ -510,6 +533,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 discoverSearchModel!
                         .suggestedVendors![index].page?.followersCount! +
                     1;
+            followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
           discoverMainModel?.suggestedVendors
               ?.removeWhere((element) => element.page?.id == followableId);
@@ -524,6 +548,9 @@ class DiscoverSearchController extends GetxController implements GetxService {
               ?.removeWhere((element) => element.page?.id == followableId);
           suggestedVendorsListing
               ?.removeWhere((element) => element.page?.id == followableId);
+          followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
+        } else {
+          followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
         }
       }
       if (isUnfollow == false) {
@@ -552,10 +579,12 @@ class DiscoverSearchController extends GetxController implements GetxService {
             discoverSearchModel?.suggestedUsers?[index].isFollowed = false;
             discoverSearchModel!.suggestedUsers![index].followersCount =
                 discoverSearchModel!.suggestedUsers![index].followersCount! - 1;
+            followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
             discoverSearchModel?.suggestedUsers?[index].isFollowed = true;
             discoverSearchModel!.suggestedUsers![index].followersCount =
                 discoverSearchModel!.suggestedUsers![index].followersCount! + 1;
+            followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
           discoverMainModel?.suggestedUsers
               ?.removeWhere((element) => element.id == followableId);
@@ -573,6 +602,9 @@ class DiscoverSearchController extends GetxController implements GetxService {
           getDiscoverMainData();
           getDiscoverMainData(searchText: searchController.text);
           getSuggestedSeeAllListing(pageType: PageTypeEnums.User.name);
+          followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
+        } else {
+          followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
         }
       }
       if (isUnfollow == false) {
@@ -588,6 +620,43 @@ class DiscoverSearchController extends GetxController implements GetxService {
       update();
     }
     update();
+  }
+
+  ///followUnfollowEffectOnFollowingsListing
+  ///
+  followUnFollowEffectOnUSerFollowingsList({bool? isUnfollow = false}) {
+    if (Get.isRegistered<ProfileViewController>()) {
+      log("in profile view followings counter setter");
+      if (isUnfollow!) {
+        Get.find<ProfileViewController>().userGlobal.value.followingsCount =
+            (Get.find<ProfileViewController>()
+                        .userGlobal
+                        .value
+                        .followingsCount ??
+                    0) -
+                1;
+      } else {
+        Get.find<ProfileViewController>().userGlobal.value.followingsCount =
+            (Get.find<ProfileViewController>()
+                        .userGlobal
+                        .value
+                        .followingsCount ??
+                    0) +
+                1;
+      }
+      Get.find<ProfileViewController>().update();
+    }
+    if (Get.isRegistered<StatesController>()) {
+      log("in states followings counter setter");
+      if (isUnfollow!) {
+        Get.find<StatesController>().followingsCount =
+            Get.find<StatesController>().followingsCount - 1;
+      } else {
+        Get.find<StatesController>().followingsCount =
+            Get.find<StatesController>().followingsCount + 1;
+      }
+      Get.find<StatesController>().update();
+    }
   }
 
   /// unfollow on tap

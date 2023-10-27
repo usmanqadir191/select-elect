@@ -190,7 +190,7 @@ class CreatePostScreen extends StatelessWidget {
                                     images ?? []);
                               },
                               height: 160.h,
-                              width: 358.w,
+                              width: double.infinity,
                               title: AppTexts.mediaGuidelineText,
                             )
                           else

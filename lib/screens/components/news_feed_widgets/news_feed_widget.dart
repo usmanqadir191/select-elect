@@ -207,7 +207,7 @@ class NewsFeedWidget extends StatelessWidget {
                   iconWidth: 25.w,
                   iconHeight: 22.h,
                   iconPadding: EdgeInsets.only(
-                      left: 7.5.w, top: 7.h, right: 7.w, bottom: 5.h),
+                      left: 7.w, top: 7.h, right: 7.w, bottom: 5.h),
                   textPadding: EdgeInsets.only(
                       left: 7.w, top: 7.h, right: 25.w, bottom: 5.h),
                   iconPath: isLiked! ? AppAssets.likedSvg : AppAssets.like,
@@ -242,9 +242,9 @@ class NewsFeedWidget extends StatelessWidget {
                   iconHeight: 38.h,
                   iconPath: AppAssets.share,
                   iconPadding: EdgeInsets.only(
-                      left: 10.w, top: 7.h, right: 7.w, bottom: 5.h),
+                      left: 7.w, top: 7.h, right: 3.w, bottom: 5.h),
                   textPadding: EdgeInsets.only(
-                      left: 7.w, top: 7.h, right: 15.w, bottom: 5.h),
+                      left: 5.w, top: 7.h, right: 15.w, bottom: 5.h),
                   countWithUnit:
                       globalTimelineModel?.sharesCount?.toString() ?? "0",
                   color: AppColors.generalSecondary,

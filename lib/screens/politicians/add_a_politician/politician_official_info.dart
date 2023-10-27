@@ -16,7 +16,6 @@ import 'package:select_elect/model/local/add_politician/politician_name_model.da
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
-import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/text_field/phone_field_widgets.dart';
@@ -74,8 +73,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       maxLines: 15,
                       initialText: politiciansController
                           .localPoliticianModel.value.officialInfo?.about,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         politiciansController.addUpPoliticianOfficialInfo(
                             value, PoliticianOfficialInfoEnums.about);
@@ -99,8 +98,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       capitalization: TextCapitalization.none,
                       initialText: politiciansController
                           .localPoliticianModel.value.officialInfo?.email,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         politiciansController.addUpPoliticianOfficialInfo(
                             value, PoliticianOfficialInfoEnums.email);
@@ -109,7 +108,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                         if (value?.isEmpty ?? true) {
                           return null;
                         } else {
-                          return emailValidator(value, AppTexts.emailIsRequired);
+                          return emailValidator(
+                              value, AppTexts.emailIsRequired);
                         }
                       },
                       onChanged: (value) {
@@ -130,8 +130,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       capitalization: TextCapitalization.none,
                       isRequired: true,
                       hintText: "Nov 01,1986",
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         politiciansController.addUpPoliticianOfficialInfo(
                             value, PoliticianOfficialInfoEnums.dateOfBirth);
@@ -142,8 +142,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       },
                       validator: (value) {
                         return simpleValidator(
-                            politiciansController
-                                .localPoliticianModel.value.officialInfo?.dateOfBirth,
+                            politiciansController.localPoliticianModel.value
+                                .officialInfo?.dateOfBirth,
                             null);
                       },
                       suffixOnTap: () {
@@ -163,12 +163,19 @@ class PoliticianOfficialInfo extends StatelessWidget {
                   ),
                   IntlPhoneField(
                     disableLengthCheck: true,
-                    initialCountryCode: (politiciansController.localPoliticianModel.value
-                                .officialInfo?.phoneNumber?.isNotEmpty ??
+                    initialCountryCode: (politiciansController
+                                .localPoliticianModel
+                                .value
+                                .officialInfo
+                                ?.phoneNumber
+                                ?.isNotEmpty ??
                             false)
-                        ? Get.find<AppConfigController>().getCountryCodeFromDialCode(
-                            politiciansController
-                                    .localPoliticianModel.value.officialInfo?.phoneNumber
+                        ? Get.find<AppConfigController>()
+                            .getCountryCodeFromDialCode(politiciansController
+                                    .localPoliticianModel
+                                    .value
+                                    .officialInfo
+                                    ?.phoneNumber
                                     ?.split('-')
                                     .first ??
                                 "")
@@ -178,7 +185,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                         ?.split('-')
                         .last,
                     languageCode: "en",
-                    pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+                    pickerDialogStyle:
+                        PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                     keyboardType: TextInputType.number,
                     inputFormatters: phoneInputFormatters(),
                     decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
@@ -207,8 +215,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                     outerLabelText: AppTexts.address,
                     isRequired: false,
                     capitalization: TextCapitalization.none,
-                    initialText: politiciansController
-                            .localPoliticianModel.value.officialInfo?.streetAddress ??
+                    initialText: politiciansController.localPoliticianModel
+                            .value.officialInfo?.streetAddress ??
                         Get.find<UserController>().currentAddress.value,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -245,7 +253,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       radioButtonValue: AppTexts.male,
                       isImageRequired: false,
                       onPressed: () {
-                        politiciansController.updateGenderSelection(AppTexts.male);
+                        politiciansController
+                            .updateGenderSelection(AppTexts.male);
                         politiciansController.addUpPoliticianOfficialInfo(
                             AppTexts.male, PoliticianOfficialInfoEnums.gender);
                       }),
@@ -257,9 +266,11 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       radioButtonValue: AppTexts.female,
                       isImageRequired: false,
                       onPressed: () {
-                        politiciansController.updateGenderSelection(AppTexts.female);
+                        politiciansController
+                            .updateGenderSelection(AppTexts.female);
                         politiciansController.addUpPoliticianOfficialInfo(
-                            AppTexts.female, PoliticianOfficialInfoEnums.gender);
+                            AppTexts.female,
+                            PoliticianOfficialInfoEnums.gender);
                       }),
                   WidgetSpacer(
                     height: 8.h,
@@ -269,7 +280,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       radioButtonValue: AppTexts.other,
                       isImageRequired: false,
                       onPressed: () {
-                        politiciansController.updateGenderSelection(AppTexts.other);
+                        politiciansController
+                            .updateGenderSelection(AppTexts.other);
                         politiciansController.addUpPoliticianOfficialInfo(
                             AppTexts.other, PoliticianOfficialInfoEnums.gender);
                       }),
@@ -281,8 +293,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                     isRequired: false,
                     hintText: "https://www.exofficialwebsite.com",
                     capitalization: TextCapitalization.none,
-                    initialText: politiciansController
-                        .localPoliticianModel.value.officialInfo?.officialWebsite,
+                    initialText: politiciansController.localPoliticianModel
+                        .value.officialInfo?.officialWebsite,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -405,20 +417,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                           value, PoliticianOfficialInfoEnums.youtubeLink);
                     },
                     filled: false,
-                    prefixWidget: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8.w),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          ImageDisplayComponent(
-                            imagePath: AppAssets.youtubeIcon,
-                            fit: BoxFit.contain,
-                            height: 16.h,
-                            width: 25.w,
-                          ),
-                        ],
-                      ),
-                    ),
+                    prefixSvg: AppAssets.youtubeSvG,
                   ),
 
                   if (showAppBar == true)
@@ -433,8 +432,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                           onTap: () {
                             if (politiciansController
                                 .validatePoliticianOfficialInfoForm()) {
-                              if (politiciansController.localPoliticianModel.value
-                                      .officialInfo?.isUpdate ??
+                              if (politiciansController.localPoliticianModel
+                                      .value.officialInfo?.isUpdate ??
                                   false) {
                                 if (politiciansController
                                     .politicianOfficialKey.currentState!
@@ -442,16 +441,22 @@ class PoliticianOfficialInfo extends StatelessWidget {
                                   politiciansController
                                       .politicianOfficialKey.currentState!
                                       .save();
-                                  politiciansController.localPoliticianModel.value.id =
-                                      politiciansController.currentPoliticianId.value;
-                                  politiciansController.localPoliticianModel.value
+                                  politiciansController
+                                          .localPoliticianModel.value.id =
+                                      politiciansController
+                                          .currentPoliticianId.value;
+                                  politiciansController
+                                      .localPoliticianModel
+                                      .value
                                       .politicianNames = PoliticianNameMD();
-                                  politiciansController.localPoliticianModel.value
-                                          .politicianNames?.firstName =
-                                      politiciansController.politicianDetail?.firstName;
-                                  politiciansController.localPoliticianModel.value
-                                          .politicianNames?.lastName =
-                                      politiciansController.politicianDetail?.lastName;
+                                  politiciansController.localPoliticianModel
+                                          .value.politicianNames?.firstName =
+                                      politiciansController
+                                          .politicianDetail?.firstName;
+                                  politiciansController.localPoliticianModel
+                                          .value.politicianNames?.lastName =
+                                      politiciansController
+                                          .politicianDetail?.lastName;
                                   politiciansController
                                       .updatePoliticianOfficialInfoRequest(
                                           politiciansController
@@ -463,8 +468,6 @@ class PoliticianOfficialInfo extends StatelessWidget {
                           },
                           isActive: politiciansController
                               .checkForPoliticianOfficialInfoUpdateButtonState(),
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
                           title: AppTexts.update),
                     ),
                   WidgetSpacer(

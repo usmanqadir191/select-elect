@@ -43,7 +43,8 @@ class ViewPartyDetailTab extends StatelessWidget {
       }
 
       String? phones() {
-        if (partyController.partyDetail?.page?.phoneNumber?.isNotEmpty ?? false) {
+        if (partyController.partyDetail?.page?.phoneNumber?.isNotEmpty ??
+            false) {
           String phones = '';
           partyController.partyDetail?.page?.phoneNumber?.map((e) {
             if (phones == "") {
@@ -112,59 +113,66 @@ class ViewPartyDetailTab extends StatelessWidget {
               },
             ),
           ),
-          CommonDividerLightColor(
-            padding: 16.w,
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  AppTexts.contactInfo,
-                  style: AppTextStyle.headingH6
-                      .copyWith(fontSize: 20.sp, height: 1.6),
-                ),
-                if (partyController.partyDetail?.page?.email?.isNotEmpty ==
-                        true &&
-                    (partyController.partyDetail?.page?.email?[0].isNotEmpty ??
-                        false))
-                  CommonInfoTile(
-                    svg: AppAssets.envelope,
-                    data: emails() ?? "",
-                    showAngleRight: false,
-                  ),
-                if (partyController
-                            .partyDetail?.page?.phoneNumber?.isNotEmpty ==
-                        true &&
-                    (partyController
-                            .partyDetail?.page?.phoneNumber?[0].isNotEmpty ??
-                        false))
-                  CommonInfoTile(
-                    svg: AppAssets.phoneSvg,
-                    data: phones() ?? "",
-                    showAngleRight: false,
-                  ),
-                if (partyController.partyDetail?.page?.websiteLink != null)
-                  CommonInfoTile(
-                    svg: AppAssets.globe,
-                    data: partyController.partyDetail!.page!.websiteLink!,
-                    showAngleRight: false,
-                  ),
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12.h),
-                  child: SocialMediaAccordion(
-                    facebookLink:
-                        partyController.partyDetail?.page?.facebookLink,
-                    twitterLink: partyController.partyDetail?.page?.twitterLink,
-                    linkedInLink:
-                        partyController.partyDetail?.page?.linkedInLink,
-                    youtubeLink: partyController.partyDetail?.page?.youtubeLink,
-                  ),
-                )
-              ],
+          if (partyController
+              .contactInfoHeadingVisibility(partyController.partyDetail))
+            CommonDividerLightColor(
+              padding: 16.w,
             ),
-          ),
+          if (partyController
+              .contactInfoHeadingVisibility(partyController.partyDetail))
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppTexts.contactInfo,
+                    style: AppTextStyle.headingH6
+                        .copyWith(fontSize: 20.sp, height: 1.6),
+                  ),
+                  if (partyController.partyDetail?.page?.email?.isNotEmpty ==
+                          true &&
+                      (partyController
+                              .partyDetail?.page?.email?[0].isNotEmpty ??
+                          false))
+                    CommonInfoTile(
+                      svg: AppAssets.envelope,
+                      data: emails() ?? "",
+                      showAngleRight: false,
+                    ),
+                  if (partyController
+                              .partyDetail?.page?.phoneNumber?.isNotEmpty ==
+                          true &&
+                      (partyController
+                              .partyDetail?.page?.phoneNumber?[0].isNotEmpty ??
+                          false))
+                    CommonInfoTile(
+                      svg: AppAssets.phoneSvg,
+                      data: phones() ?? "",
+                      showAngleRight: false,
+                    ),
+                  if (partyController.partyDetail?.page?.websiteLink != null)
+                    CommonInfoTile(
+                      svg: AppAssets.globe,
+                      data: partyController.partyDetail!.page!.websiteLink!,
+                      showAngleRight: false,
+                    ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                    child: SocialMediaAccordion(
+                      facebookLink:
+                          partyController.partyDetail?.page?.facebookLink,
+                      twitterLink:
+                          partyController.partyDetail?.page?.twitterLink,
+                      linkedInLink:
+                          partyController.partyDetail?.page?.linkedInLink,
+                      youtubeLink:
+                          partyController.partyDetail?.page?.youtubeLink,
+                    ),
+                  )
+                ],
+              ),
+            ),
           if (partyController.isParty.isTrue &&
               partyController.partyDetail?.manifesto != null)
             Column(
@@ -225,7 +233,8 @@ class ViewPartyDetailTab extends StatelessWidget {
                     )),
               ],
             ),
-          if (partyController.isParty.isTrue)
+          if (partyController.isParty.isTrue &&
+              (partyController.associatedPoliticians?.isNotEmpty ?? false))
             Column(
               children: [
                 CommonDividerLightColor(
@@ -244,8 +253,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                         color: Colors.white,
                         child: InkWell(
                           onTap: () {
-                            // Get.toNamed(routeDiscoverMore,
-                            //     arguments: {"see": "organization"});
+                            ///TODO of see all associated politicians
                           },
                           child: Text(
                             AppTexts.seeAll,
@@ -289,7 +297,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                                       .associatedPoliticians?.length ??
                                   0,
                               shrinkWrap: false,
-                              physics: ClampingScrollPhysics(),
+                              physics: const ClampingScrollPhysics(),
                               scrollDirection: Axis.horizontal,
                               padding: EdgeInsets.only(right: 16.w),
                               itemBuilder: (context, index) {

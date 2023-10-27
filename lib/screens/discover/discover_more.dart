@@ -76,7 +76,7 @@ class DiscoverMore extends StatelessWidget {
                                 child: NoPoliticianExist(
                                     title: "No Data Found",
                                     subTitle:
-                                        "No politician found, please complete user profile to increase your reach")))
+                                        "No politician found, please complete your profile to increase your reach")))
                         : Expanded(
                             child: Padding(
                               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -529,7 +529,13 @@ class DiscoverMore extends StatelessWidget {
                                                   isPolitician: false,
                                                   name:
                                                       "${discoverSearchController.suggestedUsersListing?[index].firstName ?? ""} ${discoverSearchController.suggestedUsersListing?[index].lastName ?? ""}",
-                                                  followers: '0',
+                                                  followers:
+                                                      discoverSearchController
+                                                              .suggestedUsersListing?[
+                                                                  index]
+                                                              .followersCount
+                                                              ?.toString() ??
+                                                          '0',
                                                   imageUrl:
                                                       "${discoverSearchController.suggestedUsersListing?[index].profileImage}",
                                                   errorImage: 'AC',

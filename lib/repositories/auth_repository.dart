@@ -354,6 +354,7 @@ class AuthenticationRepository extends ApiHelper {
         if (kDebugMode) {
           print(result);
         }
+
         return await result.authentication.then((googleKey) async {
           log("in authenticity");
           log("access token => ${googleKey.accessToken}");

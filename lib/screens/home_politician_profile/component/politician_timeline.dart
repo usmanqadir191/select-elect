@@ -64,7 +64,7 @@ class PoliticianTimeLine extends StatelessWidget {
                       itemCount:
                           politicianController.timelineListing?.length ?? 0,
                       physics: const ClampingScrollPhysics(),
-                      shrinkWrap: true,
+                      shrinkWrap: false,
                       padding: EdgeInsets.zero,
                       itemBuilder: (context, index) {
                         return Padding(

@@ -52,7 +52,7 @@ class Util {
   static void showToast(String message) {
     EasyLoading.showToast(
       message,
-      duration: const Duration(seconds: 3),
+      duration: const Duration(seconds: 1),
       toastPosition: EasyLoadingToastPosition.bottom,
       dismissOnTap: true,
       maskType: EasyLoadingMaskType.clear,

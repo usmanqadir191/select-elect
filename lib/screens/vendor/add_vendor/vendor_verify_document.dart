@@ -262,8 +262,6 @@ class VendorVerifyDocument extends StatelessWidget {
                                   null
                               ? true
                               : false,
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 20.w, vertical: 8.5.h),
                           title: AppTexts.update),
                     ),
                   ],

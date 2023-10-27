@@ -143,6 +143,24 @@ class VendorController extends GetxController
     update();
   }
 
+  ///contact info heading visibility function
+  ///
+  contactInfoHeadingVisibility(GlobalPartyDetailModel vendorDetails) {
+    if ((vendorDetails.page?.email?.isNotEmpty ?? false) &&
+            (vendorDetails.page!.email![0].isNotEmpty) ||
+        (vendorDetails.page?.phoneNumber?.isNotEmpty ?? false) &&
+            (vendorDetails.page!.phoneNumber![0].isNotEmpty) ||
+        (vendorDetails.page?.websiteLink?.isNotEmpty ?? false) ||
+        (vendorDetails.page?.facebookLink?.isNotEmpty ?? false) ||
+        (vendorDetails.page?.linkedInLink?.isNotEmpty ?? false) ||
+        (vendorDetails.page?.twitterLink?.isNotEmpty ?? false) ||
+        (vendorDetails.page?.youtubeLink?.isNotEmpty ?? false)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   ///update vendor details to locale model
   ///save party contact info to locale model
   ///
@@ -401,11 +419,6 @@ class VendorController extends GetxController
           log("fromProfile");
           vendorOrBusinessDetail?.page?.profileImage =
               generalResponseModel.data['profile_image_full_url'];
-        } else if (generalResponseModel.data['banner_image_full_url']
-                ?.toString()
-                .isNotEmpty ??
-            false) {
-          updateStep(currentStep.value + 1);
         }
         addUpProfileImageVendor(generalResponseModel.data['user_id'],
             generalResponseModel.data['profile_image_full_url']);
@@ -417,8 +430,6 @@ class VendorController extends GetxController
         if (fromProfile) {
           vendorOrBusinessDetail?.page?.bannerImage =
               generalResponseModel.data['banner_image_full_url'];
-        } else {
-          updateStep(currentStep.value + 1);
         }
         addUpBannerImageVendor(generalResponseModel.data['user_id'],
             generalResponseModel.data['banner_image_full_url']);
@@ -529,6 +540,12 @@ class VendorController extends GetxController
       if (lastUnFollowedObject?.followableId ==
           vendorOrBusinessDetail?.page?.id) {
         followingVendors?.insert(0, lastUnFollowedObject!);
+        if (Get.isRegistered<StatesController>()) {
+          Get.find<StatesController>().followings ??= [];
+          Get.find<StatesController>().followings?.add(lastUnFollowedObject!);
+          Get.find<StatesController>().update();
+          Get.find<StatesController>().update();
+        }
         lastUnFollowedObject = null;
       }
       if (Get.isRegistered<DiscoverSearchController>()) {
@@ -582,7 +599,6 @@ class VendorController extends GetxController
       if (Get.isRegistered<DiscoverSearchController>()) {
         DiscoverSearchController discoverSearchController =
             Get.find<DiscoverSearchController>();
-
         discoverSearchController.followUnFollowEffectForVendor(
             id ?? vendorOrBusinessDetail!.page!.id!,
             isGeneralSearch: discoverSearchController.isGeneralSearch.value,
@@ -858,6 +874,7 @@ class VendorController extends GetxController
         addUpProfileOrBannerImages(generalResponseModel, fromProfile!);
         Util.dismiss();
         update();
+        return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();

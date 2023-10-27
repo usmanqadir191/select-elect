@@ -87,6 +87,7 @@ class FollowingOrganizationsListing extends StatelessWidget {
                                   errorImage: splitFullNameToFirstAndLastName(partyController.followingOrganizations![index].followablePage!.displayName!),
                                   about: partyController.followingOrganizations?[index].followablePage?.about,
                                   onTap: () {
+                                    partyController.partyDetail = null;
                                     partyController
                                         .getOrganizationDetailRequest(
                                             partyController
@@ -94,6 +95,8 @@ class FollowingOrganizationsListing extends StatelessWidget {
                                                 .followablePage!
                                                 .pageableId!,
                                             isPrivate: false);
+                                    partyController.isPublic.value = true;
+                                    partyController.update();
                                     Get.toNamed(routeViewPartyScreen,
                                         arguments: false);
                                   },

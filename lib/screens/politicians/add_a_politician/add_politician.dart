@@ -10,6 +10,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_stepper.dart';
@@ -102,7 +103,7 @@ class AddPolitician extends StatelessWidget {
                   padding:
                       EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                   child: MainButton(
-                      onTap: () {
+                      onTap: () async {
                         if (politiciansController
                                     .checkForAddPoliticianButtonState() ==
                                 AppTexts.next ||
@@ -134,11 +135,18 @@ class AddPolitician extends StatelessWidget {
                                         .coverPhoto !=
                                     null) {
                               log("in upload images function");
-                              politiciansController
-                                  .uploadProfileAndBannerImagesRequest(
-                                      politiciansController
-                                          .localPoliticianModel.value,
-                                      type: PageTypeEnums.Politician.name);
+                              GeneralResponseModel? generalResponseModel =
+                                  await politiciansController
+                                      .uploadProfileAndBannerImagesRequest(
+                                          politiciansController
+                                              .localPoliticianModel.value,
+                                          type: PageTypeEnums.Politician.name);
+                              if (generalResponseModel?.status?.success ==
+                                  true) {
+                                politiciansController.updateStep(
+                                    politiciansController.currentStep.value +
+                                        1);
+                              }
                             } else {
                               Get.find<AppConfigController>()
                                   .clearPositionsData();

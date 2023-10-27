@@ -263,22 +263,27 @@ class ProfileViewController extends GetxController
         userGlobal.value.followersCount = userGlobal.value.followersCount! + 1;
       }
       addBackToDiscoverOnUnFollow();
-      Get.find<DiscoverSearchController>()
-          .followUnFollowEffectForUsers(followableId);
+      Get.find<DiscoverSearchController>().followUnFollowEffectForUsers(
+          followableId,
+          isUnfollow: isFollowed == 1 ? true : false);
       Get.find<DiscoverSearchController>().update();
       update();
       if (Get.isRegistered<StatesController>()) {
         if (isFollowed == 1) {
           Get.find<StatesController>()
               .followUnFollowEffectForFollowers(followableId, isFollow: false);
+          Get.find<StatesController>()
+              .followUnFollowEffectForFollowings(followableId, isFollow: false);
         } else {
           Get.find<StatesController>()
               .followUnFollowEffectForFollowers(followableId, isFollow: true);
           Get.find<StatesController>()
               .followUnFollowEffectForFollowings(followableId, isFollow: true);
         }
+        Get.find<StatesController>().update();
       }
     }
+    update();
   }
 
   ///add profile back to discover on unfollow
@@ -322,7 +327,7 @@ class ProfileViewController extends GetxController
       GeneralResponseModel? generalResponseModel = await UserRepository()
           .getMyTimeLineListing(id,
               page: updatePage! ? (timelinePagination!.currentPage! + 1) : null,
-              isGeneral: false);
+              isPublic: isPrivate == true ? 0 : 1);
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           timelineListing ??= [];

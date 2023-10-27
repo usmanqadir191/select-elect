@@ -9,6 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -343,6 +344,7 @@ class HomeController extends GetxController
     likePostEffectForPoliticianTimeline(postId);
     likePostEffectForPartyOrgaTimeline(postId);
     likePostEffectForUserTimeline(postId);
+    likePostEffectForSearch(postId);
   }
 
   ///unlike post reflection for all type of timelines
@@ -351,6 +353,7 @@ class HomeController extends GetxController
     unlikePostEffectForPoliticianTimeline(postId);
     unlikePostEffectForPartyOrgaTimeline(postId);
     unlikePostEffectForUserTimeline(postId);
+    unlikePostEffectForSearch(postId);
   }
 
   ///like post effect for party and organization timeline
@@ -399,6 +402,48 @@ class HomeController extends GetxController
         profileViewController.timelineListing?[index].isLiked = true;
       }
       profileViewController.update();
+    }
+  }
+
+  ///like post effect for post search
+  ///
+  likePostEffectForSearch(int postId) {
+    if (Get.isRegistered<DiscoverSearchController>()) {
+      DiscoverSearchController discoverController =
+          Get.find<DiscoverSearchController>();
+      int? index = discoverController.discoverSearchModel?.searchedPosts
+          ?.indexWhere((element) => element.id == postId);
+      if (index != null && index != -1) {
+        discoverController.discoverSearchModel?.searchedPosts?[index]
+            .likesCount = (discoverController
+                    .discoverSearchModel?.searchedPosts?[index].likesCount ??
+                0) +
+            1;
+        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked =
+            true;
+      }
+      discoverController.update();
+    }
+  }
+
+  ///like post effect for post search
+  ///
+  unlikePostEffectForSearch(int postId) {
+    if (Get.isRegistered<DiscoverSearchController>()) {
+      DiscoverSearchController discoverController =
+          Get.find<DiscoverSearchController>();
+      int? index = discoverController.discoverSearchModel?.searchedPosts
+          ?.indexWhere((element) => element.id == postId);
+      if (index != null && index != -1) {
+        discoverController.discoverSearchModel?.searchedPosts?[index]
+            .likesCount = (discoverController
+                    .discoverSearchModel?.searchedPosts?[index].likesCount ??
+                0) -
+            1;
+        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked =
+            false;
+      }
+      discoverController.update();
     }
   }
 
@@ -573,6 +618,60 @@ class HomeController extends GetxController
       ]));
     }
     return politicalExperienceRows;
+  }
+
+  ///position on issues compare listing
+  ///
+  List<TableRow> positionOnIssuesRecords() {
+    List<TableRow> positionOnIssuesRecords = [];
+    for (int i = 0;
+        i <
+            ((compareResult.first.page?.positionOnIssues?.length ?? 0) >
+                    (compareResult.last.page?.positionOnIssues?.length ?? 0)
+                ? (compareResult.first.page?.positionOnIssues?.length ?? 0)
+                : (compareResult.last.page?.positionOnIssues?.length ?? 0));
+        i++) {
+      positionOnIssuesRecords.add(TableRow(children: [
+        (compareResult.first.page?.positionOnIssues?.length ?? 0) > i
+            ? TableRowTile(
+                valueWidget: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    GeneralExpandableText(
+                      max: 0.5,
+                      text: compareResult.first.page?.positionOnIssues?[i]
+                              .description?.description ??
+                          "",
+                      collapseTextName: " ${AppTexts.readLess}",
+                      expandTextName: " ${AppTexts.readMore}",
+                    ),
+                  ],
+                ),
+                heading: compareResult.first.page?.positionOnIssues?[i].title ??
+                    AppTexts.notAvailable)
+            : const TableRowTile(
+                showBadge: false, value: "", heading: AppTexts.notAvailable),
+        (compareResult.last.page?.positionOnIssues?.length ?? 0) > i
+            ? TableRowTile(
+                valueWidget: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    GeneralExpandableText(
+                      max: 0.5,
+                      text: compareResult.last.page?.positionOnIssues?[i]
+                              .description?.description ??
+                          "",
+                      collapseTextName: " ${AppTexts.readLess}",
+                      expandTextName: " ${AppTexts.readMore}",
+                    ),
+                  ],
+                ),
+                heading: compareResult.last.page?.positionOnIssues?[i].title ??
+                    AppTexts.notAvailable)
+            : const TableRowTile(value: "", heading: AppTexts.notAvailable),
+      ]));
+    }
+    return positionOnIssuesRecords;
   }
 
   ///professional experiences comparing listing

@@ -125,7 +125,7 @@ class StatesController extends GetxController {
     followingsCount.value = page.followingsCount ?? 0;
     endorsedCount.value = page.likesCount ?? 0;
     volunteeredCount.value = page.volunteeredCount ?? 0;
-    endorsementsCount.value = page.endorsedCount ?? 0;
+    endorsementsCount.value = page.endorsementsCount ?? 0;
     endorsedCount.value = page.endorsedCount ?? 0;
     volunteersCount.value = page.volunteersCount ?? 0;
     update();
@@ -671,6 +671,8 @@ class StatesController extends GetxController {
                 type: PageTypeEnums.User.name);
           }
         }
+        Get.find<DiscoverSearchController>()
+            .followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
         update();
       } else if (generalResponseModel?.status?.message != null) {
         Util.dismiss();
@@ -703,6 +705,8 @@ class StatesController extends GetxController {
             followers?[index].followerable?.isFollowed = true;
           }
         }
+        Get.find<DiscoverSearchController>()
+            .followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
         getStatesListing(followerableId,
             action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
         update();

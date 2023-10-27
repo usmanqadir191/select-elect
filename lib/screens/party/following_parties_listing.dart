@@ -84,6 +84,7 @@ class FollowingPartiesListing extends StatelessWidget {
                                   about: partyController.followingParties?[index].followablePage?.about,
                                   onTap: () {
                                     partyController.partyDetail = null;
+                                    partyController.isPublic.value = true;
                                     partyController.getPartyDetailRequest(
                                         partyController.followingParties![index]
                                             .followablePage!.pageableId!,

@@ -89,16 +89,16 @@ class OrganizationStats extends StatelessWidget {
                   text: TextSpan(
                     text: state ?? "",
                     style: AppTextStyle.captionRegular
-                        .copyWith(color: AppColors.generalPrimary),
+                        .copyWith(color: AppColors.generalSecondary),
                     children: <TextSpan>[
                       TextSpan(
                           text: ' · ',
                           style: AppTextStyle.captionRegular
-                              .copyWith(color: AppColors.generalPrimary)),
+                              .copyWith(color: AppColors.generalSecondary)),
                       TextSpan(
                           text: county ?? "",
                           style: AppTextStyle.captionRegular
-                              .copyWith(color: AppColors.generalPrimary)),
+                              .copyWith(color: AppColors.generalSecondary)),
                     ],
                   ),
                 ),

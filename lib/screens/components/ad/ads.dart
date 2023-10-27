@@ -44,13 +44,12 @@ class _CommonAdsState extends State<CommonAds> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 358.w,
-      //height: 248.h,
+      width: double.infinity,
       child: Column(
         children: [
           // SizedBox(height: 200, width: 350.w, child: VideoPlayer(videoPlayerController!)),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 0.h),
+            padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 0.h),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(8.r),
               child: CarouselSlider.builder(

@@ -18,116 +18,133 @@ class VendorViewDetailTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
-      return ListView(
-        shrinkWrap: true,
-        clipBehavior: Clip.none,
+      return Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
-        children: [
-          WidgetSpacer(
-            height: 16.h,
-          ),
-          if (vendorController.vendorOrBusinessDetail?.page?.about != null)
-            Container(
-              margin: EdgeInsets.only(bottom: 8.h),
-              // color: Colors.yellow,
-              child: Column(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            if (vendorController.vendorOrBusinessDetail?.page?.about == null &&
+                vendorController.contactInfoHeadingVisibility(
+                        vendorController.vendorOrBusinessDetail!) ==
+                    false)
+              Expanded(
+                child: Center(
+                  child: Text(
+                    "There's nothing here",
+                    style: AppTextStyle.headingH6,
+                  ),
+                ),
+              ),
+            if (vendorController.vendorOrBusinessDetail?.page?.about != null)
+              Container(
+                margin: EdgeInsets.only(bottom: 8.h),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppTexts.about,
+                      style: AppTextStyle.headingH6
+                          .copyWith(fontSize: 20.w, height: 1.6),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(top: 12.h),
+                      child: GeneralExpandableText(
+                          max: vendorController
+                                      .vendorOrBusinessDetail!.page!.about
+                                      .toString()
+                                      .length >
+                                  250
+                              ? 0.24
+                              : 1,
+                          mainTextStyle: AppTextStyle.bodyNormalRegular,
+                          seeTextStyle: AppTextStyle.bodyNormalBold
+                              .copyWith(color: AppColors.statesError500),
+                          isExpanded: vendorController.isAboutShowMore.value,
+                          onTap: () {
+                            vendorController.updateIsAboutShowMore(true);
+                          },
+                          lessOnTap: () {
+                            vendorController.updateIsAboutShowMore(false);
+                          },
+                          text: vendorController
+                                  .vendorOrBusinessDetail?.page?.about ??
+                              ""),
+                    ),
+                  ],
+                ),
+              ),
+            if (vendorController.contactInfoHeadingVisibility(
+                vendorController.vendorOrBusinessDetail!))
+              const CommonDividerLightColor(),
+            if (vendorController.contactInfoHeadingVisibility(
+                vendorController.vendorOrBusinessDetail!))
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    AppTexts.about,
+                    AppTexts.contactInfo,
                     style: AppTextStyle.headingH6
-                        .copyWith(fontSize: 20.w, height: 1.6),
+                        .copyWith(fontSize: 20.sp, height: 1.6),
                   ),
+                  if (vendorController
+                          .vendorOrBusinessDetail?.page?.email?.isNotEmpty ??
+                      false)
+                    if (vendorController.vendorOrBusinessDetail?.page?.email?[0]
+                            .isNotEmpty ??
+                        false)
+                      CommonInfoTile(
+                        svg: AppAssets.envelope,
+                        data: vendorController
+                            .vendorOrBusinessDetail!.page!.email![0],
+                        showAngleRight: false,
+                      ),
+                  if (vendorController.vendorOrBusinessDetail?.page?.phoneNumber
+                          ?.isNotEmpty ??
+                      false)
+                    if (vendorController.vendorOrBusinessDetail?.page
+                            ?.phoneNumber?[0].isNotEmpty ??
+                        false)
+                      CommonInfoTile(
+                        svg: AppAssets.phoneSvg,
+                        data: vendorController
+                            .vendorOrBusinessDetail!.page!.phoneNumber![0],
+                        showAngleRight: false,
+                      ),
+                  if (vendorController
+                          .vendorOrBusinessDetail?.page?.websiteLink !=
+                      null)
+                    CommonInfoTile(
+                      svg: AppAssets.globe,
+                      data: vendorController
+                          .vendorOrBusinessDetail!.page!.websiteLink!,
+                      showAngleRight: false,
+                    ),
                   Padding(
-                    padding: EdgeInsets.only(top: 12.h),
-                    child: GeneralExpandableText(
-                        max: vendorController
-                                    .vendorOrBusinessDetail!.page!.about
-                                    .toString()
-                                    .length >
-                                250
-                            ? 0.24
-                            : 1,
-                        mainTextStyle: AppTextStyle.bodyNormalRegular,
-                        seeTextStyle: AppTextStyle.bodyNormalBold
-                            .copyWith(color: AppColors.statesError500),
-                        isExpanded: vendorController.isAboutShowMore.value,
-                        onTap: () {
-                          vendorController.updateIsAboutShowMore(true);
-                        },
-                        lessOnTap: () {
-                          vendorController.updateIsAboutShowMore(false);
-                        },
-                        text: vendorController
-                                .vendorOrBusinessDetail?.page?.about ??
-                            ""),
-                  ),
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                    child: SocialMediaAccordion(
+                      facebookLink: vendorController
+                          .vendorOrBusinessDetail?.page?.facebookLink,
+                      twitterLink: vendorController
+                          .vendorOrBusinessDetail?.page?.twitterLink,
+                      linkedInLink: vendorController
+                          .vendorOrBusinessDetail?.page?.linkedInLink,
+                      youtubeLink: vendorController
+                          .vendorOrBusinessDetail?.page?.youtubeLink,
+                    ),
+                  )
                 ],
               ),
+            WidgetSpacer(
+              height: 16.h,
             ),
-          const CommonDividerLightColor(),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppTexts.contactInfo,
-                style: AppTextStyle.headingH6
-                    .copyWith(fontSize: 20.sp, height: 1.6),
-              ),
-              if (vendorController
-                      .vendorOrBusinessDetail?.page?.email?.isNotEmpty ??
-                  false)
-                if (vendorController
-                        .vendorOrBusinessDetail?.page?.email?[0].isNotEmpty ??
-                    false)
-                  CommonInfoTile(
-                    svg: AppAssets.envelope,
-                    data: vendorController
-                        .vendorOrBusinessDetail!.page!.email![0],
-                    showAngleRight: false,
-                  ),
-              if (vendorController
-                      .vendorOrBusinessDetail?.page?.phoneNumber?.isNotEmpty ??
-                  false)
-                if (vendorController.vendorOrBusinessDetail?.page
-                        ?.phoneNumber?[0].isNotEmpty ??
-                    false)
-                  CommonInfoTile(
-                    svg: AppAssets.phoneSvg,
-                    data: vendorController
-                        .vendorOrBusinessDetail!.page!.phoneNumber![0],
-                    showAngleRight: false,
-                  ),
-              if (vendorController.vendorOrBusinessDetail?.page?.websiteLink !=
-                  null)
-                CommonInfoTile(
-                  svg: AppAssets.globe,
-                  data: vendorController
-                      .vendorOrBusinessDetail!.page!.websiteLink!,
-                  showAngleRight: false,
-                ),
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 12.h),
-                child: SocialMediaAccordion(
-                  facebookLink: vendorController
-                      .vendorOrBusinessDetail?.page?.facebookLink,
-                  twitterLink: vendorController
-                      .vendorOrBusinessDetail?.page?.twitterLink,
-                  linkedInLink: vendorController
-                      .vendorOrBusinessDetail?.page?.linkedInLink,
-                  youtubeLink: vendorController
-                      .vendorOrBusinessDetail?.page?.youtubeLink,
-                ),
-              )
-            ],
-          ),
-          WidgetSpacer(
-            height: 16.h,
-          ),
-          WidgetSpacer(
-            height: 16.h,
-          ),
-        ],
+            WidgetSpacer(
+              height: 16.h,
+            ),
+          ],
+        ),
       );
     });
   }

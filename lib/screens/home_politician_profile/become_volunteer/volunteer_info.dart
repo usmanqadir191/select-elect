@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/states_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -140,13 +141,8 @@ class VolunteerInfo extends StatelessWidget {
               CommonVolunteerInfo(
                   heading: AppTexts.email,
                   value: isUser!
-                      ? (statesController.selectedVolunteered?.page?.email
-                                  ?.isNotEmpty ??
-                              false)
-                          ? (statesController
-                                  .selectedVolunteered?.page?.email?[0] ??
-                              AppTexts.notAvailable)
-                          : AppTexts.notAvailable
+                      ? (Get.find<UserController>().userModel.value.email ??
+                          AppTexts.notAvailable)
                       : (statesController
                               .selectedVolunteer?.userGlobal?.email ??
                           AppTexts.notAvailable),
@@ -154,13 +150,11 @@ class VolunteerInfo extends StatelessWidget {
               CommonVolunteerInfo(
                   heading: AppTexts.phoneNumber,
                   value: isUser!
-                      ? (statesController.selectedVolunteered?.page?.phoneNumber
-                                  ?.isNotEmpty ??
-                              false)
-                          ? (statesController
-                                  .selectedVolunteered?.page?.phoneNumber?[0] ??
-                              AppTexts.notAvailable)
-                          : AppTexts.notAvailable
+                      ? Get.find<UserController>()
+                              .userModel
+                              .value
+                              .phoneNumber ??
+                          AppTexts.notAvailable
                       : (statesController
                               .selectedVolunteer?.userGlobal?.phoneNumber ??
                           AppTexts.notAvailable),

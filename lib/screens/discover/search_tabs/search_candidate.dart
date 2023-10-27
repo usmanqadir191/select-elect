@@ -39,8 +39,9 @@ class SearchCandidate extends StatelessWidget {
                         ? const Align(
                             alignment: Alignment.center,
                             child: NoPoliticianExist(
-                              title: "No Politicians Found",
-                              subTitle: "No records found against your search",
+                              title: "No data Found",
+                              subTitle:
+                                  "No politicians found against your search",
                             ))
                         : ListView.builder(
                             itemCount: discoverSearchController
@@ -169,7 +170,7 @@ class SearchCandidate extends StatelessWidget {
                         ? const Align(
                             alignment: Alignment.center,
                             child: NoPoliticianExist(
-                              title: "No Data Found",
+                              title: "No Organizations Found",
                               subTitle:
                                   "No organizations found against your search",
                             ))
@@ -492,7 +493,7 @@ class SearchCandidate extends StatelessWidget {
                         ? const Align(
                             alignment: Alignment.center,
                             child: NoPoliticianExist(
-                              title: "No data found",
+                              title: "No Data Found",
                               subTitle:
                                   "No businesses found against your search",
                             ))

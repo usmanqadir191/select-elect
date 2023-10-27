@@ -367,14 +367,12 @@ class OrganizationDetailPage extends StatelessWidget {
                               }
                             },
                             isActive: true,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 20.w, vertical: 8.5.h),
                             title: AppTexts.update),
                       ),
                     ],
                   ),
                 WidgetSpacer(
-                  height: Platform.isIOS ? 42 : 16.h,
+                  height: Platform.isIOS ? 42.h : 16.h,
                 ),
               ],
             ),

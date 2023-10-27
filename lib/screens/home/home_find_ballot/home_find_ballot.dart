@@ -222,7 +222,7 @@ class HomeFindBallot extends StatelessWidget {
                     WidgetSpacer(
                       height: 30.h,
                     ),
-                    CommonAds(),
+                    const CommonAds(),
                     WidgetSpacer(
                       height: 48.h,
                     ),

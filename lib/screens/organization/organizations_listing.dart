@@ -53,6 +53,7 @@ class OrganizationsListing extends StatelessWidget {
                                   partyController.myOrganizations?[index].name,
                               onPressed: () {
                                 partyController.partyDetail = null;
+                                partyController.isPublic.value = false;
                                 partyController.update();
                                 partyController.getOrganizationDetailRequest(
                                     partyController

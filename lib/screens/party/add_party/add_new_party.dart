@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_stepper.dart';
@@ -52,7 +53,7 @@ class AddNewParty extends StatelessWidget {
                     padding:
                         EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                     child: MainButton(
-                        onTap: () {
+                        onTap: () async {
                           if (partyController
                                       .checkForAddPoliticianButtonState() ==
                                   AppTexts.next ||
@@ -110,12 +111,19 @@ class AddNewParty extends StatelessWidget {
                                           .localAddParty.value.coverPhoto !=
                                       null) {
                                 if (isParty ?? false) {
-                                  partyController
-                                      .uploadProfileAndBannerImagesRequest(
-                                          partyController.localAddParty.value,
-                                          type: PageTypeEnums
-                                              .Political_Party.name
-                                              .replaceAll("_", " "));
+                                  GeneralResponseModel? generalResponseModel =
+                                      await partyController
+                                          .uploadProfileAndBannerImagesRequest(
+                                              partyController
+                                                  .localAddParty.value,
+                                              type: PageTypeEnums
+                                                  .Political_Party.name
+                                                  .replaceAll("_", " "));
+                                  if (generalResponseModel?.status?.success ==
+                                      true) {
+                                    partyController.updateStep(
+                                        partyController.currentStep.value + 1);
+                                  }
                                 } else {
                                   ///TODO of documents upload for organization
                                 }
@@ -134,11 +142,18 @@ class AddNewParty extends StatelessWidget {
                                     partyController
                                             .localAddParty.value.coverPhoto !=
                                         null) {
-                                  partyController
-                                      .uploadProfileAndBannerImagesRequest(
-                                          partyController.localAddParty.value,
-                                          type:
-                                              PageTypeEnums.Organization.name);
+                                  GeneralResponseModel? generalResponseModel =
+                                      await partyController
+                                          .uploadProfileAndBannerImagesRequest(
+                                              partyController
+                                                  .localAddParty.value,
+                                              type: PageTypeEnums
+                                                  .Organization.name);
+                                  if (generalResponseModel?.status?.success ==
+                                      true) {
+                                    partyController.updateStep(
+                                        partyController.currentStep.value + 1);
+                                  }
                                 } else {
                                   partyController.updateStep(
                                       partyController.currentStep.value + 1);

@@ -63,6 +63,7 @@ class PartyTimeLine extends StatelessWidget {
               children: [
                 Expanded(
                   child: ListView.builder(
+                      controller: partyController.timelineScrollController,
                       itemCount: partyController.timelineListing?.length ?? 0,
                       physics: const ClampingScrollPhysics(),
                       shrinkWrap: true,

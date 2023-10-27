@@ -3,10 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
@@ -36,21 +38,32 @@ class ImagePostPreviewScreen extends StatelessWidget {
                       width: Get.width,
                       height: Get.height,
                       alignment: Alignment.center,
-                      child: mediaPreviewCon.globalTimelineModel?.postMedia?[
-                                  (mediaPreviewCon.globalTimelineModel
-                                              ?.currentVisibleMedia ??
-                                          1) -
-                                      1] !=
-                              null
-                          ? PhotoView(
-                              imageProvider: NetworkImage(mediaPreviewCon
-                                  .globalTimelineModel!
-                                  .postMedia![(mediaPreviewCon
-                                              .globalTimelineModel
-                                              ?.currentVisibleMedia ??
-                                          1) -
-                                      1]
-                                  .mediaPath!),
+                      child: (mediaPreviewCon
+                                  .globalTimelineModel?.postMedia?.isNotEmpty ??
+                              false)
+                          ? SizedBox(
+                              width: double.infinity,
+                              height: Get.height,
+                              child: PageView(
+                                scrollDirection: Axis.horizontal,
+                                children: mediaPreviewCon
+                                    .globalTimelineModel!.postMedia!
+                                    .map((e) => PhotoView(
+                                          imageProvider: NetworkImage(
+                                              addBaseUrlToImagePath(mediaPreviewCon
+                                                  .globalTimelineModel!
+                                                  .postMedia![(mediaPreviewCon
+                                                              .globalTimelineModel
+                                                              ?.currentVisibleMedia ??
+                                                          1) -
+                                                      1]
+                                                  .mediaPath!)),
+                                        ))
+                                    .toList(),
+                                onPageChanged: (int page) {
+                                  ///TODO of on page changed
+                                },
+                              ),
                             )
                           : PhotoView(
                               imageProvider:
@@ -108,25 +121,35 @@ class ImagePostPreviewScreen extends StatelessWidget {
                             )
                           ],
                         ),
-                        GeneralExpandableText(
-                          onTap: () {
-                            mediaPreviewCon.updatePostCaptionReadMore();
-                          },
-                          lessOnTap: () {
-                            mediaPreviewCon.updatePostCaptionReadMore();
-                          },
-                          max: 0.205,
-                          expandableTextColor: AppColors.white,
-                          actionTextColor: AppColors.white,
-                          isExpanded: mediaPreviewCon.isReadMoreCaption.value,
-                          text: mediaPreviewCon
-                                  .globalTimelineModel?.description ??
-                              "",
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: GeneralExpandableText(
+                                onTap: () {
+                                  mediaPreviewCon.updatePostCaptionReadMore();
+                                },
+                                lessOnTap: () {
+                                  mediaPreviewCon.updatePostCaptionReadMore();
+                                },
+                                max: 0.205,
+                                expandableTextColor: AppColors.white,
+                                actionTextColor: AppColors.white,
+                                isExpanded:
+                                    mediaPreviewCon.isReadMoreCaption.value,
+                                text: mediaPreviewCon
+                                        .globalTimelineModel?.description ??
+                                    "",
+                              ),
+                            ),
+                          ],
                         ),
                         Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
-                            "Jun 23 at 3:05 PM",
+                            postTimeFormat(mediaPreviewCon
+                                    .globalTimelineModel?.updatedAt ??
+                                DateTime.now().toUtc().toString()),
                             style: AppTextStyle.captionRegular.copyWith(
                                 fontSize: 12.sp,
                                 color: AppColors.white.withOpacity(0.5)),
@@ -146,28 +169,69 @@ class ImagePostPreviewScreen extends StatelessWidget {
                             IconButtonWithCount(
                               iconWidth: 22.w,
                               iconHeight: 19.04.h,
-                              iconPath: AppAssets.like,
+                              iconPadding: EdgeInsets.only(
+                                  left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
+                              textPadding: EdgeInsets.only(
+                                  left: 7.w,
+                                  top: 7.h,
+                                  right: 18.w,
+                                  bottom: 5.h),
+                              iconPath: mediaPreviewCon
+                                          .globalTimelineModel?.isLiked ==
+                                      true
+                                  ? AppAssets.likedSvg
+                                  : AppAssets.like,
                               countWithUnit: mediaPreviewCon
                                       .globalTimelineModel?.likesCount
                                       ?.toString() ??
                                   "0",
                               color: AppColors.white,
+                              iconOnTap: () async {
+                                if (mediaPreviewCon
+                                        .globalTimelineModel?.isLiked ==
+                                    true) {
+                                  GeneralResponseModel? generalResponseModel =
+                                      await Get.find<HomeController>()
+                                          .unlikeAPost(mediaPreviewCon
+                                              .globalTimelineModel!.id!);
+                                } else {
+                                  GeneralResponseModel? generalResponseModel =
+                                      await Get.find<HomeController>()
+                                          .likeAPost(mediaPreviewCon
+                                              .globalTimelineModel!.id!);
+                                }
+                                mediaPreviewCon.update();
+                              },
                               textOnTap: () {
                                 Get.toNamed(routePostInfo);
                               },
                             ),
-                            IconButtonWithCount(
-                              textOnTap: () {
-                                Get.toNamed(routeCommentsScreen);
+                            InkWell(
+                              onTap: () {
+                                Get.toNamed(routeCommentsScreen,
+                                    arguments:
+                                        mediaPreviewCon.globalTimelineModel);
                               },
-                              iconWidth: 20.w,
-                              iconHeight: 17.04.h,
-                              iconPath: AppAssets.comment,
-                              countWithUnit: mediaPreviewCon
-                                      .globalTimelineModel?.commentsCount
-                                      ?.toString() ??
-                                  "0",
-                              color: AppColors.white,
+                              child: IconButtonWithCount(
+                                iconWidth: 20.w,
+                                iconHeight: 17.04.h,
+                                iconPadding: EdgeInsets.only(
+                                    left: 8.w,
+                                    top: 7.h,
+                                    right: 8.w,
+                                    bottom: 5.h),
+                                textPadding: EdgeInsets.only(
+                                    left: 7.w,
+                                    top: 7.h,
+                                    right: 18.w,
+                                    bottom: 5.h),
+                                iconPath: AppAssets.comment,
+                                countWithUnit: mediaPreviewCon
+                                        .globalTimelineModel?.commentsCount
+                                        ?.toString() ??
+                                    "0",
+                                color: AppColors.white,
+                              ),
                             ),
                             IconButtonWithCount(
                               textOnTap: () {
@@ -175,6 +239,13 @@ class ImagePostPreviewScreen extends StatelessWidget {
                               },
                               iconWidth: 30.w,
                               iconHeight: 30.h,
+                              iconPadding: EdgeInsets.only(
+                                  left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
+                              textPadding: EdgeInsets.only(
+                                  left: 7.w,
+                                  top: 7.h,
+                                  right: 18.w,
+                                  bottom: 5.h),
                               iconPath: AppAssets.share,
                               countWithUnit: mediaPreviewCon
                                       .globalTimelineModel?.sharesCount

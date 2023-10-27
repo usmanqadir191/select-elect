@@ -52,13 +52,15 @@ class ProfileStateFollowers extends StatelessWidget {
                 ),
               )
             else if (isFollowers!
-                ? statesController.followers == []
-                : statesController.followings == [])
-              const Center(
-                child: NoPoliticianExist(
-                  title: "No Followers found",
-                  subTitle:
-                      "You don't have any followers yet, Complete your profile to reach more people",
+                ? statesController.followers?.isEmpty ?? true
+                : statesController.followings?.isEmpty ?? true)
+              const Expanded(
+                child: Center(
+                  child: NoPoliticianExist(
+                    title: "No Followers found",
+                    subTitle:
+                        "You don't have any followers yet, Complete your profile to reach more people",
+                  ),
                 ),
               ),
             if (isFollowers!
@@ -130,15 +132,16 @@ class ProfileStateFollowers extends StatelessWidget {
                               ? (statesController.followers?[index].followerable
                                       ?.address ??
                                   "")
-                              : statesController
-                                          .followings?[index].followablePage !=
-                                      null
-                                  ? (statesController.followings?[index]
+                              : statesController.followings?[index]
+                                              .followablePage !=
+                                          null &&
+                                      statesController.followings?[index]
+                                              .followablePage?.pageableType ==
+                                          PageTypeEnums.Vendor.name
+                                  ? AppTexts.business
+                                  : (statesController.followings?[index]
                                           .followablePage?.pageableType ??
-                                      "")
-                                  : statesController.followings?[index]
-                                          .followableUser?.address ??
-                                      "",
+                                      ""),
                           isFollowed: isFollowers!
                               ? (statesController.followers![index].followerable
                                       ?.isFollowed ??
@@ -155,13 +158,48 @@ class ProfileStateFollowers extends StatelessWidget {
                               if (statesController
                                       .followings![index].followableType ==
                                   PageTypeEnums.Page.name) {
-                                Get.find<DiscoverSearchController>()
-                                    .goToPoliticiansDetailsScreen(
-                                        statesController.followings![index]
-                                            .followablePage!.pageableId!,
-                                        statesController.followings![index]
-                                            .followablePage!.id!,
-                                        removeController: false);
+                                if (statesController.followings![index]
+                                        .followablePage?.pageableType ==
+                                    PageTypeEnums.Politician.name) {
+                                  Get.find<DiscoverSearchController>()
+                                      .goToPoliticiansDetailsScreen(
+                                          statesController.followings![index]
+                                              .followablePage!.pageableId!,
+                                          statesController.followings![index]
+                                              .followablePage!.id!,
+                                          removeController: true);
+                                } else if (statesController.followings![index]
+                                        .followablePage?.pageableType ==
+                                    PageTypeEnums.Political_Party.name
+                                        .replaceAll("_", " ")) {
+                                  Get.find<DiscoverSearchController>()
+                                      .goToPartyDetailsScreen(
+                                          statesController.followings![index]
+                                              .followablePage!.pageableId!,
+                                          statesController.followings![index]
+                                              .followablePage!.id!,
+                                          isPrivate: false);
+                                } else if (statesController.followings![index]
+                                        .followablePage?.pageableType ==
+                                    PageTypeEnums.Organization.name) {
+                                  Get.find<DiscoverSearchController>()
+                                      .goToOrganizationDetailsScreen(
+                                          statesController.followings![index]
+                                              .followablePage!.pageableId!,
+                                          statesController.followings![index]
+                                              .followablePage!.id!,
+                                          isPrivate: false);
+                                } else if (statesController.followings![index]
+                                        .followablePage?.pageableType ==
+                                    PageTypeEnums.Vendor.name) {
+                                  Get.find<DiscoverSearchController>()
+                                      .goToVendorDetailsScreen(
+                                          statesController.followings![index]
+                                              .followablePage!.pageableId!,
+                                          statesController.followings![index]
+                                              .followablePage!.id!,
+                                          isPrivate: false);
+                                }
                               } else {
                                 Get.find<DiscoverSearchController>()
                                     .goToUserDetailsScreen(

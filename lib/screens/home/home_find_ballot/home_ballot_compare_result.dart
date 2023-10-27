@@ -574,6 +574,25 @@ class HomeBallotCompareResult extends StatelessWidget {
                                       child: Row(
                                         children: [
                                           if (homeController.compareResult.first
+                                                      .page?.twitterLink ==
+                                                  null &&
+                                              homeController.compareResult.first
+                                                      .page?.facebookLink ==
+                                                  null &&
+                                              homeController.compareResult.first
+                                                      .page?.linkedInLink ==
+                                                  null &&
+                                              homeController.compareResult.first
+                                                      .page?.youtubeLink ==
+                                                  null)
+                                            const Padding(
+                                              padding:
+                                                  EdgeInsets.only(top: 8.0),
+                                              child: Text(
+                                                AppTexts.notAvailable,
+                                              ),
+                                            ),
+                                          if (homeController.compareResult.first
                                                   .page?.facebookLink !=
                                               null)
                                             GestureDetector(
@@ -679,6 +698,25 @@ class HomeBallotCompareResult extends StatelessWidget {
                                       margin: EdgeInsets.only(top: 2.h),
                                       child: Row(
                                         children: [
+                                          if (homeController.compareResult.last.page
+                                                      ?.twitterLink ==
+                                                  null &&
+                                              homeController.compareResult
+                                                      .last.page?.facebookLink ==
+                                                  null &&
+                                              homeController.compareResult.last
+                                                      .page?.linkedInLink ==
+                                                  null &&
+                                              homeController.compareResult.last
+                                                      .page?.youtubeLink ==
+                                                  null)
+                                            const Padding(
+                                              padding:
+                                                  EdgeInsets.only(top: 8.0),
+                                              child: Text(
+                                                AppTexts.notAvailable,
+                                              ),
+                                            ),
                                           if (homeController.compareResult.last
                                                   .page?.facebookLink !=
                                               null)
@@ -801,34 +839,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
-                              children: const [
-                                TableRow(children: [
-                                  TableRowTile(
-                                      value: "lorem ipsum sit amet dolor ",
-                                      heading: "Economy"),
-                                  TableRowTile(
-                                      value:
-                                          "lorem ipsum sit amet dolor and is a dummy text masma ",
-                                      heading: "Economy"),
-                                ]),
-                                TableRow(children: [
-                                  TableRowTile(
-                                      value: AppTexts.notAvailable,
-                                      heading: "Gun Regulation"),
-                                  TableRowTile(
-                                      value: AppTexts.notAvailable,
-                                      heading: "Gun Regulation"),
-                                ]),
-                                TableRow(children: [
-                                  TableRowTile(
-                                      value: AppTexts.notAvailable,
-                                      heading: "Healthcare"),
-                                  TableRowTile(
-                                      value: AppTexts.notAvailable,
-                                      heading: "Healthcare"),
-                                ]),
-                              ],
-                            )
+                              children:
+                                  homeController.positionOnIssuesRecords())
                           : const SizedBox()),
                   CommonExpandable(
                       onExpand: () {
@@ -848,39 +860,6 @@ class HomeBallotCompareResult extends StatelessWidget {
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
                               children: homeController.politicalExperiences(),
-                              // [
-
-                              // TableRow(children: [
-                              //   TableRowTile(
-                              //       showBadge: true,
-                              //       badgeColor: AppColors.stateWarning500,
-                              //       badgeText: "Running",
-                              //       value: "President of the United States ",
-                              //       heading: "2024"),
-                              //   TableRowTile(value: "N/A ", heading: "2024"),
-                              // ]),
-                              // TableRow(children: [
-                              //   TableRowTile(
-                              //       value: "President of the United States",
-                              //       heading: "2020"),
-                              //   TableRowTile(
-                              //       showBadge: true,
-                              //       value: "President of the United States",
-                              //       heading: "2020"),
-                              // ]),
-                              // TableRow(children: [
-                              //   TableRowTile(
-                              //       showBadge: true,
-                              //       value:
-                              //           "Vice President of the United States",
-                              //       heading: "2016"),
-                              //   TableRowTile(
-                              //       showBadge: true,
-                              //       value:
-                              //           "Vice President of the United States",
-                              //       heading: "2016"),
-                              // ]),
-                              // ],
                             )
                           : const SizedBox()),
                   CommonExpandable(
@@ -901,67 +880,6 @@ class HomeBallotCompareResult extends StatelessWidget {
                                   color: AppColors.generalTertiary, width: 1),
                               children:
                                   homeController.professionalExperiences(),
-                              // [
-                              //   TableRow(children: [
-                              //     TableRowTile(
-                              //         valueWidget: Column(
-                              //           children: [
-                              //             Text(
-                              //               "Lawyer – Lawrence Firm LLC",
-                              //               style: AppTextStyle.bodySmallBold,
-                              //             ),
-                              //             const GeneralExpandableText(
-                              //               max: 0.5,
-                              //               text:
-                              //                   "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
-                              //               collapseTextName: " read less",
-                              //               expandTextName: " read more",
-                              //             ),
-                              //           ],
-                              //         ),
-                              //         heading: "2018 – 2020",
-                              //         style: AppTextStyle.bodyNormalRegular
-                              //             .copyWith(
-                              //           fontSize: 14.sp,
-                              //         )),
-                              //     TableRowTile(
-                              //       valueWidget: Column(
-                              //         children: [
-                              //           Text(
-                              //             "Lawyer – Lawrence Firm LLC",
-                              //             style: AppTextStyle.bodySmallBold,
-                              //           ),
-                              //           const GeneralExpandableText(
-                              //             max: 0.5,
-                              //             text:
-                              //                 "lorem ipsum sit amet dolor and is a dummy text masma lorem ipsum sit amet dolor and is a dummy text masma",
-                              //             collapseTextName: " read less",
-                              //             expandTextName: " read more",
-                              //           ),
-                              //         ],
-                              //       ),
-                              //       heading: "2018 – 2020",
-                              //       style:
-                              //           AppTextStyle.bodyNormalRegular.copyWith(
-                              //         fontSize: 14.sp,
-                              //       ),
-                              //     ),
-                              //   ]),
-                              //   TableRow(children: [
-                              //     TableRowTile(
-                              //       value: "Lawyer – Lawrence Firm LLC",
-                              //       heading: "2014 – 2016",
-                              //       style: AppTextStyle.bodySmallBold,
-                              //     ),
-                              //     TableRowTile(
-                              //         value: "",
-                              //         heading: "",
-                              //         style: AppTextStyle.bodyNormalRegular
-                              //             .copyWith(
-                              //           fontSize: 14.sp,
-                              //         )),
-                              //   ]),
-                              // ],
                             )
                           : const SizedBox()),
                   CommonExpandable(

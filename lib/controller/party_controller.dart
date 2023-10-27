@@ -29,8 +29,6 @@ import 'package:select_elect/model/local/add_politician/verification_model.dart'
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/organization_repository.dart';
 import 'package:select_elect/repositories/party_repository.dart';
-import 'package:select_elect/screens/party/add_party/new_email.dart';
-import 'package:select_elect/screens/party/add_party/new_phone_number.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -51,10 +49,12 @@ class PartyController extends GetxController
   Rx<VerificationModel> localVerificationModel = VerificationModel(
           documentType: VerificationDocumentsEnums.passport_id.name)
       .obs;
-  List<AddNewEmailField> emailLists = [];
-  List<AddNewPhoneNumber> phoneList = [];
+  List<TextEditingController> emailLists = [];
+  List<TextEditingController> phoneList = [];
   RxBool partyISPublic = true.obs;
+  RxBool isPublic = true.obs;
   ScrollController? partyProfileScrollController = ScrollController();
+  ScrollController? timelineScrollController = ScrollController();
   ScrollController followingPartiesScrollController = ScrollController();
   ScrollController? partyListingScrollController = ScrollController();
   ScrollController? associatedPoliticiansScrollController = ScrollController();
@@ -84,8 +84,8 @@ class PartyController extends GetxController
   List<List<String>> detailList = [];
   Following? lastUnfollowedObject;
 
-  GlobalPaginationModel? timelinePagination = GlobalPaginationModel();
-  GlobalPaginationModel? myTimelinePagination = GlobalPaginationModel();
+  GlobalPaginationModel timelinePagination = GlobalPaginationModel();
+  GlobalPaginationModel myTimelinePagination = GlobalPaginationModel();
   GlobalPaginationModel associatedPoliticiansPag = GlobalPaginationModel();
   List<GlobalTimelineModel>? myTimelineListing;
   List<GlobalTimelineModel>? timelineListing;
@@ -108,6 +108,7 @@ class PartyController extends GetxController
     addListenerToFollowingPartiesScrolling();
     addListenerToOrganizationsScrolling();
     addListenerToAssociatedPoliticiansScrolling();
+    addListenerToTimelineScrolling();
     log(isParty.value.toString());
     if (isParty.isTrue) {
       getMyPartiesListingRequest();
@@ -193,36 +194,26 @@ class PartyController extends GetxController
   }
 
   void removeEmail(index) {
-    localAddParty.value.partyContactInfo?.emails
-        ?.removeAt(emailLists.indexOf(index));
-
-    emailLists.remove(index);
+    emailLists.removeAt(index);
     update();
   }
 
   void addNewEmailField({String? initialText}) {
-    emailLists.add(AddNewEmailField(
-      index: emailLists.length,
-      removeCard: removeEmail,
-      initialText: initialText,
-    ));
+    emailLists.add(TextEditingController(
+        text: (initialText != [] && (initialText?.isNotEmpty ?? false))
+            ? initialText
+            : ""));
     log(emailLists.length.toString());
     update();
   }
 
   void removePhone(index) {
-    localAddParty.value.partyContactInfo?.phone
-        ?.removeAt(phoneList.indexOf(index));
-    phoneList.remove(index);
+    phoneList.removeAt(index);
     update();
   }
 
   void addNewPhoneField({String? initialText}) {
-    phoneList.add(AddNewPhoneNumber(
-      index: phoneList.length,
-      removeCard: removePhone,
-      initialValue: initialText,
-    ));
+    phoneList.add(TextEditingController(text: initialText));
     update();
   }
 
@@ -271,6 +262,24 @@ class PartyController extends GetxController
       timelineListing?[index].isExpanded = true;
     }
     update();
+  }
+
+  ///check for contact info heading visibility
+  ///
+  contactInfoHeadingVisibility(GlobalPartyDetailModel? details) {
+    if (((details!.page?.email?.isNotEmpty ?? false) &&
+            details.page!.email![0].isNotEmpty) ||
+        ((details.page?.phoneNumber?.isNotEmpty ?? false) &&
+            details.page!.phoneNumber![0].isNotEmpty) ||
+        (details.page?.websiteLink != null) ||
+        (details.page?.facebookLink != null) ||
+        (details.page?.linkedInLink != null) ||
+        (details.page?.twitterLink != null) ||
+        (details.page?.youtubeLink != null)) {
+      return true;
+    } else {
+      return false;
+    }
   }
 
   ///post caption read less on tap to hide the most part of caption
@@ -360,6 +369,21 @@ class PartyController extends GetxController
         if (myOrganizationPaginationModel.currentPage! <
             myOrganizationPaginationModel.lastPage!) {
           getMyOrganizationsListingRequest(updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///add listener to timeline scroll controller
+  ///scrolling controller
+  ///
+  addListenerToTimelineScrolling() {
+    timelineScrollController!.addListener(() {
+      if (timelineScrollController!.position.maxScrollExtent ==
+          timelineScrollController!.position.pixels) {
+        if (timelinePagination.currentPage! < timelinePagination.lastPage!) {
+          getPartyOrgTimelineListing(partyDetail?.id ?? 0,
+              updatePage: true, isPrivate: !isPublic.value);
         }
       }
     });
@@ -471,14 +495,6 @@ class PartyController extends GetxController
         break;
       case PartyContactInfoEnums.youtubeLink:
         localAddParty.value.partyContactInfo?.ytLink = value;
-        update();
-        break;
-      case PartyContactInfoEnums.email:
-        localAddParty.value.partyContactInfo?.emails = value;
-        update();
-        break;
-      case PartyContactInfoEnums.phone:
-        localAddParty.value.partyContactInfo?.phone = value;
         update();
         break;
       default:
@@ -676,7 +692,7 @@ class PartyController extends GetxController
           if (localAddParty.value.profilePhoto != null &&
               localAddParty.value.profilePhoto!.path.isNotEmpty) {
             uploadProfileAndBannerImagesRequest(localAddParty.value,
-                fromProfile: true);
+                fromProfile: true, type: type);
           }
 
           // localAddParty.value.profilePhoto = File(value[0].path);
@@ -869,11 +885,6 @@ class PartyController extends GetxController
         if (fromProfile) {
           partyDetail?.page?.profileImage =
               generalResponseModel.data['profile_image_full_url'];
-        } else if (generalResponseModel.data['banner_image_full_url']
-                ?.toString()
-                .isEmpty ??
-            true) {
-          updateStep(currentStep.value + 1);
         }
         if (type == "Political Party") {
           addUpProfileImage(generalResponseModel.data['user_id'],
@@ -890,8 +901,6 @@ class PartyController extends GetxController
         if (fromProfile) {
           partyDetail?.page?.bannerImage =
               generalResponseModel.data['banner_image_full_url'];
-        } else {
-          updateStep(currentStep.value + 1);
         }
         if (type == "Political Party") {
           addUpBannerImage(generalResponseModel.data['user_id'],
@@ -961,11 +970,24 @@ class PartyController extends GetxController
         if (lastUnfollowedObject?.followableId == partyDetail?.page?.id) {
           if (isParty.isTrue) {
             followingParties?.insert(0, lastUnfollowedObject!);
+            if (Get.isRegistered<StatesController>()) {
+              Get.find<StatesController>().followings ??= [];
+              Get.find<StatesController>()
+                  .followings
+                  ?.add(lastUnfollowedObject!);
+            }
             lastUnfollowedObject = null;
           } else {
             followingOrganizations?.insert(0, lastUnfollowedObject!);
+            if (Get.isRegistered<StatesController>()) {
+              Get.find<StatesController>().followings ??= [];
+              Get.find<StatesController>()
+                  .followings
+                  ?.add(lastUnfollowedObject!);
+            }
             lastUnfollowedObject = null;
           }
+          Get.find<StatesController>().update();
         }
       } catch (e) {
         log("Exception: ${e.toString()}");
@@ -1176,7 +1198,7 @@ class PartyController extends GetxController
   ///likes listing on tap
   ///
   likesOnTap() {
-    isParty.isTrue ? tabController?.animateTo(4) : tabController?.animateTo(2);
+    isParty.isTrue ? tabController?.animateTo(3) : tabController?.animateTo(2);
     Get.put(StatesController());
     Get.find<StatesController>().currentId = partyDetail!.page!.id!;
     Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
@@ -1222,7 +1244,7 @@ class PartyController extends GetxController
   ///endorsed listing on tap
   ///
   endorsedOnTap() {
-    isParty.isTrue ? tabController?.animateTo(3) : tabController?.animateTo(1);
+    isParty.isTrue ? tabController?.animateTo(2) : tabController?.animateTo(1);
     Get.put(StatesController());
     Get.find<StatesController>().currentId = partyDetail!.page!.id!;
     Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
@@ -1387,7 +1409,7 @@ class PartyController extends GetxController
     emailLists = [];
     if (emails.isNotEmpty) {
       for (String email in emails) {
-        addNewEmailField(initialText: email);
+        addNewEmailField(initialText: email.trim());
       }
     }
   }
@@ -1396,14 +1418,8 @@ class PartyController extends GetxController
   ///
   dataAssignmentToPhoneFields(List<String> phones) {
     phoneList = [];
-    List<String> varPhones = [];
     if (phones.isNotEmpty) {
-      if (phones.length == 1) {
-        varPhones = phones[0].split("-");
-      } else {
-        varPhones = phones;
-      }
-      for (String phone in varPhones) {
+      for (String phone in phones) {
         addNewPhoneField(initialText: phone);
       }
     }
@@ -1444,6 +1460,19 @@ class PartyController extends GetxController
       AddPartyModel addPartyModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
+      addPartyModel.partyContactInfo ??= PartyContactInfoModel();
+      addPartyModel.partyContactInfo?.emails = [];
+      addPartyModel.partyContactInfo?.phone = [];
+      for (int i = 0; i < emailLists.length; i++) {
+        if (emailLists[i].text.isNotEmpty) {
+          addPartyModel.partyContactInfo?.emails?.add(emailLists[i].text);
+        }
+      }
+      for (int i = 0; i < phoneList.length; i++) {
+        if (phoneList[i].text.isNotEmpty && phoneList[i].text.length > 6) {
+          addPartyModel.partyContactInfo?.phone?.add(phoneList[i].text);
+        }
+      }
       GeneralResponseModel? generalResponseModel =
           await PartyRepository().createPartyRepo(addPartyModel);
       if (generalResponseModel?.status?.success == true) {
@@ -1570,6 +1599,7 @@ class PartyController extends GetxController
             generalResponseModel, type, fromProfile!);
         Util.dismiss();
         update();
+        return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.dismiss();
@@ -1642,7 +1672,9 @@ class PartyController extends GetxController
     GeneralResponseModel? generalResponseModel = await CommonApiController()
         .getTimelineRequestForAllTypeOfPages(id,
             updatePage: updatePage,
-            pageNumber: updatePage! ? timelinePagination!.currentPage : 1);
+            pageNumber:
+                updatePage! ? ((timelinePagination.currentPage ?? 0) + 1) : 1,
+            isPublic: isPrivate == true ? 0 : 1);
     if (generalResponseModel != null) {
       if (generalResponseModel.data != null) {
         if (updatePage) {
@@ -1671,9 +1703,11 @@ class PartyController extends GetxController
           }
         }
         if (isPrivate!) {
-          myTimelinePagination = generalResponseModel.globalPaginationModel;
+          myTimelinePagination = generalResponseModel.globalPaginationModel ??
+              GlobalPaginationModel();
         }
-        timelinePagination = generalResponseModel.globalPaginationModel;
+        timelinePagination = generalResponseModel.globalPaginationModel ??
+            GlobalPaginationModel();
       }
       timelineListing ??= [];
       myTimelineListing ??= [];
@@ -1730,6 +1764,19 @@ class PartyController extends GetxController
       AddPartyModel addPartyModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
+      addPartyModel.partyContactInfo ??= PartyContactInfoModel();
+      addPartyModel.partyContactInfo?.emails = [];
+      addPartyModel.partyContactInfo?.phone = [];
+      for (int i = 0; i < emailLists.length; i++) {
+        if (emailLists[i].text.isNotEmpty) {
+          addPartyModel.partyContactInfo?.emails?.add(emailLists[i].text);
+        }
+      }
+      for (int i = 0; i < phoneList.length; i++) {
+        if (phoneList[i].text.isNotEmpty && phoneList[i].text.length > 6) {
+          addPartyModel.partyContactInfo?.phone?.add(phoneList[i].text);
+        }
+      }
       GeneralResponseModel? generalResponseModel =
           await OrganizationRepository().createOrganizationRepo(addPartyModel);
       if (generalResponseModel?.status?.success == true) {
@@ -1891,12 +1938,27 @@ class PartyController extends GetxController
       AddPartyModel addPartyModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
+      addPartyModel.partyContactInfo ??= PartyContactInfoModel();
+      addPartyModel.partyContactInfo?.emails = [];
+      addPartyModel.partyContactInfo?.phone = [];
+      for (int i = 0; i < emailLists.length; i++) {
+        if (emailLists[i].text.isNotEmpty) {
+          addPartyModel.partyContactInfo?.emails?.add(emailLists[i].text);
+        }
+      }
+      for (int i = 0; i < phoneList.length; i++) {
+        if (phoneList[i].text.isNotEmpty && phoneList[i].text.length > 6) {
+          addPartyModel.partyContactInfo?.phone?.add(phoneList[i].text);
+        }
+      }
       GeneralResponseModel? generalResponseModel =
           await OrganizationRepository()
               .updateOrganizationContactInfoRequest(addPartyModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         localAddParty.value.partyContactInfo = PartyContactInfoModel();
+        emailLists.clear();
+        phoneList.clear();
         getOrganizationDetailRequest(selectedPartyId.value);
         Util.dismiss();
         update();
@@ -1911,6 +1973,7 @@ class PartyController extends GetxController
       }
       return null;
     } catch (e) {
+      log("exception in update contact info");
       Util.dismiss();
       return null;
     }

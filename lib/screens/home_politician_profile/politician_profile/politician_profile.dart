@@ -298,6 +298,9 @@ class PoliticianProfile extends StatelessWidget {
                                   politicianController.endorsementsOnTap(
                                       isPrivateView: isPrivateView);
                                 },
+                                endorseByOnTap: () {
+                                  politicianController.endorsedOnTap();
+                                },
                                 becomeVolunteerOnTap: () {
                                   politicianController.politicianDetail?.page
                                               ?.isVolunteered ==

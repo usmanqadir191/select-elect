@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/constants/constants.dart';
@@ -69,7 +67,8 @@ class CommonUserCard extends StatelessWidget {
                     width: 200.w,
                     height: 240.w,
                     alignment: Alignment.center,
-                    decoration: const BoxDecoration(color: AppColors.secondary100),
+                    decoration:
+                        const BoxDecoration(color: AppColors.secondary100),
                     child: Text(
                       splitFullNameToFirstAndLastName(name),
                       textAlign: TextAlign.center,
@@ -120,20 +119,23 @@ class CommonUserCard extends StatelessWidget {
                 ],
               ),
             ),
-            WidgetSpacer(
-              height: partyName == null ? 18.h : 16.h,
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: MainButton(
-                title: isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
-                isActive: true,
-                padding: EdgeInsets.symmetric(horizontal: 80.w, vertical: 6.h),
-                titleStyle: AppTextStyle.bodyNormalBold
-                    .copyWith(fontSize: 16.sp, color: AppColors.background),
-                onTap: followOnTap,
+            if (followOnTap != null)
+              WidgetSpacer(
+                height: partyName == null ? 18.h : 16.h,
               ),
-            ),
+            if (followOnTap != null)
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: MainButton(
+                  title: isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
+                  isActive: true,
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 80.w, vertical: 6.h),
+                  titleStyle: AppTextStyle.bodyNormalBold
+                      .copyWith(fontSize: 16.sp, color: AppColors.background),
+                  onTap: followOnTap,
+                ),
+              ),
             WidgetSpacer(
               height: 8.h,
             ),
