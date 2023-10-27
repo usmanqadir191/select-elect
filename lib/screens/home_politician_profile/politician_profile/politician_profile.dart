@@ -48,7 +48,7 @@ class PoliticianProfile extends StatelessWidget {
                 : "",
             centerTitle: false,
             actions: [
-              CommonGrid(),
+              const CommonGrid(),
               GestureDetector(
                 onTap: () {
                   Get.toNamed(routeProfileCompare);
