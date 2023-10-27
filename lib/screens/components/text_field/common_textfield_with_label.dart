@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -187,7 +188,9 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
                         BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
                   ),
             border: widget.disableBorder == true
-                ? null
+                ? const OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                    borderSide: BorderSide.none)
                 : OutlineInputBorder(
                     borderSide: const BorderSide(
                       color: AppColors.generalTertiary,
@@ -207,13 +210,18 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
                       width: 1,
                     ),
                   ),
-            focusedErrorBorder: OutlineInputBorder(
-              borderSide: const BorderSide(
-                color: AppColors.primary,
-                width: 1,
-              ),
-              borderRadius: BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
-            ),
+            focusedErrorBorder: widget.disableBorder == true
+                ? const OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                    borderSide: BorderSide.none)
+                : OutlineInputBorder(
+                    borderSide: const BorderSide(
+                      color: AppColors.primary,
+                      width: 1,
+                    ),
+                    borderRadius:
+                        BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
+                  ),
             // errorStyle: AppTextStyle.fieldErrorTextStyle,
             alignLabelWithHint: true,
             labelText: widget.labelText,
@@ -222,27 +230,24 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
                 (widget.prefixSvg != null
                     ? Padding(
                         padding: widget.prefixPadding ??
-                            EdgeInsets.only(
-                              top: 0.h,
-                              bottom: 0.h,
-                              left: 0.w,
-                            ),
-                        child: IconButton(
-                          onPressed: widget.prefixOnTap,
-                          splashRadius: 20.h,
-                          icon: SvgPicture.asset(
+                            EdgeInsets.only(top: 0.h, bottom: 0.h, left: 0.w, right: 0.w),
+                        child: GestureDetector(
+                          onTap: widget.prefixOnTap,
+                          child: SvgPicture.asset(
                             widget.prefixSvg!,
                             height: widget.prefixHeight != null
                                 ? widget.prefixHeight!.h
-                                : 24.h,
+                                : 16.h,
                             width:
-                                widget.prefixWidth != null ? widget.prefixWidth!.h : 24.h,
+                                widget.prefixWidth != null ? widget.prefixWidth!.h : 16.h,
                             color: widget.prefixIconColor,
+                            fit: BoxFit.scaleDown,
                           ),
                         ),
                       )
                     : null),
-            suffixIconConstraints: BoxConstraints(minHeight: 20.h, minWidth: 20.w),
+            prefixIconConstraints: BoxConstraints(minHeight: 13.h, minWidth: 30.w),
+            suffixIconConstraints: BoxConstraints(minHeight: 13.h, minWidth: 30.w),
             suffixIcon: widget.obscure ?? false
                 ? Padding(
                     padding: EdgeInsets.only(right: 4.w),
@@ -267,20 +272,19 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
                   )
                 : widget.suffixSvg != null
                     ? Padding(
-                        padding: widget.suffixPadding ?? EdgeInsets.only(right: 4.w),
-                        child: IconButton(
-                          onPressed: widget.suffixOnTap,
-                          //  splashRadius: 20.h,
-                          //  splashRadius: 20.h,
-                          icon: SvgPicture.asset(widget.suffixSvg!,
+                        padding: widget.suffixPadding ?? EdgeInsets.only(right: 8.w),
+                        child: GestureDetector(
+                          onTap: widget.suffixOnTap,
+                          child: SvgPicture.asset(widget.suffixSvg!,
                               height: widget.suffixHeight != null
                                   ? widget.suffixHeight!.h
-                                  : 20.h,
+                                  : 16.h,
                               width: widget.suffixWidth != null
                                   ? widget.suffixWidth!.h
-                                  : 20.w,
+                                  : 16.w,
+                              fit: BoxFit.scaleDown,
                               color: widget.suffixIconColor),
-                          color: AppColors.background,
+                          //  color: AppColors.background,
                         ),
                       )
                     : null,

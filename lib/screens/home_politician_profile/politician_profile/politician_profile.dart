@@ -16,6 +16,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
@@ -47,23 +48,23 @@ class PoliticianProfile extends StatelessWidget {
                 : "",
             centerTitle: false,
             actions: [
-              // AppBarActionButton(
-              //     onTap: () {
-              //       // Get.toNamed(routeProfileCompare);
-              //       homeController.update();
-              //     },
-              //     backgroundColor: Colors.transparent,
-              //     svg: AppAssets.compare),
-
               CommonGrid(),
-              // WidgetSpacer(
-              //   width: 12.w,
-              // ),
+              GestureDetector(
+                onTap: () {
+                  Get.toNamed(routeProfileCompare);
+                },
+                child: SvgPicture.asset(
+                  AppAssets.compare,
+                ),
+              ),
+              WidgetSpacer(
+                width: 12.w,
+              ),
               SvgPicture.asset(
                 AppAssets.search,
               ),
               WidgetSpacer(
-                width: 0.w,
+                width: 4.w,
               ),
               CommonPopUpMenuButton(
                 items: isPrivateView!
@@ -92,10 +93,6 @@ class PoliticianProfile extends StatelessWidget {
                     Get.toNamed(routeReport, arguments: {"reportFrom": "Politician"});
                   }
                 },
-              ),
-
-              WidgetSpacer(
-                width: 8.w,
               ),
             ],
           ),

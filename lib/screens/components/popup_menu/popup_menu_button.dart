@@ -97,7 +97,6 @@ class CommonGrid extends StatelessWidget {
         padding: EdgeInsets.zero,
         position: PopupMenuPosition.under,
         constraints: BoxConstraints.expand(width: Get.width, height: 220),
-        // offset: Offset(0, ),
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
         shape:
