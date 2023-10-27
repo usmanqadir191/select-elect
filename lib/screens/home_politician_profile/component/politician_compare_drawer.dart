@@ -38,8 +38,8 @@ class PoliticianCompareDrawer extends StatelessWidget {
               label: AppTexts.state,
               hintText: Text(
                 AppTexts.egArizona,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: stats
                   .map((String item) => DropdownMenuItem<String>(
@@ -65,16 +65,15 @@ class PoliticianCompareDrawer extends StatelessWidget {
               label: AppTexts.position,
               hintText: Text(
                 AppTexts.egPresident,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: positions
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(
                           item,
-                          style: AppTextStyle.bodyNormalRegular
-                              .copyWith(fontSize: 16.sp),
+                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                           // overflow: TextOverflow.ellipsis,
                         ),
                       ))
@@ -83,17 +82,17 @@ class PoliticianCompareDrawer extends StatelessWidget {
                 return "";
               },
             ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonTextFieldNewWithLabel(
-              outerLabelText: AppTexts.name,
-              hintText: "",
-              onSaved: (value) {},
-              validator: (value) {
-                return null;
-              },
-            ),
+            // WidgetSpacer(
+            //   height: 16.h,
+            // ),
+            // CommonTextFieldNewWithLabel(
+            //   outerLabelText: AppTexts.name,
+            //   hintText: "",
+            //   onSaved: (value) {},
+            //   validator: (value) {
+            //     return null;
+            //   },
+            // ),
             WidgetSpacer(
               height: 16.h,
             ),
@@ -102,16 +101,15 @@ class PoliticianCompareDrawer extends StatelessWidget {
               label: AppTexts.party,
               hintText: Text(
                 AppTexts.egDemocrats,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: party
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(
                           item,
-                          style: AppTextStyle.bodyNormalRegular
-                              .copyWith(fontSize: 16.sp),
+                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                           // overflow: TextOverflow.ellipsis,
                         ),
                       ))
@@ -128,16 +126,15 @@ class PoliticianCompareDrawer extends StatelessWidget {
               label: AppTexts.year,
               hintText: Text(
                 AppTexts.eg2024,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: years
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(
                           item,
-                          style: AppTextStyle.bodyNormalRegular
-                              .copyWith(fontSize: 16.sp),
+                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                           // overflow: TextOverflow.ellipsis,
                         ),
                       ))
