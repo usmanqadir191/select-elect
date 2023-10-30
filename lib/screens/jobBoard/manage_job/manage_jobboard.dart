@@ -3,15 +3,20 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/filter_chip/common_filter_chip.dart';
 import 'package:select_elect/screens/components/job_components/common_job_card.dart';
+import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/jobBoard/jobboard_home_drawer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class ManageJobBoard extends StatelessWidget {
   const ManageJobBoard({super.key});
@@ -19,122 +24,145 @@ class ManageJobBoard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-    return Scaffold(
-      key: _scaffoldKey,
-      endDrawer: Drawer(
-          backgroundColor: Colors.white,
-          width: 318.w,
-          child: const JobBoardHomeDrawer()),
-      backgroundColor: AppColors.white,
-      appBar:
-          customAppBar(title: AppTexts.manageJob, centerTitle: false, actions: [
-        GestureDetector(
-          onTap: () {
-            _scaffoldKey.currentState!.openEndDrawer();
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: SvgPicture.asset(
-              AppAssets.filterSvg,
-            ),
-          ),
-        ),
-        WidgetSpacer(
-          width: 6.w,
-        ),
-        GestureDetector(
-          onTap: () {
-            Get.toNamed(routeCreateJob);
-          },
-          child: SvgPicture.asset(
-            AppAssets.add,
-            width: 16.w,
-            height: 16.w,
-            color: AppColors.generalPrimary,
-          ),
-        ),
-        WidgetSpacer(
-          width: 16.w,
-        )
-      ]),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Center(
-            //   child: Column(
-            //     crossAxisAlignment: CrossAxisAlignment.center,
-            //     children: [
-            //       Text(
-            //         "You didn't post any jobs",
-            //         style: AppTextStyle.headingsH5,
-            //       ),
-            //       WidgetSpacer(
-            //         height: 4.h,
-            //       ),
-            //       Text(
-            //         "Press the plus button on the top to add your own job. Please note that only approved Politicians, Parties and Organizations can post a job",
-            //         style: AppTextStyle.bodySmallRegular
-            //             .copyWith(color: AppColors.generalSecondary),
-            //         textAlign: TextAlign.center,
-            //       ),
-            //     ],
-            //   ),
-            // ),
-
-            SizedBox(
-              height: 25.h,
-              child: ListView.builder(
-                itemCount: jobFilter.length,
-                shrinkWrap: true,
-                scrollDirection: Axis.horizontal,
-                itemBuilder: (context, index) {
-                  return Builder(builder: (context) {
-                    return Container(
-                      margin: EdgeInsets.only(right: 4.w),
-                      child: CommonFilterChip(
-                        text: jobFilter[index],
-                        bgColor:
-                            // notificationCon.selectedNotificationFilter.value.isEmpty
-                            //     ?
-                            AppColors.white,
-                        // : AppColors.primary,
-                        textColor: AppColors.generalPrimary,
-                        // textColor: notificationCon.selectedNotificationFilter.value.isEmpty
-                        //     ? AppColors.generalPrimary
-                        //     : AppColors.white,
-                      ),
-                    );
-                  });
-                },
+    return GetBuilder<JobBoardController>(builder: (jobController) {
+      return Scaffold(
+        key: _scaffoldKey,
+        endDrawer: Drawer(
+            backgroundColor: Colors.white,
+            width: 318.w,
+            child: const JobBoardHomeDrawer()),
+        backgroundColor: AppColors.white,
+        appBar: customAppBar(title: AppTexts.manageJob, centerTitle: false, actions: [
+          GestureDetector(
+            onTap: () {
+              _scaffoldKey.currentState!.openEndDrawer();
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: SvgPicture.asset(
+                AppAssets.filterSvg,
               ),
             ),
-            WidgetSpacer(
-              height: 16.h,
+          ),
+          WidgetSpacer(
+            width: 6.w,
+          ),
+          GestureDetector(
+            onTap: () {
+              Get.toNamed(routeCreateJob);
+            },
+            child: SvgPicture.asset(
+              AppAssets.add,
+              width: 16.w,
+              height: 16.w,
+              color: AppColors.generalPrimary,
             ),
-
-            ListView.builder(
-                itemCount: 8,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    onTap: () {
-                      Get.toNamed(routeManageJobDetails);
-                    },
-                    child: CommonJobCard(
-                        title: "Job Title",
-                        cityState: "City,State · 23m ",
-                        field: "Marketing",
-                        salary: "\$50k-\$70k/year",
-                        jobType: "Full Time",
-                        applyOnTap: () {}),
-                  );
-                }),
-          ],
-        ),
-      ),
-    );
+          ),
+          WidgetSpacer(
+            width: 16.w,
+          )
+        ]),
+        body: jobController.globalMyListOfJob.isEmpty
+            ? const Center(
+                child: JobListViewShimmer(
+                totalItems: 8,
+              ))
+            : SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (jobController.globalMyListOfJob.isEmpty)
+                      Center(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              "You didn't post any jobs",
+                              style: AppTextStyle.headingsH5,
+                            ),
+                            WidgetSpacer(
+                              height: 4.h,
+                            ),
+                            Text(
+                              "Press the plus button on the top to add your own job. Please note that only approved Politicians, Parties and Organizations can post a job",
+                              style: AppTextStyle.bodySmallRegular
+                                  .copyWith(color: AppColors.generalSecondary),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (jobController.globalMyListOfJob.isNotEmpty)
+                      SizedBox(
+                        height: 25.h,
+                        child: ListView.builder(
+                          itemCount: jobFilter.length,
+                          shrinkWrap: true,
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (context, index) {
+                            return Builder(builder: (context) {
+                              return Container(
+                                margin: EdgeInsets.only(right: 4.w),
+                                child: CommonFilterChip(
+                                  text: jobFilter[index],
+                                  bgColor:
+                                      // notificationCon.selectedNotificationFilter.value.isEmpty
+                                      //     ?
+                                      AppColors.white,
+                                  // : AppColors.primary,
+                                  textColor: AppColors.generalPrimary,
+                                  // textColor: notificationCon.selectedNotificationFilter.value.isEmpty
+                                  //     ? AppColors.generalPrimary
+                                  //     : AppColors.white,
+                                ),
+                              );
+                            });
+                          },
+                        ),
+                      ),
+                    if (jobController.globalMyListOfJob.isNotEmpty)
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                    if (jobController.globalMyListOfJob.isNotEmpty)
+                      ListView.builder(
+                          itemCount: jobController.globalMyListOfJob.length,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            return GestureDetector(
+                              onTap: () {
+                                jobController.getPoliticianDetailRequest(
+                                    jobController.globalMyListOfJob[index].id ?? 0);
+                                Get.toNamed(routeManageJobDetails);
+                              },
+                              child: CommonJobCard(
+                                  title:
+                                      jobController.globalMyListOfJob[index].title ?? "",
+                                  cityState:
+                                      "${jobController.globalMyListOfJob[index].city?.name ?? ""} , ${jobController.globalMyListOfJob[index].state?.state ?? ""} · ${postTimeFormat(jobController.globalMyListOfJob[index].createdAt ?? DateTime.now().toString())} ",
+                                  field: jobController
+                                          .globalMyListOfJob[index].jobCategory ??
+                                      "",
+                                  salary:
+                                      "${jobController.globalMyListOfJob[index].minSalary}-${jobController.globalMyListOfJob[index].maxSalary}/ ${jobController.globalMyListOfJob[index].salaryType}",
+                                  jobType:
+                                      jobController.globalMyListOfJob[index].jobType ??
+                                          "",
+                                  userName: jobController
+                                          .globalMyListOfJob[index].user?.firstName ??
+                                      "",
+                                  userImage: jobController
+                                          .globalMyListOfJob[index].user?.profileImage ??
+                                      "",
+                                  applyOnTap: () {}),
+                            );
+                          }),
+                  ],
+                ),
+              ),
+      );
+    });
   }
 }

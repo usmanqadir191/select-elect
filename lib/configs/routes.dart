@@ -136,16 +136,13 @@ const routeVolunteerInfo = '/routeVolunteerInfo';
 const routePoliticiansScreen = '/routePoliticiansScreen';
 const routeIntroducePolitician = '/routeIntroducePolitician';
 const routeAddPolitician = '/routeAddPolitician';
-const routeAddPoliticianRequestSubmitted =
-    '/routeAddPoliticianRequestSubmitted';
+const routeAddPoliticianRequestSubmitted = '/routeAddPoliticianRequestSubmitted';
 const routeEditPoliticianProfile = '/routeEditPoliticianProfile';
 const routePoliticianName = '/routePoliticianName';
 const routePoliticianOfficialInfo = '/routePoliticianOfficialInfo';
 const routePoliticianExperience = '/routePoliticianExperience';
-const routePoliticianProfessionalExperience =
-    '/routePoliticianProfessionalExperience';
-const routePoliticianVolunteerExperience =
-    '/routePoliticianVolunteerExperience';
+const routePoliticianProfessionalExperience = '/routePoliticianProfessionalExperience';
+const routePoliticianVolunteerExperience = '/routePoliticianVolunteerExperience';
 const routePoliticianEducation = '/routePoliticianEducation';
 const routePoliticianPositionIssues = '/routePoliticianPositionIssues';
 const routeAnnounceCandidacy = '/routeAnnounceCandidacy';
@@ -224,15 +221,13 @@ class Routes {
         name: routeOnBoarding,
         page: () => const TKDismiss(OnBoarding()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeLogin,
         page: () => TKDismiss(LoginScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHome,
@@ -244,15 +239,13 @@ class Routes {
               isLogin: Get.arguments as bool?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeSignUp,
         page: () => TKDismiss(SignUpScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeHomeBallotResult,
@@ -295,8 +288,7 @@ class Routes {
           Get.put<DashboardController>(DashboardController());
           Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
           Get.lazyPut<HomeController>(() => HomeController());
-          Get.lazyPut<DiscoverSearchController>(
-              () => DiscoverSearchController());
+          Get.lazyPut<DiscoverSearchController>(() => DiscoverSearchController());
           Get.lazyPut<NotificationController>(() => NotificationController());
           // Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
         })),
@@ -320,8 +312,7 @@ class Routes {
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
         name: routeChangePassword,
@@ -329,8 +320,7 @@ class Routes {
               email: Get.arguments as String?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(
-              () => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
         })),
     GetPage(
       name: routeEndorse,
@@ -385,8 +375,7 @@ class Routes {
         name: routeSearch,
         page: () => const TKDismiss(SearchScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<DiscoverSearchController>(
-              () => DiscoverSearchController());
+          Get.lazyPut<DiscoverSearchController>(() => DiscoverSearchController());
         })),
     GetPage(
         name: routePoliticiansScreen,
@@ -687,7 +676,7 @@ class Routes {
         name: routeMangeJobBoard,
         page: () => const TKDismiss(ManageJobBoard()),
         binding: BindingsBuilder(() {
-          Get.put(JobBoardController());
+          Get.put(JobBoardController()).onInit();
           // Get.lazyPut<JobBoardController>(() => JobBoardController());
           // Get.find<JobBoardController>();
         })),

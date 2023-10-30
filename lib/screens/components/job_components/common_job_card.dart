@@ -12,15 +12,19 @@ class CommonJobCard extends StatelessWidget {
   final String title, cityState, field, salary, jobType;
   final double? width;
   final Function() applyOnTap;
-  const CommonJobCard(
-      {super.key,
-      required this.title,
-      required this.cityState,
-      required this.field,
-      required this.salary,
-      required this.jobType,
-      required this.applyOnTap,
-      this.width});
+  final String? userImage, userName;
+  const CommonJobCard({
+    super.key,
+    required this.title,
+    required this.cityState,
+    required this.field,
+    required this.salary,
+    required this.jobType,
+    required this.applyOnTap,
+    this.width,
+    this.userImage,
+    this.userName,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -119,11 +123,13 @@ class CommonJobCard extends StatelessWidget {
             children: [
               ClipOval(
                 child: CommonCacheNetworkLetter(
-                  imgUrl:
-                      "https://plus.unsplash.com/premium_photo-1664474619075-644dd191935f?auto=format&fit=crop&q=80&w=2938&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                  imgUrl: userImage!.contains("http")
+                      ? userImage
+                      : addBaseUrlToImagePath(userImage),
                   width: 24.h,
                   height: 24.h,
-                  errorImg: splitFullNameToFirstAndLastName("Job" ?? ""),
+                  errorImg: splitFullNameToFirstAndLastName(title ?? ""),
+                  errorImageSize: 12.sp,
                   isPending: false,
                 ),
               ),
@@ -133,7 +139,7 @@ class CommonJobCard extends StatelessWidget {
               Expanded(
                 //width: 200,
                 child: Text(
-                  "Poster name",
+                  userName ?? "",
                   style: AppTextStyle.bodyNormalMedium,
                 ),
               ),

@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 
@@ -45,6 +46,7 @@ class Page {
       this.createdBy,
       this.createdAt,
       this.updatedBy,
+      this.user,
       this.updatedAt});
 
   Page.fromJson(dynamic json) {
@@ -67,8 +69,7 @@ class Page {
         phoneNumber ??= [];
         phoneNumber?.add(json['phone_number']);
       } else {
-        phoneNumber =
-            List<String>.from(json['phone_number'].map((e) => e)).toList();
+        phoneNumber = List<String>.from(json['phone_number'].map((e) => e)).toList();
       }
     }
     if (json['page_document'] != null) {
@@ -112,8 +113,8 @@ class Page {
         (json['position_issues'].isNotEmpty ?? false)) {
       log("in position on issues section");
       positionOnIssues ??= [];
-      positionOnIssues = List<PositionOnIssueLocal>.from(json['position_issues']
-          .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
+      positionOnIssues = List<PositionOnIssueLocal>.from(
+          json['position_issues'].map((e) => PositionOnIssueLocal.fromJson(e))).toList();
       if (positionOnIssues?.isNotEmpty ?? false) {
         positionOnIssues!.sort((issueFirst, issueSecond) => issueFirst
             .positionIssueOrder!.orderId!
@@ -124,6 +125,7 @@ class Page {
     if (json['volunteer'] != null && json['volunteer'] != "") {
       volunteerModel = GlobalVolunteerModel.fromJson(json['volunteer']);
     }
+    user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
     createdAt = json['created_at'];
@@ -170,6 +172,7 @@ class Page {
   GlobalVolunteerModel? volunteerModel;
   int? createdBy;
   int? updatedBy;
+  UserGlobal? user;
   String? createdAt;
   String? updatedAt;
 
@@ -202,6 +205,7 @@ class Page {
     map['endorsements_count'] = endorsementsCount;
     map['likes_count'] = likesCount;
     map['volunteers_count'] = volunteersCount;
+    map['user'] = user;
     map['created_by'] = createdBy;
     map['updated_by'] = updatedBy;
     map['created_at'] = createdAt;

@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
+import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/jobBoard/jobboard_home_drawer.dart';
 import 'package:select_elect/screens/jobBoard/jobboard_home_tab/jobboard_applied.dart';
@@ -57,7 +58,12 @@ class JobBoardHome extends StatelessWidget {
                   child: TabBarView(
                     // controller: partyController.tabController,
                     children: [
-                      JobBoardExplore(),
+                      jobController.globalMyListOfJob.isEmpty
+                          ? const Center(
+                              child: JobListViewShimmer(
+                              totalItems: 4,
+                            ))
+                          : JobBoardExplore(),
                       JobBoardApplied(),
                       MyCV(),
                     ],

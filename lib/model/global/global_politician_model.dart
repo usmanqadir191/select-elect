@@ -38,13 +38,13 @@ class GlobalPoliticianModel {
     dob = json['dob'];
     page = json['page'] != null ? Page.fromJson(json['page']) : null;
     if (json['educational_details'] != null) {
-      educations = List<EducationModel>.from(json['educational_details']
-          .map((e) => EducationModel.fromJson(e))).toList();
+      educations = List<EducationModel>.from(
+          json['educational_details'].map((e) => EducationModel.fromJson(e))).toList();
     }
     if (json['political_details'] != null) {
       politicalExperiences = List<PoliticalExperienceModel>.from(
-          json['political_details']
-              .map((e) => PoliticalExperienceModel.fromJson(e))).toList();
+              json['political_details'].map((e) => PoliticalExperienceModel.fromJson(e)))
+          .toList();
     }
     if (json['professional_details'] != null) {
       professionalExperiences = List<ProfessionalExperienceModel>.from(
@@ -53,12 +53,11 @@ class GlobalPoliticianModel {
     }
     if (json['volunteer_details'] != null) {
       volunteerWorks = List<VolunteerWorkExpModel>.from(
-          json['volunteer_details']
-              .map((e) => VolunteerWorkExpModel.fromJson(e))).toList();
+              json['volunteer_details'].map((e) => VolunteerWorkExpModel.fromJson(e)))
+          .toList();
     }
     if (json['candidate_detail'] != null) {
-      candidacyDetails =
-          AnnounceCandidacyModel.fromJson(json['candidate_detail']);
+      candidacyDetails = AnnounceCandidacyModel.fromJson(json['candidate_detail']);
     }
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
@@ -102,12 +101,10 @@ class GlobalPoliticianModel {
       map['educational_details'] = educations?.map((e) => e.toJson()).toList();
     }
     if (volunteerWorks != null) {
-      map['volunteer_details'] =
-          volunteerWorks?.map((e) => e.toJson()).toList();
+      map['volunteer_details'] = volunteerWorks?.map((e) => e.toJson()).toList();
     }
     if (politicalExperiences != null) {
-      map['political_details'] =
-          politicalExperiences?.map((e) => e.toJson()).toList();
+      map['political_details'] = politicalExperiences?.map((e) => e.toJson()).toList();
     }
     if (professionalExperiences != null) {
       map['professional_details'] =

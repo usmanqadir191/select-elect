@@ -159,6 +159,11 @@ class ApiHelper {
   String deleteComment = "comments/";
   String getComments = "get-post-comments";
 
+  ///
+  String postJob = "jobs";
+  String getJobList = "jobs";
+  String getJobDetail = "jobs";
+
   ///function to change update the base url
   ///
   updateBaseUrl(String? url) {
@@ -186,8 +191,7 @@ class ApiHelper {
       changePassword: Uri.parse("$baseURL/$changePassword"),
       resetPassword: Uri.parse("$baseURL/$resetPassword"),
       isPhoneSignedUp: Uri.parse("$baseURL/$isPhoneSignedUp"),
-      uploadProfileBannerImages:
-          Uri.parse("$baseURL/$uploadProfileBannerImages"),
+      uploadProfileBannerImages: Uri.parse("$baseURL/$uploadProfileBannerImages"),
       deleteUserImages: Uri.parse("$baseURL/$deleteUserImages"),
       updateUserProfile: Uri.parse("$baseURL/$updateUserProfile"),
       addUserDevice: Uri.parse("$baseURL/$addUserDevice"),
@@ -199,17 +203,14 @@ class ApiHelper {
       getPoliticiansListing: Uri.parse("$baseURL/$getPoliticiansListing"),
       getPoliticianDetail: Uri.parse("$baseURL/$getPoliticianDetail"),
       updatePoliticianDetail: Uri.parse("$baseURL/$updatePoliticianDetail"),
-      addProfessionalExperience:
-          Uri.parse("$baseURL/$addProfessionalExperience"),
-      updateProfessionalExperience:
-          Uri.parse("$baseURL/$updateProfessionalExperience"),
+      addProfessionalExperience: Uri.parse("$baseURL/$addProfessionalExperience"),
+      updateProfessionalExperience: Uri.parse("$baseURL/$updateProfessionalExperience"),
       addEducation: Uri.parse("$baseURL/$addEducation"),
       updateEducationDetail: Uri.parse("$baseURL/$updateEducationDetail"),
       addVolunteerExperience: Uri.parse("$baseURL/$addVolunteerExperience"),
       updateVolunteer: Uri.parse("$baseURL/$updateVolunteer"),
       addPoliticalExperience: Uri.parse("$baseURL/$addPoliticalExperience"),
-      updatePoliticalExperience:
-          Uri.parse("$baseURL/$updatePoliticalExperience"),
+      updatePoliticalExperience: Uri.parse("$baseURL/$updatePoliticalExperience"),
       announceCandidacy: Uri.parse("$baseURL/$announceCandidacy"),
       deleteCandidacy: Uri.parse("$baseURL/$deleteCandidacy"),
       candidacyRelatedData: Uri.parse("$baseURL/$candidacyRelatedData"),
@@ -238,12 +239,9 @@ class ApiHelper {
 
       ///common end point uris
       ///
-      uploadProfileOrBannerImage:
-          Uri.parse("$baseURL/$uploadProfileOrBannerImage"),
-      uploadVerificationDocument:
-          Uri.parse("$baseURL/$uploadVerificationDocument"),
-      updateVerificationDocument:
-          Uri.parse("$baseURL/$updateVerificationDocument"),
+      uploadProfileOrBannerImage: Uri.parse("$baseURL/$uploadProfileOrBannerImage"),
+      uploadVerificationDocument: Uri.parse("$baseURL/$uploadVerificationDocument"),
+      updateVerificationDocument: Uri.parse("$baseURL/$updateVerificationDocument"),
       deletePage: Uri.parse("$baseURL/$deletePage"),
       removePageImages: Uri.parse("$baseURL/$removePageImages"),
       follow: Uri.parse("$baseURL/$follow"),
@@ -293,7 +291,12 @@ class ApiHelper {
       updateComment: Uri.parse("$baseURL/$updateComment"),
       getComments: Uri.parse("$baseURL/$getComments"),
       deleteComment: Uri.parse("$baseURL/$deleteComment"),
-      getPostCommentsLikes: Uri.parse("$baseURL/$getPostCommentsLikes")
+      getPostCommentsLikes: Uri.parse("$baseURL/$getPostCommentsLikes"),
+
+      ///Jobs URIs
+      postJob: Uri.parse("$baseURL/$postJob"),
+      getJobList: Uri.parse("$baseURL/$getJobList"),
+      getJobDetail: Uri.parse("$baseURL/$getJobDetail"),
     };
   }
 
@@ -345,11 +348,7 @@ class ApiHelper {
   ///get newsFeedParams
   ///
   Map<String, String> getNewsFeedParams(int? id,
-      {int? page,
-      int? perPage,
-      bool? isGeneral,
-      int? isPublic = 0,
-      int? isPrivate = 0}) {
+      {int? page, int? perPage, bool? isGeneral, int? isPublic = 0, int? isPrivate = 0}) {
     Map<String, String> params = {};
     params.addAll(newsFeedParams);
     if (page != null) {
@@ -407,8 +406,7 @@ class ApiHelper {
   Map<String, String> getImageHeaders() {
     String token = Get.find<UserController>().token.value;
     return <String, String>{
-      "Content-Type":
-          "multipart/form-data; boundary=<calculated when request is sent>",
+      "Content-Type": "multipart/form-data; boundary=<calculated when request is sent>",
       "Accept": "*/*",
       // "Accept-Language": "en-US",
       "charset": "UTF-8",
@@ -424,6 +422,66 @@ class ApiHelper {
     "perPage": "10",
     "page": "1"
   };
+
+  ///job query param
+  static const Map<String, String> jobQueryParams = {
+    "perPage": "5",
+    "page": "1",
+    "user_id": "240",
+  };
+
+  static getJobQueryParam(
+      {int? page,
+      int? perPage,
+      String? userId,
+      bool? isGeneralSearch,
+      int? stateId,
+      int? cityId,
+      String? jobCategory,
+      String? jobType,
+      String? salaryType,
+      String? minSalary,
+      String? maxSalary}) {
+    Map<String, dynamic> params = {};
+    if (page != null) {
+      log(page.toString());
+      params.addAll({"page": page.toString()});
+    }
+    if (perPage != null) {
+      log(perPage.toString());
+      params.addAll({"perPage": perPage.toString()});
+    }
+    if (userId != null && userId.isNotEmpty) {
+      log(userId.toString());
+      params.addAll({"user_id": userId});
+    }
+    if (isGeneralSearch == true) {
+      params.addAll({"is_general": "1"});
+    }
+    if (stateId != null) {
+      log(stateId.toString());
+      params.addAll({"state_id": stateId});
+    }
+    if (cityId != null) {
+      params.addAll({"city": cityId});
+    }
+    if (jobCategory != null && jobCategory.isNotEmpty) {
+      params.addAll({"job_category": jobCategory});
+    }
+    if (jobType != null && jobType.isNotEmpty) {
+      params.addAll({"job_type": jobType});
+    }
+    if (salaryType != null && salaryType.isNotEmpty) {
+      params.addAll({"salary_type": salaryType});
+    }
+    if (minSalary != null && minSalary.isNotEmpty) {
+      params.addAll({"min_salary": minSalary});
+    }
+    if (maxSalary != null && maxSalary.isNotEmpty) {
+      params.addAll({"max_salary": maxSalary});
+    }
+    return params;
+  }
 
   ///default query params for listing/index apis
   ///
@@ -561,8 +619,7 @@ class ApiHelper {
 
   ///get type request
   ///
-  Future<dynamic> get(
-      String apiName, Uri uri, Map<String, String>? header) async {
+  Future<dynamic> get(String apiName, Uri uri, Map<String, String>? header) async {
     log("Header = ${header ?? defaultHeader}");
     log("uri = ${header ?? uri}");
     bool internetAvailable = await internetAvailabilityCheck(false);
@@ -579,10 +636,7 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {
-              "success": false,
-              "message": jsonDecode(response.body)['message']
-            }
+            "status": {"success": false, "message": jsonDecode(response.body)['message']}
           };
         } else {
           return null;
@@ -608,8 +662,8 @@ class ApiHelper {
     if (internetAvailable) {
       try {
         log("body data => ${body.toString()}");
-        http.Response response = await http.put(uri,
-            headers: header ?? defaultHeader, body: jsonEncode(body));
+        http.Response response =
+            await http.put(uri, headers: header ?? defaultHeader, body: jsonEncode(body));
         log("API => Put => Link => ${uri.toString()}");
         log("API => Put => data => ${response.body}");
         bool responseGood = await responseIsGoodCheck(apiName, response);
@@ -617,10 +671,7 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {
-              "success": false,
-              "message": jsonDecode(response.body)['message']
-            }
+            "status": {"success": false, "message": jsonDecode(response.body)['message']}
           };
         } else {
           return null;
@@ -655,10 +706,7 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {
-              "success": false,
-              "message": jsonDecode(response.body)['message']
-            }
+            "status": {"success": false, "message": jsonDecode(response.body)['message']}
           };
         } else {
           return null;
@@ -746,10 +794,7 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {
-              "success": false,
-              "message": jsonDecode(response.body)['message']
-            }
+            "status": {"success": false, "message": jsonDecode(response.body)['message']}
           };
         } else {
           return null;
@@ -766,12 +811,8 @@ class ApiHelper {
     }
   }
 
-  Future<dynamic> profileBannerImageUpload(
-      Uri uri,
-      Map<String, String>? header,
-      File? profileImage,
-      File? bannerImage,
-      Map<String, String>? fieldsData) async {
+  Future<dynamic> profileBannerImageUpload(Uri uri, Map<String, String>? header,
+      File? profileImage, File? bannerImage, Map<String, String>? fieldsData) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
     if (internetAvailable) {
       try {
@@ -824,11 +865,8 @@ class ApiHelper {
     }
   }
 
-  Future<dynamic> createPostMultiPartRequest(
-      Uri uri,
-      Map<String, String>? header,
-      List<File> files,
-      Map<String, String>? fieldsData) async {
+  Future<dynamic> createPostMultiPartRequest(Uri uri, Map<String, String>? header,
+      List<File> files, Map<String, String>? fieldsData) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
     if (internetAvailable) {
       try {
@@ -877,8 +915,7 @@ class ApiHelper {
 
   ///function to check the response validation
   ///
-  Future<bool> responseIsGoodCheck(
-      String apiName, http.Response response) async {
+  Future<bool> responseIsGoodCheck(String apiName, http.Response response) async {
     if (response.statusCode == 404) {
       log("********* Response 404 *********");
       log(apiName);
