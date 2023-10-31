@@ -33,7 +33,6 @@ class JobRepository extends ApiHelper {
 
   Future<GeneralResponseModel?> getMyJobListing(
       {Map<String, dynamic>? queryParams = ApiHelper.jobQueryParams}) async {
-    log("i am here");
     dynamic resultData = await super.get(
         "get my jobsList",
         super.getApiUrls()[getJobList]!.replace(queryParameters: queryParams),

@@ -133,7 +133,7 @@ class ManageJobBoard extends StatelessWidget {
                           itemBuilder: (context, index) {
                             return GestureDetector(
                               onTap: () {
-                                jobController.getPoliticianDetailRequest(
+                                jobController.getJobDetailRequest(
                                     jobController.globalMyListOfJob[index].id ?? 0);
                                 Get.toNamed(routeManageJobDetails);
                               },

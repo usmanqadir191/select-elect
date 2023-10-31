@@ -134,8 +134,8 @@ class CommonGrid extends StatelessWidget {
                             child: GestureDetector(
                               onTap: () {
                                 Get.back();
-                                Get.find<UserController>()
-                                    .updateIsFromProfileJobBoard(false);
+                                // Get.find<UserController>()
+                                //     .updateIsFromProfileJobBoard(false);
                                 Get.toNamed(routeMangeJobBoard);
                               },
                               child: Column(

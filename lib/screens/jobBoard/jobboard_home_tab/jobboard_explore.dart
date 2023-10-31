@@ -44,13 +44,14 @@ class JobBoardExplore extends StatelessWidget {
             ),
           if (jobController.globalMyListOfJob.isNotEmpty)
             ListView.builder(
+                controller: jobController.jobScrollController,
                 itemCount: jobController.globalMyListOfJob.length,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
-                      jobController.getPoliticianDetailRequest(
+                      jobController.getJobDetailRequest(
                           jobController.globalMyListOfJob[index].id ?? 0);
                       Get.toNamed(routeJobDetail);
                     },
