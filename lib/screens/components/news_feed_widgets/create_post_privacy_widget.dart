@@ -7,6 +7,8 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/screens/components/custom_radio_button/custom_radio_button.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -16,9 +18,15 @@ import '../../../helpers/app_text_style.dart';
 class CreatePostPrivacyWidget extends StatelessWidget {
   final Color? borderColor;
   final double? horizontalPadding;
+  final bool? fromUpdate;
+  final GlobalTimelineModel? globalTimelineModel;
 
   const CreatePostPrivacyWidget(
-      {Key? key, this.borderColor, this.horizontalPadding})
+      {Key? key,
+      this.borderColor,
+      this.horizontalPadding,
+      this.fromUpdate = false,
+      this.globalTimelineModel})
       : super(key: key);
 
   @override
@@ -37,6 +45,19 @@ class CreatePostPrivacyWidget extends StatelessWidget {
               onTap: () {
                 homeController
                     .changePostPrivacyFunction(PostPrivacyEnum.public);
+                if (fromUpdate!) {
+                  homeController.updatePostFunction(CreatePostModel(
+                    id: globalTimelineModel!.id!,
+                    type: globalTimelineModel!.userAbleType ==
+                            PageTypeEnums.Page.name
+                        ? PageTypeEnums.Page
+                        : PageTypeEnums.User,
+                    typeId: globalTimelineModel!.userAbleId!,
+                    postText: globalTimelineModel?.description,
+                    postPrivacy:
+                        homeController.createPostModel.value.postPrivacy,
+                  ));
+                }
               },
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
@@ -87,6 +108,19 @@ class CreatePostPrivacyWidget extends StatelessWidget {
               onTap: () {
                 homeController
                     .changePostPrivacyFunction(PostPrivacyEnum.followers);
+                if (fromUpdate!) {
+                  homeController.updatePostFunction(CreatePostModel(
+                    id: globalTimelineModel!.id!,
+                    type: globalTimelineModel!.userAbleType ==
+                            PageTypeEnums.Page.name
+                        ? PageTypeEnums.Page
+                        : PageTypeEnums.User,
+                    typeId: globalTimelineModel!.userAbleId!,
+                    postText: globalTimelineModel?.description,
+                    postPrivacy:
+                        homeController.createPostModel.value.postPrivacy,
+                  ));
+                }
               },
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
@@ -102,7 +136,7 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                     width: 16.w,
                   ),
                   SvgDisplayComponent(
-                    iconPath: AppAssets.lock,
+                    iconPath: AppAssets.person,
                     height: 24.h,
                     width: 24.h,
                   ),
@@ -136,6 +170,19 @@ class CreatePostPrivacyWidget extends StatelessWidget {
               onTap: () {
                 homeController
                     .changePostPrivacyFunction(PostPrivacyEnum.private);
+                if (fromUpdate!) {
+                  homeController.updatePostFunction(CreatePostModel(
+                    id: globalTimelineModel!.id!,
+                    type: globalTimelineModel!.userAbleType ==
+                            PageTypeEnums.Page.name
+                        ? PageTypeEnums.Page
+                        : PageTypeEnums.User,
+                    typeId: globalTimelineModel!.userAbleId!,
+                    postText: globalTimelineModel?.description,
+                    postPrivacy:
+                        homeController.createPostModel.value.postPrivacy,
+                  ));
+                }
               },
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,

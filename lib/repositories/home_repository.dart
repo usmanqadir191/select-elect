@@ -73,15 +73,46 @@ class HomeRepository extends ApiHelper {
     }
   }
 
+  ///API function to update a post
+  ///
+  Future<GeneralResponseModel?> updatePostRepoFunction(
+      CreatePostModel createPostModel) async {
+    try {
+      final fields = <String, String>{
+        "status": createPostModel.postPrivacy?.name ?? "",
+        "description": createPostModel.postText ?? "",
+        "userable_type": createPostModel.type?.name ?? "",
+        "userable_id": createPostModel.typeId.toString(),
+        "_method": "Put",
+      };
+      List<File> files = [];
+      for (int i = 0; i < (createPostModel.postMedia?.length ?? 0); i++) {
+        fields.addAll({
+          "media[$i][media_type]": createPostModel.postMedia![i].mediaType!.name
+        });
+        files.add(createPostModel.postMedia![i].mediaFile!);
+      }
+      var data = await CommonRepository().createPostMultiPartRequest(
+          Uri.parse("${super.getApiUrls()[updatePost]!}${createPostModel.id}"),
+          super.getAuthHeader(),
+          files,
+          fields);
+      return GeneralResponseModel.fromJson(data);
+    } catch (e) {
+      log("exception in update post repo function => ${e.toString()}");
+      return null;
+    }
+  }
+
   ///API function to get news feed listing
   ///
   Future<GeneralResponseModel?> getNewsFeedListing(
-      {int? page = 1, int? perPage = 15}) async {
+      {int? userId, int? page = 1, int? perPage = 15}) async {
     try {
       dynamic resultData = await super.get(
           "postsListing",
           super.getApiUrls()[postListing]!.replace(
-              queryParameters: super.getNewsFeedParams(null,
+              queryParameters: super.getNewsFeedParams(userId,
                   page: page, perPage: perPage, isGeneral: true)),
           super.getAuthHeader());
       log(resultData.toString());

@@ -169,7 +169,8 @@ class NewsFeedWidget extends StatelessWidget {
                 ),
                 CommonIconButton(
                   onTap: () {
-                    Util.feedPostActionButtonSheet(context,
+                    Util.feedPostActionButtonSheet(
+                        context, globalTimelineModel!, commentOnTap,
                         fromProfile: fromProfile);
                   },
                   svg: AppAssets.menu,

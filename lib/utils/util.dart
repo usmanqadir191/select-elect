@@ -15,6 +15,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
@@ -22,8 +23,10 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/helpers/fcm_config.dart';
 import 'package:select_elect/model/global/timeline_models/global_comment_model.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/IssueDescription.dart';
 import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
@@ -1242,7 +1245,8 @@ class Util {
   }
 
   ///feed post reaction bottom sheet
-  static feedPostActionButtonSheet(BuildContext context,
+  static feedPostActionButtonSheet(
+      BuildContext context, GlobalTimelineModel post, Function()? commentOnTap,
       {bool? fromProfile = false}) {
     return Get.bottomSheet(
       Padding(
@@ -1252,15 +1256,29 @@ class Util {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            listTileItemWidget(AppAssets.comment, AppTexts.comment),
+            listTileItemWidget(AppAssets.comment, AppTexts.comment, onTap: () {
+              Navigator.pop(context);
+              if (commentOnTap != null) {
+                commentOnTap();
+              }
+            }),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AppAssets.copy, AppTexts.copyText),
+            listTileItemWidget(AppAssets.copy, AppTexts.copyText, onTap: () {
+              Navigator.pop(context);
+              FlutterClipboard.copy("${post.description?.toString()}")
+                  .then((value) {
+                Util.showToast("Copied");
+              });
+            }),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AppAssets.download, AppTexts.downloadPhotos),
+            listTileItemWidget(AppAssets.download, AppTexts.downloadPhotos,
+                onTap: () {
+              ///TODO of download photos
+            }),
             WidgetSpacer(
               height: 4.h,
             ),
@@ -1270,7 +1288,17 @@ class Util {
                   listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy,
                       onTap: () {
                     Get.back();
-                    editPostPrivacyBottomSheet(context);
+                    Get.find<HomeController>()
+                            .createPostModel
+                            .value
+                            .postPrivacy =
+                        post.status == PostPrivacyEnum.public.name
+                            ? PostPrivacyEnum.public
+                            : post.status == PostPrivacyEnum.followers.name
+                                ? PostPrivacyEnum.followers
+                                : PostPrivacyEnum.private;
+                    Get.find<HomeController>().update();
+                    editPostPrivacyBottomSheet(context, post);
                   }),
                   WidgetSpacer(
                     height: 4.h,
@@ -1483,7 +1511,8 @@ class Util {
   }
 
   ///feed post reaction bottom sheet
-  static editPostPrivacyBottomSheet(BuildContext context) {
+  static editPostPrivacyBottomSheet(
+      BuildContext context, GlobalTimelineModel post) {
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
@@ -1504,9 +1533,11 @@ class Util {
             WidgetSpacer(
               height: 6.h,
             ),
-            const CreatePostPrivacyWidget(
+            CreatePostPrivacyWidget(
               borderColor: Colors.transparent,
               horizontalPadding: 0,
+              globalTimelineModel: post,
+              fromUpdate: true,
             ),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,

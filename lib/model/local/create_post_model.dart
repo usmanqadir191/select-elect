@@ -2,6 +2,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 
 class CreatePostModel {
+  int? id;
   String? postText;
   PostPrivacyEnum? postPrivacy;
   PageTypeEnums? type;
@@ -10,7 +11,8 @@ class CreatePostModel {
   List<LocalPostMediaModel>? postMedia;
 
   CreatePostModel(
-      {this.postText,
+      {this.id,
+      this.postText,
       this.postPrivacy = PostPrivacyEnum.public,
       this.type = PageTypeEnums.Page,
       this.typeId,
