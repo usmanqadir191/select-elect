@@ -114,7 +114,7 @@ class JobDetailTab extends StatelessWidget {
                   height: 24.h,
                 ),
                 Text(
-                  "Expires at ${DateFormat('dd MMM, y').format(DateTime.parse(jobController.myJobDetail.value.expirationDate ?? ""))}",
+                  "Expires at ${DateFormat('dd MMM, y').format(DateTime.parse(jobController.myJobDetail.value.expirationDate ?? DateTime.now().toString()))}",
                   style: AppTextStyle.bodySmallRegular.copyWith(
                     color: AppColors.generalSecondary,
                   ),
