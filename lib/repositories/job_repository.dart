@@ -6,7 +6,7 @@ import 'package:select_elect/model/local/JobMd/create_job_model.dart';
 
 class JobRepository extends ApiHelper {
   Future<GeneralResponseModel?> postNewJob(
-      CreateJobModel createJobModel, String userId, String email) async {
+      CreateJobModel createJobModel, String userId) async {
     try {
       dynamic resultData = await super.post("create new Job",
           super.getApiUrls()[postJob]!, super.getAuthHeader(), <String, dynamic>{
@@ -20,7 +20,7 @@ class JobRepository extends ApiHelper {
         "max_salary": createJobModel.maxSalary,
         "city_id": createJobModel.city,
         "state_id": createJobModel.states,
-        "email": email,
+        "email": createJobModel.email,
         "expiration_date": createJobModel.expiresAt
       });
       log(resultData.toString());

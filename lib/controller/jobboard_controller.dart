@@ -116,10 +116,10 @@ class JobBoardController extends GetxController {
   ///create Jobs
   ///
   Future<GeneralResponseModel?> createJobRequest(
-      CreateJobModel createJobModel, String userId, String email) async {
+      CreateJobModel createJobModel, String userId) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
-        await jobRepository.postNewJob(createJobModel, userId, email);
+        await jobRepository.postNewJob(createJobModel, userId);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
 

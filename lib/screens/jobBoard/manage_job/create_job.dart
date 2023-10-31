@@ -328,6 +328,23 @@ class CreateJob extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonTextFieldNewWithLabel(
+                    outerLabelText: AppTexts.email,
+                    isRequired: true,
+                    hintText: "e.g johndoe@gmail.com",
+                    contentPadding:
+                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    onSaved: (value) {
+                      jobModel.email = value;
+                    },
+                    validator: (value) {
+                      return emailValidator(value, null);
+                    },
+                    onChanged: (value) {},
+                    filled: false),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.jobDescription,
                     isRequired: false,
                     hintText: AppTexts.writeHere,
@@ -355,25 +372,16 @@ class CreateJob extends StatelessWidget {
                     onTap: () async {
                       if (formKey.currentState!.validate()) {
                         formKey.currentState!.save();
-                        log("${jobModel.states}");
-                        log("${jobModel.jobTitle}");
-                        log("${jobModel.minSalary}");
-                        log("${jobModel.maxSalary}");
-                        log("id-->${Get.find<PoliticianController>().myProfileDetails?.page?.user?.id.toString()}");
-                        log("${jobModel.states}");
-                        log("${jobModel.jobType}");
-                        log("${jobModel.salaryType}");
-
                         await jobController.createJobRequest(
-                            jobModel,
-                            Get.find<PoliticianController>()
-                                    .myProfileDetails
-                                    ?.page
-                                    ?.user
-                                    ?.id
-                                    .toString() ??
-                                "",
-                            "samra.shafique@greelogix.com");
+                          jobModel,
+                          Get.find<PoliticianController>()
+                                  .myProfileDetails
+                                  ?.page
+                                  ?.user
+                                  ?.id
+                                  .toString() ??
+                              "",
+                        );
                       }
                       // Get.toNamed(routePostSuccess);
                     },
