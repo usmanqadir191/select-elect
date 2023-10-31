@@ -7,6 +7,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -34,6 +35,11 @@ class JobBoardHome extends StatelessWidget {
             title: AppTexts.jobBoard,
             centerTitle: false,
             actions: [
+              AppBarActionButton(
+                  onTap: () {
+                    // Get.toNamed(routeSearch, arguments: true);
+                  },
+                  svg: AppAssets.search),
               GestureDetector(
                 onTap: () {
                   _scaffoldKey.currentState!.openEndDrawer();

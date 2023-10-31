@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/filter_chip/common_filter_chip.dart';
 import 'package:select_elect/screens/components/job_components/common_job_card.dart';
 import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
@@ -33,6 +34,11 @@ class ManageJobBoard extends StatelessWidget {
             child: const JobBoardHomeDrawer()),
         backgroundColor: AppColors.white,
         appBar: customAppBar(title: AppTexts.manageJob, centerTitle: false, actions: [
+          AppBarActionButton(
+              onTap: () {
+                // Get.toNamed(routeSearch, arguments: true);
+              },
+              svg: AppAssets.search),
           GestureDetector(
             onTap: () {
               _scaffoldKey.currentState!.openEndDrawer();
