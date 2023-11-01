@@ -20,16 +20,11 @@ class PartyRepository extends ApiHelper {
   ///
   Future<GeneralResponseModel?> createPartyRepo(
       AddPartyModel addPartyModel) async {
-    dynamic resultData = await super.post(
-        "create party",
-        super.getApiUrls()[createParty]!,
-        super.getAuthHeader(), <String, dynamic>{
+    Map<String, dynamic> body = <String, dynamic>{
       "name": addPartyModel.partyDetails.partyName,
       "level_id": addPartyModel.partyDetails.partyLevel?.id.toString(),
       "party_affiliation_id":
           addPartyModel.partyDetails.partyAffiliation?.id.toString(),
-      "state_id": addPartyModel.partyDetails.state?.id.toString(),
-      "county_id": addPartyModel.partyDetails.county?.id.toString(),
       "ideology": addPartyModel.partyDetails.ideology?.id.toString(),
       "mission_statement": addPartyModel.partyDetails.missionStatement,
       "email": addPartyModel.partyContactInfo?.emails ?? [],
@@ -41,7 +36,18 @@ class PartyRepository extends ApiHelper {
       "linked_in_link": addPartyModel.partyContactInfo?.linkedinLink,
       "youtube_link": addPartyModel.partyContactInfo?.ytLink,
       "page_type": PageTypeEnums.Political_Party.name.replaceAll("_", " ")
-    });
+    };
+    if (addPartyModel.partyDetails.partyLevel?.name?.toLowerCase() == "state") {
+      body.addAll(
+          {"state_id": addPartyModel.partyDetails.state?.id.toString()});
+    } else if (addPartyModel.partyDetails.partyLevel?.name?.toLowerCase() ==
+        "municipal") {
+      body.addAll({
+        "county_id": addPartyModel.partyDetails.county?.id.toString(),
+      });
+    }
+    dynamic resultData = await super.post("create party",
+        super.getApiUrls()[createParty]!, super.getAuthHeader(), body);
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
@@ -66,6 +72,66 @@ class PartyRepository extends ApiHelper {
         "get party detail",
         Uri.parse("${super.getApiUrls()[getPartyDetail]!}$id"),
         super.getAuthHeader());
+    log(resultData.toString());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+
+  ///update organization's details api function
+  ///
+  Future<GeneralResponseModel?> updatePartyDetailsRepo(
+      AddPartyModel updatePartyModel) async {
+    Map<String, dynamic> body = <String, dynamic>{
+      "name": updatePartyModel.partyDetails.partyName,
+      "level_id": updatePartyModel.partyDetails.partyLevel?.id,
+      "party_affiliation_id":
+          updatePartyModel.partyDetails.partyAffiliation?.id.toString(),
+      "ideology":
+          updatePartyModel.partyDetails.organizationIdeology?.name.toString(),
+      "address": updatePartyModel.partyDetails.address,
+      "about": updatePartyModel.partyDetails.about,
+      "mission_statement": updatePartyModel.partyDetails.missionStatement,
+      "page_type": PageTypeEnums.Political_Party.name.replaceAll("_", " ")
+    };
+    if (updatePartyModel.partyDetails.partyLevel?.name?.toLowerCase() ==
+        "state") {
+      body.addAll(
+          {"state_id": updatePartyModel.partyDetails.state?.id.toString()});
+    } else if (updatePartyModel.partyDetails.partyLevel?.name?.toLowerCase() ==
+        "municipal") {
+      body.addAll({
+        "county_id": updatePartyModel.partyDetails.county?.id.toString(),
+      });
+    }
+    dynamic resultData = await super.put(
+        "updatePartyDetail",
+        Uri.parse(
+            "${super.getApiUrls()[updateParty]!}${updatePartyModel.currentPartyId}"),
+        super.getAuthHeader(),
+        body);
+    log(resultData.toString());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+
+  ///update organization's contact info api function
+  ///
+  Future<GeneralResponseModel?> updatePartyContactInfoRequest(
+      AddPartyModel updatePartyModel) async {
+    dynamic resultData = await super.put(
+        "updatePartyContactInfo",
+        Uri.parse(
+            "${super.getApiUrls()[updateParty]!}${updatePartyModel.currentPartyId}"),
+        super.getAuthHeader(),
+        <String, dynamic>{
+          "phone_number": updatePartyModel.partyContactInfo?.phone ?? [],
+          "email": updatePartyModel.partyContactInfo?.emails ?? [],
+          "name": updatePartyModel.partyDetails.partyName,
+          "website_link": updatePartyModel.partyContactInfo?.officialWebsite,
+          "facebook_link": updatePartyModel.partyContactInfo?.fbLink,
+          "twitter_link": updatePartyModel.partyContactInfo?.twitterLink,
+          "linked_in_link": updatePartyModel.partyContactInfo?.linkedinLink,
+          "youtube_link": updatePartyModel.partyContactInfo?.ytLink,
+          "page_type": PageTypeEnums.Political_Party.name.replaceAll("_", " ")
+        });
     log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }

@@ -56,7 +56,8 @@ class PartyListing extends StatelessWidget {
                                 partyController.isPublic.value = false;
                                 partyController.update();
                                 partyController.getPartyDetailRequest(
-                                    partyController.myParties![index].id!);
+                                    partyController.myParties![index].id!,
+                                    isPrivate: true);
                                 Get.toNamed(routeViewPartyScreen,
                                     arguments: true);
                                 Get.find<PartyController>().updateIsParty(true);

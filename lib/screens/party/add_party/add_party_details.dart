@@ -13,6 +13,7 @@ import 'package:select_elect/model/global/global_county_model.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
@@ -59,8 +60,8 @@ class AddPartyDetailScreen extends StatelessWidget {
                     outerLabelText: AppTexts.partyName,
                     isRequired: true,
                     hintText: "Liberty Vanguard Party",
-                    initialText:
-                        partyController.localAddParty.value.partyDetails.partyName,
+                    initialText: partyController
+                        .localAddParty.value.partyDetails.partyName,
                     inputType: TextInputType.name,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -83,12 +84,13 @@ class AddPartyDetailScreen extends StatelessWidget {
                 ///party level dropdown
                 CommonDropdownFormField(
                   label: AppTexts.partyLevel,
-                  value: partyController.localAddParty.value.partyDetails.partyLevel,
+                  value: partyController
+                      .localAddParty.value.partyDetails.partyLevel,
                   isRequired: true,
                   hintText: Text(
                     AppTexts.partyLevel,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: Get.find<AppConfigController>()
                       .levels
@@ -123,13 +125,13 @@ class AddPartyDetailScreen extends StatelessWidget {
                 ///party affiliation dropdown
                 CommonDropdownFormField(
                     label: AppTexts.addPartyAffiliation,
-                    value:
-                        partyController.localAddParty.value.partyDetails.partyAffiliation,
+                    value: partyController
+                        .localAddParty.value.partyDetails.partyAffiliation,
                     isRequired: false,
                     hintText: Text(
                       AppTexts.partyAffiliation,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: Get.find<AppConfigController>()
                         .partyAffiliations
@@ -158,12 +160,13 @@ class AddPartyDetailScreen extends StatelessWidget {
                 ),
                 CommonDropdownFormField(
                   label: AppTexts.ideology,
-                  value: partyController.localAddParty.value.partyDetails.ideology,
+                  value:
+                      partyController.localAddParty.value.partyDetails.ideology,
                   isRequired: true,
                   hintText: Text(
                     AppTexts.ideology,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: Get.find<AppConfigController>()
                       .organizationIdeology
@@ -191,90 +194,109 @@ class AddPartyDetailScreen extends StatelessWidget {
                     return simpleValidator(value?.name, null);
                   },
                 ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-
-                ///state name dropdown
-                CommonDropdownFormField(
-                  value: partyController.localAddParty.value.partyDetails.state,
-                  label: AppTexts.stateName,
-                  isRequired: true,
-                  hintText: Text(
-                    AppTexts.stateName,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                if (partyController
+                        .localAddParty.value.partyDetails.partyLevel?.name
+                        ?.toLowerCase() !=
+                    "national")
+                  WidgetSpacer(
+                    height: 16.h,
                   ),
-                  items: Get.find<AppConfigController>()
-                      .states
-                      .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
-                            value: item,
-                            child: Text(
-                              item.state!,
-                              style: AppTextStyle.bodyNormalRegular,
-                              // overflow: TextOverflow.ellipsis,
-                            ),
-                          ))
-                      .toList(),
-                  validator: (value) {
-                    return simpleValidator(value?.state, null);
-                  },
-                  onSaved: (value) {
-                    partyController.addUpPartyDetailsToLocal(
-                        value, PartyDetailEnums.stateName);
-                    return null;
-                  },
-                  onChanged: (dynamic value) {
-                    if (value != null) {
+                if (partyController
+                        .localAddParty.value.partyDetails.partyLevel?.name
+                        ?.toLowerCase() !=
+                    "national")
+
+                  ///state name dropdown
+                  CommonDropdownFormField(
+                    value:
+                        partyController.localAddParty.value.partyDetails.state,
+                    label: AppTexts.stateName,
+                    isRequired: true,
+                    hintText: Text(
+                      AppTexts.stateName,
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    ),
+                    items: Get.find<AppConfigController>()
+                        .states
+                        .map((GlobalStateModel item) =>
+                            DropdownMenuItem<GlobalStateModel>(
+                              value: item,
+                              child: Text(
+                                item.state!,
+                                style: AppTextStyle.bodyNormalRegular,
+                                // overflow: TextOverflow.ellipsis,
+                              ),
+                            ))
+                        .toList(),
+                    validator: (value) {
+                      return simpleValidator(value?.state, null);
+                    },
+                    onSaved: (value) {
                       partyController.addUpPartyDetailsToLocal(
                           value, PartyDetailEnums.stateName);
-                    }
-                    return null;
-                  },
-                ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-
-                ///county name dropdown
-                CommonDropdownFormField(
-                  value: partyController.localAddParty.value.partyDetails.county,
-                  label: AppTexts.countyName,
-                  isRequired: true,
-                  hintText: Text(
-                    AppTexts.countyName,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      return null;
+                    },
+                    onChanged: (dynamic value) {
+                      if (value != null) {
+                        partyController.addUpPartyDetailsToLocal(
+                            value, PartyDetailEnums.stateName);
+                      }
+                      return null;
+                    },
                   ),
-                  items: (partyController
-                              .localAddParty.value.partyDetails.state?.stateCounties ??
-                          [])
-                      .map(
-                          (GlobalCountyModel item) => DropdownMenuItem<GlobalCountyModel>(
-                                value: item,
-                                child: Text(
-                                  item.countyName ?? "",
-                                  style: AppTextStyle.bodyNormalRegular,
-                                  // overflow: TextOverflow.ellipsis,
-                                ),
-                              ))
-                      .toList(),
-                  validator: (value) {
-                    return simpleValidator(value?.countyName, null);
-                  },
-                  onSaved: (value) {
-                    partyController.addUpPartyDetailsToLocal(
-                        value, PartyDetailEnums.county);
-                    return null;
-                  },
-                  onChanged: (dynamic value) {
-                    if (value != null) {
+                if (partyController
+                        .localAddParty.value.partyDetails.partyLevel?.name
+                        ?.toLowerCase() ==
+                    "municipal")
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                if (partyController
+                        .localAddParty.value.partyDetails.partyLevel?.name
+                        ?.toLowerCase() ==
+                    "municipal")
+
+                  ///county name dropdown
+                  CommonDropdownFormField(
+                    value:
+                        partyController.localAddParty.value.partyDetails.county,
+                    label: AppTexts.countyName,
+                    isRequired: true,
+                    hintText: Text(
+                      AppTexts.countyName,
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    ),
+                    items: (partyController.localAddParty.value.partyDetails
+                                .state?.stateCounties ??
+                            [])
+                        .map((GlobalCountyModel item) =>
+                            DropdownMenuItem<GlobalCountyModel>(
+                              value: item,
+                              child: Text(
+                                item.countyName ?? "",
+                                style: AppTextStyle.bodyNormalRegular,
+                                // overflow: TextOverflow.ellipsis,
+                              ),
+                            ))
+                        .toList(),
+                    validator: (value) {
+                      return simpleValidator(value?.countyName, null);
+                    },
+                    onSaved: (value) {
                       partyController.addUpPartyDetailsToLocal(
                           value, PartyDetailEnums.county);
-                    }
-                    return null;
-                  },
-                ),
+                      return null;
+                    },
+                    onChanged: (dynamic value) {
+                      if (value != null) {
+                        partyController.addUpPartyDetailsToLocal(
+                            value, PartyDetailEnums.county);
+                      }
+                      return null;
+                    },
+                  ),
                 WidgetSpacer(
                   height: 16.h,
                 ),
@@ -286,7 +308,8 @@ class AddPartyDetailScreen extends StatelessWidget {
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     minLines: 5,
                     maxLines: 5,
-                    initialText: partyController.localAddParty.value.partyDetails.about,
+                    initialText:
+                        partyController.localAddParty.value.partyDetails.about,
                     onSaved: (value) {
                       partyController.addUpPartyDetailsToLocal(
                           value, PartyDetailEnums.about);
@@ -309,8 +332,8 @@ class AddPartyDetailScreen extends StatelessWidget {
                     hintText: AppTexts.writeHere,
                     minLines: 5,
                     maxLines: 5,
-                    initialText:
-                        partyController.localAddParty.value.partyDetails.missionStatement,
+                    initialText: partyController
+                        .localAddParty.value.partyDetails.missionStatement,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -326,6 +349,39 @@ class AddPartyDetailScreen extends StatelessWidget {
                           value, PartyDetailEnums.missionStatement);
                     },
                     filled: false),
+                if (showAppBar == true)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: MainButton(
+                            onTap: () {
+                              if (partyController.validatePartyDetailsForm()) {
+                                if (showAppBar ?? false) {
+                                  if (partyController
+                                      .partyDetailsFormKey.currentState!
+                                      .validate()) {
+                                    partyController
+                                        .partyDetailsFormKey.currentState!
+                                        .save();
+                                    partyController.localAddParty.value
+                                            .currentPartyId =
+                                        partyController.selectedPartyId.value;
+                                    partyController.updatePartyDetailsRequest(
+                                        partyController.localAddParty.value);
+                                  }
+                                }
+                              }
+                            },
+                            isActive: true,
+                            title: AppTexts.update),
+                      ),
+                    ],
+                  ),
                 WidgetSpacer(
                   height: Platform.isIOS ? 32.h : 16.h,
                 ),

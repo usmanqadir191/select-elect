@@ -24,6 +24,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/comment_model.dart';
@@ -1005,6 +1006,10 @@ class HomeController extends GetxController
         Get.find<ProfileViewController>()
             .timelineListing!
             .insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+        Get.find<ProfileViewController>().mediaListing ??= [];
+        Get.find<ProfileViewController>().mediaListing!.addAll(
+            GlobalTimelineModel.fromJson(generalResponseModel.data).postMedia
+                as Iterable<PostMedia>);
         Get.find<ProfileViewController>().update();
       }
     }

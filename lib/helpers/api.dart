@@ -77,6 +77,7 @@ class ApiHelper {
   String createParty = "parties";
   String getMyParties = "parties";
   String getPartyDetail = "parties/";
+  String updateParty = "parties/";
   String getAssociatedPolitician = "get-associated-politicians";
 
   ///app config end point

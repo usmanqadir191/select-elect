@@ -69,7 +69,8 @@ class Page {
         phoneNumber ??= [];
         phoneNumber?.add(json['phone_number']);
       } else {
-        phoneNumber = List<String>.from(json['phone_number'].map((e) => e)).toList();
+        phoneNumber =
+            List<String>.from(json['phone_number'].map((e) => e)).toList();
       }
     }
     if (json['page_document'] != null) {
@@ -86,7 +87,7 @@ class Page {
     partyAffiliationId = json['party_affiliation_id'];
     pageTypeId = json['page_type_id'];
     about = json['about'];
-    status = json['status'];
+    status = json['status'] ?? "non_verified";
     isOfficial = json['is_official'] ?? 0;
     creationDate = json['creation_date'];
     pageableType = json['pageable_type'];
@@ -113,8 +114,9 @@ class Page {
         (json['position_issues'].isNotEmpty ?? false)) {
       log("in position on issues section");
       positionOnIssues ??= [];
-      positionOnIssues = List<PositionOnIssueLocal>.from(
-          json['position_issues'].map((e) => PositionOnIssueLocal.fromJson(e))).toList();
+      positionOnIssues = List<PositionOnIssueLocal>.from(json['position_issues']
+          .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
+      log("issues length:${positionOnIssues?.length}");
       if (positionOnIssues?.isNotEmpty ?? false) {
         positionOnIssues!.sort((issueFirst, issueSecond) => issueFirst
             .positionIssueOrder!.orderId!

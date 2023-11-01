@@ -335,7 +335,10 @@ class AddContactInfoScreen extends StatelessWidget {
                                             .currentPartyId =
                                         partyController.selectedPartyId.value;
                                     if (partyController.isParty.isTrue) {
-                                      ///TODO of update party contact info
+                                      partyController
+                                          .updatePartyContactInfoRequest(
+                                              partyController
+                                                  .localAddParty.value);
                                     } else {
                                       partyController
                                           .updateOrganizationContactsInfoRequest(

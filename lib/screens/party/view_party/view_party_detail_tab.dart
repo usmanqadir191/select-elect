@@ -322,156 +322,146 @@ class ViewPartyDetailTab extends StatelessWidget {
                               },
                             ),
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      WidgetSpacer(
-                        height: 12.h,
-                      ),
-                      const CommonDividerLightColor(),
-
-                      if (partyController.partyDetail?.page?.positionOnIssues
-                              ?.isNotEmpty ??
-                          false)
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            WidgetSpacer(
-                              height: 6.h,
-                            ),
-                            CommonDividerLightColor(
-                              height: 16.h,
-                            ),
-                            Text(
-                              AppTexts.positionOnIssues,
-                              style: AppTextStyle.headingH6
-                                  .copyWith(fontSize: 20.sp, height: 1.6),
-                            ),
-                            Container(
-                              margin: EdgeInsets.symmetric(vertical: 12.h),
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 16.w, vertical: 0.h),
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(
-                                      color: AppColors.generalTertiary)),
-                              child: ListView.builder(
-                                itemCount: partyController.partyDetail?.page
-                                        ?.positionOnIssues?.length ??
-                                    0,
-                                shrinkWrap: true,
-                                physics: const ClampingScrollPhysics(),
-                                itemBuilder: (context, index) {
-                                  return CommonExpandable(
-                                    isBgRequired: false,
-                                    onExpand: () {
-                                      partyController
-                                              .partyDetail
-                                              ?.page
-                                              ?.positionOnIssues![index]
-                                              .isOpened =
-                                          !(partyController
-                                              .partyDetail!
-                                              .page!
-                                              .positionOnIssues![index]
-                                              .isOpened!);
-                                      partyController.update();
-                                    },
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 0.w, vertical: 12.h),
-                                    heading: partyController.partyDetail?.page
-                                            ?.positionOnIssues?[index].title ??
-                                        "",
-                                    svgImg: partyController
-                                                .partyDetail
-                                                ?.page
-                                                ?.positionOnIssues![index]
-                                                .isOpened ==
-                                            true
-                                        ? AppAssets.angleUp
-                                        : AppAssets.angleDown,
-                                    expandData: partyController
-                                                .partyDetail
-                                                ?.page
-                                                ?.positionOnIssues![index]
-                                                .isOpened ==
-                                            true
-                                        ? Container(
-                                            margin:
-                                                EdgeInsets.only(bottom: 16.h),
-                                            child: EducationAccordion(
-                                              text: partyController
-                                                      .partyDetail
-                                                      ?.page
-                                                      ?.positionOnIssues![index]
-                                                      .description
-                                                      ?.description ??
-                                                  AppTexts
-                                                      .noInformationAvailable,
-                                            ))
-                                        : const SizedBox(),
-                                    showBorder: index ==
-                                            partyController.partyDetail!.page!
-                                                    .positionOnIssues!.length -
-                                                1
-                                        ? false
-                                        : true,
-                                  );
-                                },
-                              ),
-                            )
-                          ],
-                        ),
-
-                      // Text(
-                      //   AppTexts.positionOnIssues,
-                      //   style: AppTextStyle.headingH6
-                      //       .copyWith(fontSize: 20.sp, height: 1.6),
-                      // ),
-                      // Container(
-                      //   margin: EdgeInsets.symmetric(vertical: 12.h),
-                      //   padding: EdgeInsets.symmetric(
-                      //       horizontal: 16.w, vertical: 0.h),
-                      //   decoration: BoxDecoration(
-                      //       borderRadius: BorderRadius.circular(8),
-                      //       border:
-                      //           Border.all(color: AppColors.generalTertiary)),
-                      //   child: ListView.builder(
-                      //     itemCount: accordionHeading.length,
-                      //     shrinkWrap: true,
-                      //     physics: const ClampingScrollPhysics(),
-                      //     itemBuilder: (context, index) {
-                      //       return CommonExpandable(
-                      //         isBgRequired: false,
-                      //         onExpand: () {
-                      //           // homeController.isSocialOpen.value =
-                      //           //     homeController.isSocialOpen.value;
-                      //           // homeController.update();
-                      //         },
-                      //         padding: EdgeInsets.symmetric(
-                      //             horizontal: 0.w, vertical: 12.h),
-                      //         heading: accordionHeading[index],
-                      //         svgImg: AppAssets.angleUp,
-                      //         expandData: accordionHeading[index] == "Education"
-                      //             ? Container(
-                      //                 margin: EdgeInsets.only(bottom: 16.h),
-                      //                 child: const EducationAccordion())
-                      //             : const SizedBox(
-                      //                 height: 0,
-                      //               ),
-                      //         showBorder: index == accordionHeading.length - 1
-                      //             ? false
-                      //             : true,
-                      //       );
-                      //     },
-                      //   ),
-                      // )
-                    ],
-                  ),
-                ),
               ],
+            ),
+          if (partyController.isParty.isTrue &&
+              (partyController
+                      .partyDetail?.page?.positionOnIssues?.isNotEmpty ??
+                  false))
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  WidgetSpacer(
+                    height: 12.h,
+                  ),
+                  const CommonDividerLightColor(),
+
+                  if (partyController
+                          .partyDetail?.page?.positionOnIssues?.isNotEmpty ??
+                      false)
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          AppTexts.positionOnIssues,
+                          style: AppTextStyle.headingH6
+                              .copyWith(fontSize: 20.sp, height: 1.6),
+                        ),
+                        Container(
+                          margin: EdgeInsets.symmetric(vertical: 12.h),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 16.w, vertical: 0.h),
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              border:
+                                  Border.all(color: AppColors.generalTertiary)),
+                          child: ListView.builder(
+                            itemCount: partyController.partyDetail?.page
+                                    ?.positionOnIssues?.length ??
+                                0,
+                            shrinkWrap: true,
+                            physics: const ClampingScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              return CommonExpandable(
+                                isBgRequired: false,
+                                onExpand: () {
+                                  partyController.partyDetail?.page
+                                          ?.positionOnIssues![index].isOpened =
+                                      !(partyController.partyDetail!.page!
+                                          .positionOnIssues![index].isOpened!);
+                                  partyController.update();
+                                },
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 0.w, vertical: 12.h),
+                                heading: partyController.partyDetail?.page
+                                        ?.positionOnIssues?[index].title ??
+                                    "",
+                                svgImg: partyController
+                                            .partyDetail
+                                            ?.page
+                                            ?.positionOnIssues![index]
+                                            .isOpened ==
+                                        true
+                                    ? AppAssets.angleUp
+                                    : AppAssets.angleDown,
+                                expandData: partyController
+                                            .partyDetail
+                                            ?.page
+                                            ?.positionOnIssues![index]
+                                            .isOpened ==
+                                        true
+                                    ? Container(
+                                        margin: EdgeInsets.only(bottom: 16.h),
+                                        child: EducationAccordion(
+                                          text: partyController
+                                                  .partyDetail
+                                                  ?.page
+                                                  ?.positionOnIssues![index]
+                                                  .description
+                                                  ?.description ??
+                                              AppTexts.noInformationAvailable,
+                                        ))
+                                    : const SizedBox(),
+                                showBorder: index ==
+                                        partyController.partyDetail!.page!
+                                                .positionOnIssues!.length -
+                                            1
+                                    ? false
+                                    : true,
+                              );
+                            },
+                          ),
+                        )
+                      ],
+                    ),
+
+                  // Text(
+                  //   AppTexts.positionOnIssues,
+                  //   style: AppTextStyle.headingH6
+                  //       .copyWith(fontSize: 20.sp, height: 1.6),
+                  // ),
+                  // Container(
+                  //   margin: EdgeInsets.symmetric(vertical: 12.h),
+                  //   padding: EdgeInsets.symmetric(
+                  //       horizontal: 16.w, vertical: 0.h),
+                  //   decoration: BoxDecoration(
+                  //       borderRadius: BorderRadius.circular(8),
+                  //       border:
+                  //           Border.all(color: AppColors.generalTertiary)),
+                  //   child: ListView.builder(
+                  //     itemCount: accordionHeading.length,
+                  //     shrinkWrap: true,
+                  //     physics: const ClampingScrollPhysics(),
+                  //     itemBuilder: (context, index) {
+                  //       return CommonExpandable(
+                  //         isBgRequired: false,
+                  //         onExpand: () {
+                  //           // homeController.isSocialOpen.value =
+                  //           //     homeController.isSocialOpen.value;
+                  //           // homeController.update();
+                  //         },
+                  //         padding: EdgeInsets.symmetric(
+                  //             horizontal: 0.w, vertical: 12.h),
+                  //         heading: accordionHeading[index],
+                  //         svgImg: AppAssets.angleUp,
+                  //         expandData: accordionHeading[index] == "Education"
+                  //             ? Container(
+                  //                 margin: EdgeInsets.only(bottom: 16.h),
+                  //                 child: const EducationAccordion())
+                  //             : const SizedBox(
+                  //                 height: 0,
+                  //               ),
+                  //         showBorder: index == accordionHeading.length - 1
+                  //             ? false
+                  //             : true,
+                  //       );
+                  //     },
+                  //   ),
+                  // )
+                ],
+              ),
             ),
         ],
       );

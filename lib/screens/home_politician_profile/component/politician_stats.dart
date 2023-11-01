@@ -107,7 +107,7 @@ class PoliticianStats extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-              isPolitician == true && state != null || county != null
+              state != null || county != null
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [

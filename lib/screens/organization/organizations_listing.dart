@@ -56,8 +56,8 @@ class OrganizationsListing extends StatelessWidget {
                                 partyController.isPublic.value = false;
                                 partyController.update();
                                 partyController.getOrganizationDetailRequest(
-                                    partyController
-                                        .myOrganizations![index].id!);
+                                    partyController.myOrganizations![index].id!,
+                                    isPrivate: true);
                                 Get.toNamed(routeViewPartyScreen,
                                     arguments: true);
                                 Get.find<PartyController>()

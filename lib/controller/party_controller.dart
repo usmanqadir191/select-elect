@@ -1384,6 +1384,7 @@ class PartyController extends GetxController
     localAddParty.value = AddPartyModel(
         partyDetails: PartyDetailModel(),
         partyContactInfo: PartyContactInfoModel());
+    localAddParty.value.partyDetails.partyName = partyDetail?.name;
     localAddParty.value.partyContactInfo?.officialWebsite =
         partyDetail?.page?.websiteLink;
     localAddParty.value.partyContactInfo?.fbLink =
@@ -1751,6 +1752,79 @@ class PartyController extends GetxController
     update();
   }
 
+  ///update party detail request
+  ///
+  Future<GeneralResponseModel?> updatePartyDetailsRequest(
+      AddPartyModel addPartyModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await PartyRepository().updatePartyDetailsRepo(addPartyModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        localAddParty.value.partyDetails = PartyDetailModel();
+        getPartyDetailRequest(selectedPartyId.value, isPrivate: true);
+        Util.dismiss();
+        update();
+        Get.back();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      Util.dismiss();
+      return null;
+    }
+  }
+
+  ///update party contact info request
+  ///
+  Future<GeneralResponseModel?> updatePartyContactInfoRequest(
+      AddPartyModel addPartyModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      addPartyModel.partyContactInfo ??= PartyContactInfoModel();
+      addPartyModel.partyContactInfo?.emails = [];
+      addPartyModel.partyContactInfo?.phone = [];
+      for (int i = 0; i < emailLists.length; i++) {
+        if (emailLists[i].text.isNotEmpty) {
+          addPartyModel.partyContactInfo?.emails?.add(emailLists[i].text);
+        }
+      }
+      for (int i = 0; i < phoneList.length; i++) {
+        if (phoneList[i].text.isNotEmpty && phoneList[i].text.length > 6) {
+          addPartyModel.partyContactInfo?.phone?.add(phoneList[i].text);
+        }
+      }
+      GeneralResponseModel? generalResponseModel =
+          await PartyRepository().updatePartyContactInfoRequest(addPartyModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        localAddParty.value.partyDetails = PartyDetailModel();
+        getPartyDetailRequest(selectedPartyId.value, isPrivate: true);
+        Util.dismiss();
+        update();
+        Get.back();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      Util.dismiss();
+      return null;
+    }
+  }
+
 /*
   \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
   //---------------------------ORGANIZATION REPO/API FUNCTIONS--------------------------\\
@@ -1909,11 +1983,11 @@ class PartyController extends GetxController
     try {
       GeneralResponseModel? generalResponseModel =
           await OrganizationRepository()
-              .updateOrganizationDetailsRequest(addPartyModel);
+              .updateOrganizationDetailsRepo(addPartyModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         localAddParty.value.partyDetails = PartyDetailModel();
-        getOrganizationDetailRequest(selectedPartyId.value);
+        getOrganizationDetailRequest(selectedPartyId.value, isPrivate: true);
         Util.dismiss();
         update();
         Get.back();
@@ -1959,7 +2033,7 @@ class PartyController extends GetxController
         localAddParty.value.partyContactInfo = PartyContactInfoModel();
         emailLists.clear();
         phoneList.clear();
-        getOrganizationDetailRequest(selectedPartyId.value);
+        getOrganizationDetailRequest(selectedPartyId.value, isPrivate: true);
         Util.dismiss();
         update();
         Get.back();

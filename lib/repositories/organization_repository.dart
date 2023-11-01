@@ -80,7 +80,7 @@ class OrganizationRepository extends ApiHelper {
 
   ///update organization's details api function
   ///
-  Future<GeneralResponseModel?> updateOrganizationDetailsRequest(
+  Future<GeneralResponseModel?> updateOrganizationDetailsRepo(
       AddPartyModel addOrganizationModel) async {
     dynamic resultData = await super.put(
         "updateOrganizationDetail",
@@ -115,16 +115,6 @@ class OrganizationRepository extends ApiHelper {
   ///
   Future<GeneralResponseModel?> updateOrganizationContactInfoRequest(
       AddPartyModel addOrganizationModel) async {
-    Map<String, dynamic> body = {
-      "phone_number": addOrganizationModel.partyContactInfo?.phone,
-      "email": addOrganizationModel.partyContactInfo?.emails,
-      "website_link": addOrganizationModel.partyContactInfo?.officialWebsite,
-      "facebook_link": addOrganizationModel.partyContactInfo?.fbLink,
-      "twitter_link": addOrganizationModel.partyContactInfo?.twitterLink,
-      "linked_in_link": addOrganizationModel.partyContactInfo?.linkedinLink,
-      "youtube_link": addOrganizationModel.partyContactInfo?.ytLink,
-      "page_type": PageTypeEnums.Organization.name
-    };
     dynamic resultData = await super.put(
         "updateOrganizationContactInfo",
         Uri.parse(
