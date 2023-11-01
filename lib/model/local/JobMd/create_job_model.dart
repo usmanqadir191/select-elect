@@ -9,6 +9,7 @@ class CreateJobModel {
   String? states;
   String? city;
   String? jobDescription;
+  String? email;
 
   CreateJobModel({
     this.jobTitle,
@@ -21,5 +22,6 @@ class CreateJobModel {
     this.states,
     this.city,
     this.jobDescription,
+    this.email,
   });
 }

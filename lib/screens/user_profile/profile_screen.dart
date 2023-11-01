@@ -157,8 +157,8 @@ class ProfileScreen extends StatelessWidget {
                               Util.showErrorSnackBar(
                                   AppTexts.loginOrCreateAccountToProceed);
                             } else if (Get.find<UserController>().isLogin.isTrue) {
-                              Get.find<UserController>()
-                                  .updateIsFromProfileJobBoard(true);
+                              // Get.find<UserController>()
+                              //     .updateIsFromProfileJobBoard(true);
                               Get.toNamed(routeProfileJobBoard);
                             }
                           },

@@ -46,6 +46,7 @@ import 'package:select_elect/screens/issues/view_issue/issue_stats.dart';
 import 'package:select_elect/screens/issues/view_issue/view_issue_screen.dart';
 import 'package:select_elect/screens/jobBoard/apply_job.dart';
 import 'package:select_elect/screens/jobBoard/jobBoard_Home.dart';
+import 'package:select_elect/screens/jobBoard/jobBoard_search.dart';
 import 'package:select_elect/screens/jobBoard/job_details.dart';
 import 'package:select_elect/screens/jobBoard/manage_job/applicants_info.dart';
 import 'package:select_elect/screens/jobBoard/manage_job/create_job.dart';
@@ -210,6 +211,7 @@ const routeMangeJobBoard = '/routeMangeJobBoard';
 const routePostSuccess = '/routePostSuccess';
 const routeManageJobDetails = '/routeManageJobDetails';
 const routeApplicantInfo = '/routeApplicantInfo';
+const routeJobSearch = '/routeJobSearch';
 
 class Routes {
   static final routes = [
@@ -657,7 +659,7 @@ class Routes {
         name: routeProfileJobBoard,
         page: () => TKDismiss(JobBoardHome()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<JobBoardController>(() => JobBoardController());
+          Get.lazyPut<JobBoardController>(() => JobBoardController(isPrivate: false.obs));
           Get.find<JobBoardController>();
         })),
     GetPage(
@@ -676,7 +678,7 @@ class Routes {
         name: routeMangeJobBoard,
         page: () => const TKDismiss(ManageJobBoard()),
         binding: BindingsBuilder(() {
-          Get.put(JobBoardController()).onInit();
+          Get.put(JobBoardController(isPrivate: true.obs)).onInit();
           // Get.lazyPut<JobBoardController>(() => JobBoardController());
           // Get.find<JobBoardController>();
         })),
@@ -691,6 +693,12 @@ class Routes {
     GetPage(
       name: routeApplicantInfo,
       page: () => const TKDismiss(ApplicantInfo()),
+    ),
+    GetPage(
+      name: routeJobSearch,
+      page: () => TKDismiss(JobBoardSearch(
+        fromPrivate: Get.arguments as bool,
+      )),
     ),
   ];
 }

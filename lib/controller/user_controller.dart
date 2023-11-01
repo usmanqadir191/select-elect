@@ -44,7 +44,7 @@ class UserController extends GetxController
   TextEditingController dobController = TextEditingController();
   RxString currentAddress = "".obs;
   Position? currentPosition;
-  RxBool isFromProfileJobBoard = false.obs;
+  // RxBool isFromProfileJobBoard = false.obs;
 
   ///local user model
   ///
@@ -671,9 +671,9 @@ class UserController extends GetxController
       debugPrint(e);
     });
   }
-
-  updateIsFromProfileJobBoard(bool value) {
-    isFromProfileJobBoard.value = value;
-    update();
-  }
+  //
+  // updateIsFromProfileJobBoard(bool value) {
+  //   isFromProfileJobBoard.value = value;
+  //   update();
+  // }
 }

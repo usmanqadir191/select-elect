@@ -593,4 +593,7 @@ class AppTexts {
   static const hideComment = "Hide Comment";
   static const deleteComment = "Delete Comment";
   static const jobs = "Jobs";
+  static const poster = "Poster";
+  static const posterType = "Poster Type";
+  static const posterName = "Poster Name";
 }

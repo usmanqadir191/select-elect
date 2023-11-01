@@ -8,11 +8,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
@@ -42,6 +44,7 @@ import 'package:select_elect/screens/components/divider/common_divider.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
+import 'package:select_elect/screens/components/job_components/job_type_data.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
@@ -3001,5 +3004,145 @@ class Util {
         ),
         barrierColor: AppColors.generalPrimary.withOpacity(0.6),
         barrierDismissible: true);
+  }
+
+  static void jobLocationFilter(Widget form) {
+    Get.bottomSheet(
+      ignoreSafeArea: true,
+      isDismissible: true,
+      isScrollControlled: true,
+      enterBottomSheetDuration: const Duration(milliseconds: 200),
+      exitBottomSheetDuration: const Duration(milliseconds: 200),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      backgroundColor: AppColors.white,
+      enableDrag: false,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(16.r),
+        topRight: Radius.circular(16.r),
+      )),
+      StatefulBuilder(builder: (context, StateSetter setState) {
+        return SizedBox(
+          height: 740.h,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // WidgetSpacer(
+                //   height: 16.h,
+                // ),
+                Container(
+                  child: form,
+                ),
+                WidgetSpacer(
+                  height: Platform.isIOS ? 32.h : 15.h,
+                )
+              ],
+            ),
+          ),
+        );
+      }),
+    );
+  }
+
+  void jobTypeFilter() {
+    int choosenIndex = 0;
+
+    Get.bottomSheet(
+      ignoreSafeArea: false,
+      isDismissible: true,
+      isScrollControlled: true,
+      enterBottomSheetDuration: const Duration(milliseconds: 200),
+      exitBottomSheetDuration: const Duration(milliseconds: 200),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      backgroundColor: AppColors.white,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topRight: Radius.circular(16.r),
+        topLeft: Radius.circular(16.r),
+      )),
+      enableDrag: false,
+      StatefulBuilder(builder: (context, StateSetter setState) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              GestureDetector(
+                onTap: () {
+                  Get.back();
+                },
+                child: Container(
+                  margin: EdgeInsets.symmetric(vertical: 8.h),
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(AppAssets.cross),
+                      WidgetSpacer(
+                        width: 20.w,
+                      ),
+                      Text(
+                        AppTexts.jobType,
+                        style: AppTextStyle.headingH6,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              ListView.builder(
+                itemCount: Get.find<AppConfigController>().covertMapIntoList().length,
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, index) {
+                  return Column(
+                    children: [
+                      JobTypeData(
+                        showBorder: false,
+                        showIcon: false,
+                        selectIndex: choosenIndex == index,
+                        textStyle: AppTextStyle.bodyNormalRegular,
+                        name: Get.find<AppConfigController>()
+                                .covertMapIntoList()[index]
+                                .replaceAll('_', ' ')
+                                .capitalizeFirst ??
+                            "",
+                        transferOnTap: () {
+                          setState(() {
+                            choosenIndex = index;
+                          });
+                        },
+                      ),
+                      if (index !=
+                          Get.find<AppConfigController>().covertMapIntoList().length - 1)
+                        WidgetSpacer(
+                          height: 5.h,
+                        ),
+                      if (index !=
+                          Get.find<AppConfigController>().covertMapIntoList().length - 1)
+                        const CommonDivider(),
+                      if (index !=
+                          Get.find<AppConfigController>().covertMapIntoList().length - 1)
+                        WidgetSpacer(
+                          height: 10.h,
+                        ),
+                    ],
+                  );
+                },
+              ),
+              WidgetSpacer(
+                height: Platform.isIOS ? 28.h : 15.h,
+              )
+            ],
+          ),
+        );
+      }),
+    );
   }
 }

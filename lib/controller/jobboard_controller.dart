@@ -18,6 +18,7 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class JobBoardController extends GetxController {
+  JobBoardController({required this.isPrivate});
   Rx<CreateJobModel> localCreateJob = CreateJobModel().obs;
   Rx<JobEducationMD> localJobEducation = JobEducationMD().obs;
   Rx<JobExperienceMd> localJobExperience = JobExperienceMd().obs;
@@ -29,12 +30,15 @@ class JobBoardController extends GetxController {
   JobRepository jobRepository = JobRepository();
   GlobalPaginationModel myJobPagination = GlobalPaginationModel();
   TextEditingController jobExpiryAt = TextEditingController();
+  ScrollController jobScrollController = ScrollController();
+
   String dateForApi = "";
   RxBool isPrivate = false.obs;
   @override
   void onInit() {
-    if (Get.find<UserController>().isFromProfileJobBoard.value == true) {
+    if (isPrivate.isFalse) {
       getMyJobListing();
+      addListenerToJobsScrolling();
     } else {
       getMyJobListing(
           userId: Get.find<PoliticianController>()
@@ -44,9 +48,28 @@ class JobBoardController extends GetxController {
                   ?.id
                   .toString() ??
               "");
+      addListenerToJobsScrolling(
+          userId: Get.find<PoliticianController>()
+                  .myProfileDetails
+                  ?.page
+                  ?.user
+                  ?.id
+                  .toString() ??
+              "");
     }
-
     super.onInit();
+  }
+
+  ///infinite Scroll - load date
+  addListenerToJobsScrolling({String? userId}) {
+    jobScrollController.addListener(() {
+      if (jobScrollController.position.maxScrollExtent ==
+          jobScrollController.position.pixels) {
+        if (myJobPagination.currentPage! < myJobPagination.lastPage!) {
+          getMyJobListing(updatePage: true, userId: userId);
+        }
+      }
+    });
   }
 
   DateTime selectedDate = DateTime.now();
@@ -116,16 +139,14 @@ class JobBoardController extends GetxController {
   ///create Jobs
   ///
   Future<GeneralResponseModel?> createJobRequest(
-      CreateJobModel createJobModel, String userId, String email) async {
+      CreateJobModel createJobModel, String userId) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
-        await jobRepository.postNewJob(createJobModel, userId, email);
+        await jobRepository.postNewJob(createJobModel, userId);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
 
       GlobalJobsModel? jobsModel = GlobalJobsModel.fromJson(generalResponseModel.data);
-      // globalPoliticianModel.page ??= page.Page();
-      //
       jobExpiryAt.clear();
       dateForApi = "";
       globalJobList.insert(0, jobsModel);
@@ -171,7 +192,6 @@ class JobBoardController extends GetxController {
           globalMyListOfJob.addAll(List<GlobalJobListingModel>.from(generalResponseModel
               ?.data
               .map((e) => GlobalJobListingModel.fromJson(e))).toList());
-          log("-->${globalMyListOfJob.toString()}");
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           myJobPagination = generalResponseModel!.globalPaginationModel!;
@@ -191,17 +211,13 @@ class JobBoardController extends GetxController {
   }
 
   ///get job details
-  getPoliticianDetailRequest(int id, {bool? isPrivate = false}) async {
+  getJobDetailRequest(int id) async {
     try {
       GeneralResponseModel? generalResponseModel =
           await jobRepository.getJobDetailRepo(id);
       if (generalResponseModel?.status?.success == true) {
         myJobDetail.value =
             GlobalJobListingModel.fromJson(generalResponseModel?.data ?? {});
-        // if (isPrivate!) {
-        //   myProfileDetails =
-        //       GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
-        // }
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

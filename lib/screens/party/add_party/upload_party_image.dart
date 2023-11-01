@@ -77,12 +77,10 @@ class UploadPartyImages extends StatelessWidget {
                           width: 100.h,
                           margin: EdgeInsets.all(4.h),
                           decoration: BoxDecoration(
-                              border: Border.all(
-                                  color: AppColors.background, width: 1),
+                              border: Border.all(color: AppColors.background, width: 1),
                               shape: BoxShape.circle),
                           child: ClipOval(
-                            child: partyCon.localAddParty.value.profilePhoto !=
-                                    null
+                            child: partyCon.localAddParty.value.profilePhoto != null
                                 ? Image.file(
                                     partyCon.localAddParty.value.profilePhoto!,
                                     height: 100.h,
@@ -101,8 +99,7 @@ class UploadPartyImages extends StatelessWidget {
                                               .partyName ??
                                           "PP",
                                       style: AppTextStyle.headingsH4.copyWith(
-                                          color: AppColors.secondary500,
-                                          fontSize: 32.sp),
+                                          color: AppColors.secondary500, fontSize: 32.sp),
                                     )),
                                   ),
                           ),
@@ -112,36 +109,35 @@ class UploadPartyImages extends StatelessWidget {
                             right: 1.w,
                             child: CommonIconButton(
                               onTap: () {
-                                Util.editProfilePicture(
-                                    AppTexts.editProfilePicture, () async {
-                                  List<XFile>? images = await Util.pickImage(
-                                      source: ImageSource.camera);
+                                Util.editProfilePicture(AppTexts.editProfilePicture,
+                                    () async {
+                                  List<XFile>? images =
+                                      await Util.pickImage(source: ImageSource.camera);
                                   Get.back();
                                   if (images != null && images.isNotEmpty) {
                                     partyCon.localAddParty.value.profilePhoto =
-                                        File(images[0].path);
+                                        await Util().cropImage(images[0], false, true);
                                     partyCon.update();
                                   }
                                 }, () async {
-                                  List<XFile>? images = await Util.pickImage(
-                                      source: ImageSource.gallery);
+                                  List<XFile>? images =
+                                      await Util.pickImage(source: ImageSource.gallery);
                                   Get.back();
                                   if (images != null && images.isNotEmpty) {
                                     partyCon.localAddParty.value.profilePhoto =
-                                        File(images[0].path);
+                                        await Util().cropImage(images[0], false, true);
                                     partyCon.update();
                                   }
                                 },
-                                    removeOnTap: partyCon.localAddParty.value
-                                                .profilePhoto !=
-                                            null
-                                        ? () {
-                                            partyCon.localAddParty.value
-                                                .profilePhoto = null;
-                                            Get.back();
-                                            partyCon.update();
-                                          }
-                                        : null);
+                                    removeOnTap:
+                                        partyCon.localAddParty.value.profilePhoto != null
+                                            ? () {
+                                                partyCon.localAddParty.value
+                                                    .profilePhoto = null;
+                                                Get.back();
+                                                partyCon.update();
+                                              }
+                                            : null);
                               },
                               svg: AppAssets.camera,
                               boxShape: BoxShape.circle,
@@ -150,8 +146,8 @@ class UploadPartyImages extends StatelessWidget {
                               isCenterAligned: true,
                               fillColor: AppColors.primary,
                               iconColor: AppColors.white,
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 8.w, vertical: 8.h),
+                              padding:
+                                  EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                             ))
                       ],
                     ),
@@ -161,32 +157,28 @@ class UploadPartyImages extends StatelessWidget {
                       right: 12.w,
                       child: CommonIconButton(
                         onTap: () {
-                          Util.editProfilePicture(AppTexts.editProfilePicture,
-                              () async {
-                            List<XFile>? images = await Util.pickImage(
-                                source: ImageSource.camera);
+                          Util.editProfilePicture(AppTexts.editProfilePicture, () async {
+                            List<XFile>? images =
+                                await Util.pickImage(source: ImageSource.camera);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
                               partyCon.localAddParty.value.coverPhoto =
-                                  File(images[0].path);
+                                  await Util().cropImage(images[0], true, false);
                               partyCon.update();
                             }
                           }, () async {
-                            List<XFile>? images = await Util.pickImage(
-                                source: ImageSource.gallery);
+                            List<XFile>? images =
+                                await Util.pickImage(source: ImageSource.gallery);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
                               partyCon.localAddParty.value.coverPhoto =
-                                  File(images[0].path);
+                                  await Util().cropImage(images[0], true, false);
                               partyCon.update();
                             }
                           },
-                              removeOnTap: partyCon
-                                          .localAddParty.value.coverPhoto !=
-                                      null
+                              removeOnTap: partyCon.localAddParty.value.coverPhoto != null
                                   ? () {
-                                      partyCon.localAddParty.value.coverPhoto =
-                                          null;
+                                      partyCon.localAddParty.value.coverPhoto = null;
                                       Get.back();
                                       partyCon.update();
                                     }
@@ -199,8 +191,7 @@ class UploadPartyImages extends StatelessWidget {
                         isCenterAligned: true,
                         fillColor: AppColors.primary,
                         iconColor: AppColors.white,
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 8.w, vertical: 8.h),
+                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                       ))
                 ],
               )

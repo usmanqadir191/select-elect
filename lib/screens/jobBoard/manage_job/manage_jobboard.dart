@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/filter_chip/common_filter_chip.dart';
 import 'package:select_elect/screens/components/job_components/common_job_card.dart';
 import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
@@ -23,29 +24,23 @@ class ManageJobBoard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+    //final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
     return GetBuilder<JobBoardController>(builder: (jobController) {
       return Scaffold(
-        key: _scaffoldKey,
-        endDrawer: Drawer(
-            backgroundColor: Colors.white,
-            width: 318.w,
-            child: const JobBoardHomeDrawer()),
+        // key: _scaffoldKey,
+        // endDrawer: Drawer(
+        //     backgroundColor: Colors.white,
+        //     width: 318.w,
+        //     child: const JobBoardHomeDrawer()),
         backgroundColor: AppColors.white,
         appBar: customAppBar(title: AppTexts.manageJob, centerTitle: false, actions: [
-          GestureDetector(
-            onTap: () {
-              _scaffoldKey.currentState!.openEndDrawer();
-            },
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: SvgPicture.asset(
-                AppAssets.filterSvg,
-              ),
-            ),
-          ),
+          AppBarActionButton(
+              onTap: () {
+                Get.toNamed(routeJobSearch, arguments: true);
+              },
+              svg: AppAssets.search),
           WidgetSpacer(
-            width: 6.w,
+            width: 16.w,
           ),
           GestureDetector(
             onTap: () {
@@ -133,7 +128,7 @@ class ManageJobBoard extends StatelessWidget {
                           itemBuilder: (context, index) {
                             return GestureDetector(
                               onTap: () {
-                                jobController.getPoliticianDetailRequest(
+                                jobController.getJobDetailRequest(
                                     jobController.globalMyListOfJob[index].id ?? 0);
                                 Get.toNamed(routeManageJobDetails);
                               },
