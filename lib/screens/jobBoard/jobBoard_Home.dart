@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -19,17 +20,17 @@ import 'package:select_elect/utils/extra_function.dart';
 
 class JobBoardHome extends StatelessWidget {
   JobBoardHome({super.key});
-  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  // final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   @override
   Widget build(BuildContext context) {
     return GetBuilder<JobBoardController>(builder: (jobController) {
       return Scaffold(
-        key: _scaffoldKey,
+        // key: _scaffoldKey,
         backgroundColor: AppColors.background,
-        endDrawer: Drawer(
-            backgroundColor: Colors.white,
-            width: 318.w,
-            child: const JobBoardHomeDrawer()),
+        // endDrawer: Drawer(
+        //     backgroundColor: Colors.white,
+        //     width: 318.w,
+        //     child: const JobBoardHomeDrawer()),
         appBar: customAppBar(
             showBackButton: true,
             title: AppTexts.jobBoard,
@@ -37,19 +38,19 @@ class JobBoardHome extends StatelessWidget {
             actions: [
               AppBarActionButton(
                   onTap: () {
-                    // Get.toNamed(routeSearch, arguments: true);
+                    Get.toNamed(routeJobSearch, arguments: false);
                   },
                   svg: AppAssets.search),
-              GestureDetector(
-                onTap: () {
-                  _scaffoldKey.currentState!.openEndDrawer();
-                },
-                child: SvgPicture.asset(
-                  AppAssets.filterSvg,
-                ),
-              ),
+              // GestureDetector(
+              //   onTap: () {
+              //     _scaffoldKey.currentState!.openEndDrawer();
+              //   },
+              //   child: SvgPicture.asset(
+              //     AppAssets.filterSvg,
+              //   ),
+              // ),
               WidgetSpacer(
-                width: 10.w,
+                width: 16.w,
               )
             ]),
         body: DefaultTabController(

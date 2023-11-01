@@ -43,8 +43,8 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.uploadPictures,
-                      style: AppTextStyle.headingsH5
-                          .copyWith(fontSize: 24.sp, height: 1.6),
+                      style:
+                          AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
                     ),
                   ],
                 ),
@@ -58,12 +58,10 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                     width: double.infinity,
                     height: 170.h,
                     margin: EdgeInsets.only(bottom: 42.h),
-                    child: politiciansController
-                                .localPoliticianModel.value.coverPhoto !=
+                    child: politiciansController.localPoliticianModel.value.coverPhoto !=
                             null
                         ? Image.file(
-                            politiciansController
-                                .localPoliticianModel.value.coverPhoto!,
+                            politiciansController.localPoliticianModel.value.coverPhoto!,
                             height: 170.h,
                             width: double.infinity,
                             fit: BoxFit.cover,
@@ -85,16 +83,15 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                           width: 100.h,
                           margin: EdgeInsets.all(4.h),
                           decoration: BoxDecoration(
-                              border: Border.all(
-                                  color: AppColors.background, width: 1),
+                              border: Border.all(color: AppColors.background, width: 1),
                               shape: BoxShape.circle),
                           child: ClipOval(
-                            child: politiciansController.localPoliticianModel
-                                        .value.profilePhoto !=
+                            child: politiciansController
+                                        .localPoliticianModel.value.profilePhoto !=
                                     null
                                 ? Image.file(
-                                    politiciansController.localPoliticianModel
-                                        .value.profilePhoto!,
+                                    politiciansController
+                                        .localPoliticianModel.value.profilePhoto!,
                                     height: 100.h,
                                     width: 100.h,
                                     fit: BoxFit.cover,
@@ -111,8 +108,7 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                                       child: Text(
                                         "PI",
                                         textAlign: TextAlign.center,
-                                        style:
-                                            AppTextStyle.bodySmallBold.copyWith(
+                                        style: AppTextStyle.bodySmallBold.copyWith(
                                           fontSize: 30.sp,
                                           color: AppColors.secondary500,
                                         ),
@@ -126,27 +122,30 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                             right: 1.w,
                             child: CommonIconButton(
                               onTap: () {
-                                Util.editProfilePicture(
-                                    AppTexts.editProfilePicture, () async {
-                                  List<XFile>? images = await Util.pickImage(
-                                      source: ImageSource.camera);
+                                Util.editProfilePicture(AppTexts.editProfilePicture,
+                                    () async {
+                                  List<XFile>? images =
+                                      await Util.pickImage(source: ImageSource.camera);
                                   Get.back();
                                   if (images != null && images.isNotEmpty) {
                                     politiciansController
-                                        .localPoliticianModel
-                                        .value
-                                        .profilePhoto = File(images[0].path);
+                                            .localPoliticianModel.value.profilePhoto =
+                                        await Util().cropImage(images[0], false, true);
+
+                                    // politiciansController
+                                    //     .localPoliticianModel
+                                    //     .value
+                                    //     .profilePhoto = File(images[0].path);
                                     politiciansController.update();
                                   }
                                 }, () async {
-                                  List<XFile>? images = await Util.pickImage(
-                                      source: ImageSource.gallery);
+                                  List<XFile>? images =
+                                      await Util.pickImage(source: ImageSource.gallery);
                                   Get.back();
                                   if (images != null && images.isNotEmpty) {
                                     politiciansController
-                                        .localPoliticianModel
-                                        .value
-                                        .profilePhoto = File(images[0].path);
+                                            .localPoliticianModel.value.profilePhoto =
+                                        await Util().cropImage(images[0], false, true);
                                     politiciansController.update();
                                   }
                                 },
@@ -156,10 +155,8 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                                                 .profilePhoto !=
                                             null
                                         ? () {
-                                            politiciansController
-                                                .localPoliticianModel
-                                                .value
-                                                .profilePhoto = null;
+                                            politiciansController.localPoliticianModel
+                                                .value.profilePhoto = null;
                                             Get.back();
                                             politiciansController.update();
                                           }
@@ -172,8 +169,8 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                               isCenterAligned: true,
                               fillColor: AppColors.primary,
                               iconColor: AppColors.white,
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 8.w, vertical: 8.h),
+                              padding:
+                                  EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                             ))
                       ],
                     ),
@@ -183,34 +180,33 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                       right: 12.w,
                       child: CommonIconButton(
                         onTap: () {
-                          Util.editProfilePicture(AppTexts.editProfilePicture,
-                              () async {
-                            List<XFile>? images = await Util.pickImage(
-                                source: ImageSource.camera);
+                          Util.editProfilePicture(AppTexts.editProfilePicture, () async {
+                            List<XFile>? images =
+                                await Util.pickImage(source: ImageSource.camera);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
-                              politiciansController.localPoliticianModel.value
-                                  .coverPhoto = File(images[0].path);
+                              politiciansController
+                                      .localPoliticianModel.value.coverPhoto =
+                                  await Util().cropImage(images[0], true, false);
                               politiciansController.update();
                             }
                           }, () async {
-                            List<XFile>? images = await Util.pickImage(
-                                source: ImageSource.gallery);
+                            List<XFile>? images =
+                                await Util.pickImage(source: ImageSource.gallery);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
-                              politiciansController.localPoliticianModel.value
-                                  .coverPhoto = File(images[0].path);
+                              politiciansController
+                                      .localPoliticianModel.value.coverPhoto =
+                                  await Util().cropImage(images[0], true, false);
                               politiciansController.update();
                             }
                           },
                               removeOnTap: politiciansController
-                                          .localPoliticianModel
-                                          .value
-                                          .coverPhoto !=
+                                          .localPoliticianModel.value.coverPhoto !=
                                       null
                                   ? () {
-                                      politiciansController.localPoliticianModel
-                                          .value.coverPhoto = null;
+                                      politiciansController
+                                          .localPoliticianModel.value.coverPhoto = null;
                                       Get.back();
                                       politiciansController.update();
                                     }
@@ -223,8 +219,7 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                         isCenterAligned: true,
                         fillColor: AppColors.primary,
                         iconColor: AppColors.white,
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 8.w, vertical: 8.h),
+                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                       ))
                 ],
               )

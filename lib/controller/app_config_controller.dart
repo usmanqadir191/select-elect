@@ -399,4 +399,12 @@ class AppConfigController extends GetxController implements GetxService {
     }
     return configData;
   }
+
+  /// convert map to list
+  List<String> covertMapIntoList() {
+    List<dynamic> jobTypeList = jobTypes.values.toList();
+    List<String> stringList = jobTypeList.map((item) => item.toString()).toList();
+
+    return stringList;
+  }
 }
