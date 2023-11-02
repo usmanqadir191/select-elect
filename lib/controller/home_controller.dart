@@ -1021,7 +1021,6 @@ class HomeController extends GetxController
     try {
       GeneralResponseModel? generalResponseModel = await HomeRepository()
           .getNewsFeedListing(
-              userId: Get.find<UserController>().userModel.value.id,
               page: updatePage! ? newsFeedPagination.currentPage! + 1 : 1);
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {

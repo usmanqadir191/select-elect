@@ -1460,7 +1460,8 @@ class Util {
                     CommentsController commentsController =
                         Get.find<CommentsController>();
                     Navigator.pop(context);
-                    commentsController.deleteComment(commentModel.id!);
+                    commentsController.deleteComment(commentModel.id!,
+                        parentId: commentModel.parentId);
                   }),
                   WidgetSpacer(
                     height: 4.h,
@@ -3097,7 +3098,8 @@ class Util {
                 height: 16.h,
               ),
               ListView.builder(
-                itemCount: Get.find<AppConfigController>().covertMapIntoList().length,
+                itemCount:
+                    Get.find<AppConfigController>().covertMapIntoList().length,
                 shrinkWrap: true,
                 padding: EdgeInsets.zero,
                 itemBuilder: (context, index) {
@@ -3120,15 +3122,24 @@ class Util {
                         },
                       ),
                       if (index !=
-                          Get.find<AppConfigController>().covertMapIntoList().length - 1)
+                          Get.find<AppConfigController>()
+                                  .covertMapIntoList()
+                                  .length -
+                              1)
                         WidgetSpacer(
                           height: 5.h,
                         ),
                       if (index !=
-                          Get.find<AppConfigController>().covertMapIntoList().length - 1)
+                          Get.find<AppConfigController>()
+                                  .covertMapIntoList()
+                                  .length -
+                              1)
                         const CommonDivider(),
                       if (index !=
-                          Get.find<AppConfigController>().covertMapIntoList().length - 1)
+                          Get.find<AppConfigController>()
+                                  .covertMapIntoList()
+                                  .length -
+                              1)
                         WidgetSpacer(
                           height: 10.h,
                         ),

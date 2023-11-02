@@ -44,26 +44,28 @@ class NotificationWidget extends StatelessWidget {
           WidgetSpacer(
             width: 16.w,
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title ?? "",
-                style: AppTextStyle.bodyNormalBold,
-              ),
-              Text(
-                description ?? "",
-                style: AppTextStyle.bodyNormalRegular,
-              ),
-              WidgetSpacer(
-                height: 2.h,
-              ),
-              Text(
-                "Tue at 11:30 AM",
-                style: AppTextStyle.bodySmallRegular
-                    .copyWith(color: AppColors.generalSecondary),
-              )
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title ?? "",
+                  style: AppTextStyle.bodyNormalBold,
+                ),
+                Text(
+                  description ?? "",
+                  style: AppTextStyle.bodyNormalRegular,
+                ),
+                WidgetSpacer(
+                  height: 2.h,
+                ),
+                Text(
+                  "Tue at 11:30 AM",
+                  style: AppTextStyle.bodySmallRegular
+                      .copyWith(color: AppColors.generalSecondary),
+                )
+              ],
+            ),
           )
         ],
       ),

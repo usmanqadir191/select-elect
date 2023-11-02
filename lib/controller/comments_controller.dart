@@ -241,7 +241,6 @@ class CommentsController extends GetxController {
   resetLocalCommentModel() {
     commentLocaleModel.value.id = null;
     commentLocaleModel.value.userId = null;
-    commentLocaleModel.value.postId = null;
     commentLocaleModel.value.parentId = null;
     commentLocaleModel.value.id = null;
     commentLocaleModel.value.text = null;
