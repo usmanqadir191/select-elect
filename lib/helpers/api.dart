@@ -159,10 +159,11 @@ class ApiHelper {
   String deleteComment = "comments/";
   String getComments = "get-post-comments";
 
-  ///
+  ///Job
   String postJob = "jobs";
   String getJobList = "jobs";
   String getJobDetail = "jobs";
+  String deleteJob = "jobs";
 
   ///function to change update the base url
   ///
@@ -297,6 +298,7 @@ class ApiHelper {
       postJob: Uri.parse("$baseURL/$postJob"),
       getJobList: Uri.parse("$baseURL/$getJobList"),
       getJobDetail: Uri.parse("$baseURL/$getJobDetail"),
+      deleteJob: Uri.parse("$baseURL/$deleteJob"),
     };
   }
 
@@ -427,7 +429,6 @@ class ApiHelper {
   static const Map<String, String> jobQueryParams = {
     "perPage": "5",
     "page": "1",
-    "user_id": "240",
   };
 
   static getJobQueryParam(

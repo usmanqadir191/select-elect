@@ -4,11 +4,17 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class JobFilter extends StatelessWidget {
   final String text;
+
   final Function() onTap;
-  const JobFilter({super.key, required this.text, required this.onTap});
+  const JobFilter({
+    super.key,
+    required this.text,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +22,7 @@ class JobFilter extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
+            color: AppColors.white,
             border: Border.all(color: AppColors.generalTertiary, width: 1),
             borderRadius: BorderRadius.circular(400.r)),
         padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
@@ -23,13 +30,53 @@ class JobFilter extends StatelessWidget {
           children: [
             Text(
               text,
-              style: AppTextStyle.captionMedium,
+              style: AppTextStyle.captionMedium.copyWith(color: AppColors.generalPrimary),
+            ),
+            WidgetSpacer(
+              width: 6.w,
             ),
             SvgPicture.asset(
               AppAssets.caretDown,
               width: 14.w,
               height: 14.w,
+              color: AppColors.generalPrimary,
             )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class JobFilterFilled extends StatelessWidget {
+  final String text;
+
+  final Function() onTap;
+  const JobFilterFilled({
+    super.key,
+    required this.text,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+            color: AppColors.primary, borderRadius: BorderRadius.circular(400.r)),
+        padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
+        child: Row(
+          children: [
+            Text(
+              text,
+              style: AppTextStyle.captionMedium.copyWith(color: AppColors.white),
+            ),
+            WidgetSpacer(
+              width: 6.w,
+            ),
+            SvgPicture.asset(AppAssets.cross,
+                width: 14.w, height: 14.w, color: AppColors.white)
           ],
         ),
       ),
