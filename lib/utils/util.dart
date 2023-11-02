@@ -21,6 +21,7 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -1285,7 +1286,9 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            if (fromProfile == true)
+            if (fromProfile == true ||
+                (post.userAbleId ==
+                    Get.find<UserController>().userModel.value.id))
               Column(
                 children: [
                   listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy,
@@ -1310,7 +1313,16 @@ class Util {
                   WidgetSpacer(
                     height: 4.h,
                   ),
-                  listTileItemWidget(AppAssets.delete, AppTexts.deletePost),
+                  listTileItemWidget(AppAssets.delete, AppTexts.deletePost,
+                      onTap: () {
+                    Get.back();
+                    Util.deletePoliticianPage(AppTexts.deletePostConfirmation,
+                        AppTexts.deletePostDetail, () {
+                      Get.back();
+                      Get.find<CommonApiController>()
+                          .deletePostRequest(post.id!);
+                    }, forPoliticianDeletion: false);
+                  }),
                   WidgetSpacer(
                     height: 4.h,
                   ),
@@ -1320,7 +1332,9 @@ class Util {
                   ),
                 ],
               ),
-            if (fromProfile == false)
+            if (fromProfile == false &&
+                (post.userAbleId !=
+                    Get.find<UserController>().userModel.value.id))
               listTileItemWidget(AppAssets.warning, AppTexts.reportPost),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 32.h,
@@ -1723,7 +1737,6 @@ class Util {
         content: StatefulBuilder(builder: (context, StateSetter setState) {
           return Container(
             width: 335.w,
-// height: 40.h,
             color: AppColors.white,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

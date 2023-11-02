@@ -256,7 +256,7 @@ class CommentsScreen extends StatelessWidget {
                               },
                               showBorder: false,
                               padding: EdgeInsets.symmetric(
-                                  horizontal: 14.w, vertical: 14.h),
+                                  horizontal: 12.w, vertical: 12.h),
                               fillColor: (commentsCon.commentLocaleModel.value
                                           .text?.isNotEmpty ??
                                       false)

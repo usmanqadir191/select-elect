@@ -5,8 +5,10 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:path/path.dart' as p;
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -619,6 +621,59 @@ class CommonApiController extends GetxController implements GetxService {
     return null;
   }
 
+  ///function to delete a post
+  ///
+  Future<GeneralResponseModel?> deletePostRequest(int id) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().deletePostRepoRequest(id);
+      log('general response model => ${generalResponseModel?.toJson()}');
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        removeDeletedPostFromNewsFeed(id);
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in delete a post request => ${e.toString()}");
+      Util.dismiss();
+    }
+    return null;
+  }
+
+  ///function to remove post from home newsfeed on deletion
+  ///
+  removeDeletedPostFromNewsFeed(int id) {
+    if (Get.isRegistered<HomeController>()) {
+      HomeController homeController = Get.find<HomeController>();
+      homeController.newsFeedListing
+          ?.removeWhere((element) => element.id == id);
+      homeController.update();
+    }
+  }
+
+  ///function to remove post from user's timeline on deletion
+  ///
+  removeDeletedPostFromUserTimeline(int id) {
+    if (Get.isRegistered<ProfileViewController>()) {
+      ProfileViewController profileViewController =
+          Get.find<ProfileViewController>();
+      profileViewController.timelineListing
+          ?.removeWhere((element) => element.id == id);
+      profileViewController.myTimelineListing
+          ?.removeWhere((element) => element.id == id);
+      profileViewController.update();
+    }
+  }
+
   ///add comment to a post
   ///
   Future<GeneralResponseModel?> addCommentRequest(
@@ -705,7 +760,7 @@ class CommonApiController extends GetxController implements GetxService {
     }
   }
 
-  ///function to update the comment
+  ///function to delete the comment
   ///
   Future<GeneralResponseModel?> deleteCommentRequest(int id) async {
     try {

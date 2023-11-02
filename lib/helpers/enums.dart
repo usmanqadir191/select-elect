@@ -109,3 +109,5 @@ enum TimeDifferenceEnums {
   hrs,
   yesterday,
 }
+
+enum NotificationStatuses { read, unread }

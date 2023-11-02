@@ -309,367 +309,110 @@ class DiscoverScreen extends StatelessWidget {
         //     ],
         //   ),
         // ),
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              WidgetSpacer(
-                height: 20.h,
-              ),
-              if (discoverSearchController
-                      .discoverMainModel?.suggestedPoliticians?.isNotEmpty ??
-                  false)
-                Column(
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            AppTexts.candidates,
-                            style: AppTextStyle.headingH6,
-                          ),
-                          Material(
-                            color: Colors.white,
-                            child: InkWell(
-                              onTap: () {
-                                if (discoverSearchController
-                                        .suggestedPoliticiansListing?.isEmpty ??
-                                    true) {
-                                  discoverSearchController
-                                      .getSuggestedSeeAllListing(
-                                    updatePage: false,
-                                    pageType: PageTypeEnums.Politician.name,
-                                  );
-                                }
-                                Get.toNamed(routeDiscoverMore, arguments: {
-                                  "pageType": PageTypeEnums.Politician.name,
-                                  "hideAppBar": false,
-                                });
-                              },
-                              child: Text(
-                                AppTexts.seeAll,
-                                style: AppTextStyle.bodySmallBold
-                                    .copyWith(color: AppColors.secondary500),
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                    WidgetSpacer(
-                      height: 12.h,
-                    ),
-                    SizedBox(
-                      height: 345.h,
-                      width: double.infinity,
-                      child: ListView.builder(
-                        itemCount: discoverSearchController.discoverMainModel
-                                ?.suggestedPoliticians?.length ??
-                            0,
-                        shrinkWrap: true,
-                        scrollDirection: Axis.horizontal,
-                        padding: EdgeInsets.only(right: 16.w),
-                        itemBuilder: (context, index) {
-                          return CommonUserCard(
-                            isPolitician: true,
-                            partyName: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedPoliticians?[index]
-                                        .page
-                                        ?.partyAffiliationId !=
-                                    null
-                                ? Get.find<AppConfigController>()
-                                    .getPartyNameFromId(discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedPoliticians![index]
-                                        .page!
-                                        .partyAffiliationId!)
-                                : null,
-                            name: discoverSearchController
-                                    .discoverMainModel
-                                    ?.suggestedPoliticians?[index]
-                                    .page
-                                    ?.displayName ??
-                                "",
-                            followers: discoverSearchController
-                                    .discoverMainModel
-                                    ?.suggestedPoliticians?[index]
-                                    .page
-                                    ?.followersCount
-                                    ?.toString() ??
-                                "0",
-                            imageUrl: discoverSearchController
-                                    .discoverMainModel
-                                    ?.suggestedPoliticians?[index]
-                                    .page
-                                    ?.profileImage ??
-                                "",
-                            isFollowed: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedPoliticians?[index]
-                                        .page
-                                        ?.isFollowed ==
-                                    true
-                                ? 1
-                                : 0,
-                            followOnTap: () {
-                              discoverSearchController.followUnFollowOnTap(
-                                  discoverSearchController
-                                              .discoverMainModel
-                                              ?.suggestedPoliticians?[index]
-                                              .page
-                                              ?.isFollowed ==
-                                          true
-                                      ? 1
-                                      : 0,
-                                  PageTypeEnums.Page.name,
-                                  discoverSearchController.discoverMainModel!
-                                      .suggestedPoliticians![index].page!.id!,
-                                  Get.find<UserController>()
-                                      .userModel
-                                      .value
-                                      .id!,
-                                  PageTypeEnums.User.name,
-                                  from: "discover main",
-                                  pageType: PageTypeEnums.Politician.name);
-                            },
-                            onTap: () {
-                              discoverSearchController
-                                  .addListenerToSuggestedPoliticiansScrollController();
-
-                              discoverSearchController
-                                  .goToPoliticiansDetailsScreen(
-                                      discoverSearchController
-                                          .discoverMainModel!
-                                          .suggestedPoliticians![index]
-                                          .politicianDetails!
-                                          .id!,
-                                      discoverSearchController
-                                          .discoverMainModel!
-                                          .suggestedPoliticians![index]
-                                          .page!
-                                          .id!);
-                            },
-                          );
-                        },
-                      ),
-                    ),
-                    WidgetSpacer(
-                      height: 8.h,
-                    ),
-                  ],
+        body: SizedBox(
+          height: Get.height,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                WidgetSpacer(
+                  height: 20.h,
                 ),
-              if (discoverSearchController
-                      .discoverMainModel?.suggestedUsers?.isNotEmpty ??
-                  false)
-                Column(
-                  children: [
-                    CommonDividerLightColor(
-                      padding: 16.w,
-                      height: 20.h,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            AppTexts.people,
-                            style: AppTextStyle.headingH6,
-                          ),
-                          Material(
-                            color: Colors.white,
-                            child: InkWell(
-                              onTap: () {
-                                if (discoverSearchController
-                                        .suggestedUsersListing?.isEmpty ??
-                                    true) {
-                                  discoverSearchController
-                                      .getSuggestedSeeAllListing(
-                                          updatePage: false,
-                                          pageType: PageTypeEnums.User.name);
-                                }
-                                Get.toNamed(routeDiscoverMore, arguments: {
-                                  "pageType": "People",
-                                  "hideAppBar": false,
-                                });
-                              },
-                              child: Text(
-                                AppTexts.seeAll,
-                                style: AppTextStyle.bodySmallBold
-                                    .copyWith(color: AppColors.secondary500),
-                              ),
+                if (discoverSearchController
+                        .discoverMainModel?.suggestedPoliticians?.isNotEmpty ??
+                    false)
+                  Column(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              AppTexts.candidates,
+                              style: AppTextStyle.headingH6,
                             ),
-                          )
-                        ],
-                      ),
-                    ),
-                    WidgetSpacer(
-                      height: 12.h,
-                    ),
-                    SizedBox(
-                      height: 325.h,
-                      width: double.infinity,
-                      child: ListView.builder(
-                        itemCount: discoverSearchController
-                                .discoverMainModel?.suggestedUsers?.length ??
-                            0,
-                        shrinkWrap: true,
-                        scrollDirection: Axis.horizontal,
-                        padding: EdgeInsets.only(right: 16.w),
-                        itemBuilder: (context, index) {
-                          return CommonUserCard(
-                            isPolitician: false,
-                            partyName: "",
-                            name:
-                                "${discoverSearchController.discoverMainModel?.suggestedUsers?[index].firstName} ${discoverSearchController.discoverMainModel?.suggestedUsers?[index].lastName}",
-                            followers: discoverSearchController
-                                    .discoverMainModel
-                                    ?.suggestedUsers?[index]
-                                    .followersCount
-                                    ?.toString() ??
-                                "0",
-                            imageUrl: discoverSearchController.discoverMainModel
-                                    ?.suggestedUsers?[index].profileImage ??
-                                "",
-                            isFollowed: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedUsers?[index]
-                                        .isFollowed ==
-                                    true
-                                ? 1
-                                : 0,
-                            followOnTap: () {
-                              discoverSearchController.followUnFollowOnTap(
-                                  discoverSearchController
-                                              .discoverMainModel
-                                              ?.suggestedUsers?[index]
-                                              .isFollowed ==
-                                          true
-                                      ? 1
-                                      : 0,
-                                  PageTypeEnums.User.name,
-                                  discoverSearchController.discoverMainModel!
-                                      .suggestedUsers![index].id!,
-                                  Get.find<UserController>()
-                                      .userModel
-                                      .value
-                                      .id!,
-                                  PageTypeEnums.User.name,
-                                  from: "discover main",
-                                  pageType: PageTypeEnums.User.name);
-                            },
-                            onTap: () {
-                              discoverSearchController.goToUserDetailsScreen(
-                                  discoverSearchController.discoverMainModel!
-                                      .suggestedUsers![index],
-                                  removeController: true);
-                            },
-                          );
-                        },
-                      ),
-                    ),
-                    WidgetSpacer(
-                      height: 8.h,
-                    ),
-                  ],
-                ),
-              if (discoverSearchController
-                      .discoverMainModel?.suggestedParties?.isNotEmpty ??
-                  false)
-                Column(
-                  children: [
-                    CommonDividerLightColor(
-                      padding: 16.w,
-                      height: 20.h,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            AppTexts.parties,
-                            style: AppTextStyle.headingH6,
-                          ),
-                          Material(
-                            color: Colors.white,
-                            child: InkWell(
-                              onTap: () {
-                                if (discoverSearchController
-                                        .suggestedPartiesListing?.isEmpty ??
-                                    true) {
-                                  discoverSearchController
-                                      .getSuggestedSeeAllListing(
-                                          updatePage: false,
-                                          pageType: PageTypeEnums
-                                              .Political_Party.name
-                                              .replaceAll("_", " "));
-                                }
-
-                                Get.toNamed(routeDiscoverMore, arguments: {
-                                  "pageType": PageTypeEnums.Political_Party.name
-                                      .replaceAll("_", " "),
-                                  "hideAppBar": false,
-                                });
-                              },
-                              child: Text(
-                                AppTexts.seeAll,
-                                style: AppTextStyle.bodySmallBold
-                                    .copyWith(color: AppColors.secondary500),
+                            Material(
+                              color: Colors.white,
+                              child: InkWell(
+                                onTap: () {
+                                  if (discoverSearchController
+                                          .suggestedPoliticiansListing
+                                          ?.isEmpty ??
+                                      true) {
+                                    discoverSearchController
+                                        .getSuggestedSeeAllListing(
+                                      updatePage: false,
+                                      pageType: PageTypeEnums.Politician.name,
+                                    );
+                                  }
+                                  Get.toNamed(routeDiscoverMore, arguments: {
+                                    "pageType": PageTypeEnums.Politician.name,
+                                    "hideAppBar": false,
+                                  });
+                                },
+                                child: Text(
+                                  AppTexts.seeAll,
+                                  style: AppTextStyle.bodySmallBold
+                                      .copyWith(color: AppColors.secondary500),
+                                ),
                               ),
-                            ),
-                          )
-                        ],
+                            )
+                          ],
+                        ),
                       ),
-                    ),
-                    WidgetSpacer(
-                      height: 12.h,
-                    ),
-                    SizedBox(
-                      height: 170.h,
-                      width: double.infinity,
-                      child: ListView.builder(
-                        itemCount: discoverSearchController
-                            .discoverMainModel?.suggestedParties!.length,
-                        shrinkWrap: true,
-                        scrollDirection: Axis.horizontal,
-                        padding: EdgeInsets.only(right: 16.w),
-                        itemBuilder: (context, index) {
-                          return Container(
-                            margin: EdgeInsets.only(left: 16.w),
-                            child: CommonDiscoverCard(
+                      WidgetSpacer(
+                        height: 12.h,
+                      ),
+                      SizedBox(
+                        height: 345.h,
+                        width: double.infinity,
+                        child: ListView.builder(
+                          itemCount: discoverSearchController.discoverMainModel
+                                  ?.suggestedPoliticians?.length ??
+                              0,
+                          shrinkWrap: true,
+                          scrollDirection: Axis.horizontal,
+                          padding: EdgeInsets.only(right: 16.w),
+                          itemBuilder: (context, index) {
+                            return CommonUserCard(
                               isPolitician: true,
                               partyName: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedParties?[index]
-                                      .details
-                                      ?.name ??
-                                  "",
+                                          .discoverMainModel
+                                          ?.suggestedPoliticians?[index]
+                                          .page
+                                          ?.partyAffiliationId !=
+                                      null
+                                  ? Get.find<AppConfigController>()
+                                      .getPartyNameFromId(
+                                          discoverSearchController
+                                              .discoverMainModel
+                                              ?.suggestedPoliticians![index]
+                                              .page!
+                                              .partyAffiliationId!)
+                                  : null,
                               name: discoverSearchController
                                       .discoverMainModel
-                                      ?.suggestedParties?[index]
-                                      .details
-                                      ?.name ??
+                                      ?.suggestedPoliticians?[index]
+                                      .page
+                                      ?.displayName ??
                                   "",
                               followers: discoverSearchController
                                       .discoverMainModel
-                                      ?.suggestedParties?[index]
+                                      ?.suggestedPoliticians?[index]
                                       .page
                                       ?.followersCount
                                       ?.toString() ??
                                   "0",
                               imageUrl: discoverSearchController
                                       .discoverMainModel
-                                      ?.suggestedParties?[index]
+                                      ?.suggestedPoliticians?[index]
                                       .page
                                       ?.profileImage ??
                                   "",
                               isFollowed: discoverSearchController
                                           .discoverMainModel
-                                          ?.suggestedParties?[index]
+                                          ?.suggestedPoliticians?[index]
                                           .page
                                           ?.isFollowed ==
                                       true
@@ -679,7 +422,7 @@ class DiscoverScreen extends StatelessWidget {
                                 discoverSearchController.followUnFollowOnTap(
                                     discoverSearchController
                                                 .discoverMainModel
-                                                ?.suggestedParties?[index]
+                                                ?.suggestedPoliticians?[index]
                                                 .page
                                                 ?.isFollowed ==
                                             true
@@ -687,374 +430,661 @@ class DiscoverScreen extends StatelessWidget {
                                         : 0,
                                     PageTypeEnums.Page.name,
                                     discoverSearchController.discoverMainModel!
-                                        .suggestedParties![index].page!.id!,
+                                        .suggestedPoliticians![index].page!.id!,
                                     Get.find<UserController>()
                                         .userModel
                                         .value
                                         .id!,
                                     PageTypeEnums.User.name,
-                                    pageType: PageTypeEnums.Political_Party.name
-                                        .replaceAll("_", " "));
+                                    from: "discover main",
+                                    pageType: PageTypeEnums.Politician.name);
                               },
-                              errorImage: splitFullNameToFirstAndLastName(
+                              onTap: () {
                                 discoverSearchController
+                                    .addListenerToSuggestedPoliticiansScrollController();
+
+                                discoverSearchController
+                                    .goToPoliticiansDetailsScreen(
+                                        discoverSearchController
+                                            .discoverMainModel!
+                                            .suggestedPoliticians![index]
+                                            .politicianDetails!
+                                            .id!,
+                                        discoverSearchController
+                                            .discoverMainModel!
+                                            .suggestedPoliticians![index]
+                                            .page!
+                                            .id!);
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                      WidgetSpacer(
+                        height: 8.h,
+                      ),
+                    ],
+                  ),
+                if (discoverSearchController
+                        .discoverMainModel?.suggestedUsers?.isNotEmpty ??
+                    false)
+                  Column(
+                    children: [
+                      CommonDividerLightColor(
+                        padding: 16.w,
+                        height: 20.h,
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              AppTexts.people,
+                              style: AppTextStyle.headingH6,
+                            ),
+                            Material(
+                              color: Colors.white,
+                              child: InkWell(
+                                onTap: () {
+                                  if (discoverSearchController
+                                          .suggestedUsersListing?.isEmpty ??
+                                      true) {
+                                    discoverSearchController
+                                        .getSuggestedSeeAllListing(
+                                            updatePage: false,
+                                            pageType: PageTypeEnums.User.name);
+                                  }
+                                  Get.toNamed(routeDiscoverMore, arguments: {
+                                    "pageType": "People",
+                                    "hideAppBar": false,
+                                  });
+                                },
+                                child: Text(
+                                  AppTexts.seeAll,
+                                  style: AppTextStyle.bodySmallBold
+                                      .copyWith(color: AppColors.secondary500),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      WidgetSpacer(
+                        height: 12.h,
+                      ),
+                      SizedBox(
+                        height: 325.h,
+                        width: double.infinity,
+                        child: ListView.builder(
+                          itemCount: discoverSearchController
+                                  .discoverMainModel?.suggestedUsers?.length ??
+                              0,
+                          shrinkWrap: true,
+                          scrollDirection: Axis.horizontal,
+                          padding: EdgeInsets.only(right: 16.w),
+                          itemBuilder: (context, index) {
+                            return CommonUserCard(
+                              isPolitician: false,
+                              partyName: "",
+                              name:
+                                  "${discoverSearchController.discoverMainModel?.suggestedUsers?[index].firstName} ${discoverSearchController.discoverMainModel?.suggestedUsers?[index].lastName}",
+                              followers: discoverSearchController
+                                      .discoverMainModel
+                                      ?.suggestedUsers?[index]
+                                      .followersCount
+                                      ?.toString() ??
+                                  "0",
+                              imageUrl: discoverSearchController
+                                      .discoverMainModel
+                                      ?.suggestedUsers?[index]
+                                      .profileImage ??
+                                  "",
+                              isFollowed: discoverSearchController
+                                          .discoverMainModel
+                                          ?.suggestedUsers?[index]
+                                          .isFollowed ==
+                                      true
+                                  ? 1
+                                  : 0,
+                              followOnTap: () {
+                                discoverSearchController.followUnFollowOnTap(
+                                    discoverSearchController
+                                                .discoverMainModel
+                                                ?.suggestedUsers?[index]
+                                                .isFollowed ==
+                                            true
+                                        ? 1
+                                        : 0,
+                                    PageTypeEnums.User.name,
+                                    discoverSearchController.discoverMainModel!
+                                        .suggestedUsers![index].id!,
+                                    Get.find<UserController>()
+                                        .userModel
+                                        .value
+                                        .id!,
+                                    PageTypeEnums.User.name,
+                                    from: "discover main",
+                                    pageType: PageTypeEnums.User.name);
+                              },
+                              onTap: () {
+                                discoverSearchController.goToUserDetailsScreen(
+                                    discoverSearchController.discoverMainModel!
+                                        .suggestedUsers![index],
+                                    removeController: true);
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                      WidgetSpacer(
+                        height: 8.h,
+                      ),
+                    ],
+                  ),
+                if (discoverSearchController
+                        .discoverMainModel?.suggestedParties?.isNotEmpty ??
+                    false)
+                  Column(
+                    children: [
+                      CommonDividerLightColor(
+                        padding: 16.w,
+                        height: 20.h,
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              AppTexts.parties,
+                              style: AppTextStyle.headingH6,
+                            ),
+                            Material(
+                              color: Colors.white,
+                              child: InkWell(
+                                onTap: () {
+                                  if (discoverSearchController
+                                          .suggestedPartiesListing?.isEmpty ??
+                                      true) {
+                                    discoverSearchController
+                                        .getSuggestedSeeAllListing(
+                                            updatePage: false,
+                                            pageType: PageTypeEnums
+                                                .Political_Party.name
+                                                .replaceAll("_", " "));
+                                  }
+
+                                  Get.toNamed(routeDiscoverMore, arguments: {
+                                    "pageType": PageTypeEnums
+                                        .Political_Party.name
+                                        .replaceAll("_", " "),
+                                    "hideAppBar": false,
+                                  });
+                                },
+                                child: Text(
+                                  AppTexts.seeAll,
+                                  style: AppTextStyle.bodySmallBold
+                                      .copyWith(color: AppColors.secondary500),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      WidgetSpacer(
+                        height: 12.h,
+                      ),
+                      SizedBox(
+                        height: 170.h,
+                        width: double.infinity,
+                        child: ListView.builder(
+                          itemCount: discoverSearchController
+                              .discoverMainModel?.suggestedParties!.length,
+                          shrinkWrap: true,
+                          scrollDirection: Axis.horizontal,
+                          padding: EdgeInsets.only(right: 16.w),
+                          itemBuilder: (context, index) {
+                            return Container(
+                              margin: EdgeInsets.only(left: 16.w),
+                              child: CommonDiscoverCard(
+                                isPolitician: true,
+                                partyName: discoverSearchController
                                         .discoverMainModel
                                         ?.suggestedParties?[index]
                                         .details
                                         ?.name ??
                                     "",
-                              ),
-                              about: discoverSearchController.discoverMainModel
-                                      ?.suggestedParties?[index].page?.about ??
-                                  "",
-                              onTap: () {
-                                discoverSearchController.goToPartyDetailsScreen(
-                                    discoverSearchController.discoverMainModel!
-                                        .suggestedParties![index].details!.id!,
-                                    discoverSearchController.discoverMainModel!
-                                        .suggestedParties![index].page!.id!,
-                                    isPrivate: false);
-                              },
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                    WidgetSpacer(
-                      height: 8.h,
-                    ),
-                  ],
-                ),
-              if (discoverSearchController
-                      .discoverMainModel?.suggestedOrganizations?.isNotEmpty ??
-                  false)
-                Column(
-                  children: [
-                    CommonDividerLightColor(
-                      padding: 16.w,
-                      height: 20.h,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            AppTexts.organizations,
-                            style: AppTextStyle.headingH6,
-                          ),
-                          Material(
-                            color: Colors.white,
-                            child: InkWell(
-                              onTap: () {
-                                if (discoverSearchController
-                                        .suggestedOrganizationsListing
-                                        ?.isEmpty ??
-                                    true) {
+                                name: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedParties?[index]
+                                        .details
+                                        ?.name ??
+                                    "",
+                                followers: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedParties?[index]
+                                        .page
+                                        ?.followersCount
+                                        ?.toString() ??
+                                    "0",
+                                imageUrl: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedParties?[index]
+                                        .page
+                                        ?.profileImage ??
+                                    "",
+                                isFollowed: discoverSearchController
+                                            .discoverMainModel
+                                            ?.suggestedParties?[index]
+                                            .page
+                                            ?.isFollowed ==
+                                        true
+                                    ? 1
+                                    : 0,
+                                followOnTap: () {
+                                  discoverSearchController.followUnFollowOnTap(
+                                      discoverSearchController
+                                                  .discoverMainModel
+                                                  ?.suggestedParties?[index]
+                                                  .page
+                                                  ?.isFollowed ==
+                                              true
+                                          ? 1
+                                          : 0,
+                                      PageTypeEnums.Page.name,
+                                      discoverSearchController
+                                          .discoverMainModel!
+                                          .suggestedParties![index]
+                                          .page!
+                                          .id!,
+                                      Get.find<UserController>()
+                                          .userModel
+                                          .value
+                                          .id!,
+                                      PageTypeEnums.User.name,
+                                      pageType: PageTypeEnums
+                                          .Political_Party.name
+                                          .replaceAll("_", " "));
+                                },
+                                errorImage: splitFullNameToFirstAndLastName(
                                   discoverSearchController
-                                      .getSuggestedSeeAllListing(
-                                          updatePage: false,
-                                          pageType:
-                                              PageTypeEnums.Organization.name);
-                                }
-                                Get.toNamed(routeDiscoverMore, arguments: {
-                                  "pageType": PageTypeEnums.Organization.name,
-                                  "hideAppBar": false,
-                                });
-                              },
-                              child: Text(
-                                AppTexts.seeAll,
-                                style: AppTextStyle.bodySmallBold
-                                    .copyWith(color: AppColors.secondary500),
+                                          .discoverMainModel
+                                          ?.suggestedParties?[index]
+                                          .details
+                                          ?.name ??
+                                      "",
+                                ),
+                                about: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedParties?[index]
+                                        .page
+                                        ?.about ??
+                                    "",
+                                onTap: () {
+                                  discoverSearchController
+                                      .goToPartyDetailsScreen(
+                                          discoverSearchController
+                                              .discoverMainModel!
+                                              .suggestedParties![index]
+                                              .details!
+                                              .id!,
+                                          discoverSearchController
+                                              .discoverMainModel!
+                                              .suggestedParties![index]
+                                              .page!
+                                              .id!,
+                                          isPrivate: false);
+                                },
                               ),
-                            ),
-                          )
-                        ],
+                            );
+                          },
+                        ),
                       ),
-                    ),
-                    WidgetSpacer(
-                      height: 12.h,
-                    ),
-                    SizedBox(
-                      height: 160.h,
-                      width: double.infinity,
-                      child: ListView.builder(
-                        itemCount: discoverSearchController
-                            .discoverMainModel?.suggestedOrganizations!.length,
-                        shrinkWrap: true,
-                        scrollDirection: Axis.horizontal,
-                        padding: EdgeInsets.only(right: 16.w),
-                        itemBuilder: (context, index) {
-                          return Container(
-                            margin: EdgeInsets.only(left: 16.w),
-                            child: CommonDiscoverCard(
-                              isPolitician: false,
-                              partyName: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedOrganizations?[index]
-                                      .details
-                                      ?.name ??
-                                  "",
-                              name: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedOrganizations?[index]
-                                      .details
-                                      ?.name ??
-                                  "",
-                              followers: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedOrganizations?[index]
-                                      .page
-                                      ?.followersCount
-                                      ?.toString() ??
-                                  "0",
-                              imageUrl: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedOrganizations![index]
-                                      .page
-                                      ?.profileImage ??
-                                  "",
-                              errorImage: splitFullNameToFirstAndLastName(
-                                discoverSearchController
+                      WidgetSpacer(
+                        height: 8.h,
+                      ),
+                    ],
+                  ),
+                if (discoverSearchController.discoverMainModel
+                        ?.suggestedOrganizations?.isNotEmpty ??
+                    false)
+                  Column(
+                    children: [
+                      CommonDividerLightColor(
+                        padding: 16.w,
+                        height: 20.h,
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              AppTexts.organizations,
+                              style: AppTextStyle.headingH6,
+                            ),
+                            Material(
+                              color: Colors.white,
+                              child: InkWell(
+                                onTap: () {
+                                  if (discoverSearchController
+                                          .suggestedOrganizationsListing
+                                          ?.isEmpty ??
+                                      true) {
+                                    discoverSearchController
+                                        .getSuggestedSeeAllListing(
+                                            updatePage: false,
+                                            pageType: PageTypeEnums
+                                                .Organization.name);
+                                  }
+                                  Get.toNamed(routeDiscoverMore, arguments: {
+                                    "pageType": PageTypeEnums.Organization.name,
+                                    "hideAppBar": false,
+                                  });
+                                },
+                                child: Text(
+                                  AppTexts.seeAll,
+                                  style: AppTextStyle.bodySmallBold
+                                      .copyWith(color: AppColors.secondary500),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      WidgetSpacer(
+                        height: 12.h,
+                      ),
+                      SizedBox(
+                        height: 160.h,
+                        width: double.infinity,
+                        child: ListView.builder(
+                          itemCount: discoverSearchController.discoverMainModel
+                              ?.suggestedOrganizations!.length,
+                          shrinkWrap: true,
+                          scrollDirection: Axis.horizontal,
+                          padding: EdgeInsets.only(right: 16.w),
+                          itemBuilder: (context, index) {
+                            return Container(
+                              margin: EdgeInsets.only(left: 16.w),
+                              child: CommonDiscoverCard(
+                                isPolitician: false,
+                                partyName: discoverSearchController
                                         .discoverMainModel
                                         ?.suggestedOrganizations?[index]
                                         .details
                                         ?.name ??
                                     "",
-                              ),
-                              isFollowed: discoverSearchController
+                                name: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedOrganizations?[index]
+                                        .details
+                                        ?.name ??
+                                    "",
+                                followers: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedOrganizations?[index]
+                                        .page
+                                        ?.followersCount
+                                        ?.toString() ??
+                                    "0",
+                                imageUrl: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedOrganizations![index]
+                                        .page
+                                        ?.profileImage ??
+                                    "",
+                                errorImage: splitFullNameToFirstAndLastName(
+                                  discoverSearchController
                                           .discoverMainModel
                                           ?.suggestedOrganizations?[index]
-                                          .page
-                                          ?.isFollowed ==
-                                      true
-                                  ? 1
-                                  : 0,
-                              followOnTap: () {
-                                discoverSearchController.followUnFollowOnTap(
-                                    discoverSearchController
-                                                .discoverMainModel
-                                                ?.suggestedOrganizations?[index]
-                                                .page
-                                                ?.isFollowed ==
-                                            true
-                                        ? 1
-                                        : 0,
-                                    PageTypeEnums.Page.name,
-                                    discoverSearchController
-                                        .discoverMainModel!
-                                        .suggestedOrganizations![index]
+                                          .details
+                                          ?.name ??
+                                      "",
+                                ),
+                                isFollowed: discoverSearchController
+                                            .discoverMainModel
+                                            ?.suggestedOrganizations?[index]
+                                            .page
+                                            ?.isFollowed ==
+                                        true
+                                    ? 1
+                                    : 0,
+                                followOnTap: () {
+                                  discoverSearchController.followUnFollowOnTap(
+                                      discoverSearchController
+                                                  .discoverMainModel
+                                                  ?.suggestedOrganizations?[
+                                                      index]
+                                                  .page
+                                                  ?.isFollowed ==
+                                              true
+                                          ? 1
+                                          : 0,
+                                      PageTypeEnums.Page.name,
+                                      discoverSearchController
+                                          .discoverMainModel!
+                                          .suggestedOrganizations![index]
+                                          .page!
+                                          .id!,
+                                      Get.find<UserController>()
+                                          .userModel
+                                          .value
+                                          .id!,
+                                      PageTypeEnums.User.name,
+                                      pageType:
+                                          PageTypeEnums.Organization.name);
+                                },
+                                about: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedOrganizations![index]
                                         .page!
-                                        .id!,
-                                    Get.find<UserController>()
-                                        .userModel
-                                        .value
-                                        .id!,
-                                    PageTypeEnums.User.name,
-                                    pageType: PageTypeEnums.Organization.name);
-                              },
-                              about: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedOrganizations![index]
-                                      .page!
-                                      .about ??
-                                  "",
-                              onTap: () {
-                                discoverSearchController
-                                    .goToOrganizationDetailsScreen(
-                                        discoverSearchController
-                                            .discoverMainModel!
-                                            .suggestedOrganizations![index]
-                                            .details!
-                                            .id!,
-                                        discoverSearchController
-                                            .discoverMainModel!
-                                            .suggestedOrganizations![index]
-                                            .page!
-                                            .id!,
-                                        isPrivate: false);
-                              },
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                    WidgetSpacer(
-                      height: 8.h,
-                    ),
-                  ],
-                ),
-              if (discoverSearchController
-                      .discoverMainModel?.suggestedVendors?.isNotEmpty ??
-                  false)
-                Column(
-                  children: [
-                    CommonDividerLightColor(
-                      padding: 16.w,
-                      height: 20.h,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            AppTexts.vendors,
-                            style: AppTextStyle.headingH6,
-                          ),
-                          Material(
-                            color: Colors.white,
-                            child: InkWell(
-                              onTap: () {
-                                if (discoverSearchController
-                                        .suggestedVendorsListing?.isEmpty ??
-                                    true) {
+                                        .about ??
+                                    "",
+                                onTap: () {
                                   discoverSearchController
-                                      .getSuggestedSeeAllListing(
-                                          updatePage: false,
-                                          pageType: PageTypeEnums.Vendor.name);
-                                }
-                                Get.toNamed(routeDiscoverMore, arguments: {
-                                  "pageType": PageTypeEnums.Vendor.name,
-                                  "hideAppBar": false,
-                                });
-                              },
-                              child: Text(
-                                AppTexts.seeAll,
-                                style: AppTextStyle.bodySmallBold
-                                    .copyWith(color: AppColors.secondary500),
+                                      .goToOrganizationDetailsScreen(
+                                          discoverSearchController
+                                              .discoverMainModel!
+                                              .suggestedOrganizations![index]
+                                              .details!
+                                              .id!,
+                                          discoverSearchController
+                                              .discoverMainModel!
+                                              .suggestedOrganizations![index]
+                                              .page!
+                                              .id!,
+                                          isPrivate: false);
+                                },
                               ),
-                            ),
-                          )
-                        ],
+                            );
+                          },
+                        ),
                       ),
-                    ),
-                    WidgetSpacer(
-                      height: 12.h,
-                    ),
-                    SizedBox(
-                      height: 160.h,
-                      width: double.infinity,
-                      child: ListView.builder(
-                        itemCount: discoverSearchController
-                            .discoverMainModel?.suggestedVendors!.length,
-                        shrinkWrap: true,
-                        scrollDirection: Axis.horizontal,
-                        padding: EdgeInsets.only(right: 16.w),
-                        itemBuilder: (context, index) {
-                          return Container(
-                            margin: EdgeInsets.only(left: 16.w),
-                            child: CommonDiscoverCard(
-                              isPolitician: false,
-                              partyName: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedVendors?[index]
-                                      .details
-                                      ?.name ??
-                                  "",
-                              name: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedVendors?[index]
-                                      .details
-                                      ?.name ??
-                                  "",
-                              followers: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedVendors?[index]
-                                      .page
-                                      ?.followersCount
-                                      ?.toString() ??
-                                  "0",
-                              isFollowed: discoverSearchController
-                                          .discoverMainModel
-                                          ?.suggestedVendors?[index]
-                                          .page
-                                          ?.isFollowed ==
-                                      true
-                                  ? 1
-                                  : 0,
-                              followOnTap: () {
-                                discoverSearchController.followUnFollowOnTap(
+                      WidgetSpacer(
+                        height: 8.h,
+                      ),
+                    ],
+                  ),
+                if (discoverSearchController
+                        .discoverMainModel?.suggestedVendors?.isNotEmpty ??
+                    false)
+                  Column(
+                    children: [
+                      CommonDividerLightColor(
+                        padding: 16.w,
+                        height: 20.h,
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              AppTexts.vendors,
+                              style: AppTextStyle.headingH6,
+                            ),
+                            Material(
+                              color: Colors.white,
+                              child: InkWell(
+                                onTap: () {
+                                  if (discoverSearchController
+                                          .suggestedVendorsListing?.isEmpty ??
+                                      true) {
                                     discoverSearchController
-                                                .discoverMainModel
-                                                ?.suggestedVendors?[index]
-                                                .page
-                                                ?.isFollowed ==
-                                            true
-                                        ? 1
-                                        : 0,
-                                    PageTypeEnums.Page.name,
-                                    discoverSearchController.discoverMainModel!
-                                        .suggestedVendors![index].page!.id!,
-                                    Get.find<UserController>()
-                                        .userModel
-                                        .value
-                                        .id!,
-                                    PageTypeEnums.User.name,
-                                    pageType: PageTypeEnums.Vendor.name);
-                              },
-                              imageUrl: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedVendors![index]
-                                      .page
-                                      ?.profileImage ??
-                                  "",
-                              errorImage: splitFullNameToFirstAndLastName(
-                                discoverSearchController
+                                        .getSuggestedSeeAllListing(
+                                            updatePage: false,
+                                            pageType:
+                                                PageTypeEnums.Vendor.name);
+                                  }
+                                  Get.toNamed(routeDiscoverMore, arguments: {
+                                    "pageType": PageTypeEnums.Vendor.name,
+                                    "hideAppBar": false,
+                                  });
+                                },
+                                child: Text(
+                                  AppTexts.seeAll,
+                                  style: AppTextStyle.bodySmallBold
+                                      .copyWith(color: AppColors.secondary500),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      WidgetSpacer(
+                        height: 12.h,
+                      ),
+                      SizedBox(
+                        height: 160.h,
+                        width: double.infinity,
+                        child: ListView.builder(
+                          itemCount: discoverSearchController
+                              .discoverMainModel?.suggestedVendors!.length,
+                          shrinkWrap: true,
+                          scrollDirection: Axis.horizontal,
+                          padding: EdgeInsets.only(right: 16.w),
+                          itemBuilder: (context, index) {
+                            return Container(
+                              margin: EdgeInsets.only(left: 16.w),
+                              child: CommonDiscoverCard(
+                                isPolitician: false,
+                                partyName: discoverSearchController
                                         .discoverMainModel
                                         ?.suggestedVendors?[index]
                                         .details
                                         ?.name ??
                                     "",
+                                name: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedVendors?[index]
+                                        .details
+                                        ?.name ??
+                                    "",
+                                followers: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedVendors?[index]
+                                        .page
+                                        ?.followersCount
+                                        ?.toString() ??
+                                    "0",
+                                isFollowed: discoverSearchController
+                                            .discoverMainModel
+                                            ?.suggestedVendors?[index]
+                                            .page
+                                            ?.isFollowed ==
+                                        true
+                                    ? 1
+                                    : 0,
+                                followOnTap: () {
+                                  discoverSearchController.followUnFollowOnTap(
+                                      discoverSearchController
+                                                  .discoverMainModel
+                                                  ?.suggestedVendors?[index]
+                                                  .page
+                                                  ?.isFollowed ==
+                                              true
+                                          ? 1
+                                          : 0,
+                                      PageTypeEnums.Page.name,
+                                      discoverSearchController
+                                          .discoverMainModel!
+                                          .suggestedVendors![index]
+                                          .page!
+                                          .id!,
+                                      Get.find<UserController>()
+                                          .userModel
+                                          .value
+                                          .id!,
+                                      PageTypeEnums.User.name,
+                                      pageType: PageTypeEnums.Vendor.name);
+                                },
+                                imageUrl: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedVendors![index]
+                                        .page
+                                        ?.profileImage ??
+                                    "",
+                                errorImage: splitFullNameToFirstAndLastName(
+                                  discoverSearchController
+                                          .discoverMainModel
+                                          ?.suggestedVendors?[index]
+                                          .details
+                                          ?.name ??
+                                      "",
+                                ),
+                                about: discoverSearchController
+                                        .discoverMainModel
+                                        ?.suggestedVendors![index]
+                                        .page!
+                                        .about ??
+                                    "",
+                                onTap: () {
+                                  discoverSearchController
+                                      .goToVendorDetailsScreen(
+                                          discoverSearchController
+                                              .discoverMainModel!
+                                              .suggestedVendors![index]
+                                              .details!
+                                              .id!,
+                                          discoverSearchController
+                                              .discoverMainModel!
+                                              .suggestedVendors![index]
+                                              .page!
+                                              .id!);
+                                },
                               ),
-                              about: discoverSearchController.discoverMainModel
-                                      ?.suggestedVendors![index].page!.about ??
-                                  "",
-                              onTap: () {
-                                discoverSearchController
-                                    .goToVendorDetailsScreen(
-                                        discoverSearchController
-                                            .discoverMainModel!
-                                            .suggestedVendors![index]
-                                            .details!
-                                            .id!,
-                                        discoverSearchController
-                                            .discoverMainModel!
-                                            .suggestedVendors![index]
-                                            .page!
-                                            .id!);
-                              },
-                            ),
-                          );
-                        },
+                            );
+                          },
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              if ((discoverSearchController
-                          .discoverMainModel?.suggestedPoliticians?.isEmpty ??
-                      true) &&
-                  (discoverSearchController.discoverMainModel?.suggestedParties?.isEmpty ??
-                      true) &&
-                  (discoverSearchController
-                          .discoverMainModel?.suggestedVendors?.isEmpty ??
-                      true) &&
-                  (discoverSearchController
-                          .discoverMainModel?.suggestedOrganizations?.isEmpty ??
-                      true) &&
-                  (discoverSearchController
-                          .discoverMainModel?.suggestedUsers?.isEmpty ??
-                      true))
-                const Center(
-                  child: NoPoliticianExist(
-                    title: "No data found",
-                    subTitle: "No data found under discover section",
+                    ],
                   ),
+                if ((discoverSearchController.discoverMainModel?.suggestedPoliticians?.isEmpty ?? true) &&
+                    (discoverSearchController
+                            .discoverMainModel?.suggestedParties?.isEmpty ??
+                        true) &&
+                    (discoverSearchController.discoverMainModel?.suggestedVendors
+                            ?.isEmpty ??
+                        true) &&
+                    (discoverSearchController.discoverMainModel
+                            ?.suggestedOrganizations?.isEmpty ??
+                        true) &&
+                    (discoverSearchController
+                            .discoverMainModel?.suggestedUsers?.isEmpty ??
+                        true))
+                  const Center(
+                    child: NoPoliticianExist(
+                      title: "No data found",
+                      subTitle: "No data found under discover section",
+                    ),
+                  ),
+                WidgetSpacer(
+                  height: 38.h,
                 ),
-              WidgetSpacer(
-                height: 38.h,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       );

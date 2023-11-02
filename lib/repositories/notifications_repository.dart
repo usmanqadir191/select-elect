@@ -23,19 +23,40 @@ class NotificationsRepository extends ApiHelper {
 
   ///function to mark as read a single or all notifications list
   ///
-  Future<GeneralResponseModel?>? markAsReadOneOrAll(int? id,
+  Future<GeneralResponseModel?>? markAsReadOneOrAllRepo(int? id,
       {Map<String, dynamic>? params}) async {
     try {
-      dynamic resultData = await super.get(
+      dynamic resultData = await super.put(
           "markAsReadNotifications",
           id == null
               ? super.getApiUrls()[markAsReadNotification]!
               : Uri.parse("${super.getApiUrls()[markAsReadNotification]!}$id"),
-          super.getAuthHeader());
+          super.getAuthHeader(),
+          {});
       log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in mark as read notifications api repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///function to mark as unread a single or all notifications list
+  ///
+  Future<GeneralResponseModel?>? markAllAsUnReadRepo(int? id,
+      {Map<String, dynamic>? params}) async {
+    try {
+      dynamic resultData = await super.get(
+          "markAsUnreadNotifications",
+          id == null
+              ? super.getApiUrls()[markAsUnreadNotification]!
+              : Uri.parse(
+                  "${super.getApiUrls()[markAsUnreadNotification]!}$id"),
+          super.getAuthHeader());
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in mark as un read notifications api repo => ${e.toString()}");
       return null;
     }
   }

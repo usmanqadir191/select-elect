@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -11,6 +10,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/filter_chip/common_filter_chip.dart';
@@ -19,7 +19,6 @@ import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/notification/component/notification_widget.dart';
 import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
-import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class NotificationScreen extends StatelessWidget {
@@ -54,13 +53,13 @@ class NotificationScreen extends StatelessWidget {
                 [AppTexts.markAllAsUnread, AppAssets.envelope],
               ],
               width: 150.w,
-              onSelected: (value) async {
+              onSelected: (value) {
                 if (value == 0) {
-                  await shareIndent("Joseph R.Biden", "text");
+                  Get.find<NotificationController>()
+                      .markAsReadNotificationsRequest(null);
                 } else if (value == 1) {
-                  FlutterClipboard.copy('Joseph R.Biden').then((value) {
-                    Util.showToast("Copied");
-                  });
+                  Get.find<NotificationController>()
+                      .markAsUnreadNotificationsRequest(null);
                 }
               },
             ),
@@ -208,6 +207,10 @@ class NotificationScreen extends StatelessWidget {
                         title: notificationCon.notifications?[index].title,
                         description:
                             notificationCon.notifications?[index].description,
+                        unRead: notificationCon.notifications?[index].status ==
+                                NotificationStatuses.read.name
+                            ? false
+                            : true,
                         name:
                             notificationCon.notifications?[index].resourceName,
                       ),

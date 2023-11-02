@@ -5,6 +5,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_notification_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
@@ -108,6 +109,82 @@ class NotificationController extends GetxController implements GetxService {
       }
     } catch (e) {
       log("exception in save user info request: ${e.toString()}");
+    }
+  }
+
+  ///function to mark as read a single or all notifications as read
+  ///
+  markAsReadNotificationsRequest(int? notificationId) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await NotificationsRepository()
+              .markAsReadOneOrAllRepo(notificationId);
+      if (generalResponseModel?.status?.success == true) {
+        ///TODO of mark all as read success
+        updateNotificationsStatusToRead(notificationId);
+      }
+    } catch (e) {
+      log("exception in mark as read notifications request: ${e.toString()}");
+    }
+    Util.dismiss();
+    update();
+  }
+
+  ///function to mark as unread a single or all notifications as read
+  ///
+  markAsUnreadNotificationsRequest(int? notificationId) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await NotificationsRepository().markAllAsUnReadRepo(notificationId);
+      if (generalResponseModel?.status?.success == true) {
+        ///TODO of mark as unread success request
+        updateNotificationsStatusToUnRead(notificationId);
+      }
+    } catch (e) {
+      log("exception in mark as unread notifications request: ${e.toString()}");
+    }
+    Util.dismiss();
+    update();
+  }
+
+  ///update single or all notifications status to read
+  ///
+  updateNotificationsStatusToRead(int? id) {
+    notifications ??= [];
+    if (id != null) {
+      int index =
+          notifications!.indexWhere((notification) => notification.id == id);
+      if (index != -1) {
+        notifications![index].status = NotificationStatuses.read.name;
+        update();
+      }
+    } else {
+      for (var notification in notifications!) {
+        notification.status = NotificationStatuses.read.name;
+      }
+      update();
+    }
+  }
+
+  ///update single or all notifications status to read
+  ///
+  updateNotificationsStatusToUnRead(int? id) {
+    notifications ??= [];
+    if (id != null) {
+      int index =
+          notifications!.indexWhere((notification) => notification.id == id);
+      if (index != -1) {
+        notifications![index].status = NotificationStatuses.unread.name;
+        update();
+      }
+    } else {
+      notifications!.every((element) {
+        element.status = NotificationStatuses.unread.name;
+        return true;
+      });
+      update();
     }
   }
 }

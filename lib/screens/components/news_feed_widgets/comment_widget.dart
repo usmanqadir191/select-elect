@@ -45,22 +45,25 @@ class CommentWidget extends StatelessWidget {
                     "${data?[index!].user?.firstName ?? ""} ${data?[index!].user?.lastName ?? ""}"),
               ),
             ),
-        avatarChild: (context, data) => PreferredSize(
-              preferredSize: Size(40.w, 40.h),
-              child: UserAvatar(
-                radius: 20.h,
-                imagePath: data.user?.profileImage,
-                errorText: splitFullNameToFirstAndLastName(
-                    (data.user?.firstName ?? "@") +
-                        " " +
-                        (data.user?.lastName ?? "")),
-              ),
-            ),
+        avatarChild: (context, data) =>
+            PreferredSize(preferredSize: Size(0.w, 40.h), child: SizedBox()
+                // UserAvatar(
+                //   radius: 20.h,
+                //   imagePath: data.user?.profileImage,
+                //   errorText: splitFullNameToFirstAndLastName(
+                //       (data.user?.firstName ?? "@") +
+                //           " " +
+                //           (data.user?.lastName ?? "")),
+                // ),
+                ),
         contentChild: (context, data) {
-          return CommentContent(
-            commentModel: data,
-            isChild: true,
-            id: DateTime.now().microsecondsSinceEpoch.toString(),
+          return CommentWidget(
+            comment: data,
+            comments: [data],
+            index: 0,
+            hasChild: data.replies != null && (data.replies.isNotEmpty ?? false)
+                ? true
+                : false,
           );
         },
         contentRoot: (context, data) {

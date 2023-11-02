@@ -18,10 +18,10 @@ import 'package:select_elect/utils/util.dart';
 class ApiHelper {
   ///base url for APIs request
   ///
-  String baseURL = baseUrlForDevelopment;
+  String baseURL = baseUrlForStaging;
   String devBaseURL = baseUrlForDevelopment;
   String stagingTestingBaseURL = baseUrlForStaging;
-  String imagesBaseUrl = imagesBaseUrlDev;
+  String imagesBaseUrl = imagesBaseUrlTestingStaging;
   String imagesDevBaseURL = imagesBaseUrlDev;
 
   ///Authentication API's end points
@@ -131,6 +131,7 @@ class ApiHelper {
   ///
   String notificationsListing = "notifications";
   String markAsReadNotification = "notifications/";
+  String markAsUnreadNotification = "notifications/";
   String saveUserDevice = "user/device";
 
   ///position on issues end points
@@ -541,6 +542,7 @@ class ApiHelper {
     params.addAll(defaultQueryParams);
     params.update("page", (value) => pageNumber.toString());
     params.update("perPage", (value) => perPage.toString());
+    params.update("sortField", (value) => sortField.toString());
     params.update("sortField", (value) => sortField.toString());
     if (isPublic != null) {
       params.addAll({"is_public": isPublic.toString()});

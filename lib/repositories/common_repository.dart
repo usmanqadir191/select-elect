@@ -392,6 +392,23 @@ class CommonRepository extends ApiHelper {
   ///delete comment request
   ///
 
+  deletePostRepoRequest(int id) async {
+    try {
+      dynamic resultData = await super.delete(
+        "delete post",
+        Uri.parse("${super.getApiUrls()[deletePost]!}$id"),
+        super.getAuthHeader(),
+      );
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in delete a post repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///delete comment request
+  ///
   deleteCommentRepoRequest(int id) async {
     try {
       dynamic resultData = await super.delete(

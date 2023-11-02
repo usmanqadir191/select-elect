@@ -1355,6 +1355,7 @@ class PartyController extends GetxController
                 int.parse(partyDetail!.ideology!.id.toString()));
       }
       if (partyDetail?.ideologyId != null) {
+        log("in ideology data assignment => ${partyDetail?.ideologyId}");
         localAddParty.value.partyDetails.ideology =
             Get.find<AppConfigController>().getOrganizationIdeologyFromId(
                 int.parse(partyDetail!.ideologyId.toString()));
