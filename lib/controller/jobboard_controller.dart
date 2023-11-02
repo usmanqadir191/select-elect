@@ -4,7 +4,6 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/politician_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
@@ -13,6 +12,7 @@ import 'package:select_elect/model/global/global_jobs_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/local/JobMd/apply_job_model.dart';
 import 'package:select_elect/model/local/JobMd/create_job_model.dart';
+import 'package:select_elect/model/local/JobMd/job_search.dart';
 import 'package:select_elect/repositories/job_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -25,12 +25,13 @@ class JobBoardController extends GetxController {
   List<JobEducationMD> list = <JobEducationMD>[].obs;
   RxList<GlobalJobsModel> globalJobList = <GlobalJobsModel>[].obs;
   RxList<GlobalJobListingModel> globalMyListOfJob = <GlobalJobListingModel>[].obs;
-  Rx<GlobalJobListingModel> myJobDetail = GlobalJobListingModel().obs;
+  GlobalJobListingModel? myJobDetail;
   Rx<ApplyJobModel> localApplyJob = ApplyJobModel().obs;
   JobRepository jobRepository = JobRepository();
   GlobalPaginationModel myJobPagination = GlobalPaginationModel();
   TextEditingController jobExpiryAt = TextEditingController();
   ScrollController jobScrollController = ScrollController();
+  Rx<JobSearchModel> jobSearchModel = JobSearchModel().obs;
 
   String dateForApi = "";
   RxBool isPrivate = false.obs;
@@ -216,20 +217,42 @@ class JobBoardController extends GetxController {
       GeneralResponseModel? generalResponseModel =
           await jobRepository.getJobDetailRepo(id);
       if (generalResponseModel?.status?.success == true) {
-        myJobDetail.value =
-            GlobalJobListingModel.fromJson(generalResponseModel?.data ?? {});
+        myJobDetail = GlobalJobListingModel.fromJson(generalResponseModel?.data ?? {});
+
+        update();
+        log(myJobDetail!.toJson().toString());
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        myJobDetail = GlobalJobListingModel();
+        Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
+      } else {
+        myJobDetail = GlobalJobListingModel();
+        Util.showToast(AppTexts.errorTryAGainLater);
+        update();
+      }
+    } catch (e) {
+      log("exception in job detail request => ${e.toString()}");
+      myJobDetail = GlobalJobListingModel();
+    }
+    update();
+  }
+
+  deleteJobRequest(int id) async {
+    try {
+      GeneralResponseModel? generalResponseModel = await jobRepository.deleteJobRepo(id);
+      if (generalResponseModel?.status?.success == true) {
+        globalMyListOfJob.removeWhere((element) => element.id == id);
+        // myJobDetail.value =
+        //     GlobalJobListingModel.fromJson(generalResponseModel?.data ?? {});
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
-        myJobDetail.value = GlobalJobListingModel();
         Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
       } else {
-        myJobDetail.value = GlobalJobListingModel();
         Util.showToast(AppTexts.errorTryAGainLater);
       }
     } catch (e) {
       log("exception in job detail request => ${e.toString()}");
-      myJobDetail.value = GlobalJobListingModel();
     }
     update();
   }

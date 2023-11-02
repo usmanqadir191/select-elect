@@ -55,11 +55,11 @@ class JobDetails extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      jobController.myJobDetail.value.title ?? "",
+                      jobController.myJobDetail?.title ?? "",
                       style: AppTextStyle.headingsH5,
                     ),
                     Text(
-                      "${jobController.myJobDetail.value.city?.name ?? ""} , ${jobController.myJobDetail.value.state?.state ?? ""} · ${postTimeFormat(jobController.myJobDetail.value.createdAt ?? DateTime.now().toString())}",
+                      "${jobController.myJobDetail?.city?.name ?? ""} , ${jobController.myJobDetail?.state?.state ?? ""} · ${postTimeFormat(jobController.myJobDetail?.createdAt ?? DateTime.now().toString())}",
                       style: AppTextStyle.bodySmallRegular.copyWith(
                         color: AppColors.generalSecondary,
                       ),
@@ -75,7 +75,7 @@ class JobDetails extends StatelessWidget {
                               color: AppColors.primary100,
                               borderRadius: BorderRadius.circular(400.r)),
                           child: Text(
-                            jobController.myJobDetail.value.jobCategory ?? "",
+                            jobController.myJobDetail?.jobCategory ?? "",
                             style: AppTextStyle.captionMedium.copyWith(
                               color: AppColors.primary700,
                             ),
@@ -90,7 +90,7 @@ class JobDetails extends StatelessWidget {
                               color: AppColors.secondary100,
                               borderRadius: BorderRadius.circular(400.r)),
                           child: Text(
-                            jobController.myJobDetail.value.jobType ?? "",
+                            jobController.myJobDetail?.jobType ?? "",
                             style: AppTextStyle.captionMedium.copyWith(
                               color: AppColors.secondary,
                             ),
@@ -105,7 +105,7 @@ class JobDetails extends StatelessWidget {
                               color: AppColors.statesSuccess100,
                               borderRadius: BorderRadius.circular(400.r)),
                           child: Text(
-                            "${jobController.myJobDetail.value.minSalary ?? ""}-${jobController.myJobDetail.value.maxSalary ?? ""}/${jobController.myJobDetail.value.salaryType ?? ""}",
+                            "${jobController.myJobDetail?.minSalary ?? ""}-${jobController.myJobDetail?.maxSalary ?? ""}/${jobController.myJobDetail?.salaryType ?? ""}",
                             style: AppTextStyle.captionMedium.copyWith(
                               color: AppColors.statesSuccess500,
                             ),
@@ -120,12 +120,11 @@ class JobDetails extends StatelessWidget {
                       children: [
                         ClipOval(
                           child: CommonCacheNetworkLetter(
-                            imgUrl:
-                                jobController.myJobDetail.value.user?.profileImage ?? "",
+                            imgUrl: jobController.myJobDetail?.user?.profileImage ?? "",
                             width: 24.h,
                             height: 24.h,
                             errorImg: splitFullNameToFirstAndLastName(
-                                jobController.myJobDetail.value.title ?? ""),
+                                jobController.myJobDetail?.title ?? ""),
                             isPending: false,
                           ),
                         ),
@@ -134,7 +133,7 @@ class JobDetails extends StatelessWidget {
                         ),
                         Expanded(
                           child: Text(
-                            jobController.myJobDetail.value.user?.firstName ?? "",
+                            jobController.myJobDetail?.user?.firstName ?? "",
                             style: AppTextStyle.bodyNormalMedium,
                           ),
                         ),
@@ -144,7 +143,7 @@ class JobDetails extends StatelessWidget {
                       height: 24.h,
                     ),
                     Text(
-                      "Expires at ${DateFormat('dd MMM, y').format(DateTime.parse(jobController.myJobDetail.value.expirationDate ?? ""))}",
+                      "Expires at ${DateFormat('dd MMM, y').format(DateTime.parse(jobController.myJobDetail?.expirationDate ?? ""))}",
                       style: AppTextStyle.bodySmallRegular.copyWith(
                         color: AppColors.generalSecondary,
                       ),
@@ -176,7 +175,7 @@ class JobDetails extends StatelessWidget {
                       height: 8.h,
                     ),
                     Text(
-                      jobController.myJobDetail.value.description ?? "",
+                      jobController.myJobDetail?.description ?? "",
                       style: AppTextStyle.bodyNormalRegular
                           .copyWith(color: AppColors.generalSecondary),
                     ),

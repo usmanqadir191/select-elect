@@ -5,6 +5,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/JobMd/create_job_model.dart';
 
 class JobRepository extends ApiHelper {
+  ///post job
   Future<GeneralResponseModel?> postNewJob(
       CreateJobModel createJobModel, String userId) async {
     try {
@@ -31,6 +32,7 @@ class JobRepository extends ApiHelper {
     }
   }
 
+  ///get job listing
   Future<GeneralResponseModel?> getMyJobListing(
       {Map<String, dynamic>? queryParams = ApiHelper.jobQueryParams}) async {
     dynamic resultData = await super.get(
@@ -42,6 +44,7 @@ class JobRepository extends ApiHelper {
     return GeneralResponseModel.fromJson(resultData);
   }
 
+  ///get job detail
   Future<GeneralResponseModel?> getJobDetailRepo(int id) async {
     try {
       dynamic resultData = await super.get("get jobs detail",
@@ -50,6 +53,19 @@ class JobRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get job detail exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///delete job
+  Future<GeneralResponseModel?> deleteJobRepo(int id) async {
+    try {
+      dynamic resultData = await super.delete("delete job",
+          Uri.parse("${super.getApiUrls()[deleteJob]!}/$id"), super.getAuthHeader());
+      log(resultData.toString());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("delete job exception => ${e.toString()}");
       return null;
     }
   }
