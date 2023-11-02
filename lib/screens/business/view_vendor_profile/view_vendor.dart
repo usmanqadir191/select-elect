@@ -19,8 +19,8 @@ import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
-import 'package:select_elect/screens/vendor/view_vendor_profile/component/vendor_stat.dart';
-import 'package:select_elect/screens/vendor/view_vendor_profile/vendor_view_detail.dart';
+import 'package:select_elect/screens/business/view_vendor_profile/component/vendor_stat.dart';
+import 'package:select_elect/screens/business/view_vendor_profile/vendor_view_detail.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 

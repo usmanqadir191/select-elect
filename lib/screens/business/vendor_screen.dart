@@ -9,8 +9,8 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
-import 'package:select_elect/screens/vendor/following_vendors_listing.dart';
-import 'package:select_elect/screens/vendor/vendor_listing.dart';
+import 'package:select_elect/screens/business/following_vendors_listing.dart';
+import 'package:select_elect/screens/business/business_listing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class VendorScreen extends StatelessWidget {
@@ -42,8 +42,7 @@ class VendorScreen extends StatelessWidget {
             children: [
               commonTabBar(politiciansTab,
                   // controller: partyController.tabController,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
               Expanded(
                 child: Container(
                   color: AppColors.background,
@@ -51,7 +50,7 @@ class VendorScreen extends StatelessWidget {
                     // controller: partyController.tabController,
                     children: [
                       FollowingVendorsListing(),
-                      VendorListing(),
+                      BusinessListing(),
                       // DiscoverMore(
                       //   type: PageTypeEnums.Vendor.name,
                       //   hideAppBar: true,

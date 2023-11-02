@@ -91,16 +91,16 @@ import 'package:select_elect/screens/user_profile/edit_user_profile/edit_user_ab
 import 'package:select_elect/screens/user_profile/edit_user_profile/edit_user_details.dart';
 import 'package:select_elect/screens/user_profile/edit_user_profile/edit_user_profile.dart';
 import 'package:select_elect/screens/user_profile/user_profile.dart';
-import 'package:select_elect/screens/vendor/add_vendor/add_new_vendor.dart';
-import 'package:select_elect/screens/vendor/add_vendor/contact_info.dart';
-import 'package:select_elect/screens/vendor/add_vendor/intro_vendor.dart';
-import 'package:select_elect/screens/vendor/add_vendor/vendor_details.dart';
-import 'package:select_elect/screens/vendor/add_vendor/vendor_form_scucess.dart';
-import 'package:select_elect/screens/vendor/add_vendor/vendor_verify_document.dart';
-import 'package:select_elect/screens/vendor/edit_vendor/edit_vendor_profile.dart';
-import 'package:select_elect/screens/vendor/vendor_screen.dart';
-import 'package:select_elect/screens/vendor/view_vendor_profile/vendor_all_stats/vendor_stats.dart';
-import 'package:select_elect/screens/vendor/view_vendor_profile/view_vendor.dart';
+import 'package:select_elect/screens/business/add_business/add_new_business.dart';
+import 'package:select_elect/screens/business/add_business/contact_info.dart';
+import 'package:select_elect/screens/business/add_business/intro_business.dart';
+import 'package:select_elect/screens/business/add_business/vendor_details.dart';
+import 'package:select_elect/screens/business/add_business/vendor_form_scucess.dart';
+import 'package:select_elect/screens/business/add_business/vendor_verify_document.dart';
+import 'package:select_elect/screens/business/edit_vendor/edit_vendor_profile.dart';
+import 'package:select_elect/screens/business/vendor_screen.dart';
+import 'package:select_elect/screens/business/view_vendor_profile/vendor_all_stats/vendor_stats.dart';
+import 'package:select_elect/screens/business/view_vendor_profile/view_vendor.dart';
 import 'package:select_elect/utils/keyboard_dismiss.dart';
 
 import '../screens/components/media_preview/image_preview.dart';
@@ -546,7 +546,7 @@ class Routes {
         })),
     GetPage(
       name: routeIntroVendor,
-      page: () => const TKDismiss(IntroduceVendor()),
+      page: () => const TKDismiss(IntroduceBusiness()),
     ),
     GetPage(
       name: routeAddAnVendor,

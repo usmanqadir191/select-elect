@@ -14,8 +14,8 @@ import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/util.dart';
 
-class IntroduceVendor extends StatelessWidget {
-  const IntroduceVendor({
+class IntroduceBusiness extends StatelessWidget {
+  const IntroduceBusiness({
     super.key,
   });
 

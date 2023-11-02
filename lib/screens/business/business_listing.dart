@@ -10,8 +10,8 @@ import 'package:select_elect/screens/politicians/components/no_politician_exists
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
-class VendorListing extends StatelessWidget {
-  const VendorListing({super.key});
+class BusinessListing extends StatelessWidget {
+  const BusinessListing({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -37,42 +37,37 @@ class VendorListing extends StatelessWidget {
                           subTitle: AppTexts.tapButtonToCreateVendors,
                         )
                       : ListView.builder(
-                          controller:
-                              vendorController.myVendorsScrollController,
+                          controller: vendorController.myVendorsScrollController,
                           itemCount: vendorController.myVendors!.length,
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
-                              imagePath: vendorController
-                                      .myVendors?[index].page?.profileImage ??
-                                  "",
+                              imagePath:
+                                  vendorController.myVendors?[index].page?.profileImage ??
+                                      "",
                               title: vendorController.myVendors?[index].name,
                               isImage: true,
                               errorImage: splitFullNameToFirstAndLastName(
-                                  vendorController.myVendors?[index].name ??
-                                      ""),
+                                  vendorController.myVendors?[index].name ?? ""),
                               onPressed: () {
                                 vendorController.vendorOrBusinessDetail = null;
                                 vendorController.currentVendorId?.value =
                                     vendorController.myVendors![index].id!;
                                 vendorController.update();
-                                vendorController
-                                    .getVendorOrBusinessDetailRequest(
-                                        vendorController.myVendors![index].id!);
+                                vendorController.getVendorOrBusinessDetailRequest(
+                                    vendorController.myVendors![index].id!);
                                 Get.toNamed(routeViewVendor, arguments: true);
                               },
-                              subTitle: vendorController
-                                  .myVendors?[index].page?.address,
-                              isVerified: vendorController
-                                          .myVendors?[index].page?.isOfficial ==
-                                      1
-                                  ? true
-                                  : false,
-                              isPending: vendorController
-                                          .myVendors?[index].page?.status ==
-                                      'non_verified'
-                                  ? true
-                                  : false,
+                              subTitle: vendorController.myVendors?[index].page?.address,
+                              isVerified:
+                                  vendorController.myVendors?[index].page?.isOfficial == 1
+                                      ? true
+                                      : false,
+                              isPending:
+                                  vendorController.myVendors?[index].page?.status ==
+                                          'non_verified'
+                                      ? true
+                                      : false,
                             );
                           }),
             ),
