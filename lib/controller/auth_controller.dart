@@ -2,8 +2,7 @@ import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:geocoding/geocoding.dart';
+
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
@@ -11,15 +10,12 @@ import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/auth_repository.dart';
-import 'package:geolocator/geolocator.dart';
-import 'package:select_elect/utils/util.dart';
 import '../helpers/enums.dart';
 
 class AuthenticationController extends GetxController implements GetxService {
   Rx<UserLocalModel> userLocaleModel = UserLocalModel().obs;
 
-  AuthenticationRepository authenticationRepository =
-      AuthenticationRepository();
+  AuthenticationRepository authenticationRepository = AuthenticationRepository();
   int baseUrlShiftingCounter = 0;
   RxBool isEmailSelected = true.obs;
   RxBool isSocialSignup = false.obs;
