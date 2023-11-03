@@ -27,6 +27,8 @@ import 'package:select_elect/screens/authentication/login_screen.dart';
 import 'package:select_elect/screens/authentication/otp_screen.dart';
 import 'package:select_elect/screens/authentication/sign_up.dart';
 import 'package:select_elect/screens/bottom_bar/bottom_bar.dart';
+import 'package:select_elect/screens/business/business_screen.dart';
+import 'package:select_elect/screens/business/business_search/business_search.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/discover/search.dart';
 import 'package:select_elect/screens/home/home.dart';
@@ -94,11 +96,10 @@ import 'package:select_elect/screens/user_profile/user_profile.dart';
 import 'package:select_elect/screens/business/add_business/add_new_business.dart';
 import 'package:select_elect/screens/business/add_business/contact_info.dart';
 import 'package:select_elect/screens/business/add_business/intro_business.dart';
-import 'package:select_elect/screens/business/add_business/vendor_details.dart';
+import 'package:select_elect/screens/business/add_business/business_details.dart';
 import 'package:select_elect/screens/business/add_business/vendor_form_scucess.dart';
 import 'package:select_elect/screens/business/add_business/vendor_verify_document.dart';
 import 'package:select_elect/screens/business/edit_vendor/edit_vendor_profile.dart';
-import 'package:select_elect/screens/business/vendor_screen.dart';
 import 'package:select_elect/screens/business/view_vendor_profile/vendor_all_stats/vendor_stats.dart';
 import 'package:select_elect/screens/business/view_vendor_profile/view_vendor.dart';
 import 'package:select_elect/utils/keyboard_dismiss.dart';
@@ -166,8 +167,8 @@ const routeVerifyPartyDocuments = '/PartyVerifyDocument';
 const routeOrganizationDetail = '/routeOrganizationDetail';
 const routeOrganizations = '/routeOrganizations';
 
-///vendor routes
-const routeVendorScreen = '/routeVendorScreen';
+///Business routes
+const routeBusinessScreen = '/routeBusinessScreen';
 const routeIntroVendor = '/vendorController';
 const routeAddAnVendor = '/routeAddAnVendor';
 const routeVendorSuccess = '/routeVendorSuccess';
@@ -177,6 +178,7 @@ const routeEditVendorProfile = '/routeEditVendorProfile';
 const routeVendorDetailForm = '/routeVendorDetailForm';
 const routeVendorContactInfo = '/routeVendorContactInfo';
 const routeVendorVerificationDocs = '/routeVendorVerificationDocs';
+const routeBusinessSearch = '/routeBusinessSearch';
 
 ///issues routes
 const routeIssuesScreen = '/routeIssuesScreen';
@@ -539,8 +541,8 @@ class Routes {
       )),
     ),
     GetPage(
-        name: routeVendorScreen,
-        page: () => const TKDismiss(VendorScreen()),
+        name: routeBusinessScreen,
+        page: () => const TKDismiss(BusinessScreen()),
         binding: BindingsBuilder(() {
           Get.lazyPut<VendorController>(() => VendorController());
         })),
@@ -566,7 +568,7 @@ class Routes {
     ),
     GetPage(
       name: routeVendorDetailForm,
-      page: () => TKDismiss(VendorDetails(
+      page: () => TKDismiss(BusinessDetails(
         showAppBar: Get.arguments as bool,
       )),
     ),
@@ -699,6 +701,10 @@ class Routes {
       page: () => TKDismiss(JobBoardSearch(
         fromPrivate: Get.arguments as bool,
       )),
+    ),
+    GetPage(
+      name: routeBusinessSearch,
+      page: () => const TKDismiss(BusinessSearch()),
     ),
   ];
 }

@@ -7,12 +7,12 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/screens/business/add_business/business_details.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_stepper.dart';
 import 'package:select_elect/screens/business/add_business/contact_info.dart';
 import 'package:select_elect/screens/business/add_business/upload_vendor_image.dart';
-import 'package:select_elect/screens/business/add_business/vendor_details.dart';
 import 'package:select_elect/screens/business/add_business/vendor_verify_document.dart';
 
 class AddNewVendor extends StatelessWidget {
@@ -115,8 +115,8 @@ class AddNewVendor extends StatelessWidget {
                 CustomStepper(
                     totalSteps: 4, currentStep: vendorController.currentStep.value),
                 if (vendorController.currentStep.value == 1)
-                  const Expanded(
-                      child: VendorDetails(
+                  Expanded(
+                      child: BusinessDetails(
                     showAppBar: false,
                   ))
                 else if (vendorController.currentStep.value == 2)

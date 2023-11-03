@@ -8,10 +8,11 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class JobFilter extends StatelessWidget {
   final String text;
-
+  final bool? showIcon;
   final Function() onTap;
   const JobFilter({
     super.key,
+    this.showIcon = true,
     required this.text,
     required this.onTap,
   });
@@ -32,15 +33,17 @@ class JobFilter extends StatelessWidget {
               text,
               style: AppTextStyle.captionMedium.copyWith(color: AppColors.generalPrimary),
             ),
-            WidgetSpacer(
-              width: 6.w,
-            ),
-            SvgPicture.asset(
-              AppAssets.caretDown,
-              width: 14.w,
-              height: 14.w,
-              color: AppColors.generalPrimary,
-            )
+            if (showIcon == true)
+              WidgetSpacer(
+                width: 6.w,
+              ),
+            if (showIcon == true)
+              SvgPicture.asset(
+                AppAssets.caretDown,
+                width: 14.w,
+                height: 14.w,
+                color: AppColors.generalPrimary,
+              )
           ],
         ),
       ),
@@ -50,10 +53,11 @@ class JobFilter extends StatelessWidget {
 
 class JobFilterFilled extends StatelessWidget {
   final String text;
-
+  final bool? isShowIcon;
   final Function() onTap;
   const JobFilterFilled({
     super.key,
+    this.isShowIcon = true,
     required this.text,
     required this.onTap,
   });
@@ -72,11 +76,13 @@ class JobFilterFilled extends StatelessWidget {
               text,
               style: AppTextStyle.captionMedium.copyWith(color: AppColors.white),
             ),
-            WidgetSpacer(
-              width: 6.w,
-            ),
-            SvgPicture.asset(AppAssets.cross,
-                width: 14.w, height: 14.w, color: AppColors.white)
+            if (isShowIcon == true)
+              WidgetSpacer(
+                width: 6.w,
+              ),
+            if (isShowIcon == true)
+              SvgPicture.asset(AppAssets.cross,
+                  width: 14.w, height: 14.w, color: AppColors.white)
           ],
         ),
       ),

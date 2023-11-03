@@ -50,8 +50,7 @@ class HomeFindBallot extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.location,
-                      style: AppTextStyle.bodySmallMedium
-                          .copyWith(fontSize: 14.sp),
+                      style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
                     ),
                     WidgetSpacer(
                       height: 8.h,
@@ -59,21 +58,18 @@ class HomeFindBallot extends StatelessWidget {
                     SizedBox(
                       height: 50.h,
                       child: GooglePlaceAutoCompleteTextField(
-                        textEditingController:
-                            homeController.addressSearchController,
+                        textEditingController: homeController.addressSearchController,
                         googleAPIKey: "AIzaSyCNbXXyMiOPWI58Rxm6Pj8AxnJ_ytYKToU",
-                        textStyle: AppTextStyle.bodyNormalRegular
-                            .copyWith(height: 1.6),
+                        textStyle: AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
 
                         inputDecoration: InputDecoration(
                             isDense: true,
                             focusedBorder: InputBorder.none,
                             hintStyle: AppTextStyle.bodyNormalRegular.copyWith(
-                                color: AppColors.generalPlaceHolder,
-                                fontSize: 14.sp),
+                                color: AppColors.generalPlaceHolder, fontSize: 14.sp),
                             hintText: "Kansas, USA",
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 6.w, vertical: 4.h),
+                            contentPadding:
+                                EdgeInsets.symmetric(horizontal: 6.w, vertical: 4.h),
                             enabledBorder: InputBorder.none,
                             border: InputBorder.none,
                             errorBorder: InputBorder.none,
@@ -126,8 +122,7 @@ class HomeFindBallot extends StatelessWidget {
                                 SizedBox(
                                   width: 7.w,
                                 ),
-                                Expanded(
-                                    child: Text(prediction.description ?? ""))
+                                Expanded(child: Text(prediction.description ?? ""))
                               ],
                             ),
                           );
@@ -140,15 +135,13 @@ class HomeFindBallot extends StatelessWidget {
                     WidgetSpacer(
                       height: 16.h,
                     ),
-                    GetBuilder<AppConfigController>(
-                        builder: (appConfigController) {
+                    GetBuilder<AppConfigController>(builder: (appConfigController) {
                       return CommonDropdownFormField(
                         label: AppTexts.electionYear,
                         hintText: Text(
                           AppTexts.yearY,
                           style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 14.sp,
-                              color: AppColors.generalPlaceHolder),
+                              fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                         ),
                         items: (appConfigController.positionsYears)
                             .map((String item) => DropdownMenuItem<String>(
@@ -162,8 +155,7 @@ class HomeFindBallot extends StatelessWidget {
                                 ))
                             .toList(),
                         value: homeController.findYourBallotYear ??
-                            ((appConfigController.positionsYears.isNotEmpty ??
-                                    false)
+                            ((appConfigController.positionsYears.isNotEmpty ?? false)
                                 ? appConfigController.positionsYears.first
                                 : null),
                         onChanged: (dynamic value) {
@@ -179,7 +171,6 @@ class HomeFindBallot extends StatelessWidget {
                               .toString()
                               .toLowerCase()
                               .contains(text.toString().toLowerCase());
-                          homeController.update();
                         },
                         onSaved: (dynamic value) {
                           homeController.findYourBallotYear = value;
@@ -196,24 +187,21 @@ class HomeFindBallot extends StatelessWidget {
                       child: MainButton(
                         title: AppTexts.search,
                         isActive: true,
-                        titleStyle: AppTextStyle.bodyNormalBold.copyWith(
-                            fontSize: 16.sp, color: AppColors.background),
+                        titleStyle: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.background),
                         onTap: () {
                           if (homeController.formKey.currentState!.validate()) {
                             homeController.formKey.currentState!.save();
                             homeController.findYourBallotListing = [];
                             homeController.update();
-                            if (homeController
-                                    .addressSearchController.text.isNotEmpty &&
-                                (homeController
-                                        .findYourBallotYear?.isNotEmpty ??
+                            if (homeController.addressSearchController.text.isNotEmpty &&
+                                (homeController.findYourBallotYear?.isNotEmpty ??
                                     false)) {
                               homeController.getFindYourBallotRequest(
                                   homeController.addressSearchController.text,
                                   homeController.findYourBallotYear!);
                             } else {
-                              Util.showErrorSnackBar(
-                                  "Add an address to proceed");
+                              Util.showErrorSnackBar("Add an address to proceed");
                             }
                           }
                         },

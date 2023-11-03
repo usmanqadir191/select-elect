@@ -123,7 +123,7 @@ class ProfileScreen extends StatelessWidget {
                                     .getSuggestedSeeAllListing(
                                         pageType: PageTypeEnums.Vendor.name);
                               }
-                              Get.toNamed(routeVendorScreen);
+                              Get.toNamed(routeBusinessScreen);
                             }
                           },
                           svg: AppAssets.vendorSvg,
