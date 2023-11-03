@@ -221,20 +221,16 @@ class DiscoverSearchController extends GetxController implements GetxService {
     });
   }
 
-  followUnFollowOnTap(int? isFollowed, String followableType, int followableId,
-      int followerableId, String followerableType,
+  followUnFollowOnTap(int? isFollowed, int followableId, int followerableId,
       {String? from = "Discover Main",
       String? pageType = "Politician",
       bool? isGeneralSearch = false}) {
     if (isFollowed == 1) {
-      unFollowOnTap(
-          followableType, followableId, followerableType, followerableId,
+      unFollowOnTap(followableId, followerableId,
           from: from, pageType: pageType, isGeneralSearch: isGeneralSearch);
     } else {
       followOnTap(
-        followableType,
         followableId,
-        followerableType,
         followerableId,
         from: from,
         pageType: pageType,
@@ -297,14 +293,13 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   /// follow on tap
   ///
-  followOnTap(String followableType, int followableId, String followerableType,
-      int followerableId,
+  followOnTap(int followableId, int followerableId,
       {String? from = "Discover Main",
       String? pageType = "Politician",
       bool? isGeneralSearch = false}) async {
     GeneralResponseModel? generalResponseModel =
         await Get.find<CommonApiController>()
-            .followRequest(followableType, followableId, followerableId);
+            .followRequest(followableId, followerableId);
     try {
       if (generalResponseModel?.status?.success == true) {
         if (pageType == PageTypeEnums.Politician.name) {
@@ -661,14 +656,13 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   /// unfollow on tap
   ///
-  unFollowOnTap(String followableType, int followableId,
-      String followerableType, int followerableId,
+  unFollowOnTap(int followableId, int followerableId,
       {String? from = "Discover Main",
       String? pageType = "Politician",
       bool? isGeneralSearch = false}) async {
     GeneralResponseModel? generalResponseModel =
         await Get.find<CommonApiController>()
-            .unfollowRequest(followableType, followableId, followerableId);
+            .unfollowRequest(followableId, followerableId);
     log("before try");
     try {
       if (generalResponseModel?.status?.success == true) {

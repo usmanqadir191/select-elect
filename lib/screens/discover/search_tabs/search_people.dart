@@ -102,7 +102,6 @@ class SearchPeople extends StatelessWidget {
                                               true
                                           ? 1
                                           : 0,
-                                      PageTypeEnums.User.name,
                                       discoverSearchController
                                           .discoverSearchModel!
                                           .suggestedUsers![index]
@@ -111,7 +110,6 @@ class SearchPeople extends StatelessWidget {
                                           .userModel
                                           .value
                                           .id!,
-                                      PageTypeEnums.User.name,
                                       pageType: PageTypeEnums.User.name,
                                       isGeneralSearch: isGeneral);
                                 }

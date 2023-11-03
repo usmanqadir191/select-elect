@@ -12,15 +12,16 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/business/products/products_listing.dart';
+import 'package:select_elect/screens/business/timeline.dart';
+import 'package:select_elect/screens/business/view_vendor_profile/component/vendor_stat.dart';
+import 'package:select_elect/screens/business/view_vendor_profile/vendor_view_detail.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
-import 'package:select_elect/screens/home_politician_profile/component/politician_timeline.dart';
-import 'package:select_elect/screens/business/view_vendor_profile/component/vendor_stat.dart';
-import 'package:select_elect/screens/business/view_vendor_profile/vendor_view_detail.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -60,7 +61,8 @@ class ViewVendorScreen extends StatelessWidget {
               onSelected: (value) async {
                 if (value == 0) {
                   await shareIndent(
-                      vendorController.vendorOrBusinessDetail?.name ?? " ", "text");
+                      vendorController.vendorOrBusinessDetail?.name ?? " ",
+                      "text");
                 } else if (value == 1) {
                   FlutterClipboard.copy(
                           vendorController.vendorOrBusinessDetail?.name ?? " ")
@@ -92,7 +94,8 @@ class ViewVendorScreen extends StatelessWidget {
                       floatHeaderSlivers: false,
                       headerSliverBuilder: (context, innerBoxIsScrolled) {
                         return [
-                          if (vendorController.vendorOrBusinessDetail?.page?.status ==
+                          if (vendorController
+                                      .vendorOrBusinessDetail?.page?.status ==
                                   "non_verified" &&
                               isPrivateView!)
                             SliverToBoxAdapter(
@@ -121,10 +124,12 @@ class ViewVendorScreen extends StatelessWidget {
                                   .vendorOrBusinessDetail?.page?.bannerImage,
                               profile: vendorController
                                   .vendorOrBusinessDetail?.page?.profileImage,
-                              errorImage: splitFullNameToFirstAndLastName(vendorController
-                                      .vendorOrBusinessDetail?.page?.displayName ??
-                                  ""),
-                              profilePicOnTap: vendorController.pickProfilePicture,
+                              errorImage: splitFullNameToFirstAndLastName(
+                                  vendorController.vendorOrBusinessDetail?.page
+                                          ?.displayName ??
+                                      ""),
+                              profilePicOnTap:
+                                  vendorController.pickProfilePicture,
                               coverPicOnTap: vendorController.pickCoverPicture,
                               isPublicView: !(isPrivateView!),
                             ),
@@ -137,13 +142,15 @@ class ViewVendorScreen extends StatelessWidget {
                           SliverToBoxAdapter(
                               child: VendorStats(
                             vendorName:
-                                vendorController.vendorOrBusinessDetail?.name ?? "",
-                            position:
-                                vendorController.vendorOrBusinessDetail?.isUnionShop == 1
-                                    ? "Union shop"
-                                    : "",
-                            followers: vendorController
-                                    .vendorOrBusinessDetail?.page?.followersCount
+                                vendorController.vendorOrBusinessDetail?.name ??
+                                    "",
+                            position: vendorController
+                                        .vendorOrBusinessDetail?.isUnionShop ==
+                                    1
+                                ? "Union shop"
+                                : "",
+                            followers: vendorController.vendorOrBusinessDetail
+                                    ?.page?.user?.followersCount
                                     .toString() ??
                                 "0",
                             likes: vendorController
@@ -151,20 +158,20 @@ class ViewVendorScreen extends StatelessWidget {
                                     ?.toString()
                                     .toString() ??
                                 "0",
-                            isLiked:
-                                vendorController.vendorOrBusinessDetail?.page?.isLiked,
-                            isFollowed:
-                                vendorController.vendorOrBusinessDetail?.page?.isFollowed,
-                            followOnTap: vendorController
-                                        .vendorOrBusinessDetail?.page?.isFollowed ==
+                            isLiked: vendorController
+                                .vendorOrBusinessDetail?.page?.isLiked,
+                            isFollowed: vendorController
+                                .vendorOrBusinessDetail?.page?.isFollowed,
+                            followOnTap: vendorController.vendorOrBusinessDetail
+                                        ?.page?.isFollowed ==
                                     true
                                 ? vendorController.unfollowButtonOnTap
                                 : vendorController.followButtonOnTap,
-                            likeOnTap:
-                                vendorController.vendorOrBusinessDetail?.page?.isLiked ==
-                                        true
-                                    ? vendorController.unlikeButtonOnTap
-                                    : vendorController.likeButtonOnTap,
+                            likeOnTap: vendorController.vendorOrBusinessDetail
+                                        ?.page?.isLiked ==
+                                    true
+                                ? vendorController.unlikeButtonOnTap
+                                : vendorController.likeButtonOnTap,
                             editProfileOnTap: () {
                               Get.toNamed(routeEditVendorProfile);
                             },
@@ -184,24 +191,18 @@ class ViewVendorScreen extends StatelessWidget {
                       },
                       body: Container(
                         color: AppColors.background,
-                        child: Column(
+                        child: const Column(
                           children: [
                             Expanded(
                               child: TabBarView(
                                 children: [
-                                  const VendorViewDetailTab(),
-                                  Center(
-                                    child: Text(
-                                      "No products available",
-                                      style: AppTextStyle.headingH6,
-                                    ),
+                                  VendorViewDetailTab(),
+                                  BusinessTimeLine(
+                                    fromProfile: true,
                                   ),
-                                  Center(
-                                    child: Text(
-                                      "No services available",
-                                      style: AppTextStyle.headingH6,
-                                    ),
-                                  ),
+                                  ProductsListing(
+                                    fromProfile: true,
+                                  )
                                 ],
                               ),
                             ),
@@ -233,7 +234,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

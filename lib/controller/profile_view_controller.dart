@@ -246,11 +246,10 @@ class ProfileViewController extends GetxController
     GeneralResponseModel? generalResponseModel;
     if (isFollowed == 1) {
       generalResponseModel = await Get.find<CommonApiController>()
-          .unfollowRequest(
-              PageTypeEnums.User.name, followableId, followerableId);
+          .unfollowRequest(followableId, followerableId);
     } else if (isFollowed == 0) {
       generalResponseModel = await Get.find<CommonApiController>()
-          .followRequest(PageTypeEnums.User.name, followableId, followerableId);
+          .followRequest(followableId, followerableId);
     }
     if (generalResponseModel?.status?.success == true) {
       if (isFollowed == 1) {

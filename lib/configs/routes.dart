@@ -27,6 +27,17 @@ import 'package:select_elect/screens/authentication/login_screen.dart';
 import 'package:select_elect/screens/authentication/otp_screen.dart';
 import 'package:select_elect/screens/authentication/sign_up.dart';
 import 'package:select_elect/screens/bottom_bar/bottom_bar.dart';
+import 'package:select_elect/screens/business/add_business/add_new_business.dart';
+import 'package:select_elect/screens/business/add_business/contact_info.dart';
+import 'package:select_elect/screens/business/add_business/intro_business.dart';
+import 'package:select_elect/screens/business/add_business/vendor_details.dart';
+import 'package:select_elect/screens/business/add_business/vendor_form_scucess.dart';
+import 'package:select_elect/screens/business/add_business/vendor_verify_document.dart';
+import 'package:select_elect/screens/business/edit_vendor/edit_vendor_profile.dart';
+import 'package:select_elect/screens/business/products/product_detail.dart';
+import 'package:select_elect/screens/business/vendor_screen.dart';
+import 'package:select_elect/screens/business/view_vendor_profile/vendor_all_stats/vendor_stats.dart';
+import 'package:select_elect/screens/business/view_vendor_profile/view_vendor.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/discover/search.dart';
 import 'package:select_elect/screens/home/home.dart';
@@ -91,16 +102,6 @@ import 'package:select_elect/screens/user_profile/edit_user_profile/edit_user_ab
 import 'package:select_elect/screens/user_profile/edit_user_profile/edit_user_details.dart';
 import 'package:select_elect/screens/user_profile/edit_user_profile/edit_user_profile.dart';
 import 'package:select_elect/screens/user_profile/user_profile.dart';
-import 'package:select_elect/screens/business/add_business/add_new_business.dart';
-import 'package:select_elect/screens/business/add_business/contact_info.dart';
-import 'package:select_elect/screens/business/add_business/intro_business.dart';
-import 'package:select_elect/screens/business/add_business/vendor_details.dart';
-import 'package:select_elect/screens/business/add_business/vendor_form_scucess.dart';
-import 'package:select_elect/screens/business/add_business/vendor_verify_document.dart';
-import 'package:select_elect/screens/business/edit_vendor/edit_vendor_profile.dart';
-import 'package:select_elect/screens/business/vendor_screen.dart';
-import 'package:select_elect/screens/business/view_vendor_profile/vendor_all_stats/vendor_stats.dart';
-import 'package:select_elect/screens/business/view_vendor_profile/view_vendor.dart';
 import 'package:select_elect/utils/keyboard_dismiss.dart';
 
 import '../screens/components/media_preview/image_preview.dart';
@@ -137,13 +138,16 @@ const routeVolunteerInfo = '/routeVolunteerInfo';
 const routePoliticiansScreen = '/routePoliticiansScreen';
 const routeIntroducePolitician = '/routeIntroducePolitician';
 const routeAddPolitician = '/routeAddPolitician';
-const routeAddPoliticianRequestSubmitted = '/routeAddPoliticianRequestSubmitted';
+const routeAddPoliticianRequestSubmitted =
+    '/routeAddPoliticianRequestSubmitted';
 const routeEditPoliticianProfile = '/routeEditPoliticianProfile';
 const routePoliticianName = '/routePoliticianName';
 const routePoliticianOfficialInfo = '/routePoliticianOfficialInfo';
 const routePoliticianExperience = '/routePoliticianExperience';
-const routePoliticianProfessionalExperience = '/routePoliticianProfessionalExperience';
-const routePoliticianVolunteerExperience = '/routePoliticianVolunteerExperience';
+const routePoliticianProfessionalExperience =
+    '/routePoliticianProfessionalExperience';
+const routePoliticianVolunteerExperience =
+    '/routePoliticianVolunteerExperience';
 const routePoliticianEducation = '/routePoliticianEducation';
 const routePoliticianPositionIssues = '/routePoliticianPositionIssues';
 const routeAnnounceCandidacy = '/routeAnnounceCandidacy';
@@ -166,7 +170,7 @@ const routeVerifyPartyDocuments = '/PartyVerifyDocument';
 const routeOrganizationDetail = '/routeOrganizationDetail';
 const routeOrganizations = '/routeOrganizations';
 
-///vendor routes
+///business routes
 const routeVendorScreen = '/routeVendorScreen';
 const routeIntroVendor = '/vendorController';
 const routeAddAnVendor = '/routeAddAnVendor';
@@ -177,6 +181,7 @@ const routeEditVendorProfile = '/routeEditVendorProfile';
 const routeVendorDetailForm = '/routeVendorDetailForm';
 const routeVendorContactInfo = '/routeVendorContactInfo';
 const routeVendorVerificationDocs = '/routeVendorVerificationDocs';
+const routeProductDetail = '/routeProductDetail';
 
 ///issues routes
 const routeIssuesScreen = '/routeIssuesScreen';
@@ -223,13 +228,15 @@ class Routes {
         name: routeOnBoarding,
         page: () => const TKDismiss(OnBoarding()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeLogin,
         page: () => TKDismiss(LoginScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeHome,
@@ -241,13 +248,15 @@ class Routes {
               isLogin: Get.arguments as bool?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeSignUp,
         page: () => TKDismiss(SignUpScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeHomeBallotResult,
@@ -290,7 +299,8 @@ class Routes {
           Get.put<DashboardController>(DashboardController());
           Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
           Get.lazyPut<HomeController>(() => HomeController());
-          Get.lazyPut<DiscoverSearchController>(() => DiscoverSearchController());
+          Get.lazyPut<DiscoverSearchController>(
+              () => DiscoverSearchController());
           Get.lazyPut<NotificationController>(() => NotificationController());
           // Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
         })),
@@ -314,7 +324,8 @@ class Routes {
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeChangePassword,
@@ -322,7 +333,8 @@ class Routes {
               email: Get.arguments as String?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeEndorse,
@@ -377,7 +389,8 @@ class Routes {
         name: routeSearch,
         page: () => const TKDismiss(SearchScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<DiscoverSearchController>(() => DiscoverSearchController());
+          Get.lazyPut<DiscoverSearchController>(
+              () => DiscoverSearchController());
         })),
     GetPage(
         name: routePoliticiansScreen,
@@ -590,6 +603,12 @@ class Routes {
         showAppBar: Get.arguments as bool,
       )),
     ),
+
+    ///product detail route
+    GetPage(
+      name: routeProductDetail,
+      page: () => const TKDismiss(ProductDetailsScreen()),
+    ),
     GetPage(
         name: routeIssuesScreen,
         page: () => const TKDismiss(IssueScreen()),
@@ -659,7 +678,8 @@ class Routes {
         name: routeProfileJobBoard,
         page: () => TKDismiss(JobBoardHome()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<JobBoardController>(() => JobBoardController(isPrivate: false.obs));
+          Get.lazyPut<JobBoardController>(
+              () => JobBoardController(isPrivate: false.obs));
           Get.find<JobBoardController>();
         })),
     GetPage(

@@ -19,6 +19,7 @@ import 'package:select_elect/model/global/global_party_detail_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/states_models/following.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
@@ -56,6 +57,11 @@ class VendorController extends GetxController
   GlobalPartyDetailModel? vendorOrBusinessDetail;
   RxInt? currentVendorId = 0.obs;
   RxInt? currentPageId = 0.obs;
+
+  ///timeline objects
+  ///
+  List<GlobalTimelineModel>? timelinePosts = [];
+  ScrollController? timelineScrollController = ScrollController();
 
   ///my vendors pagination objects
   GlobalPaginationModel myVendorPagination = GlobalPaginationModel();
@@ -530,8 +536,7 @@ class VendorController extends GetxController
   followButtonOnTap() async {
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().followRequest(
-            PageTypeEnums.Page.name,
-            vendorOrBusinessDetail!.page!.id!,
+            vendorOrBusinessDetail!.page!.user!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       vendorOrBusinessDetail?.page?.isFollowed = true;
@@ -572,8 +577,7 @@ class VendorController extends GetxController
   unfollowButtonOnTap({isOrganization = false, int? id}) async {
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().unfollowRequest(
-            PageTypeEnums.Page.name,
-            id ?? vendorOrBusinessDetail!.page!.id!,
+            id ?? vendorOrBusinessDetail!.page!.user!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       if (id != null) {

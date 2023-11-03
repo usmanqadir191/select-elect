@@ -121,7 +121,7 @@ class StatesController extends GetxController {
   ///update states total count for page
   ///
   updatePageStatesTotalCount(page.Page page) {
-    followersCount.value = page.followersCount ?? 0;
+    followersCount.value = page.user?.followersCount ?? 0;
     followingsCount.value = page.followingsCount ?? 0;
     endorsedCount.value = page.likesCount ?? 0;
     volunteeredCount.value = page.volunteeredCount ?? 0;
@@ -652,7 +652,7 @@ class StatesController extends GetxController {
     Util.showLoading(AppTexts.processing);
     GeneralResponseModel? generalResponseModel =
         await Get.find<CommonApiController>()
-            .unfollowRequest(followableType, followableId, followerableId);
+            .unfollowRequest(followableId, followerableId);
     log("before try");
     try {
       if (generalResponseModel?.status?.success == true) {
@@ -694,7 +694,7 @@ class StatesController extends GetxController {
     Util.showLoading(AppTexts.processing);
     GeneralResponseModel? generalResponseModel =
         await Get.find<CommonApiController>()
-            .followRequest(followableType, followableId, followerableId);
+            .followRequest(followableId, followerableId);
     try {
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();

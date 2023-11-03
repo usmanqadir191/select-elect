@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
+
+class CommonProductCard extends StatelessWidget {
+  final String name, imageUrl, errorImage;
+  final String? price;
+  final Function()? onTap;
+  final Function()? orderOnTap;
+  final EdgeInsetsGeometry? margin;
+
+  const CommonProductCard({
+    super.key,
+    required this.name,
+    required this.imageUrl,
+    required this.errorImage,
+    this.onTap,
+    this.price,
+    this.orderOnTap,
+    this.margin,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 288.h,
+        width: 173.w,
+        decoration: BoxDecoration(
+            border: Border.all(color: AppColors.generalTertiary),
+            borderRadius: BorderRadius.circular(kBorderRadius8)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            ClipRRect(
+              borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(6), topRight: Radius.circular(6)),
+              child: CustomCachedNetworkImage(
+                imgUrl: imageUrl.contains("http")
+                    ? imageUrl
+                    : addBaseUrlToImagePath(imageUrl),
+                height: 140.h,
+                width: 173.w,
+                errorImg: splitFullNameToFirstAndLastName(name),
+                boxFit: BoxFit.cover,
+                borderRadius: kBorderRadius8,
+                imageBorder: BorderRadius.only(
+                  topLeft: Radius.circular(kBorderRadius8),
+                  topRight: Radius.circular(kBorderRadius8),
+                ),
+                errorImage: Container(
+                  width: 173.w,
+                  height: 140.h,
+                  alignment: Alignment.center,
+                  decoration:
+                      const BoxDecoration(color: AppColors.secondary100),
+                  child: Text(
+                    splitFullNameToFirstAndLastName(name),
+                    textAlign: TextAlign.center,
+                    style: AppTextStyle.bodySmallBold.copyWith(
+                      fontSize: 60.sp,
+                      color: AppColors.secondary500,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              flex: 3,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Container(
+                    width: 173.w,
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          name,
+                          style: AppTextStyle.bodyNormalBold
+                              .copyWith(color: AppColors.generalPrimary),
+                          maxLines: 2,
+                        ),
+                        const SizedBox(
+                          height: 4,
+                        ),
+                        Text(
+                          "\$10/100 pcs",
+                          style: AppTextStyle.bodySmallRegular
+                              .copyWith(color: AppColors.generalSecondary),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (orderOnTap != null)
+              WidgetSpacer(
+                height: 14.h,
+              ),
+            if (orderOnTap != null)
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: MainButton(
+                  title: AppTexts.orderNow,
+                  icon: AppAssets.orderNow,
+                  isActive: true,
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                  titleStyle: AppTextStyle.bodyNormalBold
+                      .copyWith(fontSize: 16.sp, color: AppColors.background),
+                  onTap: orderOnTap,
+                ),
+              ),
+            WidgetSpacer(
+              height: 8.h,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

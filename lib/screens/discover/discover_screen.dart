@@ -428,14 +428,16 @@ class DiscoverScreen extends StatelessWidget {
                                             true
                                         ? 1
                                         : 0,
-                                    PageTypeEnums.Page.name,
-                                    discoverSearchController.discoverMainModel!
-                                        .suggestedPoliticians![index].page!.id!,
+                                    discoverSearchController
+                                        .discoverMainModel!
+                                        .suggestedPoliticians![index]
+                                        .page!
+                                        .user!
+                                        .id!,
                                     Get.find<UserController>()
                                         .userModel
                                         .value
                                         .id!,
-                                    PageTypeEnums.User.name,
                                     from: "discover main",
                                     pageType: PageTypeEnums.Politician.name);
                               },
@@ -556,14 +558,12 @@ class DiscoverScreen extends StatelessWidget {
                                             true
                                         ? 1
                                         : 0,
-                                    PageTypeEnums.User.name,
                                     discoverSearchController.discoverMainModel!
                                         .suggestedUsers![index].id!,
                                     Get.find<UserController>()
                                         .userModel
                                         .value
                                         .id!,
-                                    PageTypeEnums.User.name,
                                     from: "discover main",
                                     pageType: PageTypeEnums.User.name);
                               },
@@ -692,17 +692,16 @@ class DiscoverScreen extends StatelessWidget {
                                               true
                                           ? 1
                                           : 0,
-                                      PageTypeEnums.Page.name,
                                       discoverSearchController
                                           .discoverMainModel!
                                           .suggestedParties![index]
                                           .page!
+                                          .user!
                                           .id!,
                                       Get.find<UserController>()
                                           .userModel
                                           .value
                                           .id!,
-                                      PageTypeEnums.User.name,
                                       pageType: PageTypeEnums
                                           .Political_Party.name
                                           .replaceAll("_", " "));
@@ -862,17 +861,16 @@ class DiscoverScreen extends StatelessWidget {
                                               true
                                           ? 1
                                           : 0,
-                                      PageTypeEnums.Page.name,
                                       discoverSearchController
                                           .discoverMainModel!
                                           .suggestedOrganizations![index]
                                           .page!
+                                          .user!
                                           .id!,
                                       Get.find<UserController>()
                                           .userModel
                                           .value
                                           .id!,
-                                      PageTypeEnums.User.name,
                                       pageType:
                                           PageTypeEnums.Organization.name);
                                 },
@@ -1007,17 +1005,16 @@ class DiscoverScreen extends StatelessWidget {
                                               true
                                           ? 1
                                           : 0,
-                                      PageTypeEnums.Page.name,
                                       discoverSearchController
                                           .discoverMainModel!
                                           .suggestedVendors![index]
                                           .page!
+                                          .user!
                                           .id!,
                                       Get.find<UserController>()
                                           .userModel
                                           .value
                                           .id!,
-                                      PageTypeEnums.User.name,
                                       pageType: PageTypeEnums.Vendor.name);
                                 },
                                 imageUrl: discoverSearchController

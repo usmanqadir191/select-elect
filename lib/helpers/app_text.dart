@@ -541,13 +541,17 @@ class AppTexts {
       "Are you sure you want to remove your candidacy details?";
   static const alreadyVolunteering = "Already Volunteering";
   static const removeVolunteer = "Remove Volunteer";
-  static const noPostsHeading = "No Posts Yet";
+  static const noPostsHeading = "No posts yet";
+  static const noProductsHeading = "No products yet";
   static const tapOnPlusButtonToCreatePost =
       "Tap on plus button to create post.";
+  static const tapOnPlusButtonToCreateProducts =
+      "Tap on plus button to create product.";
   static const tapOnAddIssueButtonToCreateIssue =
       "Tap on 'Add Issue' button to create issue";
   static const nothingPostedYetFromThisUser =
       "Nothing is posted yet from this user";
+  static const noProductsYet = "Nothing in the products";
   static const jobBoard = "Job Board";
   static const explore = "Explore";
   static const exploreMoreJobs = "Explore more jobs";
@@ -619,4 +623,13 @@ class AppTexts {
   static const deletePostConfirmation = "Delete post confirmation";
   static const deletePostDetail =
       "Are you sure? you want to delete the selected post";
+  static const orderNow = "Order Now";
+  static const hideProduct = "Hide Product";
+  static const showProduct = "Show Product";
+  static const deleteProduct = "Delete Product";
+  static const productSetToHidden = "This product is set to hidden";
+  static const editProduct = "Edit Product";
+  static const show = "Show";
+  static const topProduct = "Top Product";
+  static const subCategory = "Sub Category";
 }

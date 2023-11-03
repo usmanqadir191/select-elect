@@ -139,26 +139,27 @@ class DiscoverMore extends StatelessWidget {
                                           .page
                                           ?.about,
                                       followOnTap: () {
-                                        discoverSearchController.followUnFollowOnTap(
-                                            discoverSearchController
-                                                        .suggestedPoliticiansListing?[
-                                                            index]
-                                                        .page
-                                                        ?.isFollowed ==
-                                                    true
-                                                ? 1
-                                                : 0,
-                                            PageTypeEnums.Page.name,
-                                            discoverSearchController
-                                                .suggestedPoliticiansListing![
-                                                    index]
-                                                .page!
-                                                .id!,
-                                            Get.find<UserController>()
-                                                .userModel
-                                                .value
-                                                .id!,
-                                            PageTypeEnums.User.name);
+                                        discoverSearchController
+                                            .followUnFollowOnTap(
+                                          discoverSearchController
+                                                      .suggestedPoliticiansListing?[
+                                                          index]
+                                                      .page
+                                                      ?.isFollowed ==
+                                                  true
+                                              ? 1
+                                              : 0,
+                                          discoverSearchController
+                                              .suggestedPoliticiansListing![
+                                                  index]
+                                              .page!
+                                              .user!
+                                              .id!,
+                                          Get.find<UserController>()
+                                              .userModel
+                                              .value
+                                              .id!,
+                                        );
                                       },
                                       onTap: () {
                                         discoverSearchController
@@ -262,13 +263,12 @@ class DiscoverMore extends StatelessWidget {
                                             },
                                             followOnTap: () {
                                               discoverSearchController.followOnTap(
-                                                  PageTypeEnums.Page.name,
                                                   discoverSearchController
                                                       .suggestedPartiesListing![
                                                           index]
                                                       .page!
+                                                      .user!
                                                       .id!,
-                                                  PageTypeEnums.User.name,
                                                   Get.find<UserController>()
                                                       .userModel
                                                       .value
@@ -360,13 +360,12 @@ class DiscoverMore extends StatelessWidget {
                                                   },
                                                   followOnTap: () {
                                                     discoverSearchController.followOnTap(
-                                                        PageTypeEnums.Page.name,
                                                         discoverSearchController
                                                             .suggestedOrganizationsListing![
                                                                 index]
                                                             .page!
+                                                            .user!
                                                             .id!,
-                                                        PageTypeEnums.User.name,
                                                         Get.find<
                                                                 UserController>()
                                                             .userModel
@@ -468,20 +467,17 @@ class DiscoverMore extends StatelessWidget {
                                                                   true
                                                               ? 1
                                                               : 0,
-                                                          PageTypeEnums
-                                                              .Page.name,
                                                           discoverSearchController
                                                               .suggestedVendorsListing![
                                                                   index]
                                                               .page!
+                                                              .user!
                                                               .id!,
                                                           Get.find<
                                                                   UserController>()
                                                               .userModel
                                                               .value
                                                               .id!,
-                                                          PageTypeEnums
-                                                              .User.name,
                                                           pageType:
                                                               PageTypeEnums
                                                                   .Vendor.name);
@@ -562,7 +558,6 @@ class DiscoverMore extends StatelessWidget {
                                                                 true
                                                             ? 1
                                                             : 0,
-                                                        PageTypeEnums.User.name,
                                                         discoverSearchController
                                                             .suggestedUsersListing![
                                                                 index]
@@ -572,7 +567,6 @@ class DiscoverMore extends StatelessWidget {
                                                             .userModel
                                                             .value
                                                             .id!,
-                                                        PageTypeEnums.User.name,
                                                         pageType: PageTypeEnums
                                                             .User.name);
                                                   },

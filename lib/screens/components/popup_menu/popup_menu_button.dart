@@ -6,7 +6,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -21,7 +20,8 @@ class CommonPopUpMenuButton extends StatelessWidget {
   final Function(int value)? onSelected;
   final double? width;
 
-  const CommonPopUpMenuButton({super.key, this.items, this.onSelected, this.width});
+  const CommonPopUpMenuButton(
+      {super.key, this.items, this.onSelected, this.width});
 
   @override
   Widget build(BuildContext context) {
@@ -29,8 +29,8 @@ class CommonPopUpMenuButton extends StatelessWidget {
         color: AppColors.white,
         padding: EdgeInsets.zero,
         icon: SvgPicture.asset(AppAssets.menu),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: items != null
             ? (context) => List.generate(
                 items!.length,
@@ -100,8 +100,8 @@ class CommonGrid extends StatelessWidget {
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: (context) {
           return [
             PopupMenuItem<int>(

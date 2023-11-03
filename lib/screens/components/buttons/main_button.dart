@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 
@@ -16,6 +18,8 @@ class MainButton extends StatelessWidget {
   final double? borderRadius;
   final bool? isOutlined;
   final Color? borderColor;
+  final String? icon;
+  final bool? isIconLeft;
   final Function()? onTap;
 
   const MainButton(
@@ -31,7 +35,9 @@ class MainButton extends StatelessWidget {
       this.titleStyle,
       this.textColor,
       this.isActive,
-      this.onTap})
+      this.onTap,
+      this.icon,
+      this.isIconLeft = false})
       : super(key: key);
 
   @override
@@ -59,16 +65,46 @@ class MainButton extends StatelessWidget {
               borderRadius:
                   BorderRadius.circular(borderRadius ?? kBorderRadius8),
             )),
-        child: Center(
-          child: Text(
-            title,
-            style: titleStyle ??
-                AppTextStyle.bodyNormalBold.copyWith(
-                    color: isActive != true
-                        ? AppColors.generalOnDisabled
-                        : textColor ?? AppColors.white),
-            textAlign: TextAlign.center,
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            if (icon != null && isIconLeft!)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SvgPicture.asset(AppAssets.orderNow),
+                  SizedBox(
+                    width: 8.w,
+                  )
+                ],
+              ),
+            Text(
+              title,
+              style: titleStyle ??
+                  AppTextStyle.bodyNormalBold.copyWith(
+                      color: isActive != true
+                          ? AppColors.generalOnDisabled
+                          : textColor ?? AppColors.white),
+              textAlign: TextAlign.center,
+            ),
+            if (icon != null && !isIconLeft!)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    width: 8.w,
+                  ),
+                  SvgPicture.asset(
+                    AppAssets.orderNow,
+                    color: textColor ?? AppColors.white,
+                    height: 15.h,
+                    width: 12.h,
+                    fit: BoxFit.fitHeight,
+                  ),
+                ],
+              ),
+          ],
         ));
   }
 }

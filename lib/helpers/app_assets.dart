@@ -125,6 +125,7 @@ class AppAssets {
   static const blockAccess = "${assetsIcon}block_access.svg";
   static const cakeSvg = "${assetsIcon}cake.svg";
   static const gallerySvg = "${assetsIcon}gallery.svg";
+  static const orderNow = "${assetsIcon}order_now.svg";
 
   ///Discover
   static const recentSvg = "${assetsIcon}recent.svg";

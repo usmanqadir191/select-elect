@@ -3,6 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/media_preview_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -198,7 +203,35 @@ class NewsFeedWidget extends StatelessWidget {
               PostMediaWidget(
                 postMedia: globalTimelineModel!.postMedia!,
                 globalTimelineModel: globalTimelineModel,
-                pageTypeEnums: pageTypeEnums,
+                mediaOnTap: () {
+                  Get.put(MediaPreviewController());
+                  Get.find<MediaPreviewController>()
+                      .updateGlobalTimelineModel(globalTimelineModel!);
+                  Get.find<MediaPreviewController>().update();
+                  Get.toNamed(routeImagePostPreview);
+                },
+                onPageChanged: (int page) {
+                  if (pageTypeEnums == null) {
+                    Get.find<HomeController>()
+                        .onPageViewChange(page, globalTimelineModel);
+                  } else if (pageTypeEnums == PageTypeEnums.Politician) {
+                    Get.find<PoliticianController>()
+                        .onPageViewChange(page, globalTimelineModel);
+                  } else if (pageTypeEnums == PageTypeEnums.Political_Party ||
+                      pageTypeEnums == PageTypeEnums.Organization) {
+                    Get.find<PartyController>()
+                        .onPageViewChange(page, globalTimelineModel);
+
+                    ///TODO of party and organization timeline media page view
+                  } else if (pageTypeEnums == PageTypeEnums.Vendor) {
+                    // Get.find<VendorController>()
+                    //     .onPageViewChange(page, globalTimelineModel);
+                    ///TODO of vendor timeline media page view
+                  } else {
+                    Get.find<ProfileViewController>()
+                        .onPageViewChange(page, globalTimelineModel);
+                  }
+                },
               ),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,

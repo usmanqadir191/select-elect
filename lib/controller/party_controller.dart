@@ -960,8 +960,7 @@ class PartyController extends GetxController
   followButtonOnTap() async {
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().followRequest(
-            PageTypeEnums.Page.name,
-            partyDetail!.page!.id!,
+            partyDetail!.page!.user!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       partyDetail?.page?.isFollowed = true;
@@ -1014,8 +1013,7 @@ class PartyController extends GetxController
   unfollowButtonOnTap({isOrganization = false, int? id}) async {
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().unfollowRequest(
-            PageTypeEnums.Page.name,
-            id ?? partyDetail!.page!.id!,
+            id ?? partyDetail!.page!.user!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       if (id != null) {

@@ -56,11 +56,7 @@ class FollowingPoliticiansListing extends StatelessWidget {
                               margin: EdgeInsets.only(bottom: 12.h),
                               child: CommonDiscoverCard(
                                   isPolitician: true,
-                                  partyName: politicianController
-                                                  .followingPoliticians?[index]
-                                                  .followablePage
-                                                  ?.partyAffiliationId !=
-                                              null &&
+                                  partyName: politicianController.followingPoliticians?[index].followablePage?.partyAffiliationId != null &&
                                           politicianController
                                                   .followingPoliticians?[index]
                                                   .followablePage
@@ -79,8 +75,13 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                           ?.displayName ??
                                       "",
                                   isFollowed: 1,
-                                  followers:
-                                      politicianController.followingPoliticians?[index].followablePage?.followersCount?.toString() ?? "0",
+                                  followers: politicianController
+                                          .followingPoliticians?[index]
+                                          .followablePage
+                                          ?.user
+                                          ?.followersCount
+                                          ?.toString() ??
+                                      "0",
                                   imageUrl: politicianController.followingPoliticians?[index].followablePage?.profileImage ?? "",
                                   errorImage: splitFullNameToFirstAndLastName(politicianController.followingPoliticians![index].followablePage!.displayName!),
                                   about: politicianController.followingPoliticians?[index].followablePage?.about,

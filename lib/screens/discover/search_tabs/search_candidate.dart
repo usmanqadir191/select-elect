@@ -130,18 +130,17 @@ class SearchCandidate extends StatelessWidget {
                                                             true
                                                         ? 1
                                                         : 0,
-                                                    PageTypeEnums.Page.name,
                                                     discoverSearchController
                                                         .discoverSearchModel!
                                                         .suggestedPoliticians![
                                                             index]
                                                         .page!
+                                                        .user!
                                                         .id!,
                                                     Get.find<UserController>()
                                                         .userModel
                                                         .value
                                                         .id!,
-                                                    PageTypeEnums.User.name,
                                                     isGeneralSearch: isGeneral);
                                           }
                                         : null),
@@ -279,31 +278,31 @@ class SearchCandidate extends StatelessWidget {
                                               .value
                                               .id
                                       ? () {
-                                          discoverSearchController.followUnFollowOnTap(
-                                              discoverSearchController
-                                                          .discoverSearchModel!
-                                                          .suggestedOrganizations![
-                                                              index]
-                                                          .page
-                                                          ?.isFollowed ==
-                                                      true
-                                                  ? 1
-                                                  : 0,
-                                              PageTypeEnums.Page.name,
-                                              discoverSearchController
-                                                  .discoverSearchModel!
-                                                  .suggestedOrganizations![
-                                                      index]
-                                                  .page!
-                                                  .id!,
-                                              Get.find<UserController>()
-                                                  .userModel
-                                                  .value
-                                                  .id!,
-                                              PageTypeEnums.User.name,
-                                              isGeneralSearch: isGeneral,
-                                              pageType: PageTypeEnums
-                                                  .Organization.name);
+                                          discoverSearchController
+                                              .followUnFollowOnTap(
+                                                  discoverSearchController
+                                                              .discoverSearchModel!
+                                                              .suggestedOrganizations![
+                                                                  index]
+                                                              .page
+                                                              ?.isFollowed ==
+                                                          true
+                                                      ? 1
+                                                      : 0,
+                                                  discoverSearchController
+                                                      .discoverSearchModel!
+                                                      .suggestedOrganizations![
+                                                          index]
+                                                      .page!
+                                                      .user!
+                                                      .id!,
+                                                  Get.find<UserController>()
+                                                      .userModel
+                                                      .value
+                                                      .id!,
+                                                  isGeneralSearch: isGeneral,
+                                                  pageType: PageTypeEnums
+                                                      .Organization.name);
                                         }
                                       : null,
                                 ),
@@ -450,17 +449,16 @@ class SearchCandidate extends StatelessWidget {
                                                           true
                                                       ? 1
                                                       : 0,
-                                                  PageTypeEnums.Page.name,
                                                   discoverSearchController
                                                       .discoverSearchModel!
                                                       .suggestedParties![index]
                                                       .page!
+                                                      .user!
                                                       .id!,
                                                   Get.find<UserController>()
                                                       .userModel
                                                       .value
                                                       .id!,
-                                                  PageTypeEnums.User.name,
                                                   isGeneralSearch: isGeneral,
                                                   pageType: PageTypeEnums
                                                       .Political_Party.name
@@ -612,17 +610,16 @@ class SearchCandidate extends StatelessWidget {
                                                           true
                                                       ? 1
                                                       : 0,
-                                                  PageTypeEnums.Page.name,
                                                   discoverSearchController
                                                       .discoverSearchModel!
                                                       .suggestedVendors![index]
                                                       .page!
+                                                      .user!
                                                       .id!,
                                                   Get.find<UserController>()
                                                       .userModel
                                                       .value
                                                       .id!,
-                                                  PageTypeEnums.User.name,
                                                   isGeneralSearch:
                                                       discoverSearchController
                                                           .isGeneralSearch

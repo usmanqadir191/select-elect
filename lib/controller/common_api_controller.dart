@@ -162,11 +162,11 @@ class CommonApiController extends GetxController implements GetxService {
   ///api request to follow a page, user or anything else
   ///
   Future<GeneralResponseModel?> followRequest(
-      String followableType, int followableId, int followerableId) async {
+      int followableId, int followerableId) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .followRepo(followableType, followableId, followerableId);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().followRepo(followableId, followerableId);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         Util.dismiss();
@@ -220,11 +220,11 @@ class CommonApiController extends GetxController implements GetxService {
   ///api request to unfollow a page, user or anything else
   ///
   Future<GeneralResponseModel?> unfollowRequest(
-      String followableType, int followableId, int followerableId) async {
+      int followableId, int followerableId) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .unfollowRepo(followableType, followableId, followerableId);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().unfollowRepo(followableId, followerableId);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         Util.dismiss();
