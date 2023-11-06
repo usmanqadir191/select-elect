@@ -970,8 +970,11 @@ class PartyController extends GetxController
           if (isParty.isTrue) {
             followingParties?.insert(0, lastUnfollowedObject!);
             if (Get.isRegistered<StatesController>()) {
-              Get.find<StatesController>().followings ??= [];
+              Get.find<StatesController>().statisticsData.last.followings ??=
+                  [];
               Get.find<StatesController>()
+                  .statisticsData
+                  .last
                   .followings
                   ?.add(lastUnfollowedObject!);
             }
@@ -979,8 +982,11 @@ class PartyController extends GetxController
           } else {
             followingOrganizations?.insert(0, lastUnfollowedObject!);
             if (Get.isRegistered<StatesController>()) {
-              Get.find<StatesController>().followings ??= [];
+              Get.find<StatesController>().statisticsData.last.followings ??=
+                  [];
               Get.find<StatesController>()
+                  .statisticsData
+                  .last
                   .followings
                   ?.add(lastUnfollowedObject!);
             }
@@ -1191,122 +1197,6 @@ class PartyController extends GetxController
       partyDetail?.page?.likesCount = partyDetail?.page?.likesCount - 1;
       update();
     }
-  }
-
-  ///likes listing on tap
-  ///
-  likesOnTap() {
-    isParty.isTrue ? tabController?.animateTo(3) : tabController?.animateTo(2);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = partyDetail!.page!.id!;
-    Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Likers.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Followings.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Endorsements.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Volunteers.name);
-    Get.toNamed(
-      routeViewPartyStat,
-      arguments: true,
-    );
-  }
-
-  ///volunteers listing on tap
-  ///
-  volunteers() {
-    isParty.isTrue ? tabController?.animateTo(4) : tabController?.animateTo(3);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = partyDetail!.page!.id!;
-    Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Likers.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Followings.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Endorsements.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Volunteers.name);
-    Get.toNamed(
-      routeViewPartyStat,
-      arguments: true,
-    );
-  }
-
-  ///endorsed listing on tap
-  ///
-  endorsedOnTap() {
-    isParty.isTrue ? tabController?.animateTo(2) : tabController?.animateTo(1);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = partyDetail!.page!.id!;
-    Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Endorsed.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Likers.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Followings.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Endorsements.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Volunteers.name);
-    Get.toNamed(
-      routeViewPartyStat,
-      arguments: true,
-    );
-  }
-
-  ///followers Listing On tap
-  ///
-  followersOnTap() {
-    tabController?.animateTo(0);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = partyDetail!.page!.id!;
-    Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Likers.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Followings.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Endorsements.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Volunteers.name);
-    Get.toNamed(
-      routeViewPartyStat,
-      arguments: true,
-    );
-  }
-
-  ///endorsements Listing On tap
-  ///
-  endorsementsOnTap({bool? isPrivateView = true}) {
-    isParty.isTrue ? tabController?.animateTo(1) : null;
-    Get.find<StatesController>().currentId = partyDetail!.page!.id!;
-    Get.find<StatesController>().updatePageStatesTotalCount(partyDetail!.page!);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Endorsements.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Likers.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Followings.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(partyDetail!.page!.id!,
-        action: StatesEnums.Volunteers.name);
-    Get.toNamed(
-      routeViewPartyStat,
-      arguments: isPrivateView,
-    );
   }
 
   /*
@@ -1561,7 +1451,6 @@ class PartyController extends GetxController
         }
         checkForDetailList(partyDetail);
         getAssociatedPoliticiansListingRequest(partyDetail!.id!);
-        update();
         getPartyOrgTimelineListing(partyDetail!.page!.id!,
             isPrivate: isPrivate);
       } else if (generalResponseModel?.status?.success == false &&
@@ -1960,13 +1849,9 @@ class PartyController extends GetxController
     if (partyDetailModel?.page?.about != null) {
       detailList.add([AppTexts.about, partyDetail!.page!.about!]);
     }
-    if (partyDetailModel?.ideologyId != null) {
-      detailList.add([
-        AppTexts.ideology,
-        Get.find<AppConfigController>().getIdeologyNameFromId(
-                int.parse(partyDetailModel!.ideologyId!)) ??
-            ""
-      ]);
+    if (partyDetailModel?.ideologyId != null &&
+        partyDetailModel?.ideologyId.runtimeType == String) {
+      detailList.add([AppTexts.ideology, partyDetailModel!.ideologyId ?? ""]);
     }
     if (partyDetailModel?.missionStatement != null) {
       detailList

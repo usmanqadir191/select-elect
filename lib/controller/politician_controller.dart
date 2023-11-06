@@ -8,7 +8,6 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
-import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
@@ -855,8 +854,12 @@ class PoliticianController extends GetxController
         if (politicianDetail?.page?.id == lastUnFollowedObject?.followableId) {
           followingPoliticians?.insert(0, lastUnFollowedObject!);
           if (Get.isRegistered<StatesController>()) {
-            Get.find<StatesController>().followings ??= [];
-            Get.find<StatesController>().followings?.add(lastUnFollowedObject!);
+            Get.find<StatesController>().statisticsData.last.followings ??= [];
+            Get.find<StatesController>()
+                .statisticsData
+                .last
+                .followings
+                ?.add(lastUnFollowedObject!);
             Get.find<StatesController>().update();
           }
         } else {
@@ -1000,131 +1003,6 @@ class PoliticianController extends GetxController
           politicianDetail?.page?.likesCount - 1;
       update();
     }
-  }
-
-  ///likes listing on tap
-  ///
-  likesOnTap() {
-    Get.find<HomeController>().tabController.animateTo(3);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Likers.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Followings.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Endorsements.name);
-    Get.toNamed(
-      routePoliticianProfileStats,
-      arguments: [
-        isPrivateView.value,
-        politicianDetail?.page?.displayName ?? ""
-      ],
-    );
-  }
-
-  ///likes listing on tap
-  ///
-  endorsedOnTap() {
-    Get.find<HomeController>().tabController.animateTo(2);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
-    if (isPrivateView.isTrue) {
-      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-          action: StatesEnums.Endorsed.name);
-      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-          action: StatesEnums.Likers.name);
-      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-          action: StatesEnums.Followers.name);
-      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-          action: StatesEnums.Followings.name);
-      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-          action: StatesEnums.Endorsements.name);
-    } else {
-      Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-          action: StatesEnums.Endorsements.name);
-    }
-    Get.toNamed(
-      routePoliticianProfileStats,
-      arguments: [
-        isPrivateView.value,
-        politicianDetail?.page?.displayName ?? ""
-      ],
-    );
-  }
-
-  ///followers Listing On tap
-  ///
-  followersOnTap() {
-    Get.find<HomeController>().tabController.animateTo(0);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
-    Get.find<StatesController>()
-        .updatePageStatesTotalCount(politicianDetail!.page!);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Likers.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Volunteers.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Endorsements.name);
-    Get.toNamed(
-      routePoliticianProfileStats,
-      arguments: [
-        isPrivateView.value,
-        politicianDetail?.page?.displayName ?? ""
-      ],
-    );
-  }
-
-  ///volunteers  Listing On tap
-  ///
-  volunteersOnTap() {
-    Get.find<HomeController>().tabController.animateTo(4);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
-    Get.find<StatesController>()
-        .updatePageStatesTotalCount(politicianDetail!.page!);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Likers.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Volunteers.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Endorsements.name);
-    Get.toNamed(
-      routePoliticianProfileStats,
-      arguments: [
-        isPrivateView.value,
-        politicianDetail?.page?.displayName ?? ""
-      ],
-    );
-  }
-
-  ///followers Listing On tap
-  ///
-  endorsementsOnTap({bool? isPrivateView = false}) {
-    Get.put(StatesController());
-    if (isPrivateView!) {
-      Get.find<HomeController>().tabController.animateTo(1);
-    }
-    Get.find<StatesController>().currentId = politicianDetail!.page!.id!;
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Endorsements.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Likers.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Followings.name);
-    Get.find<StatesController>().getStatesListing(politicianDetail!.page!.id!,
-        action: StatesEnums.Followers.name);
-    Get.toNamed(
-      routePoliticianProfileStats,
-      arguments: [isPrivateView, politicianDetail?.page?.displayName ?? ""],
-    );
   }
 
 /*

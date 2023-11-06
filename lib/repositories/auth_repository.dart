@@ -33,7 +33,6 @@ class AuthenticationRepository extends ApiHelper {
       "email": userModel.email,
       "password": userModel.password,
     });
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -51,7 +50,6 @@ class AuthenticationRepository extends ApiHelper {
         "phone_number": userModel.phone,
       },
     );
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -66,7 +64,6 @@ class AuthenticationRepository extends ApiHelper {
           super.defaultHeader, <String, dynamic>{
         "phone_number": userModel.phone,
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       return null;
@@ -89,7 +86,6 @@ class AuthenticationRepository extends ApiHelper {
         "accessToken": userModel.accessToken,
         "accessId": userModel.accessId,
       });
-      log(resultData.toString());
       Get.find<AuthenticationController>().isSocialSignup.value = false;
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -109,7 +105,6 @@ class AuthenticationRepository extends ApiHelper {
         "email": email,
         "password": password,
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       return null;
@@ -126,7 +121,6 @@ class AuthenticationRepository extends ApiHelper {
           super.getApiUrls()[isPhoneSignedUp]!,
           super.defaultHeader,
           <String, dynamic>{"phone_number": userLocalModel.phone});
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       return null;
@@ -147,7 +141,6 @@ class AuthenticationRepository extends ApiHelper {
         "accessToken": userModel.accessToken,
         "access_id": userModel.accessId,
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       return null;
@@ -166,7 +159,6 @@ class AuthenticationRepository extends ApiHelper {
         "email": name,
         "password": password,
       });
-      log(resultData.toString());
       return resultData;
     } catch (e) {
       return null;
@@ -203,7 +195,6 @@ class AuthenticationRepository extends ApiHelper {
         "current_password": userLocalModel.currentPassword,
         "new_password": userLocalModel.password
       });
-      log(resultData.toString());
       GeneralResponseModel.fromJson(resultData);
       return resultData;
     } catch (e) {
@@ -224,7 +215,6 @@ class AuthenticationRepository extends ApiHelper {
         "password": userLocalModel.password,
         "confirm_password": userLocalModel.confirmPassword
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       return null;

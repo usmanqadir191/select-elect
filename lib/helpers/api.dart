@@ -353,7 +353,6 @@ class ApiHelper {
     "page": "1",
     "perPage": "10",
     "action": "Followers",
-    "type": "Page",
   };
 
   Map<String, String> newsFeedParams = {"page": "1", "perPage": "15"};
@@ -398,7 +397,8 @@ class ApiHelper {
       String? type,
       int? id,
       String? actionType}) {
-    Map<String, String> params = followersListingDefaultParams;
+    Map<String, String> params = {};
+    params.addAll(followersListingDefaultParams);
     if (page != null) {
       params.update("page", (value) => page.toString());
     }
@@ -409,7 +409,7 @@ class ApiHelper {
       params.update("action", (value) => action);
     }
     if (type != null) {
-      params.update("type", (value) => type);
+      params.addAll({"type": type});
     }
     if (actionType != null) {
       params.addAll({"action_type": actionType});
@@ -651,7 +651,6 @@ class ApiHelper {
         log("API => Get => Link => ${uri.toString()}");
         bool responseGood = await responseIsGoodCheck(apiName, response);
         if (responseGood) {
-          log(response.body);
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
@@ -968,13 +967,12 @@ class ApiHelper {
     } else if (response.statusCode == 400) {
       log("********* Response 400 *********");
       log(apiName);
-      log(response.body.toString());
-      // log("${response.body}.");
+      log("${response.body}.");
       return true;
     } else if (response.statusCode == 403) {
       log("********* Response 403 *********");
       log(apiName);
-      // log("${response.body}.");
+      log("${response.body}.");
       return true;
     } else if (response.statusCode == 401 ||
         (jsonDecode(response.body) != null &&
@@ -984,7 +982,7 @@ class ApiHelper {
                 "401")) {
       log("********* Response 401 *********");
       log(apiName);
-      // log("${response.body}.");
+      log("${response.body}.");
       if (Get.routing.current != routeSplash &&
           Get.routing.current != routeOnBoarding) {
         await Get.find<UserController>().logoutLocally();
@@ -996,17 +994,17 @@ class ApiHelper {
     } else if (response.statusCode == 200 || response.statusCode == 201) {
       log("********* Response Is Good *********");
       log(apiName);
-      // log("${response.body}.");
+      log("${response.body}.");
       return true;
     } else if (response.statusCode == 202) {
       log("********* Response 202 *********");
       log(apiName);
-      // // log("${response.body}.");
+      log("${response.body}.");
       return true;
     } else {
       log("********* Response ${response.statusCode} UnConfigure *********");
       log(apiName);
-      // // log("${response.body}.");
+      log("${response.body}.");
       return false;
     }
   }

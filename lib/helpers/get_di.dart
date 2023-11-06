@@ -4,6 +4,10 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/local_data_Controllers/endorsements_data_controller.dart';
+import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
+import 'package:select_elect/controller/local_data_Controllers/like_unlike_data_controller.dart';
+import 'package:select_elect/controller/local_data_Controllers/volunteers_data_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -23,6 +27,10 @@ Future<void> init() async {
   Get.lazyPut(() => NotificationController());
   Get.lazyPut(() => AppConfigController());
   Get.lazyPut(() => CommonApiController());
+  Get.lazyPut(() => EndorsementsDataController());
+  Get.lazyPut(() => FollowUnFollowDataController());
+  Get.lazyPut(() => LikeUnLikeDataController());
+  Get.lazyPut(() => VolunteersDataController());
 
   await Hive.initFlutter();
   Hive.registerAdapter<UserGlobal>(UserGlobalAdapter());

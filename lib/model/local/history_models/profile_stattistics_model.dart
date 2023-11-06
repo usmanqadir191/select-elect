@@ -24,7 +24,8 @@ class ProfileStatisticsModel {
   List<EndorsedModel>? endorsedListing;
   List<GlobalVolunteers>? volunteersListing;
   List<volunteered.GlobalVolunteeredModel>? volunteeredListing;
-  int? currentId;
+  int? userId;
+  int? pageId;
   GlobalPaginationModel? followersPagination = GlobalPaginationModel();
   GlobalPaginationModel? likersPagination = GlobalPaginationModel();
   GlobalPaginationModel? likingsPagination = GlobalPaginationModel();

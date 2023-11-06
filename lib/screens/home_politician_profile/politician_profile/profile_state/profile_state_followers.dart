@@ -35,7 +35,7 @@ class ProfileStateFollowers extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  "${isFollowers! ? statesController.followersCount : statesController.followingsCount} ${isFollowers! ? AppTexts.followers : AppTexts.following}",
+                  "${isFollowers! ? statesController.statisticsData.last.followersCount : statesController.statisticsData.last.followingsCount} ${isFollowers! ? AppTexts.followers : AppTexts.following}",
                   style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                 ),
               ],
@@ -44,16 +44,18 @@ class ProfileStateFollowers extends StatelessWidget {
               height: 18.h,
             ),
             if (isFollowers!
-                ? statesController.followers == null
-                : statesController.followings == null)
+                ? statesController.statisticsData.last.followers == null
+                : statesController.statisticsData.last.followings == null)
               const Expanded(
                 child: ListViewShimmer(
                   totalItems: 8,
                 ),
               )
             else if (isFollowers!
-                ? statesController.followers?.isEmpty ?? true
-                : statesController.followings?.isEmpty ?? true)
+                ? statesController.statisticsData.last.followers?.isEmpty ??
+                    true
+                : statesController.statisticsData.last.followings?.isEmpty ??
+                    true)
               const Expanded(
                 child: Center(
                   child: NoPoliticianExist(
@@ -64,27 +66,42 @@ class ProfileStateFollowers extends StatelessWidget {
                 ),
               ),
             if (isFollowers!
-                ? statesController.followers?.isNotEmpty ?? false
-                : statesController.followings?.isNotEmpty ?? false)
+                ? statesController.statisticsData.last.followers?.isNotEmpty ??
+                    false
+                : statesController.statisticsData.last.followings?.isNotEmpty ??
+                    false)
               Expanded(
                 child: ListView.builder(
                   controller: isFollowers!
                       ? statesController.followersScrollController
                       : statesController.followingsScrollController,
-                  itemCount: statesController.isLoadingMoreData.isFalse
-                      ? (isFollowers!
-                          ? statesController.followers?.length ?? 0
-                          : statesController.followings?.length ?? 0)
-                      : (isFollowers!
-                              ? statesController.followers?.length ?? 0
-                              : statesController.followings?.length ?? 0) +
-                          1,
+                  itemCount:
+                      statesController.isLoadingMoreData.isFalse
+                          ? (isFollowers!
+                              ? statesController
+                                      .statisticsData.last.followers?.length ??
+                                  0
+                              : statesController
+                                      .statisticsData.last.followings?.length ??
+                                  0)
+                          : (isFollowers!
+                                  ? statesController.statisticsData.last
+                                          .followers?.length ??
+                                      0
+                                  : statesController.statisticsData.last
+                                          .followings?.length ??
+                                      0) +
+                              1,
                   physics: const BouncingScrollPhysics(),
                   itemBuilder: (context, index) {
                     if ((isFollowers! &&
-                            index == statesController.followers?.length) ||
+                            index ==
+                                statesController
+                                    .statisticsData.last.followers?.length) ||
                         (isFollowers == false &&
-                            index == statesController.followings?.length)) {
+                            index ==
+                                statesController
+                                    .statisticsData.last.followings?.length)) {
                       return Padding(
                         padding: EdgeInsets.only(bottom: 40.h),
                         child: Row(
@@ -107,42 +124,66 @@ class ProfileStateFollowers extends StatelessWidget {
                         margin: EdgeInsets.only(bottom: 12.h),
                         child: UsersListItemWidget(
                           imagePath: isFollowers!
-                              ? (statesController
+                              ? (statesController.statisticsData.last
                                       .followers?[index].profileImage ??
                                   "")
-                              : statesController
+                              : statesController.statisticsData.last
                                           .followings?[index].followableUser !=
                                       null
-                                  ? (statesController.followings?[index]
-                                          .followableUser?.profileImage ??
+                                  ? (statesController
+                                          .statisticsData
+                                          .last
+                                          .followings?[index]
+                                          .followableUser
+                                          ?.profileImage ??
                                       "")
-                                  : (statesController.followings?[index]
-                                          .followablePage?.profileImage ??
+                                  : (statesController
+                                          .statisticsData
+                                          .last
+                                          .followings?[index]
+                                          .followablePage
+                                          ?.profileImage ??
                                       ""),
                           title: isFollowers!
-                              ? "${statesController.followers?[index].firstName ?? ""} ${statesController.followers?[index].lastName ?? ""}"
-                              : statesController
+                              ? "${statesController.statisticsData.last.followers?[index].firstName ?? ""} ${statesController.statisticsData.last.followers?[index].lastName ?? ""}"
+                              : statesController.statisticsData.last
                                           .followings?[index].followableUser !=
                                       null
-                                  ? "${statesController.followings?[index].followableUser?.firstName ?? ""} ${statesController.followings?[index].followableUser?.lastName ?? ""}"
-                                  : statesController.followings?[index]
-                                          .followablePage?.displayName ??
+                                  ? "${statesController.statisticsData.last.followings?[index].followableUser?.firstName ?? ""} ${statesController.statisticsData.last.followings?[index].followableUser?.lastName ?? ""}"
+                                  : statesController
+                                          .statisticsData
+                                          .last
+                                          .followings?[index]
+                                          .followablePage
+                                          ?.displayName ??
                                       "",
                           subTitle: isFollowers!
-                              ? (statesController.followers?[index].address ??
+                              ? (statesController.statisticsData.last
+                                      .followers?[index].address ??
                                   "")
-                              : statesController.followings?[index]
+                              : statesController
+                                              .statisticsData
+                                              .last
+                                              .followings?[index]
                                               .followablePage !=
                                           null &&
-                                      statesController.followings?[index]
-                                              .followablePage?.pageableType ==
+                                      statesController
+                                              .statisticsData
+                                              .last
+                                              .followings?[index]
+                                              .followablePage
+                                              ?.pageableType ==
                                           PageTypeEnums.Vendor.name
                                   ? AppTexts.business
-                                  : (statesController.followings?[index]
-                                          .followablePage?.pageableType ??
+                                  : (statesController
+                                          .statisticsData
+                                          .last
+                                          .followings?[index]
+                                          .followablePage
+                                          ?.pageableType ??
                                       ""),
                           isFollowed: isFollowers!
-                              ? (statesController
+                              ? (statesController.statisticsData.last
                                       .followers![index].isFollowed ??
                                   false)
                               : true,
@@ -150,58 +191,107 @@ class ProfileStateFollowers extends StatelessWidget {
                             if (isFollowers!) {
                               Get.find<DiscoverSearchController>()
                                   .goToUserDetailsScreen(
-                                      statesController.followers![index],
+                                      statesController.statisticsData.last
+                                          .followers![index],
                                       removeController: false);
                             } else {
-                              if (statesController
+                              if (statesController.statisticsData.last
                                       .followings![index].followableType ==
                                   PageTypeEnums.Page.name) {
-                                if (statesController.followings![index]
-                                        .followablePage?.pageableType ==
+                                if (statesController
+                                        .statisticsData
+                                        .last
+                                        .followings![index]
+                                        .followablePage
+                                        ?.pageableType ==
                                     PageTypeEnums.Politician.name) {
                                   Get.find<DiscoverSearchController>()
                                       .goToPoliticiansDetailsScreen(
-                                          statesController.followings![index]
-                                              .followablePage!.pageableId!,
-                                          statesController.followings![index]
-                                              .followablePage!.id!,
+                                          statesController
+                                              .statisticsData
+                                              .last
+                                              .followings![index]
+                                              .followablePage!
+                                              .pageableId!,
+                                          statesController
+                                              .statisticsData
+                                              .last
+                                              .followings![index]
+                                              .followablePage!
+                                              .id!,
                                           removeController: true);
-                                } else if (statesController.followings![index]
-                                        .followablePage?.pageableType ==
+                                } else if (statesController
+                                        .statisticsData
+                                        .last
+                                        .followings![index]
+                                        .followablePage
+                                        ?.pageableType ==
                                     PageTypeEnums.Political_Party.name
                                         .replaceAll("_", " ")) {
                                   Get.find<DiscoverSearchController>()
                                       .goToPartyDetailsScreen(
-                                          statesController.followings![index]
-                                              .followablePage!.pageableId!,
-                                          statesController.followings![index]
-                                              .followablePage!.id!,
+                                          statesController
+                                              .statisticsData
+                                              .last
+                                              .followings![index]
+                                              .followablePage!
+                                              .pageableId!,
+                                          statesController
+                                              .statisticsData
+                                              .last
+                                              .followings![index]
+                                              .followablePage!
+                                              .id!,
                                           isPrivate: false);
-                                } else if (statesController.followings![index]
-                                        .followablePage?.pageableType ==
+                                } else if (statesController
+                                        .statisticsData
+                                        .last
+                                        .followings![index]
+                                        .followablePage
+                                        ?.pageableType ==
                                     PageTypeEnums.Organization.name) {
                                   Get.find<DiscoverSearchController>()
                                       .goToOrganizationDetailsScreen(
-                                          statesController.followings![index]
-                                              .followablePage!.pageableId!,
-                                          statesController.followings![index]
-                                              .followablePage!.id!,
+                                          statesController
+                                              .statisticsData
+                                              .last
+                                              .followings![index]
+                                              .followablePage!
+                                              .pageableId!,
+                                          statesController
+                                              .statisticsData
+                                              .last
+                                              .followings![index]
+                                              .followablePage!
+                                              .id!,
                                           isPrivate: false);
-                                } else if (statesController.followings![index]
-                                        .followablePage?.pageableType ==
+                                } else if (statesController
+                                        .statisticsData
+                                        .last
+                                        .followings![index]
+                                        .followablePage
+                                        ?.pageableType ==
                                     PageTypeEnums.Vendor.name) {
                                   Get.find<DiscoverSearchController>()
                                       .goToVendorDetailsScreen(
-                                          statesController.followings![index]
-                                              .followablePage!.pageableId!,
-                                          statesController.followings![index]
-                                              .followablePage!.id!,
+                                          statesController
+                                              .statisticsData
+                                              .last
+                                              .followings![index]
+                                              .followablePage!
+                                              .pageableId!,
+                                          statesController
+                                              .statisticsData
+                                              .last
+                                              .followings![index]
+                                              .followablePage!
+                                              .id!,
                                           isPrivate: false);
                                 }
                               } else {
                                 Get.find<DiscoverSearchController>()
                                     .goToUserDetailsScreen(
-                                        statesController
+                                        statesController.statisticsData.last
                                             .followings![index].followableUser!,
                                         removeController: false);
                               }
@@ -210,7 +300,8 @@ class ProfileStateFollowers extends StatelessWidget {
                           onFollowTap: () {
                             if (isFollowers!) {
                               statesController.followOnTap(
-                                  statesController.followers![index]!.id!,
+                                  statesController.statisticsData.last
+                                      .followers![index]!.id!,
                                   Get.find<UserController>()
                                       .userModel
                                       .value
@@ -222,14 +313,15 @@ class ProfileStateFollowers extends StatelessWidget {
                             if (isFollowers!) {
                               log("in unfollow");
                               statesController.unFollowOnTap(
-                                  statesController.followers![index].id!,
+                                  statesController.statisticsData.last
+                                      .followers![index].id!,
                                   Get.find<UserController>()
                                       .userModel
                                       .value
                                       .id!);
                             } else {
                               statesController.unFollowOnTap(
-                                  statesController
+                                  statesController.statisticsData.last
                                       .followings![index].followableId!,
                                   Get.find<UserController>()
                                       .userModel

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
@@ -48,7 +46,6 @@ class PartyRepository extends ApiHelper {
     }
     dynamic resultData = await super.post("create party",
         super.getApiUrls()[createParty]!, super.getAuthHeader(), body);
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -61,7 +58,6 @@ class PartyRepository extends ApiHelper {
         "get my parties",
         super.getApiUrls()[getMyParties]!.replace(queryParameters: queryParams),
         super.getAuthHeader());
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -72,7 +68,6 @@ class PartyRepository extends ApiHelper {
         "get party detail",
         Uri.parse("${super.getApiUrls()[getPartyDetail]!}$id"),
         super.getAuthHeader());
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -108,7 +103,6 @@ class PartyRepository extends ApiHelper {
             "${super.getApiUrls()[updateParty]!}${updatePartyModel.currentPartyId}"),
         super.getAuthHeader(),
         body);
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -132,7 +126,6 @@ class PartyRepository extends ApiHelper {
           "youtube_link": updatePartyModel.partyContactInfo?.ytLink,
           "page_type": PageTypeEnums.Political_Party.name.replaceAll("_", " ")
         });
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -147,7 +140,6 @@ class PartyRepository extends ApiHelper {
             .getApiUrls()[getAssociatedPolitician]!
             .replace(queryParameters: queryParams),
         super.getAuthHeader());
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 }

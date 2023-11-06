@@ -21,7 +21,9 @@ class GeneralResponseModel {
         ? GlobalPaginationModel.fromJson(json['meta'])
         : null;
     data = json['data'];
-    if (json.containsKey("error") && json['error'] != null) {
+    if (json.containsKey("error") &&
+        json['error'] != null &&
+        json['error'].runtimeType == List) {
       error = [];
       json['error'].forEach((v) {
         error?.add(v.fromJson(v));

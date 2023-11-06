@@ -29,7 +29,7 @@ class ProfileStateEndorsement extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.only(top: 8.h),
                   child: Text(
-                    "${(title?.toLowerCase().contains("endorsed") ?? false) ? (statesController.endorsedCount) : (statesController.endorsementsCount)} ${title ?? AppTexts.endorsements}",
+                    "${(title?.toLowerCase().contains("endorsed") ?? false) ? (statesController.statisticsData.last.endorsedCount) : (statesController.statisticsData.last.endorsementsCount)} ${title ?? AppTexts.endorsements}",
                     style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                   ),
                 ),
@@ -40,14 +40,17 @@ class ProfileStateEndorsement extends StatelessWidget {
           ),
           Expanded(
             child: ((title?.toLowerCase().contains("endorsed") ?? false)
-                    ? statesController.endorsedListing == null
-                    : statesController.endorsements == null)
+                    ? statesController.statisticsData.last.endorsedListing ==
+                        null
+                    : statesController.statisticsData.last.endorsements == null)
                 ? const ListViewShimmer(
                     totalItems: 8,
                   )
                 : ((title?.toLowerCase().contains("endorsed") ?? false)
-                        ? statesController.endorsedListing!.isEmpty
-                        : statesController.endorsements!.isEmpty)
+                        ? statesController
+                            .statisticsData.last.endorsedListing!.isEmpty
+                        : statesController
+                            .statisticsData.last.endorsements!.isEmpty)
                     ? Align(
                         alignment: Alignment.center,
                         child: NoPoliticianExist(
@@ -63,23 +66,31 @@ class ProfileStateEndorsement extends StatelessWidget {
                             (title?.toLowerCase().contains("endorsed") ?? false)
                                 ? statesController.endorsedScrollController
                                 : statesController.endorsementsScrollController,
-                        itemCount: (title?.toLowerCase().contains("endorsed") ??
-                                false)
-                            ? (statesController.endorsedListing?.length ?? 0)
-                            : (statesController.endorsements?.length ?? 0),
+                        itemCount:
+                            (title?.toLowerCase().contains("endorsed") ?? false)
+                                ? (statesController.statisticsData.last
+                                        .endorsedListing?.length ??
+                                    0)
+                                : (statesController.statisticsData.last
+                                        .endorsements?.length ??
+                                    0),
                         shrinkWrap: false,
                         itemBuilder: (context, index) {
                           return Container(
                               width: double.infinity,
                               margin: EdgeInsets.only(bottom: 16.h),
                               child: EndorsementTile(
-                                date: statesController
+                                date: statesController.statisticsData.last
                                     .endorsements?[index].createdAt,
-                                imagePath: statesController.endorsements?[index]
-                                    .endorsementable?.profileImage,
+                                imagePath: statesController
+                                    .statisticsData
+                                    .last
+                                    .endorsements?[index]
+                                    .endorsementable
+                                    ?.profileImage,
                                 title:
-                                    "${statesController.endorsements?[index].endorsementable?.firstName ?? ""} ${statesController.endorsements?[index].endorsementable?.lastName ?? ""}",
-                                comment: statesController
+                                    "${statesController.statisticsData.last.endorsements?[index].endorsementable?.firstName ?? ""} ${statesController.statisticsData.last.endorsements?[index].endorsementable?.lastName ?? ""}",
+                                comment: statesController.statisticsData.last
                                     .endorsements?[index].endorsementComment,
                               ));
                         },

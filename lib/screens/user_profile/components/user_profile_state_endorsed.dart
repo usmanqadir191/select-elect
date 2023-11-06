@@ -32,19 +32,22 @@ class UserProfileStateEndorsed extends StatelessWidget {
                     height: 12.h,
                   ),
                   Text(
-                    "${statesController.endorsedCount} ${AppTexts.endorsed}",
+                    "${statesController.statisticsData.last.endorsedCount} ${AppTexts.endorsed}",
                     style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                   ),
                   WidgetSpacer(
                     height: 8.h,
                   ),
-                  if (statesController.endorsedListing == null)
+                  if (statesController.statisticsData.last.endorsedListing ==
+                      null)
                     const Expanded(
                       child: ListViewShimmer(
                         totalItems: 10,
                       ),
                     )
-                  else if (statesController.endorsedListing?.isEmpty ?? true)
+                  else if (statesController
+                          .statisticsData.last.endorsedListing?.isEmpty ??
+                      true)
                     const Expanded(
                       child: Center(
                         child: NoPoliticianExist(
@@ -53,19 +56,25 @@ class UserProfileStateEndorsed extends StatelessWidget {
                         ),
                       ),
                     )
-                  else if (statesController.endorsedListing?.isNotEmpty ??
+                  else if (statesController
+                          .statisticsData.last.endorsedListing?.isNotEmpty ??
                       false)
                     Expanded(
                       child: ListView.builder(
                         controller: statesController.endorsedScrollController,
                         itemCount: statesController.isLoadingMoreData.isTrue
-                            ? (statesController.endorsedListing?.length ?? 0) +
+                            ? (statesController.statisticsData.last
+                                        .endorsedListing?.length ??
+                                    0) +
                                 1
-                            : (statesController.endorsedListing?.length ?? 0),
+                            : (statesController.statisticsData.last
+                                    .endorsedListing?.length ??
+                                0),
                         physics: const BouncingScrollPhysics(),
                         itemBuilder: (context, index) {
                           if (index ==
-                              statesController.endorsedListing?.length) {
+                              statesController.statisticsData.last
+                                  .endorsedListing?.length) {
                             return Padding(
                               padding: EdgeInsets.only(bottom: 40.h),
                               child: Row(
@@ -88,34 +97,50 @@ class UserProfileStateEndorsed extends StatelessWidget {
                                 margin: EdgeInsets.symmetric(vertical: 8.h),
                                 child: EndorsementTile(
                                   imagePath: statesController
+                                          .statisticsData
+                                          .last
                                           .endorsedListing?[index]
                                           .endorsedable
                                           ?.profileImage ??
                                       "",
                                   title: statesController
+                                          .statisticsData
+                                          .last
                                           .endorsedListing?[index]
                                           .endorsedable
                                           ?.displayName ??
                                       "@User",
                                   comment: statesController
+                                      .statisticsData
+                                      .last
                                       .endorsedListing?[index]
                                       .endorsementComment,
-                                  date: statesController
+                                  date: statesController.statisticsData.last
                                       .endorsedListing?[index].createdAt,
                                   onTap: () {
-                                    if (statesController.endorsedListing?[index]
-                                            .endorsedable?.pageableType ==
+                                    if (statesController
+                                            .statisticsData
+                                            .last
+                                            .endorsedListing?[index]
+                                            .endorsedable
+                                            ?.pageableType ==
                                         PageTypeEnums.Politician.name) {
                                       Get.find<DiscoverSearchController>()
                                           .goToPoliticiansDetailsScreen(
                                               statesController
+                                                  .statisticsData
+                                                  .last
                                                   .endorsedListing![index]
                                                   .endorsedable!
                                                   .pageableId!,
                                               statesController
+                                                  .statisticsData
+                                                  .last
                                                   .endorsedListing![index]
                                                   .endorsedableId!);
                                     } else if (statesController
+                                            .statisticsData
+                                            .last
                                             .endorsedListing?[index]
                                             .endorsedable
                                             ?.pageableType ==

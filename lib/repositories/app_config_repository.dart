@@ -35,7 +35,6 @@ class AppConfigRepository extends ApiHelper {
               queryParameters: super.getPositionsParams(
                   levelId, stateId, countyId, cityId, year, withTree)),
           null);
-      print(resultData);
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in get positions repo => ${e.toString()}");

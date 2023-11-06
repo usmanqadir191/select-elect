@@ -7,6 +7,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
+import 'package:select_elect/controller/local_data_Controllers/like_unlike_data_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -175,8 +177,20 @@ class ViewVendorScreen extends StatelessWidget {
                             editProfileOnTap: () {
                               Get.toNamed(routeEditVendorProfile);
                             },
-                            followerOnTap: vendorController.followersOnTap,
-                            likesOnTap: vendorController.likesOnTap,
+                            followerOnTap: () {
+                              Get.find<FollowUnFollowDataController>()
+                                  .businessFollowersCountOnTap(
+                                      vendorController
+                                          .vendorOrBusinessDetail!.page!,
+                                      isPrivate: isPrivateView);
+                            },
+                            likesOnTap: () {
+                              Get.find<LikeUnLikeDataController>()
+                                  .businessLikesCountOnTap(
+                                      vendorController
+                                          .vendorOrBusinessDetail!.page!,
+                                      isPrivate: isPrivateView);
+                            },
                             isPrivateView: isPrivateView!,
                           )),
                           SliverPersistentHeader(

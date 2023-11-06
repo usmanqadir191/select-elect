@@ -7,6 +7,9 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/local_data_Controllers/endorsements_data_controller.dart';
+import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
+import 'package:select_elect/controller/local_data_Controllers/volunteers_data_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -164,10 +167,26 @@ class UserProfile extends StatelessWidget {
                             profileViewCon.userGlobal.value.id!,
                             Get.find<UserController>().userModel.value.id!);
                       },
-                      followingOnTap: profileViewCon.followingsOnTap,
-                      followersOnTap: profileViewCon.followersOnTap,
-                      endorsedOnTap: profileViewCon.endorsedOnTap,
-                      volunteeredOnTap: profileViewCon.volunteeredONTap,
+                      followingOnTap: () {
+                        Get.find<FollowUnFollowDataController>()
+                            .userFollowingsCountOnTap(
+                                profileViewCon.userGlobal.value);
+                      },
+                      followersOnTap: () {
+                        Get.find<FollowUnFollowDataController>()
+                            .userFollowersCountOnTap(
+                                profileViewCon.userGlobal.value);
+                      },
+                      endorsedOnTap: () {
+                        Get.find<EndorsementsDataController>()
+                            .userEndorsedCountOnTap(
+                                profileViewCon.userGlobal.value);
+                      },
+                      volunteeredOnTap: () {
+                        Get.find<VolunteersDataController>()
+                            .userVolunteeredCountOnTap(
+                                profileViewCon.userGlobal.value);
+                      },
                       isPublicView: profileViewCon.isPublicView.value,
                     ),
                   ),

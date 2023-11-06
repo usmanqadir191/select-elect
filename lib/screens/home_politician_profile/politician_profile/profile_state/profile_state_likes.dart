@@ -27,7 +27,7 @@ class ProfileStateLikes extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  "${statesController.likers?.length ?? 0} ${AppTexts.likes}",
+                  "${statesController.statisticsData.last.likers?.length ?? 0} ${AppTexts.likes}",
                   style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                 ),
               ],
@@ -35,13 +35,14 @@ class ProfileStateLikes extends StatelessWidget {
             WidgetSpacer(
               height: 18.h,
             ),
-            if (statesController.likers == null)
+            if (statesController.statisticsData.last.likers == null)
               const Expanded(
                 child: ListViewShimmer(
                   totalItems: 10,
                 ),
               )
-            else if (statesController.likers?.isEmpty ?? true)
+            else if (statesController.statisticsData.last.likers?.isEmpty ??
+                true)
               const Expanded(
                 child: Center(
                   child: NoPoliticianExist(
@@ -51,16 +52,21 @@ class ProfileStateLikes extends StatelessWidget {
                   ),
                 ),
               )
-            else if (statesController.likers?.isNotEmpty ?? false)
+            else if (statesController.statisticsData.last.likers?.isNotEmpty ??
+                false)
               Expanded(
                 child: ListView.builder(
                   controller: statesController.likersScrollController,
                   itemCount: statesController.isLoadingMoreData.isTrue
-                      ? (statesController.likers?.length ?? 0) + 1
-                      : (statesController.likers?.length ?? 0),
+                      ? (statesController.statisticsData.last.likers?.length ??
+                              0) +
+                          1
+                      : (statesController.statisticsData.last.likers?.length ??
+                          0),
                   physics: const BouncingScrollPhysics(),
                   itemBuilder: (context, index) {
-                    if (index == statesController.likers?.length) {
+                    if (index ==
+                        statesController.statisticsData.last.likers?.length) {
                       return Padding(
                         padding: EdgeInsets.only(bottom: 40.h),
                         child: Row(
@@ -82,15 +88,18 @@ class ProfileStateLikes extends StatelessWidget {
                       return Container(
                         margin: EdgeInsets.only(bottom: 22.h),
                         child: UsersListItemWidget(
-                          imagePath: statesController
+                          imagePath: statesController.statisticsData.last
                               .likers?[index].followerable?.profileImage,
                           title:
-                              "${statesController.likers?[index].followerable?.firstName ?? ""} ${statesController.likers?[index].followerable?.lastName ?? ""}",
+                              "${statesController.statisticsData.last.likers?[index].followerable?.firstName ?? ""} ${statesController.statisticsData.last.likers?[index].followerable?.lastName ?? ""}",
                           isFollowed: index % 2 == 0 ? false : true,
                           onPressed: () {
                             Get.find<DiscoverSearchController>()
                                 .goToUserDetailsScreen(statesController
-                                    .likers![index].followerable!);
+                                    .statisticsData
+                                    .last
+                                    .likers![index]
+                                    .followerable!);
                           },
                         ),
                       );

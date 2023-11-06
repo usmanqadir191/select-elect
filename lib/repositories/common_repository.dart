@@ -27,7 +27,6 @@ class CommonRepository extends ApiHelper {
           profileImage,
           bannerImage,
           <String, String>{"user_id": userId, "page_type": type});
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in upload profile or banner image => ${e.toString()}");
@@ -86,7 +85,6 @@ class CommonRepository extends ApiHelper {
         "is_banner": banner,
         "page_type": type.name.replaceAll("_", " ")
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in remove pages profile or banner image => ${e.toString()}");
@@ -106,7 +104,6 @@ class CommonRepository extends ApiHelper {
         "follow_id": followableId,
         "follower_id": followerableId,
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in follow api repo => ${e.toString()}");
@@ -125,7 +122,6 @@ class CommonRepository extends ApiHelper {
         "follow_id": followableId,
         "follower_id": followerableId,
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in unfollow api repo => ${e.toString()}");
@@ -144,7 +140,6 @@ class CommonRepository extends ApiHelper {
         "likerable_type": "User",
         "likerable_id": likerId
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in like api repo => ${e.toString()}");
@@ -163,7 +158,6 @@ class CommonRepository extends ApiHelper {
         "likerable_type": "User",
         "likerable_id": likerId
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in unlike api repo => ${e.toString()}");
@@ -226,7 +220,6 @@ class CommonRepository extends ApiHelper {
         "endorsementable_type": endorsementableType,
         "endorsement_comment": comment
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in endorse repo => ${e.toString()}");
@@ -248,7 +241,6 @@ class CommonRepository extends ApiHelper {
         "order_id": positionOnIssueLocal.orderId,
         "is_general": positionOnIssueLocal.isGeneral ?? 0,
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in create position on issue in repo=> ${e.toString()}");
@@ -271,7 +263,6 @@ class CommonRepository extends ApiHelper {
             "order_id": positionOnIssueLocal.orderId,
             "description": positionOnIssueLocal.description?.description
           });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in update position on issue in repo=> ${e.toString()}");
@@ -287,7 +278,6 @@ class CommonRepository extends ApiHelper {
           "deletePositionOnIssue",
           Uri.parse("${super.getApiUrls()[deleteIssue]!}$id"),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete position exception in repo=> ${e.toString()}");
@@ -305,7 +295,6 @@ class CommonRepository extends ApiHelper {
               .getApiUrls()[positionOnIssuesRelated]!
               .replace(queryParameters: {"page_id": id.toString()}),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete position exception in repo=> ${e.toString()}");
@@ -323,8 +312,6 @@ class CommonRepository extends ApiHelper {
         super.getAuthHeader(),
         <String, dynamic>{"orders": issuesOrders},
       );
-
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("reorder position on issues in repo=> ${e.toString()}");
@@ -352,7 +339,6 @@ class CommonRepository extends ApiHelper {
           "message": localVolunteer.message
         },
       );
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("become volunteer repo exception => ${e.toString()}");
@@ -395,7 +381,6 @@ class CommonRepository extends ApiHelper {
         Uri.parse("${super.getApiUrls()[deletePost]!}$id"),
         super.getAuthHeader(),
       );
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in delete a post repo => ${e.toString()}");
@@ -412,7 +397,6 @@ class CommonRepository extends ApiHelper {
         Uri.parse("${super.getApiUrls()[deleteComment]!}$id"),
         super.getAuthHeader(),
       );
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in delete a comment repo => ${e.toString()}");
@@ -437,7 +421,6 @@ class CommonRepository extends ApiHelper {
           Uri.parse("${super.getApiUrls()[updateComment]!}${commentModel.id}"),
           super.getAuthHeader(),
           body);
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("exception in update comment repo=> ${e.toString()}");

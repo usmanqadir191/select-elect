@@ -39,7 +39,7 @@ class PartyStates extends StatelessWidget {
                       children: <TextSpan>[
                         TextSpan(
                             text:
-                                " (${Get.find<StatesController>().endorsementsCount})",
+                                " (${Get.find<StatesController>().statisticsData.last.endorsementsCount})",
                             style: AppTextStyle.bodySmallRegular
                                 .copyWith(color: AppColors.generalSecondary)),
                       ],

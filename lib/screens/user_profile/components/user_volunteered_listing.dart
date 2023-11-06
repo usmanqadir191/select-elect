@@ -26,19 +26,21 @@ class UserProfileStateVolunteered extends StatelessWidget {
               height: 12.h,
             ),
             Text(
-              "${statesController.volunteeredCount} ${AppTexts.volunteered}",
+              "${statesController.statisticsData.last.volunteeredCount} ${AppTexts.volunteered}",
               style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
             ),
             WidgetSpacer(
               height: 12.h,
             ),
-            if (statesController.volunteeredListing == null)
+            if (statesController.statisticsData.last.volunteeredListing == null)
               const Expanded(
                 child: ListViewShimmer(
                   totalItems: 10,
                 ),
               )
-            else if (statesController.volunteeredListing?.isEmpty ?? true)
+            else if (statesController
+                    .statisticsData.last.volunteeredListing?.isEmpty ??
+                true)
               const Expanded(
                 child: Center(
                   child: NoPoliticianExist(
@@ -47,22 +49,27 @@ class UserProfileStateVolunteered extends StatelessWidget {
                   ),
                 ),
               )
-            else if (statesController.volunteeredListing?.isNotEmpty ?? false)
+            else if (statesController
+                    .statisticsData.last.volunteeredListing?.isNotEmpty ??
+                false)
               Expanded(
                 child: ListView.builder(
-                    itemCount: statesController.volunteeredListing?.length ?? 0,
+                    itemCount: statesController
+                            .statisticsData.last.volunteeredListing?.length ??
+                        0,
                     physics: const BouncingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 8.0.h),
                         child: UsersListItemWidget(
-                          title: statesController
+                          title: statesController.statisticsData.last
                               .volunteeredListing?[index].page?.displayName,
-                          subTitle: statesController
+                          subTitle: statesController.statisticsData.last
                               .volunteeredListing?[index].page?.pageableType,
                           onPressed: () {
                             statesController.selectedVolunteered =
-                                statesController.volunteeredListing?[index];
+                                statesController.statisticsData.last
+                                    .volunteeredListing?[index];
                             Get.toNamed(routeVolunteerInfo,
                                 arguments: [true, null]);
                           },

@@ -38,7 +38,6 @@ class OrganizationRepository extends ApiHelper {
       "youtube_link": addOrganizationModel.partyContactInfo?.ytLink,
       "page_type": PageTypeEnums.Organization.name
     });
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -54,7 +53,6 @@ class OrganizationRepository extends ApiHelper {
               .getApiUrls()[getOrganizations]!
               .replace(queryParameters: queryParams),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get organizations listing exception => ${e.toString()}");
@@ -70,7 +68,6 @@ class OrganizationRepository extends ApiHelper {
           "get organization detail",
           Uri.parse("${super.getApiUrls()[getOrganizationDetail]!}$id"),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get organization detail exception => ${e.toString()}");
@@ -107,7 +104,6 @@ class OrganizationRepository extends ApiHelper {
               addOrganizationModel.partyDetails.missionStatement,
           "page_type": PageTypeEnums.Organization.name
         });
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -131,7 +127,6 @@ class OrganizationRepository extends ApiHelper {
           "youtube_link": addOrganizationModel.partyContactInfo?.ytLink,
           "page_type": PageTypeEnums.Organization.name
         });
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 }

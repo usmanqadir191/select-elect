@@ -663,11 +663,13 @@ class DiscoverSearchController extends GetxController implements GetxService {
     if (Get.isRegistered<StatesController>()) {
       log("in states followings counter setter");
       if (isUnfollow!) {
-        Get.find<StatesController>().followingsCount =
-            Get.find<StatesController>().followingsCount - 1;
+        Get.find<StatesController>().statisticsData.last.followingsCount =
+            Get.find<StatesController>().statisticsData.last.followingsCount! -
+                1;
       } else {
-        Get.find<StatesController>().followingsCount =
-            Get.find<StatesController>().followingsCount + 1;
+        Get.find<StatesController>().statisticsData.last.followingsCount =
+            Get.find<StatesController>().statisticsData.last.followingsCount! +
+                1;
       }
       Get.find<StatesController>().update();
     }

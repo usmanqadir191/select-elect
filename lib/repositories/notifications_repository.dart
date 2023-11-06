@@ -13,7 +13,6 @@ class NotificationsRepository extends ApiHelper {
     try {
       dynamic resultData = await super.get("notificationsListing",
           super.getApiUrls()[notificationsListing]!, super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in get notifications listing api repo => ${e.toString()}");
@@ -33,7 +32,6 @@ class NotificationsRepository extends ApiHelper {
               : Uri.parse("${super.getApiUrls()[markAsReadNotification]!}$id"),
           super.getAuthHeader(),
           {});
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in mark as read notifications api repo => ${e.toString()}");
@@ -53,7 +51,6 @@ class NotificationsRepository extends ApiHelper {
               : Uri.parse(
                   "${super.getApiUrls()[markAsUnreadNotification]!}$id"),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in mark as un read notifications api repo => ${e.toString()}");
@@ -81,7 +78,6 @@ class NotificationsRepository extends ApiHelper {
             ? DeviceTypeEnums.ios.name
             : DeviceTypeEnums.android.name
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in save device info repo => ${e.toString()}");

@@ -161,7 +161,7 @@ class PoliticianStats extends StatelessWidget {
                   ///in private view
                   Expanded(
                     child: GestureDetector(
-                        onTap: isPrivateView! ? followerOnTap : null,
+                        onTap: !isPrivateView! ? followerOnTap : null,
                         child: commonStateCount(AppTexts.followers, followers)),
                   ),
 

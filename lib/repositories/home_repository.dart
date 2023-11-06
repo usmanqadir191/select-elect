@@ -18,7 +18,6 @@ class HomeRepository extends ApiHelper {
               queryParameters:
                   ApiHelper().getFindYourBallotParams(address, year)),
           super.defaultHeader);
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("find your ballot listing exception => ${e.toString()}");
@@ -35,7 +34,6 @@ class HomeRepository extends ApiHelper {
           super.getApiUrls()[compareCandidates]!,
           super.getAuthHeader(),
           <String, dynamic>{"ids": ids});
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get compare results repo exception => ${e.toString()}");
@@ -115,7 +113,6 @@ class HomeRepository extends ApiHelper {
               queryParameters: super.getNewsFeedParams(userId,
                   page: page, perPage: perPage, isGeneral: true)),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in get newsfeed repo => ${e.toString()}");

@@ -27,7 +27,7 @@ class ProfileStateVolunteer extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  "${statesController.volunteersCount} ${AppTexts.volunteers}",
+                  "${statesController.statisticsData.last.volunteersCount} ${AppTexts.volunteers}",
                   style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                 ),
               ],
@@ -35,13 +35,15 @@ class ProfileStateVolunteer extends StatelessWidget {
             WidgetSpacer(
               height: 18.h,
             ),
-            if (statesController.volunteersListing == null)
+            if (statesController.statisticsData.last.volunteersListing == null)
               const Expanded(
                 child: ListViewShimmer(
                   totalItems: 8,
                 ),
               )
-            else if (statesController.volunteersListing?.isEmpty ?? true)
+            else if (statesController
+                    .statisticsData.last.volunteersListing?.isEmpty ??
+                true)
               const Expanded(
                 child: Align(
                     alignment: Alignment.center,
@@ -55,30 +57,44 @@ class ProfileStateVolunteer extends StatelessWidget {
               Expanded(
                 child: ListView.builder(
                   controller: statesController.volunteersScrollController,
-                  itemCount: statesController.volunteersListing?.length ?? 0,
+                  itemCount: statesController
+                          .statisticsData.last.volunteersListing?.length ??
+                      0,
                   shrinkWrap: false,
                   physics: const ClampingScrollPhysics(),
                   itemBuilder: (context, index) {
                     return Container(
                       margin: EdgeInsets.only(bottom: 24.h),
                       child: UsersListItemWidget(
-                        imagePath: statesController
+                        imagePath: statesController.statisticsData.last
                             .volunteersListing?[index].userGlobal?.profileImage,
-                        title: (statesController.volunteersListing?[index]
-                                    .userGlobal?.firstName ??
+                        title: (statesController
+                                    .statisticsData
+                                    .last
+                                    .volunteersListing?[index]
+                                    .userGlobal
+                                    ?.firstName ??
                                 "") +
-                            (" ${statesController.volunteersListing?[index].userGlobal?.lastName ?? ""}"),
-                        subTitle: statesController.volunteersListing?[index]
-                                .userGlobal?.address ??
+                            (" ${statesController.statisticsData.last.volunteersListing?[index].userGlobal?.lastName ?? ""}"),
+                        subTitle: statesController
+                                .statisticsData
+                                .last
+                                .volunteersListing?[index]
+                                .userGlobal
+                                ?.address ??
                             "",
                         isFollowed: index % 2 == 0 ? false : true,
                         onPressed: () {
-                          statesController.selectedVolunteer =
-                              statesController.volunteersListing?[index];
+                          statesController.selectedVolunteer = statesController
+                              .statisticsData.last.volunteersListing?[index];
                           Get.toNamed(routeVolunteerInfo, arguments: [
                             false,
-                            statesController.volunteersListing?[index]
-                                .globalVolunteerModel?.status
+                            statesController
+                                .statisticsData
+                                .last
+                                .volunteersListing?[index]
+                                .globalVolunteerModel
+                                ?.status
                           ]);
                         },
                         onFollowTap: () {},

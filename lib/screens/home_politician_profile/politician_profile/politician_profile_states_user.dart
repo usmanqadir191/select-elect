@@ -39,7 +39,7 @@ class PoliticianProfileStatesUser extends StatelessWidget {
                         children: <TextSpan>[
                           TextSpan(
                               text:
-                                  ' (${statesController.endorsements?.length ?? 0})',
+                                  ' (${statesController.statisticsData.last.endorsements?.length ?? 0})',
                               style: AppTextStyle.bodySmallRegular
                                   .copyWith(color: AppColors.generalSecondary)),
                         ],

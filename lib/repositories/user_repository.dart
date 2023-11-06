@@ -16,7 +16,6 @@ class UserRepository extends ApiHelper {
           profileImage,
           bannerImage,
           null);
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in upload user profile or banner image => ${e.toString()}");
@@ -35,7 +34,6 @@ class UserRepository extends ApiHelper {
         "is_profile": profileImage,
         "is_banner": bannerImage
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in remove user profile or banner image => ${e.toString()}");
@@ -61,7 +59,6 @@ class UserRepository extends ApiHelper {
         "gender": userLocalModel.gender,
         "about": userLocalModel.about
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in update user details api => ${e.toString()}");
@@ -83,7 +80,6 @@ class UserRepository extends ApiHelper {
         "device_token": deviceToken.toString(),
         "type": deviceType.toString()
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in adding device api repo function => ${e.toString()}");
@@ -98,7 +94,6 @@ class UserRepository extends ApiHelper {
           "getUserProfileDetails",
           Uri.parse("${super.getApiUrls()[userDetails]!}$id"),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in get profile details of user/voter => ${e.toString()}");
@@ -125,7 +120,6 @@ class UserRepository extends ApiHelper {
                   isPublic: isPublic,
                   isPrivate: isPublic == 1 ? 0 : 1)),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in get timeline repo => ${e.toString()}");
@@ -145,7 +139,6 @@ class UserRepository extends ApiHelper {
               .getApiUrls()[userMedia]!
               .replace(queryParameters: {"userable_id": id.toString()}),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in get timeline repo => ${e.toString()}");
@@ -162,7 +155,6 @@ class UserRepository extends ApiHelper {
           super.getApiUrls()[logout]!, super.getAuthHeader(), <String, String>{
         "udid": deviceId.toString(),
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in logout repo => ${e.toString()}");

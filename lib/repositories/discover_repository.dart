@@ -16,7 +16,6 @@ class DiscoverRepository extends ApiHelper {
           Get.find<UserController>().token.isNotEmpty
               ? super.getAuthHeader()
               : super.defaultHeader);
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in discover api => ${e.toString()}");

@@ -38,7 +38,6 @@ class PoliticianRepository extends ApiHelper {
         "page_type": "Politician",
         "is_official": "0"
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("create/add politician exception => ${e.toString()}");
@@ -58,7 +57,6 @@ class PoliticianRepository extends ApiHelper {
               .getApiUrls()[getPoliticiansListing]!
               .replace(queryParameters: queryParams),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get politicians exception => ${e.toString()}");
@@ -74,7 +72,6 @@ class PoliticianRepository extends ApiHelper {
           "get politician detail",
           Uri.parse("${super.getApiUrls()[getPoliticianDetail]!}$id"),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get politician detail exception => ${e.toString()}");
@@ -109,7 +106,6 @@ class PoliticianRepository extends ApiHelper {
               super.getApiUrls()[addProfessionalExperience]!,
               super.getAuthHeader(),
               body);
-      log("result data => ${resultData.toString()}");
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("add professional experience exception => ${e.toString()}");
@@ -140,7 +136,6 @@ class PoliticianRepository extends ApiHelper {
               body)
           : await super.post("addEducationalDetails",
               super.getApiUrls()[addEducation]!, super.getAuthHeader(), body);
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("add educational details exception => ${e.toString()}");
@@ -177,7 +172,6 @@ class PoliticianRepository extends ApiHelper {
               super.getAuthHeader(),
               body,
             );
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("${isUpdate! ? "update" : "add"} volunteer experience exception => ${e.toString()}");
@@ -215,7 +209,6 @@ class PoliticianRepository extends ApiHelper {
               super.getApiUrls()[addPoliticalExperience]!,
               super.getAuthHeader(),
               body);
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("${isUpdate! ? "update" : "add"} political experience exception => ${e.toString()}");
@@ -241,7 +234,6 @@ class PoliticianRepository extends ApiHelper {
         "party_affiliation_id":
             announceCandidacyModel.partyAffiliation?.id?.toString() ?? "0"
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("announce candidacy exception => ${e.toString()}");
@@ -267,7 +259,6 @@ class PoliticianRepository extends ApiHelper {
             "suffix": addPoliticianMD.politicianNames!.suffix,
             "prefix": addPoliticianMD.politicianNames!.prefix,
           });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("update personal info likes names politician exception => ${e.toString()}");
@@ -301,7 +292,6 @@ class PoliticianRepository extends ApiHelper {
             "youtube_link": addPoliticianMD.officialInfo!.youtubeLink,
             "page_type": "Politician",
           });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("update official politician exception => ${e.toString()}");
@@ -315,7 +305,6 @@ class PoliticianRepository extends ApiHelper {
     try {
       dynamic resultData =
           await super.delete(url.path, url, super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete experiences exception => ${e.toString()}");
@@ -331,7 +320,6 @@ class PoliticianRepository extends ApiHelper {
           "",
           Uri.parse("${super.getApiUrls()[deleteCandidacy]!}$id"),
           super.getAuthHeader());
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete candidacy exception => ${e.toString()}");

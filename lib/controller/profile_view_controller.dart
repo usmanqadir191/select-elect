@@ -3,13 +3,11 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
@@ -156,89 +154,6 @@ class ProfileViewController extends GetxController
       timelineListing?[index].isExpanded = false;
     }
     update();
-  }
-
-  ///user states on taps¬
-  ///
-  ///likes listing on tap
-  ///
-  followingsOnTap() {
-    Get.find<UserController>().timelineInfoTabController.animateTo(1);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = userGlobal.value.id!;
-    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal.value);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Volunteered.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
-    Get.toNamed(
-      routeMyInfo,
-    );
-  }
-
-  ///likes listing on tap
-  ///
-  endorsedOnTap() {
-    Get.find<UserController>().timelineInfoTabController.animateTo(2);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = userGlobal.value.id!;
-    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal.value);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
-
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
-    Get.toNamed(
-      routeMyInfo,
-    );
-  }
-
-  ///followers Listing On tap
-  ///
-  followersOnTap() {
-    Get.find<UserController>().timelineInfoTabController.animateTo(0);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = userGlobal.value.id!;
-    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal.value);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Volunteers.name, type: PageTypeEnums.User.name);
-    Get.toNamed(
-      routeMyInfo,
-    );
-  }
-
-  ///likes listing on tap
-  ///
-  volunteeredONTap() {
-    Get.find<UserController>().timelineInfoTabController.animateTo(3);
-    Get.put(StatesController());
-    Get.find<StatesController>().currentId = userGlobal.value.id!;
-    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal.value);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Volunteered.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(userGlobal.value.id!,
-        action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
-    Get.toNamed(
-      routeMyInfo,
-    );
   }
 
   followUnFollowOnTap(

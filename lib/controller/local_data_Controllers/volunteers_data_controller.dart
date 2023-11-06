@@ -1,0 +1,76 @@
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/states_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/page.dart';
+import 'package:select_elect/model/global/user_global.dart';
+
+class VolunteersDataController extends GetxController implements GetxService {
+  ///politician volunteers count On tap
+  ///
+  politicianVolunteersCountOnTap(Page page, {isPrivate = false}) {
+    Get.put(StatesController());
+    Get.find<StatesController>().updatePageStatesTotalCount(page);
+    Get.find<HomeController>().tabController.animateTo(4);
+    Get.find<StatesController>().statisticsData.last.pageId = page.id!;
+    Get.find<StatesController>()
+        .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.id!, action: StatesEnums.Likers.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
+    Get.find<StatesController>().getStatesListing(page.user!.id!,
+        action: StatesEnums.Endorsements.name);
+    Get.toNamed(
+      routePoliticianProfileStats,
+      arguments: [isPrivate, page.displayName ?? ""],
+    );
+  }
+
+  ///party's organization's volunteers count on tap
+  ///
+  partyOrganizationVolunteersCountOnTap(Page page,
+      {bool? isPrivateView = false}) {
+    Get.find<PartyController>().isParty.isTrue
+        ? Get.find<PartyController>().tabController?.animateTo(4)
+        : Get.find<PartyController>().tabController?.animateTo(3);
+    Get.put(StatesController());
+    Get.find<StatesController>().updatePageStatesTotalCount(page);
+    Get.find<StatesController>().statisticsData.last.pageId = page.id!;
+    Get.find<StatesController>()
+        .getStatesListing(page.id!, action: StatesEnums.Likers.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
+    Get.find<StatesController>().getStatesListing(page.user!.id!,
+        action: StatesEnums.Endorsements.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
+    Get.toNamed(
+      routeViewPartyStat,
+      arguments: isPrivateView,
+    );
+  }
+
+  ///User's volunteered count on tap
+  ///
+  userVolunteeredCountOnTap(UserGlobal userGlobal) {
+    Get.find<UserController>().timelineInfoTabController.animateTo(3);
+    Get.put(StatesController());
+    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal);
+    Get.find<StatesController>().statisticsData.last.userId = userGlobal.id!;
+    Get.find<StatesController>().getStatesListing(userGlobal.id!,
+        action: StatesEnums.Volunteered.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.id!,
+        action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.id!,
+        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(userGlobal.id!,
+        action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
+    Get.toNamed(
+      routeMyInfo,
+    );
+  }
+}
