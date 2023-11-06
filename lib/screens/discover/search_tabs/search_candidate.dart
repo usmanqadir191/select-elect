@@ -70,7 +70,7 @@ class SearchCandidate extends StatelessWidget {
                                                 .partyAffiliationId!)
                                         : null,
                                     isFollowed:
-                                        discoverSearchController.discoverSearchModel?.suggestedPoliticians?[index].page?.isFollowed == true
+                                        discoverSearchController.discoverSearchModel?.suggestedPoliticians?[index].page?.user?.isFollowed == true
                                             ? 1
                                             : 0,
                                     name: discoverSearchController
@@ -83,6 +83,7 @@ class SearchCandidate extends StatelessWidget {
                                             .discoverSearchModel
                                             ?.suggestedPoliticians?[index]
                                             .page
+                                            ?.user
                                             ?.followersCount
                                             ?.toString() ??
                                         "0",
@@ -126,6 +127,7 @@ class SearchCandidate extends StatelessWidget {
                                                                 .suggestedPoliticians![
                                                                     index]
                                                                 .page
+                                                                ?.user
                                                                 ?.isFollowed ==
                                                             true
                                                         ? 1
@@ -211,6 +213,7 @@ class SearchCandidate extends StatelessWidget {
                                           .discoverSearchModel
                                           ?.suggestedOrganizations?[index]
                                           .page
+                                          ?.user
                                           ?.followersCount
                                           ?.toString() ??
                                       "0",
@@ -224,6 +227,7 @@ class SearchCandidate extends StatelessWidget {
                                               .discoverSearchModel
                                               ?.suggestedOrganizations?[index]
                                               .page
+                                              ?.user
                                               ?.isFollowed ==
                                           true
                                       ? 1
@@ -278,31 +282,31 @@ class SearchCandidate extends StatelessWidget {
                                               .value
                                               .id
                                       ? () {
-                                          discoverSearchController
-                                              .followUnFollowOnTap(
-                                                  discoverSearchController
-                                                              .discoverSearchModel!
-                                                              .suggestedOrganizations![
-                                                                  index]
-                                                              .page
-                                                              ?.isFollowed ==
-                                                          true
-                                                      ? 1
-                                                      : 0,
-                                                  discoverSearchController
-                                                      .discoverSearchModel!
-                                                      .suggestedOrganizations![
-                                                          index]
-                                                      .page!
-                                                      .user!
-                                                      .id!,
-                                                  Get.find<UserController>()
-                                                      .userModel
-                                                      .value
-                                                      .id!,
-                                                  isGeneralSearch: isGeneral,
-                                                  pageType: PageTypeEnums
-                                                      .Organization.name);
+                                          discoverSearchController.followUnFollowOnTap(
+                                              discoverSearchController
+                                                          .discoverSearchModel!
+                                                          .suggestedOrganizations![
+                                                              index]
+                                                          .page
+                                                          ?.user
+                                                          ?.isFollowed ==
+                                                      true
+                                                  ? 1
+                                                  : 0,
+                                              discoverSearchController
+                                                  .discoverSearchModel!
+                                                  .suggestedOrganizations![
+                                                      index]
+                                                  .page!
+                                                  .user!
+                                                  .id!,
+                                              Get.find<UserController>()
+                                                  .userModel
+                                                  .value
+                                                  .id!,
+                                              isGeneralSearch: isGeneral,
+                                              pageType: PageTypeEnums
+                                                  .Organization.name);
                                         }
                                       : null,
                                 ),
@@ -372,6 +376,7 @@ class SearchCandidate extends StatelessWidget {
                                               .discoverSearchModel
                                               ?.suggestedParties?[index]
                                               .page
+                                              ?.user
                                               ?.isFollowed ==
                                           true
                                       ? 1
@@ -380,6 +385,7 @@ class SearchCandidate extends StatelessWidget {
                                           .discoverSearchModel
                                           ?.suggestedParties?[index]
                                           .page
+                                          ?.user
                                           ?.followersCount
                                           ?.toString() ??
                                       "0",
@@ -445,6 +451,7 @@ class SearchCandidate extends StatelessWidget {
                                                               .suggestedParties![
                                                                   index]
                                                               .page
+                                                              ?.user
                                                               ?.isFollowed ==
                                                           true
                                                       ? 1
@@ -532,6 +539,7 @@ class SearchCandidate extends StatelessWidget {
                                           .discoverSearchModel
                                           ?.suggestedVendors?[index]
                                           .page
+                                          ?.user
                                           ?.followersCount
                                           ?.toString() ??
                                       "0",
@@ -539,6 +547,7 @@ class SearchCandidate extends StatelessWidget {
                                               .discoverSearchModel
                                               ?.suggestedVendors?[index]
                                               .page
+                                              ?.user
                                               ?.isFollowed ==
                                           true
                                       ? 1
@@ -606,6 +615,7 @@ class SearchCandidate extends StatelessWidget {
                                                               .suggestedVendors![
                                                                   index]
                                                               .page
+                                                              ?.user
                                                               ?.isFollowed ==
                                                           true
                                                       ? 1

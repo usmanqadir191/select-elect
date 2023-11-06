@@ -14,8 +14,6 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
-import 'package:select_elect/model/global/global_politician_model.dart';
-import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/states_models/EndorsedModel.dart';
 import 'package:select_elect/model/global/states_models/Endorsement.dart';
@@ -37,10 +35,6 @@ class StatesController extends GetxController {
   GlobalKey<FormState> statesFormKey = GlobalKey();
   LocalVolunteerModel? localVolunteerModel = LocalVolunteerModel();
   LocalEndorsementModel? localEndorsementModel = LocalEndorsementModel();
-  List<GlobalPoliticianModel>? myPoliticians;
-  List<GlobalVendorModel>? myParties;
-  List<GlobalVendorModel>? pyOrganizations;
-  List<GlobalVendorModel>? myVendors;
   RxBool isLoadingMoreData = false.obs;
   RxInt followersCount = 0.obs;
   RxInt followingsCount = 0.obs;
@@ -50,7 +44,7 @@ class StatesController extends GetxController {
   RxInt volunteersCount = 0.obs;
   RxInt likesCount = 0.obs;
 
-  List<Follower>? followers;
+  List<UserGlobal>? followers;
   List<Following>? followings;
   List<Follower>? likings;
   List<Follower>? likers;
@@ -327,18 +321,18 @@ class StatesController extends GetxController {
   ///
   followUnFollowEffectForFollowers(int followableId, {bool? isFollow = false}) {
     if (isFollow!) {
-      int? index = followers
-          ?.indexWhere((element) => element.followerableId == followableId);
+      int? index =
+          followers?.indexWhere((element) => element.id == followableId);
       if (index != null && index != -1) {
-        followers?[index].followerable?.isFollowed = true;
+        followers?[index].isFollowed = true;
         update();
       }
     } else {
       log("in else");
-      int? index = followers
-          ?.indexWhere((element) => element.followerableId == followableId);
+      int? index =
+          followers?.indexWhere((element) => element.id == followableId);
       if (index != null && index != -1) {
-        followers?[index].followerable?.isFollowed = false;
+        followers?[index].isFollowed = false;
         update();
       }
     }
@@ -362,12 +356,13 @@ class StatesController extends GetxController {
       {bool? updatePage = false}) {
     if (updatePage!) {
       followers ??= [];
-      followers!.addAll(List<Follower>.from(
-              generalResponseModel?.data.map((e) => Follower.fromJson(e)))
+      followers!.addAll(List<UserGlobal>.from(
+              generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
           .toList());
     } else {
-      followers = List<Follower>.from(
-          generalResponseModel?.data.map((e) => Follower.fromJson(e))).toList();
+      followers = List<UserGlobal>.from(
+              generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+          .toList();
     }
     followersPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
@@ -599,10 +594,10 @@ class StatesController extends GetxController {
   ///follow effect
   ///
   followEffectOnStatesListing(int followerableId, int followableId) {
-    int? index = followers
-        ?.indexWhere((element) => element.followerableId == followerableId);
+    int? index =
+        followers?.indexWhere((element) => element.id == followerableId);
     if (index != null) {
-      followers?[index].followerable?.isFollowed = true;
+      followers?[index].isFollowed = true;
     }
     if (Get.isRegistered<ProfileViewController>()) {
       Get.find<ProfileViewController>().userGlobal.value.followingsCount =
@@ -646,8 +641,7 @@ class StatesController extends GetxController {
   ///
   /// follow on tap
   ///
-  unFollowOnTap(String followableType, int followableId,
-      String followerableType, int followerableId,
+  unFollowOnTap(int followableId, int followerableId,
       {bool? fromFollowers = true}) async {
     Util.showLoading(AppTexts.processing);
     GeneralResponseModel? generalResponseModel =
@@ -657,10 +651,10 @@ class StatesController extends GetxController {
     try {
       if (generalResponseModel?.status?.success == true) {
         if (fromFollowers!) {
-          int? index = followers!
-              .indexWhere((element) => element.followerableId == followableId);
+          int? index =
+              followers!.indexWhere((element) => element.id == followableId);
           if (index != -1) {
-            followers?[index].followerable?.isFollowed = false;
+            followers?[index].isFollowed = false;
           }
         } else {
           followings
@@ -688,8 +682,7 @@ class StatesController extends GetxController {
 
   ///// /// follow on tap
 //   ///
-  followOnTap(String followableType, int followableId, String followerableType,
-      int followerableId,
+  followOnTap(int followableId, int followerableId,
       {bool? fromFollowers = true}) async {
     Util.showLoading(AppTexts.processing);
     GeneralResponseModel? generalResponseModel =
@@ -699,10 +692,10 @@ class StatesController extends GetxController {
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         if (fromFollowers!) {
-          int index = followers!
-              .indexWhere((element) => element.followerableId == followableId);
+          int index =
+              followers!.indexWhere((element) => element.id == followableId);
           if (index != -1) {
-            followers?[index].followerable?.isFollowed = true;
+            followers?[index].isFollowed = true;
           }
         }
         Get.find<DiscoverSearchController>()

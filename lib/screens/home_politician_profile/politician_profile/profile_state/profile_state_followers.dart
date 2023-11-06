@@ -107,8 +107,8 @@ class ProfileStateFollowers extends StatelessWidget {
                         margin: EdgeInsets.only(bottom: 12.h),
                         child: UsersListItemWidget(
                           imagePath: isFollowers!
-                              ? (statesController.followers?[index].followerable
-                                      ?.profileImage ??
+                              ? (statesController
+                                      .followers?[index].profileImage ??
                                   "")
                               : statesController
                                           .followings?[index].followableUser !=
@@ -120,7 +120,7 @@ class ProfileStateFollowers extends StatelessWidget {
                                           .followablePage?.profileImage ??
                                       ""),
                           title: isFollowers!
-                              ? "${statesController.followers?[index].followerable?.firstName ?? ""} ${statesController.followers?[index].followerable?.lastName ?? ""}"
+                              ? "${statesController.followers?[index].firstName ?? ""} ${statesController.followers?[index].lastName ?? ""}"
                               : statesController
                                           .followings?[index].followableUser !=
                                       null
@@ -129,8 +129,7 @@ class ProfileStateFollowers extends StatelessWidget {
                                           .followablePage?.displayName ??
                                       "",
                           subTitle: isFollowers!
-                              ? (statesController.followers?[index].followerable
-                                      ?.address ??
+                              ? (statesController.followers?[index].address ??
                                   "")
                               : statesController.followings?[index]
                                               .followablePage !=
@@ -143,16 +142,15 @@ class ProfileStateFollowers extends StatelessWidget {
                                           .followablePage?.pageableType ??
                                       ""),
                           isFollowed: isFollowers!
-                              ? (statesController.followers![index].followerable
-                                      ?.isFollowed ??
+                              ? (statesController
+                                      .followers![index].isFollowed ??
                                   false)
                               : true,
                           onPressed: () {
                             if (isFollowers!) {
                               Get.find<DiscoverSearchController>()
                                   .goToUserDetailsScreen(
-                                      statesController
-                                          .followers![index].followerable!,
+                                      statesController.followers![index],
                                       removeController: false);
                             } else {
                               if (statesController
@@ -212,11 +210,7 @@ class ProfileStateFollowers extends StatelessWidget {
                           onFollowTap: () {
                             if (isFollowers!) {
                               statesController.followOnTap(
-                                  statesController
-                                      .followers![index].followerableType!,
-                                  statesController
-                                      .followers![index].followerable!.id!,
-                                  PageTypeEnums.User.name,
+                                  statesController.followers![index]!.id!,
                                   Get.find<UserController>()
                                       .userModel
                                       .value
@@ -228,11 +222,7 @@ class ProfileStateFollowers extends StatelessWidget {
                             if (isFollowers!) {
                               log("in unfollow");
                               statesController.unFollowOnTap(
-                                  statesController
-                                      .followers![index].followerableType!,
-                                  statesController
-                                      .followers![index].followerableId!,
-                                  PageTypeEnums.User.name,
+                                  statesController.followers![index].id!,
                                   Get.find<UserController>()
                                       .userModel
                                       .value
@@ -240,10 +230,7 @@ class ProfileStateFollowers extends StatelessWidget {
                             } else {
                               statesController.unFollowOnTap(
                                   statesController
-                                      .followings![index].followableType!,
-                                  statesController
                                       .followings![index].followableId!,
-                                  PageTypeEnums.User.name,
                                   Get.find<UserController>()
                                       .userModel
                                       .value

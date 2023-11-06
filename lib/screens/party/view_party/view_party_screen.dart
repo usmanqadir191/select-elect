@@ -162,7 +162,7 @@ class ViewPartyScreen extends StatelessWidget {
                                         "${partyController.partyDetail?.level?.name}",
                                     positionDate: "",
                                     followers:
-                                        "${partyController.partyDetail?.page?.followersCount}",
+                                        "${partyController.partyDetail?.page?.user?.followersCount}",
                                     endorsements:
                                         "${partyController.partyDetail?.page?.endorsementsCount}",
                                     endorsedCount:
@@ -203,14 +203,14 @@ class ViewPartyScreen extends StatelessWidget {
                                       partyController.volunteers();
                                     },
                                     isFollowed: partyController.partyDetail
-                                                ?.page?.isFollowed ==
+                                                ?.page?.user?.isFollowed ==
                                             true
                                         ? 1
                                         : 0,
                                     isEndorsed: partyController
                                         .partyDetail?.page?.isEndorsed,
                                     followOnTap: partyController.partyDetail
-                                                ?.page?.isFollowed ==
+                                                ?.page?.user?.isFollowed ==
                                             true
                                         ? partyController.unfollowButtonOnTap
                                         : partyController.followButtonOnTap,
@@ -244,7 +244,7 @@ class ViewPartyScreen extends StatelessWidget {
                                     position: partyController.partyDetail?.level?.name ??
                                         "",
                                     followers:
-                                        "${partyController.partyDetail?.page?.followersCount}",
+                                        "${partyController.partyDetail?.page?.user?.followersCount}",
                                     endorsements:
                                         "${partyController.partyDetail?.page?.endorsedCount}",
                                     likes:
@@ -275,7 +275,7 @@ class ViewPartyScreen extends StatelessWidget {
                                       partyController.likesOnTap();
                                     },
                                     followOnTap: partyController.partyDetail
-                                                ?.page?.isFollowed ==
+                                                ?.page?.user?.isFollowed ==
                                             true
                                         ? partyController.unfollowButtonOnTap
                                         : partyController.followButtonOnTap,

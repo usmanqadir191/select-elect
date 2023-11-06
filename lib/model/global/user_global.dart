@@ -35,15 +35,17 @@ class UserGlobal {
     phoneNumber = json['phone_number'];
     dob = json['dob'];
     gender = json['gender'];
-    partyAffiliationId = int.parse(json['party_affiliation_id']?.toString() ?? "0");
+    partyAffiliationId =
+        int.parse(json['party_affiliation_id']?.toString() ?? "0");
     address = json['address'];
     about = json['about'];
     profileImage = json['profile_image'];
     coverImage = json['banner_image'];
-    followersCount = json['followers_count'];
-    followingsCount = json['followings_count'];
-    volunteeredCount = json['volunteered_count'] ?? json['volunteers_count'];
-    endorsedCount = json['endorsements_count'];
+    followersCount = json['followers_count'] ?? 0;
+    followingsCount = json['followings_count'] ?? 0;
+    volunteeredCount =
+        json['volunteered_count'] ?? json['volunteers_count'] ?? 0;
+    endorsedCount = json['endorsements_count'] ?? 0;
     if (json['is_followed'] != null) {
       if (json['is_followed'].runtimeType == int) {
         isFollowed = json['is_followed'] == 1 ? true : false;
@@ -51,7 +53,7 @@ class UserGlobal {
         isFollowed = json['is_followed'] ?? false;
       }
     }
-    isLiked = json['is_liked'];
+    isLiked = json['is_liked'] ?? false;
     coverImage = json['banner_image'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];

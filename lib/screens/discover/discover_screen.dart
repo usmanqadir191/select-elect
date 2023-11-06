@@ -414,6 +414,7 @@ class DiscoverScreen extends StatelessWidget {
                                           .discoverMainModel
                                           ?.suggestedPoliticians?[index]
                                           .page
+                                          ?.user
                                           ?.isFollowed ==
                                       true
                                   ? 1
@@ -424,6 +425,7 @@ class DiscoverScreen extends StatelessWidget {
                                                 .discoverMainModel
                                                 ?.suggestedPoliticians?[index]
                                                 .page
+                                                ?.user
                                                 ?.isFollowed ==
                                             true
                                         ? 1

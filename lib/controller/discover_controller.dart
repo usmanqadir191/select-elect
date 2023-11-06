@@ -335,39 +335,41 @@ class DiscoverSearchController extends GetxController implements GetxService {
     try {
       if (isGeneralSearch!) {
         int? index = discoverSearchModel?.suggestedParties
-            ?.indexWhere((element) => element.page?.id == followableId);
+            ?.indexWhere((element) => element.page?.user?.id == followableId);
         if (index != null && index != -1) {
           if (isUnfollow!) {
-            discoverSearchModel?.suggestedParties?[index].page?.isFollowed =
-                false;
-            discoverSearchModel!.suggestedParties![index].page?.followersCount =
-                discoverSearchModel!
-                        .suggestedParties![index].page?.followersCount! -
-                    1;
+            discoverSearchModel
+                ?.suggestedParties?[index].page?.user?.isFollowed = false;
+            discoverSearchModel!.suggestedParties![index].page?.user
+                ?.followersCount = (discoverSearchModel!
+                        .suggestedParties![index].page?.user?.followersCount ??
+                    0) -
+                1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
-            discoverSearchModel?.suggestedParties?[index].page?.isFollowed =
-                true;
-            discoverSearchModel!.suggestedParties![index].page?.followersCount =
-                discoverSearchModel!
-                        .suggestedParties![index].page?.followersCount! +
-                    1;
+            discoverSearchModel
+                ?.suggestedParties?[index].page?.user?.isFollowed = true;
+            discoverSearchModel!.suggestedParties![index].page?.user
+                ?.followersCount = (discoverSearchModel!
+                        .suggestedParties![index].page?.user?.followersCount ??
+                    0) +
+                1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
-          discoverMainModel?.suggestedParties
-              ?.removeWhere((element) => element.page?.id == followableId);
-          suggestedPartiesListing
-              ?.removeWhere((element) => element.page?.id == followableId);
+          discoverMainModel?.suggestedParties?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
+          suggestedPartiesListing?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
         }
       } else {
         discoverMainModel?.suggestedParties
-            ?.removeWhere((element) => element.page?.id == followableId);
+            ?.removeWhere((element) => element.page?.user?.id == followableId);
 
         discoverSearchModel?.suggestedParties
-            ?.removeWhere((element) => element.page?.id == followableId);
+            ?.removeWhere((element) => element.page?.user?.id == followableId);
 
         suggestedPartiesListing
-            ?.removeWhere((element) => element.page?.id == followableId);
+            ?.removeWhere((element) => element.page?.user?.id == followableId);
         getDiscoverMainData();
         getDiscoverMainData(searchText: searchController.text);
         getSuggestedSeeAllListing(
@@ -395,38 +397,46 @@ class DiscoverSearchController extends GetxController implements GetxService {
     try {
       if (isGeneralSearch!) {
         int? index = discoverSearchModel?.suggestedPoliticians
-            ?.indexWhere((element) => element.page?.id == followableId);
+            ?.indexWhere((element) => element.page?.user?.id == followableId);
         if (index != null && index != -1) {
           if (isUnfollow!) {
-            discoverSearchModel?.suggestedPoliticians?[index].page?.isFollowed =
-                false;
-            discoverSearchModel!.suggestedPoliticians![index].page
-                ?.followersCount = discoverSearchModel!
-                    .suggestedPoliticians![index].page?.followersCount! -
+            discoverSearchModel
+                ?.suggestedPoliticians?[index].page?.user?.isFollowed = false;
+            discoverSearchModel!.suggestedPoliticians![index].page?.user
+                ?.followersCount = (discoverSearchModel!
+                        .suggestedPoliticians![index]
+                        .page
+                        ?.user
+                        ?.followersCount ??
+                    0) -
                 1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
-            discoverSearchModel?.suggestedPoliticians?[index].page?.isFollowed =
-                true;
-            discoverSearchModel!.suggestedPoliticians![index].page
-                ?.followersCount = discoverSearchModel!
-                    .suggestedPoliticians![index].page?.followersCount! +
+            discoverSearchModel
+                ?.suggestedPoliticians?[index].page?.user?.isFollowed = true;
+            discoverSearchModel!.suggestedPoliticians![index].page?.user
+                ?.followersCount = (discoverSearchModel!
+                        .suggestedPoliticians![index]
+                        .page
+                        ?.user
+                        ?.followersCount ??
+                    0) +
                 1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
-          discoverMainModel?.suggestedPoliticians
-              ?.removeWhere((element) => element.page?.id == followableId);
-          suggestedPoliticiansListing
-              ?.removeWhere((element) => element.page?.id == followableId);
+          discoverMainModel?.suggestedPoliticians?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
+          suggestedPoliticiansListing?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
         }
       } else {
         if (isUnfollow == false) {
-          discoverMainModel?.suggestedPoliticians
-              ?.removeWhere((element) => element.page?.id == followableId);
-          discoverSearchModel?.suggestedPoliticians
-              ?.removeWhere((element) => element.page?.id == followableId);
-          suggestedPoliticiansListing
-              ?.removeWhere((element) => element.page?.id == followableId);
+          discoverMainModel?.suggestedPoliticians?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
+          discoverSearchModel?.suggestedPoliticians?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
+          suggestedPoliticiansListing?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
         } else {
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
@@ -452,39 +462,46 @@ class DiscoverSearchController extends GetxController implements GetxService {
     try {
       if (isGeneralSearch!) {
         int? index = discoverSearchModel?.suggestedOrganizations
-            ?.indexWhere((element) => element.page?.id == followableId);
+            ?.indexWhere((element) => element.page?.user?.id == followableId);
         log("index => ${index}");
         if (index != null && index != -1) {
           if (isUnfollow!) {
             discoverSearchModel
-                ?.suggestedOrganizations?[index].page?.isFollowed = false;
-            discoverSearchModel!.suggestedOrganizations![index].page
+                ?.suggestedOrganizations?[index].page?.user?.isFollowed = false;
+            discoverSearchModel!.suggestedOrganizations![index].page?.user
                 ?.followersCount = discoverSearchModel!
-                    .suggestedOrganizations![index].page?.followersCount! -
+                    .suggestedOrganizations![index]
+                    .page!
+                    .user!
+                    .followersCount! -
                 1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
             discoverSearchModel
-                ?.suggestedOrganizations?[index].page?.isFollowed = true;
-            discoverSearchModel!.suggestedOrganizations![index].page
-                ?.followersCount = discoverSearchModel!
-                    .suggestedOrganizations![index].page?.followersCount! +
+                ?.suggestedOrganizations?[index].page?.user?.isFollowed = true;
+            discoverSearchModel!.suggestedOrganizations![index].page?.user
+                ?.followersCount = (discoverSearchModel!
+                        .suggestedOrganizations![index]
+                        .page
+                        ?.user
+                        ?.followersCount ??
+                    0) +
                 1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
-          discoverMainModel?.suggestedOrganizations
-              ?.removeWhere((element) => element.page?.id == followableId);
-          suggestedOrganizationsListing
-              ?.removeWhere((element) => element.page?.id == followableId);
+          discoverMainModel?.suggestedOrganizations?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
+          suggestedOrganizationsListing?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
         }
       } else {
         if (isUnfollow == false) {
-          discoverMainModel?.suggestedOrganizations
-              ?.removeWhere((element) => element.page?.id == followableId);
-          discoverSearchModel?.suggestedOrganizations
-              ?.removeWhere((element) => element.page?.id == followableId);
-          suggestedOrganizationsListing
-              ?.removeWhere((element) => element.page?.id == followableId);
+          discoverMainModel?.suggestedOrganizations?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
+          discoverSearchModel?.suggestedOrganizations?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
+          suggestedOrganizationsListing?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
         } else {
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
@@ -511,38 +528,40 @@ class DiscoverSearchController extends GetxController implements GetxService {
     try {
       if (isGeneralSearch!) {
         int? index = discoverSearchModel?.suggestedVendors
-            ?.indexWhere((element) => element.page?.id == followableId);
+            ?.indexWhere((element) => element.page?.user?.id == followableId);
         if (index != null && index != -1) {
           if (isUnfollow!) {
-            discoverSearchModel?.suggestedVendors?[index].page?.isFollowed =
-                false;
-            discoverSearchModel!.suggestedVendors![index].page?.followersCount =
-                discoverSearchModel!
-                        .suggestedVendors![index].page?.followersCount! -
-                    1;
+            discoverSearchModel
+                ?.suggestedVendors?[index].page?.user?.isFollowed = false;
+            discoverSearchModel!.suggestedVendors![index].page?.user
+                ?.followersCount = (discoverSearchModel!
+                        .suggestedVendors![index].page?.user?.followersCount ??
+                    0) -
+                1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
-            discoverSearchModel?.suggestedVendors?[index].page?.isFollowed =
-                true;
-            discoverSearchModel!.suggestedVendors![index].page?.followersCount =
-                discoverSearchModel!
-                        .suggestedVendors![index].page?.followersCount! +
-                    1;
+            discoverSearchModel
+                ?.suggestedVendors?[index].page?.user?.isFollowed = true;
+            discoverSearchModel!.suggestedVendors![index].page?.user
+                ?.followersCount = (discoverSearchModel!
+                        .suggestedVendors![index].page?.user?.followersCount ??
+                    0) +
+                1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
-          discoverMainModel?.suggestedVendors
-              ?.removeWhere((element) => element.page?.id == followableId);
-          suggestedVendorsListing
-              ?.removeWhere((element) => element.page?.id == followableId);
+          discoverMainModel?.suggestedVendors?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
+          suggestedVendorsListing?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
         }
       } else {
         if (isUnfollow == false) {
-          discoverMainModel?.suggestedVendors
-              ?.removeWhere((element) => element.page?.id == followableId);
-          discoverSearchModel?.suggestedVendors
-              ?.removeWhere((element) => element.page?.id == followableId);
-          suggestedVendorsListing
-              ?.removeWhere((element) => element.page?.id == followableId);
+          discoverMainModel?.suggestedVendors?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
+          discoverSearchModel?.suggestedVendors?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
+          suggestedVendorsListing?.removeWhere(
+              (element) => element.page?.user?.id == followableId);
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
         } else {
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
