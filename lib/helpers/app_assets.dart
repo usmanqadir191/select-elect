@@ -25,6 +25,7 @@ class AppAssets {
   static const eyeCross = "${assetsIcon}eye_crossed.svg";
   static const marker = "${assetsIcon}marker.svg";
   static const caretDown = "${assetsIcon}caret_down.svg";
+  static const chatIcon = "${assetsIcon}chat.svg";
 
   ///find a ballot
   static const compare = "${assetsIcon}compare.svg";

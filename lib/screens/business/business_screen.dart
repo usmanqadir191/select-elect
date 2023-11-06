@@ -13,8 +13,8 @@ import 'package:select_elect/screens/business/following_vendors_listing.dart';
 import 'package:select_elect/screens/business/business_listing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
-class VendorScreen extends StatelessWidget {
-  const VendorScreen({super.key});
+class BusinessScreen extends StatelessWidget {
+  const BusinessScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -32,8 +32,19 @@ class VendorScreen extends StatelessWidget {
                 },
                 svg: AppAssets.add,
                 showBorder: false,
+                iconSize: 16,
                 iconColor: AppColors.generalPrimary,
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                padding: EdgeInsets.symmetric(horizontal: 8.w),
+              ),
+              CommonIconButton(
+                onTap: () {
+                  Get.toNamed(routeBusinessSearch);
+                },
+                svg: AppAssets.search,
+                showBorder: false,
+                iconSize: 16,
+                iconColor: AppColors.generalPrimary,
+                padding: EdgeInsets.only(right: 16.w, left: 8.w),
               )
             ]),
         body: DefaultTabController(

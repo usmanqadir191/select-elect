@@ -32,13 +32,16 @@ class HomeScreen extends StatelessWidget {
           actions: [
             AppBarActionButton(
                 onTap: () {
-                  Get.find<DiscoverSearchController>().isGeneralSearch.value =
-                      true;
+                  Get.find<DiscoverSearchController>().isGeneralSearch.value = true;
                   Get.find<DiscoverSearchController>().searchController.clear();
                   Get.find<DiscoverSearchController>().update();
                   Get.toNamed(routeSearch, arguments: true);
                 },
                 svg: AppAssets.search),
+            WidgetSpacer(
+              width: 16.w,
+            ),
+            AppBarActionButton(onTap: () {}, svg: AppAssets.chatIcon),
             WidgetSpacer(
               width: 16.w,
             )

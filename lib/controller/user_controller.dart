@@ -654,7 +654,7 @@ class UserController extends GetxController
       update();
       _getAddressFromLatLng(position);
     }).catchError((e) {
-      debugPrint(e);
+      debugPrint(e.toString());
     });
   }
 
@@ -668,7 +668,7 @@ class UserController extends GetxController
       log("address==>> ${currentAddress.value}");
       update();
     }).catchError((e) {
-      debugPrint(e);
+      debugPrint(e.toString());
     });
   }
   //
