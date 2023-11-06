@@ -7,6 +7,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_city_model.dart';
 import 'package:select_elect/model/global/global_job_list_model.dart';
 import 'package:select_elect/model/global/global_jobs_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
@@ -32,6 +33,7 @@ class JobBoardController extends GetxController {
   TextEditingController jobExpiryAt = TextEditingController();
   ScrollController jobScrollController = ScrollController();
   Rx<JobSearchModel> jobSearchModel = JobSearchModel().obs;
+  List<GlobalCityModel> cityList = [];
 
   String dateForApi = "";
   RxBool isPrivate = false.obs;
@@ -129,6 +131,8 @@ class JobBoardController extends GetxController {
     update();
   }
 
+  findCityListFromState(String stateName) {}
+
 /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -187,7 +191,7 @@ class JobBoardController extends GetxController {
           globalMyListOfJob.value = List<GlobalJobListingModel>.from(generalResponseModel
               ?.data
               .map((e) => GlobalJobListingModel.fromJson(e))).toList();
-          log(globalMyListOfJob.toString());
+          log("jobList${globalMyListOfJob.toString()}");
         } else {
           globalMyListOfJob.value = [];
           globalMyListOfJob.addAll(List<GlobalJobListingModel>.from(generalResponseModel

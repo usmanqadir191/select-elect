@@ -142,7 +142,7 @@ class ProfileScreen extends StatelessWidget {
                               Util.showErrorSnackBar(
                                   AppTexts.loginOrCreateAccountToProceed);
                             } else if (Get.find<UserController>().isLogin.isTrue) {
-                              // Get.toNamed(routeIssuesScreen);
+                              Get.toNamed(routeIssuesScreen);
                             }
                           },
                           svg: AppAssets.issuesSvg,

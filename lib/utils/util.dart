@@ -3113,4 +3113,98 @@ class Util {
       }),
     );
   }
+
+  void issueSortPostBy() {
+    int choosenIndex = 0;
+
+    Get.bottomSheet(
+      ignoreSafeArea: false,
+      isDismissible: true,
+      isScrollControlled: true,
+      enterBottomSheetDuration: const Duration(milliseconds: 200),
+      exitBottomSheetDuration: const Duration(milliseconds: 200),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      backgroundColor: AppColors.white,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topRight: Radius.circular(16.r),
+        topLeft: Radius.circular(16.r),
+      )),
+      enableDrag: false,
+      StatefulBuilder(builder: (context, StateSetter setState) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              GestureDetector(
+                onTap: () {
+                  Get.back();
+                },
+                child: Container(
+                  margin: EdgeInsets.symmetric(vertical: 8.h),
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(AppAssets.cross),
+                      WidgetSpacer(
+                        width: 20.w,
+                      ),
+                      Text(
+                        AppTexts.sortPostBy,
+                        style: AppTextStyle.headingH6,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              ListView.builder(
+                itemCount: sortPostBy.length,
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, index) {
+                  return Column(
+                    children: [
+                      JobTypeData(
+                        showBorder: false,
+                        showIcon: false,
+                        selectIndex: choosenIndex == index,
+                        textStyle: AppTextStyle.bodyNormalRegular,
+                        name: sortPostBy[index],
+                        transferOnTap: () {
+                          setState(() {
+                            // jobController.jobSearchModel.value.jobType =
+                            // Get.find<AppConfigController>()
+                            //     .covertMapIntoList()[index];
+                            // jobController.update();
+                            choosenIndex = index;
+                          });
+                          Get.back();
+                        },
+                      ),
+                      if (index != 3 - 1)
+                        WidgetSpacer(
+                          height: 5.h,
+                        ),
+                      if (index != 3 - 1) const CommonDivider(),
+                      if (index != 3 - 1)
+                        WidgetSpacer(
+                          height: 10.h,
+                        ),
+                    ],
+                  );
+                },
+              ),
+              WidgetSpacer(
+                height: Platform.isIOS ? 28.h : 15.h,
+              )
+            ],
+          ),
+        );
+      }),
+    );
+  }
 }

@@ -27,56 +27,56 @@ class IssueScreen extends StatelessWidget {
         body: SingleChildScrollView(
           child: Column(
             children: [
-              WidgetSpacer(
-                height: 12.h,
-              ),
-              SizedBox(
-                height: 30.h,
-                child: ListView.builder(
-                  itemCount: filterIssues.length,
-                  shrinkWrap: true,
-                  scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.only(left: 16.w, right: 16.w),
-                  itemBuilder: (context, index) {
-                    return Material(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(5.r),
-                      child: InkWell(
-                        customBorder: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(40.r),
-                        ),
-                        onTap: () {
-                          issueController.updateSelectIssueFilter(index);
-                          // filter = bookingsFilter[index];
-                          // if (filter.isEmpty || filter == "All") {
-                          //   foundList = bookingController.bookingListing;
-                          // } else {
-                          //   foundList = bookingController.bookingListing.where((booking) => booking.statusName!.toLowerCase().contains(filter.toLowerCase())).toList();
-                          // }
-                        },
-                        child: Container(
-                          margin: EdgeInsets.only(right: 8.h),
-                          child: CommonFilterChip(
-                            text: filterIssues[index],
-                            bgColor: issueController.selectIssueFilter.value == index
-                                ? AppColors.primary
-                                : AppColors.white,
-                            textColor: issueController.selectIssueFilter.value == index
-                                ? AppColors.white
-                                : AppColors.generalPrimary,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-              WidgetSpacer(
-                height: 12.h,
-              ),
+              // WidgetSpacer(
+              //   height: 12.h,
+              // ),
+              // SizedBox(
+              //   height: 30.h,
+              //   child: ListView.builder(
+              //     itemCount: filterIssues.length,
+              //     shrinkWrap: true,
+              //     scrollDirection: Axis.horizontal,
+              //     physics: const BouncingScrollPhysics(),
+              //     padding: EdgeInsets.only(left: 16.w, right: 16.w),
+              //     itemBuilder: (context, index) {
+              //       return Material(
+              //         color: AppColors.white,
+              //         borderRadius: BorderRadius.circular(5.r),
+              //         child: InkWell(
+              //           customBorder: RoundedRectangleBorder(
+              //             borderRadius: BorderRadius.circular(40.r),
+              //           ),
+              //           onTap: () {
+              //             issueController.updateSelectIssueFilter(index);
+              //             // filter = bookingsFilter[index];
+              //             // if (filter.isEmpty || filter == "All") {
+              //             //   foundList = bookingController.bookingListing;
+              //             // } else {
+              //             //   foundList = bookingController.bookingListing.where((booking) => booking.statusName!.toLowerCase().contains(filter.toLowerCase())).toList();
+              //             // }
+              //           },
+              //           child: Container(
+              //             margin: EdgeInsets.only(right: 8.h),
+              //             child: CommonFilterChip(
+              //               text: filterIssues[index],
+              //               bgColor: issueController.selectIssueFilter.value == index
+              //                   ? AppColors.primary
+              //                   : AppColors.white,
+              //               textColor: issueController.selectIssueFilter.value == index
+              //                   ? AppColors.white
+              //                   : AppColors.generalPrimary,
+              //             ),
+              //           ),
+              //         ),
+              //       );
+              //     },
+              //   ),
+              // ),
+              // WidgetSpacer(
+              //   height: 12.h,
+              // ),
               Padding(
-                padding: EdgeInsets.only(top: 12.w, bottom: 12.w),
+                padding: EdgeInsets.only(bottom: 12.h),
                 child: ListView.builder(
                     itemCount: 2,
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -87,7 +87,7 @@ class IssueScreen extends StatelessWidget {
                         title: "Healthcare",
                         isImage: false,
                         onPressed: () {
-                          Get.toNamed(routeViewIssue, arguments: true);
+                          Get.toNamed(routeViewIssue);
                         },
                         subTitle: "City, County, State",
                         isVerified: false,

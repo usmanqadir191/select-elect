@@ -18,7 +18,6 @@ class CustomSwitch extends StatelessWidget {
         thumbColor: value == true ? Colors.white : AppColors.generalTertiary,
         // when the switch is off
         trackColor: AppColors.background,
-
         // boolean variable value
         value: value,
         // changes the state of the switch
