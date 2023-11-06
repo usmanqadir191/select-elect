@@ -145,4 +145,6 @@ class AppAssets {
   static const eventSvg = "${assetsIcon}event.svg";
   static const adSvg = "${assetsIcon}ads.svg";
   static const volunteerSvg = "${assetsIcon}volunteer.svg";
+  static const settingSlider = "${assetsIcon}setting_slider.svg";
+  static const interrogationSvg = "${assetsIcon}interrogation.svg";
 }

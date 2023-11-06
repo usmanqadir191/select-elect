@@ -57,7 +57,7 @@ class ManageJobBoard extends StatelessWidget {
             width: 16.w,
           )
         ]),
-        body: jobController.globalMyListOfJob.isEmpty
+        body: jobController.globalMyListOfJob == []
             ? const Center(
                 child: JobListViewShimmer(
                 totalItems: 8,
@@ -67,20 +67,26 @@ class ManageJobBoard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (jobController.globalMyListOfJob.isEmpty)
+                    if (jobController.globalMyListOfJob == [] ||
+                        jobController.globalMyListOfJob.isEmpty)
+                      WidgetSpacer(
+                        height: 313.h,
+                      ),
+                    if (jobController.globalMyListOfJob == [] ||
+                        jobController.globalMyListOfJob.isEmpty)
                       Center(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              "You didn't post any jobs",
+                              AppTexts.youDidPostAnyJobs,
                               style: AppTextStyle.headingsH5,
                             ),
                             WidgetSpacer(
                               height: 4.h,
                             ),
                             Text(
-                              "Press the plus button on the top to add your own job. Please note that only approved Politicians, Parties and Organizations can post a job",
+                              AppTexts.pressThePlusButtonOnTop,
                               style: AppTextStyle.bodySmallRegular
                                   .copyWith(color: AppColors.generalSecondary),
                               textAlign: TextAlign.center,

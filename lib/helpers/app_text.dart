@@ -526,14 +526,11 @@ class AppTexts {
   static const removeVolunteer = "Remove Volunteer";
   static const noPostsHeading = "No posts yet";
   static const noProductsHeading = "No products yet";
-  static const tapOnPlusButtonToCreatePost =
-      "Tap on plus button to create post.";
-  static const tapOnPlusButtonToCreateProducts =
-      "Tap on plus button to create product.";
+  static const tapOnPlusButtonToCreatePost = "Tap on plus button to create post.";
+  static const tapOnPlusButtonToCreateProducts = "Tap on plus button to create product.";
   static const tapOnAddIssueButtonToCreateIssue =
       "Tap on 'Add Issue' button to create issue";
-  static const nothingPostedYetFromThisUser =
-      "Nothing is posted yet from this user";
+  static const nothingPostedYetFromThisUser = "Nothing is posted yet from this user";
   static const noProductsYet = "Nothing in the products";
   static const jobBoard = "Job Board";
   static const explore = "Explore";
@@ -603,8 +600,7 @@ class AppTexts {
   static const posterType = "Poster Type";
   static const posterName = "Poster Name";
   static const deletePostConfirmation = "Delete post confirmation";
-  static const deletePostDetail =
-      "Are you sure? you want to delete the selected post";
+  static const deletePostDetail = "Are you sure? you want to delete the selected post";
   static const orderNow = "Order Now";
   static const hideProduct = "Hide Product";
   static const showProduct = "Show Product";
@@ -617,5 +613,23 @@ class AppTexts {
   static const unionShop = "Union Shop";
   static const addCommaToSeparate = "Add a comma to separate multiple values";
   static const whatsAppNumber = "WhatsApp Number";
+  static const mostLike = "Most Likes";
+  static const mostComment = "Most Comments";
+  static const sortPostBy = "Sort posts by";
+  static const addProduct = "Add Product";
   static const useSameNumberAsPhoneNumber = "Use the same number as phone number";
+  static const peopleAreTalkingAboutThis = "People are talking about this";
+  static const associateWithIssue = "Associate with an Issue";
+  static const setAsATopProduct = "Set as a top product?";
+  static const productName = "Product Name";
+  static const categoryName = "Category Name";
+  static const price = "Price";
+  static const productImageGuide = "You can upload max 5 images. Max file size is 5MB";
+  static const subCategoryName = "Sub Category Name";
+  static const writeAboutYourProducts = "Write about your product here...";
+  static const anIssueIsLikeATagToKeepPost =
+      "An issue is like a tag to keep posts organized. You can tap on the issue and view all posts tagged with that issue";
+  static const youDidPostAnyJobs = "You didn't post any jobs";
+  static const pressThePlusButtonOnTop =
+      "Press the plus button on the top to add your own job. Please note that only approved Politicians, Parties and Organizations can post a job";
 }

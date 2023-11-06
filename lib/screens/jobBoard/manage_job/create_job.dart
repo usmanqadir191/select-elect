@@ -11,6 +11,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/global_city_model.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
 import 'package:select_elect/model/local/JobMd/create_job_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
@@ -290,8 +291,26 @@ class CreateJob extends StatelessWidget {
                           ))
                       .toList(),
                   onChanged: (dynamic value) {
-                    log(value.id.toString());
+                    for (int i = 0;
+                        i < Get.find<AppConfigController>().states.length;
+                        i++) {
+                      if (Get.find<AppConfigController>().states[i].state ==
+                          value.state.toString()) {
+                        log(value.state.toString());
+                        log(Get.find<AppConfigController>()
+                            .states[i]
+                            .stateCities
+                            .toString());
+                        jobController.cityList =
+                            Get.find<AppConfigController>().states[i].stateCities ?? [];
+                        jobController.cityList.addAll(
+                            Get.find<AppConfigController>().states[i].stateCities ?? []);
+                        jobController.update();
+                        log(jobController.cityList.toString());
+                      }
+                    }
                     jobModel.states = value.id.toString();
+                    jobController.update();
                   },
                 ),
                 WidgetSpacer(
@@ -309,12 +328,11 @@ class CreateJob extends StatelessWidget {
                     //return simpleValidator(value, null);
                   },
                   isRequired: true,
-                  items: Get.find<AppConfigController>()
-                      .states
-                      .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
-                            value: item,
+                  items: jobController.cityList
+                      .map((GlobalCityModel i) => DropdownMenuItem<GlobalCityModel>(
+                            value: i,
                             child: Text(
-                              item.state!,
+                              i.name!,
                               style: AppTextStyle.bodyNormalRegular,
                               // overflow: TextOverflow.ellipsis,
                             ),

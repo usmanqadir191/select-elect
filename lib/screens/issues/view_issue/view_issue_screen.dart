@@ -35,14 +35,25 @@ class ViewIssueScreen extends StatelessWidget {
           centerTitle: false,
           scrollUnderElevation: 0.0,
           actions: [
-            WidgetSpacer(
-              width: 8.w,
+            GestureDetector(
+              onTap: () {},
+              child: Container(
+                margin: EdgeInsets.only(right: 4.w, left: 12.w),
+                child: SvgPicture.asset(
+                  AppAssets.search,
+                ),
+              ),
             ),
-            SvgPicture.asset(
-              AppAssets.search,
-            ),
-            WidgetSpacer(
-              width: 4.w,
+            GestureDetector(
+              onTap: () {
+                Util().issueSortPostBy();
+              },
+              child: Container(
+                margin: EdgeInsets.only(right: 4.w, left: 12.w),
+                child: SvgPicture.asset(
+                  AppAssets.settingSlider,
+                ),
+              ),
             ),
             CommonPopUpMenuButton(
               items: const [
@@ -67,17 +78,15 @@ class ViewIssueScreen extends StatelessWidget {
         floatingActionButton: Container(
           height: 56.w,
           width: 56.w,
-          decoration: BoxDecoration(
-              color: AppColors.primary,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary700.withOpacity(0.3),
-                  offset: const Offset(0, 12),
-                  blurRadius: 40,
-                  spreadRadius: 0,
-                )
-              ]),
+          decoration:
+              BoxDecoration(color: AppColors.primary, shape: BoxShape.circle, boxShadow: [
+            BoxShadow(
+              color: AppColors.primary700.withOpacity(0.3),
+              offset: const Offset(0, 12),
+              blurRadius: 40,
+              spreadRadius: 0,
+            )
+          ]),
           child: SvgPicture.asset(
             AppAssets.add,
             height: 20.h,
@@ -92,16 +101,16 @@ class ViewIssueScreen extends StatelessWidget {
               children: [
                 Container(
                   color: AppColors.background,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CommonCacheNetworkIcon(
                         imgUrl: '',
-                        height: 32.h,
+                        height: 48.h,
                         width: 32.h,
-                        bgHeight: 60.w,
-                        bgWidth: 60.w,
+                        bgHeight: 64.w,
+                        bgWidth: 64.w,
                         boxFit: BoxFit.contain,
                         errorImg: "assets/images/issue.png",
                       ),
@@ -111,15 +120,77 @@ class ViewIssueScreen extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          WidgetSpacer(
+                            height: 10.h,
+                          ),
                           Text(
                             "Healthcare",
                             style: AppTextStyle.headingsH5,
                           ),
-                          Text(
-                            "Federal",
-                            style: AppTextStyle.captionRegular
-                                .copyWith(color: AppColors.generalSecondary),
+                          WidgetSpacer(
+                            height: 8.h,
                           ),
+                          Row(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  issueController.updateStatInfoTab(0);
+                                  Get.toNamed(routeViewIssueStats);
+                                },
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "2.4M",
+                                      style: AppTextStyle.bodyNormalBold.copyWith(
+                                          fontSize: 16.sp,
+                                          color: AppColors.generalPrimary),
+                                    ),
+                                    Text(
+                                      AppTexts.follower,
+                                      style: AppTextStyle.captionRegular.copyWith(
+                                          fontSize: 12.sp,
+                                          color: AppColors.generalSecondary),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              WidgetSpacer(
+                                width: 16.w,
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  issueController.updateStatInfoTab(1);
+                                  Get.toNamed(routeViewIssueStats);
+                                },
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "3.4k",
+                                      style: AppTextStyle.bodyNormalBold.copyWith(
+                                          fontSize: 16.sp,
+                                          color: AppColors.generalPrimary),
+                                    ),
+                                    Text(
+                                      AppTexts.peopleAreTalkingAboutThis,
+                                      style: AppTextStyle.captionRegular.copyWith(
+                                          fontSize: 12.sp,
+                                          color: AppColors.generalSecondary),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          WidgetSpacer(
+                            height: 8.h,
+                          ),
+                          // Text(
+                          //   "Federal",
+                          //   style: AppTextStyle.captionRegular
+                          //       .copyWith(color: AppColors.generalSecondary),
+                          // ),
                         ],
                       )
                     ],
@@ -127,65 +198,7 @@ class ViewIssueScreen extends StatelessWidget {
                 ),
                 Container(
                   color: AppColors.background,
-                  padding:
-                      EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            issueController.updateStatInfoTab(0);
-                            Get.toNamed(routeViewIssueStats);
-                          },
-                          child: Column(
-                            children: [
-                              Text(
-                                "100",
-                                style: AppTextStyle.bodyNormalBold.copyWith(
-                                    fontSize: 16.sp,
-                                    color: AppColors.generalPrimary),
-                              ),
-                              Text(
-                                AppTexts.follower,
-                                style: AppTextStyle.captionRegular.copyWith(
-                                    fontSize: 12.sp,
-                                    color: AppColors.generalSecondary),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            issueController.updateStatInfoTab(1);
-                            Get.toNamed(routeViewIssueStats);
-                          },
-                          child: Column(
-                            children: [
-                              Text(
-                                "100",
-                                style: AppTextStyle.bodyNormalBold.copyWith(
-                                    fontSize: 16.sp,
-                                    color: AppColors.generalPrimary),
-                              ),
-                              Text(
-                                AppTexts.likes,
-                                style: AppTextStyle.captionRegular.copyWith(
-                                    fontSize: 12.sp,
-                                    color: AppColors.generalSecondary),
-                              ),
-                            ],
-                          ),
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-                Container(
-                  color: AppColors.background,
-                  padding:
-                      EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                  padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
                   child: Row(
                     children: [
                       Expanded(
@@ -205,10 +218,9 @@ class ViewIssueScreen extends StatelessWidget {
                 ),
                 Container(
                   color: AppColors.background,
-                  padding:
-                      EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
+                  padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
                   child: Text(
-                    "issue is about American healthcare and lorem ipsum dolor sit amet",
+                    "This page may contain issues like high cost of care, lack of insurance coverage, poor amenable mortality rates, lack of transparency etc",
                     style: AppTextStyle.bodyNormalRegular,
                   ),
                 ),
@@ -218,8 +230,7 @@ class ViewIssueScreen extends StatelessWidget {
                 Container(
                   color: AppColors.background,
                   child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [

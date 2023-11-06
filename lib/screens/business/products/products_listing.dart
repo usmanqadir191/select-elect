@@ -65,8 +65,8 @@ class ProductsListing extends StatelessWidget {
                         crossAxisSpacing: 12.w),
                     physics: const ClampingScrollPhysics(),
                     shrinkWrap: false,
-                    padding: EdgeInsets.only(
-                        left: 16.w, right: 16.w, top: 12.h, bottom: 70.h),
+                    padding:
+                        EdgeInsets.only(left: 16.w, right: 16.w, top: 12.h, bottom: 70.h),
                     itemBuilder: (context, index) {
                       return CommonProductCard(
                         name: 'American Hand Flag',
@@ -92,8 +92,7 @@ class ProductsListing extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Container(
-                      decoration:
-                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
                         CustomBoxShadow.boxShadow(
                             color: AppColors.primary700.withOpacity(
                               0.32,
@@ -104,21 +103,21 @@ class ProductsListing extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
-                          Get.find<HomeController>()
-                                  .createPostModel
-                                  .value
-                                  .typeId =
-                              businessController
-                                  .vendorOrBusinessDetail?.page?.id!;
-                          Get.find<HomeController>()
-                              .createPostModel
-                              .value
-                              .type = PageTypeEnums.Page;
-                          Get.find<HomeController>()
-                              .createPostModel
-                              .value
-                              .pageType = PageTypeEnums.Politician;
-                          Get.toNamed(routeCreatePost);
+                          // Get.find<HomeController>()
+                          //         .createPostModel
+                          //         .value
+                          //         .typeId =
+                          //     businessController
+                          //         .vendorOrBusinessDetail?.page?.id!;
+                          // Get.find<HomeController>()
+                          //     .createPostModel
+                          //     .value
+                          //     .type = PageTypeEnums.Page;
+                          // Get.find<HomeController>()
+                          //     .createPostModel
+                          //     .value
+                          //     .pageType = PageTypeEnums.Politician;
+                          Get.toNamed(routeCreateProduct);
                         },
                         svg: AppAssets.add,
                         showBorder: false,
