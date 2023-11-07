@@ -2973,7 +2973,7 @@ class Util {
       exitBottomSheetDuration: const Duration(milliseconds: 200),
       barrierColor: AppColors.generalPrimary.withOpacity(0.6),
       backgroundColor: AppColors.white,
-      enableDrag: false,
+      enableDrag: true,
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
         topLeft: Radius.circular(16.r),
@@ -2981,18 +2981,17 @@ class Util {
       )),
       StatefulBuilder(builder: (context, StateSetter setState) {
         return SizedBox(
-          height: 740.h,
+          // height: 730.h,
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: 16.w,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
               children: [
-                // WidgetSpacer(
-                //   height: 16.h,
-                // ),
+                WidgetSpacer(
+                  height: 20.h,
+                ),
                 Container(
                   child: form,
                 ),
@@ -3080,6 +3079,7 @@ class Util {
                               jobController.update();
                               choosenIndex = index;
                             });
+                            jobController.searchFromJobs();
                             Get.back();
                           },
                         ),
@@ -3197,6 +3197,102 @@ class Util {
                     ],
                   );
                 },
+              ),
+              WidgetSpacer(
+                height: Platform.isIOS ? 28.h : 15.h,
+              )
+            ],
+          ),
+        );
+      }),
+    );
+  }
+
+  void createPostOrPoll() {
+    Get.bottomSheet(
+      ignoreSafeArea: false,
+      isDismissible: true,
+      isScrollControlled: true,
+      enterBottomSheetDuration: const Duration(milliseconds: 200),
+      exitBottomSheetDuration: const Duration(milliseconds: 200),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      backgroundColor: AppColors.white,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topRight: Radius.circular(16.r),
+        topLeft: Radius.circular(16.r),
+      )),
+      enableDrag: false,
+      StatefulBuilder(builder: (context, StateSetter setState) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              GestureDetector(
+                onTap: () {
+                  Get.back();
+                },
+                child: Container(
+                  margin: EdgeInsets.symmetric(vertical: 8.h),
+                  child: Text(
+                    AppTexts.create,
+                    style: AppTextStyle.headingH6,
+                  ),
+                ),
+              ),
+              WidgetSpacer(
+                height: 8.h,
+              ),
+              GestureDetector(
+                onTap: () {
+                  Get.find<HomeController>().createPostModel.value.typeId =
+                      Get.find<UserController>().userModel.value.id!;
+                  Get.find<HomeController>().createPostModel.value.type =
+                      PageTypeEnums.User;
+                  Get.find<HomeController>().createPostModel.value.pageType =
+                      PageTypeEnums.User;
+                  Get.back();
+                  Get.toNamed(routeCreatePost);
+                },
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(
+                        AppAssets.createPost,
+                      ),
+                      WidgetSpacer(
+                        width: 16.w,
+                      ),
+                      Text(
+                        AppTexts.post,
+                        style: AppTextStyle.bodyNormalRegular,
+                      )
+                    ],
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: () {},
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(
+                        AppAssets.pollsSvg,
+                      ),
+                      WidgetSpacer(
+                        width: 16.w,
+                      ),
+                      Text(
+                        AppTexts.poll,
+                        style: AppTextStyle.bodyNormalRegular,
+                      )
+                    ],
+                  ),
+                ),
               ),
               WidgetSpacer(
                 height: Platform.isIOS ? 28.h : 15.h,

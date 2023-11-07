@@ -700,8 +700,6 @@ class Routes {
         page: () => const TKDismiss(ManageJobBoard()),
         binding: BindingsBuilder(() {
           Get.put(JobBoardController(isPrivate: true.obs)).onInit();
-          // Get.lazyPut<JobBoardController>(() => JobBoardController());
-          // Get.find<JobBoardController>();
         })),
     GetPage(
       name: routePostSuccess,

@@ -26,14 +26,18 @@ class JobBoardController extends GetxController {
   List<JobEducationMD> list = <JobEducationMD>[].obs;
   RxList<GlobalJobsModel> globalJobList = <GlobalJobsModel>[].obs;
   RxList<GlobalJobListingModel> globalMyListOfJob = <GlobalJobListingModel>[].obs;
+  RxList<GlobalJobListingModel> globalSearchJobList = <GlobalJobListingModel>[].obs;
   GlobalJobListingModel? myJobDetail;
   Rx<ApplyJobModel> localApplyJob = ApplyJobModel().obs;
   JobRepository jobRepository = JobRepository();
   GlobalPaginationModel myJobPagination = GlobalPaginationModel();
+  GlobalPaginationModel myJobSearchPagination = GlobalPaginationModel();
   TextEditingController jobExpiryAt = TextEditingController();
   ScrollController jobScrollController = ScrollController();
+  ScrollController jobSearchScrollController = ScrollController();
   Rx<JobSearchModel> jobSearchModel = JobSearchModel().obs;
   List<GlobalCityModel> cityList = [];
+  RxBool isLoading = false.obs;
 
   String dateForApi = "";
   RxBool isPrivate = false.obs;
@@ -70,6 +74,20 @@ class JobBoardController extends GetxController {
           jobScrollController.position.pixels) {
         if (myJobPagination.currentPage! < myJobPagination.lastPage!) {
           getMyJobListing(updatePage: true, userId: userId);
+        }
+      }
+    });
+  }
+
+  /// Infinite scroll for search job
+  addListenerToJobsSearchScrolling({String? userId}) {
+    jobSearchScrollController.addListener(() {
+      if (jobSearchScrollController.position.maxScrollExtent ==
+          jobSearchScrollController.position.pixels) {
+        if (myJobSearchPagination.currentPage! < myJobSearchPagination.lastPage!) {
+          searchFromJobs(
+            updatePage: true,
+          );
         }
       }
     });
@@ -131,8 +149,10 @@ class JobBoardController extends GetxController {
     update();
   }
 
-  findCityListFromState(String stateName) {}
-
+  updateIsLoading(bool value) {
+    isLoading.value = value;
+    update();
+  }
 /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -191,7 +211,6 @@ class JobBoardController extends GetxController {
           globalMyListOfJob.value = List<GlobalJobListingModel>.from(generalResponseModel
               ?.data
               .map((e) => GlobalJobListingModel.fromJson(e))).toList();
-          log("jobList${globalMyListOfJob.toString()}");
         } else {
           globalMyListOfJob.value = [];
           globalMyListOfJob.addAll(List<GlobalJobListingModel>.from(generalResponseModel
@@ -241,23 +260,97 @@ class JobBoardController extends GetxController {
     update();
   }
 
+  ///Job delete
   deleteJobRequest(int id) async {
     try {
+      Util.showLoading(AppTexts.loading);
       GeneralResponseModel? generalResponseModel = await jobRepository.deleteJobRepo(id);
       if (generalResponseModel?.status?.success == true) {
         globalMyListOfJob.removeWhere((element) => element.id == id);
-        // myJobDetail.value =
-        //     GlobalJobListingModel.fromJson(generalResponseModel?.data ?? {});
+        Util.dismiss();
+        Get.back();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
+        Util.dismiss();
       } else {
+        Util.dismiss();
         Util.showToast(AppTexts.errorTryAGainLater);
       }
     } catch (e) {
+      Util.dismiss();
+
       log("exception in job detail request => ${e.toString()}");
     }
+    update();
+  }
+
+  ///Job Search
+  searchFromJobs({
+    bool updatePage = false,
+  }) async {
+    try {
+      if (updatePage == true &&
+          myJobSearchPagination.currentPage! < myJobSearchPagination.lastPage!) {
+        myJobSearchPagination.currentPage = myJobSearchPagination.currentPage! + 1;
+      }
+      updateIsLoading(true);
+      GeneralResponseModel? generalResponseModel = await jobRepository.getMyJobListing(
+          queryParams: ApiHelper.getJobQueryParam(
+        userId: isPrivate.isTrue
+            ? Get.find<PoliticianController>().myProfileDetails?.page?.user?.id.toString()
+            : null,
+        page: 1,
+        perPage: 5,
+        cityId: jobSearchModel.value.city,
+        stateId: jobSearchModel.value.state,
+        jobType: jobSearchModel.value.jobType,
+        salaryType: jobSearchModel.value.salaryType,
+        maxSalary: jobSearchModel.value.maxSalary,
+        minSalary: jobSearchModel.value.minSalary,
+        posterName: jobSearchModel.value.posterName,
+        posterType: jobSearchModel.value.posterType,
+        jobTitle: jobSearchModel.value.jobTitle,
+      ));
+      if (generalResponseModel?.status?.success == true) {
+        // Get.back();
+        updateIsLoading(false);
+        if (myJobSearchPagination.currentPage == 1) {
+          globalSearchJobList.value = List<GlobalJobListingModel>.from(
+              generalResponseModel?.data
+                  .map((e) => GlobalJobListingModel.fromJson(e))).toList();
+        } else {
+          updateIsLoading(false);
+          globalMyListOfJob.value = [];
+          globalSearchJobList.addAll(List<GlobalJobListingModel>.from(generalResponseModel
+              ?.data
+              .map((e) => GlobalJobListingModel.fromJson(e))).toList());
+        }
+        if (generalResponseModel?.globalPaginationModel != null) {
+          myJobSearchPagination = generalResponseModel!.globalPaginationModel!;
+        }
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        updateIsLoading(false);
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        updateIsLoading(false);
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      updateIsLoading(false);
+      log("exception in get my jobs => ${e.toString()}");
+    }
+    globalMyListOfJob.value ??= <GlobalJobListingModel>[].obs;
+    update();
+  }
+
+  void clearJobSearch() {
+    globalSearchJobList.clear();
+    myJobSearchPagination = GlobalPaginationModel();
+    cityList.clear();
     update();
   }
 }

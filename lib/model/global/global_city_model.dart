@@ -20,7 +20,7 @@ class GlobalCityModel {
       this.createdAt,
       this.updatedAt});
 
-  GlobalCityModel.fromJson(Map<String, dynamic> json) {
+  GlobalCityModel.fromJson(Map<dynamic, dynamic> json) {
     id = json['id'];
     name = json['name'];
     stateId = json['state_id'];

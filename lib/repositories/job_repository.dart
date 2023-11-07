@@ -24,7 +24,6 @@ class JobRepository extends ApiHelper {
         "email": createJobModel.email,
         "expiration_date": createJobModel.expiresAt
       });
-      log(resultData.toString());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("create/add job exception => ${e.toString()}");
@@ -40,7 +39,6 @@ class JobRepository extends ApiHelper {
         super.getApiUrls()[getJobList]!.replace(queryParameters: queryParams),
         super.getAuthHeader());
 
-    log(resultData.toString());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -49,7 +47,7 @@ class JobRepository extends ApiHelper {
     try {
       dynamic resultData = await super.get("get jobs detail",
           Uri.parse("${super.getApiUrls()[getJobDetail]!}/$id"), super.getAuthHeader());
-      log(resultData.toString());
+
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get job detail exception => ${e.toString()}");
@@ -62,7 +60,7 @@ class JobRepository extends ApiHelper {
     try {
       dynamic resultData = await super.delete("delete job",
           Uri.parse("${super.getApiUrls()[deleteJob]!}/$id"), super.getAuthHeader());
-      log(resultData.toString());
+
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete job exception => ${e.toString()}");
