@@ -134,13 +134,10 @@ class PartyTimeLine extends StatelessWidget {
                       child: CommonIconButton(
                         onTap: () {
                           Get.find<HomeController>()
-                              .createPostModel
-                              .value
-                              .typeId = partyController.partyDetail?.page?.id!;
-                          Get.find<HomeController>()
-                              .createPostModel
-                              .value
-                              .type = PageTypeEnums.Page;
+                                  .createPostModel
+                                  .value
+                                  .typeId =
+                              partyController.partyDetail?.page?.user!.id!;
                           Get.find<HomeController>()
                                   .createPostModel
                                   .value

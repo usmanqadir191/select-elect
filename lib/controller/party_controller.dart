@@ -20,8 +20,8 @@ import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_party_detail_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
-import 'package:select_elect/model/global/states_models/following.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/add_party/add_party_model.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_party/party_detail_model.dart';
@@ -77,12 +77,12 @@ class PartyController extends GetxController
   List<GlobalVendorModel>? myOrganizations;
   List<GlobalVendorModel>? myParties;
   List<page.Page>? associatedPoliticians;
-  List<Following>? followingParties;
-  List<Following>? followingOrganizations;
+  List<UserGlobal>? followingParties;
+  List<UserGlobal>? followingOrganizations;
   GlobalPartyDetailModel? partyDetail;
   GlobalPartyDetailModel? myPartyDetails;
   List<List<String>> detailList = [];
-  Following? lastUnfollowedObject;
+  UserGlobal? lastUnfollowedObject;
 
   GlobalPaginationModel timelinePagination = GlobalPaginationModel();
   GlobalPaginationModel myTimelinePagination = GlobalPaginationModel();
@@ -251,6 +251,20 @@ class PartyController extends GetxController
       timelineListing?[index].currentVisibleMedia = page + 1;
     }
     update();
+  }
+
+  ///function to check for party affiliation name
+  ///
+  checkForPartyAffiliationName(UserGlobal user) {
+    if (user.page != null && user.page?.partyAffiliationId != null) {
+      return Get.find<AppConfigController>()
+          .getPartyNameFromId(user.page?.partyAffiliationId);
+    } else if (user.partyAffiliationId != null) {
+      return Get.find<AppConfigController>()
+          .getPartyNameFromId(user.partyAffiliationId!);
+    } else {
+      return null;
+    }
   }
 
   ///post caption read more on tap to read the complete caption of post
@@ -966,7 +980,7 @@ class PartyController extends GetxController
       partyDetail?.page?.isFollowed = true;
       partyDetail?.page?.followersCount = partyDetail?.page?.followersCount + 1;
       try {
-        if (lastUnfollowedObject?.followableId == partyDetail?.page?.id) {
+        if (lastUnfollowedObject?.id == partyDetail?.page?.id) {
           if (isParty.isTrue) {
             followingParties?.insert(0, lastUnfollowedObject!);
             if (Get.isRegistered<StatesController>()) {
@@ -1024,42 +1038,40 @@ class PartyController extends GetxController
     if (generalResponse?.status?.success == true) {
       if (id != null) {
         if (isParty.isTrue) {
-          int? index = followingParties
-              ?.indexWhere((element) => element.followableId == id);
+          int? index =
+              followingParties?.indexWhere((element) => element.id == id);
           if (index != null && index != -1) {
             lastUnfollowedObject = followingParties?[index];
           }
-          followingParties
-              ?.removeWhere((element) => element.followableId == id);
+          followingParties?.removeWhere((element) => element.id == id);
         } else {
-          int? index = followingOrganizations
-              ?.indexWhere((element) => element.followableId == id);
+          int? index =
+              followingOrganizations?.indexWhere((element) => element.id == id);
           if (index != null && index != -1) {
             lastUnfollowedObject = followingOrganizations?[index];
           }
-          followingOrganizations
-              ?.removeWhere((element) => element.followableId == id);
+          followingOrganizations?.removeWhere((element) => element.id == id);
         }
       } else {
         partyDetail?.page?.isFollowed = false;
         partyDetail?.page?.followersCount =
             partyDetail?.page?.followersCount - 1;
         if (isParty.isTrue) {
-          int? index = followingParties?.indexWhere(
-              (element) => element.followableId == partyDetail?.page?.id);
+          int? index = followingParties
+              ?.indexWhere((element) => element.id == partyDetail?.page?.id);
           if (index != null && index != -1) {
             lastUnfollowedObject = followingParties?[index];
           }
-          followingParties?.removeWhere(
-              (element) => element.followableId == partyDetail!.page!.id!);
+          followingParties
+              ?.removeWhere((element) => element.id == partyDetail!.page!.id!);
         } else {
-          int? index = followingOrganizations?.indexWhere(
-              (element) => element.followableId == partyDetail!.page!.id!);
+          int? index = followingOrganizations
+              ?.indexWhere((element) => element.id == partyDetail!.page!.id!);
           if (index != null && index != -1) {
             lastUnfollowedObject = followingOrganizations?[index];
           }
-          followingOrganizations?.removeWhere(
-              (element) => element.followableId == partyDetail!.page!.id!);
+          followingOrganizations
+              ?.removeWhere((element) => element.id == partyDetail!.page!.id!);
         }
       }
 
@@ -1529,12 +1541,12 @@ class PartyController extends GetxController
         if (updatePage) {
           followingParties ??= [];
           followingParties?.addAll(
-              List<Following>.from(generalResponseModel?.data)
-                  .map((e) => Following.fromJson(e))
+              List<UserGlobal>.from(generalResponseModel?.data)
+                  .map((e) => UserGlobal.fromJson(e))
                   .toList());
         } else {
-          followingParties = List<Following>.from(
-                  generalResponseModel?.data.map((e) => Following.fromJson(e)))
+          followingParties = List<UserGlobal>.from(
+                  generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
               .toList();
         }
         followingPartiesPagination =
@@ -2027,12 +2039,12 @@ class PartyController extends GetxController
         if (updatePage) {
           followingOrganizations ??= [];
           followingOrganizations?.addAll(
-              List<Following>.from(generalResponseModel?.data)
-                  .map((e) => Following.fromJson(e))
+              List<UserGlobal>.from(generalResponseModel?.data)
+                  .map((e) => UserGlobal.fromJson(e))
                   .toList());
         } else {
-          followingOrganizations = List<Following>.from(
-                  generalResponseModel?.data.map((e) => Following.fromJson(e)))
+          followingOrganizations = List<UserGlobal>.from(
+                  generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
               .toList();
         }
         followingOrganizationsPagination =

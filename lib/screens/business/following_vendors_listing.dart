@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
@@ -56,41 +55,34 @@ class FollowingVendorsListing extends StatelessWidget {
                               child: CommonDiscoverCard(
                                   isPolitician: true,
                                   partyName: vendorController
-                                              .followingVendors?[index]
-                                              .followablePage
-                                              ?.partyAffiliationId !=
-                                          null
-                                      ? Get.find<AppConfigController>()
-                                          .getPartyNameFromId(vendorController
-                                              .followingVendors?[index]
-                                              .followablePage
-                                              ?.partyAffiliationId)
-                                      : null,
+                                      .checkForPartyAffiliationName(vendorController
+                                          .followingVendors![index]),
                                   name: vendorController
                                           .followingVendors?[index]
-                                          .followablePage
+                                          .page
                                           ?.displayName ??
                                       "",
                                   isFollowed: 1,
                                   followers: vendorController
                                           .followingVendors?[index]
-                                          .followablePage
+                                          .page
                                           ?.followersCount
                                           ?.toString() ??
                                       "0",
                                   imageUrl: vendorController
                                           .followingVendors?[index]
-                                          .followablePage
+                                          .page
                                           ?.profileImage ??
                                       "",
-                                  errorImage: splitFullNameToFirstAndLastName(vendorController.followingVendors![index].followablePage!.displayName!),
-                                  about: vendorController.followingVendors?[index].followablePage?.about,
+                                  errorImage: splitFullNameToFirstAndLastName(
+                                      vendorController.followingVendors![index].page!.displayName!),
+                                  about: vendorController.followingVendors?[index].page?.about,
                                   onTap: () {
                                     vendorController
                                         .getVendorOrBusinessDetailRequest(
                                             vendorController
                                                 .followingVendors![index]
-                                                .followablePage!
+                                                .page!
                                                 .pageableId!,
                                             isPrivate: false);
                                     Get.toNamed(routeViewVendor,
@@ -99,9 +91,7 @@ class FollowingVendorsListing extends StatelessWidget {
                                   followOnTap: () {
                                     vendorController.unfollowButtonOnTap(
                                         id: vendorController
-                                            .followingVendors![index]
-                                            .followablePage!
-                                            .id!);
+                                            .followingVendors![index].id!);
                                   }),
                             );
                           }),

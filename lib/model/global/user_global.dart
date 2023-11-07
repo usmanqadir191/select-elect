@@ -1,31 +1,33 @@
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:select_elect/model/global/page.dart';
 
 part 'user_global.g.dart';
 
 @HiveType(typeId: 1)
 class UserGlobal {
-  UserGlobal({
-    this.id,
-    this.firstName,
-    this.lastName,
-    this.email,
-    this.phoneNumber,
-    this.dob,
-    this.gender,
-    this.address,
-    this.about,
-    this.partyAffiliationId,
-    this.profileImage,
-    this.coverImage,
-    this.followersCount,
-    this.followingsCount,
-    this.endorsedCount,
-    this.volunteeredCount,
-    this.isFollowed = false,
-    this.isLiked = false,
-    this.createdAt,
-    this.updatedAt,
-  });
+  UserGlobal(
+      {this.id,
+      this.firstName,
+      this.lastName,
+      this.email,
+      this.phoneNumber,
+      this.dob,
+      this.gender,
+      this.address,
+      this.about,
+      this.partyAffiliationId,
+      this.profileImage,
+      this.coverImage,
+      this.followersCount,
+      this.followingsCount,
+      this.endorsedCount,
+      this.volunteeredCount,
+      this.isFollowed = false,
+      this.isLiked = false,
+      this.createdAt,
+      this.updatedAt,
+      this.pageId,
+      this.page});
 
   UserGlobal.fromJson(dynamic json) {
     id = json['id'];
@@ -54,9 +56,12 @@ class UserGlobal {
       }
     }
     isLiked = json['is_liked'] ?? false;
-    coverImage = json['banner_image'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    pageId = json['page_id'];
+    if (json['page'] != null) {
+      page = Page.fromJson(json['page']);
+    }
   }
 
   @HiveField(1)
@@ -99,6 +104,10 @@ class UserGlobal {
   String? createdAt;
   @HiveField(20)
   String? updatedAt;
+  @HiveField(21)
+  int? pageId;
+  @HiveField(22)
+  Page? page;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -121,6 +130,8 @@ class UserGlobal {
     map['gender'] = gender;
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
+    map['page_id'] = pageId;
+    map['page'] = page?.toJson();
     return map;
   }
 }

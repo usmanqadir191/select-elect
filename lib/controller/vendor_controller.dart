@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
@@ -18,8 +19,8 @@ import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_party_detail_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
-import 'package:select_elect/model/global/states_models/following.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
@@ -54,9 +55,9 @@ class VendorController extends GetxController
 
   ///global variables and objects to hold data that
   ///we are getting from APIs or using or multiple screens
-  Following? lastUnFollowedObject;
+  UserGlobal? lastUnFollowedObject;
   List<GlobalVendorModel>? myVendors;
-  List<Following>? followingVendors;
+  List<UserGlobal>? followingVendors;
   GlobalPartyDetailModel? vendorOrBusinessDetail;
   RxInt? currentVendorId = 0.obs;
   RxInt? currentPageId = 0.obs;
@@ -168,6 +169,20 @@ class VendorController extends GetxController
       return true;
     } else {
       return false;
+    }
+  }
+
+  ///function to check for party affiliation name
+  ///
+  checkForPartyAffiliationName(UserGlobal user) {
+    if (user.page != null && user.page?.partyAffiliationId != null) {
+      return Get.find<AppConfigController>()
+          .getPartyNameFromId(user.page?.partyAffiliationId);
+    } else if (user.partyAffiliationId != null) {
+      return Get.find<AppConfigController>()
+          .getPartyNameFromId(user.partyAffiliationId!);
+    } else {
+      return null;
     }
   }
 
@@ -543,11 +558,10 @@ class VendorController extends GetxController
             vendorOrBusinessDetail!.page!.user!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      vendorOrBusinessDetail?.page?.isFollowed = true;
-      vendorOrBusinessDetail?.page?.followersCount =
-          vendorOrBusinessDetail?.page?.followersCount + 1;
-      if (lastUnFollowedObject?.followableId ==
-          vendorOrBusinessDetail?.page?.id) {
+      vendorOrBusinessDetail?.page?.user?.isFollowed = true;
+      vendorOrBusinessDetail?.page?.user?.followersCount =
+          (vendorOrBusinessDetail?.page?.user?.followersCount ?? 0) + 1;
+      if (lastUnFollowedObject?.id == vendorOrBusinessDetail?.page?.user?.id) {
         followingVendors?.insert(0, lastUnFollowedObject!);
         if (Get.isRegistered<StatesController>()) {
           Get.find<StatesController>().statisticsData.last.followings ??= [];
@@ -565,7 +579,7 @@ class VendorController extends GetxController
         DiscoverSearchController discoverSearchController =
             Get.find<DiscoverSearchController>();
         discoverSearchController.followUnFollowEffectForVendor(
-            vendorOrBusinessDetail!.page!.id!,
+            vendorOrBusinessDetail!.page!.user!.id!,
             isGeneralSearch: discoverSearchController.isGeneralSearch.value);
       }
       update();
@@ -589,18 +603,18 @@ class VendorController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       if (id != null) {
-        int? index = followingVendors
-            ?.indexWhere((element) => element.followableId == id);
+        int? index =
+            followingVendors?.indexWhere((element) => element.id == id);
         if (index != null && index != -1) {
           lastUnFollowedObject = followingVendors?[index];
         }
-        followingVendors?.removeWhere((element) => element.followableId == id);
+        followingVendors?.removeWhere((element) => element.id == id);
       } else {
-        vendorOrBusinessDetail?.page?.isFollowed = false;
-        vendorOrBusinessDetail?.page?.followersCount =
-            vendorOrBusinessDetail?.page?.followersCount - 1;
-        followingVendors?.removeWhere((element) =>
-            element.followableId == vendorOrBusinessDetail!.page!.id!);
+        vendorOrBusinessDetail?.page?.user?.isFollowed = false;
+        vendorOrBusinessDetail?.page?.user?.followersCount =
+            (vendorOrBusinessDetail?.page?.user?.followersCount ?? 0) - 1;
+        followingVendors?.removeWhere(
+            (element) => element.id == vendorOrBusinessDetail!.page!.user!.id!);
         if ((followingVendors?.length ?? 0) < 15) {
           getFollowingVendorsListing(
               Get.find<UserController>().userModel.value.id!,
@@ -1011,12 +1025,12 @@ class VendorController extends GetxController
         if (updatePage) {
           followingVendors ??= [];
           followingVendors?.addAll(
-              List<Following>.from(generalResponseModel?.data)
-                  .map((e) => Following.fromJson(e))
+              List<UserGlobal>.from(generalResponseModel?.data)
+                  .map((e) => UserGlobal.fromJson(e))
                   .toList());
         } else {
-          followingVendors = List<Following>.from(
-                  generalResponseModel?.data.map((e) => Following.fromJson(e)))
+          followingVendors = List<UserGlobal>.from(
+                  generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
               .toList();
         }
         followingVendorPagination =

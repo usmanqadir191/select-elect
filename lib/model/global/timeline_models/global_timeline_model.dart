@@ -1,4 +1,3 @@
-import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/page.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
@@ -23,13 +22,13 @@ class GlobalTimelineModel {
   GlobalTimelineModel.fromJson(dynamic json) {
     id = json['id'];
     description = json['description'];
-    userId = json['user_id'];
-    userAbleId = int.parse(json['userable_id'].toString());
-    userAbleType = json['userable_type'];
+    userId = json['user_id'].runtimeType == String
+        ? int.parse(json['user_id'])
+        : json['user_id'];
     status = json['status'];
-    likesCount = json['likes_count'];
-    commentsCount = json['comments_count'];
-    sharesCount = json['shares_count'];
+    likesCount = json['likes_count'] ?? 0;
+    commentsCount = json['comments_count'] ?? 0;
+    sharesCount = json['shares_count'] ?? 0;
     isExpanded = false;
     currentVisibleMedia = 1;
     if (json['post_media'] != null) {
@@ -43,20 +42,7 @@ class GlobalTimelineModel {
         postMedia?.add(PostMedia.fromJson(v));
       });
     }
-    if (json['userable_type'] == PageTypeEnums.User.name) {
-      if (json['userable_object'] != null) {
-        user = UserGlobal.fromJson(json['userable_object']);
-      } else {
-        user = UserGlobal.fromJson(json['userable']);
-      }
-    }
-    if (json['userable_type'] == PageTypeEnums.Page.name) {
-      if (json['userable_object'] != null) {
-        page = Page.fromJson(json['userable_object']);
-      } else {
-        page = Page.fromJson(json['userable']);
-      }
-    }
+    user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     isLiked = json['is_liked'] ?? false;

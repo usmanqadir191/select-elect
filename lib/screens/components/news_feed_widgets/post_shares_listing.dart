@@ -31,7 +31,7 @@ class PostSharersListing extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  "${postStatisticsController.sharesCount} ${AppTexts.shares}",
+                  "${postStatisticsController.postStatisticsData.last.shares} ${AppTexts.shares}",
                   style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                 ),
               ],
@@ -39,13 +39,15 @@ class PostSharersListing extends StatelessWidget {
             WidgetSpacer(
               height: 12.h,
             ),
-            if (postStatisticsController.shares == null)
+            if (postStatisticsController.postStatisticsData.last.shares == null)
               const Expanded(
                 child: ListViewShimmer(
                   totalItems: 10,
                 ),
               )
-            else if (postStatisticsController.shares?.isEmpty ?? true)
+            else if (postStatisticsController
+                    .postStatisticsData.last.shares?.isEmpty ??
+                true)
               const Expanded(
                 child: Center(
                   child: NoPoliticianExist(
@@ -54,10 +56,14 @@ class PostSharersListing extends StatelessWidget {
                   ),
                 ),
               )
-            else if (postStatisticsController.likers?.isNotEmpty ?? false)
+            else if (postStatisticsController
+                    .postStatisticsData.last.likers?.isNotEmpty ??
+                false)
               Expanded(
                 child: ListView.builder(
-                    itemCount: postStatisticsController.shares?.length ?? 0,
+                    itemCount: postStatisticsController
+                            .postStatisticsData.last.shares?.length ??
+                        0,
                     shrinkWrap: false,
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
@@ -65,9 +71,12 @@ class PostSharersListing extends StatelessWidget {
                         padding: EdgeInsets.symmetric(vertical: 8.h),
                         child: UsersListItemWidget(
                           title:
-                              "${postStatisticsController.shares![index].firstName!} ${postStatisticsController.shares![index].lastName!}",
+                              "${postStatisticsController.postStatisticsData.last.shares![index].firstName!} ${postStatisticsController.postStatisticsData.last.shares![index].lastName!}",
                           isFollowed: postStatisticsController
-                              .shares![index].isFollowed,
+                              .postStatisticsData
+                              .last
+                              .shares![index]
+                              .isFollowed,
                           onPressed: () {},
                           onFollowTap: () {},
                         ),

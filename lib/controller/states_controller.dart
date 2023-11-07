@@ -18,7 +18,6 @@ import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/states_models/EndorsedModel.dart';
 import 'package:select_elect/model/global/states_models/Endorsement.dart';
 import 'package:select_elect/model/global/states_models/follower.dart';
-import 'package:select_elect/model/global/states_models/following.dart';
 import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
 import 'package:select_elect/model/global/states_models/global_volunteered_model.dart'
     as volunteered;
@@ -73,6 +72,8 @@ class StatesController extends GetxController {
     profileStatisticsModel.followingsCount = userGlobal.followingsCount ?? 0;
     profileStatisticsModel.endorsedCount = userGlobal.endorsedCount ?? 0;
     profileStatisticsModel.volunteeredCount = userGlobal.volunteeredCount ?? 0;
+    statisticsData ??= [];
+    statisticsData.add(profileStatisticsModel);
     update();
   }
 
@@ -321,7 +322,7 @@ class StatesController extends GetxController {
   followUnFollowEffectForFollowings(int followableId,
       {bool? isFollow = false}) {
     statisticsData.last.followings
-        ?.removeWhere((element) => element.followableId == followableId);
+        ?.removeWhere((element) => element.id == followableId);
     if ((statisticsData.last.followings?.length ?? 0) < 15) {
       getStatesListing(Get.find<UserController>().userModel.value.id!,
           action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
@@ -354,12 +355,12 @@ class StatesController extends GetxController {
       {bool? updatePage = false}) {
     if (updatePage!) {
       statisticsData.last.followings ??= [];
-      statisticsData.last.followings!.addAll(List<Following>.from(
-              generalResponseModel?.data.map((e) => Following.fromJson(e)))
+      statisticsData.last.followings!.addAll(List<UserGlobal>.from(
+              generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
           .toList());
     } else {
-      statisticsData.last.followings = List<Following>.from(
-              generalResponseModel?.data.map((e) => Following.fromJson(e)))
+      statisticsData.last.followings = List<UserGlobal>.from(
+              generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
           .toList();
     }
     statisticsData.last.followingsPagination =
@@ -624,7 +625,7 @@ class StatesController extends GetxController {
 
   unFollowEffectOnFollowingsListing(int followableId) {
     statisticsData.last.followings
-        ?.removeWhere((element) => element.followableId == followableId);
+        ?.removeWhere((element) => element.id == followableId);
     update();
   }
 
@@ -649,7 +650,7 @@ class StatesController extends GetxController {
           }
         } else {
           statisticsData.last.followings
-              ?.removeWhere((element) => element.followableId == followableId);
+              ?.removeWhere((element) => element.id == followableId);
           if ((statisticsData.last.followings?.length ?? 0) < 15) {
             getStatesListing(Get.find<UserController>().userModel.value.id!,
                 action: StatesEnums.Followings.name,

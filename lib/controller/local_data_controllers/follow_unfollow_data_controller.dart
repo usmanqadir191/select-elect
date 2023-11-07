@@ -30,7 +30,13 @@ class FollowUnFollowDataController extends GetxController
     Get.toNamed(
       routePoliticianProfileStats,
       arguments: [isPrivate, page.displayName ?? ""],
-    );
+    )?.then((value) {
+      if (Get.isRegistered<StatesController>()) {
+        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
+          Get.find<StatesController>().statisticsData.removeLast();
+        }
+      }
+    });
   }
 
   ///party of organization's followers count On tap
@@ -52,7 +58,13 @@ class FollowUnFollowDataController extends GetxController
     Get.toNamed(
       routeViewPartyStat,
       arguments: true,
-    );
+    )?.then((value) {
+      if (Get.isRegistered<StatesController>()) {
+        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
+          Get.find<StatesController>().statisticsData.removeLast();
+        }
+      }
+    });
   }
 
   ///
@@ -71,7 +83,13 @@ class FollowUnFollowDataController extends GetxController
     Get.toNamed(
       routeViewVendorStats,
       arguments: isPrivate,
-    );
+    )?.then((value) {
+      if (Get.isRegistered<StatesController>()) {
+        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
+          Get.find<StatesController>().statisticsData.removeLast();
+        }
+      }
+    });
   }
 
   ///user followings count on tap
@@ -91,7 +109,13 @@ class FollowUnFollowDataController extends GetxController
         action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
     Get.toNamed(
       routeMyInfo,
-    );
+    )?.then((value) {
+      if (Get.isRegistered<StatesController>()) {
+        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
+          Get.find<StatesController>().statisticsData.removeLast();
+        }
+      }
+    });
   }
 
   ///user's followers count On tap
@@ -111,6 +135,12 @@ class FollowUnFollowDataController extends GetxController
         action: StatesEnums.Volunteers.name, type: PageTypeEnums.User.name);
     Get.toNamed(
       routeMyInfo,
-    );
+    )?.then((value) {
+      if (Get.isRegistered<StatesController>()) {
+        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
+          Get.find<StatesController>().statisticsData.removeLast();
+        }
+      }
+    });
   }
 }

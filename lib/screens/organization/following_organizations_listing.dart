@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
@@ -57,42 +56,34 @@ class FollowingOrganizationsListing extends StatelessWidget {
                               child: CommonDiscoverCard(
                                   isPolitician: true,
                                   partyName: partyController
-                                              .followingOrganizations?[index]
-                                              .followablePage
-                                              ?.partyAffiliationId !=
-                                          null
-                                      ? Get.find<AppConfigController>()
-                                          .getPartyNameFromId(partyController
-                                              .followingOrganizations?[index]
-                                              .followablePage
-                                              ?.partyAffiliationId)
-                                      : null,
+                                      .checkForPartyAffiliationName(partyController
+                                          .followingOrganizations![index]),
                                   name: partyController
                                           .followingOrganizations?[index]
-                                          .followablePage
+                                          .page
                                           ?.displayName ??
                                       "",
                                   isFollowed: 1,
                                   followers: partyController
                                           .followingOrganizations?[index]
-                                          .followablePage
-                                          ?.followersCount
+                                          .followersCount
                                           ?.toString() ??
                                       "0",
                                   imageUrl: partyController
                                           .followingOrganizations?[index]
-                                          .followablePage
+                                          .page
                                           ?.profileImage ??
                                       "",
-                                  errorImage: splitFullNameToFirstAndLastName(partyController.followingOrganizations![index].followablePage!.displayName!),
-                                  about: partyController.followingOrganizations?[index].followablePage?.about,
+                                  errorImage: splitFullNameToFirstAndLastName(
+                                      partyController.followingOrganizations![index].page!.displayName!),
+                                  about: partyController.followingOrganizations?[index].page?.about,
                                   onTap: () {
                                     partyController.partyDetail = null;
                                     partyController
                                         .getOrganizationDetailRequest(
                                             partyController
                                                 .followingOrganizations![index]
-                                                .followablePage!
+                                                .page!
                                                 .pageableId!,
                                             isPrivate: false);
                                     partyController.isPublic.value = true;
@@ -104,7 +95,6 @@ class FollowingOrganizationsListing extends StatelessWidget {
                                     partyController.unfollowButtonOnTap(
                                         id: partyController
                                             .followingOrganizations![index]
-                                            .followablePage!
                                             .id!);
                                   }),
                             );

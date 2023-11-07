@@ -136,11 +136,8 @@ class PoliticianTimeLine extends StatelessWidget {
                                   .createPostModel
                                   .value
                                   .typeId =
-                              politicianController.politicianDetail?.page?.id!;
-                          Get.find<HomeController>()
-                              .createPostModel
-                              .value
-                              .type = PageTypeEnums.Page;
+                              politicianController
+                                  .politicianDetail?.page?.user!.id!;
                           Get.find<HomeController>()
                               .createPostModel
                               .value

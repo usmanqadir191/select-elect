@@ -49,8 +49,7 @@ class HomeRepository extends ApiHelper {
       final fields = <String, String>{
         "status": createPostModel.postPrivacy?.name ?? "",
         "description": createPostModel.postText ?? "",
-        "userable_type": createPostModel.type?.name ?? "",
-        "userable_id": createPostModel.typeId.toString(),
+        "user_id": createPostModel.typeId.toString(),
       };
       List<File> files = [];
       for (int i = 0; i < (createPostModel.postMedia?.length ?? 0); i++) {
@@ -114,6 +113,7 @@ class HomeRepository extends ApiHelper {
                   page: page, perPage: perPage, isGeneral: true)),
           super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
+      return null;
     } catch (e) {
       log("Exception in get newsfeed repo => ${e.toString()}");
       return null;

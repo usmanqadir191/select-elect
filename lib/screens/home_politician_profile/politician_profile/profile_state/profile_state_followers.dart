@@ -128,50 +128,33 @@ class ProfileStateFollowers extends StatelessWidget {
                                       .followers?[index].profileImage ??
                                   "")
                               : statesController.statisticsData.last
-                                          .followings?[index].followableUser !=
-                                      null
-                                  ? (statesController
-                                          .statisticsData
-                                          .last
-                                          .followings?[index]
-                                          .followableUser
-                                          ?.profileImage ??
-                                      "")
-                                  : (statesController
-                                          .statisticsData
-                                          .last
-                                          .followings?[index]
-                                          .followablePage
-                                          ?.profileImage ??
-                                      ""),
+                                      .followings?[index].profileImage ??
+                                  "",
                           title: isFollowers!
                               ? "${statesController.statisticsData.last.followers?[index].firstName ?? ""} ${statesController.statisticsData.last.followers?[index].lastName ?? ""}"
                               : statesController.statisticsData.last
-                                          .followings?[index].followableUser !=
+                                          .followings?[index].pageId ==
                                       null
-                                  ? "${statesController.statisticsData.last.followings?[index].followableUser?.firstName ?? ""} ${statesController.statisticsData.last.followings?[index].followableUser?.lastName ?? ""}"
+                                  ? "${statesController.statisticsData.last.followings?[index].firstName ?? ""} ${statesController.statisticsData.last.followings?[index].lastName ?? ""}"
                                   : statesController
                                           .statisticsData
                                           .last
                                           .followings?[index]
-                                          .followablePage
+                                          .page
                                           ?.displayName ??
                                       "",
                           subTitle: isFollowers!
                               ? (statesController.statisticsData.last
                                       .followers?[index].address ??
                                   "")
-                              : statesController
-                                              .statisticsData
-                                              .last
-                                              .followings?[index]
-                                              .followablePage !=
+                              : statesController.statisticsData.last
+                                              .followings?[index].pageId !=
                                           null &&
                                       statesController
                                               .statisticsData
                                               .last
                                               .followings?[index]
-                                              .followablePage
+                                              .page
                                               ?.pageableType ==
                                           PageTypeEnums.Vendor.name
                                   ? AppTexts.business
@@ -179,7 +162,7 @@ class ProfileStateFollowers extends StatelessWidget {
                                           .statisticsData
                                           .last
                                           .followings?[index]
-                                          .followablePage
+                                          .page
                                           ?.pageableType ??
                                       ""),
                           isFollowed: isFollowers!
@@ -196,13 +179,13 @@ class ProfileStateFollowers extends StatelessWidget {
                                       removeController: false);
                             } else {
                               if (statesController.statisticsData.last
-                                      .followings![index].followableType ==
-                                  PageTypeEnums.Page.name) {
+                                      .followings![index].pageId !=
+                                  null) {
                                 if (statesController
                                         .statisticsData
                                         .last
                                         .followings![index]
-                                        .followablePage
+                                        .page
                                         ?.pageableType ==
                                     PageTypeEnums.Politician.name) {
                                   Get.find<DiscoverSearchController>()
@@ -211,20 +194,16 @@ class ProfileStateFollowers extends StatelessWidget {
                                               .statisticsData
                                               .last
                                               .followings![index]
-                                              .followablePage!
+                                              .page!
                                               .pageableId!,
-                                          statesController
-                                              .statisticsData
-                                              .last
-                                              .followings![index]
-                                              .followablePage!
-                                              .id!,
+                                          statesController.statisticsData.last
+                                              .followings![index].page!.id!,
                                           removeController: true);
                                 } else if (statesController
                                         .statisticsData
                                         .last
                                         .followings![index]
-                                        .followablePage
+                                        .page
                                         ?.pageableType ==
                                     PageTypeEnums.Political_Party.name
                                         .replaceAll("_", " ")) {
@@ -234,20 +213,16 @@ class ProfileStateFollowers extends StatelessWidget {
                                               .statisticsData
                                               .last
                                               .followings![index]
-                                              .followablePage!
+                                              .page!
                                               .pageableId!,
-                                          statesController
-                                              .statisticsData
-                                              .last
-                                              .followings![index]
-                                              .followablePage!
-                                              .id!,
+                                          statesController.statisticsData.last
+                                              .followings![index].page!.id!,
                                           isPrivate: false);
                                 } else if (statesController
                                         .statisticsData
                                         .last
                                         .followings![index]
-                                        .followablePage
+                                        .page
                                         ?.pageableType ==
                                     PageTypeEnums.Organization.name) {
                                   Get.find<DiscoverSearchController>()
@@ -256,20 +231,16 @@ class ProfileStateFollowers extends StatelessWidget {
                                               .statisticsData
                                               .last
                                               .followings![index]
-                                              .followablePage!
+                                              .page!
                                               .pageableId!,
-                                          statesController
-                                              .statisticsData
-                                              .last
-                                              .followings![index]
-                                              .followablePage!
-                                              .id!,
+                                          statesController.statisticsData.last
+                                              .followings![index].page!.id!,
                                           isPrivate: false);
                                 } else if (statesController
                                         .statisticsData
                                         .last
                                         .followings![index]
-                                        .followablePage
+                                        .page
                                         ?.pageableType ==
                                     PageTypeEnums.Vendor.name) {
                                   Get.find<DiscoverSearchController>()
@@ -278,21 +249,17 @@ class ProfileStateFollowers extends StatelessWidget {
                                               .statisticsData
                                               .last
                                               .followings![index]
-                                              .followablePage!
+                                              .page!
                                               .pageableId!,
-                                          statesController
-                                              .statisticsData
-                                              .last
-                                              .followings![index]
-                                              .followablePage!
-                                              .id!,
+                                          statesController.statisticsData.last
+                                              .followings![index].page!.id!,
                                           isPrivate: false);
                                 }
                               } else {
                                 Get.find<DiscoverSearchController>()
                                     .goToUserDetailsScreen(
                                         statesController.statisticsData.last
-                                            .followings![index].followableUser!,
+                                            .followings![index],
                                         removeController: false);
                               }
                             }
@@ -322,7 +289,7 @@ class ProfileStateFollowers extends StatelessWidget {
                             } else {
                               statesController.unFollowOnTap(
                                   statesController.statisticsData.last
-                                      .followings![index].followableId!,
+                                      .followings![index].id!,
                                   Get.find<UserController>()
                                       .userModel
                                       .value

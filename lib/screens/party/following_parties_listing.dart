@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
@@ -55,39 +54,32 @@ class FollowingPartiesListing extends StatelessWidget {
                               margin: EdgeInsets.only(bottom: 12.h),
                               child: CommonDiscoverCard(
                                   isPolitician: true,
-                                  partyName: partyController
-                                              .followingParties?[index]
-                                              .followablePage
-                                              ?.partyAffiliationId !=
-                                          null
-                                      ? Get.find<AppConfigController>().getPartyNameFromId(partyController
-                                          .followingParties?[index]
-                                          .followablePage
-                                          ?.partyAffiliationId)
-                                      : null,
+                                  partyName: partyController.checkForPartyAffiliationName(
+                                      partyController.followingParties![index]),
                                   name: partyController.followingParties?[index]
-                                          .followablePage?.displayName ??
+                                          .page?.displayName ??
                                       "",
                                   isFollowed: 1,
                                   followers: partyController
                                           .followingParties?[index]
-                                          .followablePage
-                                          ?.followersCount
+                                          .followersCount
                                           ?.toString() ??
                                       "0",
                                   imageUrl: partyController
                                           .followingParties?[index]
-                                          .followablePage
+                                          .page
                                           ?.profileImage ??
                                       "",
-                                  errorImage: splitFullNameToFirstAndLastName(partyController.followingParties![index].followablePage!.displayName!),
-                                  about: partyController.followingParties?[index].followablePage?.about,
+                                  errorImage: splitFullNameToFirstAndLastName(
+                                      partyController.followingParties![index]
+                                          .page!.displayName!),
+                                  about: partyController.followingParties?[index].page?.about,
                                   onTap: () {
                                     partyController.partyDetail = null;
                                     partyController.isPublic.value = true;
                                     partyController.getPartyDetailRequest(
                                         partyController.followingParties![index]
-                                            .followablePage!.pageableId!,
+                                            .page!.pageableId!,
                                         isPrivate: false);
                                     Get.toNamed(routeViewPartyScreen,
                                         arguments: false);
@@ -95,9 +87,7 @@ class FollowingPartiesListing extends StatelessWidget {
                                   followOnTap: () {
                                     partyController.unfollowButtonOnTap(
                                         id: partyController
-                                            .followingParties![index]
-                                            .followablePage!
-                                            .id);
+                                            .followingParties![index].id);
                                   }),
                             );
                           }),

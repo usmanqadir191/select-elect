@@ -134,11 +134,7 @@ class BusinessTimeLine extends StatelessWidget {
                                   .value
                                   .typeId =
                               businessController
-                                  .vendorOrBusinessDetail?.page?.id!;
-                          Get.find<HomeController>()
-                              .createPostModel
-                              .value
-                              .type = PageTypeEnums.Page;
+                                  .vendorOrBusinessDetail?.page?.user!.id!;
                           Get.find<HomeController>()
                               .createPostModel
                               .value

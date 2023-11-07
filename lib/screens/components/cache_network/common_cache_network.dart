@@ -45,7 +45,7 @@ class CustomCachedNetworkImage extends StatelessWidget {
           ClipRRect(
               borderRadius: borderRadius != null
                   ? BorderRadius.circular(borderRadius!)
-                  : imageBorder!,
+                  : BorderRadius.zero,
               child: errorImg != null
                   ? Image.asset(
                       errorImg!,

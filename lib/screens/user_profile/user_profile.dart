@@ -259,10 +259,6 @@ class UserProfile extends StatelessWidget {
                           Get.find<HomeController>()
                               .createPostModel
                               .value
-                              .type = PageTypeEnums.User;
-                          Get.find<HomeController>()
-                              .createPostModel
-                              .value
                               .pageType = PageTypeEnums.User;
                           Get.toNamed(routeCreatePost);
                         },

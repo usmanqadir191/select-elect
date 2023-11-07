@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:select_elect/model/global/global_city_model.dart';
 import 'package:select_elect/model/global/global_county_model.dart';
 
@@ -30,7 +28,6 @@ class GlobalStateModel {
       }
     }
     if (json['state_cities'] != null) {
-      log("hii");
       stateCities = [];
       if (json['state_cities'] != null && json['state_cities'] != []) {
         json['state_cities'].forEach((v) {

@@ -56,35 +56,35 @@ class FollowingPoliticiansListing extends StatelessWidget {
                               margin: EdgeInsets.only(bottom: 12.h),
                               child: CommonDiscoverCard(
                                   isPolitician: true,
-                                  partyName: politicianController.followingPoliticians?[index].followablePage?.partyAffiliationId != null &&
+                                  partyName: politicianController
+                                                  .followingPoliticians?[index]
+                                                  .page
+                                                  ?.partyAffiliationId !=
+                                              null &&
                                           politicianController
                                                   .followingPoliticians?[index]
-                                                  .followablePage
+                                                  .page
                                                   ?.partyAffiliationId
                                                   ?.toString() !=
                                               "0"
                                       ? Get.find<AppConfigController>()
-                                          .getPartyNameFromId(politicianController
-                                              .followingPoliticians?[index]
-                                              .followablePage
-                                              ?.partyAffiliationId)
+                                          .getPartyNameFromId(
+                                              politicianController
+                                                  .followingPoliticians?[index]
+                                                  .page
+                                                  ?.partyAffiliationId)
                                       : null,
                                   name: politicianController
                                           .followingPoliticians?[index]
-                                          .followablePage
+                                          .page
                                           ?.displayName ??
                                       "",
                                   isFollowed: 1,
-                                  followers: politicianController
-                                          .followingPoliticians?[index]
-                                          .followablePage
-                                          ?.user
-                                          ?.followersCount
-                                          ?.toString() ??
-                                      "0",
-                                  imageUrl: politicianController.followingPoliticians?[index].followablePage?.profileImage ?? "",
-                                  errorImage: splitFullNameToFirstAndLastName(politicianController.followingPoliticians![index].followablePage!.displayName!),
-                                  about: politicianController.followingPoliticians?[index].followablePage?.about,
+                                  followers:
+                                      politicianController.followingPoliticians?[index].followersCount?.toString() ?? "0",
+                                  imageUrl: politicianController.followingPoliticians?[index].profileImage ?? "",
+                                  errorImage: splitFullNameToFirstAndLastName(politicianController.followingPoliticians![index].page!.displayName!),
+                                  about: politicianController.followingPoliticians?[index].page?.about,
                                   onTap: () {
                                     politicianController.politicianDetail =
                                         null;
@@ -94,7 +94,7 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                         .getPoliticianDetailRequest(
                                             politicianController
                                                 .followingPoliticians![index]
-                                                .followablePage!
+                                                .page!
                                                 .pageableId!,
                                             isPrivate: false);
                                     Get.toNamed(routeHomePoliticianProfile,
@@ -104,8 +104,7 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                     politicianController.unfollowButtonOnTap(
                                         fromFollowing: true,
                                         id: politicianController
-                                            .followingPoliticians![index]
-                                            .followableId);
+                                            .followingPoliticians![index].id);
                                   }),
                             );
                           }),

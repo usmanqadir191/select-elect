@@ -18,9 +18,9 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
-import 'package:select_elect/model/global/states_models/following.dart';
 import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/add_politician/add_politician.dart';
 import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
 import 'package:select_elect/model/local/add_politician/education_model.dart';
@@ -89,9 +89,9 @@ class PoliticianController extends GetxController
   ///global models or variables list => that we use to hold server/APIs output
   ///no object or variable yet
   ///
-  Following? lastUnFollowedObject;
+  UserGlobal? lastUnFollowedObject;
   List<GlobalPoliticianModel>? globalPoliticians;
-  List<Following>? followingPoliticians;
+  List<UserGlobal>? followingPoliticians;
   GlobalPoliticianModel? politicianDetail;
   GlobalPoliticianModel? myProfileDetails;
   Rx<PoliticalExperienceModel> currentPositionStatus =
@@ -851,7 +851,7 @@ class PoliticianController extends GetxController
         //   politicianDetail!.page!.id!,
         //   isGeneralSearch: discoverSearchController.isGeneralSearch.value,
         // );
-        if (politicianDetail?.page?.id == lastUnFollowedObject?.followableId) {
+        if (politicianDetail?.page?.id == lastUnFollowedObject?.id) {
           followingPoliticians?.insert(0, lastUnFollowedObject!);
           if (Get.isRegistered<StatesController>()) {
             Get.find<StatesController>().statisticsData.last.followings ??= [];
@@ -889,19 +889,18 @@ class PoliticianController extends GetxController
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       if (fromFollowing!) {
-        followingPoliticians
-            ?.removeWhere((element) => element.followableId == id);
+        followingPoliticians?.removeWhere((element) => element.id == id);
       } else {
         int? index = followingPoliticians?.indexWhere(
-            (element) => element.followableId == politicianDetail!.page!.id!);
+            (element) => element.id == politicianDetail!.page!.user!.id!);
         if (index != null && index != -1) {
           lastUnFollowedObject = followingPoliticians?[index];
         }
         followingPoliticians?.removeWhere(
-            (element) => element.followableId == politicianDetail!.page!.id!);
-        politicianDetail?.page?.isFollowed = false;
-        politicianDetail?.page?.followersCount =
-            politicianDetail?.page?.followersCount - 1;
+            (element) => element.id == politicianDetail!.page!.user!.id!);
+        politicianDetail?.page?.user!.isFollowed = false;
+        politicianDetail?.page?.user!.followersCount =
+            (politicianDetail?.page?.user?.followersCount ?? 0) - 1;
       }
       update();
       if (Get.isRegistered<DiscoverSearchController>()) {
@@ -1915,12 +1914,12 @@ class PoliticianController extends GetxController
         if (updatePage) {
           followingPoliticians ??= [];
           followingPoliticians?.addAll(
-              List<Following>.from(generalResponseModel?.data)
-                  .map((e) => Following.fromJson(e))
+              List<UserGlobal>.from(generalResponseModel?.data)
+                  .map((e) => UserGlobal.fromJson(e))
                   .toList());
         } else {
-          followingPoliticians = List<Following>.from(
-                  generalResponseModel?.data.map((e) => Following.fromJson(e)))
+          followingPoliticians = List<UserGlobal>.from(
+                  generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
               .toList();
         }
         followingPoliticiansPagination =

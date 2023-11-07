@@ -37,13 +37,15 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
       isLiked: fields[18] as bool?,
       createdAt: fields[19] as String?,
       updatedAt: fields[20] as String?,
+      pageId: fields[21] as int?,
+      page: fields[22] as Page?,
     );
   }
 
   @override
   void write(BinaryWriter writer, UserGlobal obj) {
     writer
-      ..writeByte(20)
+      ..writeByte(22)
       ..writeByte(1)
       ..write(obj.id)
       ..writeByte(2)
@@ -83,7 +85,11 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
       ..writeByte(19)
       ..write(obj.createdAt)
       ..writeByte(20)
-      ..write(obj.updatedAt);
+      ..write(obj.updatedAt)
+      ..writeByte(21)
+      ..write(obj.pageId)
+      ..writeByte(22)
+      ..write(obj.page);
   }
 
   @override

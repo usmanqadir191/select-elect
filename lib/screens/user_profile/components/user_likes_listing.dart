@@ -31,7 +31,7 @@ class LikedListing extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  "${postStatisticsController.likesCount} ${AppTexts.likes}",
+                  "${postStatisticsController.postStatisticsData.last.likesCount} ${AppTexts.likes}",
                   style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                 ),
               ],
@@ -39,13 +39,15 @@ class LikedListing extends StatelessWidget {
             WidgetSpacer(
               height: 12.h,
             ),
-            if (postStatisticsController.likers == null)
+            if (postStatisticsController.postStatisticsData.last.likers == null)
               const Expanded(
                 child: ListViewShimmer(
                   totalItems: 10,
                 ),
               )
-            else if (postStatisticsController.likers?.isEmpty ?? true)
+            else if (postStatisticsController
+                    .postStatisticsData.last.likers?.isEmpty ??
+                true)
               const Expanded(
                 child: Center(
                   child: NoPoliticianExist(
@@ -54,24 +56,31 @@ class LikedListing extends StatelessWidget {
                   ),
                 ),
               )
-            else if (postStatisticsController.likers?.isNotEmpty ?? false)
+            else if (postStatisticsController
+                    .postStatisticsData.last.likers?.isNotEmpty ??
+                false)
               Expanded(
                 child: ListView.builder(
-                    itemCount: postStatisticsController.likers?.length ?? 0,
+                    itemCount: postStatisticsController
+                            .postStatisticsData.last.likers?.length ??
+                        0,
                     shrinkWrap: false,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 8.0.h),
                         child: UsersListItemWidget(
-                          imagePath: postStatisticsController
-                              .likers?[index].profileImage,
+                          imagePath: postStatisticsController.postStatisticsData
+                              .last.likers?[index].profileImage,
                           title:
-                              '${postStatisticsController.likers![index].firstName!} ${postStatisticsController.likers![index].lastName!}',
+                              '${postStatisticsController.postStatisticsData.last.likers![index].firstName!} ${postStatisticsController.postStatisticsData.last.likers![index].lastName!}',
                           isFollowed: postStatisticsController
-                              .likers?[index].isFollowed,
-                          subTitle:
-                              postStatisticsController.likers?[index].address,
+                              .postStatisticsData
+                              .last
+                              .likers?[index]
+                              .isFollowed,
+                          subTitle: postStatisticsController
+                              .postStatisticsData.last.likers?[index].address,
                           onPressed: () {},
                           onFollowTap: () {},
                         ),
