@@ -192,7 +192,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
                           height: 6.h,
                         ),
                         Text(
-                          AppTexts.createPost,
+                          AppTexts.create,
                           style: AppTextStyle.captionRegular.copyWith(
                             fontSize: 10.sp,
                             color: 2 == dashboardController.currentIndex.value
@@ -228,7 +228,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
                           height: 6.h,
                         ),
                         Text(
-                          AppTexts.explore,
+                          AppTexts.discover,
                           style: AppTextStyle.captionRegular.copyWith(
                             fontSize: 10.sp,
                             color: 3 == dashboardController.currentIndex.value

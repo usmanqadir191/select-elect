@@ -635,4 +635,11 @@ class AppTexts {
   static const politician = "Politician";
   static const poll = "Poll";
   static const createPoll = "Create Poll";
+  static const expireDate = "Expire Date";
+  static const expireTime = "Expire Time";
+  static const options = "Options";
+  static const option1 = "Option 1";
+  static const option2 = "Option 2";
+  static const option3 = "Option 3";
+  static const addOptions = "Add Option";
 }
