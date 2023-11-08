@@ -17,7 +17,6 @@ import 'package:select_elect/screens/components/divider/common_divider_light_col
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/politicians/components/admin_list_item.dart';
 import 'package:select_elect/screens/politicians/components/edit_profile_of_list_item.dart';
-import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class EditVendorProfile extends StatelessWidget {

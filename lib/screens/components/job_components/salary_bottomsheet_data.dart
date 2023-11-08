@@ -12,10 +12,11 @@ import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
-import 'package:select_elect/utils/extra_function.dart';
 
 class SalaryBottomSheetData extends StatelessWidget {
-  SalaryBottomSheetData({super.key});
+  SalaryBottomSheetData({
+    super.key,
+  });
   GlobalKey<FormState> formKey = GlobalKey();
   @override
   Widget build(BuildContext context) {
@@ -150,6 +151,7 @@ class SalaryBottomSheetData extends StatelessWidget {
                 onTap: () {
                   if (formKey.currentState!.validate()) {
                     formKey.currentState!.save();
+                    jobController.searchFromJobs();
                     Get.back();
                   }
                 },

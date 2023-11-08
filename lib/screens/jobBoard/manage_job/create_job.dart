@@ -303,10 +303,7 @@ class CreateJob extends StatelessWidget {
                             .toString());
                         jobController.cityList =
                             Get.find<AppConfigController>().states[i].stateCities ?? [];
-                        jobController.cityList.addAll(
-                            Get.find<AppConfigController>().states[i].stateCities ?? []);
                         jobController.update();
-                        log(jobController.cityList.toString());
                       }
                     }
                     jobModel.states = value.id.toString();
@@ -339,7 +336,8 @@ class CreateJob extends StatelessWidget {
                           ))
                       .toList(),
                   onChanged: (dynamic value) {
-                    jobModel.city = "1";
+                    log(value.id.toString());
+                    jobModel.city = value.id.toString();
                   },
                 ),
                 WidgetSpacer(

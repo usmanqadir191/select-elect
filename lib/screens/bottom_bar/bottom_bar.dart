@@ -1,6 +1,4 @@
-import 'dart:developer';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -177,13 +175,8 @@ class _BottomNavBarState extends State<BottomNavBar> {
                   child: InkWell(
                     onTap: () {
                       dashboardController.updateCurrentIndex(0);
-                      Get.find<HomeController>().createPostModel.value.typeId =
-                          Get.find<UserController>().userModel.value.id!;
-                      Get.find<HomeController>().createPostModel.value.type =
-                          PageTypeEnums.User;
-                      Get.find<HomeController>().createPostModel.value.pageType =
-                          PageTypeEnums.User;
-                      Get.toNamed(routeCreatePost);
+
+                      Util().createPostOrPoll();
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,

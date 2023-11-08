@@ -83,6 +83,7 @@ class AppAssets {
   static const download = "${assetsIcon}download.svg";
   static const copy = "${assetsIcon}copy.svg";
   static const createPost = "${assetsIcon}create_post.svg";
+  static const pollsSvg = "${assetsIcon}polls.svg";
   static const createCampaign = "${assetsIcon}campaign.svg";
   static const camera = "${assetsIcon}camera.svg";
   static const send = "${assetsIcon}send.svg";

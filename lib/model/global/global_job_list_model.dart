@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
 class GlobalJobListingModel {

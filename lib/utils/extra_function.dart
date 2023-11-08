@@ -891,3 +891,9 @@ final List<String> sortPostBy = [
   AppTexts.mostLike,
   AppTexts.mostComment,
 ];
+
+final List<String> posterType = [
+  AppTexts.politician,
+  AppTexts.organization,
+  AppTexts.party,
+];
