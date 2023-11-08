@@ -48,6 +48,7 @@ import 'package:select_elect/screens/home/home_find_ballot/home_ballot_result.da
 import 'package:select_elect/screens/home/home_newsfeed/comments_screen.dart';
 import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
 import 'package:select_elect/screens/home/home_newsfeed/post_info_screen.dart';
+import 'package:select_elect/screens/home/polls/create_poll.dart';
 import 'package:select_elect/screens/home_politician_profile/become_volunteer/politician_volunteer.dart';
 import 'package:select_elect/screens/home_politician_profile/become_volunteer/volunteer_info.dart';
 import 'package:select_elect/screens/home_politician_profile/endorse/politician_endorse.dart';
@@ -227,6 +228,9 @@ const routePostSuccess = '/routePostSuccess';
 const routeManageJobDetails = '/routeManageJobDetails';
 const routeApplicantInfo = '/routeApplicantInfo';
 const routeJobSearch = '/routeJobSearch';
+
+///Create Polls
+const routeCreatePolls = "/routeCreatePolls";
 
 class Routes {
   static final routes = [
@@ -726,6 +730,10 @@ class Routes {
     GetPage(
       name: routeCreateProduct,
       page: () => const TKDismiss(CreateNewProduct()),
+    ),
+    GetPage(
+      name: routeCreatePolls,
+      page: () => const TKDismiss(CreatePoll()),
     ),
   ];
 }

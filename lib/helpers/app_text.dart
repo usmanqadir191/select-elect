@@ -634,4 +634,5 @@ class AppTexts {
       "Press the plus button on the top to add your own job. Please note that only approved Politicians, Parties and Organizations can post a job";
   static const politician = "Politician";
   static const poll = "Poll";
+  static const createPoll = "Create Poll";
 }

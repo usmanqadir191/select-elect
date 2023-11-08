@@ -3275,7 +3275,10 @@ class Util {
                 ),
               ),
               GestureDetector(
-                onTap: () {},
+                onTap: () {
+                  Get.back();
+                  Get.toNamed(routeCreatePolls);
+                },
                 child: Padding(
                   padding: EdgeInsets.symmetric(vertical: 16.h),
                   child: Row(
