@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/comments_controller.dart';
+import 'package:select_elect/controller/post_statistics_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -187,7 +188,10 @@ class CommentContent extends StatelessWidget {
                           commentModel!.id!, commentModel?.parentId);
                 },
                 textOnTap: () {
-                  Get.toNamed(routePostInfo, arguments: [commentModel, null]);
+                  Get.put(PostStatisticsController());
+                  Get.find<PostStatisticsController>()
+                      .dataInitializer(null, commentModel);
+                  Get.toNamed(routePostInfo);
                 },
               ),
               if (isChild == false)

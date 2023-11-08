@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/post_statistics_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -81,7 +82,13 @@ class LikedListing extends StatelessWidget {
                               .isFollowed,
                           subTitle: postStatisticsController
                               .postStatisticsData.last.likers?[index].address,
-                          onPressed: () {},
+                          onPressed: () {
+                            Get.find<DiscoverSearchController>()
+                                .goToUserDetailsScreen(
+                                    postStatisticsController
+                                        .postStatisticsData.last.likers![index],
+                                    removeController: true);
+                          },
                           onFollowTap: () {},
                         ),
                       );

@@ -30,11 +30,23 @@ class PostStatisticsController extends GetxController {
     super.onInit();
   }
 
-  dataSetter(PostStatisticsHistoryModel postStatisticsHistoryModel) {
+  ///function to initialize the new data
+  dataInitializer(
+      GlobalTimelineModel? postModel, GlobalCommentModel? commentModel) {
+    PostStatisticsHistoryModel postStatisticsHistoryModel =
+        PostStatisticsHistoryModel(
+            commentModel: commentModel,
+            postModel: postModel,
+            likesCount: postModel != null
+                ? postModel.likesCount
+                : commentModel?.likesCount,
+            currentId: postModel != null ? postModel.id! : commentModel!.id!,
+            sharesPagination: GlobalPaginationModel(),
+            likersPagination: GlobalPaginationModel());
+    postStatisticsData.add(postStatisticsHistoryModel);
     getLikesListing(postStatisticsHistoryModel.commentModel,
         postStatisticsHistoryModel.postModel);
     getSharesListing(postStatisticsHistoryModel.postModel);
-    postStatisticsData.add(postStatisticsHistoryModel);
     update();
   }
 
