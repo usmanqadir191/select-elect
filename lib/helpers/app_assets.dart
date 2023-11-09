@@ -149,4 +149,10 @@ class AppAssets {
   static const volunteerSvg = "${assetsIcon}volunteer.svg";
   static const settingSlider = "${assetsIcon}setting_slider.svg";
   static const interrogationSvg = "${assetsIcon}interrogation.svg";
+
+  ///Business Drawer
+  static const productSvg = "${assetsIcon}products.svg";
+  static const customerSvg = "${assetsIcon}customers.svg";
+  static const orderSvg = "${assetsIcon}orders.svg";
+  static const invoiceSvg = "${assetsIcon}invoice.svg";
 }

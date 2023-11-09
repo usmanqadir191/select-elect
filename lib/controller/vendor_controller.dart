@@ -25,6 +25,7 @@ import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
+import 'package:select_elect/model/local/add_vendor/business_search_model.dart';
 import 'package:select_elect/model/local/add_vendor/vendor_detail_model.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/vendor_repository.dart';
@@ -72,6 +73,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
 
   ///city list-
   List<GlobalCityModel> cityList = [];
+
+  /// vendor Search
+  Rx<BusinessSearchModel> businessSearchModel = BusinessSearchModel().obs;
+
   @override
   void onInit() {
     lastUnFollowedObject = null;
@@ -766,6 +771,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         myVendors ??= [];
         myVendors!.insert(0, globalVendorModel);
         localAddVendor.value = AddVendorModel();
+        cityList.clear();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

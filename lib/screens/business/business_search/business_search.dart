@@ -5,12 +5,10 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/screens/business/business_search/business_category.dart';
 import 'package:select_elect/screens/business/business_search/business_location.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
-import 'package:select_elect/screens/components/job_components/location_bottomsheet_data.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -58,12 +56,12 @@ class BusinessSearch extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.only(left: 16.w, right: 16.w),
                 children: [
-                  if (vendorController.isUnionShop.isTrue)
+                  if (vendorController.businessSearchModel.value.isUnionShop == 1)
                     JobFilterFilled(
                         text: AppTexts.unionShop,
                         isShowIcon: false,
                         onTap: () {
-                          vendorController.isUnionShop.value = false;
+                          vendorController.businessSearchModel.value.isUnionShop = 0;
                           vendorController.update();
                         })
                   else
@@ -71,28 +69,31 @@ class BusinessSearch extends StatelessWidget {
                         text: AppTexts.unionShop,
                         showIcon: false,
                         onTap: () {
-                          vendorController.isUnionShop.value = true;
+                          vendorController.businessSearchModel.value.isUnionShop = 1;
                           vendorController.update();
                         }),
                   WidgetSpacer(
                     width: 8.w,
                   ),
-                  // if (jobController.jobSearchModel.value.state != null ||
-                  //     jobController.jobSearchModel.value.city != null)
-                  //   JobFilterFilled(
-                  //       text:
-                  //       "${jobController.jobSearchModel.value.state} ${jobController.jobSearchModel.value.state != null && jobController.jobSearchModel.value.state!.isNotEmpty && jobController.jobSearchModel.value.city != null && jobController.jobSearchModel.value.city!.isNotEmpty ? "," : ""} ${jobController.jobSearchModel.value.city}",
-                  //       onTap: () {
-                  //         jobController.jobSearchModel.value.state = null;
-                  //         jobController.jobSearchModel.value.city = null;
-                  //         jobController.update();
-                  //       })
-                  // else
-                  JobFilter(
-                      text: AppTexts.location,
-                      onTap: () {
-                        Util.jobLocationFilter(BusinessLocationSearch());
-                      }),
+                  if (vendorController.businessSearchModel.value.stateId != null ||
+                      vendorController.businessSearchModel.value.cityId != null)
+                    JobFilterFilled(
+                        text:
+                            "${vendorController.businessSearchModel.value.stateName ?? ""} ${vendorController.businessSearchModel.value.stateName != null && vendorController.businessSearchModel.value.stateName!.isNotEmpty && vendorController.businessSearchModel.value.cityName != null && vendorController.businessSearchModel.value.cityName!.isNotEmpty ? "," : ""} ${vendorController.businessSearchModel.value.cityName ?? ""}",
+                        onTap: () {
+                          vendorController.businessSearchModel.value.stateId = null;
+                          vendorController.businessSearchModel.value.cityId = null;
+                          vendorController.businessSearchModel.value.cityName = null;
+                          vendorController.businessSearchModel.value.stateName = null;
+                          vendorController.cityList.clear();
+                          vendorController.update();
+                        })
+                  else
+                    JobFilter(
+                        text: AppTexts.location,
+                        onTap: () {
+                          Util.jobLocationFilter(BusinessLocationSearch());
+                        }),
                   // WidgetSpacer(
                   //   width: 8.w,
                   // ),

@@ -15,6 +15,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/business/business_drawer.dart';
 import 'package:select_elect/screens/business/products/products_listing.dart';
 import 'package:select_elect/screens/business/timeline.dart';
 import 'package:select_elect/screens/business/view_vendor_profile/component/vendor_stat.dart';
@@ -44,14 +45,12 @@ class ViewVendorScreen extends StatelessWidget {
           centerTitle: false,
           scrollUnderElevation: 0.0,
           actions: [
+            const BusinessDrawer(),
             WidgetSpacer(
               width: 8.w,
             ),
             SvgPicture.asset(
               AppAssets.search,
-            ),
-            WidgetSpacer(
-              width: 4.w,
             ),
             CommonPopUpMenuButton(
               items: isPrivateView!
