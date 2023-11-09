@@ -20,8 +20,6 @@ import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/repositories/discover_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
-import 'common_api_controller.dart';
-
 class DiscoverSearchController extends GetxController implements GetxService {
   TextEditingController searchController = TextEditingController();
   bool showSearchSuggestions = false;
@@ -187,24 +185,6 @@ class DiscoverSearchController extends GetxController implements GetxService {
         ?.then((value) => Get.delete<VendorController>());
   }
 
-  followUnFollowOnTap(int? isFollowed, int followableId, int followerableId,
-      {String? from = "Discover Main",
-      String? pageType = "Politician",
-      bool? isGeneralSearch = false}) {
-    if (isFollowed == 1) {
-      unFollowOnTap(followableId, followerableId,
-          from: from, pageType: pageType, isGeneralSearch: isGeneralSearch);
-    } else {
-      followOnTap(
-        followableId,
-        followerableId,
-        from: from,
-        pageType: pageType,
-        isGeneralSearch: isGeneralSearch,
-      );
-    }
-  }
-
   ///post caption read more on tap to read the complete caption of post
   ///
   readMorePostCaption(GlobalTimelineModel? globalTimelineModel) {
@@ -255,46 +235,6 @@ class DiscoverSearchController extends GetxController implements GetxService {
   deleteAllSearchQueries() async {
     searchQueries.clear();
     update();
-  }
-
-  /// unfollow on tap
-  ///
-  unFollowOnTap(int followableId, int followerableId,
-      {String? from = "Discover Main",
-      String? pageType = "Politician",
-      bool? isGeneralSearch = false}) async {
-    GeneralResponseModel? generalResponseModel =
-        await Get.find<CommonApiController>()
-            .unfollowRequest(followableId, followerableId);
-    log("before try");
-    try {
-      if (generalResponseModel?.status?.success == true) {
-        if (pageType == PageTypeEnums.Politician.name) {
-          followUnFollowEffectForPolitician(followableId,
-              isGeneralSearch: isGeneralSearch, isUnfollow: true);
-          update();
-        } else if (pageType ==
-            PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
-          followUnFollowEffectForPoliticalParty(followableId,
-              isGeneralSearch: isGeneralSearch, isUnfollow: true);
-          update();
-        } else if (pageType == PageTypeEnums.Organization.name) {
-          followUnFollowEffectForOrganization(followableId,
-              isGeneralSearch: isGeneralSearch, isUnfollow: true);
-          update();
-        } else if (pageType == PageTypeEnums.Vendor.name) {
-          followUnFollowEffectForVendor(followableId,
-              isGeneralSearch: isGeneralSearch, isUnfollow: true);
-          update();
-        } else if (pageType == PageTypeEnums.User.name) {
-          followUnFollowEffectForUsers(followableId,
-              isGeneralSearch: isGeneralSearch, isUnfollow: true);
-          update();
-        }
-      }
-    } catch (e) {
-      log("exception in unfollow decrement ${e.toString()}");
-    }
   }
 
   ///scroll controllers listeners
@@ -361,7 +301,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
           if ((suggestedVendorsPagination.currentPage ?? 0) <
               (suggestedVendorsPagination.lastPage ?? 0)) {
             getSuggestedSeeAllListing(
-                updatePage: true, pageType: PageTypeEnums.Vendor.name);
+                updatePage: true, pageType: PageTypeEnums.Business.name);
           }
         }
       }
@@ -454,7 +394,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 pageType: pageType,
                 page: suggestedOrganizationsPagination.currentPage! + 1,
                 perPage: 10));
-      } else if (pageType == PageTypeEnums.Vendor.name) {
+      } else if (pageType == PageTypeEnums.Business.name) {
         generalResponseModel = await DiscoverRepository().getDiscoverData(
             ApiHelper.getDiscoverQueryParams(
                 pageType: pageType,
@@ -518,7 +458,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
           suggestedOrganizationsPagination =
               generalResponseModel?.globalPaginationModel ??
                   GlobalPaginationModel();
-        } else if (pageType == PageTypeEnums.Vendor.name) {
+        } else if (pageType == PageTypeEnums.Business.name) {
           if (updatePage) {
             suggestedVendorsListing ??= [];
             suggestedVendorsListing!.addAll(List<DiscoverPartyModel>.from(
@@ -564,7 +504,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
       suggestedPartiesListing ??= [];
     } else if (pageType == PageTypeEnums.Organization.name) {
       suggestedOrganizationsListing ??= [];
-    } else if (pageType == PageTypeEnums.Vendor.name) {
+    } else if (pageType == PageTypeEnums.Business.name) {
       suggestedVendorsListing ??= [];
     } else if (pageType == PageTypeEnums.User.name) {
       suggestedUsersListing ??= [];

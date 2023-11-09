@@ -1,15 +1,14 @@
-import 'dart:developer';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
@@ -271,35 +270,29 @@ class ProfileStateFollowers extends StatelessWidget {
                           },
                           onFollowTap: () {
                             if (isFollowers!) {
-                              statesController.followOnTap(
-                                  statesController.statisticsData.last
-                                      .followers![index]!.id!,
-                                  Get.find<UserController>()
-                                      .userModel
-                                      .value
-                                      .id!,
-                                  fromFollowers: true);
+                              UserGlobal user = statesController
+                                  .statisticsData.last.followers![index];
+                              followUnFollowDataController.followUnFollowOnTap(
+                                  user, FollowablePlaces.userFollowersListing,
+                                  pageType: PageTypeEnums.User,
+                                  isGeneralSearch: false);
                             }
                           },
                           unfollowOnTap: () {
                             if (isFollowers!) {
-                              log("in unfollow");
-                              statesController.unFollowOnTap(
-                                  statesController.statisticsData.last
-                                      .followers![index].id!,
-                                  Get.find<UserController>()
-                                      .userModel
-                                      .value
-                                      .id!);
+                              UserGlobal user = statesController
+                                  .statisticsData.last.followers![index];
+                              followUnFollowDataController.followUnFollowOnTap(
+                                  user, FollowablePlaces.userFollowersListing,
+                                  pageType: PageTypeEnums.User,
+                                  isGeneralSearch: false);
                             } else {
-                              statesController.unFollowOnTap(
-                                  statesController.statisticsData.last
-                                      .followings![index].id!,
-                                  Get.find<UserController>()
-                                      .userModel
-                                      .value
-                                      .id!,
-                                  fromFollowers: false);
+                              UserGlobal user = statesController
+                                  .statisticsData.last.followers![index];
+                              followUnFollowDataController.followUnFollowOnTap(
+                                  user, FollowablePlaces.userFollowersListing,
+                                  pageType: PageTypeEnums.User,
+                                  isGeneralSearch: false);
                             }
                           },
                         ),

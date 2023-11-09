@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
@@ -120,29 +122,24 @@ class SearchCandidate extends StatelessWidget {
                                     },
                                     followOnTap: discoverSearchController.discoverSearchModel!.suggestedPoliticians![index].politicianDetails?.createdBy != Get.find<UserController>().userModel.value.id
                                         ? () {
-                                            discoverSearchController
+                                            UserGlobal user =
+                                                discoverSearchController
+                                                    .discoverSearchModel!
+                                                    .suggestedPoliticians![
+                                                        index]
+                                                    .page!
+                                                    .user!;
+                                            user.page = discoverSearchController
+                                                .discoverSearchModel!
+                                                .suggestedPoliticians![index]
+                                                .page!;
+                                            followUnFollowDataController
                                                 .followUnFollowOnTap(
-                                                    discoverSearchController
-                                                                .discoverSearchModel!
-                                                                .suggestedPoliticians![
-                                                                    index]
-                                                                .page
-                                                                ?.user
-                                                                ?.isFollowed ==
-                                                            true
-                                                        ? 1
-                                                        : 0,
-                                                    discoverSearchController
-                                                        .discoverSearchModel!
-                                                        .suggestedPoliticians![
-                                                            index]
-                                                        .page!
-                                                        .user!
-                                                        .id!,
-                                                    Get.find<UserController>()
-                                                        .userModel
-                                                        .value
-                                                        .id!,
+                                                    user,
+                                                    FollowablePlaces
+                                                        .discoverSearch,
+                                                    pageType: PageTypeEnums
+                                                        .Politician,
                                                     isGeneralSearch: isGeneral);
                                           }
                                         : null),
@@ -282,31 +279,25 @@ class SearchCandidate extends StatelessWidget {
                                               .value
                                               .id
                                       ? () {
-                                          discoverSearchController.followUnFollowOnTap(
-                                              discoverSearchController
-                                                          .discoverSearchModel!
-                                                          .suggestedOrganizations![
-                                                              index]
-                                                          .page
-                                                          ?.user
-                                                          ?.isFollowed ==
-                                                      true
-                                                  ? 1
-                                                  : 0,
+                                          UserGlobal user =
                                               discoverSearchController
                                                   .discoverSearchModel!
                                                   .suggestedOrganizations![
                                                       index]
                                                   .page!
-                                                  .user!
-                                                  .id!,
-                                              Get.find<UserController>()
-                                                  .userModel
-                                                  .value
-                                                  .id!,
-                                              isGeneralSearch: isGeneral,
-                                              pageType: PageTypeEnums
-                                                  .Organization.name);
+                                                  .user!;
+                                          user.page = discoverSearchController
+                                              .discoverSearchModel!
+                                              .suggestedOrganizations![index]
+                                              .page!;
+                                          followUnFollowDataController
+                                              .followUnFollowOnTap(
+                                                  user,
+                                                  FollowablePlaces
+                                                      .discoverSearch,
+                                                  pageType: PageTypeEnums
+                                                      .Organization,
+                                                  isGeneralSearch: isGeneral);
                                         }
                                       : null,
                                 ),
@@ -444,32 +435,24 @@ class SearchCandidate extends StatelessWidget {
                                               .value
                                               .id
                                       ? () {
-                                          discoverSearchController
+                                          UserGlobal user =
+                                              discoverSearchController
+                                                  .discoverSearchModel!
+                                                  .suggestedParties![index]
+                                                  .page!
+                                                  .user!;
+                                          user.page = discoverSearchController
+                                              .discoverSearchModel!
+                                              .suggestedParties![index]
+                                              .page!;
+                                          followUnFollowDataController
                                               .followUnFollowOnTap(
-                                                  discoverSearchController
-                                                              .discoverSearchModel!
-                                                              .suggestedParties![
-                                                                  index]
-                                                              .page
-                                                              ?.user
-                                                              ?.isFollowed ==
-                                                          true
-                                                      ? 1
-                                                      : 0,
-                                                  discoverSearchController
-                                                      .discoverSearchModel!
-                                                      .suggestedParties![index]
-                                                      .page!
-                                                      .user!
-                                                      .id!,
-                                                  Get.find<UserController>()
-                                                      .userModel
-                                                      .value
-                                                      .id!,
-                                                  isGeneralSearch: isGeneral,
+                                                  user,
+                                                  FollowablePlaces
+                                                      .discoverSearch,
                                                   pageType: PageTypeEnums
-                                                      .Political_Party.name
-                                                      .replaceAll("_", " "));
+                                                      .Political_Party,
+                                                  isGeneralSearch: isGeneral);
                                         }
                                       : null,
                                 ),
@@ -598,46 +581,36 @@ class SearchCandidate extends StatelessWidget {
                                                 ? true
                                                 : false);
                                   },
-                                  followOnTap:
-                                      discoverSearchController
+                                  followOnTap: discoverSearchController
+                                              .discoverSearchModel!
+                                              .suggestedVendors![index]
+                                              .details
+                                              ?.createdBy !=
+                                          Get.find<UserController>()
+                                              .userModel
+                                              .value
+                                              .id
+                                      ? () {
+                                          UserGlobal user =
+                                              discoverSearchController
                                                   .discoverSearchModel!
                                                   .suggestedVendors![index]
-                                                  .details
-                                                  ?.createdBy !=
-                                              Get.find<UserController>()
-                                                  .userModel
-                                                  .value
-                                                  .id
-                                          ? () {
-                                              discoverSearchController.followUnFollowOnTap(
-                                                  discoverSearchController
-                                                              .discoverSearchModel!
-                                                              .suggestedVendors![
-                                                                  index]
-                                                              .page
-                                                              ?.user
-                                                              ?.isFollowed ==
-                                                          true
-                                                      ? 1
-                                                      : 0,
-                                                  discoverSearchController
-                                                      .discoverSearchModel!
-                                                      .suggestedVendors![index]
-                                                      .page!
-                                                      .user!
-                                                      .id!,
-                                                  Get.find<UserController>()
-                                                      .userModel
-                                                      .value
-                                                      .id!,
-                                                  isGeneralSearch:
-                                                      discoverSearchController
-                                                          .isGeneralSearch
-                                                          .value,
-                                                  pageType: PageTypeEnums
-                                                      .Business.name);
-                                            }
-                                          : null,
+                                                  .page!
+                                                  .user!;
+                                          user.page = discoverSearchController
+                                              .discoverSearchModel!
+                                              .suggestedVendors![index]
+                                              .page!;
+                                          followUnFollowDataController
+                                              .followUnFollowOnTap(
+                                                  user,
+                                                  FollowablePlaces
+                                                      .discoverSearch,
+                                                  pageType:
+                                                      PageTypeEnums.Business,
+                                                  isGeneralSearch: isGeneral);
+                                        }
+                                      : null,
                                 ),
                               );
                             },

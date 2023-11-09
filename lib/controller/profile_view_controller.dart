@@ -4,9 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/common_api_controller.dart';
-import 'package:select_elect/controller/discover_controller.dart';
-import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
@@ -225,84 +222,6 @@ class ProfileViewController extends GetxController
           false;
     }
     update();
-  }
-
-  followUnFollowOnTap(
-      int index, int? isFollowed, int followableId, int followerableId) async {
-    GeneralResponseModel? generalResponseModel;
-    if (isFollowed == 1) {
-      generalResponseModel = await Get.find<CommonApiController>()
-          .unfollowRequest(followableId, followerableId);
-    } else if (isFollowed == 0) {
-      generalResponseModel = await Get.find<CommonApiController>()
-          .followRequest(followableId, followerableId);
-    }
-    if (generalResponseModel?.status?.success == true) {
-      if (isFollowed == 1) {
-        userProfileDetailsList[index].userGlobal?.isFollowed = false;
-        userProfileDetailsList[index].userGlobal?.followersCount ??= 0;
-        userProfileDetailsList[index].userGlobal!.followersCount =
-            userProfileDetailsList[index].userGlobal!.followersCount! - 1;
-      } else if (isFollowed == 0) {
-        userProfileDetailsList[index].userGlobal?.followersCount ??= 0;
-        userProfileDetailsList[index].userGlobal?.followersCount =
-            userProfileDetailsList[index].userGlobal!.followersCount! + 1;
-      }
-      addBackToDiscoverOnUnFollow(index);
-      Get.find<DiscoverSearchController>().followUnFollowEffectForUsers(
-          followableId,
-          isUnfollow: isFollowed == 1 ? true : false);
-      Get.find<DiscoverSearchController>().update();
-      update();
-      if (Get.isRegistered<StatesController>()) {
-        if (isFollowed == 1) {
-          Get.find<StatesController>()
-              .followUnFollowEffectForFollowers(followableId, isFollow: false);
-          Get.find<StatesController>()
-              .followUnFollowEffectForFollowings(followableId, isFollow: false);
-        } else {
-          Get.find<StatesController>()
-              .followUnFollowEffectForFollowers(followableId, isFollow: true);
-          Get.find<StatesController>()
-              .followUnFollowEffectForFollowings(followableId, isFollow: true);
-        }
-        Get.find<StatesController>().update();
-      }
-    }
-    update();
-  }
-
-  ///add profile back to discover on unfollow
-  ///
-  addBackToDiscoverOnUnFollow(int index) {
-    DiscoverSearchController discoverSearchController =
-        Get.find<DiscoverSearchController>();
-
-    try {
-      UserGlobal? discoverModel = userProfileDetailsList[index].userGlobal;
-      discoverSearchController.discoverMainModel?.suggestedUsers
-          ?.add(discoverModel!);
-      if (discoverSearchController.searchController.text.isNotEmpty) {
-        log(discoverSearchController.searchController.text);
-        if (("${userProfileDetailsList[index].userGlobal?.firstName!} ${userProfileDetailsList[index].userGlobal?.lastName!}")
-            .toLowerCase()
-            .contains(
-                discoverSearchController.searchController.text.toLowerCase())) {
-          discoverSearchController.discoverSearchModel?.suggestedUsers ??= [];
-          discoverSearchController.discoverSearchModel?.suggestedUsers
-              ?.add(discoverModel!);
-        }
-      }
-
-      if ((discoverSearchController.suggestedUsersListing?.length ?? 0) <
-          (discoverSearchController.suggestedUsersPagination.currentPage! *
-              10)) {
-        discoverSearchController.suggestedUsersListing?.add(discoverModel!);
-      }
-    } catch (e) {
-      log("exception in adding back to discover: ${e.toString()}");
-    }
-    discoverSearchController.update();
   }
 
   ///get listing of timeline posts

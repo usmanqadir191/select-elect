@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -101,10 +104,17 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                         arguments: false);
                                   },
                                   followOnTap: () {
-                                    politicianController.unfollowButtonOnTap(
-                                        fromFollowing: true,
-                                        id: politicianController
-                                            .followingPoliticians![index].id);
+                                    UserGlobal user = politicianController
+                                        .followingPoliticians![index]
+                                        .page!
+                                        .user!;
+                                    user.page = politicianController
+                                        .followingPoliticians![index].page!;
+                                    followUnFollowDataController
+                                        .followUnFollowOnTap(user,
+                                            FollowablePlaces.politicianDetail,
+                                            pageType: PageTypeEnums.Politician,
+                                            isGeneralSearch: false);
                                   }),
                             );
                           }),

@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -89,9 +92,15 @@ class FollowingVendorsListing extends StatelessWidget {
                                         arguments: false);
                                   },
                                   followOnTap: () {
-                                    vendorController.unfollowButtonOnTap(
-                                        id: vendorController
-                                            .followingVendors![index].id!);
+                                    UserGlobal user = vendorController
+                                        .followingVendors![index].page!.user!;
+                                    user.page = vendorController
+                                        .followingVendors![index].page;
+                                    followUnFollowDataController
+                                        .followUnFollowOnTap(user,
+                                            FollowablePlaces.businessDetails,
+                                            pageType: PageTypeEnums.Business,
+                                            isGeneralSearch: false);
                                   }),
                             );
                           }),

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/endorsements_data_controller.dart';
@@ -17,6 +18,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
@@ -183,16 +185,12 @@ class UserProfile extends StatelessWidget {
                         Get.toNamed(routeEditUserProfile, arguments: index);
                       },
                       followOnTap: () {
-                        profileViewCon.followUnFollowOnTap(
-                            index,
-                            profileViewCon.userProfileDetailsList[index]
-                                        .userGlobal?.isFollowed ==
-                                    true
-                                ? 1
-                                : 0,
-                            profileViewCon
-                                .userProfileDetailsList[index].userGlobal!.id!,
-                            Get.find<UserController>().userModel.value.id!);
+                        UserGlobal user = profileViewCon
+                            .userProfileDetailsList[index].userGlobal!;
+                        followUnFollowDataController.followUnFollowOnTap(
+                            user, FollowablePlaces.userDetails,
+                            pageType: PageTypeEnums.User,
+                            isGeneralSearch: false);
                       },
                       followingOnTap: () {
                         Get.find<FollowUnFollowDataController>()

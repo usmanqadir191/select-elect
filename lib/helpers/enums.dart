@@ -80,6 +80,7 @@ enum FollowablePlaces {
   userDetails,
   issueDetails,
   generalSearch,
+  discoverSearch,
   discoverMain,
   discoverSeeAll,
   newsFeedListing,
@@ -88,6 +89,7 @@ enum FollowablePlaces {
   pageFollowersListing,
   pageLikesListing,
   postCommentsLikesListing,
+  postSharesListing,
 }
 
 ///verification documents enums

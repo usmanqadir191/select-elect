@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
@@ -98,24 +100,14 @@ class SearchPeople extends StatelessWidget {
                                       .id !=
                                   Get.find<UserController>().userModel.value.id
                               ? () {
-                                  discoverSearchController.followUnFollowOnTap(
-                                      discoverSearchController
-                                                  .discoverSearchModel!
-                                                  .suggestedUsers![index]
-                                                  .isFollowed ==
-                                              true
-                                          ? 1
-                                          : 0,
-                                      discoverSearchController
-                                          .discoverSearchModel!
-                                          .suggestedUsers![index]
-                                          .id!,
-                                      Get.find<UserController>()
-                                          .userModel
-                                          .value
-                                          .id!,
-                                      pageType: PageTypeEnums.User.name,
-                                      isGeneralSearch: isGeneral);
+                                  UserGlobal user = discoverSearchController
+                                      .discoverSearchModel!
+                                      .suggestedUsers![index];
+                                  followUnFollowDataController
+                                      .followUnFollowOnTap(
+                                          user, FollowablePlaces.discoverSearch,
+                                          pageType: PageTypeEnums.User,
+                                          isGeneralSearch: isGeneral);
                                 }
                               : null,
                         ),

@@ -1,11 +1,15 @@
 // Radius
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
 
 ///base urls
 const baseUrlForStaging = "http://dev.selectnelect.com/api/v1";
 const baseUrlForDevelopment = "http://selectnelect.themeheap.com/api/v1";
 const imagesBaseUrlDev = "http://selectnelect.themeheap.com/storage/";
 const imagesBaseUrlTestingStaging = "http://dev.selectnelect.com/storage/";
+FollowUnFollowDataController followUnFollowDataController =
+    Get.find<FollowUnFollowDataController>();
 
 const kManRope = "manrope";
 const kRoboto = "roboto";

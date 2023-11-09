@@ -31,6 +31,7 @@ Future<void> init() async {
   Get.lazyPut(() => FollowUnFollowDataController());
   Get.lazyPut(() => LikeUnLikeDataController());
   Get.lazyPut(() => VolunteersDataController());
+  Get.lazyPut(() => FollowUnFollowDataController());
 
   await Hive.initFlutter();
   Hive.registerAdapter<UserGlobal>(UserGlobalAdapter());

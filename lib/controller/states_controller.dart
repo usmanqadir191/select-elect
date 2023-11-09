@@ -3,12 +3,9 @@ import 'dart:developer';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
-import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
-import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
-import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -580,138 +577,6 @@ class StatesController extends GetxController {
     statisticsData.last.likers ??= [];
     statisticsData.last.likings ??= [];
     update();
-  }
-
-  ///follow effect
-  ///
-  followEffectOnStatesListing(int followerableId, int followableId) {
-    int? index = statisticsData.last.followers
-        ?.indexWhere((element) => element.id == followerableId);
-    if (index != null) {
-      statisticsData.last.followers?[index].isFollowed = true;
-    }
-    if (Get.isRegistered<ProfileViewController>() &&
-        Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
-      Get.find<ProfileViewController>()
-          .userProfileDetailsList
-          .last
-          .userGlobal
-          ?.followingsCount = Get.find<ProfileViewController>()
-              .userProfileDetailsList
-              .last
-              .userGlobal!
-              .followingsCount! +
-          1;
-    }
-    if (Get.isRegistered<PoliticianController>()) {
-      Get.find<PoliticianController>().getFollowingPoliticiansListing(
-          Get.find<UserController>().userModel.value.id!,
-          type: PageTypeEnums.User.name);
-    }
-    if (Get.isRegistered<PartyController>()) {
-      Get.find<PartyController>().getFollowingPartiesListing(
-          Get.find<UserController>().userModel.value.id!,
-          type: PageTypeEnums.User.name);
-    }
-    if (Get.isRegistered<VendorController>()) {
-      ///TODO of followings vendors listing
-    }
-    if (Get.isRegistered<DiscoverSearchController>()) {
-      DiscoverSearchController discoverSearchController =
-          Get.find<DiscoverSearchController>();
-
-      discoverSearchController
-          .followUnFollowEffectForOrganization(followableId);
-      discoverSearchController
-          .followUnFollowEffectForPoliticalParty(followableId);
-      discoverSearchController.followUnFollowEffectForUsers(followableId);
-      discoverSearchController.followUnFollowEffectForVendor(followableId);
-      discoverSearchController.followUnFollowEffectForPolitician(followableId);
-    }
-    update();
-  }
-
-  unFollowEffectOnFollowingsListing(int followableId) {
-    statisticsData.last.followings
-        ?.removeWhere((element) => element.id == followableId);
-    update();
-  }
-
-  ////FOLLOW ON TAP FUNCTION
-  ///
-  /// follow on tap
-  ///
-  unFollowOnTap(int followableId, int followerableId,
-      {bool? fromFollowers = true}) async {
-    Util.showLoading(AppTexts.processing);
-    GeneralResponseModel? generalResponseModel =
-        await Get.find<CommonApiController>()
-            .unfollowRequest(followableId, followerableId);
-    log("before try");
-    try {
-      if (generalResponseModel?.status?.success == true) {
-        if (fromFollowers!) {
-          int? index = statisticsData.last.followers!
-              .indexWhere((element) => element.id == followableId);
-          if (index != -1) {
-            statisticsData.last.followers?[index].isFollowed = false;
-          }
-        } else {
-          statisticsData.last.followings
-              ?.removeWhere((element) => element.id == followableId);
-          if ((statisticsData.last.followings?.length ?? 0) < 15) {
-            getStatesListing(Get.find<UserController>().userModel.value.id!,
-                action: StatesEnums.Followings.name,
-                type: PageTypeEnums.User.name);
-          }
-        }
-        Get.find<DiscoverSearchController>()
-            .followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
-        update();
-      } else if (generalResponseModel?.status?.message != null) {
-        Util.dismiss();
-        Util.showErrorSnackBar(generalResponseModel!.status!.message!);
-      }
-    } catch (e) {
-      Util.dismiss();
-      Util.showErrorSnackBar(AppTexts.errorTryAGainLater);
-
-      log("exception in unfollow decrement ${e.toString()}");
-    }
-  }
-
-  ///// /// follow on tap
-//   ///
-  followOnTap(int followableId, int followerableId,
-      {bool? fromFollowers = true}) async {
-    Util.showLoading(AppTexts.processing);
-    GeneralResponseModel? generalResponseModel =
-        await Get.find<CommonApiController>()
-            .followRequest(followableId, followerableId);
-    try {
-      if (generalResponseModel?.status?.success == true) {
-        Util.dismiss();
-        if (fromFollowers!) {
-          int index = statisticsData.last.followers!
-              .indexWhere((element) => element.id == followableId);
-          if (index != -1) {
-            statisticsData.last.followers?[index].isFollowed = true;
-          }
-        }
-        Get.find<DiscoverSearchController>()
-            .followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
-        getStatesListing(followerableId,
-            action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
-        update();
-      } else if (generalResponseModel?.status?.message != null) {
-        Util.dismiss();
-        Util.showErrorSnackBar(generalResponseModel!.status!.message!);
-      }
-    } catch (e) {
-      Util.dismiss();
-      Util.showErrorSnackBar(AppTexts.errorTryAGainLater);
-      log("exception in follow => ${e.toString()}");
-    }
   }
 
   ///become a volunteer request

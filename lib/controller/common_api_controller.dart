@@ -150,10 +150,12 @@ class CommonApiController extends GetxController implements GetxService {
           .removeProfileOrBannerImagesForPartyOrOrganization(
               userId, profile, banner, "Party");
     } else if (pageType.name == PageTypeEnums.Organization.name) {
-      Get.find<PartyController>().removeProfileOrBannerImagesForPartyOrOrganization(
-          userId, profile, banner, "Organization");
+      Get.find<PartyController>()
+          .removeProfileOrBannerImagesForPartyOrOrganization(
+              userId, profile, banner, "Organization");
     } else if (pageType.name == PageTypeEnums.Business.name) {
-      Get.find<VendorController>().removeProfileOrBannerImages(userId, profile, banner);
+      Get.find<VendorController>()
+          .removeProfileOrBannerImages(userId, profile, banner);
     }
   }
 

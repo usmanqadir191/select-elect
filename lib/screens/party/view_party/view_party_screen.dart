@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/endorsements_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
@@ -18,6 +19,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
@@ -231,11 +233,18 @@ class ViewPartyScreen extends StatelessWidget {
                                         : 0,
                                     isEndorsed: partyController
                                         .partyDetail?.page?.isEndorsed,
-                                    followOnTap: partyController.partyDetail
-                                                ?.page?.user?.isFollowed ==
-                                            true
-                                        ? partyController.unfollowButtonOnTap
-                                        : partyController.followButtonOnTap,
+                                    followOnTap: () {
+                                      UserGlobal user = partyController
+                                          .partyDetail!.page!.user!;
+                                      user.page =
+                                          partyController.partyDetail!.page!;
+                                      followUnFollowDataController
+                                          .followUnFollowOnTap(user,
+                                              FollowablePlaces.partyDetails,
+                                              pageType:
+                                                  PageTypeEnums.Political_Party,
+                                              isGeneralSearch: false);
+                                    },
                                     endorseOnTap: partyController.partyDetail
                                                 ?.page?.isEndorsed ==
                                             true
@@ -275,7 +284,8 @@ class ViewPartyScreen extends StatelessWidget {
                                     volunteers:
                                         "${partyController.partyDetail?.page?.volunteersCount}",
                                     state: partyController.partyDetail?.ideology != null
-                                        ? partyController.partyDetail?.ideology?.name ??
+                                        ? partyController
+                                                .partyDetail?.ideology?.name ??
                                             ""
                                         : "",
                                     county: partyController.partyDetail?.ideology != null
@@ -298,11 +308,20 @@ class ViewPartyScreen extends StatelessWidget {
                                                   .partyDetail!.page!,
                                               isPrivateView: isPrivateView);
                                     },
-                                    followOnTap: partyController.partyDetail
-                                                ?.page?.user?.isFollowed ==
-                                            true
-                                        ? partyController.unfollowButtonOnTap
-                                        : partyController.followButtonOnTap,
+                                    followOnTap: () {
+                                      UserGlobal user = partyController
+                                          .partyDetail!.page!.user!;
+                                      user.page =
+                                          partyController.partyDetail!.page!;
+                                      followUnFollowDataController
+                                          .followUnFollowOnTap(
+                                              user,
+                                              FollowablePlaces
+                                                  .organizationDetails,
+                                              pageType:
+                                                  PageTypeEnums.Organization,
+                                              isGeneralSearch: false);
+                                    },
                                     endorseOnTap: partyController.partyDetail
                                                 ?.page?.isEndorsed ==
                                             true
