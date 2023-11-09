@@ -9,14 +9,18 @@ import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
 
 class UserMedia extends StatelessWidget {
-  const UserMedia({Key? key}) : super(key: key);
+  final int profileIndex;
+
+  const UserMedia({Key? key, required this.profileIndex}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
       return GetBuilder<ProfileViewController>(
           builder: (profileViewController) {
-        if (profileViewController.timelineListing == null) {
+        if (profileViewController
+                .userProfileDetailsList[profileIndex].timelineListing ==
+            null) {
           return const Column(
             children: [
               Expanded(
@@ -26,7 +30,9 @@ class UserMedia extends StatelessWidget {
               ),
             ],
           );
-        } else if (profileViewController.timelineListing!.isEmpty) {
+        } else if (profileViewController
+                .userProfileDetailsList[profileIndex].mediaListing!.isEmpty ??
+            true) {
           return Column(
             children: [
               Expanded(
@@ -46,7 +52,9 @@ class UserMedia extends StatelessWidget {
             children: [
               Expanded(
                 child: GridView.builder(
-                  controller: profileViewController.mediaScrollController,
+                  controller: profileViewController
+                      .userProfileDetailsList[profileIndex]
+                      .mediaScrollController,
                   physics: const ClampingScrollPhysics(),
                   gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                       mainAxisSpacing: 2.h,
@@ -66,12 +74,18 @@ class UserMedia extends StatelessWidget {
                           Get.toNamed(routeVideoPostPreview);
                         }
                       },
-                      path:
-                          profileViewController.mediaListing![index].mediaPath,
+                      path: profileViewController
+                          .userProfileDetailsList[profileIndex]
+                          .mediaListing![index]
+                          .mediaPath,
                       isVideo: false,
                     );
                   },
-                  itemCount: profileViewController.mediaListing?.length ?? 0,
+                  itemCount: profileViewController
+                          .userProfileDetailsList[profileIndex]
+                          .mediaListing
+                          ?.length ??
+                      0,
                 ),
               ),
             ],

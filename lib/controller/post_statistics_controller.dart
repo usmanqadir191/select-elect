@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -17,16 +18,9 @@ import 'package:select_elect/utils/util.dart';
 class PostStatisticsController extends GetxController {
   List<PostStatisticsHistoryModel> postStatisticsData = [];
 
-  ///scroll controllers
-  ///
-  ScrollController likersScrollController = ScrollController();
-  ScrollController sharesScrollController = ScrollController();
-
   ///on in it
   @override
   onInit() {
-    addListenerToLikesListing();
-    addListenerToSharesListing();
     super.onInit();
   }
 
@@ -42,12 +36,54 @@ class PostStatisticsController extends GetxController {
                 : commentModel?.likesCount,
             currentId: postModel != null ? postModel.id! : commentModel!.id!,
             sharesPagination: GlobalPaginationModel(),
-            likersPagination: GlobalPaginationModel());
+            likersPagination: GlobalPaginationModel(),
+            likersScrollController: ScrollController(),
+            sharesScrollController: ScrollController());
     postStatisticsData.add(postStatisticsHistoryModel);
+    addListenerToLikesListing();
+    addListenerToSharesListing();
     getLikesListing(postStatisticsHistoryModel.commentModel,
         postStatisticsHistoryModel.postModel);
     getSharesListing(postStatisticsHistoryModel.postModel);
+
     update();
+  }
+
+  ///post likes count on tap
+  ///
+  postLikesCountOnTap(GlobalTimelineModel globalTimelineModel) {
+    Get.put(PostStatisticsController());
+    Get.find<PostStatisticsController>()
+        .dataInitializer(globalTimelineModel, null);
+    Get.toNamed(routePostInfo)?.then((value) {
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (Get.isRegistered<PostStatisticsController>()) {
+          Get.find<PostStatisticsController>().postStatisticsData.removeLast();
+          Get.find<PostStatisticsController>().update();
+          if (Get.find<PostStatisticsController>().postStatisticsData.isEmpty) {
+            Get.delete<PostStatisticsController>();
+          }
+        }
+      });
+    });
+  }
+
+  ///comment likes count on tap
+  ///
+  commentLikesCountOnTap(GlobalCommentModel commentModel) {
+    Get.put(PostStatisticsController());
+    Get.find<PostStatisticsController>().dataInitializer(null, commentModel);
+    Get.toNamed(routePostInfo)?.then((value) {
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (Get.isRegistered<PostStatisticsController>()) {
+          Get.find<PostStatisticsController>().postStatisticsData.removeLast();
+          Get.find<PostStatisticsController>().update();
+          if (Get.find<PostStatisticsController>().postStatisticsData.isEmpty) {
+            Get.delete<PostStatisticsController>();
+          }
+        }
+      });
+    });
   }
 
   getLikesListing(
@@ -78,9 +114,10 @@ class PostStatisticsController extends GetxController {
   ///function to add listener to likes listing
   ///
   addListenerToLikesListing() {
-    likersScrollController.addListener(() {
-      if (likersScrollController.position.maxScrollExtent ==
-          likersScrollController.position.pixels) {
+    postStatisticsData.last.likersScrollController.addListener(() {
+      if (postStatisticsData
+              .last.likersScrollController.position.maxScrollExtent ==
+          postStatisticsData.last.likersScrollController.position.pixels) {
         if ((postStatisticsData.last.likersPagination.currentPage ?? 0) <
             (postStatisticsData.last.likersPagination.lastPage ?? 0)) {
           getPostOrCommentLikesListing(postStatisticsData.last.currentId!,
@@ -96,9 +133,10 @@ class PostStatisticsController extends GetxController {
   ///function to add listener to shares listing
   ///
   addListenerToSharesListing() {
-    sharesScrollController.addListener(() {
-      if (sharesScrollController.position.maxScrollExtent ==
-          sharesScrollController.position.pixels) {
+    postStatisticsData.last.sharesScrollController.addListener(() {
+      if (postStatisticsData
+              .last.sharesScrollController.position.maxScrollExtent ==
+          postStatisticsData.last.sharesScrollController.position.pixels) {
         if ((postStatisticsData.last.sharesPagination.currentPage ?? 0) <
             (postStatisticsData.last.sharesPagination.lastPage ?? 0)) {
           getSharesListingOfAPostRequest(postStatisticsData.last.postModel!.id!,

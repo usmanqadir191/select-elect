@@ -35,6 +35,7 @@ class NewsFeedWidget extends StatelessWidget {
   final Function()? likeOnTap, commentOnTap;
   final GlobalTimelineModel? globalTimelineModel;
   final PageTypeEnums? pageTypeEnums;
+  final int index;
 
   const NewsFeedWidget(
       {Key? key,
@@ -49,7 +50,8 @@ class NewsFeedWidget extends StatelessWidget {
       this.pageTypeEnums,
       this.likeOnTap,
       this.isLiked = false,
-      this.commentOnTap})
+      this.commentOnTap,
+      required this.index})
       : super(key: key);
 
   @override
@@ -230,7 +232,7 @@ class NewsFeedWidget extends StatelessWidget {
                     ///TODO of vendor timeline media page view
                   } else {
                     Get.find<ProfileViewController>()
-                        .onPageViewChange(page, globalTimelineModel);
+                        .onPageViewChange(page, globalTimelineModel, index);
                   }
                 },
               ),
@@ -252,8 +254,7 @@ class NewsFeedWidget extends StatelessWidget {
                   textOnTap: () {
                     Get.put(PostStatisticsController());
                     Get.find<PostStatisticsController>()
-                        .dataInitializer(globalTimelineModel, null);
-                    Get.toNamed(routePostInfo);
+                        .postLikesCountOnTap(globalTimelineModel!);
                   },
                   iconOnTap: likeOnTap,
                 ),
@@ -298,8 +299,9 @@ class NewsFeedWidget extends StatelessWidget {
   ///goto profile details
   ///
   goToProfileDetailsFromPosts() {
-    if (globalTimelineModel?.user != null) {
-      Get.find<DiscoverSearchController>().goToUserDetailsScreen(
+    if (globalTimelineModel?.user?.pageId == null) {
+      Get.put(ProfileViewController());
+      Get.find<ProfileViewController>().goToUserDetailsScreen(
           globalTimelineModel!.user!,
           isPublicView: globalTimelineModel!.user!.id !=
                   Get.find<UserController>().userModel.value.id!

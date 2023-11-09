@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -94,12 +94,13 @@ class ProfileStateLikes extends StatelessWidget {
                               "${statesController.statisticsData.last.likers?[index].followerable?.firstName ?? ""} ${statesController.statisticsData.last.likers?[index].followerable?.lastName ?? ""}",
                           isFollowed: index % 2 == 0 ? false : true,
                           onPressed: () {
-                            Get.find<DiscoverSearchController>()
-                                .goToUserDetailsScreen(statesController
-                                    .statisticsData
-                                    .last
-                                    .likers![index]
-                                    .followerable!);
+                            Get.put(ProfileViewController());
+                            Get.find<ProfileViewController>()
+                                .goToUserDetailsScreen(
+                              statesController.statisticsData.last
+                                  .likers![index].followerable!,
+                              isPublicView: true,
+                            );
                           },
                         ),
                       );

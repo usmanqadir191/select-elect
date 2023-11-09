@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -570,10 +571,13 @@ class DiscoverScreen extends StatelessWidget {
                                     pageType: PageTypeEnums.User.name);
                               },
                               onTap: () {
-                                discoverSearchController.goToUserDetailsScreen(
-                                    discoverSearchController.discoverMainModel!
-                                        .suggestedUsers![index],
-                                    removeController: true);
+                                Get.put(ProfileViewController());
+                                Get.find<ProfileViewController>()
+                                    .goToUserDetailsScreen(
+                                        discoverSearchController
+                                            .discoverMainModel!
+                                            .suggestedUsers![index],
+                                        isPublicView: true);
                               },
                             );
                           },

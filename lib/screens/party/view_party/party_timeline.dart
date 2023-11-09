@@ -72,6 +72,7 @@ class PartyTimeLine extends StatelessWidget {
                         return Padding(
                           padding: EdgeInsets.only(bottom: 8.h),
                           child: NewsFeedWidget(
+                            index: index,
                             fromProfile: true,
                             title: returnNameForPost(
                                 partyController.timelineListing?[index].user,

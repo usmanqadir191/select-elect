@@ -135,6 +135,7 @@ class HomeNewsFeed extends StatelessWidget {
                             return Padding(
                               padding: EdgeInsets.symmetric(vertical: 4.h),
                               child: NewsFeedWidget(
+                                index: index,
                                 fromProfile: false,
                                 globalTimelineModel:
                                     homeController.newsFeedListing![index],

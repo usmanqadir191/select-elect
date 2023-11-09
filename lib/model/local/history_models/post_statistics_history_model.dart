@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_comment_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
@@ -13,6 +14,8 @@ class PostStatisticsHistoryModel {
   int? currentId;
   GlobalPaginationModel likersPagination;
   GlobalPaginationModel sharesPagination;
+  ScrollController likersScrollController = ScrollController();
+  ScrollController sharesScrollController = ScrollController();
 
   PostStatisticsHistoryModel(
       {this.likesCount = 0,
@@ -23,5 +26,7 @@ class PostStatisticsHistoryModel {
       this.shares,
       this.currentId,
       required this.sharesPagination,
-      required this.likersPagination});
+      required this.likersPagination,
+      required this.likersScrollController,
+      required this.sharesScrollController});
 }

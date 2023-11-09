@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class UserStates extends StatelessWidget {
+  final int index;
   final String politicianName, position;
   final String following, followers, endorsed, volunteered;
   final Function() followingOnTap,
@@ -38,6 +39,7 @@ class UserStates extends StatelessWidget {
     this.followOnTap,
     this.isFollowed = 0,
     this.followersOnTap,
+    required this.index,
   });
 
   @override
@@ -204,7 +206,8 @@ class UserStates extends StatelessWidget {
                 ],
               ),
             ),
-          if (profileViewCon.isProfileLocked.value != true)
+          if (profileViewCon.userProfileDetailsList[index].isProfileLocked !=
+              true)
             Column(
               children: [
                 if (isPublicView!)
@@ -247,23 +250,30 @@ class UserStates extends StatelessWidget {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (profileViewCon.userGlobal.value.about != null &&
-                            (profileViewCon
-                                    .userGlobal.value.about?.isNotEmpty ??
+                        if (profileViewCon.userProfileDetailsList[index]
+                                    .userGlobal?.about !=
+                                null &&
+                            (profileViewCon.userProfileDetailsList[index]
+                                    .userGlobal?.about?.isNotEmpty ??
                                 false))
                           GeneralExpandableText(
                             onTap: () {
-                              profileViewCon.updateUserAboutSeeMore();
+                              profileViewCon.updateUserAboutSeeMore(index);
                             },
-                            max: (profileViewCon
-                                            .userGlobal.value.about?.length ??
+                            max: (profileViewCon.userProfileDetailsList[index]
+                                            .userGlobal?.about?.length ??
                                         0) >
                                     150
                                 ? 0.4
                                 : 1,
-                            lessOnTap: profileViewCon.updateUserAboutSeeMore,
-                            isExpanded: profileViewCon.isSeeMoreAbout.value,
-                            text: profileViewCon.userGlobal.value.about ?? "",
+                            lessOnTap: () {
+                              profileViewCon.updateUserAboutSeeMore(index);
+                            },
+                            isExpanded: profileViewCon
+                                .userProfileDetailsList[index].isSeeMoreAbout,
+                            text: profileViewCon.userProfileDetailsList.last
+                                    .userGlobal?.about ??
+                                "",
                             lineHeight: 1.5,
                           ),
                       ],

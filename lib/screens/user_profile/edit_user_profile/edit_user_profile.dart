@@ -21,7 +21,9 @@ import 'package:select_elect/screens/user_profile/components/edit_profile_header
 import 'package:select_elect/utils/extra_function.dart';
 
 class EditUserProfile extends StatelessWidget {
-  const EditUserProfile({super.key});
+  final int index;
+
+  const EditUserProfile({super.key, required this.index});
 
   @override
   Widget build(BuildContext context) {

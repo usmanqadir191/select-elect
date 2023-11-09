@@ -2,7 +2,6 @@ import 'package:comment_tree/comment_tree.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/post_statistics_controller.dart';
@@ -188,10 +187,8 @@ class CommentContent extends StatelessWidget {
                           commentModel!.id!, commentModel?.parentId);
                 },
                 textOnTap: () {
-                  Get.put(PostStatisticsController());
                   Get.find<PostStatisticsController>()
-                      .dataInitializer(null, commentModel);
-                  Get.toNamed(routePostInfo);
+                      .commentLikesCountOnTap(commentModel!);
                 },
               ),
               if (isChild == false)

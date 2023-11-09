@@ -61,6 +61,8 @@ class PostSharersListing extends StatelessWidget {
                 false)
               Expanded(
                 child: ListView.builder(
+                    controller: postStatisticsController
+                        .postStatisticsData.last.sharesScrollController,
                     itemCount: postStatisticsController
                             .postStatisticsData.last.shares?.length ??
                         0,

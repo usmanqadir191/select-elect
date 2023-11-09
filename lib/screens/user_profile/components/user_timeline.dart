@@ -14,8 +14,10 @@ import 'package:select_elect/utils/extra_function.dart';
 
 class UserTimeLine extends StatelessWidget {
   final bool? isPrivateView;
+  final int profileIndex;
 
-  const UserTimeLine({super.key, this.isPrivateView = false});
+  const UserTimeLine(
+      {super.key, this.isPrivateView = false, required this.profileIndex});
 
   @override
   Widget build(BuildContext context) {
@@ -24,13 +26,17 @@ class UserTimeLine extends StatelessWidget {
         color: AppColors.generalBG1,
         child: Column(
           children: [
-            if (profileViewController.timelineListing == null)
+            if (profileViewController
+                    .userProfileDetailsList[profileIndex].timelineListing ==
+                null)
               const Expanded(
                 child: ListViewShimmer(
                   totalItems: 8,
                 ),
               )
-            else if (profileViewController.timelineListing!.isEmpty)
+            else if (profileViewController.userProfileDetailsList[profileIndex]
+                    .timelineListing?.isEmpty ??
+                true)
 
               ///no politician
               ///found widget
@@ -50,46 +56,72 @@ class UserTimeLine extends StatelessWidget {
             else
               Expanded(
                 child: ListView.builder(
-                    controller: profileViewController.timelineScrollController,
-                    itemCount:
-                        profileViewController.timelineListing?.length ?? 0,
+                    controller: profileViewController
+                        .userProfileDetailsList[profileIndex]
+                        .timelineScrollController,
+                    itemCount: profileViewController
+                            .userProfileDetailsList[profileIndex]
+                            .timelineListing
+                            ?.length ??
+                        0,
                     physics: const BouncingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 4.h),
                         child: NewsFeedWidget(
-                          fromProfile: true,
+                          index: index,
+                          fromProfile: isPrivateView,
                           title: returnNameForPost(
                               profileViewController
-                                  .timelineListing?[index].user,
+                                  .userProfileDetailsList[profileIndex]
+                                  .timelineListing?[index]
+                                  .user,
                               profileViewController
-                                  .timelineListing?[index].page),
-                          globalTimelineModel:
-                              profileViewController.timelineListing?[index],
+                                  .userProfileDetailsList[profileIndex]
+                                  .timelineListing?[index]
+                                  .page),
+                          globalTimelineModel: profileViewController
+                              .userProfileDetailsList[profileIndex]
+                              .timelineListing?[index],
                           captionReadMoreOnTap: () {
                             profileViewController.readMorePostCaption(
-                                profileViewController.timelineListing?[index]);
+                                profileViewController
+                                    .userProfileDetailsList[profileIndex]
+                                    .timelineListing?[index],
+                                index);
                           },
                           isLiked: profileViewController
-                              .timelineListing?[index].isLiked,
+                              .userProfileDetailsList[profileIndex]
+                              .timelineListing?[index]
+                              .isLiked,
                           captionReadLessOnTap: () {
                             profileViewController.readLessPostCaption(
-                                profileViewController.timelineListing?[index]);
+                                profileViewController
+                                    .userProfileDetailsList[profileIndex]
+                                    .timelineListing?[index],
+                                index);
                           },
                           likeOnTap: () {
                             profileViewController
-                                        .timelineListing?[index].isLiked ==
+                                        .userProfileDetailsList[profileIndex]
+                                        .timelineListing?[index]
+                                        .isLiked ==
                                     true
                                 ? Get.find<HomeController>().unlikeAPost(
                                     profileViewController
-                                        .timelineListing![index].id!)
+                                        .userProfileDetailsList[profileIndex]
+                                        .timelineListing![index]
+                                        .id!)
                                 : Get.find<HomeController>().likeAPost(
                                     profileViewController
-                                        .timelineListing![index].id!);
+                                        .userProfileDetailsList[profileIndex]
+                                        .timelineListing![index]
+                                        .id!);
                           },
                           commentOnTap: () {
                             Get.toNamed(routeCommentsScreen,
                                 arguments: profileViewController
+                                    .userProfileDetailsList[profileIndex]
                                     .timelineListing?[index]);
                           },
                           pageTypeEnums: PageTypeEnums.User,

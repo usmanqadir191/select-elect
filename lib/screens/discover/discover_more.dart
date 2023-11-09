@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -541,13 +542,15 @@ class DiscoverMore extends StatelessWidget {
                                                           .about ??
                                                       "",
                                                   onTap: () {
-                                                    discoverSearchController
+                                                    Get.put(
+                                                        ProfileViewController());
+                                                    Get.find<
+                                                            ProfileViewController>()
                                                         .goToUserDetailsScreen(
                                                             discoverSearchController
                                                                     .suggestedUsersListing![
                                                                 index],
-                                                            removeController:
-                                                                true);
+                                                            isPublicView: true);
                                                   },
                                                   followOnTap: () {
                                                     discoverSearchController.followUnFollowOnTap(

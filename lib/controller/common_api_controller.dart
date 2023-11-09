@@ -666,9 +666,9 @@ class CommonApiController extends GetxController implements GetxService {
     if (Get.isRegistered<ProfileViewController>()) {
       ProfileViewController profileViewController =
           Get.find<ProfileViewController>();
-      profileViewController.timelineListing
+      profileViewController.userProfileDetailsList.last.timelineListing
           ?.removeWhere((element) => element.id == id);
-      profileViewController.myTimelineListing
+      profileViewController.userProfileDetailsList.last.timelineListing
           ?.removeWhere((element) => element.id == id);
       profileViewController.update();
     }

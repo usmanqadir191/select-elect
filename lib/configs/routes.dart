@@ -365,7 +365,9 @@ class Routes {
         })),
     GetPage(
         name: routesUserProfile,
-        page: () => const TKDismiss(UserProfile()),
+        page: () => TKDismiss(UserProfile(
+              index: Get.arguments as int,
+            )),
         binding: BindingsBuilder(() {
           Get.lazyPut<ProfileViewController>(() => ProfileViewController());
           Get.lazyPut<StatesController>(() => StatesController());
@@ -661,7 +663,7 @@ class Routes {
     ),
     GetPage(
       name: routeEditUserProfile,
-      page: () => const TKDismiss(EditUserProfile()),
+      page: () => TKDismiss(EditUserProfile(index: Get.arguments as int)),
     ),
     GetPage(
       name: routeEditUserAbout,

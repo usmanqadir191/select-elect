@@ -11,6 +11,11 @@ import 'package:select_elect/model/global/user_global.dart';
 
 class FollowUnFollowDataController extends GetxController
     implements GetxService {
+  ///Follow on tap
+  ///
+  /// on tap function of follow button
+  ///
+
   ///politicians followers count On tap
   ///
   politicianFollowersCountOnTap(Page page, {bool? isPrivate = false}) {

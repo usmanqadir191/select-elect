@@ -131,17 +131,19 @@ class UserRepository extends ApiHelper {
   ///API function to get my timeline listing
   ///
   Future<GeneralResponseModel?> getUserMediaRepo(int id,
-      {int? page = 1, int? perPage = 15}) async {
+      {int? page = 1, int? perPage = 30}) async {
     try {
       dynamic resultData = await super.get(
-          "postsListing",
-          super
-              .getApiUrls()[userMedia]!
-              .replace(queryParameters: {"userable_id": id.toString()}),
+          "mediaListing",
+          super.getApiUrls()[userMedia]!.replace(queryParameters: {
+            "user_id": id.toString(),
+            "page": page.toString(),
+            "perPage": perPage.toString()
+          }),
           super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("Exception in get timeline repo => ${e.toString()}");
+      log("Exception in get media repo => ${e.toString()}");
       return null;
     }
   }

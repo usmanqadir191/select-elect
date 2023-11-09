@@ -590,10 +590,18 @@ class StatesController extends GetxController {
     if (index != null) {
       statisticsData.last.followers?[index].isFollowed = true;
     }
-    if (Get.isRegistered<ProfileViewController>()) {
-      Get.find<ProfileViewController>().userGlobal.value.followingsCount =
-          Get.find<ProfileViewController>().userGlobal.value.followingsCount! +
-              1;
+    if (Get.isRegistered<ProfileViewController>() &&
+        Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
+      Get.find<ProfileViewController>()
+          .userProfileDetailsList
+          .last
+          .userGlobal
+          ?.followingsCount = Get.find<ProfileViewController>()
+              .userProfileDetailsList
+              .last
+              .userGlobal!
+              .followingsCount! +
+          1;
     }
     if (Get.isRegistered<PoliticianController>()) {
       Get.find<PoliticianController>().getFollowingPoliticiansListing(

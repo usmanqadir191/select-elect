@@ -325,22 +325,32 @@ class CommentsController extends GetxController {
   ///add comment effect on user's timeline's post
   ///
   commentEffectOnUsersTimeline(postId, {bool? isDeleted = false}) {
-    if (Get.isRegistered<ProfileViewController>()) {
+    if (Get.isRegistered<ProfileViewController>() &&
+        Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
       ProfileViewController profileViewController =
           Get.find<ProfileViewController>();
-      int? index = profileViewController.timelineListing
+      int? index = profileViewController
+          .userProfileDetailsList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
         if (isDeleted == true) {
-          profileViewController.timelineListing?[index].commentsCount =
-              (profileViewController.timelineListing?[index].commentsCount ??
-                      0) -
-                  1;
+          profileViewController.userProfileDetailsList.last
+              .timelineListing?[index].commentsCount = (profileViewController
+                      .userProfileDetailsList
+                      .last
+                      .timelineListing?[index]
+                      .commentsCount ??
+                  0) -
+              1;
         } else {
-          profileViewController.timelineListing?[index].commentsCount =
-              (profileViewController.timelineListing?[index].commentsCount ??
-                      0) +
-                  1;
+          profileViewController.userProfileDetailsList.last
+              .timelineListing?[index].commentsCount = (profileViewController
+                      .userProfileDetailsList
+                      .last
+                      .timelineListing?[index]
+                      .commentsCount ??
+                  0) +
+              1;
         }
       }
       profileViewController.update();

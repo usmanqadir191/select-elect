@@ -7,7 +7,6 @@ import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -188,37 +187,6 @@ class DiscoverSearchController extends GetxController implements GetxService {
     Get.find<VendorController>().update();
     Get.toNamed(routeViewVendor, arguments: isPrivate!)
         ?.then((value) => Get.delete<VendorController>());
-  }
-
-  ///function  to move to vendor's details screen
-  ///
-  goToUserDetailsScreen(UserGlobal userGlobal,
-      {bool removeController = false, isPublicView = true}) {
-    Get.put(ProfileViewController());
-    Get.find<ProfileViewController>().userGlobal.value = UserGlobal();
-    Get.find<ProfileViewController>().timelineListing = null;
-    Get.find<UserController>().getUserDetailsRequest(userGlobal.id!,
-        isPrivate: !(isPublicView!), getUserTimeline: true);
-    Get.find<ProfileViewController>().isPublicView.value = isPublicView;
-    Get.find<ProfileViewController>().update();
-    Get.toNamed(routesUserProfile, arguments: false)!.then((value) {
-      if (removeController == true) {
-        Get.delete<ProfileViewController>();
-      } else {
-        Get.put(ProfileViewController());
-        Get.find<ProfileViewController>().isPublicView.value = false;
-        Get.find<ProfileViewController>().timelineListing =
-            Get.find<ProfileViewController>().myTimelineListing;
-        Get.find<ProfileViewController>().mediaListing =
-            Get.find<ProfileViewController>().myMediaListing;
-        Get.find<ProfileViewController>().mediaPagination =
-            Get.find<ProfileViewController>().myMediaPagination;
-        Get.find<UserController>().getUserDetailsRequest(
-            Get.find<UserController>().userModel.value.id!,
-            isPrivate: true,
-            getUserTimeline: false);
-      }
-    });
   }
 
   followUnFollowOnTap(int? isFollowed, int followableId, int followerableId,
@@ -639,24 +607,33 @@ class DiscoverSearchController extends GetxController implements GetxService {
   ///followUnfollowEffectOnFollowingsListing
   ///
   followUnFollowEffectOnUSerFollowingsList({bool? isUnfollow = false}) {
-    if (Get.isRegistered<ProfileViewController>()) {
+    if (Get.isRegistered<ProfileViewController>() &&
+        Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
       log("in profile view followings counter setter");
       if (isUnfollow!) {
-        Get.find<ProfileViewController>().userGlobal.value.followingsCount =
-            (Get.find<ProfileViewController>()
-                        .userGlobal
-                        .value
-                        .followingsCount ??
-                    0) -
-                1;
+        Get.find<ProfileViewController>()
+            .userProfileDetailsList
+            .last
+            .userGlobal
+            ?.followingsCount = (Get.find<ProfileViewController>()
+                    .userProfileDetailsList
+                    .last
+                    .userGlobal!
+                    .followingsCount ??
+                0) -
+            1;
       } else {
-        Get.find<ProfileViewController>().userGlobal.value.followingsCount =
-            (Get.find<ProfileViewController>()
-                        .userGlobal
-                        .value
-                        .followingsCount ??
-                    0) +
-                1;
+        Get.find<ProfileViewController>()
+            .userProfileDetailsList
+            .last
+            .userGlobal
+            ?.followingsCount = (Get.find<ProfileViewController>()
+                    .userProfileDetailsList
+                    .last
+                    .userGlobal!
+                    .followingsCount ??
+                0) +
+            1;
       }
       Get.find<ProfileViewController>().update();
     }

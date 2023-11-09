@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -74,12 +75,13 @@ class ProfileGuestUser extends StatelessWidget {
                                         fontSize: 16.sp,
                                         color: AppColors.background),
                                 onTap: () {
-                                  userController.goToUserProfileDetailsScreen(
-                                      id: Get.find<UserController>()
-                                          .userModel
-                                          .value
-                                          .id!,
-                                      removeController: true);
+                                  Get.put(ProfileViewController());
+                                  Get.find<ProfileViewController>()
+                                      .goToUserDetailsScreen(
+                                          Get.find<UserController>()
+                                              .userModel
+                                              .value,
+                                          isPublicView: false);
                                 },
                               ),
                             ),

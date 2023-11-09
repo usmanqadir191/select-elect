@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
@@ -67,18 +68,21 @@ class SearchPeople extends StatelessWidget {
                             if (discoverSearchController.discoverSearchModel!
                                     .suggestedUsers![index].id !=
                                 Get.find<UserController>().userModel.value.id) {
-                              discoverSearchController.goToUserDetailsScreen(
+                              Get.put(ProfileViewController());
+                              Get.find<ProfileViewController>()
+                                  .goToUserDetailsScreen(
                                 discoverSearchController.discoverSearchModel!
                                     .suggestedUsers![index],
-                                removeController: true,
                                 isPublicView: true,
                               );
                             } else {
-                              discoverSearchController.goToUserDetailsScreen(
-                                  discoverSearchController.discoverSearchModel!
-                                      .suggestedUsers![index],
-                                  removeController: true,
-                                  isPublicView: false);
+                              Get.put(ProfileViewController());
+                              Get.find<ProfileViewController>()
+                                  .goToUserDetailsScreen(
+                                discoverSearchController.discoverSearchModel!
+                                    .suggestedUsers![index],
+                                isPublicView: false,
+                              );
                             }
                           },
                           isFollowed: discoverSearchController

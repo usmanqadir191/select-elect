@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -172,11 +173,13 @@ class ProfileStateFollowers extends StatelessWidget {
                               : true,
                           onPressed: () {
                             if (isFollowers!) {
-                              Get.find<DiscoverSearchController>()
+                              Get.put(ProfileViewController());
+                              Get.find<ProfileViewController>()
                                   .goToUserDetailsScreen(
-                                      statesController.statisticsData.last
-                                          .followers![index],
-                                      removeController: false);
+                                statesController
+                                    .statisticsData.last.followers![index],
+                                isPublicView: true,
+                              );
                             } else {
                               if (statesController.statisticsData.last
                                       .followings![index].pageId !=
@@ -256,11 +259,13 @@ class ProfileStateFollowers extends StatelessWidget {
                                           isPrivate: false);
                                 }
                               } else {
-                                Get.find<DiscoverSearchController>()
+                                Get.put(ProfileViewController());
+                                Get.find<ProfileViewController>()
                                     .goToUserDetailsScreen(
-                                        statesController.statisticsData.last
-                                            .followings![index],
-                                        removeController: false);
+                                  statesController
+                                      .statisticsData.last.followings![index],
+                                  isPublicView: true,
+                                );
                               }
                             }
                           },

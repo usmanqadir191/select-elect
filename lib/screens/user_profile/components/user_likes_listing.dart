@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/post_statistics_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
@@ -62,6 +63,8 @@ class LikedListing extends StatelessWidget {
                 false)
               Expanded(
                 child: ListView.builder(
+                    controller: postStatisticsController
+                        .postStatisticsData.last.likersScrollController,
                     itemCount: postStatisticsController
                             .postStatisticsData.last.likers?.length ??
                         0,
@@ -83,11 +86,22 @@ class LikedListing extends StatelessWidget {
                           subTitle: postStatisticsController
                               .postStatisticsData.last.likers?[index].address,
                           onPressed: () {
-                            Get.find<DiscoverSearchController>()
+                            Get.put(ProfileViewController());
+                            Get.find<ProfileViewController>()
                                 .goToUserDetailsScreen(
                                     postStatisticsController
                                         .postStatisticsData.last.likers![index],
-                                    removeController: true);
+                                    isPublicView: postStatisticsController
+                                                .postStatisticsData
+                                                .last
+                                                .likers![index]
+                                                .id !=
+                                            Get.find<UserController>()
+                                                .userModel
+                                                .value
+                                                .id
+                                        ? true
+                                        : false);
                           },
                           onFollowTap: () {},
                         ),

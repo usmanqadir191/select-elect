@@ -390,15 +390,24 @@ class HomeController extends GetxController
   ///like post effect for party and organization timeline
   ///
   likePostEffectForUserTimeline(int postId) {
-    if (Get.isRegistered<ProfileViewController>()) {
+    if (Get.isRegistered<ProfileViewController>() &&
+        Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
       ProfileViewController profileViewController =
           Get.find<ProfileViewController>();
-      int? index = profileViewController.timelineListing
+      int? index = profileViewController
+          .userProfileDetailsList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        profileViewController.timelineListing?[index].likesCount =
-            (profileViewController.timelineListing?[index].likesCount ?? 0) + 1;
-        profileViewController.timelineListing?[index].isLiked = true;
+        profileViewController.userProfileDetailsList.last
+            .timelineListing?[index].likesCount = (profileViewController
+                    .userProfileDetailsList
+                    .last
+                    .timelineListing?[index]
+                    .likesCount ??
+                0) +
+            1;
+        profileViewController
+            .userProfileDetailsList.last.timelineListing?[index].isLiked = true;
       }
       profileViewController.update();
     }
@@ -449,15 +458,24 @@ class HomeController extends GetxController
   ///un like post effect for user's timeline
   ///
   unlikePostEffectForUserTimeline(int postId) {
-    if (Get.isRegistered<ProfileViewController>()) {
+    if (Get.isRegistered<ProfileViewController>() &&
+        Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
       ProfileViewController profileViewController =
           Get.find<ProfileViewController>();
-      int? index = profileViewController.timelineListing
+      int? index = profileViewController
+          .userProfileDetailsList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        profileViewController.timelineListing?[index].likesCount =
-            (profileViewController.timelineListing?[index].likesCount ?? 0) - 1;
-        profileViewController.timelineListing?[index].isLiked = false;
+        profileViewController.userProfileDetailsList.last
+            .timelineListing?[index].likesCount = (profileViewController
+                    .userProfileDetailsList
+                    .last
+                    .timelineListing?[index]
+                    .likesCount ??
+                0) -
+            1;
+        profileViewController.userProfileDetailsList.last
+            .timelineListing?[index].isLiked = false;
       }
       profileViewController.update();
     }
@@ -998,15 +1016,27 @@ class HomeController extends GetxController
       ///adding post to politician details
     } else if (postModel.pageType == PageTypeEnums.User) {
       ///adding post to user details
-      if (Get.isRegistered<ProfileViewController>()) {
-        Get.find<ProfileViewController>().timelineListing ??= [];
+      if (Get.isRegistered<ProfileViewController>() &&
+          Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
         Get.find<ProfileViewController>()
+            .userProfileDetailsList
+            .last
+            .timelineListing ??= [];
+        Get.find<ProfileViewController>()
+            .userProfileDetailsList
+            .last
             .timelineListing!
             .insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
-        Get.find<ProfileViewController>().mediaListing ??= [];
-        Get.find<ProfileViewController>().mediaListing!.addAll(
-            GlobalTimelineModel.fromJson(generalResponseModel.data).postMedia
-                as Iterable<PostMedia>);
+        Get.find<ProfileViewController>()
+            .userProfileDetailsList
+            .last
+            .mediaListing ??= [];
+        Get.find<ProfileViewController>()
+            .userProfileDetailsList
+            .last
+            .mediaListing!
+            .addAll(GlobalTimelineModel.fromJson(generalResponseModel.data)
+                .postMedia as Iterable<PostMedia>);
         Get.find<ProfileViewController>().update();
       }
     }
