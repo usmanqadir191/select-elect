@@ -69,6 +69,26 @@ enum PageTypeEnums {
   Comment,
 }
 
+///Followable type enums
+///
+enum FollowablePlaces {
+  politicianDetail,
+  partyDetails,
+  organizationDetails,
+  businessDetails,
+  userDetails,
+  issueDetails,
+  generalSearch,
+  discoverMain,
+  discoverSeeAll,
+  newsFeedListing,
+  userLikesListing,
+  userFollowersListing,
+  pageFollowersListing,
+  pageLikesListing,
+  postCommentsLikesListing,
+}
+
 ///verification documents enums
 ///
 enum VerificationDocumentsEnums {
