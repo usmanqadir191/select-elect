@@ -28,16 +28,20 @@ class GlobalPartyDetailModel {
         ? GlobalPartyLevelModel.fromJson(json['level_id'])
         : null;
     partyAffiliationId = json['party_affiliation_id'];
-    state = json['state_id'] != null
+    state = json['state_id'] != null && json['state_id'].runtimeType != int
         ? GlobalStateModel.fromJson(json['state_id'])
         : null;
-    county = json['county_id'] != null
-        ? GlobalCountyModel.fromJson(json['county_id'])
+    stateId = json['state_id'] != null && json['state_id'].runtimeType == int
+        ? json['state_id']
         : null;
+    cityId = json['city_id'] != null && json['city_id'].runtimeType == int
+        ? json['city_id']
+        : null;
+    county =
+        json['county_id'] != null ? GlobalCountyModel.fromJson(json['county_id']) : null;
     ideologyId = json['ideology'];
     if (json['organization_ideology_id'] != null) {
-      ideology =
-          GlobalPartyLevelModel.fromJson(json['organization_ideology_id']);
+      ideology = GlobalPartyLevelModel.fromJson(json['organization_ideology_id']);
     } else {
       ideology = null;
     }
@@ -59,6 +63,8 @@ class GlobalPartyDetailModel {
   GlobalPartyLevelModel? level;
   dynamic partyAffiliationId;
   GlobalStateModel? state;
+  int? stateId;
+  int? cityId;
   GlobalCountyModel? county;
   String? ideologyId;
   GlobalPartyLevelModel? ideology;

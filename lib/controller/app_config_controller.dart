@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/country_model.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_city_model.dart';
 import 'package:select_elect/model/global/global_county_model.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
@@ -406,5 +407,18 @@ class AppConfigController extends GetxController implements GetxService {
     List<String> stringList = jobTypeList.map((item) => item.toString()).toList();
 
     return stringList;
+  }
+
+  getCityNameFromStateId(int stateId, int cityId) {
+    for (GlobalStateModel stateModel in states) {
+      if (stateModel.id == stateId) {
+        for (GlobalCityModel cityModel in stateModel.stateCities ?? []) {
+          if (cityModel.id == cityId) {
+            return cityModel.name;
+          }
+        }
+      }
+    }
+    return null;
   }
 }

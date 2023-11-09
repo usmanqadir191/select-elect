@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -20,8 +21,8 @@ class VendorViewDetailTab extends StatelessWidget {
     return GetBuilder<VendorController>(builder: (vendorController) {
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: ListView(
+          //   crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             WidgetSpacer(
               height: 16.h,
@@ -46,14 +47,12 @@ class VendorViewDetailTab extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.about,
-                      style: AppTextStyle.headingH6
-                          .copyWith(fontSize: 20.w, height: 1.6),
+                      style: AppTextStyle.headingH6.copyWith(fontSize: 20.w, height: 1.6),
                     ),
                     Padding(
                       padding: EdgeInsets.only(top: 12.h),
                       child: GeneralExpandableText(
-                          max: vendorController
-                                      .vendorOrBusinessDetail!.page!.about
+                          max: vendorController.vendorOrBusinessDetail!.page!.about
                                       .toString()
                                       .length >
                                   250
@@ -69,43 +68,80 @@ class VendorViewDetailTab extends StatelessWidget {
                           lessOnTap: () {
                             vendorController.updateIsAboutShowMore(false);
                           },
-                          text: vendorController
-                                  .vendorOrBusinessDetail?.page?.about ??
-                              ""),
+                          text:
+                              vendorController.vendorOrBusinessDetail?.page?.about ?? ""),
                     ),
                   ],
                 ),
               ),
-            if (vendorController.contactInfoHeadingVisibility(
-                vendorController.vendorOrBusinessDetail!))
-              const CommonDividerLightColor(),
-            if (vendorController.contactInfoHeadingVisibility(
-                vendorController.vendorOrBusinessDetail!))
+            // if (vendorController
+            //     .contactInfoHeadingVisibility(vendorController.vendorOrBusinessDetail!))
+            //   const CommonDividerLightColor(),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            if (vendorController
+                .contactInfoHeadingVisibility(vendorController.vendorOrBusinessDetail!))
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (vendorController.vendorOrBusinessDetail?.page?.tags?.isNotEmpty ??
+                      false)
+                    Text(
+                      AppTexts.services,
+                      style:
+                          AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
+                    ),
+                  if (vendorController.vendorOrBusinessDetail?.page?.tags?.isNotEmpty ??
+                      false)
+                    Container(
+                      height: 26.h,
+                      margin: EdgeInsets.only(top: 12.h, bottom: 16.h),
+                      child: ListView.builder(
+                        itemCount:
+                            vendorController.vendorOrBusinessDetail?.page?.tags?.length ??
+                                0,
+                        physics: const BouncingScrollPhysics(),
+                        shrinkWrap: true,
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          return Container(
+                            margin: EdgeInsets.only(right: 4.w),
+                            padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              borderRadius: BorderRadius.circular(400.4),
+                            ),
+                            child: Text(
+                              vendorController
+                                      .vendorOrBusinessDetail?.page?.tags?[index] ??
+                                  "",
+                              style: AppTextStyle.captionMedium
+                                  .copyWith(color: AppColors.white),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
                   Text(
                     AppTexts.contactInfo,
-                    style: AppTextStyle.headingH6
-                        .copyWith(fontSize: 20.sp, height: 1.6),
+                    style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
                   ),
-                  if (vendorController
-                          .vendorOrBusinessDetail?.page?.email?.isNotEmpty ??
+                  if (vendorController.vendorOrBusinessDetail?.page?.email?.isNotEmpty ??
                       false)
-                    if (vendorController.vendorOrBusinessDetail?.page?.email?[0]
-                            .isNotEmpty ??
+                    if (vendorController
+                            .vendorOrBusinessDetail?.page?.email?[0].isNotEmpty ??
                         false)
                       CommonInfoTile(
                         svg: AppAssets.envelope,
-                        data: vendorController
-                            .vendorOrBusinessDetail!.page!.email![0],
+                        data: vendorController.vendorOrBusinessDetail!.page!.email![0],
                         showAngleRight: false,
                       ),
-                  if (vendorController.vendorOrBusinessDetail?.page?.phoneNumber
-                          ?.isNotEmpty ??
+                  if (vendorController
+                          .vendorOrBusinessDetail?.page?.phoneNumber?.isNotEmpty ??
                       false)
-                    if (vendorController.vendorOrBusinessDetail?.page
-                            ?.phoneNumber?[0].isNotEmpty ??
+                    if (vendorController
+                            .vendorOrBusinessDetail?.page?.phoneNumber?[0].isNotEmpty ??
                         false)
                       CommonInfoTile(
                         svg: AppAssets.phoneSvg,
@@ -113,26 +149,29 @@ class VendorViewDetailTab extends StatelessWidget {
                             .vendorOrBusinessDetail!.page!.phoneNumber![0],
                         showAngleRight: false,
                       ),
-                  if (vendorController
-                          .vendorOrBusinessDetail?.page?.websiteLink !=
-                      null)
+                  if (vendorController.vendorOrBusinessDetail?.page?.websiteLink != null)
                     CommonInfoTile(
                       svg: AppAssets.globe,
-                      data: vendorController
-                          .vendorOrBusinessDetail!.page!.websiteLink!,
+                      data: vendorController.vendorOrBusinessDetail!.page!.websiteLink!,
+                      showAngleRight: false,
+                    ),
+                  if (vendorController.vendorOrBusinessDetail?.page?.address != null)
+                    CommonInfoTile(
+                      svg: AppAssets.marker,
+                      data: vendorController.vendorOrBusinessDetail!.page!.address!,
                       showAngleRight: false,
                     ),
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 12.h),
                     child: SocialMediaAccordion(
-                      facebookLink: vendorController
-                          .vendorOrBusinessDetail?.page?.facebookLink,
-                      twitterLink: vendorController
-                          .vendorOrBusinessDetail?.page?.twitterLink,
-                      linkedInLink: vendorController
-                          .vendorOrBusinessDetail?.page?.linkedInLink,
-                      youtubeLink: vendorController
-                          .vendorOrBusinessDetail?.page?.youtubeLink,
+                      facebookLink:
+                          vendorController.vendorOrBusinessDetail?.page?.facebookLink,
+                      twitterLink:
+                          vendorController.vendorOrBusinessDetail?.page?.twitterLink,
+                      linkedInLink:
+                          vendorController.vendorOrBusinessDetail?.page?.linkedInLink,
+                      youtubeLink:
+                          vendorController.vendorOrBusinessDetail?.page?.youtubeLink,
                     ),
                   )
                 ],

@@ -229,7 +229,7 @@ class EditVendorProfile extends StatelessWidget {
                         Get.back();
                         vendorController.deletedPageRequest(
                             vendorController.vendorOrBusinessDetail!.id!,
-                            PageTypeEnums.Vendor.name);
+                            PageTypeEnums.Business.name);
                       },
                     );
                   },

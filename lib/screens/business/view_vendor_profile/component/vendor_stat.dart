@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class VendorStats extends StatelessWidget {
   final String vendorName, position;
   final String followers, likes;
+  final String? stateCity;
   final bool? isPrivateView, isFollowed, isLiked;
   final Function() followOnTap, likeOnTap, editProfileOnTap;
   final Function()? followerOnTap, likesOnTap;
@@ -25,6 +26,7 @@ class VendorStats extends StatelessWidget {
     required this.followOnTap,
     required this.likeOnTap,
     this.isPrivateView = true,
+    this.stateCity,
     this.followerOnTap,
     this.likesOnTap,
     required this.editProfileOnTap,
@@ -46,13 +48,22 @@ class VendorStats extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              Text(
-                position,
-                style: AppTextStyle.captionRegular
-                    .copyWith(color: AppColors.generalSecondary),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              if (position.isNotEmpty)
+                Text(
+                  position,
+                  style: AppTextStyle.bodyNormalMedium
+                      .copyWith(color: AppColors.generalPrimary),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              if (stateCity != null && stateCity!.isNotEmpty)
+                Text(
+                  stateCity ?? "",
+                  style: AppTextStyle.captionRegular
+                      .copyWith(color: AppColors.generalSecondary),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
             ],
           ),
         ),
@@ -94,8 +105,7 @@ class VendorStats extends StatelessWidget {
                   children: [
                     Expanded(
                       child: MainButton(
-                          title:
-                              isFollowed! ? AppTexts.unfollow : AppTexts.follow,
+                          title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
                           isActive: true,
                           titleStyle: AppTextStyle.bodySmallBold
                               .copyWith(color: AppColors.background),
@@ -145,8 +155,7 @@ class VendorStats extends StatelessWidget {
         ),
         Text(
           title,
-          style: AppTextStyle.captionRegular
-              .copyWith(color: AppColors.generalSecondary),
+          style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
         ),
       ],
     );

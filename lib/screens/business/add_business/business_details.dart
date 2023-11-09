@@ -2,15 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/global_city_model.dart';
+import 'package:select_elect/model/global/global_state_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_switch.dart';
+import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -87,6 +91,77 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                           value, VendorDetailEnums.name);
                     },
                     filled: false),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonDropdownFormField(
+                  dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
+                  label: AppTexts.state,
+                  hintText: Text(
+                    AppTexts.egArizona,
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                  ),
+                  validator: (value) {
+                    return null;
+                  },
+                  isRequired: true,
+                  items: Get.find<AppConfigController>()
+                      .states
+                      .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
+                            value: item,
+                            child: Text(
+                              item.state!,
+                              style: AppTextStyle.bodyNormalRegular,
+                            ),
+                          ))
+                      .toList(),
+                  onChanged: (dynamic value) {
+                    for (int i = 0;
+                        i < Get.find<AppConfigController>().states.length;
+                        i++) {
+                      if (Get.find<AppConfigController>().states[i].state ==
+                          value.state.toString()) {
+                        vendorController.cityList =
+                            Get.find<AppConfigController>().states[i].stateCities ?? [];
+                        vendorController.update();
+                      }
+                    }
+                    vendorController.addUpVendorDetailToLocal(
+                        value.id, VendorDetailEnums.stateId);
+                    return null;
+                  },
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonDropdownFormField(
+                  dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
+                  label: AppTexts.city,
+                  hintText: Text(
+                    AppTexts.egArizona,
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                  ),
+                  validator: (value) {
+                    return null;
+                  },
+                  isRequired: true,
+                  items: vendorController.cityList
+                      .map((GlobalCityModel i) => DropdownMenuItem<GlobalCityModel>(
+                            value: i,
+                            child: Text(
+                              i.name!,
+                              style: AppTextStyle.bodyNormalRegular,
+                            ),
+                          ))
+                      .toList(),
+                  onChanged: (dynamic value) {
+                    vendorController.addUpVendorDetailToLocal(
+                        value.id, VendorDetailEnums.cityId);
+                    return null;
+                  },
+                ),
                 WidgetSpacer(
                   height: 16.h,
                 ),
@@ -233,7 +308,10 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                                 )
                               : null,
                         ),
-                        onChanged: onChanged,
+                        onChanged: (value) {
+                          vendorController.addUpVendorDetailToLocal(
+                              tags, VendorDetailEnums.services);
+                        },
                         onSubmitted: onSubmitted,
                       );
                     });

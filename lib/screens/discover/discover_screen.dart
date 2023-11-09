@@ -24,8 +24,7 @@ class DiscoverScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<DiscoverSearchController>(
-        builder: (discoverSearchController) {
+    return GetBuilder<DiscoverSearchController>(builder: (discoverSearchController) {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
@@ -39,8 +38,7 @@ class DiscoverScreen extends StatelessWidget {
               AppBarActionButton(
                 onTap: () {
                   discoverSearchController.getSearchQueriesFromHive();
-                  Get.find<DiscoverSearchController>().isGeneralSearch.value =
-                      false;
+                  Get.find<DiscoverSearchController>().isGeneralSearch.value = false;
                   Get.find<DiscoverSearchController>().searchController.clear();
                   Get.find<DiscoverSearchController>().update();
                   Get.toNamed(routeSearch, arguments: false);
@@ -337,11 +335,9 @@ class DiscoverScreen extends StatelessWidget {
                               child: InkWell(
                                 onTap: () {
                                   if (discoverSearchController
-                                          .suggestedPoliticiansListing
-                                          ?.isEmpty ??
+                                          .suggestedPoliticiansListing?.isEmpty ??
                                       true) {
-                                    discoverSearchController
-                                        .getSuggestedSeeAllListing(
+                                    discoverSearchController.getSuggestedSeeAllListing(
                                       updatePage: false,
                                       pageType: PageTypeEnums.Politician.name,
                                     );
@@ -368,8 +364,8 @@ class DiscoverScreen extends StatelessWidget {
                         height: 345.h,
                         width: double.infinity,
                         child: ListView.builder(
-                          itemCount: discoverSearchController.discoverMainModel
-                                  ?.suggestedPoliticians?.length ??
+                          itemCount: discoverSearchController
+                                  .discoverMainModel?.suggestedPoliticians?.length ??
                               0,
                           shrinkWrap: true,
                           scrollDirection: Axis.horizontal,
@@ -383,32 +379,22 @@ class DiscoverScreen extends StatelessWidget {
                                           .page
                                           ?.partyAffiliationId !=
                                       null
-                                  ? Get.find<AppConfigController>()
-                                      .getPartyNameFromId(
-                                          discoverSearchController
-                                              .discoverMainModel
-                                              ?.suggestedPoliticians![index]
-                                              .page!
-                                              .partyAffiliationId!)
+                                  ? Get.find<AppConfigController>().getPartyNameFromId(
+                                      discoverSearchController
+                                          .discoverMainModel
+                                          ?.suggestedPoliticians![index]
+                                          .page!
+                                          .partyAffiliationId!)
                                   : null,
-                              name: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedPoliticians?[index]
-                                      .page
-                                      ?.displayName ??
+                              name: discoverSearchController.discoverMainModel
+                                      ?.suggestedPoliticians?[index].page?.displayName ??
                                   "",
-                              followers: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedPoliticians?[index]
-                                      .page
-                                      ?.followersCount
+                              followers: discoverSearchController.discoverMainModel
+                                      ?.suggestedPoliticians?[index].page?.followersCount
                                       ?.toString() ??
                                   "0",
-                              imageUrl: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedPoliticians?[index]
-                                      .page
-                                      ?.profileImage ??
+                              imageUrl: discoverSearchController.discoverMainModel
+                                      ?.suggestedPoliticians?[index].page?.profileImage ??
                                   "",
                               isFollowed: discoverSearchController
                                           .discoverMainModel
@@ -430,16 +416,9 @@ class DiscoverScreen extends StatelessWidget {
                                             true
                                         ? 1
                                         : 0,
-                                    discoverSearchController
-                                        .discoverMainModel!
-                                        .suggestedPoliticians![index]
-                                        .page!
-                                        .user!
-                                        .id!,
-                                    Get.find<UserController>()
-                                        .userModel
-                                        .value
-                                        .id!,
+                                    discoverSearchController.discoverMainModel!
+                                        .suggestedPoliticians![index].page!.user!.id!,
+                                    Get.find<UserController>().userModel.value.id!,
                                     from: "discover main",
                                     pageType: PageTypeEnums.Politician.name);
                               },
@@ -447,18 +426,14 @@ class DiscoverScreen extends StatelessWidget {
                                 discoverSearchController
                                     .addListenerToSuggestedPoliticiansScrollController();
 
-                                discoverSearchController
-                                    .goToPoliticiansDetailsScreen(
-                                        discoverSearchController
-                                            .discoverMainModel!
-                                            .suggestedPoliticians![index]
-                                            .politicianDetails!
-                                            .id!,
-                                        discoverSearchController
-                                            .discoverMainModel!
-                                            .suggestedPoliticians![index]
-                                            .page!
-                                            .id!);
+                                discoverSearchController.goToPoliticiansDetailsScreen(
+                                    discoverSearchController
+                                        .discoverMainModel!
+                                        .suggestedPoliticians![index]
+                                        .politicianDetails!
+                                        .id!,
+                                    discoverSearchController.discoverMainModel!
+                                        .suggestedPoliticians![index].page!.id!);
                               },
                             );
                           },
@@ -494,10 +469,9 @@ class DiscoverScreen extends StatelessWidget {
                                   if (discoverSearchController
                                           .suggestedUsersListing?.isEmpty ??
                                       true) {
-                                    discoverSearchController
-                                        .getSuggestedSeeAllListing(
-                                            updatePage: false,
-                                            pageType: PageTypeEnums.User.name);
+                                    discoverSearchController.getSuggestedSeeAllListing(
+                                        updatePage: false,
+                                        pageType: PageTypeEnums.User.name);
                                   }
                                   Get.toNamed(routeDiscoverMore, arguments: {
                                     "pageType": "People",
@@ -533,46 +507,35 @@ class DiscoverScreen extends StatelessWidget {
                               partyName: "",
                               name:
                                   "${discoverSearchController.discoverMainModel?.suggestedUsers?[index].firstName} ${discoverSearchController.discoverMainModel?.suggestedUsers?[index].lastName}",
-                              followers: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedUsers?[index]
-                                      .followersCount
+                              followers: discoverSearchController.discoverMainModel
+                                      ?.suggestedUsers?[index].followersCount
                                       ?.toString() ??
                                   "0",
-                              imageUrl: discoverSearchController
-                                      .discoverMainModel
-                                      ?.suggestedUsers?[index]
-                                      .profileImage ??
+                              imageUrl: discoverSearchController.discoverMainModel
+                                      ?.suggestedUsers?[index].profileImage ??
                                   "",
-                              isFollowed: discoverSearchController
-                                          .discoverMainModel
-                                          ?.suggestedUsers?[index]
-                                          .isFollowed ==
+                              isFollowed: discoverSearchController.discoverMainModel
+                                          ?.suggestedUsers?[index].isFollowed ==
                                       true
                                   ? 1
                                   : 0,
                               followOnTap: () {
                                 discoverSearchController.followUnFollowOnTap(
-                                    discoverSearchController
-                                                .discoverMainModel
-                                                ?.suggestedUsers?[index]
-                                                .isFollowed ==
+                                    discoverSearchController.discoverMainModel
+                                                ?.suggestedUsers?[index].isFollowed ==
                                             true
                                         ? 1
                                         : 0,
-                                    discoverSearchController.discoverMainModel!
-                                        .suggestedUsers![index].id!,
-                                    Get.find<UserController>()
-                                        .userModel
-                                        .value
-                                        .id!,
+                                    discoverSearchController
+                                        .discoverMainModel!.suggestedUsers![index].id!,
+                                    Get.find<UserController>().userModel.value.id!,
                                     from: "discover main",
                                     pageType: PageTypeEnums.User.name);
                               },
                               onTap: () {
                                 discoverSearchController.goToUserDetailsScreen(
-                                    discoverSearchController.discoverMainModel!
-                                        .suggestedUsers![index],
+                                    discoverSearchController
+                                        .discoverMainModel!.suggestedUsers![index],
                                     removeController: true);
                               },
                             );
@@ -609,17 +572,14 @@ class DiscoverScreen extends StatelessWidget {
                                   if (discoverSearchController
                                           .suggestedPartiesListing?.isEmpty ??
                                       true) {
-                                    discoverSearchController
-                                        .getSuggestedSeeAllListing(
-                                            updatePage: false,
-                                            pageType: PageTypeEnums
-                                                .Political_Party.name
-                                                .replaceAll("_", " "));
+                                    discoverSearchController.getSuggestedSeeAllListing(
+                                        updatePage: false,
+                                        pageType: PageTypeEnums.Political_Party.name
+                                            .replaceAll("_", " "));
                                   }
 
                                   Get.toNamed(routeDiscoverMore, arguments: {
-                                    "pageType": PageTypeEnums
-                                        .Political_Party.name
+                                    "pageType": PageTypeEnums.Political_Party.name
                                         .replaceAll("_", " "),
                                     "hideAppBar": false,
                                   });
@@ -651,17 +611,11 @@ class DiscoverScreen extends StatelessWidget {
                               margin: EdgeInsets.only(left: 16.w),
                               child: CommonDiscoverCard(
                                 isPolitician: true,
-                                partyName: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedParties?[index]
-                                        .details
-                                        ?.name ??
+                                partyName: discoverSearchController.discoverMainModel
+                                        ?.suggestedParties?[index].details?.name ??
                                     "",
-                                name: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedParties?[index]
-                                        .details
-                                        ?.name ??
+                                name: discoverSearchController.discoverMainModel
+                                        ?.suggestedParties?[index].details?.name ??
                                     "",
                                 followers: discoverSearchController
                                         .discoverMainModel
@@ -671,11 +625,8 @@ class DiscoverScreen extends StatelessWidget {
                                         ?.followersCount
                                         ?.toString() ??
                                     "0",
-                                imageUrl: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedParties?[index]
-                                        .page
-                                        ?.profileImage ??
+                                imageUrl: discoverSearchController.discoverMainModel
+                                        ?.suggestedParties?[index].page?.profileImage ??
                                     "",
                                 isFollowed: discoverSearchController
                                             .discoverMainModel
@@ -697,48 +648,27 @@ class DiscoverScreen extends StatelessWidget {
                                               true
                                           ? 1
                                           : 0,
-                                      discoverSearchController
-                                          .discoverMainModel!
-                                          .suggestedParties![index]
-                                          .page!
-                                          .user!
-                                          .id!,
-                                      Get.find<UserController>()
-                                          .userModel
-                                          .value
-                                          .id!,
-                                      pageType: PageTypeEnums
-                                          .Political_Party.name
+                                      discoverSearchController.discoverMainModel!
+                                          .suggestedParties![index].page!.user!.id!,
+                                      Get.find<UserController>().userModel.value.id!,
+                                      pageType: PageTypeEnums.Political_Party.name
                                           .replaceAll("_", " "));
                                 },
                                 errorImage: splitFullNameToFirstAndLastName(
-                                  discoverSearchController
-                                          .discoverMainModel
-                                          ?.suggestedParties?[index]
-                                          .details
-                                          ?.name ??
+                                  discoverSearchController.discoverMainModel
+                                          ?.suggestedParties?[index].details?.name ??
                                       "",
                                 ),
-                                about: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedParties?[index]
-                                        .page
-                                        ?.about ??
+                                about: discoverSearchController.discoverMainModel
+                                        ?.suggestedParties?[index].page?.about ??
                                     "",
                                 onTap: () {
-                                  discoverSearchController
-                                      .goToPartyDetailsScreen(
-                                          discoverSearchController
-                                              .discoverMainModel!
-                                              .suggestedParties![index]
-                                              .details!
-                                              .id!,
-                                          discoverSearchController
-                                              .discoverMainModel!
-                                              .suggestedParties![index]
-                                              .page!
-                                              .id!,
-                                          isPrivate: false);
+                                  discoverSearchController.goToPartyDetailsScreen(
+                                      discoverSearchController.discoverMainModel!
+                                          .suggestedParties![index].details!.id!,
+                                      discoverSearchController.discoverMainModel!
+                                          .suggestedParties![index].page!.id!,
+                                      isPrivate: false);
                                 },
                               ),
                             );
@@ -750,8 +680,8 @@ class DiscoverScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                if (discoverSearchController.discoverMainModel
-                        ?.suggestedOrganizations?.isNotEmpty ??
+                if (discoverSearchController
+                        .discoverMainModel?.suggestedOrganizations?.isNotEmpty ??
                     false)
                   Column(
                     children: [
@@ -773,14 +703,11 @@ class DiscoverScreen extends StatelessWidget {
                               child: InkWell(
                                 onTap: () {
                                   if (discoverSearchController
-                                          .suggestedOrganizationsListing
-                                          ?.isEmpty ??
+                                          .suggestedOrganizationsListing?.isEmpty ??
                                       true) {
-                                    discoverSearchController
-                                        .getSuggestedSeeAllListing(
-                                            updatePage: false,
-                                            pageType: PageTypeEnums
-                                                .Organization.name);
+                                    discoverSearchController.getSuggestedSeeAllListing(
+                                        updatePage: false,
+                                        pageType: PageTypeEnums.Organization.name);
                                   }
                                   Get.toNamed(routeDiscoverMore, arguments: {
                                     "pageType": PageTypeEnums.Organization.name,
@@ -804,8 +731,8 @@ class DiscoverScreen extends StatelessWidget {
                         height: 160.h,
                         width: double.infinity,
                         child: ListView.builder(
-                          itemCount: discoverSearchController.discoverMainModel
-                              ?.suggestedOrganizations!.length,
+                          itemCount: discoverSearchController
+                              .discoverMainModel?.suggestedOrganizations!.length,
                           shrinkWrap: true,
                           scrollDirection: Axis.horizontal,
                           padding: EdgeInsets.only(right: 16.w),
@@ -814,17 +741,11 @@ class DiscoverScreen extends StatelessWidget {
                               margin: EdgeInsets.only(left: 16.w),
                               child: CommonDiscoverCard(
                                 isPolitician: false,
-                                partyName: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedOrganizations?[index]
-                                        .details
-                                        ?.name ??
+                                partyName: discoverSearchController.discoverMainModel
+                                        ?.suggestedOrganizations?[index].details?.name ??
                                     "",
-                                name: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedOrganizations?[index]
-                                        .details
-                                        ?.name ??
+                                name: discoverSearchController.discoverMainModel
+                                        ?.suggestedOrganizations?[index].details?.name ??
                                     "",
                                 followers: discoverSearchController
                                         .discoverMainModel
@@ -859,46 +780,27 @@ class DiscoverScreen extends StatelessWidget {
                                   discoverSearchController.followUnFollowOnTap(
                                       discoverSearchController
                                                   .discoverMainModel
-                                                  ?.suggestedOrganizations?[
-                                                      index]
+                                                  ?.suggestedOrganizations?[index]
                                                   .page
                                                   ?.isFollowed ==
                                               true
                                           ? 1
                                           : 0,
-                                      discoverSearchController
-                                          .discoverMainModel!
-                                          .suggestedOrganizations![index]
-                                          .page!
-                                          .user!
-                                          .id!,
-                                      Get.find<UserController>()
-                                          .userModel
-                                          .value
-                                          .id!,
-                                      pageType:
-                                          PageTypeEnums.Organization.name);
+                                      discoverSearchController.discoverMainModel!
+                                          .suggestedOrganizations![index].page!.user!.id!,
+                                      Get.find<UserController>().userModel.value.id!,
+                                      pageType: PageTypeEnums.Organization.name);
                                 },
-                                about: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedOrganizations![index]
-                                        .page!
-                                        .about ??
+                                about: discoverSearchController.discoverMainModel
+                                        ?.suggestedOrganizations![index].page!.about ??
                                     "",
                                 onTap: () {
-                                  discoverSearchController
-                                      .goToOrganizationDetailsScreen(
-                                          discoverSearchController
-                                              .discoverMainModel!
-                                              .suggestedOrganizations![index]
-                                              .details!
-                                              .id!,
-                                          discoverSearchController
-                                              .discoverMainModel!
-                                              .suggestedOrganizations![index]
-                                              .page!
-                                              .id!,
-                                          isPrivate: false);
+                                  discoverSearchController.goToOrganizationDetailsScreen(
+                                      discoverSearchController.discoverMainModel!
+                                          .suggestedOrganizations![index].details!.id!,
+                                      discoverSearchController.discoverMainModel!
+                                          .suggestedOrganizations![index].page!.id!,
+                                      isPrivate: false);
                                 },
                               ),
                             );
@@ -935,14 +837,12 @@ class DiscoverScreen extends StatelessWidget {
                                   if (discoverSearchController
                                           .suggestedVendorsListing?.isEmpty ??
                                       true) {
-                                    discoverSearchController
-                                        .getSuggestedSeeAllListing(
-                                            updatePage: false,
-                                            pageType:
-                                                PageTypeEnums.Vendor.name);
+                                    discoverSearchController.getSuggestedSeeAllListing(
+                                        updatePage: false,
+                                        pageType: PageTypeEnums.Business.name);
                                   }
                                   Get.toNamed(routeDiscoverMore, arguments: {
-                                    "pageType": PageTypeEnums.Vendor.name,
+                                    "pageType": PageTypeEnums.Business.name,
                                     "hideAppBar": false,
                                   });
                                 },
@@ -973,30 +873,18 @@ class DiscoverScreen extends StatelessWidget {
                               margin: EdgeInsets.only(left: 16.w),
                               child: CommonDiscoverCard(
                                 isPolitician: false,
-                                partyName: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedVendors?[index]
-                                        .details
-                                        ?.name ??
+                                partyName: discoverSearchController.discoverMainModel
+                                        ?.suggestedVendors?[index].details?.name ??
                                     "",
-                                name: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedVendors?[index]
-                                        .details
-                                        ?.name ??
+                                name: discoverSearchController.discoverMainModel
+                                        ?.suggestedVendors?[index].details?.name ??
                                     "",
-                                followers: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedVendors?[index]
-                                        .page
-                                        ?.followersCount
+                                followers: discoverSearchController.discoverMainModel
+                                        ?.suggestedVendors?[index].page?.followersCount
                                         ?.toString() ??
                                     "0",
-                                isFollowed: discoverSearchController
-                                            .discoverMainModel
-                                            ?.suggestedVendors?[index]
-                                            .page
-                                            ?.isFollowed ==
+                                isFollowed: discoverSearchController.discoverMainModel
+                                            ?.suggestedVendors?[index].page?.isFollowed ==
                                         true
                                     ? 1
                                     : 0,
@@ -1010,51 +898,28 @@ class DiscoverScreen extends StatelessWidget {
                                               true
                                           ? 1
                                           : 0,
-                                      discoverSearchController
-                                          .discoverMainModel!
-                                          .suggestedVendors![index]
-                                          .page!
-                                          .user!
-                                          .id!,
-                                      Get.find<UserController>()
-                                          .userModel
-                                          .value
-                                          .id!,
-                                      pageType: PageTypeEnums.Vendor.name);
+                                      discoverSearchController.discoverMainModel!
+                                          .suggestedVendors![index].page!.user!.id!,
+                                      Get.find<UserController>().userModel.value.id!,
+                                      pageType: PageTypeEnums.Business.name);
                                 },
-                                imageUrl: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedVendors![index]
-                                        .page
-                                        ?.profileImage ??
+                                imageUrl: discoverSearchController.discoverMainModel
+                                        ?.suggestedVendors![index].page?.profileImage ??
                                     "",
                                 errorImage: splitFullNameToFirstAndLastName(
-                                  discoverSearchController
-                                          .discoverMainModel
-                                          ?.suggestedVendors?[index]
-                                          .details
-                                          ?.name ??
+                                  discoverSearchController.discoverMainModel
+                                          ?.suggestedVendors?[index].details?.name ??
                                       "",
                                 ),
-                                about: discoverSearchController
-                                        .discoverMainModel
-                                        ?.suggestedVendors![index]
-                                        .page!
-                                        .about ??
+                                about: discoverSearchController.discoverMainModel
+                                        ?.suggestedVendors![index].page!.about ??
                                     "",
                                 onTap: () {
-                                  discoverSearchController
-                                      .goToVendorDetailsScreen(
-                                          discoverSearchController
-                                              .discoverMainModel!
-                                              .suggestedVendors![index]
-                                              .details!
-                                              .id!,
-                                          discoverSearchController
-                                              .discoverMainModel!
-                                              .suggestedVendors![index]
-                                              .page!
-                                              .id!);
+                                  discoverSearchController.goToVendorDetailsScreen(
+                                      discoverSearchController.discoverMainModel!
+                                          .suggestedVendors![index].details!.id!,
+                                      discoverSearchController.discoverMainModel!
+                                          .suggestedVendors![index].page!.id!);
                                 },
                               ),
                             );
@@ -1063,15 +928,17 @@ class DiscoverScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                if ((discoverSearchController.discoverMainModel?.suggestedPoliticians?.isEmpty ?? true) &&
+                if ((discoverSearchController
+                            .discoverMainModel?.suggestedPoliticians?.isEmpty ??
+                        true) &&
                     (discoverSearchController
                             .discoverMainModel?.suggestedParties?.isEmpty ??
                         true) &&
-                    (discoverSearchController.discoverMainModel?.suggestedVendors
-                            ?.isEmpty ??
+                    (discoverSearchController
+                            .discoverMainModel?.suggestedVendors?.isEmpty ??
                         true) &&
-                    (discoverSearchController.discoverMainModel
-                            ?.suggestedOrganizations?.isEmpty ??
+                    (discoverSearchController
+                            .discoverMainModel?.suggestedOrganizations?.isEmpty ??
                         true) &&
                     (discoverSearchController
                             .discoverMainModel?.suggestedUsers?.isEmpty ??

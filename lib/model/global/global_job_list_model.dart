@@ -59,18 +59,28 @@ class GlobalJobListingModel {
     description = json['description'];
     minSalary = json['min_salary'];
     maxSalary = json['max_salary'];
-    cityId = json['city_id'];
+    cityId = json['city_id'] != null && json['city_id'].runtimeType == String
+        ? int.parse(json['city_id'])
+        : json['city_id'];
     city = json['city'] != null ? City.fromJson(json['city']) : null;
-    stateId = json['state_id'];
+    stateId = json['state_id'] != null && json['state_id'].runtimeType == String
+        ? int.parse(json['state_id'])
+        : json['state_id'];
     state = json['state'] != null ? State.fromJson(json['state']) : null;
     picture = json['picture'];
     email = json['email'];
     expirationDate = json['expiration_date'];
-    userId = json['user_id'];
+    userId = json['user_id'] != null && json['user_id'].runtimeType == String
+        ? int.parse(json['user_id'])
+        : json['user_id'];
     isApplied = json['is_applied'];
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
-    createdBy = json['created_by'];
-    updatedBy = json['updated_by'];
+    createdBy = json['created_by'] != null && json['created_by'].runtimeType == String
+        ? int.parse(json['created_by'])
+        : json['created_by'];
+    updatedBy = json['updated_by'] != null && json['updated_by'].runtimeType == String
+        ? int.parse(json['updated_by'])
+        : json['updated_by'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     deletedAt = json['deleted_at'];

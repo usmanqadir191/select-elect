@@ -54,8 +54,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   ///pagination models
   ///
-  GlobalPaginationModel suggestedPoliticiansPagination =
-          GlobalPaginationModel(),
+  GlobalPaginationModel suggestedPoliticiansPagination = GlobalPaginationModel(),
       suggestedPartiesPagination = GlobalPaginationModel(),
       suggestedOrganizationsPagination = GlobalPaginationModel(),
       suggestedVendorsPagination = GlobalPaginationModel(),
@@ -91,10 +90,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
     Get.find<PoliticianController>().update();
     Get.find<PoliticianController>().currentPoliticianId.value = id;
     Get.find<PoliticianController>().currentPageId.value = pageId;
-    Get.find<PoliticianController>()
-        .getPoliticianDetailRequest(id, isPrivate: false);
-    Get.toNamed(routeHomePoliticianProfile, arguments: !isPublicView)
-        ?.then((value) {
+    Get.find<PoliticianController>().getPoliticianDetailRequest(id, isPrivate: false);
+    Get.toNamed(routeHomePoliticianProfile, arguments: !isPublicView)?.then((value) {
       if (removeController!) {
         Get.delete<PoliticianController>();
       } else {
@@ -134,13 +131,10 @@ class DiscoverSearchController extends GetxController implements GetxService {
         Get.delete<PartyController>();
       } else {
         partyController.partyDetail = partyController.myPartyDetails;
-        partyController.currentPageId.value =
-            partyController.myPartyDetails!.page!.id!;
-        partyController.selectedPartyId.value =
-            partyController.myPartyDetails!.id!;
+        partyController.currentPageId.value = partyController.myPartyDetails!.page!.id!;
+        partyController.selectedPartyId.value = partyController.myPartyDetails!.id!;
         partyController.timelineListing = partyController.myTimelineListing;
-        partyController.timelinePagination =
-            partyController.myTimelinePagination;
+        partyController.timelinePagination = partyController.myTimelinePagination;
         partyController.update();
       }
     });
@@ -170,8 +164,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
     Get.find<PartyController>().update();
     Get.find<PartyController>().selectedPartyId.value = id;
     Get.find<PartyController>().currentPageId.value = pageId;
-    Get.find<PartyController>()
-        .getOrganizationDetailRequest(id, isPrivate: isPrivate);
+    Get.find<PartyController>().getOrganizationDetailRequest(id, isPrivate: isPrivate);
     Get.toNamed(routeViewPartyScreen, arguments: isPrivate);
   }
 
@@ -298,16 +291,14 @@ class DiscoverSearchController extends GetxController implements GetxService {
       String? pageType = "Politician",
       bool? isGeneralSearch = false}) async {
     GeneralResponseModel? generalResponseModel =
-        await Get.find<CommonApiController>()
-            .followRequest(followableId, followerableId);
+        await Get.find<CommonApiController>().followRequest(followableId, followerableId);
     try {
       if (generalResponseModel?.status?.success == true) {
         if (pageType == PageTypeEnums.Politician.name) {
           followUnFollowEffectForPolitician(followableId,
               isGeneralSearch: isGeneralSearch, isUnfollow: false);
           update();
-        } else if (pageType ==
-            PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+        } else if (pageType == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
           followUnFollowEffectForPoliticalParty(followableId,
               isGeneralSearch: isGeneralSearch, isUnfollow: false);
           update();
@@ -315,7 +306,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
           followUnFollowEffectForOrganization(followableId,
               isGeneralSearch: isGeneralSearch, isUnfollow: false);
           update();
-        } else if (pageType == PageTypeEnums.Vendor.name) {
+        } else if (pageType == PageTypeEnums.Business.name) {
           followUnFollowEffectForVendor(followableId,
               isGeneralSearch: isGeneralSearch, isUnfollow: false);
           update();
@@ -338,28 +329,26 @@ class DiscoverSearchController extends GetxController implements GetxService {
             ?.indexWhere((element) => element.page?.user?.id == followableId);
         if (index != null && index != -1) {
           if (isUnfollow!) {
-            discoverSearchModel
-                ?.suggestedParties?[index].page?.user?.isFollowed = false;
-            discoverSearchModel!.suggestedParties![index].page?.user
-                ?.followersCount = (discoverSearchModel!
-                        .suggestedParties![index].page?.user?.followersCount ??
-                    0) -
-                1;
+            discoverSearchModel?.suggestedParties?[index].page?.user?.isFollowed = false;
+            discoverSearchModel!.suggestedParties![index].page?.user?.followersCount =
+                (discoverSearchModel!
+                            .suggestedParties![index].page?.user?.followersCount ??
+                        0) -
+                    1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
-            discoverSearchModel
-                ?.suggestedParties?[index].page?.user?.isFollowed = true;
-            discoverSearchModel!.suggestedParties![index].page?.user
-                ?.followersCount = (discoverSearchModel!
-                        .suggestedParties![index].page?.user?.followersCount ??
-                    0) +
-                1;
+            discoverSearchModel?.suggestedParties?[index].page?.user?.isFollowed = true;
+            discoverSearchModel!.suggestedParties![index].page?.user?.followersCount =
+                (discoverSearchModel!
+                            .suggestedParties![index].page?.user?.followersCount ??
+                        0) +
+                    1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
-          discoverMainModel?.suggestedParties?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
-          suggestedPartiesListing?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
+          discoverMainModel?.suggestedParties
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
+          suggestedPartiesListing
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
         }
       } else {
         discoverMainModel?.suggestedParties
@@ -375,8 +364,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
         getSuggestedSeeAllListing(
             pageType: PageTypeEnums.Political_Party.name.replaceAll("_", " "));
 
-        followUnFollowEffectOnUSerFollowingsList(
-            isUnfollow: isUnfollow! ? true : false);
+        followUnFollowEffectOnUSerFollowingsList(isUnfollow: isUnfollow! ? true : false);
       }
       if ((discoverMainModel?.suggestedParties?.length ?? 0) < 10) {
         getDiscoverMainData();
@@ -400,43 +388,37 @@ class DiscoverSearchController extends GetxController implements GetxService {
             ?.indexWhere((element) => element.page?.user?.id == followableId);
         if (index != null && index != -1) {
           if (isUnfollow!) {
-            discoverSearchModel
-                ?.suggestedPoliticians?[index].page?.user?.isFollowed = false;
-            discoverSearchModel!.suggestedPoliticians![index].page?.user
-                ?.followersCount = (discoverSearchModel!
-                        .suggestedPoliticians![index]
-                        .page
-                        ?.user
-                        ?.followersCount ??
-                    0) -
-                1;
+            discoverSearchModel?.suggestedPoliticians?[index].page?.user?.isFollowed =
+                false;
+            discoverSearchModel!.suggestedPoliticians![index].page?.user?.followersCount =
+                (discoverSearchModel!
+                            .suggestedPoliticians![index].page?.user?.followersCount ??
+                        0) -
+                    1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
-            discoverSearchModel
-                ?.suggestedPoliticians?[index].page?.user?.isFollowed = true;
-            discoverSearchModel!.suggestedPoliticians![index].page?.user
-                ?.followersCount = (discoverSearchModel!
-                        .suggestedPoliticians![index]
-                        .page
-                        ?.user
-                        ?.followersCount ??
-                    0) +
-                1;
+            discoverSearchModel?.suggestedPoliticians?[index].page?.user?.isFollowed =
+                true;
+            discoverSearchModel!.suggestedPoliticians![index].page?.user?.followersCount =
+                (discoverSearchModel!
+                            .suggestedPoliticians![index].page?.user?.followersCount ??
+                        0) +
+                    1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
-          discoverMainModel?.suggestedPoliticians?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
-          suggestedPoliticiansListing?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
+          discoverMainModel?.suggestedPoliticians
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
+          suggestedPoliticiansListing
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
         }
       } else {
         if (isUnfollow == false) {
-          discoverMainModel?.suggestedPoliticians?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
-          discoverSearchModel?.suggestedPoliticians?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
-          suggestedPoliticiansListing?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
+          discoverMainModel?.suggestedPoliticians
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
+          discoverSearchModel?.suggestedPoliticians
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
+          suggestedPoliticiansListing
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
         } else {
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
@@ -466,42 +448,36 @@ class DiscoverSearchController extends GetxController implements GetxService {
         log("index => ${index}");
         if (index != null && index != -1) {
           if (isUnfollow!) {
-            discoverSearchModel
-                ?.suggestedOrganizations?[index].page?.user?.isFollowed = false;
+            discoverSearchModel?.suggestedOrganizations?[index].page?.user?.isFollowed =
+                false;
             discoverSearchModel!.suggestedOrganizations![index].page?.user
                 ?.followersCount = discoverSearchModel!
-                    .suggestedOrganizations![index]
-                    .page!
-                    .user!
-                    .followersCount! -
+                    .suggestedOrganizations![index].page!.user!.followersCount! -
                 1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
-            discoverSearchModel
-                ?.suggestedOrganizations?[index].page?.user?.isFollowed = true;
+            discoverSearchModel?.suggestedOrganizations?[index].page?.user?.isFollowed =
+                true;
             discoverSearchModel!.suggestedOrganizations![index].page?.user
                 ?.followersCount = (discoverSearchModel!
-                        .suggestedOrganizations![index]
-                        .page
-                        ?.user
-                        ?.followersCount ??
+                        .suggestedOrganizations![index].page?.user?.followersCount ??
                     0) +
                 1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
-          discoverMainModel?.suggestedOrganizations?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
-          suggestedOrganizationsListing?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
+          discoverMainModel?.suggestedOrganizations
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
+          suggestedOrganizationsListing
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
         }
       } else {
         if (isUnfollow == false) {
-          discoverMainModel?.suggestedOrganizations?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
-          discoverSearchModel?.suggestedOrganizations?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
-          suggestedOrganizationsListing?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
+          discoverMainModel?.suggestedOrganizations
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
+          discoverSearchModel?.suggestedOrganizations
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
+          suggestedOrganizationsListing
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
         } else {
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
@@ -531,37 +507,35 @@ class DiscoverSearchController extends GetxController implements GetxService {
             ?.indexWhere((element) => element.page?.user?.id == followableId);
         if (index != null && index != -1) {
           if (isUnfollow!) {
-            discoverSearchModel
-                ?.suggestedVendors?[index].page?.user?.isFollowed = false;
-            discoverSearchModel!.suggestedVendors![index].page?.user
-                ?.followersCount = (discoverSearchModel!
-                        .suggestedVendors![index].page?.user?.followersCount ??
-                    0) -
-                1;
+            discoverSearchModel?.suggestedVendors?[index].page?.user?.isFollowed = false;
+            discoverSearchModel!.suggestedVendors![index].page?.user?.followersCount =
+                (discoverSearchModel!
+                            .suggestedVendors![index].page?.user?.followersCount ??
+                        0) -
+                    1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
           } else {
-            discoverSearchModel
-                ?.suggestedVendors?[index].page?.user?.isFollowed = true;
-            discoverSearchModel!.suggestedVendors![index].page?.user
-                ?.followersCount = (discoverSearchModel!
-                        .suggestedVendors![index].page?.user?.followersCount ??
-                    0) +
-                1;
+            discoverSearchModel?.suggestedVendors?[index].page?.user?.isFollowed = true;
+            discoverSearchModel!.suggestedVendors![index].page?.user?.followersCount =
+                (discoverSearchModel!
+                            .suggestedVendors![index].page?.user?.followersCount ??
+                        0) +
+                    1;
             followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
           }
-          discoverMainModel?.suggestedVendors?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
-          suggestedVendorsListing?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
+          discoverMainModel?.suggestedVendors
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
+          suggestedVendorsListing
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
         }
       } else {
         if (isUnfollow == false) {
-          discoverMainModel?.suggestedVendors?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
-          discoverSearchModel?.suggestedVendors?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
-          suggestedVendorsListing?.removeWhere(
-              (element) => element.page?.user?.id == followableId);
+          discoverMainModel?.suggestedVendors
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
+          discoverSearchModel?.suggestedVendors
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
+          suggestedVendorsListing
+              ?.removeWhere((element) => element.page?.user?.id == followableId);
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
         } else {
           followUnFollowEffectOnUSerFollowingsList(isUnfollow: true);
@@ -572,7 +546,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
           getDiscoverMainData();
         }
         if ((suggestedVendorsListing?.length ?? 0) < 10) {
-          getSuggestedSeeAllListing(pageType: PageTypeEnums.Vendor.name);
+          getSuggestedSeeAllListing(pageType: PageTypeEnums.Business.name);
         }
       }
     } catch (e) {
@@ -602,8 +576,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
           }
           discoverMainModel?.suggestedUsers
               ?.removeWhere((element) => element.id == followableId);
-          suggestedUsersListing
-              ?.removeWhere((element) => element.id == followableId);
+          suggestedUsersListing?.removeWhere((element) => element.id == followableId);
         }
       } else {
         if (isUnfollow == false) {
@@ -611,8 +584,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
               ?.removeWhere((element) => element.id == followableId);
           discoverSearchModel?.suggestedUsers
               ?.removeWhere((element) => element.id == followableId);
-          suggestedUsersListing
-              ?.removeWhere((element) => element.id == followableId);
+          suggestedUsersListing?.removeWhere((element) => element.id == followableId);
           getDiscoverMainData();
           getDiscoverMainData(searchText: searchController.text);
           getSuggestedSeeAllListing(pageType: PageTypeEnums.User.name);
@@ -643,20 +615,10 @@ class DiscoverSearchController extends GetxController implements GetxService {
       log("in profile view followings counter setter");
       if (isUnfollow!) {
         Get.find<ProfileViewController>().userGlobal.value.followingsCount =
-            (Get.find<ProfileViewController>()
-                        .userGlobal
-                        .value
-                        .followingsCount ??
-                    0) -
-                1;
+            (Get.find<ProfileViewController>().userGlobal.value.followingsCount ?? 0) - 1;
       } else {
         Get.find<ProfileViewController>().userGlobal.value.followingsCount =
-            (Get.find<ProfileViewController>()
-                        .userGlobal
-                        .value
-                        .followingsCount ??
-                    0) +
-                1;
+            (Get.find<ProfileViewController>().userGlobal.value.followingsCount ?? 0) + 1;
       }
       Get.find<ProfileViewController>().update();
     }
@@ -664,12 +626,10 @@ class DiscoverSearchController extends GetxController implements GetxService {
       log("in states followings counter setter");
       if (isUnfollow!) {
         Get.find<StatesController>().statisticsData.last.followingsCount =
-            Get.find<StatesController>().statisticsData.last.followingsCount! -
-                1;
+            Get.find<StatesController>().statisticsData.last.followingsCount! - 1;
       } else {
         Get.find<StatesController>().statisticsData.last.followingsCount =
-            Get.find<StatesController>().statisticsData.last.followingsCount! +
-                1;
+            Get.find<StatesController>().statisticsData.last.followingsCount! + 1;
       }
       Get.find<StatesController>().update();
     }
@@ -681,9 +641,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
       {String? from = "Discover Main",
       String? pageType = "Politician",
       bool? isGeneralSearch = false}) async {
-    GeneralResponseModel? generalResponseModel =
-        await Get.find<CommonApiController>()
-            .unfollowRequest(followableId, followerableId);
+    GeneralResponseModel? generalResponseModel = await Get.find<CommonApiController>()
+        .unfollowRequest(followableId, followerableId);
     log("before try");
     try {
       if (generalResponseModel?.status?.success == true) {
@@ -691,8 +650,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
           followUnFollowEffectForPolitician(followableId,
               isGeneralSearch: isGeneralSearch, isUnfollow: true);
           update();
-        } else if (pageType ==
-            PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+        } else if (pageType == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
           followUnFollowEffectForPoliticalParty(followableId,
               isGeneralSearch: isGeneralSearch, isUnfollow: true);
           update();
@@ -700,7 +658,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
           followUnFollowEffectForOrganization(followableId,
               isGeneralSearch: isGeneralSearch, isUnfollow: true);
           update();
-        } else if (pageType == PageTypeEnums.Vendor.name) {
+        } else if (pageType == PageTypeEnums.Business.name) {
           followUnFollowEffectForVendor(followableId,
               isGeneralSearch: isGeneralSearch, isUnfollow: true);
           update();
@@ -743,8 +701,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
               (suggestedPartiesPagination.lastPage ?? 0)) {
             getSuggestedSeeAllListing(
                 updatePage: true,
-                pageType:
-                    PageTypeEnums.Political_Party.name.replaceAll("_", " "));
+                pageType: PageTypeEnums.Political_Party.name.replaceAll("_", " "));
           }
         }
       }
@@ -779,7 +736,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
           if ((suggestedVendorsPagination.currentPage ?? 0) <
               (suggestedVendorsPagination.lastPage ?? 0)) {
             getSuggestedSeeAllListing(
-                updatePage: true, pageType: PageTypeEnums.Vendor.name);
+                updatePage: true, pageType: PageTypeEnums.Business.name);
           }
         }
       }
@@ -806,8 +763,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   ///API request to get suggested
   ///politicians listing
-  getDiscoverMainData(
-      {String? searchText, bool? isGeneralSearch = false}) async {
+  getDiscoverMainData({String? searchText, bool? isGeneralSearch = false}) async {
     try {
       GeneralResponseModel? generalResponseModel = await DiscoverRepository()
           .getDiscoverData(ApiHelper.getDiscoverQueryParams(
@@ -815,12 +771,10 @@ class DiscoverSearchController extends GetxController implements GetxService {
       if (generalResponseModel?.status?.success == true &&
           generalResponseModel?.data != null) {
         if (searchText?.isNotEmpty ?? false) {
-          discoverSearchModel =
-              DiscoverMainModel.fromJson(generalResponseModel?.data);
+          discoverSearchModel = DiscoverMainModel.fromJson(generalResponseModel?.data);
           updateShowSearchSuggestion(true);
         } else {
-          discoverMainModel =
-              DiscoverMainModel.fromJson(generalResponseModel?.data);
+          discoverMainModel = DiscoverMainModel.fromJson(generalResponseModel?.data);
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -858,8 +812,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 pageType: pageType,
                 page: suggestedPoliticiansPagination.currentPage! + 1,
                 perPage: 10));
-      } else if (pageType ==
-          PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+      } else if (pageType == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
         log(suggestedPartiesPagination.currentPage.toString());
         generalResponseModel = await DiscoverRepository().getDiscoverData(
             ApiHelper.getDiscoverQueryParams(
@@ -872,7 +825,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 pageType: pageType,
                 page: suggestedOrganizationsPagination.currentPage! + 1,
                 perPage: 10));
-      } else if (pageType == PageTypeEnums.Vendor.name) {
+      } else if (pageType == PageTypeEnums.Business.name) {
         generalResponseModel = await DiscoverRepository().getDiscoverData(
             ApiHelper.getDiscoverQueryParams(
                 pageType: pageType,
@@ -888,8 +841,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
       }
     } else {
       generalResponseModel = await DiscoverRepository().getDiscoverData(
-          ApiHelper.getDiscoverQueryParams(
-              pageType: pageType, perPage: 10, page: 1));
+          ApiHelper.getDiscoverQueryParams(pageType: pageType, perPage: 10, page: 1));
     }
     try {
       if (generalResponseModel?.status?.success == true) {
@@ -897,73 +849,65 @@ class DiscoverSearchController extends GetxController implements GetxService {
           if (updatePage) {
             suggestedPoliticiansListing ??= [];
             suggestedPoliticiansListing!.addAll(List<DiscoverPolitician>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPolitician.fromJson(e))).toList());
+                    generalResponseModel?.data.map((e) => DiscoverPolitician.fromJson(e)))
+                .toList());
           } else {
             suggestedPoliticiansListing = List<DiscoverPolitician>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPolitician.fromJson(e))).toList();
+                    generalResponseModel?.data.map((e) => DiscoverPolitician.fromJson(e)))
+                .toList();
           }
           suggestedPoliticiansPagination =
-              generalResponseModel?.globalPaginationModel ??
-                  GlobalPaginationModel();
-        } else if (pageType ==
-            PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
+        } else if (pageType == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
           if (updatePage) {
             suggestedPartiesListing ??= [];
             suggestedPartiesListing!.addAll(List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList());
+                    generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e)))
+                .toList());
           } else {
             suggestedPartiesListing = List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+                    generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e)))
+                .toList();
           }
           suggestedPartiesPagination =
-              generalResponseModel?.globalPaginationModel ??
-                  GlobalPaginationModel();
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
         } else if (pageType == PageTypeEnums.Organization.name) {
           if (updatePage) {
             suggestedOrganizationsListing ??= [];
             suggestedOrganizationsListing!.addAll(List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList());
+                    generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e)))
+                .toList());
           } else {
             suggestedOrganizationsListing = List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+                    generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e)))
+                .toList();
           }
           suggestedOrganizationsPagination =
-              generalResponseModel?.globalPaginationModel ??
-                  GlobalPaginationModel();
-        } else if (pageType == PageTypeEnums.Vendor.name) {
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
+        } else if (pageType == PageTypeEnums.Business.name) {
           if (updatePage) {
             suggestedVendorsListing ??= [];
             suggestedVendorsListing!.addAll(List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList());
+                    generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e)))
+                .toList());
           } else {
             suggestedVendorsListing = List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+                    generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e)))
+                .toList();
           }
           suggestedVendorsPagination =
-              generalResponseModel?.globalPaginationModel ??
-                  GlobalPaginationModel();
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
         } else if (pageType == PageTypeEnums.User.name) {
           if (updatePage) {
             suggestedUsersListing ??= [];
             suggestedUsersListing!.addAll(List<UserGlobal>.from(
-                generalResponseModel?.data
-                    .map((e) => UserGlobal.fromJson(e))).toList());
+                generalResponseModel?.data.map((e) => UserGlobal.fromJson(e))).toList());
           } else {
-            suggestedUsersListing = List<UserGlobal>.from(generalResponseModel
-                ?.data
-                .map((e) => UserGlobal.fromJson(e))).toList();
+            suggestedUsersListing = List<UserGlobal>.from(
+                generalResponseModel?.data.map((e) => UserGlobal.fromJson(e))).toList();
           }
           suggestedUsersPagination =
-              generalResponseModel?.globalPaginationModel ??
-                  GlobalPaginationModel();
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -977,12 +921,11 @@ class DiscoverSearchController extends GetxController implements GetxService {
     }
     if (pageType == PageTypeEnums.Politician.name) {
       suggestedPoliticiansListing ??= [];
-    } else if (pageType ==
-        PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+    } else if (pageType == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
       suggestedPartiesListing ??= [];
     } else if (pageType == PageTypeEnums.Organization.name) {
       suggestedOrganizationsListing ??= [];
-    } else if (pageType == PageTypeEnums.Vendor.name) {
+    } else if (pageType == PageTypeEnums.Business.name) {
       suggestedVendorsListing ??= [];
     } else if (pageType == PageTypeEnums.User.name) {
       suggestedUsersListing ??= [];
