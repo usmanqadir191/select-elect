@@ -157,7 +157,7 @@ class ProfileStateFollowers extends StatelessWidget {
                                               .followings?[index]
                                               .page
                                               ?.pageableType ==
-                                          PageTypeEnums.Vendor.name
+                                          PageTypeEnums.Business.name
                                   ? AppTexts.business
                                   : (statesController
                                           .statisticsData
@@ -245,7 +245,7 @@ class ProfileStateFollowers extends StatelessWidget {
                                         .followings![index]
                                         .page
                                         ?.pageableType ==
-                                    PageTypeEnums.Vendor.name) {
+                                    PageTypeEnums.Business.name) {
                                   Get.find<DiscoverSearchController>()
                                       .goToVendorDetailsScreen(
                                           statesController

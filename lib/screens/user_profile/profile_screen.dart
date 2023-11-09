@@ -121,7 +121,7 @@ class ProfileScreen extends StatelessWidget {
                                   true) {
                                 Get.find<DiscoverSearchController>()
                                     .getSuggestedSeeAllListing(
-                                        pageType: PageTypeEnums.Vendor.name);
+                                        pageType: PageTypeEnums.Business.name);
                               }
                               Get.toNamed(routeBusinessScreen);
                             }

@@ -47,6 +47,7 @@ class Page {
       this.createdAt,
       this.updatedBy,
       this.user,
+      this.tags,
       this.updatedAt});
 
   Page.fromJson(dynamic json) {
@@ -69,8 +70,7 @@ class Page {
         phoneNumber ??= [];
         phoneNumber?.add(json['phone_number']);
       } else {
-        phoneNumber =
-            List<String>.from(json['phone_number'].map((e) => e)).toList();
+        phoneNumber = List<String>.from(json['phone_number'].map((e) => e)).toList();
       }
     }
     if (json['page_document'] != null) {
@@ -114,8 +114,8 @@ class Page {
         (json['position_issues'].isNotEmpty ?? false)) {
       log("in position on issues section");
       positionOnIssues ??= [];
-      positionOnIssues = List<PositionOnIssueLocal>.from(json['position_issues']
-          .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
+      positionOnIssues = List<PositionOnIssueLocal>.from(
+          json['position_issues'].map((e) => PositionOnIssueLocal.fromJson(e))).toList();
       log("issues length:${positionOnIssues?.length}");
       if (positionOnIssues?.isNotEmpty ?? false) {
         positionOnIssues!.sort((issueFirst, issueSecond) => issueFirst
@@ -128,6 +128,9 @@ class Page {
       volunteerModel = GlobalVolunteerModel.fromJson(json['volunteer']);
     }
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
+    tags = json['tags'] != null && json['tags'] != []
+        ? (json['tags'] as List).map((item) => item as String).toList()
+        : null;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
     createdAt = json['created_at'];
@@ -175,6 +178,7 @@ class Page {
   int? createdBy;
   int? updatedBy;
   UserGlobal? user;
+  List<String>? tags;
   String? createdAt;
   String? updatedAt;
 
@@ -208,6 +212,8 @@ class Page {
     map['likes_count'] = likesCount;
     map['volunteers_count'] = volunteersCount;
     map['user'] = user;
+    map['tags'] = tags;
+
     map['created_by'] = createdBy;
     map['updated_by'] = updatedBy;
     map['created_at'] = createdAt;

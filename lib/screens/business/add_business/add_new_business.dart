@@ -76,7 +76,7 @@ class AddNewVendor extends StatelessWidget {
                                     await vendorController
                                         .uploadProfileAndBannerImagesRequest(
                                             vendorController.localAddVendor.value,
-                                            type: PageTypeEnums.Vendor.name);
+                                            type: PageTypeEnums.Business.name);
                                 if (generalResponseModel?.status?.success == true) {
                                   vendorController
                                       .updateStep(vendorController.currentStep.value + 1);

@@ -73,13 +73,11 @@ class NewsFeedWidget extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     GestureDetector(
-                      onTap: fromProfile == false
-                          ? goToProfileDetailsFromPosts
-                          : null,
+                      onTap: fromProfile == false ? goToProfileDetailsFromPosts : null,
                       child: UserAvatar(
                         radius: 20.h,
-                        imagePath: returnImageForPost(globalTimelineModel?.user,
-                            globalTimelineModel?.page),
+                        imagePath: returnImageForPost(
+                            globalTimelineModel?.user, globalTimelineModel?.page),
                         errorText: splitFullNameToFirstAndLastName(title ?? ""),
                       ),
                     ),
@@ -102,8 +100,7 @@ class NewsFeedWidget extends StatelessWidget {
                             ),
                             if (fromProfile != true &&
                                 isShowFollowOnTimeLine(
-                                    globalTimelineModel?.user,
-                                    globalTimelineModel?.page))
+                                    globalTimelineModel?.user, globalTimelineModel?.page))
                               Row(
                                 children: [
                                   WidgetSpacer(
@@ -125,10 +122,9 @@ class NewsFeedWidget extends StatelessWidget {
                                       onTap: () {},
                                       child: Text(
                                         AppTexts.follow,
-                                        style: AppTextStyle.bodySmallBold
-                                            .copyWith(
-                                                color: AppColors.secondary500,
-                                                fontSize: 14.sp),
+                                        style: AppTextStyle.bodySmallBold.copyWith(
+                                            color: AppColors.secondary500,
+                                            fontSize: 14.sp),
                                       ),
                                     ),
                                   )
@@ -144,8 +140,7 @@ class NewsFeedWidget extends StatelessWidget {
                               postTimeFormat(globalTimelineModel?.updatedAt ??
                                   DateTime.now().toUtc().toString()),
                               style: AppTextStyle.captionRegular.copyWith(
-                                  fontSize: 12.sp,
-                                  color: AppColors.generalSecondary),
+                                  fontSize: 12.sp, color: AppColors.generalSecondary),
                             ),
                             WidgetSpacer(
                               width: 4.w,
@@ -226,7 +221,7 @@ class NewsFeedWidget extends StatelessWidget {
                         .onPageViewChange(page, globalTimelineModel);
 
                     ///TODO of party and organization timeline media page view
-                  } else if (pageTypeEnums == PageTypeEnums.Vendor) {
+                  } else if (pageTypeEnums == PageTypeEnums.Business) {
                     // Get.find<VendorController>()
                     //     .onPageViewChange(page, globalTimelineModel);
                     ///TODO of vendor timeline media page view
@@ -243,13 +238,12 @@ class NewsFeedWidget extends StatelessWidget {
                 IconButtonWithCount(
                   iconWidth: 25.w,
                   iconHeight: 22.h,
-                  iconPadding: EdgeInsets.only(
-                      left: 7.w, top: 7.h, right: 7.w, bottom: 5.h),
-                  textPadding: EdgeInsets.only(
-                      left: 7.w, top: 7.h, right: 25.w, bottom: 5.h),
+                  iconPadding:
+                      EdgeInsets.only(left: 7.w, top: 7.h, right: 7.w, bottom: 5.h),
+                  textPadding:
+                      EdgeInsets.only(left: 7.w, top: 7.h, right: 25.w, bottom: 5.h),
                   iconPath: isLiked! ? AppAssets.likedSvg : AppAssets.like,
-                  countWithUnit:
-                      globalTimelineModel?.likesCount?.toString() ?? "0",
+                  countWithUnit: globalTimelineModel?.likesCount?.toString() ?? "0",
                   color: AppColors.generalSecondary,
                   textOnTap: () {
                     Get.put(PostStatisticsController());
@@ -264,12 +258,11 @@ class NewsFeedWidget extends StatelessWidget {
                     iconWidth: 22.w,
                     iconHeight: 20.h,
                     iconPath: AppAssets.comment,
-                    iconPadding: EdgeInsets.only(
-                        left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
-                    textPadding: EdgeInsets.only(
-                        left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
-                    countWithUnit:
-                        globalTimelineModel?.commentsCount?.toString() ?? "0",
+                    iconPadding:
+                        EdgeInsets.only(left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
+                    textPadding:
+                        EdgeInsets.only(left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
+                    countWithUnit: globalTimelineModel?.commentsCount?.toString() ?? "0",
                     color: AppColors.generalSecondary,
                   ),
                 ),
@@ -280,12 +273,11 @@ class NewsFeedWidget extends StatelessWidget {
                   iconWidth: 40.w,
                   iconHeight: 38.h,
                   iconPath: AppAssets.share,
-                  iconPadding: EdgeInsets.only(
-                      left: 7.w, top: 7.h, right: 3.w, bottom: 5.h),
-                  textPadding: EdgeInsets.only(
-                      left: 5.w, top: 7.h, right: 15.w, bottom: 5.h),
-                  countWithUnit:
-                      globalTimelineModel?.sharesCount?.toString() ?? "0",
+                  iconPadding:
+                      EdgeInsets.only(left: 7.w, top: 7.h, right: 3.w, bottom: 5.h),
+                  textPadding:
+                      EdgeInsets.only(left: 5.w, top: 7.h, right: 15.w, bottom: 5.h),
+                  countWithUnit: globalTimelineModel?.sharesCount?.toString() ?? "0",
                   color: AppColors.generalSecondary,
                 ),
               ],
@@ -308,11 +300,9 @@ class NewsFeedWidget extends StatelessWidget {
               ? true
               : false,
           removeController: true);
-    } else if (globalTimelineModel?.page?.pageableType ==
-        PageTypeEnums.Politician.name) {
+    } else if (globalTimelineModel?.page?.pageableType == PageTypeEnums.Politician.name) {
       Get.find<DiscoverSearchController>().goToPoliticiansDetailsScreen(
-          globalTimelineModel!.page!.pageableId!,
-          globalTimelineModel!.page!.id!,
+          globalTimelineModel!.page!.pageableId!, globalTimelineModel!.page!.id!,
           isPublicView: globalTimelineModel!.page!.createdBy !=
                   Get.find<UserController>().userModel.value.id!
               ? true
@@ -338,8 +328,7 @@ class NewsFeedWidget extends StatelessWidget {
             ? false
             : true,
       );
-    } else if (globalTimelineModel?.page?.pageableType ==
-        PageTypeEnums.Vendor.name) {
+    } else if (globalTimelineModel?.page?.pageableType == PageTypeEnums.Business.name) {
       Get.find<DiscoverSearchController>().goToVendorDetailsScreen(
         globalTimelineModel!.page!.pageableId!,
         globalTimelineModel!.page!.id!,

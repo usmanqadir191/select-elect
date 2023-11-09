@@ -135,6 +135,7 @@ class AppAssets {
   static const shield = "${assetsIcon}shield.svg";
   static const verificationBadge = "${assetsIcon}verified_badge.svg";
   static const calender = "${assetsIcon}calendar.svg";
+  static const clockSvg = "${assetsIcon}clock.svg";
   static const fbIconWithoutCircle = "${assetsIcon}fb_icon.svg";
   static const linkedIcon = "${assetsIcon}linkedin_icon.svg";
   static const twitterIcon = "${assetsIcon}twitter_icon.svg";

@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,6 +30,7 @@ import 'package:select_elect/model/local/add_politician/political_exp_model.dart
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
+import 'package:select_elect/model/local/local_poll_option.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/home_repository.dart';
@@ -64,6 +66,7 @@ class HomeController extends GetxController
   final pageController = PageController(
     initialPage: 0,
   );
+
   RxBool isSeeMore = false.obs;
   RxBool isSocialOpen = true.obs;
   RxBool comparePoliticianDetailCo = true.obs;
@@ -89,6 +92,12 @@ class HomeController extends GetxController
   ///ToolTip
   final toolTipController = SuperTooltipController();
 
+  ///poll variable
+  DateTime pollCalenderPicker = DateTime.now();
+  TextEditingController pollExpireDate = TextEditingController();
+  TextEditingController pollExpireTime = TextEditingController();
+  List<LocalPollOption> pollList = [];
+
   @override
   Future<void> onInit() async {
     tabController = TabController(length: 5, vsync: this);
@@ -106,6 +115,7 @@ class HomeController extends GetxController
         update();
       }
     });
+    addPollOptionInitially();
     update();
     super.onInit();
   }
@@ -879,6 +889,115 @@ class HomeController extends GetxController
     return volunteerExperienceRows;
   }
 
+  Future<void> openCalender(BuildContext context) async {
+    final DateTime? picked = await showDatePicker(
+        context: context,
+        initialDate: DateTime.now(),
+        firstDate: DateTime(1930),
+        lastDate: DateTime(2300),
+        builder: (context, Widget? child) => Theme(
+              data: calenderThemeData,
+              child: child!,
+            ));
+
+    if (picked != null && picked != pollCalenderPicker) {
+      String? formattedDate;
+      String? toShow;
+      pollCalenderPicker = picked;
+      var parse = DateTime.parse(pollCalenderPicker.toString());
+
+      formattedDate = formatDate(parse, [
+        yyyy,
+        '-',
+        mm,
+        '-',
+        dd,
+      ]);
+      toShow = formatDate(parse, [
+        dd,
+        ' ',
+        M,
+        ',',
+        ' ',
+        yyyy,
+      ]);
+      pollExpireDate.text = toShow;
+      // dateForApi = formattedDate;
+      update();
+    }
+  }
+
+  Future<void> openTimePicker(BuildContext context) async {
+    final TimeOfDay? time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+      initialEntryMode: TimePickerEntryMode.dial,
+      orientation: Orientation.portrait,
+      builder: (BuildContext context, Widget? child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+              materialTapTargetSize: MaterialTapTargetSize.padded,
+              unselectedWidgetColor: AppColors.white,
+              colorScheme: const ColorScheme.light(
+                  primary: AppColors.primary,
+                  surface: AppColors.white,
+                  onSurface: AppColors.generalPrimary,
+                  onPrimary: AppColors.white,
+                  secondary: AppColors.generalPrimary,
+                  onSecondary: AppColors.generalPrimary,
+                  background: AppColors.background,
+                  onBackground: AppColors.white)),
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                alwaysUse24HourFormat: false,
+              ),
+              child: child!,
+            ),
+          ),
+        );
+      },
+    );
+    if (time != null) {
+      pollExpireTime.text = time.format(context);
+      log("${time.format(context)}");
+      update();
+    }
+  }
+
+  void addNewPollOption() {
+    if (pollList.isNotEmpty && pollList.length != 5) {
+      pollList.add(LocalPollOption(
+        hintText: "Option ${pollList.length + 1}",
+        textEditingController: TextEditingController(),
+      ));
+      update();
+    } else {
+      Util.showToast("Only 5 option allowed");
+    }
+  }
+
+  void addPollOptionInitially() {
+    pollList = [];
+    for (int i = 0; i < 2; i++) {
+      pollList.add(LocalPollOption(
+        hintText: "Option ${i + 1}",
+        textEditingController: TextEditingController(),
+      ));
+      update();
+    }
+  }
+
+  void deletePollOption(int index) {
+    if (pollList.isNotEmpty && pollList.length > 2) {
+      pollList.removeAt(index);
+      for (int i = 0; i < pollList.length; i++) {
+        pollList[i].hintText = "Option ${i + 1}";
+      }
+      update();
+    }
+  }
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//

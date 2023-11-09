@@ -480,7 +480,7 @@ class SearchCandidate extends StatelessWidget {
             ),
           ],
         );
-      } else if (pageType == PageTypeEnums.Vendor.name) {
+      } else if (pageType == PageTypeEnums.Business.name) {
         return Column(
           children: [
             Expanded(
@@ -635,7 +635,7 @@ class SearchCandidate extends StatelessWidget {
                                                           .isGeneralSearch
                                                           .value,
                                                   pageType: PageTypeEnums
-                                                      .Vendor.name);
+                                                      .Business.name);
                                             }
                                           : null,
                                 ),

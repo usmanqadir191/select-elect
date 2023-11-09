@@ -121,88 +121,12 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                 WidgetSpacer(
                   height: 16.h,
                 ),
-                PhoneFieldWidgets.phoneFieldLabel(
-                    labelText: AppTexts.whatsAppNumber, isRequired: true),
-                WidgetSpacer(
-                  height: 8.h,
-                ),
-                IntlPhoneField(
-                  disableLengthCheck: true,
-                  initialValue: (vendorController.localAddVendor.value.vendorContactInfo
-                              ?.phone?.isNotEmpty ??
-                          false)
-                      ? vendorController.localAddVendor.value.vendorContactInfo!.phone![0]
-                      : null,
-                  pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
-                  keyboardType: TextInputType.number,
-                  inputFormatters: phoneInputFormatters(),
-                  decoration: PhoneFieldWidgets.phoneFieldInputDecoration(
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h)),
-                  validator: (value) {
-                    if (value != null && value.number.isNotEmpty) {
-                      return phoneValidator(value.completeNumber, null);
-                    } else {
-                      return null;
-                    }
-                  },
-                  onChanged: (value) {
-                    if (value.number.isNotEmpty) {
-                      vendorController.addUpVendorContactInfoToLocal(
-                          value.completeNumber, VendorContactInfoEnums.phone);
-                    }
-                  },
-                  onSaved: (value) {
-                    if (value?.number != null && value?.number.isNotEmpty == true) {
-                      vendorController.addUpVendorContactInfoToLocal(
-                          value?.completeNumber, VendorContactInfoEnums.phone);
-                    }
-                  },
-                ),
-                WidgetSpacer(
-                  height: 8.h,
-                ),
-                Row(
-                  children: [
-                    CommonCheckboxButton(
-                      onTap: () {
-                        // vendorController.localAddVendor.value.isAmericanCitizen =
-                        // !vendorController.localAddVendor.value.isAmericanCitizen!;
-                        // vendorController.update();
-                      },
-                      svg: AppAssets.check,
-                      showBorder: true,
-                      fillColor: AppColors.background,
-                      boxShape: BoxShape.circle,
-                      splashRadius: 20,
-                      height: 24.h,
-                      width: 24.w,
-                    ),
-                    WidgetSpacer(
-                      width: 8.w,
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        vendorController.localAddVendor.value.isAmericanCitizen =
-                            !vendorController.localAddVendor.value.isAmericanCitizen!;
-                        vendorController.update();
-                      },
-                      child: Text(
-                        AppTexts.useSameNumberAsPhoneNumber,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
-                      ),
-                    ),
-                  ],
-                ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.address,
                     hintText: "Arizona, USA",
                     isRequired: true,
                     initialText: vendorController
-                            .localAddVendor.value.vendorDetailModel?.address ??
+                            .localAddVendor.value.vendorContactInfo?.address ??
                         Get.find<UserController>().currentAddress.value,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -211,15 +135,15 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                       Get.find<UserController>().getCurrentPosition();
                     },
                     onSaved: (value) {
-                      vendorController.addUpVendorDetailToLocal(
-                          value, VendorDetailEnums.address);
+                      vendorController.addUpVendorContactInfoToLocal(
+                          value, VendorContactInfoEnums.address);
                     },
                     validator: (value) {
                       return simpleValidator(value, null);
                     },
                     onChanged: (value) {
-                      vendorController.addUpVendorDetailToLocal(
-                          value, VendorDetailEnums.address);
+                      vendorController.addUpVendorContactInfoToLocal(
+                          value, VendorContactInfoEnums.address);
                     },
                     filled: false),
                 WidgetSpacer(

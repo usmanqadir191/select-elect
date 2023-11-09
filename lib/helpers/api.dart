@@ -86,10 +86,10 @@ class ApiHelper {
 
   ///vendor related end points
   ///
-  String createVendor = "vendors";
-  String myVendorsListing = "vendors/";
-  String getVendorOrBusinessDetail = "vendors/";
-  String updateVendorOrBusinessDetail = "vendors/";
+  String createVendor = "businesses";
+  String myVendorsListing = "businesses/";
+  String getVendorOrBusinessDetail = "businesses/";
+  String updateVendorOrBusinessDetail = "businesses/";
 
   ///organization related end points
   ///
@@ -957,8 +957,7 @@ class ApiHelper {
       log("********* Response 401 *********");
       log(apiName);
       log("${response.body}.");
-      if (Get.routing.current != routeSplash &&
-          Get.routing.current != routeOnBoarding) {
+      if (Get.routing.current != routeSplash && Get.routing.current != routeOnBoarding) {
         await Get.find<UserController>().logoutLocally();
         Get.offAllNamed(routeSplash);
         return false;

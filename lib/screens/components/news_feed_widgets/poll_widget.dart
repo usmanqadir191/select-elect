@@ -1,0 +1,89 @@
+import "dart:developer";
+
+import "package:flutter/material.dart";
+import "package:flutter_polls/flutter_polls.dart";
+import "package:flutter_screenutil/flutter_screenutil.dart";
+import "package:select_elect/helpers/app_colors.dart";
+import "package:select_elect/helpers/app_text_style.dart";
+import "package:select_elect/screens/components/spacers/spacer.dart";
+import "package:select_elect/utils/extra_function.dart";
+
+class PollWidget extends StatelessWidget {
+  const PollWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      child: FlutterPolls(
+        pollId: pollData['id'].toString(),
+        onVoted: (PollOption pollOption, int newTotalVotes) async {
+          log("here");
+          print('Voted: ${pollOption.id}');
+          return true;
+        },
+        pollOptionsBorderRadius: BorderRadius.circular(8.r),
+        pollOptionsHeight: 48.h,
+        pollTitle: Text("Who would win the upcoming Presidential election 2024?",
+            style: AppTextStyle.bodyNormalRegular),
+        heightBetweenTitleAndOptions: 12.h,
+        pollOptions: List<PollOption>.from(
+          pollData['options'].map(
+            (option) {
+              var a = PollOption(
+                id: option['id'].toString(),
+                title: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 16.w),
+                    child: Text(
+                      option['title'],
+                      style: AppTextStyle.bodyNormalRegular,
+                      textAlign: TextAlign.end,
+                    ),
+                  ),
+                ),
+                votes: option['votes'],
+              );
+              return a;
+            },
+          ),
+        ),
+        votedPercentageTextStyle: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+        ),
+        votedBackgroundColor: AppColors.white,
+        votedPollOptionsBorder: Border.all(color: AppColors.generalTertiary),
+        votedProgressColor: AppColors.generalBG1,
+        votedCheckmark: const Icon(
+          Icons.add,
+          color: Colors.transparent,
+        ),
+        leadingVotedProgessColor: AppColors.primary100,
+        voteInProgressColor: AppColors.generalBG1,
+        votedPollOptionsRadius: Radius.circular(8.r),
+        pollOptionsBorder: Border.all(color: AppColors.generalTertiary),
+        metaWidget: Row(
+          children: [
+            WidgetSpacer(
+              width: 2.w,
+            ),
+            Text(
+              '·',
+              style: AppTextStyle.captionRegular,
+            ),
+            WidgetSpacer(
+              width: 2.w,
+            ),
+            Text(
+              "Expires 27 Nov, 2023 at 3:10 PM",
+              style: AppTextStyle.captionRegular,
+            ),
+          ],
+        ),
+        votesText: "votes",
+        votesTextStyle: AppTextStyle.captionRegular,
+      ),
+    );
+  }
+}

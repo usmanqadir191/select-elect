@@ -9,7 +9,6 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_city_model.dart';
 import 'package:select_elect/model/global/global_job_list_model.dart';
-import 'package:select_elect/model/global/global_jobs_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/local/JobMd/apply_job_model.dart';
 import 'package:select_elect/model/local/JobMd/create_job_model.dart';
@@ -24,7 +23,6 @@ class JobBoardController extends GetxController {
   Rx<JobEducationMD> localJobEducation = JobEducationMD().obs;
   Rx<JobExperienceMd> localJobExperience = JobExperienceMd().obs;
   List<JobEducationMD> list = <JobEducationMD>[].obs;
-  RxList<GlobalJobsModel> globalJobList = <GlobalJobsModel>[].obs;
   RxList<GlobalJobListingModel> globalMyListOfJob = <GlobalJobListingModel>[].obs;
   RxList<GlobalJobListingModel> globalSearchJobList = <GlobalJobListingModel>[].obs;
   GlobalJobListingModel? myJobDetail;
@@ -171,10 +169,11 @@ class JobBoardController extends GetxController {
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
 
-      GlobalJobsModel? jobsModel = GlobalJobsModel.fromJson(generalResponseModel.data);
+      GlobalJobListingModel? jobsModel =
+          GlobalJobListingModel.fromJson(generalResponseModel.data);
       jobExpiryAt.clear();
       dateForApi = "";
-      globalJobList.insert(0, jobsModel);
+      globalMyListOfJob.insert(0, jobsModel);
       Util.dismiss();
       Navigator.of(Get.context!).pop();
       update();

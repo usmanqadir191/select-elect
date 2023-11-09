@@ -52,17 +52,18 @@ enum VendorContactInfoEnums {
   twitterLink,
   linkedInLink,
   youtubeLink,
+  address,
   email,
   phone,
 }
 
-enum VendorDetailEnums { name, address, about, unionShop }
+enum VendorDetailEnums { name, about, unionShop, cityId, stateId, services }
 
 enum PageTypeEnums {
   Political_Party,
   Politician,
   Organization,
-  Vendor,
+  Business,
   User,
   Page,
   Post,
