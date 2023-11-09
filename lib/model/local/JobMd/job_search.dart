@@ -1,6 +1,9 @@
 class JobSearchModel {
-  String? state;
-  String? city;
+  int? state;
+  int? city;
+  String? cityName;
+  String? stateName;
+  String? jobTitle;
   String? posterType;
   String? posterName;
   String? jobType;
@@ -10,6 +13,9 @@ class JobSearchModel {
   JobSearchModel({
     this.state,
     this.city,
+    this.cityName,
+    this.stateName,
+    this.jobTitle,
     this.posterType,
     this.posterName,
     this.jobType,

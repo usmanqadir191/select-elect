@@ -13,25 +13,16 @@ import 'package:select_elect/screens/components/buttons/app_barr_action_button.d
 import 'package:select_elect/screens/components/filter_chip/common_filter_chip.dart';
 import 'package:select_elect/screens/components/job_components/common_job_card.dart';
 import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
-import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/jobBoard/jobboard_home_drawer.dart';
 import 'package:select_elect/utils/extra_function.dart';
-import 'package:select_elect/utils/util.dart';
 
 class ManageJobBoard extends StatelessWidget {
   const ManageJobBoard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    //final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
     return GetBuilder<JobBoardController>(builder: (jobController) {
       return Scaffold(
-        // key: _scaffoldKey,
-        // endDrawer: Drawer(
-        //     backgroundColor: Colors.white,
-        //     width: 318.w,
-        //     child: const JobBoardHomeDrawer()),
         backgroundColor: AppColors.white,
         appBar: customAppBar(title: AppTexts.manageJob, centerTitle: false, actions: [
           AppBarActionButton(
@@ -57,7 +48,8 @@ class ManageJobBoard extends StatelessWidget {
             width: 16.w,
           )
         ]),
-        body: jobController.globalMyListOfJob == []
+        body: jobController.globalMyListOfJob.isEmpty ||
+                jobController.globalMyListOfJob == []
             ? const Center(
                 child: JobListViewShimmer(
                 totalItems: 8,
@@ -130,6 +122,7 @@ class ManageJobBoard extends StatelessWidget {
                       ListView.builder(
                           itemCount: jobController.globalMyListOfJob.length,
                           shrinkWrap: true,
+                          controller: jobController.jobScrollController,
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
                             return GestureDetector(

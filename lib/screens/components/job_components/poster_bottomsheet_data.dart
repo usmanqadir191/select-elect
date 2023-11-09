@@ -55,13 +55,12 @@ class PosterBottomSheetData extends StatelessWidget {
                 style: AppTextStyle.bodyNormalRegular
                     .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
-              items: stats
+              items: posterType
                   .map((String item) => DropdownMenuItem<String>(
                         value: item,
                         child: Text(
                           item,
                           style: AppTextStyle.bodyNormalRegular,
-                          // overflow: TextOverflow.ellipsis,
                         ),
                       ))
                   .toList(),
@@ -107,6 +106,7 @@ class PosterBottomSheetData extends StatelessWidget {
                 onTap: () {
                   if (formKey.currentState!.validate()) {
                     formKey.currentState!.save();
+                    jobController.searchFromJobs();
                     Get.back();
                   }
                 },

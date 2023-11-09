@@ -1,32 +1,40 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/job_components/common_job_card.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
 import 'package:select_elect/screens/components/job_components/location_bottomsheet_data.dart';
 import 'package:select_elect/screens/components/job_components/poster_bottomsheet_data.dart';
 import 'package:select_elect/screens/components/job_components/salary_bottomsheet_data.dart';
+import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
-
 import '../components/text_field/common_textfield_with_label.dart';
 
 class JobBoardSearch extends StatelessWidget {
   final bool fromPrivate;
-  const JobBoardSearch({super.key, required this.fromPrivate});
-
+  JobBoardSearch({super.key, required this.fromPrivate});
+  TextEditingController searchText = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return GetBuilder<JobBoardController>(builder: (jobController) {
       return Scaffold(
         backgroundColor: AppColors.white,
         appBar: customAppBar(
+            onLeadingTap: () {
+              jobController.clearJobSearch();
+              Get.back();
+            },
             titleWidget: CommonTextFieldNewWithLabel(
               outerLabelText: "",
+              controller: searchText,
               hintText: "Search job",
               showLabel: false,
               disableBorder: true,
@@ -34,6 +42,15 @@ class JobBoardSearch extends StatelessWidget {
               isDense: true,
               prefixHeight: 10,
               autoFocused: false,
+              onFieldSubmit: (value) async {
+                await jobController.searchFromJobs();
+              },
+              suffixSvg: searchText.text.isNotEmpty ? AppAssets.cross : null,
+              suffixOnTap: () {
+                searchText.clear();
+                jobController.jobSearchModel.value.jobTitle = null;
+                jobController.update();
+              },
               prefixWidth: 10,
               contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
               fillColor: AppColors.generalBG1,
@@ -41,43 +58,51 @@ class JobBoardSearch extends StatelessWidget {
               validator: (value) {
                 return null;
               },
+              onChanged: (values) {
+                searchText.text = values ?? "";
+                jobController.jobSearchModel.value.jobTitle = values ?? "";
+                jobController.update();
+              },
             ),
             actions: [
               WidgetSpacer(
                 width: 16.w,
               )
             ]),
-        body: SingleChildScrollView(
-          // padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Column(
-            children: [
-              SizedBox(
-                  height: 48.h,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    padding: EdgeInsets.only(left: 16.w, right: 16.w),
-                    children: [
-                      Row(
-                        children: [
-                          if (jobController.jobSearchModel.value.state != null ||
-                              jobController.jobSearchModel.value.city != null)
-                            JobFilterFilled(
-                                text:
-                                    "${jobController.jobSearchModel.value.state} ${jobController.jobSearchModel.value.state != null && jobController.jobSearchModel.value.state!.isNotEmpty && jobController.jobSearchModel.value.city != null && jobController.jobSearchModel.value.city!.isNotEmpty ? "," : ""} ${jobController.jobSearchModel.value.city}",
-                                onTap: () {
-                                  jobController.jobSearchModel.value.state = null;
-                                  jobController.jobSearchModel.value.city = null;
-                                  jobController.update();
-                                })
-                          else
-                            JobFilter(
-                                text: AppTexts.location,
-                                onTap: () {
-                                  Util.jobLocationFilter(LocationBottomSheetData());
-                                }),
+        body: Column(
+          children: [
+            SizedBox(
+                height: 48.h,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.only(left: 16.w, right: 16.w),
+                  children: [
+                    Row(
+                      children: [
+                        if (jobController.jobSearchModel.value.stateName != null ||
+                            jobController.jobSearchModel.value.cityName != null)
+                          JobFilterFilled(
+                              text:
+                                  "${jobController.jobSearchModel.value.stateName} ${jobController.jobSearchModel.value.stateName != null && jobController.jobSearchModel.value.stateName!.isNotEmpty && jobController.jobSearchModel.value.cityName != null && jobController.jobSearchModel.value.cityName!.isNotEmpty ? "," : ""} ${jobController.jobSearchModel.value.cityName}",
+                              onTap: () {
+                                jobController.jobSearchModel.value.state = null;
+                                jobController.jobSearchModel.value.city = null;
+                                jobController.jobSearchModel.value.cityName = null;
+                                jobController.jobSearchModel.value.stateName = null;
+                                jobController.update();
+                                jobController.searchFromJobs();
+                              })
+                        else
+                          JobFilter(
+                              text: AppTexts.location,
+                              onTap: () {
+                                Util.jobLocationFilter(LocationBottomSheetData());
+                              }),
+                        if (fromPrivate == false)
                           WidgetSpacer(
                             width: 8.w,
                           ),
+                        if (fromPrivate == false)
                           if (jobController.jobSearchModel.value.posterType != null ||
                               jobController.jobSearchModel.value.posterName != null)
                             JobFilterFilled(
@@ -87,6 +112,7 @@ class JobBoardSearch extends StatelessWidget {
                                   jobController.jobSearchModel.value.posterType = null;
                                   jobController.jobSearchModel.value.posterName = null;
                                   jobController.update();
+                                  jobController.searchFromJobs();
                                 })
                           else
                             JobFilter(
@@ -94,51 +120,94 @@ class JobBoardSearch extends StatelessWidget {
                                 onTap: () {
                                   Util.jobLocationFilter(PosterBottomSheetData());
                                 }),
-                          if (fromPrivate == false)
-                            WidgetSpacer(
-                              width: 8.w,
-                            ),
-                          if (fromPrivate == false)
-                            if (jobController.jobSearchModel.value.jobType != null)
-                              JobFilterFilled(
-                                  text: jobController.jobSearchModel.value.jobType ?? "",
-                                  onTap: () {
-                                    jobController.jobSearchModel.value.jobType = null;
-                                    jobController.update();
-                                  })
-                            else
-                              JobFilter(
-                                  text: AppTexts.jobType,
-                                  onTap: () {
-                                    Util().jobTypeFilter();
-                                  }),
-                          WidgetSpacer(
-                            width: 8.w,
-                          ),
-                          if (jobController.jobSearchModel.value.salaryType != null ||
-                              jobController.jobSearchModel.value.minSalary != null ||
-                              jobController.jobSearchModel.value.maxSalary != null)
-                            JobFilterFilled(
-                                text:
-                                    "${jobController.jobSearchModel.value.minSalary ?? ""} ${jobController.jobSearchModel.value.minSalary != null && jobController.jobSearchModel.value.minSalary!.isNotEmpty && jobController.jobSearchModel.value.maxSalary != null && jobController.jobSearchModel.value.maxSalary!.isNotEmpty ? "-" : ""} ${jobController.jobSearchModel.value.maxSalary ?? ""}${jobController.jobSearchModel.value.minSalary != null && jobController.jobSearchModel.value.minSalary!.isNotEmpty && jobController.jobSearchModel.value.salaryType != null ? "/" : ""}${jobController.jobSearchModel.value.salaryType ?? ""}",
-                                onTap: () {
-                                  jobController.jobSearchModel.value.salaryType = null;
-                                  jobController.jobSearchModel.value.minSalary = null;
-                                  jobController.jobSearchModel.value.maxSalary = null;
-                                  jobController.update();
-                                })
-                          else
-                            JobFilter(
-                                text: AppTexts.salary,
-                                onTap: () {
-                                  Util.jobLocationFilter(SalaryBottomSheetData());
-                                }),
-                        ],
-                      ),
-                    ],
-                  )),
-            ],
-          ),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        if (jobController.jobSearchModel.value.jobType != null)
+                          JobFilterFilled(
+                              text: jobController.jobSearchModel.value.jobType!
+                                      .replaceAll("_", " ")
+                                      .capitalize ??
+                                  "",
+                              onTap: () {
+                                jobController.jobSearchModel.value.jobType = null;
+                                jobController.update();
+                                jobController.searchFromJobs();
+                              })
+                        else
+                          JobFilter(
+                              text: AppTexts.jobType,
+                              onTap: () {
+                                Util().jobTypeFilter();
+                              }),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        if (jobController.jobSearchModel.value.salaryType != null ||
+                            jobController.jobSearchModel.value.minSalary != null ||
+                            jobController.jobSearchModel.value.maxSalary != null)
+                          JobFilterFilled(
+                              text:
+                                  "${jobController.jobSearchModel.value.minSalary ?? ""} ${jobController.jobSearchModel.value.minSalary != null && jobController.jobSearchModel.value.minSalary!.isNotEmpty && jobController.jobSearchModel.value.maxSalary != null && jobController.jobSearchModel.value.maxSalary!.isNotEmpty ? "-" : ""} ${jobController.jobSearchModel.value.maxSalary ?? ""}${jobController.jobSearchModel.value.minSalary != null && jobController.jobSearchModel.value.minSalary!.isNotEmpty && jobController.jobSearchModel.value.salaryType != null ? "/" : ""}${jobController.jobSearchModel.value.salaryType!.replaceAll("_", " ").capitalize ?? ""}",
+                              onTap: () {
+                                jobController.jobSearchModel.value.salaryType = null;
+                                jobController.jobSearchModel.value.minSalary = null;
+                                jobController.jobSearchModel.value.maxSalary = null;
+                                jobController.update();
+                                jobController.searchFromJobs();
+                              })
+                        else
+                          JobFilter(
+                              text: AppTexts.salary,
+                              onTap: () {
+                                Util.jobLocationFilter(SalaryBottomSheetData());
+                              }),
+                      ],
+                    ),
+                  ],
+                )),
+            Expanded(
+                child: jobController.isLoading.isTrue
+                    ? const Center(
+                        child: JobListViewShimmer(
+                        totalItems: 8,
+                      ))
+                    : ListView.builder(
+                        itemCount: jobController.globalSearchJobList.length,
+                        shrinkWrap: true,
+                        controller: jobController.jobSearchScrollController,
+                        physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                        itemBuilder: (context, index) {
+                          return GestureDetector(
+                            onTap: () {
+                              jobController.getJobDetailRequest(
+                                  jobController.globalSearchJobList[index].id ?? 0);
+                              Get.toNamed(routeManageJobDetails);
+                            },
+                            child: CommonJobCard(
+                                title:
+                                    jobController.globalSearchJobList[index].title ?? "",
+                                cityState:
+                                    "${jobController.globalSearchJobList[index].city?.name ?? ""} , ${jobController.globalSearchJobList[index].state?.state ?? ""} · ${postTimeFormat(jobController.globalSearchJobList[index].createdAt ?? DateTime.now().toString())} ",
+                                field: jobController
+                                        .globalSearchJobList[index].jobCategory ??
+                                    "",
+                                salary:
+                                    "${jobController.globalSearchJobList[index].minSalary}-${jobController.globalSearchJobList[index].maxSalary}/ ${jobController.globalSearchJobList[index].salaryType}",
+                                jobType:
+                                    jobController.globalSearchJobList[index].jobType ??
+                                        "",
+                                userName: jobController
+                                        .globalSearchJobList[index].user?.firstName ??
+                                    "",
+                                userImage: jobController
+                                        .globalSearchJobList[index].user?.profileImage ??
+                                    "",
+                                applyOnTap: () {}),
+                          );
+                        }))
+          ],
         ),
       );
     });

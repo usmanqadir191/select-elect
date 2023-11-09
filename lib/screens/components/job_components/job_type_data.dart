@@ -5,9 +5,6 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
-import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
-import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/utils/extra_function.dart';
 
 class JobTypeData extends StatelessWidget {
   final String name;

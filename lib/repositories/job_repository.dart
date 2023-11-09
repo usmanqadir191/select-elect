@@ -46,10 +46,9 @@ class JobRepository extends ApiHelper {
   ///get job detail
   Future<GeneralResponseModel?> getJobDetailRepo(int id) async {
     try {
-      dynamic resultData = await super.get(
-          "get jobs detail",
-          Uri.parse("${super.getApiUrls()[getJobDetail]!}/$id"),
-          super.getAuthHeader());
+      dynamic resultData = await super.get("get jobs detail",
+          Uri.parse("${super.getApiUrls()[getJobDetail]!}/$id"), super.getAuthHeader());
+
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get job detail exception => ${e.toString()}");
@@ -60,10 +59,9 @@ class JobRepository extends ApiHelper {
   ///delete job
   Future<GeneralResponseModel?> deleteJobRepo(int id) async {
     try {
-      dynamic resultData = await super.delete(
-          "delete job",
-          Uri.parse("${super.getApiUrls()[deleteJob]!}/$id"),
-          super.getAuthHeader());
+      dynamic resultData = await super.delete("delete job",
+          Uri.parse("${super.getApiUrls()[deleteJob]!}/$id"), super.getAuthHeader());
+
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete job exception => ${e.toString()}");

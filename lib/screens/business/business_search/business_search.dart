@@ -93,14 +93,14 @@ class BusinessSearch extends StatelessWidget {
                       onTap: () {
                         Util.jobLocationFilter(BusinessLocationSearch());
                       }),
-                  WidgetSpacer(
-                    width: 8.w,
-                  ),
-                  JobFilter(
-                      text: AppTexts.category,
-                      onTap: () {
-                        Util.jobLocationFilter(BusinessCategorySearch());
-                      }),
+                  // WidgetSpacer(
+                  //   width: 8.w,
+                  // ),
+                  // JobFilter(
+                  //     text: AppTexts.category,
+                  //     onTap: () {
+                  //       Util.jobLocationFilter(BusinessCategorySearch());
+                  //     }),
                 ],
               ),
             ),
