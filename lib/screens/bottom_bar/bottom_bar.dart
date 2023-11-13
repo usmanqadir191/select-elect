@@ -1,18 +1,15 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
-import 'package:select_elect/controller/home_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/helpers/fcm_config.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/discover/discover_screen.dart';
@@ -63,9 +60,12 @@ class _BottomNavBarState extends State<BottomNavBar> {
   }
 
   checkNotification() async {
-    if (Get.find<DashboardController>().foregroundNotificationListenerCalled.isFalse) {
+    if (Get.find<DashboardController>()
+        .foregroundNotificationListenerCalled
+        .isFalse) {
       onFgNotification(context);
-      Get.find<DashboardController>().updateForegroundNotificationListenerCalled(true);
+      Get.find<DashboardController>()
+          .updateForegroundNotificationListenerCalled(true);
       await handleInitialFcmMessage(context);
     }
   }
@@ -94,7 +94,8 @@ class _BottomNavBarState extends State<BottomNavBar> {
             height: ((GetPlatform.isIOS ? 62.h : 58.h) +
                 MediaQuery.of(context).padding.bottom),
             width: Get.width,
-            padding: EdgeInsets.only(bottom: Platform.isIOS ? 30.h : 0.h, top: 3.h),
+            padding:
+                EdgeInsets.only(bottom: Platform.isIOS ? 30.h : 0.h, top: 3.h),
             decoration: BoxDecoration(color: AppColors.background, boxShadow: [
               BoxShadow(
                 color: AppColors.primary700.withOpacity(0.16),
@@ -209,8 +210,9 @@ class _BottomNavBarState extends State<BottomNavBar> {
                   child: InkWell(
                     onTap: () {
                       if (Get.isRegistered<DiscoverSearchController>()) {
-                        Get.find<DiscoverSearchController>().isGeneralSearch.value =
-                            false;
+                        Get.find<DiscoverSearchController>()
+                            .isGeneralSearch
+                            .value = false;
                       }
                       dashboardController.updateCurrentIndex(3);
                     },

@@ -11,6 +11,7 @@ import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/statisticsReflectionFunctions/user_follow_unfollow_functions.dart';
 
 class OrganizationFollowUnfollowReflectionFunctions {
   ///main function to reflect the impact of follow or unfollow action
@@ -21,35 +22,26 @@ class OrganizationFollowUnfollowReflectionFunctions {
     if (isUnfollow!) {
       if (followablePlace == FollowablePlaces.generalSearch) {
         organizationUnfollowEffectOnGeneralSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverSeeAll ||
-          followablePlace == FollowablePlaces.discoverMain ||
-          followablePlace == FollowablePlaces.discoverSearch) {
-        organizationUnfollowEffectFromDiscoverSeeAll(user);
+      } else {
         organizationUnfollowEffectOnDiscover(user);
-      } else if (followablePlace == FollowablePlaces.politicianDetail) {
-        organizationUnfollowEffectOnDiscover(user);
-        organizationUnfollowEffectOnGeneralSearch(user);
-        organizationUnfollowEffectFromDiscoverSeeAll(user);
-        unfollowEffectOnNewsFeed(user);
-        unfollowEffectOnOrganizationProfileDetails(user);
       }
+      organizationUnfollowEffectFromDiscoverSeeAll(user);
+      unfollowEffectOnNewsFeed(user);
+      unfollowEffectOnOrganizationProfileDetails(user);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: true);
+      unfollowEffectOnFollowedOrganizations(user);
     } else {
       if (followablePlace == FollowablePlaces.generalSearch) {
         organizationFollowEffectOnGeneralSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverSearch) {
-        partyFollowEffectOnDiscoverSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverMain) {
-        organizationFollowEffectOnDiscoverMain(user);
-      } else if (followablePlace == FollowablePlaces.discoverSeeAll) {
-        organizationFollowEffectOnDiscoverSeeAll(user);
-        organizationFollowEffectOnDiscoverMain(user);
       } else {
-        organizationFollowEffectOnGeneralSearch(user);
-        organizationFollowEffectOnDiscoverMain(user);
-        organizationFollowEffectOnDiscoverSeeAll(user);
-        followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
-        followEffectOnNewsFeed(user.id!);
+        organizationFollowEffectOnDiscoverSearch(user);
       }
+      organizationFollowEffectOnDiscoverMain(user);
+      organizationFollowEffectOnDiscoverSeeAll(user);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: false);
+      followEffectOnNewsFeed(user.id!);
     }
   }
 
@@ -79,6 +71,17 @@ class OrganizationFollowUnfollowReflectionFunctions {
       partyController.partyDetail?.page?.user?.isFollowed = false;
       partyController.partyDetail?.page?.user?.followersCount =
           (partyController.partyDetail?.page?.user?.followersCount ?? 0) - 1;
+      partyController.update();
+    }
+  }
+
+  ///check for unfollow effect on followed parties if user
+  ///unfollow an party which exits in followed parties
+  static unfollowEffectOnFollowedOrganizations(UserGlobal user) {
+    if (Get.isRegistered<PartyController>()) {
+      PartyController partyController = Get.find<PartyController>();
+      partyController.followingOrganizations
+          ?.removeWhere((element) => element.id == user.id);
       partyController.update();
     }
   }
@@ -168,7 +171,7 @@ class OrganizationFollowUnfollowReflectionFunctions {
 
   ///organization follow effect on discover search
   ///
-  static partyFollowEffectOnDiscoverSearch(UserGlobal user) {
+  static organizationFollowEffectOnDiscoverSearch(UserGlobal user) {
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedOrganizations

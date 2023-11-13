@@ -270,10 +270,9 @@ class ViewPartyScreen extends StatelessWidget {
                                     },
                                   )
                                 : OrganizationStats(
-                                    politicianName:
-                                        partyController.partyDetail?.name ?? "",
-                                    position: partyController
-                                            .partyDetail?.level?.name ??
+                                    politicianName: partyController.partyDetail?.name ??
+                                        "",
+                                    position: partyController.partyDetail?.level?.name ??
                                         "",
                                     followers:
                                         "${partyController.partyDetail?.page?.user?.followersCount}",
@@ -283,22 +282,30 @@ class ViewPartyScreen extends StatelessWidget {
                                         "${partyController.partyDetail?.page?.likesCount}",
                                     volunteers:
                                         "${partyController.partyDetail?.page?.volunteersCount}",
-                                    state: partyController.partyDetail?.ideology != null
+                                    state:
+                                        partyController
+                                                    .partyDetail?.ideology !=
+                                                null
+                                            ? partyController
+                                                    .partyDetail?.ideology?.name ??
+                                                ""
+                                            : "",
+                                    county: partyController
+                                                .partyDetail?.ideology !=
+                                            null
                                         ? partyController
-                                                .partyDetail?.ideology?.name ??
-                                            ""
-                                        : "",
-                                    county: partyController.partyDetail?.ideology != null
-                                        ? partyController.partyDetail?.type?.name ??
+                                                .partyDetail?.type?.name ??
                                             ""
                                         : "",
                                     isPrivateView: isPrivateView,
                                     isLiked: partyController
                                         .partyDetail?.page?.isLiked,
-                                    isFollowed: partyController
-                                        .partyDetail?.page?.isFollowed,
-                                    isEndorsed: partyController
-                                        .partyDetail?.page?.isEndorsed,
+                                    isFollowed:
+                                        partyController.partyDetail?.page?.user
+                                            ?.isFollowed,
+                                    isEndorsed:
+                                        partyController
+                                            .partyDetail?.page?.isEndorsed,
                                     isVolunteered: partyController
                                         .partyDetail?.page?.isVolunteered,
                                     likesOnTap: () {

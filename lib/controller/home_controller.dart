@@ -901,18 +901,10 @@ class HomeController extends GetxController
             ));
 
     if (picked != null && picked != pollCalenderPicker) {
-      String? formattedDate;
       String? toShow;
       pollCalenderPicker = picked;
       var parse = DateTime.parse(pollCalenderPicker.toString());
 
-      formattedDate = formatDate(parse, [
-        yyyy,
-        '-',
-        mm,
-        '-',
-        dd,
-      ]);
       toShow = formatDate(parse, [
         dd,
         ' ',
@@ -998,6 +990,7 @@ class HomeController extends GetxController
       update();
     }
   }
+
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//

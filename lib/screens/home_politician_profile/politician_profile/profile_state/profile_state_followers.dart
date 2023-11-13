@@ -288,7 +288,7 @@ class ProfileStateFollowers extends StatelessWidget {
                                   isGeneralSearch: false);
                             } else {
                               UserGlobal user = statesController
-                                  .statisticsData.last.followers![index];
+                                  .statisticsData.last.followings![index];
                               followUnFollowDataController.followUnFollowOnTap(
                                   user, FollowablePlaces.userFollowersListing,
                                   pageType: PageTypeEnums.User,

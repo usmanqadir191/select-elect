@@ -169,7 +169,7 @@ class ViewVendorScreen extends StatelessWidget {
                             isLiked: vendorController
                                 .vendorOrBusinessDetail?.page?.isLiked,
                             isFollowed: vendorController
-                                .vendorOrBusinessDetail?.page?.isFollowed,
+                                .vendorOrBusinessDetail?.page?.user?.isFollowed,
                             followOnTap: () {
                               UserGlobal user = vendorController
                                   .vendorOrBusinessDetail!.page!.user!;

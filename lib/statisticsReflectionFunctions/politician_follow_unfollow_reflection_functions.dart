@@ -11,6 +11,7 @@ import 'package:select_elect/model/global/discover/discover_politician.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/page.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/statisticsReflectionFunctions/user_follow_unfollow_functions.dart';
 
 class PoliticianFollowUnfollowReflectionFunctions {
   ///main function to reflect the impact of follow or unfollow action
@@ -21,35 +22,28 @@ class PoliticianFollowUnfollowReflectionFunctions {
     if (isUnfollow!) {
       if (followablePlace == FollowablePlaces.generalSearch) {
         politicianUnfollowEffectOnGeneralSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverSeeAll ||
-          followablePlace == FollowablePlaces.discoverMain ||
-          followablePlace == FollowablePlaces.discoverSearch) {
-        politicianUnfollowEffectFromDiscoverSeeAll(user);
-        politicianUnfollowEffectOnDiscover(user);
-      } else if (followablePlace == FollowablePlaces.politicianDetail) {
-        politicianUnfollowEffectOnDiscover(user);
-        politicianUnfollowEffectOnGeneralSearch(user);
-        politicianUnfollowEffectFromDiscoverSeeAll(user);
-        unfollowEffectOnNewsFeed(user);
-        unfollowEffectOnPoliticianProfileDetails(user);
+      } else {
+        politicianUnfollowEffectOnDiscoverSearch(user);
       }
+      politicianUnfollowEffectOnDiscoverMain(user);
+      politicianUnfollowEffectFromDiscoverSeeAll(user);
+      unfollowEffectOnNewsFeed(user);
+      unfollowEffectOnPoliticianProfileDetails(user);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: true);
+      unfollowEffectOnFollowedPoliticians(user);
     } else {
       if (followablePlace == FollowablePlaces.generalSearch) {
         politicianFollowEffectOnGeneralSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverSearch) {
-        politicianFollowEffectOnDiscoverSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverMain) {
-        politicianFollowEffectOnDiscoverMain(user);
-      } else if (followablePlace == FollowablePlaces.discoverSeeAll) {
-        politicianFollowEffectOnDiscoverSeeAll(user);
-        politicianFollowEffectOnDiscoverMain(user);
       } else {
-        politicianFollowEffectOnGeneralSearch(user);
-        politicianFollowEffectOnDiscoverMain(user);
-        politicianFollowEffectOnDiscoverSeeAll(user);
-        followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
-        followEffectOnNewsFeed(user.id!);
+        politicianFollowEffectOnDiscoverSearch(user);
       }
+      politicianFollowEffectOnDiscoverMain(user);
+      politicianFollowEffectOnDiscoverSeeAll(user);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUSerFollowingsList(user);
+      followEffectOnNewsFeed(user.id!);
+      followEffectOnPoliticianProfileDetails(user);
     }
   }
 
@@ -62,12 +56,14 @@ class PoliticianFollowUnfollowReflectionFunctions {
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedPoliticians
-        ?.map((element) {
+        ?.every((element) {
       if (element.page?.user?.id == user.id) {
         element.page?.user?.isFollowed = false;
         element.page?.user?.followersCount =
             (element.page?.user?.followersCount ?? 0) - 1;
       }
+      discoverSearchController.update();
+      return true;
     });
   }
 
@@ -86,9 +82,21 @@ class PoliticianFollowUnfollowReflectionFunctions {
     }
   }
 
+  ///check for unfollow effect on followed politicians if user
+  ///unfollow an politician which exits in followed politicians
+  static unfollowEffectOnFollowedPoliticians(UserGlobal user) {
+    if (Get.isRegistered<PoliticianController>()) {
+      PoliticianController politicianController =
+          Get.find<PoliticianController>();
+      politicianController.followingPoliticians
+          ?.removeWhere((element) => element.id == user.id);
+      politicianController.update();
+    }
+  }
+
   ///unfollow effect on discover main, and discover search screen
   ///
-  static politicianUnfollowEffectOnDiscover(UserGlobal user) {
+  static politicianUnfollowEffectOnDiscoverMain(UserGlobal user) {
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     if (discoverSearchController.discoverMainModel != null &&
@@ -123,6 +131,34 @@ class PoliticianFollowUnfollowReflectionFunctions {
           ),
           page: page,
           followers: user.followersCount,
+        ));
+      }
+    }
+    discoverSearchController.update();
+  }
+
+  ///unfollow effect on discover search screen
+  ///
+  static politicianUnfollowEffectOnDiscoverSearch(UserGlobal user) {
+    DiscoverSearchController discoverSearchController =
+        Get.find<DiscoverSearchController>();
+    if (discoverSearchController.discoverSearchModel != null &&
+        discoverSearchController.discoverSearchModel?.suggestedPoliticians !=
+            null) {
+      discoverSearchController.discoverSearchModel?.suggestedPoliticians ??= [];
+      if (user.firstName!
+          .startsWith(discoverSearchController.searchController.text)) {
+        Page? page = user.page;
+        page?.user = user;
+        page?.user?.followersCount = (page.user?.followersCount ?? 0) - 1;
+        page?.user?.isFollowed = false;
+        discoverSearchController.discoverSearchModel?.suggestedPoliticians
+            ?.add(DiscoverPolitician(
+          politicianDetails: GlobalPoliticianModel(
+            id: page?.pageableId,
+          ),
+          page: page,
+          followers: page?.user?.followersCount,
         ));
       }
     }
@@ -185,15 +221,15 @@ class PoliticianFollowUnfollowReflectionFunctions {
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedPoliticians
-        ?.map((element) {
+        ?.every((element) {
       if (element.page?.user?.id == user.id) {
         element.page?.user?.isFollowed = true;
         element.page?.user?.followersCount =
             (element.page?.user?.followersCount ?? 0) + 1;
       }
+      discoverSearchController.update();
+      return true;
     });
-    politicianFollowEffectOnDiscoverMain(user);
-    discoverSearchController.update();
   }
 
   ///politician follow effect on discover main model
@@ -230,49 +266,57 @@ class PoliticianFollowUnfollowReflectionFunctions {
 
   ///followUnfollowEffectOnFollowingsListing
   ///
-  static followUnFollowEffectOnUSerFollowingsList({bool? isUnfollow = false}) {
+  static followUnFollowEffectOnUSerFollowingsList(UserGlobal user,
+      {bool? isUnfollow = false}) {
     if (Get.isRegistered<ProfileViewController>() &&
         Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
+      ProfileViewController profileViewController =
+          Get.find<ProfileViewController>();
       log("in profile view followings counter setter");
       if (isUnfollow!) {
-        Get.find<ProfileViewController>()
-            .userProfileDetailsList
-            .last
-            .userGlobal
-            ?.followingsCount = (Get.find<ProfileViewController>()
-                    .userProfileDetailsList
-                    .last
-                    .userGlobal!
-                    .followingsCount ??
-                0) -
-            1;
+        profileViewController.userProfileDetailsList.map((e) {
+          if (e.userGlobal?.id == user.id) {
+            e.userGlobal?.followersCount =
+                (e.userGlobal?.followersCount ?? 0) - 1;
+            e.userGlobal?.isFollowed = false;
+          }
+          profileViewController.update();
+        });
+        if (Get.isRegistered<StatesController>()) {
+          StatesController statesController = StatesController();
+          statesController.statisticsData.map((e) {
+            if (e.userId == user.id) {
+              statesController.statisticsData.every((e) {
+                e.followings?.removeWhere((element) => element.id == user.id);
+                statesController.update();
+                return true;
+              });
+            }
+          });
+        }
       } else {
-        Get.find<ProfileViewController>()
-            .userProfileDetailsList
-            .last
-            .userGlobal
-            ?.followingsCount = (Get.find<ProfileViewController>()
-                    .userProfileDetailsList
-                    .last
-                    .userGlobal!
-                    .followingsCount ??
-                0) +
-            1;
+        profileViewController.userProfileDetailsList.map((e) {
+          if (e.userGlobal?.id == user.id) {
+            e.userGlobal?.followersCount =
+                (e.userGlobal?.followersCount ?? 0) + 1;
+            e.userGlobal?.isFollowed = true;
+          }
+          profileViewController.update();
+        });
+        if (Get.isRegistered<StatesController>()) {
+          StatesController statesController = StatesController();
+          statesController.statisticsData.map((e) {
+            if (e.userId == user.id) {
+              statesController.statisticsData.every((e) {
+                e.followings?.add(user);
+                return true;
+              });
+              statesController.update();
+            }
+          });
+          Get.find<StatesController>().update();
+        }
       }
-      Get.find<ProfileViewController>().update();
-    }
-    if (Get.isRegistered<StatesController>()) {
-      log("in states followings counter setter");
-      if (isUnfollow!) {
-        Get.find<StatesController>().statisticsData.last.followingsCount =
-            Get.find<StatesController>().statisticsData.last.followingsCount! -
-                1;
-      } else {
-        Get.find<StatesController>().statisticsData.last.followingsCount =
-            Get.find<StatesController>().statisticsData.last.followingsCount! +
-                1;
-      }
-      Get.find<StatesController>().update();
     }
   }
 
@@ -296,12 +340,15 @@ class PoliticianFollowUnfollowReflectionFunctions {
     if (Get.isRegistered<PoliticianController>()) {
       PoliticianController politicianController =
           Get.find<PoliticianController>();
-      politicianController.politicianDetail?.page?.user?.isFollowed = true;
-      politicianController.politicianDetail?.page?.user?.followersCount =
-          (politicianController.politicianDetail?.page?.user?.followersCount ??
-                  0) +
-              1;
-      politicianController.update();
+      if (politicianController.politicianDetail?.page?.user?.id == user.id) {
+        politicianController.politicianDetail?.page?.user?.isFollowed = true;
+        politicianController.politicianDetail?.page?.user?.followersCount =
+            (politicianController
+                        .politicianDetail?.page?.user?.followersCount ??
+                    0) +
+                1;
+        politicianController.update();
+      }
     }
   }
 }

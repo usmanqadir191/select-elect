@@ -12,6 +12,7 @@ import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/statisticsReflectionFunctions/user_follow_unfollow_functions.dart';
 
 class BusinessFollowUnfollowReflectionFunctions {
   ///main function to reflect the impact of follow or unfollow action
@@ -32,8 +33,10 @@ class BusinessFollowUnfollowReflectionFunctions {
         businessUnfollowEffectOnGeneralSearch(user);
         businessUnfollowEffectFromDiscoverSeeAll(user);
         unfollowEffectOnNewsFeed(user);
-        unfollowEffectOnBusinessProfileDetails(user);
       }
+      followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: true);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: true);
     } else {
       if (followablePlace == FollowablePlaces.generalSearch) {
         businessFollowEffectOnGeneralSearch(user);
@@ -48,9 +51,12 @@ class BusinessFollowUnfollowReflectionFunctions {
         businessFollowEffectOnGeneralSearch(user);
         businessFollowEffectOnDiscoverMain(user);
         businessFollowEffectOnDiscoverSeeAll(user);
-        followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
         followEffectOnNewsFeed(user.id!);
       }
+      unfollowEffectOnFollowedBusiness(user);
+      followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: false);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUSerFollowingsList(user);
     }
   }
 
@@ -163,6 +169,17 @@ class BusinessFollowUnfollowReflectionFunctions {
     });
   }
 
+  ///check for unfollow effect on followed businesses if user
+  ///unfollow an business which exits in followed businesses
+  static unfollowEffectOnFollowedBusiness(UserGlobal user) {
+    if (Get.isRegistered<VendorController>()) {
+      VendorController vendorController = Get.find<VendorController>();
+      vendorController.followingVendors
+          ?.removeWhere((element) => element.id == user.id);
+      vendorController.update();
+    }
+  }
+
   ///user follow effect functions
   ///
 
@@ -226,34 +243,39 @@ class BusinessFollowUnfollowReflectionFunctions {
 
   ///followUnfollowEffectOnFollowingsListing
   ///
-  static followUnFollowEffectOnUSerFollowingsList({bool? isUnfollow = false}) {
+  static followUnFollowEffectOnUSerFollowingsList(UserGlobal user,
+      {bool? isUnfollow = false}) {
     if (Get.isRegistered<ProfileViewController>() &&
         Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
       log("in profile view followings counter setter");
       if (isUnfollow!) {
-        Get.find<ProfileViewController>()
-            .userProfileDetailsList
-            .last
-            .userGlobal
-            ?.followingsCount = (Get.find<ProfileViewController>()
-                    .userProfileDetailsList
-                    .last
-                    .userGlobal!
-                    .followingsCount ??
-                0) -
-            1;
+        Get.find<ProfileViewController>().userProfileDetailsList.map((element) {
+          if (element.userGlobal?.id == user.id) {
+            element.userGlobal?.followersCount =
+                (element.userGlobal?.followersCount ?? 0) - 1;
+          }
+          Get.find<ProfileViewController>().update();
+        });
+        if (Get.isRegistered<StatesController>()) {
+          Get.find<StatesController>().statisticsData.map((e) {
+            e.followings?.removeWhere((element) => element.id == user.id);
+          });
+          Get.find<StatesController>().update();
+        }
       } else {
-        Get.find<ProfileViewController>()
-            .userProfileDetailsList
-            .last
-            .userGlobal
-            ?.followingsCount = (Get.find<ProfileViewController>()
-                    .userProfileDetailsList
-                    .last
-                    .userGlobal!
-                    .followingsCount ??
-                0) +
-            1;
+        Get.find<ProfileViewController>().userProfileDetailsList.map((element) {
+          if (element.userGlobal?.id == user.id) {
+            element.userGlobal?.followersCount =
+                (element.userGlobal?.followersCount ?? 0) + 1;
+          }
+          Get.find<ProfileViewController>().update();
+        });
+        if (Get.isRegistered<StatesController>()) {
+          Get.find<StatesController>().statisticsData.map((e) {
+            e.followings?.add(user);
+          });
+          Get.find<StatesController>().update();
+        }
       }
       Get.find<ProfileViewController>().update();
     }

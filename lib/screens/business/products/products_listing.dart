@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
-import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/product_components/common_product_card.dart';
@@ -65,8 +63,8 @@ class ProductsListing extends StatelessWidget {
                         crossAxisSpacing: 12.w),
                     physics: const ClampingScrollPhysics(),
                     shrinkWrap: false,
-                    padding:
-                        EdgeInsets.only(left: 16.w, right: 16.w, top: 12.h, bottom: 70.h),
+                    padding: EdgeInsets.only(
+                        left: 16.w, right: 16.w, top: 12.h, bottom: 70.h),
                     itemBuilder: (context, index) {
                       return CommonProductCard(
                         name: 'American Hand Flag',
@@ -92,7 +90,8 @@ class ProductsListing extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Container(
-                      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      decoration:
+                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
                         CustomBoxShadow.boxShadow(
                             color: AppColors.primary700.withOpacity(
                               0.32,

@@ -61,8 +61,13 @@ class ProfileViewController extends GetxController
   ///function to go to user details screen
   ///
   goToUserDetailsScreen(UserGlobal userGlobal,
-      {bool removeController = false, isPublicView = true}) {
-    addDataToUserProfileDetailsList(userGlobal, isPublicView);
+      {bool removeController = false, isPublicView = true}) async {
+    Util.showLoading(AppTexts.gettingProfileDetails);
+    GeneralResponseModel? generalResponseModel =
+        await Get.find<UserController>().getUserDetailsRequest(userGlobal.id!);
+    Util.dismiss();
+    addDataToUserProfileDetailsList(
+        UserGlobal.fromJson(generalResponseModel?.data), isPublicView);
     Get.toNamed(routesUserProfile,
             arguments: userProfileDetailsList.length - 1)!
         .then((value) {
@@ -217,7 +222,7 @@ class ProfileViewController extends GetxController
     int? elementIndex = userProfileDetailsList[index]
         .timelineListing!
         .indexWhere((element) => element.id == globalTimelineModel?.id);
-    if (elementIndex != null && elementIndex != -1) {
+    if (elementIndex != -1) {
       userProfileDetailsList[index].timelineListing?[elementIndex].isExpanded =
           false;
     }
@@ -276,7 +281,7 @@ class ProfileViewController extends GetxController
         id,
         page: updatePage!
             ? (userProfileDetailsList[index].mediaPagination!.currentPage! + 1)
-            : null,
+            : 1,
       );
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {

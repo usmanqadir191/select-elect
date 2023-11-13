@@ -206,18 +206,15 @@ class CommonRepository extends ApiHelper {
   }
 
   ///function to endorse a page
-  Future<GeneralResponseModel?>? endorseRepoFunction(String endorseableType,
-      int endorsedableId, int endorsementableId, String comment,
-      {endorsementableType = "User"}) async {
+  Future<GeneralResponseModel?>? endorseRepoFunction(
+      int endorsedId, int endorsementId, String comment) async {
     try {
       dynamic resultData = await super.post(
           "endorse",
           super.getApiUrls()[endorse]!,
           super.getAuthHeader(), <String, dynamic>{
-        "endorsedable_id": endorsedableId,
-        "endorsedable_type": endorseableType,
-        "endorsementable_id": endorsementableId,
-        "endorsementable_type": endorsementableType,
+        "endorsed_id": endorsedId,
+        "endorsement_id": endorsementId,
         "endorsement_comment": comment
       });
       return GeneralResponseModel.fromJson(resultData);

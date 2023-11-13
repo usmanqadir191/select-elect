@@ -113,7 +113,6 @@ class HomeRepository extends ApiHelper {
                   page: page, perPage: perPage, isGeneral: true)),
           super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
-      return null;
     } catch (e) {
       log("Exception in get newsfeed repo => ${e.toString()}");
       return null;

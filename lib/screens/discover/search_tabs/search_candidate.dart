@@ -136,8 +136,11 @@ class SearchCandidate extends StatelessWidget {
                                             followUnFollowDataController
                                                 .followUnFollowOnTap(
                                                     user,
-                                                    FollowablePlaces
-                                                        .discoverSearch,
+                                                    isGeneral == true
+                                                        ? FollowablePlaces
+                                                            .generalSearch
+                                                        : FollowablePlaces
+                                                            .discoverSearch,
                                                     pageType: PageTypeEnums
                                                         .Politician,
                                                     isGeneralSearch: isGeneral);
@@ -293,8 +296,11 @@ class SearchCandidate extends StatelessWidget {
                                           followUnFollowDataController
                                               .followUnFollowOnTap(
                                                   user,
-                                                  FollowablePlaces
-                                                      .discoverSearch,
+                                                  isGeneral == true
+                                                      ? FollowablePlaces
+                                                          .generalSearch
+                                                      : FollowablePlaces
+                                                          .discoverSearch,
                                                   pageType: PageTypeEnums
                                                       .Organization,
                                                   isGeneralSearch: isGeneral);
@@ -448,8 +454,11 @@ class SearchCandidate extends StatelessWidget {
                                           followUnFollowDataController
                                               .followUnFollowOnTap(
                                                   user,
-                                                  FollowablePlaces
-                                                      .discoverSearch,
+                                                  isGeneral == true
+                                                      ? FollowablePlaces
+                                                          .generalSearch
+                                                      : FollowablePlaces
+                                                          .discoverSearch,
                                                   pageType: PageTypeEnums
                                                       .Political_Party,
                                                   isGeneralSearch: isGeneral);
@@ -604,8 +613,12 @@ class SearchCandidate extends StatelessWidget {
                                           followUnFollowDataController
                                               .followUnFollowOnTap(
                                                   user,
-                                                  FollowablePlaces
-                                                      .discoverSearch,
+                                                  isGeneral ==
+                                                          true
+                                                      ? FollowablePlaces
+                                                          .generalSearch
+                                                      : FollowablePlaces
+                                                          .discoverSearch,
                                                   pageType:
                                                       PageTypeEnums.Business,
                                                   isGeneralSearch: isGeneral);

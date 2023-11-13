@@ -403,6 +403,7 @@ class DiscoverScreen extends StatelessWidget {
                                       .discoverMainModel
                                       ?.suggestedPoliticians?[index]
                                       .page
+                                      ?.user
                                       ?.followersCount
                                       ?.toString() ??
                                   "0",
@@ -810,6 +811,7 @@ class DiscoverScreen extends StatelessWidget {
                                         .discoverMainModel
                                         ?.suggestedOrganizations?[index]
                                         .page
+                                        ?.user
                                         ?.followersCount
                                         ?.toString() ??
                                     "0",
@@ -831,6 +833,7 @@ class DiscoverScreen extends StatelessWidget {
                                             .discoverMainModel
                                             ?.suggestedOrganizations?[index]
                                             .page
+                                            ?.user
                                             ?.isFollowed ==
                                         true
                                     ? 1
@@ -961,6 +964,7 @@ class DiscoverScreen extends StatelessWidget {
                                         .discoverMainModel
                                         ?.suggestedVendors?[index]
                                         .page
+                                        ?.user
                                         ?.followersCount
                                         ?.toString() ??
                                     "0",
@@ -968,6 +972,7 @@ class DiscoverScreen extends StatelessWidget {
                                             .discoverMainModel
                                             ?.suggestedVendors?[index]
                                             .page
+                                            ?.user
                                             ?.isFollowed ==
                                         true
                                     ? 1

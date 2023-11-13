@@ -18,7 +18,9 @@ class LocationBottomSheetData extends StatelessWidget {
   LocationBottomSheetData({
     super.key,
   });
-  GlobalKey<FormState> formKey = GlobalKey();
+
+  final GlobalKey<FormState> formKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<JobBoardController>(builder: (jobController) {
@@ -92,14 +94,18 @@ class LocationBottomSheetData extends StatelessWidget {
               label: AppTexts.state,
               hintText: Text(
                 AppTexts.egArizona,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
-              validator: (value) {},
+              validator: (value) {
+                ///TODO of validator
+                return null;
+              },
               isRequired: false,
               items: Get.find<AppConfigController>()
                   .states
-                  .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
+                  .map((GlobalStateModel item) =>
+                      DropdownMenuItem<GlobalStateModel>(
                         value: item,
                         child: Text(
                           item.state!,
@@ -108,16 +114,21 @@ class LocationBottomSheetData extends StatelessWidget {
                       ))
                   .toList(),
               onChanged: (dynamic value) {
-                for (int i = 0; i < Get.find<AppConfigController>().states.length; i++) {
+                for (int i = 0;
+                    i < Get.find<AppConfigController>().states.length;
+                    i++) {
                   if (Get.find<AppConfigController>().states[i].state ==
                       value.state.toString()) {
                     jobController.cityList =
-                        Get.find<AppConfigController>().states[i].stateCities ?? [];
+                        Get.find<AppConfigController>().states[i].stateCities ??
+                            [];
                     jobController.update();
                   }
+                  return;
                 }
                 jobController.jobSearchModel.value.state = value.id;
-                jobController.jobSearchModel.value.stateName = value.state.toString();
+                jobController.jobSearchModel.value.stateName =
+                    value.state.toString();
                 jobController.update();
               },
             ),
@@ -129,10 +140,13 @@ class LocationBottomSheetData extends StatelessWidget {
               label: AppTexts.city,
               hintText: Text(
                 AppTexts.egArizona,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
-              validator: (value) {},
+              validator: (value) {
+                ///TODO of validator
+                return;
+              },
               isRequired: false,
               items: jobController.cityList
                   .map((GlobalCityModel i) => DropdownMenuItem<GlobalCityModel>(
@@ -146,7 +160,8 @@ class LocationBottomSheetData extends StatelessWidget {
                   .toList(),
               onChanged: (dynamic value) {
                 jobController.jobSearchModel.value.city = value.id;
-                jobController.jobSearchModel.value.cityName = value.name.toString();
+                jobController.jobSearchModel.value.cityName =
+                    value.name.toString();
                 jobController.update();
               },
             ),

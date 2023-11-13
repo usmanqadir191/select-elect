@@ -489,6 +489,38 @@ class UserController extends GetxController
     }
   }
 
+  ///API function to get user/voter profile details
+  ///
+  Future<GeneralResponseModel?> getUserDetailsRequest(int id,
+      {bool? isPrivate = false, bool? getUserTimeline = true}) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await UserRepository().getProfileDetailRepo(id);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        if (isPrivate!) {
+          saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),
+              isUpdate: true);
+        }
+        Util.dismiss();
+        update();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log("Exception in get user profile details $e");
+      Util.dismiss();
+      return null;
+    }
+  }
+
   ///API function to update user/voter profile
   ///
   Future<GeneralResponseModel?> updateUserVoterProfile(

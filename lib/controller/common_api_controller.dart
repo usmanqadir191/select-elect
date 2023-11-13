@@ -278,15 +278,12 @@ class CommonApiController extends GetxController implements GetxService {
   ///api request to endorse a page, user or anything else
   ///
   Future<GeneralResponseModel?> endorseRequest(String endorsedableType,
-      int endorsedableId, int endorsementableId, String comment,
-      {String? endorsementableType = "User",
-      PageTypeEnums? pageTypeEnums = PageTypeEnums.Politician}) async {
+      int endorsedId, int endorsementId, String comment,
+      {PageTypeEnums? pageTypeEnums = PageTypeEnums.Politician}) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .endorseRepoFunction(
-              endorsedableType, endorsedableId, endorsementableId, comment,
-              endorsementableType: endorsementableType);
+          .endorseRepoFunction(endorsedId, endorsementId, comment);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         Get.put(PoliticianController(isPrivateView: false.obs));
@@ -519,7 +516,6 @@ class CommonApiController extends GetxController implements GetxService {
     } catch (e) {
       log("exception in get related issues => ${e.toString()}");
     }
-    relatedIssues ??= [];
     return null;
   }
 

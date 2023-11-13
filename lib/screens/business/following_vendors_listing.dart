@@ -93,7 +93,7 @@ class FollowingVendorsListing extends StatelessWidget {
                                   },
                                   followOnTap: () {
                                     UserGlobal user = vendorController
-                                        .followingVendors![index].page!.user!;
+                                        .followingVendors![index];
                                     user.page = vendorController
                                         .followingVendors![index].page;
                                     followUnFollowDataController

@@ -69,7 +69,6 @@ class StatesController extends GetxController {
     profileStatisticsModel.followingsCount = userGlobal.followingsCount ?? 0;
     profileStatisticsModel.endorsedCount = userGlobal.endorsedCount ?? 0;
     profileStatisticsModel.volunteeredCount = userGlobal.volunteeredCount ?? 0;
-    statisticsData ??= [];
     statisticsData.add(profileStatisticsModel);
     update();
   }

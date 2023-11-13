@@ -12,7 +12,9 @@ import 'package:select_elect/screens/components/text_field/common_textfield_with
 
 class BusinessCategorySearch extends StatelessWidget {
   BusinessCategorySearch({super.key});
-  GlobalKey<FormState> formKey = GlobalKey();
+
+  final GlobalKey<FormState> formKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -47,7 +49,8 @@ class BusinessCategorySearch extends StatelessWidget {
               outerLabelText: AppTexts.category,
               isRequired: false,
               hintText: "e.g. Clothing",
-              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
               onSaved: (value) {
                 // jobController.jobSearchModel.value.state = value ?? null;
                 // jobController.update();
@@ -67,7 +70,8 @@ class BusinessCategorySearch extends StatelessWidget {
               outerLabelText: AppTexts.subCategory,
               isRequired: false,
               hintText: "e.g. Shirt",
-              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
               onSaved: (value) {
                 // jobController.jobSearchModel.value.city = value ?? null;
                 // jobController.update();

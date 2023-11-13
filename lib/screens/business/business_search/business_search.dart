@@ -5,12 +5,10 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/screens/business/business_search/business_category.dart';
 import 'package:select_elect/screens/business/business_search/business_location.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
-import 'package:select_elect/screens/components/job_components/location_bottomsheet_data.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -35,7 +33,8 @@ class BusinessSearch extends StatelessWidget {
               prefixHeight: 10,
               autoFocused: false,
               prefixWidth: 10,
-              contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
               fillColor: AppColors.generalBG1,
               onSaved: (value) {},
               validator: (value) {
@@ -122,7 +121,7 @@ class BusinessSearch extends StatelessWidget {
                       name: "UserName",
                       followers: '3.5k',
                       imageUrl: "",
-                      errorImage: splitFullNameToFirstAndLastName("AB Ac" ?? ""),
+                      errorImage: splitFullNameToFirstAndLastName("AB Ac"),
                       about:
                           "In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content. ",
                       followOnTap: () {

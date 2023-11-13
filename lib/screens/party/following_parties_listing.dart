@@ -89,7 +89,7 @@ class FollowingPartiesListing extends StatelessWidget {
                                   },
                                   followOnTap: () {
                                     UserGlobal user = partyController
-                                        .followingParties![index].page!.user!;
+                                        .followingParties![index];
                                     user.page = partyController
                                         .followingParties![index].page!;
                                     followUnFollowDataController

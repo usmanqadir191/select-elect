@@ -22,13 +22,13 @@ class FollowUnFollowDataController extends GetxController
     implements GetxService {
   followUnFollowOnTap(UserGlobal user, FollowablePlaces followablePlace,
       {PageTypeEnums? pageType = PageTypeEnums.Politician,
-      bool? isGeneralSearch = false}) {
+      bool? isGeneralSearch = false}) async {
     if (user.isFollowed == true) {
-      unFollowOnTap(user, Get.find<UserController>().userModel.value.id!,
+      await unFollowOnTap(user, Get.find<UserController>().userModel.value.id!,
           followablePlace, pageType!,
           isGeneralSearch: isGeneralSearch);
     } else {
-      followOnTap(
+      await followOnTap(
         user,
         Get.find<UserController>().userModel.value.id!,
         followablePlace,

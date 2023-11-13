@@ -236,7 +236,10 @@ class PoliticianProfile extends StatelessWidget {
                                     : null,
                                 positionDate: "(Jan 20, 2021 – Present)",
                                 followers: politicianController
-                                    .politicianDetail!.page!.followersCount
+                                    .politicianDetail!
+                                    .page!
+                                    .user!
+                                    .followersCount
                                     .toString(),
                                 endorsedCount: politicianController
                                         .politicianDetail!.page!.endorsedCount
@@ -271,6 +274,7 @@ class PoliticianProfile extends StatelessWidget {
                                 isFollowed: politicianController
                                             .politicianDetail
                                             ?.page
+                                            ?.user
                                             ?.isFollowed ==
                                         true
                                     ? 1

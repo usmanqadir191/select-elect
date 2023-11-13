@@ -17,7 +17,9 @@ class SalaryBottomSheetData extends StatelessWidget {
   SalaryBottomSheetData({
     super.key,
   });
-  GlobalKey<FormState> formKey = GlobalKey();
+
+  final GlobalKey<FormState> formKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<JobBoardController>(builder: (jobController) {
@@ -54,14 +56,22 @@ class SalaryBottomSheetData extends StatelessWidget {
               label: AppTexts.salaryType,
               hintText: Text(
                 AppTexts.select,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
-              items: Get.find<AppConfigController>().jobSalaryType.keys.map((key) {
+              items:
+                  Get.find<AppConfigController>().jobSalaryType.keys.map((key) {
                 return DropdownMenuItem<String>(
-                  value: Get.find<AppConfigController>().jobSalaryType[key].toString(),
+                  value: Get.find<AppConfigController>()
+                      .jobSalaryType[key]
+                      .toString(),
                   child: Text(
-                    key.replaceAll('_', ' ').toString().toLowerCase().capitalize ?? "",
+                    key
+                            .replaceAll('_', ' ')
+                            .toString()
+                            .toLowerCase()
+                            .capitalize ??
+                        "",
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyle.bodyNormalRegular,
@@ -91,16 +101,18 @@ class SalaryBottomSheetData extends StatelessWidget {
                       isRequired: false,
                       hintText: AppTexts.min,
                       showLabel: false,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
-                        jobController.jobSearchModel.value.minSalary = value ?? null;
+                        jobController.jobSearchModel.value.minSalary =
+                            value ?? null;
                       },
                       validator: (value) {
                         return null;
                       },
                       onChanged: (value) {
-                        jobController.jobSearchModel.value.minSalary = value ?? null;
+                        jobController.jobSearchModel.value.minSalary =
+                            value ?? null;
                         jobController.update();
                       },
                       filled: false),
@@ -114,17 +126,19 @@ class SalaryBottomSheetData extends StatelessWidget {
                       isRequired: false,
                       hintText: AppTexts.max,
                       showLabel: false,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
-                        jobController.jobSearchModel.value.maxSalary = value ?? null;
+                        jobController.jobSearchModel.value.maxSalary =
+                            value ?? null;
                         jobController.update();
                       },
                       validator: (value) {
                         return null;
                       },
                       onChanged: (value) {
-                        jobController.jobSearchModel.value.maxSalary = value ?? null;
+                        jobController.jobSearchModel.value.maxSalary =
+                            value ?? null;
                         jobController.update();
                       },
                       filled: false),
@@ -138,12 +152,14 @@ class SalaryBottomSheetData extends StatelessWidget {
               width: double.infinity,
               child: MainButton(
                 title: AppTexts.apply,
-                isActive: jobController.jobSearchModel.value.salaryType != null ||
+                isActive: jobController.jobSearchModel.value.salaryType !=
+                            null ||
                         jobController.jobSearchModel.value.maxSalary != null ||
                         jobController.jobSearchModel.value.minSalary != null
                     ? true
                     : false,
-                textColor: jobController.jobSearchModel.value.salaryType != null ||
+                textColor: jobController.jobSearchModel.value.salaryType !=
+                            null ||
                         jobController.jobSearchModel.value.maxSalary != null ||
                         jobController.jobSearchModel.value.minSalary != null
                     ? AppColors.white

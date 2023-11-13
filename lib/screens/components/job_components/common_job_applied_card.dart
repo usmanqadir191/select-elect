@@ -9,6 +9,7 @@ import 'package:select_elect/utils/extra_function.dart';
 class CommonJobAppliedCard extends StatelessWidget {
   final String title, cityState, status;
   final Function() applyOnTap;
+
   const CommonJobAppliedCard(
       {super.key,
       required this.title,
@@ -70,7 +71,7 @@ class CommonJobAppliedCard extends StatelessWidget {
                       "https://plus.unsplash.com/premium_photo-1664474619075-644dd191935f?auto=format&fit=crop&q=80&w=2938&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
                   width: 24.h,
                   height: 24.h,
-                  errorImg: splitFullNameToFirstAndLastName("Job" ?? ""),
+                  errorImg: splitFullNameToFirstAndLastName("Job"),
                   isPending: false,
                 ),
               ),

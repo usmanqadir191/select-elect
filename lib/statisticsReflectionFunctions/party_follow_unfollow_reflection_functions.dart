@@ -1,16 +1,13 @@
-import 'dart:developer';
-
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
-import 'package:select_elect/controller/profile_view_controller.dart';
-import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/statisticsReflectionFunctions/user_follow_unfollow_functions.dart';
 
 class PartyFollowUnfollowReflectionFunctions {
   ///main function to reflect the impact of follow or unfollow action
@@ -21,35 +18,28 @@ class PartyFollowUnfollowReflectionFunctions {
     if (isUnfollow!) {
       if (followablePlace == FollowablePlaces.generalSearch) {
         partyUnfollowEffectOnGeneralSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverSeeAll ||
-          followablePlace == FollowablePlaces.discoverMain ||
-          followablePlace == FollowablePlaces.discoverSearch) {
-        partyUnfollowEffectFromDiscoverSeeAll(user);
-        partyUnfollowEffectOnDiscover(user);
-      } else if (followablePlace == FollowablePlaces.politicianDetail) {
-        partyUnfollowEffectOnDiscover(user);
-        partyUnfollowEffectOnGeneralSearch(user);
-        partyUnfollowEffectFromDiscoverSeeAll(user);
-        unfollowEffectOnNewsFeed(user);
-        unfollowEffectOnPartyProfileDetails(user);
+      } else {
+        partyFollowEffectOnDiscoverSearch(user);
       }
+      partyUnfollowEffectFromDiscoverSeeAll(user);
+      partyUnfollowEffectOnDiscover(user);
+      unfollowEffectOnFollowedParties(user);
+      unfollowEffectOnNewsFeed(user);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: true);
+      unfollowEffectOnFollowedParties(user);
     } else {
       if (followablePlace == FollowablePlaces.generalSearch) {
         partyFollowEffectOnGeneralSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverSearch) {
-        partyFollowEffectOnDiscoverSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverMain) {
-        partyFollowEffectOnDiscoverMain(user);
-      } else if (followablePlace == FollowablePlaces.discoverSeeAll) {
-        partyFollowEffectOnDiscoverSeeAll(user);
-        partyFollowEffectOnDiscoverMain(user);
       } else {
-        partyFollowEffectOnGeneralSearch(user);
-        partyFollowEffectOnDiscoverMain(user);
-        partyFollowEffectOnDiscoverSeeAll(user);
-        followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
-        followEffectOnNewsFeed(user.id!);
+        partyFollowEffectOnDiscoverSearch(user);
       }
+      partyFollowEffectOnDiscoverSeeAll(user);
+      partyFollowEffectOnDiscoverMain(user);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUSerFollowingsList(user);
+      followEffectOnNewsFeed(user.id!);
+      followEffectOnFollowedParties(user);
     }
   }
 
@@ -62,12 +52,14 @@ class PartyFollowUnfollowReflectionFunctions {
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedParties
-        ?.map((element) {
+        ?.every((element) {
       if (element.page?.user?.id == user.id) {
         element.page?.user?.isFollowed = false;
         element.page?.user?.followersCount =
             (element.page?.user?.followersCount ?? 0) - 1;
       }
+      discoverSearchController.update();
+      return true;
     });
   }
 
@@ -95,6 +87,8 @@ class PartyFollowUnfollowReflectionFunctions {
           10) {
         Page? page = user.page;
         page?.user = user;
+        page?.user?.isFollowed = false;
+        page?.user?.followersCount = (page.user?.followersCount ?? 0) - 1;
         discoverSearchController.discoverMainModel?.suggestedParties
             ?.add(DiscoverPartyModel(
           details: GlobalVendorModel(id: page?.pageableId),
@@ -102,24 +96,18 @@ class PartyFollowUnfollowReflectionFunctions {
         ));
       }
     }
-    if (discoverSearchController.discoverSearchModel != null &&
-        discoverSearchController.discoverSearchModel?.suggestedParties !=
-            null) {
-      discoverSearchController.discoverSearchModel?.suggestedParties ??= [];
-      if (user.firstName!
-          .startsWith(discoverSearchController.searchController.text)) {
-        Page? page = user.page;
-        page?.user = user;
-        discoverSearchController.discoverSearchModel?.suggestedParties
-            ?.add(DiscoverPartyModel(
-          details: GlobalVendorModel(
-            id: page?.pageableId,
-          ),
-          page: page,
-        ));
-      }
-    }
     discoverSearchController.update();
+  }
+
+  ///check for unfollow effect on followed parties if user
+  ///unfollow an party which exits in followed parties
+  static unfollowEffectOnFollowedParties(UserGlobal user) {
+    if (Get.isRegistered<PartyController>()) {
+      PartyController partyController = Get.find<PartyController>();
+      partyController.followingParties
+          ?.removeWhere((element) => element.id == user.id);
+      partyController.update();
+    }
   }
 
   ///party unfollow effect discover see all parties
@@ -135,6 +123,8 @@ class PartyFollowUnfollowReflectionFunctions {
               10) {
         Page? page = user.page;
         page?.user = user;
+        page?.user?.followersCount = (page.user?.followersCount ?? 0) - 1;
+        page?.user?.isFollowed = false;
         discoverSearchController.suggestedPartiesListing!
             .add(DiscoverPartyModel(
           details: GlobalVendorModel(id: page?.pageableId),
@@ -178,14 +168,15 @@ class PartyFollowUnfollowReflectionFunctions {
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedParties
-        ?.map((element) {
+        ?.every((element) {
       if (element.page?.user?.id == user.id) {
         element.page?.user?.isFollowed = true;
         element.page?.user?.followersCount =
             (element.page?.user?.followersCount ?? 0) + 1;
       }
+      discoverSearchController.update();
+      return true;
     });
-    partyFollowEffectOnDiscoverMain(user);
     discoverSearchController.update();
   }
 
@@ -221,54 +212,6 @@ class PartyFollowUnfollowReflectionFunctions {
     discoverSearchController.update();
   }
 
-  ///followUnfollowEffectOnFollowingsListing
-  ///
-  static followUnFollowEffectOnUSerFollowingsList({bool? isUnfollow = false}) {
-    if (Get.isRegistered<ProfileViewController>() &&
-        Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
-      log("in profile view followings counter setter");
-      if (isUnfollow!) {
-        Get.find<ProfileViewController>()
-            .userProfileDetailsList
-            .last
-            .userGlobal
-            ?.followingsCount = (Get.find<ProfileViewController>()
-                    .userProfileDetailsList
-                    .last
-                    .userGlobal!
-                    .followingsCount ??
-                0) -
-            1;
-      } else {
-        Get.find<ProfileViewController>()
-            .userProfileDetailsList
-            .last
-            .userGlobal
-            ?.followingsCount = (Get.find<ProfileViewController>()
-                    .userProfileDetailsList
-                    .last
-                    .userGlobal!
-                    .followingsCount ??
-                0) +
-            1;
-      }
-      Get.find<ProfileViewController>().update();
-    }
-    if (Get.isRegistered<StatesController>()) {
-      log("in states followings counter setter");
-      if (isUnfollow!) {
-        Get.find<StatesController>().statisticsData.last.followingsCount =
-            Get.find<StatesController>().statisticsData.last.followingsCount! -
-                1;
-      } else {
-        Get.find<StatesController>().statisticsData.last.followingsCount =
-            Get.find<StatesController>().statisticsData.last.followingsCount! +
-                1;
-      }
-      Get.find<StatesController>().update();
-    }
-  }
-
   ///check for follow effect in news feed if user
   ///follow a party which exits in user's newsfeed
   static followEffectOnNewsFeed(int followId) {
@@ -281,6 +224,17 @@ class PartyFollowUnfollowReflectionFunctions {
       homeController.update();
       return true;
     });
+  }
+
+  ///check for follow effect on followed parties if user
+  ///follow an party which exits in followed parties
+  static followEffectOnFollowedParties(UserGlobal user) {
+    if (Get.isRegistered<PartyController>()) {
+      PartyController partyController = Get.find<PartyController>();
+      partyController.followingParties ??= [];
+      partyController.followingParties?.add(user);
+      partyController.update();
+    }
   }
 
   ///follow effect on parties details

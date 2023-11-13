@@ -19,43 +19,28 @@ class UserFollowUnfollowReflectionFunctions {
     if (isUnfollow!) {
       if (followablePlace == FollowablePlaces.generalSearch) {
         userUnfollowEffectOnGeneralSearch(user);
-      } else if (followablePlace == FollowablePlaces.postCommentsLikesListing) {
-        unfollowEffectOnUserProfileDetails(user);
-        unfollowEffectOnNewsFeed(user);
-        reflectUnfollowFromCommentsLikesListing(user);
-        userUnfollowEffectOnDiscover(user);
-        userUnfollowEffectFromDiscoverSeeAll(user);
-      } else if (followablePlace == FollowablePlaces.userDetails) {
-        unfollowEffectOnUserProfileDetails(user);
-        unfollowEffectOnNewsFeed(user);
-        reflectUnfollowFromCommentsLikesListing(user);
-        userUnfollowEffectOnDiscover(user);
-        userUnfollowEffectFromDiscoverSeeAll(user);
+      } else {
+        userFollowEffectOnDiscoverSearch(user);
       }
+      unfollowEffectOnNewsFeed(user);
+      unfollowEffectOnUserProfileDetails(user);
+      reflectUnfollowFromCommentsLikesListing(user);
+      userUnfollowEffectOnDiscover(user);
+      userUnfollowEffectFromDiscoverSeeAll(user);
     } else {
+      log("in else");
       if (followablePlace == FollowablePlaces.generalSearch) {
         userFollowEffectOnGeneralSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverSearch) {
-        userFollowEffectOnDiscoverSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverMain) {
-        userFollowEffectOnDiscoverMain(user);
-      } else if (followablePlace == FollowablePlaces.discoverSeeAll) {
-        userFollowEffectOnDiscoverSeeAll(user);
-        userFollowEffectOnDiscoverMain(user);
-      } else if (followablePlace == FollowablePlaces.postCommentsLikesListing) {
-        reflectFollowFromPostCommentsLikesListing(user);
-      } else if (followablePlace == FollowablePlaces.postSharesListing) {
-        reflectFollowFromPostSharersListing(user);
       } else {
-        userFollowEffectOnGeneralSearch(user);
-        userFollowEffectOnDiscoverMain(user);
         userFollowEffectOnDiscoverSearch(user);
-        userFollowEffectOnDiscoverSeeAll(user);
-        followUnFollowEffectOnUSerFollowingsList(isUnfollow: false);
-        reflectFollowFromPostCommentsLikesListing(user);
-        reflectFollowFromPostSharersListing(user);
-        followEffectOnNewsFeed(user.id!);
       }
+      userFollowEffectOnDiscoverMain(user);
+      userFollowEffectOnDiscoverSeeAll(user);
+      followEffectOnUserProfileDetails(user);
+      reflectFollowFromPostCommentsLikesListing(user);
+      reflectFollowFromPostSharersListing(user);
+      followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: false);
+      followEffectOnNewsFeed(user.id!);
     }
   }
 
@@ -68,29 +53,34 @@ class UserFollowUnfollowReflectionFunctions {
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedUsers
-        ?.map((element) {
+        ?.every((element) {
       if (element.id == user.id) {
         element.isFollowed = false;
         element.followersCount = (element.followersCount ?? 0) - 1;
       }
+      return true;
     });
   }
 
   ///unfollow effect on user's details screen
   ///
   static unfollowEffectOnUserProfileDetails(UserGlobal user) {
-    Get.find<UserController>().userModel.value.followingsCount =
-        Get.find<UserController>().userModel.value.followingsCount! - 1;
+    print(user.toJson());
+    if (Get.find<UserController>().userModel.value.id == user.id) {
+      Get.find<UserController>().userModel.value.followingsCount =
+          Get.find<UserController>().userModel.value.followingsCount! - 1;
+    }
     if (Get.isRegistered<ProfileViewController>()) {
       ProfileViewController profileViewController =
           Get.find<ProfileViewController>();
-      profileViewController.userProfileDetailsList.map((userProfile) {
+      profileViewController.userProfileDetailsList.every((userProfile) {
         if (userProfile.userGlobal?.id == user.id) {
           userProfile.userGlobal?.isFollowed = false;
           userProfile.userGlobal?.followersCount =
               (userProfile.userGlobal?.followersCount ?? 0) - 1;
         }
         profileViewController.update();
+        return true;
       });
     }
   }
@@ -143,15 +133,17 @@ class UserFollowUnfollowReflectionFunctions {
     if (Get.isRegistered<PostStatisticsController>()) {
       PostStatisticsController postStatisticsController =
           Get.find<PostStatisticsController>();
-      postStatisticsController.postStatisticsData.map((postStatisticsData) {
-        postStatisticsData.likers?.map((postLiker) {
+      postStatisticsController.postStatisticsData.every((postStatisticsData) {
+        postStatisticsData.likers?.every((postLiker) {
           if (postLiker.id == user.id) {
             postLiker.isFollowed = false;
             postLiker.followersCount = (postLiker.followersCount ?? 0) - 1;
           }
+          postStatisticsController.update();
+          return true;
         });
+        return true;
       });
-      postStatisticsController.update();
     }
   }
 
@@ -161,15 +153,17 @@ class UserFollowUnfollowReflectionFunctions {
     if (Get.isRegistered<PostStatisticsController>()) {
       PostStatisticsController postStatisticsController =
           Get.find<PostStatisticsController>();
-      postStatisticsController.postStatisticsData.map((postStatisticsData) {
-        postStatisticsData.shares?.map((postSharer) {
+      postStatisticsController.postStatisticsData.every((postStatisticsData) {
+        postStatisticsData.shares?.every((postSharer) {
           if (postSharer.id == user.id) {
             postSharer.isFollowed = false;
             postSharer.followersCount = (postSharer.followersCount ?? 0) - 1;
           }
+          postStatisticsController.update();
+          return true;
         });
+        return true;
       });
-      postStatisticsController.update();
     }
   }
 
@@ -235,49 +229,60 @@ class UserFollowUnfollowReflectionFunctions {
 
   ///followUnfollowEffectOnFollowingsListing
   ///
-  static followUnFollowEffectOnUSerFollowingsList({bool? isUnfollow = false}) {
+  static followUnFollowEffectOnUSerFollowingsList(UserGlobal user,
+      {bool? isUnfollow = false}) {
     if (Get.isRegistered<ProfileViewController>() &&
         Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
+      ProfileViewController profileViewController =
+          Get.find<ProfileViewController>();
       log("in profile view followings counter setter");
       if (isUnfollow!) {
-        Get.find<ProfileViewController>()
-            .userProfileDetailsList
-            .last
-            .userGlobal
-            ?.followingsCount = (Get.find<ProfileViewController>()
-                    .userProfileDetailsList
-                    .last
-                    .userGlobal!
-                    .followingsCount ??
-                0) -
-            1;
+        profileViewController.userProfileDetailsList.map((e) {
+          if (e.userGlobal?.id == user.id) {
+            e.userGlobal?.followersCount =
+                (e.userGlobal?.followersCount ?? 0) - 1;
+            e.userGlobal?.isFollowed = false;
+          }
+          profileViewController.update();
+        });
+        if (Get.isRegistered<StatesController>()) {
+          StatesController statesController = StatesController();
+          statesController.statisticsData.every((e) {
+            if (e.userId == user.id) {
+              statesController.statisticsData.every((e) {
+                e.followings?.removeWhere((element) => element.id == user.id);
+                statesController.update();
+                return true;
+              });
+            }
+            statesController.update();
+            return true;
+          });
+        }
       } else {
-        Get.find<ProfileViewController>()
-            .userProfileDetailsList
-            .last
-            .userGlobal
-            ?.followingsCount = (Get.find<ProfileViewController>()
-                    .userProfileDetailsList
-                    .last
-                    .userGlobal!
-                    .followingsCount ??
-                0) +
-            1;
+        profileViewController.userProfileDetailsList.map((e) {
+          if (e.userGlobal?.id == user.id) {
+            e.userGlobal?.followersCount =
+                (e.userGlobal?.followersCount ?? 0) + 1;
+            e.userGlobal?.isFollowed = true;
+          }
+          profileViewController.update();
+        });
+        if (Get.isRegistered<StatesController>()) {
+          StatesController statesController = StatesController();
+          statesController.statisticsData.every((e) {
+            if (e.userId == user.id) {
+              statesController.statisticsData.map((e) {
+                e.followings?.add(user);
+              });
+              statesController.update();
+            }
+            return true;
+          });
+          Get.find<StatesController>().update();
+        }
       }
-      Get.find<ProfileViewController>().update();
-    }
-    if (Get.isRegistered<StatesController>()) {
-      log("in states followings counter setter");
-      if (isUnfollow!) {
-        Get.find<StatesController>().statisticsData.last.followingsCount =
-            Get.find<StatesController>().statisticsData.last.followingsCount! -
-                1;
-      } else {
-        Get.find<StatesController>().statisticsData.last.followingsCount =
-            Get.find<StatesController>().statisticsData.last.followingsCount! +
-                1;
-      }
-      Get.find<StatesController>().update();
+      profileViewController.update();
     }
   }
 
@@ -312,19 +317,31 @@ class UserFollowUnfollowReflectionFunctions {
   ///follow effect on current user's states
   ///
   static followEffectOnUserProfileDetails(UserGlobal user) {
-    Get.find<UserController>().userModel.value.followingsCount =
-        Get.find<UserController>().userModel.value.followingsCount! + 1;
-    if (Get.isRegistered<ProfileViewController>()) {
-      ProfileViewController profileViewController =
-          Get.find<ProfileViewController>();
-      profileViewController.userProfileDetailsList.map((userProfile) {
-        if (userProfile.userGlobal?.id == user.id) {
-          userProfile.userGlobal?.isFollowed = true;
-          userProfile.userGlobal?.followersCount =
-              (userProfile.userGlobal?.followersCount ?? 0) + 1;
-        }
-        profileViewController.update();
-      });
+    print(user.toJson());
+    try {
+      if (Get.find<UserController>().userModel.value.id == user.id) {
+        Get.find<UserController>().userModel.value.followingsCount =
+            Get.find<UserController>().userModel.value.followingsCount! + 1;
+      }
+      if (Get.isRegistered<ProfileViewController>()) {
+        ProfileViewController profileViewController =
+            Get.find<ProfileViewController>();
+        log("in profile view controller");
+        print(profileViewController.userProfileDetailsList.length);
+        profileViewController.userProfileDetailsList.every((userProfile) {
+          log("in profile mapping");
+          log("in profile details list => ${userProfile.userGlobal?.toJson()}");
+          if (userProfile.userGlobal?.id == user.id) {
+            userProfile.userGlobal?.isFollowed = true;
+            userProfile.userGlobal?.followersCount =
+                (userProfile.userGlobal?.followersCount ?? 0) + 1;
+          }
+          profileViewController.update();
+          return true;
+        });
+      }
+    } catch (e) {
+      log("Exception in user details follow effect");
     }
   }
 
@@ -334,15 +351,18 @@ class UserFollowUnfollowReflectionFunctions {
     if (Get.isRegistered<PostStatisticsController>()) {
       PostStatisticsController postStatisticsController =
           Get.find<PostStatisticsController>();
-      postStatisticsController.postStatisticsData.map((postStatisticsData) {
-        postStatisticsData.likers?.map((postLiker) {
+      postStatisticsController.postStatisticsData.every((postStatisticsData) {
+        postStatisticsData.likers?.every((postLiker) {
           if (postLiker.id == user.id) {
             postLiker.isFollowed = true;
             postLiker.followersCount = (postLiker.followersCount ?? 0) + 1;
           }
+          postStatisticsController.update();
+          return true;
         });
+        postStatisticsController.update();
+        return true;
       });
-      postStatisticsController.update();
     }
   }
 

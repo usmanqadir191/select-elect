@@ -105,9 +105,7 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                   },
                                   followOnTap: () {
                                     UserGlobal user = politicianController
-                                        .followingPoliticians![index]
-                                        .page!
-                                        .user!;
+                                        .followingPoliticians![index];
                                     user.page = politicianController
                                         .followingPoliticians![index].page!;
                                     followUnFollowDataController
