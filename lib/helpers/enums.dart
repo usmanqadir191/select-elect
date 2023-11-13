@@ -59,6 +59,17 @@ enum VendorContactInfoEnums {
 
 enum VendorDetailEnums { name, about, unionShop, cityId, stateId, services }
 
+enum ProductDetailsEnums {
+  name,
+  categoryName,
+  subCategoryName,
+  categoryId,
+  subCategoryId,
+  isTopProduct,
+  price,
+  description
+}
+
 enum PageTypeEnums {
   Political_Party,
   Politician,

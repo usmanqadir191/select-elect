@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -6,10 +8,14 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
+import 'package:select_elect/screens/components/job_components/job_filter.dart';
 import 'package:select_elect/screens/components/product_components/common_product_card.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class ProductsListing extends StatelessWidget {
   final bool? fromProfile;
@@ -53,36 +59,106 @@ class ProductsListing extends StatelessWidget {
           //     ],
           //   )
           // else
-          Column(
-            children: [
-              Expanded(
-                child: GridView.builder(
+
+          ListView(children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                WidgetSpacer(height: 12.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Row(
+                    children: [
+                      JobFilter(
+                          text: AppTexts.all,
+                          showIcon: false,
+                          onTap: () {
+                            // vendorController.businessSearchModel.value.isUnionShop = 1;
+                            // vendorController.update();
+                          }),
+                      WidgetSpacer(width: 8.h),
+                      JobFilter(
+                          text: AppTexts.hidden,
+                          showIcon: false,
+                          onTap: () {
+                            // vendorController.businessSearchModel.value.isUnionShop = 1;
+                            // vendorController.update();
+                          }),
+                    ],
+                  ),
+                ),
+                WidgetSpacer(height: 12.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Text(
+                    AppTexts.top3Products,
+                    style: AppTextStyle.headingsH5,
+                  ),
+                ),
+                GridView.builder(
+                    itemCount: 3,
+                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                        maxCrossAxisExtent: 220.w,
+                        mainAxisExtent: 288.h,
+                        mainAxisSpacing: 12.h,
+                        crossAxisSpacing: 12.w),
+                    physics: const NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    padding: EdgeInsets.only(
+                      left: 16.w,
+                      right: 16.w,
+                      top: 12.h,
+                    ),
+                    itemBuilder: (context, index) {
+                      return CommonProductCard(
+                        isAddToCart: false,
+                        name: 'American Hand Flag',
+                        imageUrl:
+                            'https://plus.unsplash.com/premium_photo-1661431351319-1de12fe79aa4?q=80&w=2942&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                        price: "\$10/100 pcs",
+                        errorImage: '',
+                        onTap: () {
+                          Get.toNamed(routeProductDetail,
+                              arguments: fromProfile ?? false);
+                        },
+                        orderOnTap: () {},
+                      );
+                    }),
+                WidgetSpacer(height: 6.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  child: Text(
+                    AppTexts.exploreMore,
+                    style: AppTextStyle.headingsH5,
+                  ),
+                ),
+                GridView.builder(
                     itemCount: 10,
                     gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                         maxCrossAxisExtent: 220.w,
                         mainAxisExtent: 288.h,
                         mainAxisSpacing: 12.h,
                         crossAxisSpacing: 12.w),
-                    physics: const ClampingScrollPhysics(),
-                    shrinkWrap: false,
-                    padding:
-                        EdgeInsets.only(left: 16.w, right: 16.w, top: 12.h, bottom: 70.h),
+                    physics: const NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
                     itemBuilder: (context, index) {
                       return CommonProductCard(
+                        isAddToCart: false,
                         name: 'American Hand Flag',
                         imageUrl:
                             'https://printservices.cornell.edu/sites/printservices/files/docs/featured-products.gif',
                         price: "\$10/100 pcs",
                         errorImage: '',
                         onTap: () {
-                          Get.toNamed(routeProductDetail);
+                          Get.toNamed(routeProductDetail, arguments: fromProfile);
                         },
                         orderOnTap: () {},
                       );
                     }),
-              ),
-            ],
-          ),
+              ],
+            ),
+          ]),
           if (fromProfile!)
             Positioned(
                 bottom: 20.h,

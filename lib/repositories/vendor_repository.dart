@@ -1,9 +1,13 @@
+import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
+import 'package:select_elect/model/local/add_vendor/product/local_add_product.dart';
+import 'package:select_elect/repositories/common_repository.dart';
 
 class VendorRepository extends ApiHelper {
   ///add vendor/business api function
@@ -99,5 +103,48 @@ class VendorRepository extends ApiHelper {
           "page_type": PageTypeEnums.Business.name
         });
     return GeneralResponseModel.fromJson(resultData);
+  }
+
+  /// Create Products
+  Future<GeneralResponseModel?> createProductRepo(
+      LocalAddProduct localAddProduct, String userId) async {
+    try {
+      final fields = <String, String>{
+        "user_id": userId,
+        "product_title": localAddProduct.productName ?? "",
+        "is_top_product": localAddProduct.isTopProduct ?? "0",
+        "price": jsonEncode(int.parse(localAddProduct.price ?? "0")),
+        "description": localAddProduct.description ?? "",
+      };
+      if (localAddProduct.categoryId != null) {
+        fields.addAll({"category_id": localAddProduct.categoryId ?? ""});
+      } else {
+        fields.addAll({"category_name": localAddProduct.categoryName ?? ""});
+      }
+      if (localAddProduct.subCategoryId != null) {
+        fields.addAll({"sub_category_id": localAddProduct.categoryId ?? ""});
+      } else {
+        fields.addAll({"sub_category_name": localAddProduct.subCategoryName ?? ""});
+      }
+      // if (localAddProduct.subCategoryName != null) {
+      //   fields.addAll({"sub_category_name": localAddProduct.subCategoryName ?? ""});
+      // }
+      // if (localAddProduct.subCategoryName != null) {
+      //   fields.addAll({"category_name": localAddProduct.categoryName ?? ""});
+      // }
+
+      List<File> files = [];
+      for (int i = 0; i < (localAddProduct.productMedia?.length ?? 0); i++) {
+        fields.addAll(
+            {"media[$i][media_type]": localAddProduct.productMedia![i].mediaType!.name});
+        files.add(localAddProduct.productMedia![i].mediaFile!);
+      }
+      var data = await CommonRepository().createPostMultiPartRequest(
+          super.getApiUrls()[createProduct]!, super.getAuthHeader(), files, fields);
+      return GeneralResponseModel.fromJson(data);
+    } catch (e) {
+      log("exception in create product request => ${e.toString()}");
+      return null;
+    }
   }
 }

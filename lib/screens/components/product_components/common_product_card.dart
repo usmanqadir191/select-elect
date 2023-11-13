@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/buttons/add_to_card_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -16,6 +18,7 @@ class CommonProductCard extends StatelessWidget {
   final Function()? onTap;
   final Function()? orderOnTap;
   final EdgeInsetsGeometry? margin;
+  final bool? isAddToCart;
 
   const CommonProductCard({
     super.key,
@@ -26,6 +29,7 @@ class CommonProductCard extends StatelessWidget {
     this.price,
     this.orderOnTap,
     this.margin,
+    this.isAddToCart = false,
   });
 
   @override
@@ -62,8 +66,7 @@ class CommonProductCard extends StatelessWidget {
                   width: 173.w,
                   height: 140.h,
                   alignment: Alignment.center,
-                  decoration:
-                      const BoxDecoration(color: AppColors.secondary100),
+                  decoration: const BoxDecoration(color: AppColors.secondary100),
                   child: Text(
                     splitFullNameToFirstAndLastName(name),
                     textAlign: TextAlign.center,
@@ -106,23 +109,29 @@ class CommonProductCard extends StatelessWidget {
                 ],
               ),
             ),
-            if (orderOnTap != null)
-              WidgetSpacer(
-                height: 14.h,
-              ),
-            if (orderOnTap != null)
+            WidgetSpacer(
+              height: 14.h,
+            ),
+            if (isAddToCart != null && isAddToCart == false)
+              orderOnTap != null
+                  ? Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12.w),
+                      child: MainButton(
+                        title: AppTexts.addToCart,
+                        icon: AppAssets.add,
+                        isIconLeft: true,
+                        isActive: true,
+                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                        titleStyle: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.background),
+                        onTap: orderOnTap,
+                      ),
+                    )
+                  : const SizedBox()
+            else
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12.w),
-                child: MainButton(
-                  title: AppTexts.orderNow,
-                  icon: AppAssets.orderNow,
-                  isActive: true,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-                  titleStyle: AppTextStyle.bodyNormalBold
-                      .copyWith(fontSize: 16.sp, color: AppColors.background),
-                  onTap: orderOnTap,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                child: AddToCartButton(text: "2", minusOnTap: () {}, plusOnTap: () {}),
               ),
             WidgetSpacer(
               height: 8.h,

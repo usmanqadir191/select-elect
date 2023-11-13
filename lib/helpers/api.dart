@@ -91,6 +91,9 @@ class ApiHelper {
   String getVendorOrBusinessDetail = "businesses/";
   String updateVendorOrBusinessDetail = "businesses/";
 
+  ///Product
+  String createProduct = "products";
+
   ///organization related end points
   ///
   String createOrganization = "organizations";
@@ -304,6 +307,9 @@ class ApiHelper {
       getJobList: Uri.parse("$baseURL/$getJobList"),
       getJobDetail: Uri.parse("$baseURL/$getJobDetail"),
       deleteJob: Uri.parse("$baseURL/$deleteJob"),
+
+      ///Business - Product
+      createProduct: Uri.parse("$baseURL/$createProduct"),
     };
   }
 

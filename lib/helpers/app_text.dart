@@ -601,7 +601,7 @@ class AppTexts {
   static const posterName = "Poster Name";
   static const deletePostConfirmation = "Delete post confirmation";
   static const deletePostDetail = "Are you sure? you want to delete the selected post";
-  static const orderNow = "Order Now";
+  static const addToCart = "Add to Cart";
   static const hideProduct = "Hide Product";
   static const showProduct = "Show Product";
   static const deleteProduct = "Delete Product";
@@ -644,4 +644,30 @@ class AppTexts {
   static const customers = "Customers";
   static const orders = "Orders";
   static const invoice = "Invoices";
+  static const hidden = "Hidden";
+  static const top3Products = "Top 3 Products";
+  static const exploreMore = "Explore More";
+  static const viewCart = "View Cart";
+  static const cart = "Cart";
+  static const total = "Total";
+  static const emptyCart = "Empty cart";
+  static const sendInquiry = "Send Inquiry";
+  static const note = "Note";
+  static const anyThingYourLikeToSay = "Anything you'd like to tell us...";
+  static const goBackToBusiness = "Go Back to Business";
+  static const quoteSentSuccessfully = "Quote sent successfully";
+  static const thankYouFoSendingUsQuote =
+      "Thank you for sending us the quote. The business will contact you as soon as possible";
+  static const emptyCartMessage =
+      "It seems your cart is empty. Let's go back and add products in your cart";
+  static const manageOrder = "Manage Orders";
+  static const myOrders = "My Orders";
+  static const order = "Order";
+  static const items = "Items";
+  static const orderDetails = "Order Details";
+  static const placedOn = "Placed on";
+  static const totalItem = "Total Items";
+  static const customerDetails = "Customer Details";
+  static const qty = "Qty";
+  static const phoneNo = "Phone No.";
 }

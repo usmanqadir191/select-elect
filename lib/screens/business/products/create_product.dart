@@ -5,16 +5,20 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/local/add_vendor/product/local_add_product.dart';
 import 'package:select_elect/screens/components/ad_media_placeholder.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_switch.dart';
+import 'package:select_elect/screens/components/selected_media/selected_image.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -31,6 +35,8 @@ class CreateNewProduct extends StatelessWidget {
         appBar: customAppBar(
             onLeadingTap: () {
               Get.back();
+              vendorController.localCreateProduct.value = LocalAddProduct();
+              vendorController.update();
             },
             showBackButton: true,
             centerTitle: false,
@@ -43,9 +49,9 @@ class CreateNewProduct extends StatelessWidget {
                     onTap: () async {},
                     padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 6.w),
                     textColor: AppColors.white,
-                    isActive: false,
-                    titleStyle: AppTextStyle.bodySmallBold
-                        .copyWith(color: AppColors.generalOnDisabled),
+                    isActive: vendorController.createProductValidation(),
+                    // titleStyle: AppTextStyle.bodySmallBold
+                    //     .copyWith(color: AppColors.generalOnDisabled),
                     title: AppTexts.create),
               )
             ]),
@@ -75,28 +81,27 @@ class CreateNewProduct extends StatelessWidget {
                   Container(
                     height: 40.h,
                     decoration: BoxDecoration(
-                        color: vendorController.localAddVendor.value.vendorDetailModel
-                                    ?.isUnionShop ==
-                                1
-                            ? AppColors.primary
-                            : AppColors.white,
-                        border: Border.all(
-                            color: vendorController.localAddVendor.value.vendorDetailModel
-                                        ?.isUnionShop ==
-                                    1
+                        color:
+                            vendorController.localCreateProduct.value.isTopProduct == "1"
                                 ? AppColors.primary
-                                : AppColors.generalTertiary,
+                                : AppColors.white,
+                        border: Border.all(
+                            color:
+                                vendorController.localCreateProduct.value.isTopProduct ==
+                                        "1"
+                                    ? AppColors.primary
+                                    : AppColors.generalTertiary,
                             width: 1),
                         borderRadius: BorderRadius.circular(100.r)),
                     child: CustomSwitch(
-                        value: vendorController.localAddVendor.value.vendorDetailModel
-                                    ?.isUnionShop ==
-                                1
-                            ? true
-                            : false,
+                        value:
+                            vendorController.localCreateProduct.value.isTopProduct == "1"
+                                ? true
+                                : false,
                         onChanged: (value) {
-                          vendorController.addUpVendorDetailToLocal(
-                              value == true ? 1 : 0, VendorDetailEnums.unionShop);
+                          vendorController.localCreateProduct.value.isTopProduct =
+                              value == true ? "1" : "0";
+                          vendorController.update();
                         }),
                   ),
                 ],
@@ -109,11 +114,20 @@ class CreateNewProduct extends StatelessWidget {
                   isRequired: true,
                   hintText: "e.g T-Shirt",
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                  onSaved: (value) {},
+                  onSaved: (value) {
+                    vendorController.addUpProductDetailToLocal(
+                        value, ProductDetailsEnums.name);
+
+                    //  vendorController.localCreateProduct.value.productName = value ?? "";
+                  },
                   validator: (value) {
                     return simpleValidator(value, null);
                   },
-                  onChanged: (value) {},
+                  onChanged: (value) {
+                    vendorController.addUpProductDetailToLocal(
+                        value, ProductDetailsEnums.name);
+                    vendorController.update();
+                  },
                   filled: false),
               WidgetSpacer(
                 height: 16.h,
@@ -123,11 +137,18 @@ class CreateNewProduct extends StatelessWidget {
                   isRequired: true,
                   hintText: "e.g T-Shirt",
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                  onSaved: (value) {},
+                  onSaved: (value) {
+                    vendorController.addUpProductDetailToLocal(
+                        value, ProductDetailsEnums.categoryName);
+                  },
                   validator: (value) {
                     return simpleValidator(value, null);
                   },
-                  onChanged: (value) {},
+                  onChanged: (value) {
+                    vendorController.addUpProductDetailToLocal(
+                        value, ProductDetailsEnums.categoryName);
+                    vendorController.update();
+                  },
                   filled: false),
               WidgetSpacer(
                 height: 16.h,
@@ -137,11 +158,17 @@ class CreateNewProduct extends StatelessWidget {
                   isRequired: false,
                   hintText: "e.g Half Sleeves",
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                  onSaved: (value) {},
-                  validator: (value) {
-                    return simpleValidator(value, null);
+                  onSaved: (value) {
+                    vendorController.addUpProductDetailToLocal(
+                        value, ProductDetailsEnums.subCategoryName);
                   },
-                  onChanged: (value) {},
+                  validator: (value) {
+                    return null;
+                  },
+                  onChanged: (value) {
+                    vendorController.addUpProductDetailToLocal(
+                        value, ProductDetailsEnums.categoryName);
+                  },
                   filled: false),
               WidgetSpacer(
                 height: 16.h,
@@ -151,11 +178,17 @@ class CreateNewProduct extends StatelessWidget {
                   isRequired: true,
                   hintText: "e.g \$10",
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                  onSaved: (value) {},
+                  onSaved: (value) {
+                    vendorController.addUpProductDetailToLocal(
+                        value, ProductDetailsEnums.price);
+                  },
                   validator: (value) {
                     return simpleValidator(value, null);
                   },
-                  onChanged: (value) {},
+                  onChanged: (value) {
+                    vendorController.addUpProductDetailToLocal(
+                        value, ProductDetailsEnums.price);
+                  },
                   filled: false),
               WidgetSpacer(
                 height: 16.h,
@@ -165,15 +198,20 @@ class CreateNewProduct extends StatelessWidget {
                   isRequired: false,
                   hintText: AppTexts.writeAboutYourProducts,
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                  onSaved: (value) {},
+                  onSaved: (value) {
+                    vendorController.addUpProductDetailToLocal(
+                        value, ProductDetailsEnums.description);
+                  },
                   maxLines: 7,
                   minLines: 5,
                   validator: (value) {
                     return simpleValidator(value, null);
                   },
-                  onChanged: (value) {},
+                  onChanged: (value) {
+                    vendorController.addUpProductDetailToLocal(
+                        value, ProductDetailsEnums.description);
+                  },
                   filled: false),
-
               WidgetSpacer(
                 height: 16.h,
               ),
@@ -186,80 +224,77 @@ class CreateNewProduct extends StatelessWidget {
               WidgetSpacer(
                 height: 8.h,
               ),
-              // if (homeController.createPostModel.value.postMedia?.isEmpty ??
-              //     true)
-              AddMediaPlaceholder(
-                onPressed: () async {
-                  List<XFile>? images = await Util.pickImage();
-                  // homeController
-                  //     .addedSelectedImagesToPostModel(images ?? []);
-                },
-                height: 160.h,
-                textStyle: AppTextStyle.bodySmallRegular.copyWith(
-                  color: AppColors.generalSecondary,
+              if (vendorController.localCreateProduct.value.productMedia?.isEmpty ?? true)
+                AddMediaPlaceholder(
+                  onPressed: () async {
+                    List<XFile>? images = await Util.pickImage();
+                    vendorController.addedSelectedImagesToCreatePostModel(images ?? []);
+                  },
+                  height: 160.h,
+                  textStyle: AppTextStyle.bodySmallRegular.copyWith(
+                    color: AppColors.generalSecondary,
+                  ),
+                  width: double.infinity,
+                  title: AppTexts.productImageGuide,
+                )
+              else
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisExtent: 140.h,
+                      crossAxisSpacing: 8.h,
+                      mainAxisSpacing: 8.h),
+                  itemBuilder: (BuildContext context, int index) {
+                    if ((index ==
+                            vendorController
+                                .localCreateProduct.value.productMedia!.length) &&
+                        vendorController.localCreateProduct.value.productMedia!.length <
+                            4) {
+                      return AddMediaPlaceholder(
+                        onPressed: () async {
+                          List<XFile>? images = await Util.pickImage();
+                          vendorController
+                              .addedSelectedImagesToCreatePostModel(images ?? []);
+                        },
+                        height: 160.h,
+                        width: 358.w,
+                        isAddMore: true,
+                        title: AppTexts.mediaGuidelineText,
+                      );
+                    } else {
+                      return ImageSelectedWidget(
+                        image: vendorController
+                            .localCreateProduct.value.productMedia![index].mediaFile!,
+                        previewOnTap: () {
+                          if (Get.isRegistered<MediaPreviewController>()) {
+                            Get.find<MediaPreviewController>().updateFile(vendorController
+                                .localCreateProduct.value.productMedia![index]);
+                            Get.find<MediaPreviewController>().update();
+                            Get.toNamed(routeImagePreview);
+                          }
+                        },
+                        onTap: () {
+                          vendorController.localCreateProduct.value.productMedia!.remove(
+                              vendorController
+                                  .localCreateProduct.value.productMedia![index]);
+                          vendorController.update();
+                        },
+                      );
+                    }
+                  },
+                  itemCount: (vendorController
+                                  .localCreateProduct.value.productMedia?.length ??
+                              0) <
+                          4
+                      ? ((vendorController
+                                  .localCreateProduct.value.productMedia?.length ??
+                              0) +
+                          1)
+                      : vendorController.localCreateProduct.value.productMedia?.length ??
+                          0,
                 ),
-                width: double.infinity,
-                title: AppTexts.productImageGuide,
-              ),
-              // else
-              //   GridView.builder(
-              //     shrinkWrap: true,
-              //     physics: const NeverScrollableScrollPhysics(),
-              //     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              //         crossAxisCount: 2,
-              //         mainAxisExtent: 140.h,
-              //         crossAxisSpacing: 8.h,
-              //         mainAxisSpacing: 8.h),
-              //     itemBuilder: (BuildContext context, int index) {
-              //       if ((index ==
-              //           homeController
-              //               .createPostModel.value.postMedia!.length) &&
-              //           homeController
-              //               .createPostModel.value.postMedia!.length <
-              //               4) {
-              //         return AddMediaPlaceholder(
-              //           onPressed: () async {
-              //             List<XFile>? images = await Util.pickImage();
-              //             homeController
-              //                 .addedSelectedImagesToPostModel(images ?? []);
-              //           },
-              //           height: 160.h,
-              //           width: 358.w,
-              //           isAddMore: true,
-              //           title: AppTexts.mediaGuidelineText,
-              //         );
-              //       } else {
-              //         return ImageSelectedWidget(
-              //           image: homeController.createPostModel.value
-              //               .postMedia![index].mediaFile!,
-              //           previewOnTap: () {
-              //             mediaPreviewCon.updateFile(homeController
-              //                 .createPostModel.value.postMedia![index]);
-              //             mediaPreviewCon.update();
-              //             Get.toNamed(routeImagePreview);
-              //           },
-              //           onTap: () {
-              //             homeController.createPostModel.value.postMedia!
-              //                 .remove(homeController
-              //                 .createPostModel.value.postMedia![index]);
-              //             homeController.update();
-              //           },
-              //         );
-              //       }
-              //     },
-              //     itemCount: (homeController
-              //         .createPostModel.value.postMedia?.length ??
-              //         0) <
-              //         4
-              //         ? ((homeController
-              //         .createPostModel.value.postMedia?.length ??
-              //         0) +
-              //         1)
-              //         : homeController
-              //         .createPostModel.value.postMedia?.length ??
-              //         0,
-              //   ),
-
               WidgetSpacer(
                 height: Platform.isIOS ? 48.h : 32.h,
               ),

@@ -55,9 +55,11 @@ class JobFilterFilled extends StatelessWidget {
   final String text;
   final bool? isShowIcon;
   final Function() onTap;
+  final Color? bgColor;
   const JobFilterFilled({
     super.key,
     this.isShowIcon = true,
+    this.bgColor,
     required this.text,
     required this.onTap,
   });
@@ -68,7 +70,8 @@ class JobFilterFilled extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-            color: AppColors.primary, borderRadius: BorderRadius.circular(400.r)),
+            color: bgColor ?? AppColors.primary,
+            borderRadius: BorderRadius.circular(400.r)),
         padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
         child: Row(
           children: [

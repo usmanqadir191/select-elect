@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -26,7 +25,9 @@ import 'package:select_elect/model/local/add_party/party_contact_info_model.dart
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
 import 'package:select_elect/model/local/add_vendor/business_search_model.dart';
+import 'package:select_elect/model/local/add_vendor/product/local_add_product.dart';
 import 'package:select_elect/model/local/add_vendor/vendor_detail_model.dart';
+import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/vendor_repository.dart';
 import 'package:select_elect/utils/util.dart';
@@ -77,6 +78,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   /// vendor Search
   Rx<BusinessSearchModel> businessSearchModel = BusinessSearchModel().obs;
 
+  ///Product
+  Rx<LocalAddProduct> localCreateProduct = LocalAddProduct().obs;
+  RxBool isProductAddToCart = false.obs;
+  RxInt productCounter = 0.obs;
   @override
   void onInit() {
     lastUnFollowedObject = null;
@@ -512,6 +517,83 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       log("exception in removing images => ${e.toString()}");
     }
     update();
+  }
+
+  /// Product Counter
+  productCounterFunction(bool isPlus) {
+    if (isPlus) {
+      productCounter = productCounter + 1;
+    } else {
+      if (productCounter.value != 0) {
+        productCounter = productCounter - 1;
+      }
+    }
+    update();
+  }
+
+  addedSelectedImagesToCreatePostModel(
+    List<XFile> files,
+  ) {
+    localCreateProduct.value.productMedia ??= [];
+    files.map((e) {
+      localCreateProduct.value.productMedia!.add(
+          LocalPostMediaModel(mediaType: MediaTypeEnum.image, mediaFile: File(e.path)));
+    }).toList();
+    update();
+  }
+
+  /// add data to local Create products
+
+  addUpProductDetailToLocal(dynamic value, ProductDetailsEnums productDetailEnums) {
+    localCreateProduct.value ??= LocalAddProduct();
+    log("addedd");
+    switch (productDetailEnums) {
+      case ProductDetailsEnums.name:
+        localCreateProduct.value.productName = value;
+        update();
+        break;
+      case ProductDetailsEnums.categoryName:
+        localCreateProduct.value.categoryName = value;
+        update();
+        break;
+      case ProductDetailsEnums.subCategoryName:
+        localCreateProduct.value.subCategoryName = value;
+        update();
+        break;
+      case ProductDetailsEnums.categoryId:
+        localCreateProduct.value.categoryId = value;
+        update();
+        break;
+      case ProductDetailsEnums.subCategoryId:
+        localCreateProduct.value.subCategoryId = value;
+        update();
+        break;
+      case ProductDetailsEnums.price:
+        localCreateProduct.value.price = value.replaceAll("\$", " ");
+        update();
+        break;
+      case ProductDetailsEnums.description:
+        localCreateProduct.value.description = value;
+        update();
+        break;
+      default:
+        {
+          log("<-----in default section----->");
+          log("<-----Invalid enum type => $productDetailEnums----->");
+        }
+    }
+  }
+
+  bool createProductValidation() {
+    if (localCreateProduct.value.productName != null &&
+        localCreateProduct.value.productName!.isNotEmpty &&
+        localCreateProduct.value.categoryName != null &&
+        localCreateProduct.value.categoryName!.isNotEmpty &&
+        localCreateProduct.value.price.toString().isNotEmpty) {
+      return true;
+    } else {
+      return false;
+    }
   }
 
   /*
@@ -1054,4 +1136,12 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     }
     followingVendors ??= [];
   }
+
+/*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//----------------------------Business REPO/API FUNCTIONS---------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
 }
