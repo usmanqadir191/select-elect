@@ -254,8 +254,6 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                               : AppTexts.addCommaToSeparate,
                           hintStyle: AppTextStyle.bodyNormalRegular
                               .copyWith(color: AppColors.generalPlaceHolder),
-                          // contentPadding: EdgeInsets.only(
-                          //     top: 14.h, bottom: 14.h, left: 16.w, right: 16.w),
                           prefixIconConstraints: BoxConstraints(
                               maxWidth: _distanceToField! * 0.74, minHeight: 3.w),
                           prefixIcon: tags.isNotEmpty

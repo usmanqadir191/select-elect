@@ -52,43 +52,6 @@ class LocationBottomSheetData extends StatelessWidget {
             WidgetSpacer(
               height: 12.h,
             ),
-            // CommonTextFieldNewWithLabel(
-            //     outerLabelText: AppTexts.state,
-            //     isRequired: false,
-            //     hintText: "e.g. Kansas",
-            //     contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-            //     onSaved: (value) {
-            //       //jobController.jobSearchModel.value.state = value ?? null;
-            //       jobController.update();
-            //     },
-            //     validator: (value) {
-            //       return null;
-            //     },
-            //     onChanged: (value) {
-            //       // jobController.jobSearchModel.value.state = value ?? "";
-            //       jobController.update();
-            //     },
-            //     filled: false),
-            // WidgetSpacer(
-            //   height: 16.h,
-            // ),
-            // CommonTextFieldNewWithLabel(
-            //     outerLabelText: AppTexts.city,
-            //     isRequired: false,
-            //     hintText: "e.g. Lawrence",
-            //     contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-            //     onSaved: (value) {
-            //       // jobController.jobSearchModel.value.city = value ?? null;
-            //       jobController.update();
-            //     },
-            //     validator: (value) {
-            //       return null;
-            //     },
-            //     onChanged: (value) {
-            //       //jobController.jobSearchModel.value.city = value ?? "";
-            //       jobController.update();
-            //     },
-            //     filled: false),
             CommonDropdownFormField(
               dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
               label: AppTexts.state,
