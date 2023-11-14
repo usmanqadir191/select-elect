@@ -7,13 +7,15 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 import '../buttons/icon_button.dart';
 
 class ImageSelectedWidget extends StatelessWidget {
   final double? height;
   final double? width;
-  final File image;
+  final File? image;
+  final String? networkImagePath;
   final Function()? onTap;
   final Function()? previewOnTap;
 
@@ -21,9 +23,10 @@ class ImageSelectedWidget extends StatelessWidget {
       {Key? key,
       this.height,
       this.width,
-      required this.image,
+      this.image,
       this.onTap,
-      this.previewOnTap})
+      this.previewOnTap,
+      this.networkImagePath})
       : super(key: key);
 
   @override
@@ -32,18 +35,33 @@ class ImageSelectedWidget extends StatelessWidget {
       alignment: Alignment.topRight,
       fit: StackFit.loose,
       children: [
-        GestureDetector(
-          onTap: previewOnTap,
-          child: Container(
-            height: height ?? 140.h,
-            width: width ?? 175.w,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(kBorderRadius8),
-              image: DecorationImage(
-                  image: FileImage(File(image!.path)), fit: BoxFit.cover),
-            ),
-          ),
-        ),
+        image != null
+            ? GestureDetector(
+                onTap: previewOnTap,
+                child: Container(
+                  height: height ?? 140.h,
+                  width: width ?? 175.w,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(kBorderRadius8),
+                    image: DecorationImage(
+                        image: FileImage(File(image!.path)), fit: BoxFit.cover),
+                  ),
+                ),
+              )
+            : GestureDetector(
+                onTap: previewOnTap,
+                child: Container(
+                  height: height ?? 140.h,
+                  width: width ?? 175.w,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(kBorderRadius8),
+                    image: DecorationImage(
+                        image: NetworkImage(
+                            addBaseUrlToImagePath(networkImagePath)),
+                        fit: BoxFit.cover),
+                  ),
+                ),
+              ),
         GetBuilder<HomeController>(builder: (homeController) {
           return Padding(
             padding: EdgeInsets.all(8.h),

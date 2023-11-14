@@ -314,6 +314,32 @@ class HomeController extends GetxController
     createPostModel.value.typeId = post.userId;
     createPostModel.value.timelineTypeEnum = timelineTypeEnum;
     update();
+    Get.toNamed(routeCreatePost);
+  }
+
+  ///function to return item count for post mdeia
+  ///
+  returnItemCountForPostMedia() {
+    if ((createPostModel.value.postMedia?.length ?? 0) +
+            (createPostModel.value.previousMedia?.length ?? 0) <
+        4) {
+      return ((createPostModel.value.postMedia?.length ?? 0) +
+          (createPostModel.value.previousMedia?.length ?? 0) +
+          1);
+    } else {
+      return ((createPostModel.value.postMedia?.length ?? 0) +
+          (createPostModel.value.previousMedia?.length ?? 0));
+    }
+  }
+
+  ///function to display image from new media or old media list
+  ///
+  functionToDisplayMediaFromPreviousListOrCurrentMediaList(int index) {
+    if ((createPostModel.value.previousMedia?.length ?? 0) > index) {
+      return true;
+    } else {
+      return false;
+    }
   }
 
   ////news feed states on taps

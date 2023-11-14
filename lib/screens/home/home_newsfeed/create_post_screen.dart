@@ -11,6 +11,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/ad_media_placeholder.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
@@ -43,21 +44,35 @@ class CreatePostScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 11.h),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 11.h),
                       child: Center(
                         child: MainButton(
                           onTap: () {
-                            homeController
-                                .createPostRequest(homeController.createPostModel.value);
+                            if (homeController.createPostModel.value.id !=
+                                null) {
+                              homeController.updatePostFunction(
+                                  homeController.createPostModel.value,
+                                  homeController.createPostModel.value
+                                          .timelineTypeEnum ??
+                                      TimelineTypeEnums.UserTimeline,
+                                  null);
+                            } else {
+                              homeController.createPostRequest(
+                                  homeController.createPostModel.value);
+                            }
                           },
-                          padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                          padding: EdgeInsets.symmetric(
+                              vertical: 6.h, horizontal: 12.w),
                           textColor: AppColors.white,
                           isActive: true,
                           titleStyle: AppTextStyle.bodySmallBold.copyWith(
                             color: AppColors.white,
                             height: 0,
                           ),
-                          title: AppTexts.post,
+                          title: homeController.createPostModel.value.id != null
+                              ? AppTexts.update
+                              : AppTexts.post,
                         ),
                       ),
                     ),
@@ -153,14 +168,16 @@ class CreatePostScreen extends StatelessWidget {
                             maxLines: 5,
                             minLines: 4,
                             onSaved: (value) {
-                              homeController.createPostModel.value.postText = value;
+                              homeController.createPostModel.value.postText =
+                                  value;
                               homeController.update();
                             },
                             validator: (value) {
                               return simpleValidator(value, "");
                             },
                             onChanged: (value) {
-                              homeController.createPostModel.value.postText = value;
+                              homeController.createPostModel.value.postText =
+                                  value;
                               homeController.update();
                             },
                           ),
@@ -177,12 +194,14 @@ class CreatePostScreen extends StatelessWidget {
                               ),
                               GestureDetector(
                                   onTap: () async {
-                                    await homeController.toolTipController.showTooltip();
+                                    await homeController.toolTipController
+                                        .showTooltip();
                                   },
                                   child: SuperTooltip(
                                     popupDirection: TooltipDirection.up,
                                     backgroundColor: AppColors.generalPrimary,
-                                    controller: homeController.toolTipController,
+                                    controller:
+                                        homeController.toolTipController,
                                     sigmaX: 0.0,
                                     sigmaY: 0.0,
                                     barrierColor: Colors.transparent,
@@ -193,14 +212,16 @@ class CreatePostScreen extends StatelessWidget {
                                     arrowBaseWidth: 18.w,
                                     left: 16.w,
                                     right: 56.w,
-                                    content: Text(AppTexts.anIssueIsLikeATagToKeepPost,
+                                    content: Text(
+                                        AppTexts.anIssueIsLikeATagToKeepPost,
                                         softWrap: true,
                                         style: AppTextStyle.bodySmallRegular
                                             .copyWith(color: AppColors.white)),
                                     child: Container(
-                                        margin: EdgeInsets.symmetric(horizontal: 4.w),
-                                        child:
-                                            SvgPicture.asset(AppAssets.interrogationSvg)),
+                                        margin: EdgeInsets.symmetric(
+                                            horizontal: 4.w),
+                                        child: SvgPicture.asset(
+                                            AppAssets.interrogationSvg)),
                                   )),
                             ],
                           ),
@@ -219,7 +240,8 @@ class CreatePostScreen extends StatelessWidget {
                             hintText: Text(
                               AppTexts.select,
                               style: AppTextStyle.bodyNormalRegular.copyWith(
-                                  fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                                  fontSize: 14.sp,
+                                  color: AppColors.generalPlaceHolder),
                             ),
                             items: Get.find<AppConfigController>()
                                 .jobCategoryType
@@ -258,13 +280,17 @@ class CreatePostScreen extends StatelessWidget {
                           WidgetSpacer(
                             height: 8.h,
                           ),
-                          if (homeController.createPostModel.value.postMedia?.isEmpty ??
-                              true)
+                          if ((homeController.createPostModel.value.postMedia
+                                      ?.isEmpty ??
+                                  true) &&
+                              (homeController.createPostModel.value
+                                      .previousMedia?.isEmpty ??
+                                  true))
                             AddMediaPlaceholder(
                               onPressed: () async {
                                 List<XFile>? images = await Util.pickImage();
-                                homeController
-                                    .addedSelectedImagesToPostModel(images ?? []);
+                                homeController.addedSelectedImagesToPostModel(
+                                    images ?? []);
                               },
                               height: 160.h,
                               width: double.infinity,
@@ -272,62 +298,92 @@ class CreatePostScreen extends StatelessWidget {
                             )
                           else
                             GridView.builder(
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  mainAxisExtent: 140.h,
-                                  crossAxisSpacing: 8.h,
-                                  mainAxisSpacing: 8.h),
-                              itemBuilder: (BuildContext context, int index) {
-                                if ((index ==
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                        crossAxisCount: 2,
+                                        mainAxisExtent: 140.h,
+                                        crossAxisSpacing: 8.h,
+                                        mainAxisSpacing: 8.h),
+                                itemBuilder: (BuildContext context, int index) {
+                                  if ((index ==
+                                          (homeController.createPostModel.value
+                                                      .postMedia?.length ??
+                                                  0) +
+                                              (homeController
+                                                      .createPostModel
+                                                      .value
+                                                      .previousMedia
+                                                      ?.length ??
+                                                  0)) &&
+                                      ((homeController.createPostModel.value
+                                                      .postMedia?.length ??
+                                                  0) +
+                                              (homeController
+                                                      .createPostModel
+                                                      .value
+                                                      .previousMedia
+                                                      ?.length ??
+                                                  0)) <
+                                          4) {
+                                    return AddMediaPlaceholder(
+                                      onPressed: () async {
+                                        List<XFile>? images =
+                                            await Util.pickImage();
                                         homeController
-                                            .createPostModel.value.postMedia!.length) &&
-                                    homeController
-                                            .createPostModel.value.postMedia!.length <
-                                        4) {
-                                  return AddMediaPlaceholder(
-                                    onPressed: () async {
-                                      List<XFile>? images = await Util.pickImage();
-                                      homeController
-                                          .addedSelectedImagesToPostModel(images ?? []);
-                                    },
-                                    height: 160.h,
-                                    width: 358.w,
-                                    isAddMore: true,
-                                    title: AppTexts.mediaGuidelineText,
-                                  );
-                                } else {
-                                  return ImageSelectedWidget(
-                                    image: homeController.createPostModel.value
-                                        .postMedia![index].mediaFile!,
-                                    previewOnTap: () {
-                                      mediaPreviewCon.updateFile(homeController
-                                          .createPostModel.value.postMedia![index]);
-                                      mediaPreviewCon.update();
-                                      Get.toNamed(routeImagePreview);
-                                    },
-                                    onTap: () {
-                                      homeController.createPostModel.value.postMedia!
-                                          .remove(homeController
-                                              .createPostModel.value.postMedia![index]);
-                                      homeController.update();
-                                    },
-                                  );
-                                }
-                              },
-                              itemCount: (homeController
-                                              .createPostModel.value.postMedia?.length ??
-                                          0) <
-                                      4
-                                  ? ((homeController
-                                              .createPostModel.value.postMedia?.length ??
-                                          0) +
-                                      1)
-                                  : homeController
-                                          .createPostModel.value.postMedia?.length ??
-                                      0,
-                            ),
+                                            .addedSelectedImagesToPostModel(
+                                                images ?? []);
+                                      },
+                                      height: 160.h,
+                                      width: 358.w,
+                                      isAddMore: true,
+                                      title: AppTexts.mediaGuidelineText,
+                                    );
+                                  } else {
+                                    return ImageSelectedWidget(
+                                      networkImagePath: homeController
+                                              .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
+                                                  index)
+                                          ? homeController.createPostModel.value
+                                              .previousMedia![index].mediaPath!
+                                          : null,
+                                      image: homeController
+                                              .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
+                                                  index)
+                                          ? null
+                                          : homeController
+                                              .createPostModel
+                                              .value
+                                              .postMedia![index -
+                                                  (homeController
+                                                          .createPostModel
+                                                          .value
+                                                          .previousMedia
+                                                          ?.length ??
+                                                      0)]
+                                              .mediaFile!,
+                                      previewOnTap: () {
+                                        mediaPreviewCon.updateFile(
+                                            homeController.createPostModel.value
+                                                .postMedia![index]);
+                                        mediaPreviewCon.update();
+                                        Get.toNamed(routeImagePreview);
+                                      },
+                                      onTap: () {
+                                        homeController
+                                            .createPostModel.value.postMedia!
+                                            .remove(homeController
+                                                .createPostModel
+                                                .value
+                                                .postMedia![index]);
+                                        homeController.update();
+                                      },
+                                    );
+                                  }
+                                },
+                                itemCount: homeController
+                                    .returnItemCountForPostMedia()),
                           WidgetSpacer(
                             height: 16.h,
                           ),
