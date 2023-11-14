@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -5,9 +7,15 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/global_product_model.dart';
+
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
+import 'package:select_elect/screens/components/job_components/job_filter.dart';
 import 'package:select_elect/screens/components/product_components/common_product_card.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class ProductsListing extends StatelessWidget {
   final bool? fromProfile;
@@ -51,36 +59,120 @@ class ProductsListing extends StatelessWidget {
           //     ],
           //   )
           // else
-          Column(
-            children: [
-              Expanded(
-                child: GridView.builder(
-                    itemCount: 10,
+
+          ListView(children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                WidgetSpacer(height: 12.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Row(
+                    children: [
+                      JobFilter(
+                          text: AppTexts.all,
+                          showIcon: false,
+                          onTap: () {
+                            // vendorController.businessSearchModel.value.isUnionShop = 1;
+                            // vendorController.update();
+                          }),
+                      WidgetSpacer(width: 8.h),
+                      JobFilter(
+                          text: AppTexts.hidden,
+                          showIcon: false,
+                          onTap: () {
+                            // vendorController.businessSearchModel.value.isUnionShop = 1;
+                            // vendorController.update();
+                          }),
+                    ],
+                  ),
+                ),
+                WidgetSpacer(height: 12.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Text(
+                    AppTexts.top3Products,
+                    style: AppTextStyle.headingsH5,
+                  ),
+                ),
+                GridView.builder(
+                    itemCount: 3,
                     gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                         maxCrossAxisExtent: 220.w,
                         mainAxisExtent: 288.h,
                         mainAxisSpacing: 12.h,
                         crossAxisSpacing: 12.w),
-                    physics: const ClampingScrollPhysics(),
-                    shrinkWrap: false,
+                    physics: const NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
                     padding: EdgeInsets.only(
-                        left: 16.w, right: 16.w, top: 12.h, bottom: 70.h),
+                      left: 16.w,
+                      right: 16.w,
+                      top: 12.h,
+                    ),
                     itemBuilder: (context, index) {
                       return CommonProductCard(
-                        name: 'American Hand Flag',
+                        isAddToCart: false,
+                        name: "American Flag skit",
                         imageUrl:
-                            'https://printservices.cornell.edu/sites/printservices/files/docs/featured-products.gif',
+                            'https://plus.unsplash.com/premium_photo-1661431351319-1de12fe79aa4?q=80&w=2942&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
                         price: "\$10/100 pcs",
                         errorImage: '',
                         onTap: () {
-                          Get.toNamed(routeProductDetail);
+                          Get.toNamed(routeProductDetail,
+                              arguments: fromProfile ?? false);
                         },
                         orderOnTap: () {},
                       );
                     }),
-              ),
-            ],
-          ),
+                WidgetSpacer(height: 6.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  child: Text(
+                    AppTexts.exploreMore,
+                    style: AppTextStyle.headingsH5,
+                  ),
+                ),
+                if (businessController.globalProductList.isNotEmpty)
+                  GridView.builder(
+                      itemCount: businessController.globalProductList.length,
+                      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 220.w,
+                          mainAxisExtent: 288.h,
+                          mainAxisSpacing: 12.h,
+                          crossAxisSpacing: 12.w),
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      controller: businessController.myProductController,
+                      padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
+                      itemBuilder: (context, index) {
+                        return CommonProductCard(
+                          isAddToCart: false,
+                          name:
+                              businessController.globalProductList[index].productTitle ??
+                                  "",
+                          imageUrl: businessController
+                                  .globalProductList[index].medias?[0].mediaPath ??
+                              "",
+                          price: "${businessController.globalProductList[index].price}",
+                          errorImage: '',
+                          onTap: () {
+                            Get.toNamed(routeProductDetail, arguments: fromProfile);
+                            businessController.getProductDetailRequest(
+                                businessController.globalProductList[index].id ?? 1);
+                          },
+                          orderOnTap: () {},
+                        );
+                      })
+                else
+                  Center(
+                    child: Text(
+                      "No Product Available",
+                      style: AppTextStyle.headingH6,
+                    ),
+                  ),
+              ],
+            ),
+          ]),
           if (fromProfile!)
             Positioned(
                 bottom: 20.h,
@@ -90,8 +182,7 @@ class ProductsListing extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Container(
-                      decoration:
-                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
                         CustomBoxShadow.boxShadow(
                             color: AppColors.primary700.withOpacity(
                               0.32,
@@ -117,6 +208,7 @@ class ProductsListing extends StatelessWidget {
                           //     .value
                           //     .pageType = PageTypeEnums.Politician;
                           Get.toNamed(routeCreateProduct);
+                          businessController.getAllCategoryApi();
                         },
                         svg: AppAssets.add,
                         showBorder: false,

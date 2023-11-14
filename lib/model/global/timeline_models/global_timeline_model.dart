@@ -34,12 +34,12 @@ class GlobalTimelineModel {
     if (json['post_media'] != null) {
       postMedia = [];
       json['post_media'].forEach((v) {
-        postMedia?.add(PostMedia.fromJson(v));
+        postMedia?.add(Medias.fromJson(v));
       });
     } else if (json['post_medias'] != null) {
       postMedia = [];
       json['post_medias'].forEach((v) {
-        postMedia?.add(PostMedia.fromJson(v));
+        postMedia?.add(Medias.fromJson(v));
       });
     }
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
@@ -59,7 +59,7 @@ class GlobalTimelineModel {
   int? sharesCount;
   bool? isExpanded;
   int? currentVisibleMedia;
-  List<PostMedia>? postMedia;
+  List<Medias>? postMedia;
   UserGlobal? user;
   String? createdAt;
   String? updatedAt;
