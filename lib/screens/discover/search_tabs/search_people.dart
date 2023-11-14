@@ -9,7 +9,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class SearchPeople extends StatelessWidget {
@@ -19,21 +19,18 @@ class SearchPeople extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<DiscoverSearchController>(
-        builder: (discoverSearchController) {
+    return GetBuilder<DiscoverSearchController>(builder: (discoverSearchController) {
       return Padding(
         padding: EdgeInsets.only(bottom: 46.h, left: 16.w, right: 16.w),
-        child: discoverSearchController.discoverSearchModel?.suggestedUsers ==
-                null
+        child: discoverSearchController.discoverSearchModel?.suggestedUsers == null
             ? const ListViewShimmer(
                 totalItems: 6,
               )
-            : (discoverSearchController
-                        .discoverSearchModel?.suggestedUsers?.isEmpty ??
+            : (discoverSearchController.discoverSearchModel?.suggestedUsers?.isEmpty ??
                     true)
                 ? const Align(
                     alignment: Alignment.center,
-                    child: NoPoliticianExist(
+                    child: NoDataFound(
                       title: "No Data Found",
                       subTitle: "No users found against your search",
                     ))
@@ -50,10 +47,8 @@ class SearchPeople extends StatelessWidget {
                           isPolitician: false,
                           name:
                               "${discoverSearchController.discoverSearchModel?.suggestedUsers?[index].firstName} ${discoverSearchController.discoverSearchModel?.suggestedUsers?[index].lastName}",
-                          followers: discoverSearchController
-                                  .discoverSearchModel!
-                                  .suggestedUsers![index]
-                                  .followersCount
+                          followers: discoverSearchController.discoverSearchModel!
+                                  .suggestedUsers![index].followersCount
                                   ?.toString() ??
                               "0",
                           imageUrl:
@@ -67,8 +62,8 @@ class SearchPeople extends StatelessWidget {
                                       "")) ??
                               "",
                           onTap: () {
-                            if (discoverSearchController.discoverSearchModel!
-                                    .suggestedUsers![index].id !=
+                            if (discoverSearchController
+                                    .discoverSearchModel!.suggestedUsers![index].id !=
                                 Get.find<UserController>().userModel.value.id) {
                               Get.put(ProfileViewController());
                               Get.find<ProfileViewController>()
@@ -87,17 +82,13 @@ class SearchPeople extends StatelessWidget {
                               );
                             }
                           },
-                          isFollowed: discoverSearchController
-                                      .discoverSearchModel!
-                                      .suggestedUsers![index]
-                                      .isFollowed ==
+                          isFollowed: discoverSearchController.discoverSearchModel!
+                                      .suggestedUsers![index].isFollowed ==
                                   true
                               ? 1
                               : 0,
                           followOnTap: discoverSearchController
-                                      .discoverSearchModel!
-                                      .suggestedUsers![index]
-                                      .id !=
+                                      .discoverSearchModel!.suggestedUsers![index].id !=
                                   Get.find<UserController>().userModel.value.id
                               ? () {
                                   UserGlobal user = discoverSearchController

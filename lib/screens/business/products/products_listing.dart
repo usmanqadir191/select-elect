@@ -10,6 +10,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/product_components/common_product_card.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
@@ -92,7 +93,7 @@ class ProductsListing extends StatelessWidget {
                   ),
                 ),
                 GridView.builder(
-                    itemCount: 3,
+                    itemCount: businessController.globalTopProductList.length,
                     gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                         maxCrossAxisExtent: 220.w,
                         mainAxisExtent: 288.h,
@@ -108,10 +109,14 @@ class ProductsListing extends StatelessWidget {
                     itemBuilder: (context, index) {
                       return CommonProductCard(
                         isAddToCart: false,
-                        name: "American Flag skit",
-                        imageUrl:
-                            'https://plus.unsplash.com/premium_photo-1661431351319-1de12fe79aa4?q=80&w=2942&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-                        price: "\$10/100 pcs",
+                        name:
+                            businessController.globalTopProductList[index].productTitle ??
+                                "",
+                        imageUrl: businessController
+                                .globalTopProductList[index].medias?[0].mediaPath ??
+                            "",
+                        price:
+                            "${businessController.globalTopProductList[index].price}/1 pcs",
                         errorImage: '',
                         onTap: () {
                           Get.toNamed(routeProductDetail,
@@ -121,14 +126,14 @@ class ProductsListing extends StatelessWidget {
                       );
                     }),
                 WidgetSpacer(height: 6.h),
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                  child: Text(
-                    AppTexts.exploreMore,
-                    style: AppTextStyle.headingsH5,
+                if (businessController.globalProductList.isNotEmpty)
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                    child: Text(
+                      AppTexts.exploreMore,
+                      style: AppTextStyle.headingsH5,
+                    ),
                   ),
-                ),
                 if (businessController.globalProductList.isNotEmpty)
                   GridView.builder(
                       itemCount: businessController.globalProductList.length,
@@ -164,14 +169,13 @@ class ProductsListing extends StatelessWidget {
                           },
                           orderOnTap: () {},
                         );
-                      })
-                else
-                  Center(
-                    child: Text(
-                      "No Product Available",
-                      style: AppTextStyle.headingH6,
-                    ),
-                  ),
+                      }),
+                // else
+                //   const Center(
+                //       child: NoDataFound(
+                //     title: 'No Product Found',
+                //     subTitle: 'No Product added by this business yet',
+                //   )),
               ],
             ),
           ]),
@@ -210,7 +214,7 @@ class ProductsListing extends StatelessWidget {
                           //     .createPostModel
                           //     .value
                           //     .pageType = PageTypeEnums.Politician;
-                          Get.toNamed(routeCreateProduct);
+                          Get.toNamed(routeCreateProduct, arguments: false);
                           businessController.getAllCategoryApi();
                         },
                         svg: AppAssets.add,

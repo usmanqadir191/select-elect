@@ -6,7 +6,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -41,17 +41,14 @@ class MyPoliticiansListing extends StatelessWidget {
                           alignment: Alignment.center,
                           child: Padding(
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
-                            child: const NoPoliticianExist(
+                            child: const NoDataFound(
                               title: AppTexts.noPoliticianFound,
                               subTitle: AppTexts.addPolitician,
                             ),
                           ))
                       : ListView.builder(
-                          controller: politicianController
-                              .myPoliticiansScrollController,
-                          itemCount:
-                              politicianController.globalPoliticians?.length ??
-                                  0,
+                          controller: politicianController.myPoliticiansScrollController,
+                          itemCount: politicianController.globalPoliticians?.length ?? 0,
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
@@ -60,25 +57,21 @@ class MyPoliticiansListing extends StatelessWidget {
                                 politicianController
                                     .clearLocaleExperiencesFormsAndListing();
                                 politicianController.getPoliticianDetailRequest(
-                                    politicianController
-                                        .globalPoliticians![index].id!,
+                                    politicianController.globalPoliticians![index].id!,
                                     isPrivate: true);
 
                                 ///TODO of go to politician profile's private view
-                                Get.toNamed(routeHomePoliticianProfile,
-                                    arguments: true);
+                                Get.toNamed(routeHomePoliticianProfile, arguments: true);
                               },
                               imagePath: politicianController
-                                      .globalPoliticians?[index]
-                                      .page
-                                      ?.profileImage ??
+                                      .globalPoliticians?[index].page?.profileImage ??
                                   "",
                               title:
                                   "${politicianController.globalPoliticians![index].firstName} ${politicianController.globalPoliticians![index].lastName}",
                               isImage: true,
                               errorImage: getFirstLetterOfNames(
-                                  politicianController.globalPoliticians![index]
-                                          .firstName ??
+                                  politicianController
+                                          .globalPoliticians![index].firstName ??
                                       "",
                                   politicianController
                                           .globalPoliticians![index].lastName ??
@@ -86,16 +79,12 @@ class MyPoliticiansListing extends StatelessWidget {
                               subTitle: politicianController
                                   .globalPoliticians?[index].page?.address,
                               isPending: politicianController
-                                          .globalPoliticians?[index]
-                                          .page
-                                          ?.status ==
+                                          .globalPoliticians?[index].page?.status ==
                                       "non_verified"
                                   ? true
                                   : false,
                               isVerified: politicianController
-                                          .globalPoliticians?[index]
-                                          .page
-                                          ?.isOfficial ==
+                                          .globalPoliticians?[index].page?.isOfficial ==
                                       1
                                   ? true
                                   : false,

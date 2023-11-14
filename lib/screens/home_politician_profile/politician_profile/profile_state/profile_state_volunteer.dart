@@ -8,7 +8,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 
 class ProfileStateVolunteer extends StatelessWidget {
   const ProfileStateVolunteer({super.key});
@@ -41,13 +41,12 @@ class ProfileStateVolunteer extends StatelessWidget {
                   totalItems: 8,
                 ),
               )
-            else if (statesController
-                    .statisticsData.last.volunteersListing?.isEmpty ??
+            else if (statesController.statisticsData.last.volunteersListing?.isEmpty ??
                 true)
               const Expanded(
                 child: Align(
                     alignment: Alignment.center,
-                    child: NoPoliticianExist(
+                    child: NoDataFound(
                       title: "No data found",
                       subTitle:
                           "You don't have volunteers yet, Make sure your profile is completed as it affects your reach",
@@ -57,9 +56,8 @@ class ProfileStateVolunteer extends StatelessWidget {
               Expanded(
                 child: ListView.builder(
                   controller: statesController.volunteersScrollController,
-                  itemCount: statesController
-                          .statisticsData.last.volunteersListing?.length ??
-                      0,
+                  itemCount:
+                      statesController.statisticsData.last.volunteersListing?.length ?? 0,
                   shrinkWrap: false,
                   physics: const ClampingScrollPhysics(),
                   itemBuilder: (context, index) {
@@ -68,20 +66,12 @@ class ProfileStateVolunteer extends StatelessWidget {
                       child: UsersListItemWidget(
                         imagePath: statesController.statisticsData.last
                             .volunteersListing?[index].userGlobal?.profileImage,
-                        title: (statesController
-                                    .statisticsData
-                                    .last
-                                    .volunteersListing?[index]
-                                    .userGlobal
-                                    ?.firstName ??
+                        title: (statesController.statisticsData.last
+                                    .volunteersListing?[index].userGlobal?.firstName ??
                                 "") +
                             (" ${statesController.statisticsData.last.volunteersListing?[index].userGlobal?.lastName ?? ""}"),
-                        subTitle: statesController
-                                .statisticsData
-                                .last
-                                .volunteersListing?[index]
-                                .userGlobal
-                                ?.address ??
+                        subTitle: statesController.statisticsData.last
+                                .volunteersListing?[index].userGlobal?.address ??
                             "",
                         isFollowed: index % 2 == 0 ? false : true,
                         onPressed: () {
@@ -89,12 +79,8 @@ class ProfileStateVolunteer extends StatelessWidget {
                               .statisticsData.last.volunteersListing?[index];
                           Get.toNamed(routeVolunteerInfo, arguments: [
                             false,
-                            statesController
-                                .statisticsData
-                                .last
-                                .volunteersListing?[index]
-                                .globalVolunteerModel
-                                ?.status
+                            statesController.statisticsData.last.volunteersListing?[index]
+                                .globalVolunteerModel?.status
                           ]);
                         },
                         onFollowTap: () {},

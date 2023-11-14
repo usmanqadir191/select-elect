@@ -752,7 +752,9 @@ class Routes {
     ),
     GetPage(
       name: routeCreateProduct,
-      page: () => const TKDismiss(CreateNewProduct()),
+      page: () => TKDismiss(CreateNewProduct(
+        fromEdit: Get.arguments as bool,
+      )),
     ),
     GetPage(
       name: routeCreatePolls,

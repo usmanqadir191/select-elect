@@ -10,7 +10,7 @@ import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 ///following organizations listing
@@ -42,54 +42,42 @@ class FollowingVendorsListing extends StatelessWidget {
                       ///found widget
                       const Align(
                           alignment: Alignment.center,
-                          child: NoPoliticianExist(
+                          child: NoDataFound(
                             title: AppTexts.notFound,
                             subTitle: AppTexts.goToDiscoverToFollowVendor,
                           ))
                       : ListView.builder(
-                          controller:
-                              vendorController.followingVendorsScrollController,
-                          itemCount:
-                              vendorController.followingVendors?.length ?? 0,
+                          controller: vendorController.followingVendorsScrollController,
+                          itemCount: vendorController.followingVendors?.length ?? 0,
                           padding: EdgeInsets.symmetric(horizontal: 12.w),
                           itemBuilder: (context, index) {
                             return Container(
                               margin: EdgeInsets.only(bottom: 12.h),
                               child: CommonDiscoverCard(
                                   isPolitician: true,
-                                  partyName: vendorController
-                                      .checkForPartyAffiliationName(vendorController
-                                          .followingVendors![index]),
+                                  partyName: vendorController.checkForPartyAffiliationName(
+                                      vendorController.followingVendors![index]),
                                   name: vendorController
-                                          .followingVendors?[index]
-                                          .page
-                                          ?.displayName ??
+                                          .followingVendors?[index].page?.displayName ??
                                       "",
                                   isFollowed: 1,
                                   followers: vendorController
-                                          .followingVendors?[index]
-                                          .page
-                                          ?.followersCount
+                                          .followingVendors?[index].page?.followersCount
                                           ?.toString() ??
                                       "0",
                                   imageUrl: vendorController
-                                          .followingVendors?[index]
-                                          .page
-                                          ?.profileImage ??
+                                          .followingVendors?[index].page?.profileImage ??
                                       "",
                                   errorImage: splitFullNameToFirstAndLastName(
-                                      vendorController.followingVendors![index].page!.displayName!),
+                                      vendorController
+                                          .followingVendors![index].page!.displayName!),
                                   about: vendorController.followingVendors?[index].page?.about,
                                   onTap: () {
-                                    vendorController
-                                        .getVendorOrBusinessDetailRequest(
-                                            vendorController
-                                                .followingVendors![index]
-                                                .page!
-                                                .pageableId!,
-                                            isPrivate: false);
-                                    Get.toNamed(routeViewVendor,
-                                        arguments: false);
+                                    vendorController.getVendorOrBusinessDetailRequest(
+                                        vendorController
+                                            .followingVendors![index].page!.pageableId!,
+                                        isPrivate: false);
+                                    Get.toNamed(routeViewVendor, arguments: false);
                                   },
                                   followOnTap: () {
                                     UserGlobal user = vendorController

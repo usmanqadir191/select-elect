@@ -13,7 +13,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/divider/common_divider.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class CompareData extends StatelessWidget {
@@ -212,7 +212,7 @@ class CompareData extends StatelessWidget {
                                   ? Padding(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 8.h, horizontal: 16.w),
-                                      child: NoPoliticianExist(
+                                      child: NoDataFound(
                                           title: "No Candidates found",
                                           titleSize: 16.sp,
                                           subTitle:

@@ -97,6 +97,7 @@ class ApiHelper {
   String getBusinessProduct = "products";
   String getProductDetail = "products";
   String deleteProduct = "products";
+  String getTopProducts = "get-top-products";
   String getCategories = "categories";
 
   ///organization related end points
@@ -326,6 +327,7 @@ class ApiHelper {
       getCategories: Uri.parse("$baseURL/$getCategories"),
       getProductDetail: Uri.parse("$baseURL/$getProductDetail"),
       deleteProduct: Uri.parse("$baseURL/$deleteProduct"),
+      getTopProducts: Uri.parse("$baseURL/$getTopProducts"),
     };
   }
 
@@ -544,6 +546,9 @@ class ApiHelper {
     int? categoryId,
   }) {
     Map<String, dynamic> params = {};
+    if (businessId != null && businessId.isNotEmpty) {
+      params.addAll({"business_id": businessId});
+    }
     if (perPage != null) {
       params.addAll({"perPage": perPage.toString()});
     }
@@ -553,9 +558,7 @@ class ApiHelper {
     if (sortField != null && sortField.isNotEmpty) {
       params.addAll({"sortField": sortField.toString()});
     }
-    if (businessId != null && businessId.isNotEmpty) {
-      params.addAll({"business_id": businessId});
-    }
+
     if (isPublic == true) {
       params.addAll({"is_public": "1"});
     }

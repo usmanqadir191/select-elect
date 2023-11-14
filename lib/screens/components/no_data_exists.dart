@@ -3,11 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 
-class NoPoliticianExist extends StatelessWidget {
+class NoDataFound extends StatelessWidget {
   final String title;
   final String subTitle;
   final double? titleSize;
-  const NoPoliticianExist({
+  const NoDataFound({
     Key? key,
     required this.title,
     required this.subTitle,
@@ -22,8 +22,8 @@ class NoPoliticianExist extends StatelessWidget {
       children: [
         Text(
           title,
-          style: AppTextStyle.headingsH5
-              .copyWith(fontSize: titleSize ?? 24.sp, height: 1.6),
+          style:
+              AppTextStyle.headingsH5.copyWith(fontSize: titleSize ?? 24.sp, height: 1.6),
           textAlign: TextAlign.center,
         ),
         Text(

@@ -18,7 +18,7 @@ import 'package:select_elect/screens/components/common_user_Card/common_discover
 import 'package:select_elect/screens/components/common_user_Card/common_user_card.dart';
 import 'package:select_elect/screens/components/divider/common_divider_light_color.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class DiscoverScreen extends StatelessWidget {
@@ -1048,7 +1048,7 @@ class DiscoverScreen extends StatelessWidget {
                             .discoverMainModel?.suggestedUsers?.isEmpty ??
                         true))
                   const Center(
-                    child: NoPoliticianExist(
+                    child: NoDataFound(
                       title: "No data found",
                       subTitle: "No data found under discover section",
                     ),

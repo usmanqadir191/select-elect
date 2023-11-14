@@ -12,7 +12,7 @@ import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class PoliticianTimeLine extends StatelessWidget {
@@ -46,7 +46,7 @@ class PoliticianTimeLine extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: NoPoliticianExist(
+                        child: NoDataFound(
                           title: AppTexts.noPostsHeading,
                           subTitle: fromProfile!
                               ? AppTexts.tapOnPlusButtonToCreatePost
@@ -61,8 +61,7 @@ class PoliticianTimeLine extends StatelessWidget {
               children: [
                 Expanded(
                   child: ListView.builder(
-                      itemCount:
-                          politicianController.timelineListing?.length ?? 0,
+                      itemCount: politicianController.timelineListing?.length ?? 0,
                       physics: const ClampingScrollPhysics(),
                       shrinkWrap: false,
                       padding: EdgeInsets.zero,
@@ -75,37 +74,30 @@ class PoliticianTimeLine extends StatelessWidget {
                             timelineTypeEnum:
                                 TimelineTypeEnums.PoliticianTimeline,
                             title: returnNameForPost(
-                                politicianController
-                                    .timelineListing?[index].user,
-                                politicianController
-                                    .timelineListing?[index].page),
+                                politicianController.timelineListing?[index].user,
+                                politicianController.timelineListing?[index].page),
                             globalTimelineModel:
                                 politicianController.timelineListing?[index],
                             captionReadMoreOnTap: () {
                               politicianController.readMorePostCaption(
                                   politicianController.timelineListing?[index]);
                             },
-                            isLiked: politicianController
-                                .timelineListing?[index].isLiked,
+                            isLiked: politicianController.timelineListing?[index].isLiked,
                             captionReadLessOnTap: () {
                               politicianController.readLessPostCaption(
                                   politicianController.timelineListing?[index]);
                             },
                             likeOnTap: () {
-                              politicianController
-                                          .timelineListing?[index].isLiked ==
-                                      true
+                              politicianController.timelineListing?[index].isLiked == true
                                   ? Get.find<HomeController>().unlikeAPost(
-                                      politicianController
-                                          .timelineListing![index].id!)
+                                      politicianController.timelineListing![index].id!)
                                   : Get.find<HomeController>().likeAPost(
-                                      politicianController
-                                          .timelineListing![index].id!);
+                                      politicianController.timelineListing![index].id!);
                             },
                             commentOnTap: () {
                               Get.toNamed(routeCommentsScreen,
-                                  arguments: politicianController
-                                      .timelineListing![index]);
+                                  arguments:
+                                      politicianController.timelineListing![index]);
                             },
                             pageTypeEnums: PageTypeEnums.Politician,
                           ),
@@ -123,8 +115,7 @@ class PoliticianTimeLine extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Container(
-                      decoration:
-                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
                         CustomBoxShadow.boxShadow(
                             color: AppColors.primary700.withOpacity(
                               0.32,
@@ -135,16 +126,10 @@ class PoliticianTimeLine extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
-                          Get.find<HomeController>()
-                                  .createPostModel
-                                  .value
-                                  .typeId =
-                              politicianController
-                                  .politicianDetail?.page?.user!.id!;
-                          Get.find<HomeController>()
-                              .createPostModel
-                              .value
-                              .pageType = PageTypeEnums.Politician;
+                          Get.find<HomeController>().createPostModel.value.typeId =
+                              politicianController.politicianDetail?.page?.user!.id!;
+                          Get.find<HomeController>().createPostModel.value.pageType =
+                              PageTypeEnums.Politician;
                           Get.toNamed(routeCreatePost);
                         },
                         svg: AppAssets.add,

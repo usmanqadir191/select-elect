@@ -192,4 +192,12 @@ class VendorRepository extends ApiHelper {
         super.getApiUrls()[getCategories]!, super.getAuthHeader());
     return GeneralResponseModel.fromJson(resultData);
   }
+
+  Future<GeneralResponseModel?> getTopProductRepo(int id) async {
+    dynamic resultData = await super.get(
+        "get Top-Product listing",
+        Uri.parse("${super.getApiUrls()[getTopProducts]!}?business_id=$id"),
+        super.getAuthHeader());
+    return GeneralResponseModel.fromJson(resultData);
+  }
 }

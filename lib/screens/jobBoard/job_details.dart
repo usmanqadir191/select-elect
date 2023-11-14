@@ -143,7 +143,7 @@ class JobDetails extends StatelessWidget {
                       height: 24.h,
                     ),
                     Text(
-                      "Expires at ${DateFormat('dd MMM, y').format(DateTime.parse(jobController.myJobDetail?.expirationDate ?? ""))}",
+                      "Expires at ${DateFormat('dd MMM, y').format(DateTime.parse(jobController.myJobDetail?.expirationDate ?? DateTime.now().toString()))}",
                       style: AppTextStyle.bodySmallRegular.copyWith(
                         color: AppColors.generalSecondary,
                       ),
@@ -177,7 +177,7 @@ class JobDetails extends StatelessWidget {
                     Text(
                       jobController.myJobDetail?.description ?? "",
                       style: AppTextStyle.bodyNormalRegular
-                          .copyWith(color: AppColors.generalSecondary),
+                          .copyWith(color: AppColors.generalPrimary),
                     ),
                     WidgetSpacer(
                       height: 24.h,

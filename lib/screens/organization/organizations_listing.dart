@@ -6,7 +6,7 @@ import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -34,23 +34,21 @@ class OrganizationsListing extends StatelessWidget {
                   : partyController.myOrganizations?.isEmpty == true
                       ? const Align(
                           alignment: Alignment.center,
-                          child: NoPoliticianExist(
+                          child: NoDataFound(
                             title: AppTexts.noOrganizationFound,
                             subTitle: AppTexts.addOrganization,
                           ))
                       : ListView.builder(
-                          itemCount:
-                              partyController.myOrganizations?.length ?? 0,
-                          controller: partyController
-                              .organizationsListingScrollController,
+                          itemCount: partyController.myOrganizations?.length ?? 0,
+                          controller:
+                              partyController.organizationsListingScrollController,
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
-                              imagePath: partyController.myOrganizations?[index]
-                                      .page?.profileImage ??
+                              imagePath: partyController
+                                      .myOrganizations?[index].page?.profileImage ??
                                   '',
-                              title:
-                                  partyController.myOrganizations?[index].name,
+                              title: partyController.myOrganizations?[index].name,
                               onPressed: () {
                                 partyController.partyDetail = null;
                                 partyController.isPublic.value = false;
@@ -58,30 +56,24 @@ class OrganizationsListing extends StatelessWidget {
                                 partyController.getOrganizationDetailRequest(
                                     partyController.myOrganizations![index].id!,
                                     isPrivate: true);
-                                Get.toNamed(routeViewPartyScreen,
-                                    arguments: true);
-                                Get.find<PartyController>()
-                                    .updateIsParty(false);
+                                Get.toNamed(routeViewPartyScreen, arguments: true);
+                                Get.find<PartyController>().updateIsParty(false);
                               },
-                              subTitle: partyController
-                                  .myOrganizations?[index].page?.address,
+                              subTitle:
+                                  partyController.myOrganizations?[index].page?.address,
                               isImage: true,
                               errorImage: splitFullNameToFirstAndLastName(
-                                  partyController
-                                          .myOrganizations?[index].name ??
-                                      " "),
-                              isVerified: partyController
-                                          .myOrganizations?[index]
-                                          .page
-                                          ?.status ==
-                                      "verified"
-                                  ? true
-                                  : false,
-                              isPending: partyController.myOrganizations?[index]
-                                          .page?.status ==
-                                      "non_verified"
-                                  ? true
-                                  : false,
+                                  partyController.myOrganizations?[index].name ?? " "),
+                              isVerified:
+                                  partyController.myOrganizations?[index].page?.status ==
+                                          "verified"
+                                      ? true
+                                      : false,
+                              isPending:
+                                  partyController.myOrganizations?[index].page?.status ==
+                                          "non_verified"
+                                      ? true
+                                      : false,
                             );
                           }),
             ),

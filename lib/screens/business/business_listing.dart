@@ -6,7 +6,7 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -32,7 +32,7 @@ class BusinessListing extends StatelessWidget {
                       totalItems: 8,
                     ))
                   : vendorController.myVendors!.isEmpty
-                      ? const NoPoliticianExist(
+                      ? const NoDataFound(
                           title: AppTexts.noVendorsFound,
                           subTitle: AppTexts.tapButtonToCreateVendors,
                         )

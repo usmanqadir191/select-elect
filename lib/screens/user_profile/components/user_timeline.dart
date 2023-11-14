@@ -9,7 +9,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class UserTimeLine extends StatelessWidget {
@@ -45,7 +45,7 @@ class UserTimeLine extends StatelessWidget {
                     alignment: Alignment.center,
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: NoPoliticianExist(
+                      child: NoDataFound(
                         title: AppTexts.noPostsHeading,
                         subTitle: isPrivateView!
                             ? AppTexts.tapOnPlusButtonToCreatePost

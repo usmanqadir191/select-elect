@@ -13,7 +13,7 @@ import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 import '../../../configs/routes.dart';
@@ -42,17 +42,14 @@ class HomeNewsFeed extends StatelessWidget {
                   Container(
                     color: AppColors.background,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 12.h),
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           UserAvatar(
                             radius: 20.h,
-                            imagePath: Get.find<UserController>()
-                                .userModel
-                                .value
-                                .profileImage,
+                            imagePath:
+                                Get.find<UserController>().userModel.value.profileImage,
                             errorText: splitFullNameToFirstAndLastName(
                                 "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!}"),
                           ),
@@ -62,20 +59,11 @@ class HomeNewsFeed extends StatelessWidget {
                           Expanded(
                             child: GestureDetector(
                               onTap: () {
-                                Get.find<DashboardController>()
-                                    .updateCurrentIndex(0);
-                                Get.find<HomeController>()
-                                        .createPostModel
-                                        .value
-                                        .typeId =
-                                    Get.find<UserController>()
-                                        .userModel
-                                        .value
-                                        .id!;
-                                Get.find<HomeController>()
-                                    .createPostModel
-                                    .value
-                                    .type = PageTypeEnums.User;
+                                Get.find<DashboardController>().updateCurrentIndex(0);
+                                Get.find<HomeController>().createPostModel.value.typeId =
+                                    Get.find<UserController>().userModel.value.id!;
+                                Get.find<HomeController>().createPostModel.value.type =
+                                    PageTypeEnums.User;
                                 Get.find<HomeController>()
                                     .createPostModel
                                     .value
@@ -117,7 +105,7 @@ class HomeNewsFeed extends StatelessWidget {
                           alignment: Alignment.center,
                           child: Padding(
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
-                            child: const NoPoliticianExist(
+                            child: const NoDataFound(
                               title: "No posts found",
                               subTitle: "No posts found yet",
                             ),
@@ -127,8 +115,7 @@ class HomeNewsFeed extends StatelessWidget {
                     Expanded(
                       child: ListView.builder(
                           controller: homeController.newsFeedScrollController,
-                          itemCount:
-                              homeController.newsFeedListing?.length ?? 0,
+                          itemCount: homeController.newsFeedListing?.length ?? 0,
                           physics: const ClampingScrollPhysics(),
                           padding: EdgeInsets.symmetric(vertical: 4.h),
                           itemBuilder: (context, index) {
@@ -142,10 +129,8 @@ class HomeNewsFeed extends StatelessWidget {
                                     homeController.newsFeedListing![index],
                                 title: returnNameForPost(
                                     homeController.newsFeedListing?[index].user,
-                                    homeController
-                                        .newsFeedListing?[index].page),
-                                isLiked: homeController
-                                    .newsFeedListing?[index].isLiked,
+                                    homeController.newsFeedListing?[index].page),
+                                isLiked: homeController.newsFeedListing?[index].isLiked,
                                 captionReadLessOnTap: () {
                                   homeController.readLessPostCaption(
                                       homeController.newsFeedListing?[index]);
@@ -155,20 +140,18 @@ class HomeNewsFeed extends StatelessWidget {
                                       homeController.newsFeedListing?[index]);
                                 },
                                 likeOnTap: () {
-                                  if (homeController
-                                          .newsFeedListing?[index].isLiked ==
+                                  if (homeController.newsFeedListing?[index].isLiked ==
                                       true) {
-                                    homeController.unlikeAPost(homeController
-                                        .newsFeedListing![index].id!);
+                                    homeController.unlikeAPost(
+                                        homeController.newsFeedListing![index].id!);
                                   } else {
-                                    homeController.likeAPost(homeController
-                                        .newsFeedListing![index].id!);
+                                    homeController.likeAPost(
+                                        homeController.newsFeedListing![index].id!);
                                   }
                                 },
                                 commentOnTap: () {
                                   Get.toNamed(routeCommentsScreen,
-                                      arguments: homeController
-                                          .newsFeedListing![index]);
+                                      arguments: homeController.newsFeedListing![index]);
                                 },
                               ),
                             );

@@ -147,7 +147,7 @@ class JobDetailTab extends StatelessWidget {
                 Text(
                   jobController.myJobDetail?.description ?? "",
                   style: AppTextStyle.bodyNormalRegular
-                      .copyWith(color: AppColors.generalSecondary),
+                      .copyWith(color: AppColors.generalPrimary),
                 ),
                 WidgetSpacer(
                   height: 24.h,
