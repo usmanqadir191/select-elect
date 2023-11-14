@@ -8,6 +8,7 @@ import 'package:select_elect/controller/local_data_Controllers/endorsements_data
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/like_unlike_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/volunteers_data_controller.dart';
+import 'package:select_elect/controller/local_data_controllers/post_synchronization_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -32,6 +33,7 @@ Future<void> init() async {
   Get.lazyPut(() => LikeUnLikeDataController());
   Get.lazyPut(() => VolunteersDataController());
   Get.lazyPut(() => FollowUnFollowDataController());
+  Get.lazyPut(() => PostSynchronizationController());
 
   await Hive.initFlutter();
   Hive.registerAdapter<UserGlobal>(UserGlobalAdapter());

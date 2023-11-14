@@ -166,7 +166,10 @@ class NewsFeedWidget extends StatelessWidget {
                               iconPath: globalTimelineModel?.status ==
                                       PostPrivacyEnum.private.name
                                   ? AppAssets.lock
-                                  : AppAssets.global,
+                                  : globalTimelineModel?.status ==
+                                          PostPrivacyEnum.followers.name
+                                      ? AppAssets.personSvg
+                                      : AppAssets.global,
                               height: 12.h,
                               width: 12.w,
                               color: AppColors.generalSecondary,

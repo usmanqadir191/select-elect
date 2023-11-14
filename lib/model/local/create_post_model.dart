@@ -1,4 +1,5 @@
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 
 class CreatePostModel {
@@ -8,7 +9,9 @@ class CreatePostModel {
   PageTypeEnums? type;
   int? typeId;
   PageTypeEnums? pageType;
+  TimelineTypeEnums? timelineTypeEnum;
   List<LocalPostMediaModel>? postMedia;
+  List<Medias>? previousMedia;
 
   CreatePostModel(
       {this.id,

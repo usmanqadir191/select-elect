@@ -79,7 +79,7 @@ class HomeRepository extends ApiHelper {
         "status": createPostModel.postPrivacy?.name ?? "",
         "description": createPostModel.postText ?? "",
         "userable_type": createPostModel.type?.name ?? "",
-        "userable_id": createPostModel.typeId.toString(),
+        "user_id": createPostModel.typeId.toString(),
         "_method": "Put",
       };
       List<File> files = [];

@@ -11,6 +11,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/local_data_controllers/post_synchronization_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -62,7 +63,6 @@ class HomeController extends GetxController
   RxString findYourBallotAddress = "".obs;
   String? findYourBallotYear;
   RxBool isCompareSearchOpen = false.obs;
-
   final pageController = PageController(
     initialPage: 0,
   );
@@ -295,6 +295,24 @@ class HomeController extends GetxController
 
     final String item = accordionHeading.removeAt(oldIndex);
     accordionHeading.insert(newIndex, item);
+    update();
+  }
+
+  /// Map data to update the post
+  ///
+  dataAssignmentToUpdatePost(
+      GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum) {
+    createPostModel.value.id = post.id;
+    createPostModel.value.previousMedia = post.postMedia;
+    createPostModel.value.postPrivacy =
+        post.status == PostPrivacyEnum.public.name
+            ? PostPrivacyEnum.public
+            : post.status == PostPrivacyEnum.followers.name
+                ? PostPrivacyEnum.followers
+                : PostPrivacyEnum.private;
+    createPostModel.value.postText = post.description;
+    createPostModel.value.typeId = post.userId;
+    createPostModel.value.timelineTypeEnum = timelineTypeEnum;
     update();
   }
 
@@ -1192,8 +1210,8 @@ class HomeController extends GetxController
   ///function to update the post
   ///
 
-  updatePostFunction(
-      CreatePostModel postModel, TimelineTypeEnums timelineTypeEnum) async {
+  updatePostFunction(CreatePostModel postModel,
+      TimelineTypeEnums timelineTypeEnum, String? newPrivacyLevel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
@@ -1201,6 +1219,8 @@ class HomeController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         newsFeedListing ??= [];
+        Get.find<PostSynchronizationController>().postPrivacyChangeEffect(
+            postModel, timelineTypeEnum, newPrivacyLevel);
         Util.dismiss();
         Get.back();
         createPostModel.value = CreatePostModel();

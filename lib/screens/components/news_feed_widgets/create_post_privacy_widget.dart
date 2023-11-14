@@ -55,12 +55,13 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                                 PageTypeEnums.Page.name
                             ? PageTypeEnums.Page
                             : PageTypeEnums.User,
-                        typeId: globalTimelineModel!.userAbleId!,
+                        typeId: globalTimelineModel!.userId!,
                         postText: globalTimelineModel?.description,
                         postPrivacy:
                             homeController.createPostModel.value.postPrivacy,
                       ),
-                      timelineTypeEnum!);
+                      timelineTypeEnum!,
+                      PostPrivacyEnum.public.name);
                 }
               },
               splashColor: Colors.transparent,
@@ -120,12 +121,13 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                                 PageTypeEnums.Page.name
                             ? PageTypeEnums.Page
                             : PageTypeEnums.User,
-                        typeId: globalTimelineModel!.userAbleId!,
+                        typeId: globalTimelineModel!.userId!,
                         postText: globalTimelineModel?.description,
                         postPrivacy:
                             homeController.createPostModel.value.postPrivacy,
                       ),
-                      timelineTypeEnum!);
+                      timelineTypeEnum!,
+                      PostPrivacyEnum.followers.name);
                 }
               },
               splashColor: Colors.transparent,
@@ -184,12 +186,13 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                                 PageTypeEnums.Page.name
                             ? PageTypeEnums.Page
                             : PageTypeEnums.User,
-                        typeId: globalTimelineModel!.userAbleId!,
+                        typeId: globalTimelineModel!.userId,
                         postText: globalTimelineModel?.description,
                         postPrivacy:
                             homeController.createPostModel.value.postPrivacy,
                       ),
-                      timelineTypeEnum!);
+                      timelineTypeEnum!,
+                      PostPrivacyEnum.private.name);
                 }
               },
               splashColor: Colors.transparent,

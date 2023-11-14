@@ -1266,13 +1266,17 @@ class Util {
                                 ? PostPrivacyEnum.followers
                                 : PostPrivacyEnum.private;
                     Get.find<HomeController>().update();
-                    editPostPrivacyBottomSheet(context, post,timelineTypeEnum);
+                    editPostPrivacyBottomSheet(context, post, timelineTypeEnum);
                   }),
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 4.h),
                     child: const CommonDivider(),
                   ),
-                  listTileItemWidget(AppAssets.editSvg, AppTexts.editPost),
+                  listTileItemWidget(AppAssets.editSvg, AppTexts.editPost,
+                      onTap: () {
+                    Get.find<HomeController>()
+                        .dataAssignmentToUpdatePost(post, timelineTypeEnum);
+                  }),
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 4.h),
                     child: const CommonDivider(),
@@ -1292,9 +1296,9 @@ class Util {
                     child: const CommonDivider(),
                   ),
                   listTileItemWidget(AppAssets.cross, AppTexts.turnOffComments),
-                  // WidgetSpacer(
-                  //   height: 4.h,
-                  // ),
+                  WidgetSpacer(
+                    height: 4.h,
+                  ),
                 ],
               ),
             if (fromProfile == false &&
@@ -1494,8 +1498,8 @@ class Util {
   }
 
   ///feed post reaction bottom sheet
-  static editPostPrivacyBottomSheet(
-      BuildContext context, GlobalTimelineModel post,TimelineTypeEnums timelineTypeEnum) {
+  static editPostPrivacyBottomSheet(BuildContext context,
+      GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum) {
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
@@ -1529,6 +1533,7 @@ class Util {
               horizontalPadding: 0,
               globalTimelineModel: post,
               fromUpdate: true,
+              timelineTypeEnum: timelineTypeEnum,
             ),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,
