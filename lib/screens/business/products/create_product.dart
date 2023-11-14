@@ -41,7 +41,8 @@ class CreateNewProduct extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 child: MainButton(
                     onTap: () async {},
-                    padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 6.w),
+                    padding:
+                        EdgeInsets.symmetric(vertical: 6.h, horizontal: 6.w),
                     textColor: AppColors.white,
                     isActive: false,
                     titleStyle: AppTextStyle.bodySmallBold
@@ -75,28 +76,29 @@ class CreateNewProduct extends StatelessWidget {
                   Container(
                     height: 40.h,
                     decoration: BoxDecoration(
-                        color: vendorController.localAddVendor.value.vendorDetailModel
-                                    ?.isUnionShop ==
+                        color: vendorController.localAddVendor.value
+                                    .vendorDetailModel?.isUnionShop ==
                                 1
                             ? AppColors.primary
                             : AppColors.white,
                         border: Border.all(
-                            color: vendorController.localAddVendor.value.vendorDetailModel
-                                        ?.isUnionShop ==
+                            color: vendorController.localAddVendor.value
+                                        .vendorDetailModel?.isUnionShop ==
                                     1
                                 ? AppColors.primary
                                 : AppColors.generalTertiary,
                             width: 1),
                         borderRadius: BorderRadius.circular(100.r)),
                     child: CustomSwitch(
-                        value: vendorController.localAddVendor.value.vendorDetailModel
-                                    ?.isUnionShop ==
+                        value: vendorController.localAddVendor.value
+                                    .vendorDetailModel?.isUnionShop ==
                                 1
                             ? true
                             : false,
                         onChanged: (value) {
                           vendorController.addUpVendorDetailToLocal(
-                              value == true ? 1 : 0, VendorDetailEnums.unionShop);
+                              value == true ? 1 : 0,
+                              VendorDetailEnums.unionShop);
                         }),
                   ),
                 ],
@@ -108,7 +110,8 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.productName,
                   isRequired: true,
                   hintText: "e.g T-Shirt",
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {},
                   validator: (value) {
                     return simpleValidator(value, null);
@@ -122,7 +125,8 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.categoryName,
                   isRequired: true,
                   hintText: "e.g T-Shirt",
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {},
                   validator: (value) {
                     return simpleValidator(value, null);
@@ -136,7 +140,8 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.subCategoryName,
                   isRequired: false,
                   hintText: "e.g Half Sleeves",
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {},
                   validator: (value) {
                     return simpleValidator(value, null);
@@ -150,7 +155,8 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.price,
                   isRequired: true,
                   hintText: "e.g \$10",
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {},
                   validator: (value) {
                     return simpleValidator(value, null);
@@ -164,7 +170,8 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.description,
                   isRequired: false,
                   hintText: AppTexts.writeAboutYourProducts,
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {},
                   maxLines: 7,
                   minLines: 5,

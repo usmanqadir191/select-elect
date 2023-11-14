@@ -74,6 +74,7 @@ class PartyTimeLine extends StatelessWidget {
                           child: NewsFeedWidget(
                             index: index,
                             fromProfile: true,
+                            timelineTypeEnum: TimelineTypeEnums.PartyTimeline,
                             title: returnNameForPost(
                                 partyController.timelineListing?[index].user,
                                 partyController.timelineListing?[index].page),

@@ -71,6 +71,7 @@ class UserTimeLine extends StatelessWidget {
                         child: NewsFeedWidget(
                           index: index,
                           fromProfile: isPrivateView,
+                          timelineTypeEnum: TimelineTypeEnums.UserTimeline,
                           title: returnNameForPost(
                               profileViewController
                                   .userProfileDetailsList[profileIndex]

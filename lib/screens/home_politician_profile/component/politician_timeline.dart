@@ -72,6 +72,8 @@ class PoliticianTimeLine extends StatelessWidget {
                           child: NewsFeedWidget(
                             index: index,
                             fromProfile: true,
+                            timelineTypeEnum:
+                                TimelineTypeEnums.PoliticianTimeline,
                             title: returnNameForPost(
                                 politicianController
                                     .timelineListing?[index].user,

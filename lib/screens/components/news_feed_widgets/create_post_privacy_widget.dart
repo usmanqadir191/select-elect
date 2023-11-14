@@ -19,6 +19,7 @@ class CreatePostPrivacyWidget extends StatelessWidget {
   final Color? borderColor;
   final double? horizontalPadding;
   final bool? fromUpdate;
+  final TimelineTypeEnums? timelineTypeEnum;
   final GlobalTimelineModel? globalTimelineModel;
 
   const CreatePostPrivacyWidget(
@@ -26,7 +27,8 @@ class CreatePostPrivacyWidget extends StatelessWidget {
       this.borderColor,
       this.horizontalPadding,
       this.fromUpdate = false,
-      this.globalTimelineModel})
+      this.globalTimelineModel,
+      this.timelineTypeEnum})
       : super(key: key);
 
   @override
@@ -46,17 +48,19 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                 homeController
                     .changePostPrivacyFunction(PostPrivacyEnum.public);
                 if (fromUpdate!) {
-                  homeController.updatePostFunction(CreatePostModel(
-                    id: globalTimelineModel!.id!,
-                    type: globalTimelineModel!.userAbleType ==
-                            PageTypeEnums.Page.name
-                        ? PageTypeEnums.Page
-                        : PageTypeEnums.User,
-                    typeId: globalTimelineModel!.userAbleId!,
-                    postText: globalTimelineModel?.description,
-                    postPrivacy:
-                        homeController.createPostModel.value.postPrivacy,
-                  ));
+                  homeController.updatePostFunction(
+                      CreatePostModel(
+                        id: globalTimelineModel!.id!,
+                        type: globalTimelineModel!.userAbleType ==
+                                PageTypeEnums.Page.name
+                            ? PageTypeEnums.Page
+                            : PageTypeEnums.User,
+                        typeId: globalTimelineModel!.userAbleId!,
+                        postText: globalTimelineModel?.description,
+                        postPrivacy:
+                            homeController.createPostModel.value.postPrivacy,
+                      ),
+                      timelineTypeEnum!);
                 }
               },
               splashColor: Colors.transparent,
@@ -109,17 +113,19 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                 homeController
                     .changePostPrivacyFunction(PostPrivacyEnum.followers);
                 if (fromUpdate!) {
-                  homeController.updatePostFunction(CreatePostModel(
-                    id: globalTimelineModel!.id!,
-                    type: globalTimelineModel!.userAbleType ==
-                            PageTypeEnums.Page.name
-                        ? PageTypeEnums.Page
-                        : PageTypeEnums.User,
-                    typeId: globalTimelineModel!.userAbleId!,
-                    postText: globalTimelineModel?.description,
-                    postPrivacy:
-                        homeController.createPostModel.value.postPrivacy,
-                  ));
+                  homeController.updatePostFunction(
+                      CreatePostModel(
+                        id: globalTimelineModel!.id!,
+                        type: globalTimelineModel!.userAbleType ==
+                                PageTypeEnums.Page.name
+                            ? PageTypeEnums.Page
+                            : PageTypeEnums.User,
+                        typeId: globalTimelineModel!.userAbleId!,
+                        postText: globalTimelineModel?.description,
+                        postPrivacy:
+                            homeController.createPostModel.value.postPrivacy,
+                      ),
+                      timelineTypeEnum!);
                 }
               },
               splashColor: Colors.transparent,
@@ -171,17 +177,19 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                 homeController
                     .changePostPrivacyFunction(PostPrivacyEnum.private);
                 if (fromUpdate!) {
-                  homeController.updatePostFunction(CreatePostModel(
-                    id: globalTimelineModel!.id!,
-                    type: globalTimelineModel!.userAbleType ==
-                            PageTypeEnums.Page.name
-                        ? PageTypeEnums.Page
-                        : PageTypeEnums.User,
-                    typeId: globalTimelineModel!.userAbleId!,
-                    postText: globalTimelineModel?.description,
-                    postPrivacy:
-                        homeController.createPostModel.value.postPrivacy,
-                  ));
+                  homeController.updatePostFunction(
+                      CreatePostModel(
+                        id: globalTimelineModel!.id!,
+                        type: globalTimelineModel!.userAbleType ==
+                                PageTypeEnums.Page.name
+                            ? PageTypeEnums.Page
+                            : PageTypeEnums.User,
+                        typeId: globalTimelineModel!.userAbleId!,
+                        postText: globalTimelineModel?.description,
+                        postPrivacy:
+                            homeController.createPostModel.value.postPrivacy,
+                      ),
+                      timelineTypeEnum!);
                 }
               },
               splashColor: Colors.transparent,

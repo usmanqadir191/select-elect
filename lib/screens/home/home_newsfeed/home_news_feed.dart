@@ -137,6 +137,7 @@ class HomeNewsFeed extends StatelessWidget {
                               child: NewsFeedWidget(
                                 index: index,
                                 fromProfile: false,
+                                timelineTypeEnum: TimelineTypeEnums.Newsfeed,
                                 globalTimelineModel:
                                     homeController.newsFeedListing![index],
                                 title: returnNameForPost(

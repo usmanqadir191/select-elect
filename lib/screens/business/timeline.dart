@@ -71,6 +71,8 @@ class BusinessTimeLine extends StatelessWidget {
                           child: NewsFeedWidget(
                             index: index,
                             fromProfile: true,
+                            timelineTypeEnum:
+                                TimelineTypeEnums.BusinessTimeline,
                             title: returnNameForPost(
                                 businessController.timelinePosts?[index].user,
                                 businessController.timelinePosts?[index].page),

@@ -1207,7 +1207,10 @@ class Util {
 
   ///feed post reaction bottom sheet
   static feedPostActionButtonSheet(
-      BuildContext context, GlobalTimelineModel post, Function()? commentOnTap,
+      BuildContext context,
+      GlobalTimelineModel post,
+      Function()? commentOnTap,
+      TimelineTypeEnums timelineTypeEnum,
       {bool? fromProfile = false}) {
     return Get.bottomSheet(
       Padding(
@@ -1263,7 +1266,7 @@ class Util {
                                 ? PostPrivacyEnum.followers
                                 : PostPrivacyEnum.private;
                     Get.find<HomeController>().update();
-                    editPostPrivacyBottomSheet(context, post);
+                    editPostPrivacyBottomSheet(context, post,timelineTypeEnum);
                   }),
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 4.h),
@@ -1492,7 +1495,7 @@ class Util {
 
   ///feed post reaction bottom sheet
   static editPostPrivacyBottomSheet(
-      BuildContext context, GlobalTimelineModel post) {
+      BuildContext context, GlobalTimelineModel post,TimelineTypeEnums timelineTypeEnum) {
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),

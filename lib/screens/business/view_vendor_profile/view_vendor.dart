@@ -16,9 +16,9 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/screens/business/business_drawer.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/screens/business/business_drawer.dart';
 import 'package:select_elect/screens/business/products/products_listing.dart';
 import 'package:select_elect/screens/business/timeline.dart';
 import 'package:select_elect/screens/business/view_vendor_profile/component/vendor_stat.dart';
@@ -66,7 +66,8 @@ class ViewVendorScreen extends StatelessWidget {
               onSelected: (value) async {
                 if (value == 0) {
                   await shareIndent(
-                      vendorController.vendorOrBusinessDetail?.name ?? " ", "text");
+                      vendorController.vendorOrBusinessDetail?.name ?? " ",
+                      "text");
                 } else if (value == 1) {
                   FlutterClipboard.copy(
                           vendorController.vendorOrBusinessDetail?.name ?? " ")
@@ -98,7 +99,8 @@ class ViewVendorScreen extends StatelessWidget {
                       floatHeaderSlivers: false,
                       headerSliverBuilder: (context, innerBoxIsScrolled) {
                         return [
-                          if (vendorController.vendorOrBusinessDetail?.page?.status ==
+                          if (vendorController
+                                      .vendorOrBusinessDetail?.page?.status ==
                                   "non_verified" &&
                               isPrivateView!)
                             SliverToBoxAdapter(

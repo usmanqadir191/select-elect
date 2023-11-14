@@ -134,3 +134,14 @@ enum TimeDifferenceEnums {
 }
 
 enum NotificationStatuses { read, unread }
+
+enum TimelineTypeEnums {
+  Newsfeed,
+  PoliticianTimeline,
+  PartyTimeline,
+  BusinessTimeline,
+  UserTimeline,
+  IssueTimeline,
+  EventTimeline,
+  Search,
+}
