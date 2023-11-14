@@ -17,7 +17,7 @@ class UserProfileDetailModel {
   GlobalPaginationModel? timelinePagination = GlobalPaginationModel();
   GlobalPaginationModel? mediaPagination = GlobalPaginationModel();
   List<GlobalTimelineModel>? timelineListing;
-  List<PostMedia>? mediaListing;
+  List<Medias>? mediaListing;
 
   UserProfileDetailModel(
       {required this.isPublicView,

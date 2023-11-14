@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -50,7 +51,8 @@ class CreateNewProduct extends StatelessWidget {
                     onTap: () async {
                       await vendorController.createNewProductApi();
                     },
-                    padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 6.w),
+                    padding:
+                        EdgeInsets.symmetric(vertical: 6.h, horizontal: 6.w),
                     textColor: AppColors.white,
                     isActive: vendorController.createProductValidation(),
                     title: AppTexts.create),
@@ -82,26 +84,28 @@ class CreateNewProduct extends StatelessWidget {
                   Container(
                     height: 40.h,
                     decoration: BoxDecoration(
-                        color:
-                            vendorController.localCreateProduct.value.isTopProduct == "1"
-                                ? AppColors.primary
-                                : AppColors.white,
+                        color: vendorController
+                                    .localCreateProduct.value.isTopProduct ==
+                                "1"
+                            ? AppColors.primary
+                            : AppColors.white,
                         border: Border.all(
-                            color:
-                                vendorController.localCreateProduct.value.isTopProduct ==
-                                        "1"
-                                    ? AppColors.primary
-                                    : AppColors.generalTertiary,
+                            color: vendorController.localCreateProduct.value
+                                        .isTopProduct ==
+                                    "1"
+                                ? AppColors.primary
+                                : AppColors.generalTertiary,
                             width: 1),
                         borderRadius: BorderRadius.circular(100.r)),
                     child: CustomSwitch(
-                        value:
-                            vendorController.localCreateProduct.value.isTopProduct == "1"
-                                ? true
-                                : false,
+                        value: vendorController
+                                    .localCreateProduct.value.isTopProduct ==
+                                "1"
+                            ? true
+                            : false,
                         onChanged: (value) {
-                          vendorController.localCreateProduct.value.isTopProduct =
-                              value == true ? "1" : "0";
+                          vendorController.localCreateProduct.value
+                              .isTopProduct = value == true ? "1" : "0";
                           vendorController.update();
                         }),
                   ),
@@ -114,7 +118,8 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.productName,
                   isRequired: true,
                   hintText: "e.g T-Shirt",
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     vendorController.addUpProductDetailToLocal(
                         value, ProductDetailsEnums.name);
@@ -137,7 +142,8 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.categoryName,
                   isRequired: true,
                   hintText: "e.g T-Shirt",
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     vendorController.addUpProductDetailToLocal(
                         value, ProductDetailsEnums.categoryName);
@@ -158,7 +164,8 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.subCategoryName,
                   isRequired: false,
                   hintText: "e.g Half Sleeves",
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     vendorController.addUpProductDetailToLocal(
                         value, ProductDetailsEnums.subCategoryName);
@@ -178,7 +185,8 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.price,
                   isRequired: true,
                   hintText: "e.g \$10",
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     vendorController.addUpProductDetailToLocal(
                         value, ProductDetailsEnums.price);
@@ -198,7 +206,8 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.description,
                   isRequired: false,
                   hintText: AppTexts.writeAboutYourProducts,
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     vendorController.addUpProductDetailToLocal(
                         value, ProductDetailsEnums.description);
@@ -225,11 +234,14 @@ class CreateNewProduct extends StatelessWidget {
               WidgetSpacer(
                 height: 8.h,
               ),
-              if (vendorController.localCreateProduct.value.productMedia?.isEmpty ?? true)
+              if (vendorController
+                      .localCreateProduct.value.productMedia?.isEmpty ??
+                  true)
                 AddMediaPlaceholder(
                   onPressed: () async {
                     List<XFile>? images = await Util.pickImage();
-                    vendorController.addedSelectedImagesToCreatePostModel(images ?? []);
+                    vendorController
+                        .addedSelectedImagesToCreatePostModel(images ?? []);
                   },
                   height: 160.h,
                   textStyle: AppTextStyle.bodySmallRegular.copyWith(
@@ -249,15 +261,16 @@ class CreateNewProduct extends StatelessWidget {
                       mainAxisSpacing: 8.h),
                   itemBuilder: (BuildContext context, int index) {
                     if ((index ==
-                            vendorController
-                                .localCreateProduct.value.productMedia!.length) &&
-                        vendorController.localCreateProduct.value.productMedia!.length <
+                            vendorController.localCreateProduct.value
+                                .productMedia!.length) &&
+                        vendorController
+                                .localCreateProduct.value.productMedia!.length <
                             4) {
                       return AddMediaPlaceholder(
                         onPressed: () async {
                           List<XFile>? images = await Util.pickImage();
-                          vendorController
-                              .addedSelectedImagesToCreatePostModel(images ?? []);
+                          vendorController.addedSelectedImagesToCreatePostModel(
+                              images ?? []);
                         },
                         height: 160.h,
                         width: 358.w,
@@ -266,34 +279,37 @@ class CreateNewProduct extends StatelessWidget {
                       );
                     } else {
                       return ImageSelectedWidget(
-                        image: vendorController
-                            .localCreateProduct.value.productMedia![index].mediaFile!,
+                        image: vendorController.localCreateProduct.value
+                            .productMedia![index].mediaFile!,
                         previewOnTap: () {
                           if (Get.isRegistered<MediaPreviewController>()) {
-                            Get.find<MediaPreviewController>().updateFile(vendorController
-                                .localCreateProduct.value.productMedia![index]);
+                            Get.find<MediaPreviewController>().updateFile(
+                                vendorController.localCreateProduct.value
+                                    .productMedia![index]);
                             Get.find<MediaPreviewController>().update();
                             Get.toNamed(routeImagePreview);
                           }
                         },
                         onTap: () {
-                          vendorController.localCreateProduct.value.productMedia!.remove(
-                              vendorController
-                                  .localCreateProduct.value.productMedia![index]);
+                          vendorController
+                              .localCreateProduct.value.productMedia!
+                              .remove(vendorController.localCreateProduct.value
+                                  .productMedia![index]);
                           vendorController.update();
                         },
                       );
                     }
                   },
-                  itemCount: (vendorController
-                                  .localCreateProduct.value.productMedia?.length ??
+                  itemCount: (vendorController.localCreateProduct.value
+                                  .productMedia?.length ??
                               0) <
                           4
-                      ? ((vendorController
-                                  .localCreateProduct.value.productMedia?.length ??
+                      ? ((vendorController.localCreateProduct.value.productMedia
+                                  ?.length ??
                               0) +
                           1)
-                      : vendorController.localCreateProduct.value.productMedia?.length ??
+                      : vendorController
+                              .localCreateProduct.value.productMedia?.length ??
                           0,
                 ),
               WidgetSpacer(

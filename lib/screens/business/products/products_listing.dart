@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -9,8 +7,6 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/model/global/global_product_model.dart';
-
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
@@ -126,7 +122,8 @@ class ProductsListing extends StatelessWidget {
                     }),
                 WidgetSpacer(height: 6.h),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                   child: Text(
                     AppTexts.exploreMore,
                     style: AppTextStyle.headingsH5,
@@ -143,22 +140,27 @@ class ProductsListing extends StatelessWidget {
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
                       controller: businessController.myProductController,
-                      padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
+                      padding: EdgeInsets.only(
+                          left: 16.w, right: 16.w, bottom: 70.h),
                       itemBuilder: (context, index) {
                         return CommonProductCard(
                           isAddToCart: false,
-                          name:
-                              businessController.globalProductList[index].productTitle ??
-                                  "",
-                          imageUrl: businessController
-                                  .globalProductList[index].medias?[0].mediaPath ??
+                          name: businessController
+                                  .globalProductList[index].productTitle ??
                               "",
-                          price: "${businessController.globalProductList[index].price}",
+                          imageUrl: businessController.globalProductList[index]
+                                  .medias?[0].mediaPath ??
+                              "",
+                          price:
+                              "${businessController.globalProductList[index].price}",
                           errorImage: '',
                           onTap: () {
-                            Get.toNamed(routeProductDetail, arguments: fromProfile);
+                            Get.toNamed(routeProductDetail,
+                                arguments: fromProfile);
                             businessController.getProductDetailRequest(
-                                businessController.globalProductList[index].id ?? 1);
+                                businessController
+                                        .globalProductList[index].id ??
+                                    1);
                           },
                           orderOnTap: () {},
                         );
@@ -182,7 +184,8 @@ class ProductsListing extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Container(
-                      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      decoration:
+                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
                         CustomBoxShadow.boxShadow(
                             color: AppColors.primary700.withOpacity(
                               0.32,

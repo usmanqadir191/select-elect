@@ -286,12 +286,12 @@ class ProfileViewController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           userProfileDetailsList[index].mediaListing ??= [];
-          userProfileDetailsList[index].mediaListing!.addAll(
-              List<PostMedia>.from(generalResponseModel?.data
-                  .map((e) => PostMedia.fromJson(e))).toList());
+          userProfileDetailsList[index].mediaListing!.addAll(List<Medias>.from(
+                  generalResponseModel?.data.map((e) => Medias.fromJson(e)))
+              .toList());
         } else {
-          userProfileDetailsList[index].mediaListing = List<PostMedia>.from(
-                  generalResponseModel?.data.map((e) => PostMedia.fromJson(e)))
+          userProfileDetailsList[index].mediaListing = List<Medias>.from(
+                  generalResponseModel?.data.map((e) => Medias.fromJson(e)))
               .toList();
         }
         userProfileDetailsList[index].mediaPagination =

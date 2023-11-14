@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,7 +20,9 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   final bool fromProfile;
-  const ProductDetailsScreen({Key? key, required this.fromProfile}) : super(key: key);
+
+  const ProductDetailsScreen({Key? key, required this.fromProfile})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -54,14 +54,15 @@ class ProductDetailsScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 9.w),
+                          padding: EdgeInsets.symmetric(
+                              vertical: 4.h, horizontal: 9.w),
                           decoration: BoxDecoration(
                               color: AppColors.primary700,
                               borderRadius: BorderRadius.circular(4.r)),
                           child: Text(
                             "1",
-                            style:
-                                AppTextStyle.captionBold.copyWith(color: AppColors.white),
+                            style: AppTextStyle.captionBold
+                                .copyWith(color: AppColors.white),
                           ),
                         ),
                         GestureDetector(
@@ -108,8 +109,8 @@ class ProductDetailsScreen extends StatelessWidget {
                     //Get.toNamed(routeEditPoliticianProfile);
                   }
                 } else if (value == 3) {
-                  vendorController
-                      .deleteProductRequest(vendorController.productDetail.value.id ?? 0);
+                  vendorController.deleteProductRequest(
+                      vendorController.productDetail.value.id ?? 0);
                 }
               },
             ),
@@ -248,11 +249,12 @@ class ProductDetailsScreen extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.only(top: 16.h),
                       child: GeneralExpandableText(
-                          max: "${vendorController.productDetail.value.description}"
-                                      .length >
-                                  200
-                              ? 0.24
-                              : 1,
+                          max:
+                              "${vendorController.productDetail.value.description}"
+                                          .length >
+                                      200
+                                  ? 0.24
+                                  : 1,
                           mainTextStyle: AppTextStyle.bodyNormalRegular,
                           seeTextStyle: AppTextStyle.bodyNormalBold
                               .copyWith(color: AppColors.statesError500),
@@ -267,7 +269,8 @@ class ProductDetailsScreen extends StatelessWidget {
 
                             ///TODO of see less on product details
                           },
-                          text: "${vendorController.productDetail.value.description}"),
+                          text:
+                              "${vendorController.productDetail.value.description}"),
                     ),
                     WidgetSpacer(
                       height: 32.h,

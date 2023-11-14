@@ -1,19 +1,14 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/components/buttons/add_to_card_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/product_components/common_cart_product.dart';
-import 'package:select_elect/screens/components/product_components/empty_cart.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class ViewCart extends StatelessWidget {
@@ -75,7 +70,8 @@ class ViewCart extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 12.w),
               child: Text(
                 AppTexts.clearAll,
-                style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.secondary500),
+                style: AppTextStyle.bodySmallBold
+                    .copyWith(color: AppColors.secondary500),
               ),
             ),
             WidgetSpacer(
