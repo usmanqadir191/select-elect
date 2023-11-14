@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ProfileShimmer extends StatelessWidget {
@@ -226,7 +226,7 @@ class ProfileShimmer extends StatelessWidget {
         if (showDataNotFound == true)
           Align(
             alignment: Alignment.center,
-            child: NoPoliticianExist(
+            child: NoDataFound(
               title: title ?? AppTexts.notFound,
               subTitle: detail ?? AppTexts.detailNotFound,
             ),

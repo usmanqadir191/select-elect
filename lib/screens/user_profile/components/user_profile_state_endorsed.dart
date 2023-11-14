@@ -9,7 +9,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/endorsement_tile.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 
 class UserProfileStateEndorsed extends StatelessWidget {
   const UserProfileStateEndorsed({super.key});
@@ -38,8 +38,7 @@ class UserProfileStateEndorsed extends StatelessWidget {
                   WidgetSpacer(
                     height: 8.h,
                   ),
-                  if (statesController.statisticsData.last.endorsedListing ==
-                      null)
+                  if (statesController.statisticsData.last.endorsedListing == null)
                     const Expanded(
                       child: ListViewShimmer(
                         totalItems: 10,
@@ -50,7 +49,7 @@ class UserProfileStateEndorsed extends StatelessWidget {
                       true)
                     const Expanded(
                       child: Center(
-                        child: NoPoliticianExist(
+                        child: NoDataFound(
                           title: "No data found",
                           subTitle: "You didn't endorsed to any page yet",
                         ),
@@ -63,18 +62,18 @@ class UserProfileStateEndorsed extends StatelessWidget {
                       child: ListView.builder(
                         controller: statesController.endorsedScrollController,
                         itemCount: statesController.isLoadingMoreData.isTrue
-                            ? (statesController.statisticsData.last
-                                        .endorsedListing?.length ??
+                            ? (statesController
+                                        .statisticsData.last.endorsedListing?.length ??
                                     0) +
                                 1
-                            : (statesController.statisticsData.last
-                                    .endorsedListing?.length ??
+                            : (statesController
+                                    .statisticsData.last.endorsedListing?.length ??
                                 0),
                         physics: const BouncingScrollPhysics(),
                         itemBuilder: (context, index) {
                           if (index ==
-                              statesController.statisticsData.last
-                                  .endorsedListing?.length) {
+                              statesController
+                                  .statisticsData.last.endorsedListing?.length) {
                             return Padding(
                               padding: EdgeInsets.only(bottom: 40.h),
                               child: Row(
@@ -110,11 +109,8 @@ class UserProfileStateEndorsed extends StatelessWidget {
                                           .endorsedable
                                           ?.displayName ??
                                       "@User",
-                                  comment: statesController
-                                      .statisticsData
-                                      .last
-                                      .endorsedListing?[index]
-                                      .endorsementComment,
+                                  comment: statesController.statisticsData.last
+                                      .endorsedListing?[index].endorsementComment,
                                   date: statesController.statisticsData.last
                                       .endorsedListing?[index].createdAt,
                                   onTap: () {

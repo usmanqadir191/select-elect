@@ -9,7 +9,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class UserTimeLine extends StatelessWidget {
@@ -39,7 +39,7 @@ class UserTimeLine extends StatelessWidget {
                     alignment: Alignment.center,
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: NoPoliticianExist(
+                      child: NoDataFound(
                         title: AppTexts.noPostsHeading,
                         subTitle: isPrivateView!
                             ? AppTexts.tapOnPlusButtonToCreatePost
@@ -51,8 +51,7 @@ class UserTimeLine extends StatelessWidget {
               Expanded(
                 child: ListView.builder(
                     controller: profileViewController.timelineScrollController,
-                    itemCount:
-                        profileViewController.timelineListing?.length ?? 0,
+                    itemCount: profileViewController.timelineListing?.length ?? 0,
                     physics: const BouncingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return Padding(
@@ -60,37 +59,29 @@ class UserTimeLine extends StatelessWidget {
                         child: NewsFeedWidget(
                           fromProfile: true,
                           title: returnNameForPost(
-                              profileViewController
-                                  .timelineListing?[index].user,
-                              profileViewController
-                                  .timelineListing?[index].page),
+                              profileViewController.timelineListing?[index].user,
+                              profileViewController.timelineListing?[index].page),
                           globalTimelineModel:
                               profileViewController.timelineListing?[index],
                           captionReadMoreOnTap: () {
                             profileViewController.readMorePostCaption(
                                 profileViewController.timelineListing?[index]);
                           },
-                          isLiked: profileViewController
-                              .timelineListing?[index].isLiked,
+                          isLiked: profileViewController.timelineListing?[index].isLiked,
                           captionReadLessOnTap: () {
                             profileViewController.readLessPostCaption(
                                 profileViewController.timelineListing?[index]);
                           },
                           likeOnTap: () {
-                            profileViewController
-                                        .timelineListing?[index].isLiked ==
-                                    true
+                            profileViewController.timelineListing?[index].isLiked == true
                                 ? Get.find<HomeController>().unlikeAPost(
-                                    profileViewController
-                                        .timelineListing![index].id!)
+                                    profileViewController.timelineListing![index].id!)
                                 : Get.find<HomeController>().likeAPost(
-                                    profileViewController
-                                        .timelineListing![index].id!);
+                                    profileViewController.timelineListing![index].id!);
                           },
                           commentOnTap: () {
                             Get.toNamed(routeCommentsScreen,
-                                arguments: profileViewController
-                                    .timelineListing?[index]);
+                                arguments: profileViewController.timelineListing?[index]);
                           },
                           pageTypeEnums: PageTypeEnums.User,
                         ),

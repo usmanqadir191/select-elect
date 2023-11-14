@@ -14,7 +14,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class DiscoverMore extends StatelessWidget {
@@ -68,7 +68,7 @@ class DiscoverMore extends StatelessWidget {
                             true)
                         ? const Expanded(
                             child: Center(
-                                child: NoPoliticianExist(
+                                child: NoDataFound(
                                     title: "No Data Found",
                                     subTitle:
                                         "No politician found, please complete your profile to increase your reach")))
@@ -176,7 +176,7 @@ class DiscoverMore extends StatelessWidget {
                                         .suggestedPartiesListing?.isEmpty ??
                                     true)
                                 ? const Center(
-                                    child: NoPoliticianExist(
+                                    child: NoDataFound(
                                         title: "No data found",
                                         subTitle: AppTexts.noSuggestedPartiesFound),
                                   )
@@ -261,7 +261,7 @@ class DiscoverMore extends StatelessWidget {
                                             .suggestedOrganizationsListing?.isEmpty ??
                                         true)
                                     ? const Center(
-                                        child: NoPoliticianExist(
+                                        child: NoDataFound(
                                             title: "No data found",
                                             subTitle:
                                                 AppTexts.noSuggestedOrganizationsFound),
@@ -351,7 +351,7 @@ class DiscoverMore extends StatelessWidget {
                                                 .suggestedVendorsListing?.isEmpty ??
                                             true)
                                         ? const Center(
-                                            child: NoPoliticianExist(
+                                            child: NoDataFound(
                                                 title: "No data found",
                                                 subTitle:
                                                     AppTexts.noSuggestedVendorsFound),
@@ -452,7 +452,7 @@ class DiscoverMore extends StatelessWidget {
                                         true)
                                     ? const Expanded(
                                         child: Center(
-                                            child: NoPoliticianExist(
+                                            child: NoDataFound(
                                                 title: "No Data Found",
                                                 subTitle:
                                                     "No Users found, please complete user profile to increase your reach")))

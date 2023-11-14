@@ -10,7 +10,7 @@ import 'package:select_elect/model/local/IssueDescription.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
 import 'package:select_elect/screens/components/warning_message/warning_msg.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/politicians/components/position_comment.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -38,8 +38,7 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                 ),
               if (commonAPiController.positionOnIssues.isNotEmpty)
                 Container(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                   decoration: BoxDecoration(
                     border: Border.all(color: AppColors.generalTertiary),
                     borderRadius: BorderRadius.circular(8),
@@ -56,58 +55,42 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                         padding: EdgeInsets.only(top: 8.h, bottom: 16.h),
                         onExpand: () {
                           commonAPiController.positionOnIssues[index].isOpened =
-                              !(commonAPiController
-                                      .positionOnIssues[index].isOpened ??
+                              !(commonAPiController.positionOnIssues[index].isOpened ??
                                   false);
                           commonAPiController.update();
                         },
-                        heading:
-                            commonAPiController.positionOnIssues[index].title ??
-                                "",
-                        svgImg: commonAPiController
-                                .positionOnIssues[index].isOpened!
+                        heading: commonAPiController.positionOnIssues[index].title ?? "",
+                        svgImg: commonAPiController.positionOnIssues[index].isOpened!
                             ? AppAssets.angleUp
                             : AppAssets.angleDown,
-                        expandData: commonAPiController
-                                .positionOnIssues[index].isOpened!
-                            ? commonAPiController.positionOnIssues[index]
-                                            .description !=
+                        expandData: commonAPiController.positionOnIssues[index].isOpened!
+                            ? commonAPiController.positionOnIssues[index].description !=
                                         null &&
-                                    (commonAPiController
-                                            .positionOnIssues[index]
-                                            .description
-                                            ?.description
-                                            ?.isNotEmpty ??
+                                    (commonAPiController.positionOnIssues[index]
+                                            .description?.description?.isNotEmpty ??
                                         false)
                                 ? Padding(
                                     padding: EdgeInsets.only(top: 12.h),
                                     child: PositionComment(
-                                      comment: commonAPiController
-                                              .positionOnIssues[index]
-                                              .description
-                                              ?.description ??
+                                      comment: commonAPiController.positionOnIssues[index]
+                                              .description?.description ??
                                           "",
                                       editOnTap: () {
                                         FocusScope.of(context).unfocus();
-                                        commonAPiController
-                                                .positionOnIssueLocal?.value =
+                                        commonAPiController.positionOnIssueLocal?.value =
                                             PositionOnIssueLocal(
-                                                description:
-                                                    IssueDescription());
-                                        commonAPiController.positionOnIssueLocal
-                                                ?.value.id =
+                                                description: IssueDescription());
+                                        commonAPiController
+                                                .positionOnIssueLocal?.value.id =
                                             commonAPiController
                                                 .positionOnIssues[index].id;
-                                        commonAPiController.positionOnIssueLocal
-                                                ?.value.orderId =
-                                            commonAPiController
-                                                .positionOnIssues[index]
-                                                .positionIssueOrder
-                                                ?.orderId;
-                                        commonAPiController.positionOnIssueLocal
-                                            ?.value.pageId = commonAPiController
-                                                .positionOnIssues[index]
-                                                .pageId ??
+                                        commonAPiController
+                                                .positionOnIssueLocal?.value.orderId =
+                                            commonAPiController.positionOnIssues[index]
+                                                .positionIssueOrder?.orderId;
+                                        commonAPiController.positionOnIssueLocal?.value
+                                            .pageId = commonAPiController
+                                                .positionOnIssues[index].pageId ??
                                             commonAPiController.pageId;
                                         commonAPiController
                                             .positionOnIssueLocal
@@ -126,29 +109,21 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                                                 .positionOnIssueLocal!.value);
                                       },
                                       isExpanded: commonAPiController
-                                          .positionOnIssues[index]
-                                          .description
-                                          ?.readMore,
+                                          .positionOnIssues[index].description?.readMore,
                                       isGeneral: commonAPiController
-                                                  .positionOnIssues[index]
-                                                  .isGeneral ==
+                                                  .positionOnIssues[index].isGeneral ==
                                               1
                                           ? true
                                           : false,
                                       seeLessMoreOnTap: () {
-                                        commonAPiController
-                                                .positionOnIssues[index]
-                                                .description
-                                                ?.readMore =
-                                            !(commonAPiController
-                                                .positionOnIssues[index]
-                                                .description!
-                                                .readMore!);
+                                        commonAPiController.positionOnIssues[index]
+                                                .description?.readMore =
+                                            !(commonAPiController.positionOnIssues[index]
+                                                .description!.readMore!);
                                         commonAPiController.update();
                                       },
                                       removeOnTap: () {
-                                        Util.deletePoliticianPage(
-                                            "Issue Deletion",
+                                        Util.deletePoliticianPage("Issue Deletion",
                                             "${commonAPiController.positionOnIssues[index].title} will be deleted permanently, and will not recoverable. Choose your appropriate action",
                                             () {
                                           Get.back();
@@ -164,25 +139,19 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                                     child: InkWell(
                                       onTap: () {
                                         FocusScope.of(context).unfocus();
-                                        commonAPiController
-                                                .positionOnIssueLocal?.value =
+                                        commonAPiController.positionOnIssueLocal?.value =
                                             PositionOnIssueLocal(
-                                                description:
-                                                    IssueDescription());
-                                        commonAPiController.positionOnIssueLocal
-                                                ?.value.id =
+                                                description: IssueDescription());
+                                        commonAPiController
+                                                .positionOnIssueLocal?.value.id =
                                             commonAPiController
                                                 .positionOnIssues[index].id;
-                                        commonAPiController.positionOnIssueLocal
-                                            ?.value.pageId = commonAPiController
-                                                .positionOnIssues[index]
-                                                .pageId ??
+                                        commonAPiController.positionOnIssueLocal?.value
+                                            .pageId = commonAPiController
+                                                .positionOnIssues[index].pageId ??
                                             commonAPiController.pageId;
-                                        commonAPiController
-                                                .positionOnIssueLocal
-                                                ?.value
-                                                .description
-                                                ?.description =
+                                        commonAPiController.positionOnIssueLocal?.value
+                                                .description?.description =
                                             commonAPiController
                                                 .generalIssueDescription.value;
                                         Util.addGeneralPositionComment(
@@ -192,22 +161,20 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                                                 .positionOnIssueLocal!.value);
                                       },
                                       child: Padding(
-                                        padding: EdgeInsets.only(
-                                            bottom: 16.h, top: 12.h),
+                                        padding: EdgeInsets.only(bottom: 16.h, top: 12.h),
                                         child: Text(
                                           AppTexts.addInformation,
                                           style: AppTextStyle.bodyNormalBold
-                                              .copyWith(
-                                                  color: AppColors.primary),
+                                              .copyWith(color: AppColors.primary),
                                         ),
                                       ),
                                     ),
                                   )
                             : const SizedBox(),
-                        showBorder: index ==
-                                commonAPiController.positionOnIssues.length - 1
-                            ? false
-                            : true,
+                        showBorder:
+                            index == commonAPiController.positionOnIssues.length - 1
+                                ? false
+                                : true,
                       );
                     },
                     onReorder: (oldIndex, newIndex) {
@@ -221,7 +188,7 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                     alignment: Alignment.center,
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: const NoPoliticianExist(
+                      child: const NoDataFound(
                         title: AppTexts.noIssueFound,
                         subTitle: AppTexts.tapOnAddIssueButtonToCreateIssue,
                       ),

@@ -148,7 +148,7 @@ class ProductDetailsScreen extends StatelessWidget {
                           title: AppTexts.editProduct,
                           isActive: true,
                           onTap: () {
-                            ///TODO of edit product
+                            Get.toNamed(routeCreateProduct, arguments: true);
                           },
                         ),
                       )
@@ -229,22 +229,24 @@ class ProductDetailsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(vertical: 4.h),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            AppTexts.subCategory,
-                            style: AppTextStyle.bodyNormalRegular,
-                          ),
-                          Text(
-                            "${(vendorController.productDetail.value.categories?[1].parentCategoryId != null || vendorController.productDetail.value.categories?[1].parentCategoryId == 1) ? (vendorController.productDetail.value.categories?[1].title) : ''}",
-                            style: AppTextStyle.bodyNormalRegular,
-                          )
-                        ],
+                    if (vendorController.productDetail.value.categories != null &&
+                        vendorController.productDetail.value.categories!.length > 1)
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: 4.h),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              AppTexts.subCategory,
+                              style: AppTextStyle.bodyNormalRegular,
+                            ),
+                            Text(
+                              "${(vendorController.productDetail.value.categories?[1].parentCategoryId != null || vendorController.productDetail.value.categories?[1].parentCategoryId == 1) ? (vendorController.productDetail.value.categories?[1].title) : ''}",
+                              style: AppTextStyle.bodyNormalRegular,
+                            )
+                          ],
+                        ),
                       ),
-                    ),
                     Padding(
                       padding: EdgeInsets.only(top: 16.h),
                       child: GeneralExpandableText(

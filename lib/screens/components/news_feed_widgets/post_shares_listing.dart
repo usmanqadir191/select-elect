@@ -7,7 +7,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 
 ///post sharers listing widget
 ///
@@ -16,8 +16,7 @@ class PostSharersListing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<PostStatisticsController>(
-        builder: (postStatisticsController) {
+    return GetBuilder<PostStatisticsController>(builder: (postStatisticsController) {
       return Padding(
         padding: EdgeInsets.symmetric(
           horizontal: 16.0.w,
@@ -45,12 +44,11 @@ class PostSharersListing extends StatelessWidget {
                   totalItems: 10,
                 ),
               )
-            else if (postStatisticsController
-                    .postStatisticsData.last.shares?.isEmpty ??
+            else if (postStatisticsController.postStatisticsData.last.shares?.isEmpty ??
                 true)
               const Expanded(
                 child: Center(
-                  child: NoPoliticianExist(
+                  child: NoDataFound(
                     title: "No Data Found",
                     subTitle: "There's nothing here",
                   ),
@@ -61,9 +59,9 @@ class PostSharersListing extends StatelessWidget {
                 false)
               Expanded(
                 child: ListView.builder(
-                    itemCount: postStatisticsController
-                            .postStatisticsData.last.shares?.length ??
-                        0,
+                    itemCount:
+                        postStatisticsController.postStatisticsData.last.shares?.length ??
+                            0,
                     shrinkWrap: false,
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
@@ -73,10 +71,7 @@ class PostSharersListing extends StatelessWidget {
                           title:
                               "${postStatisticsController.postStatisticsData.last.shares![index].firstName!} ${postStatisticsController.postStatisticsData.last.shares![index].lastName!}",
                           isFollowed: postStatisticsController
-                              .postStatisticsData
-                              .last
-                              .shares![index]
-                              .isFollowed,
+                              .postStatisticsData.last.shares![index].isFollowed,
                           onPressed: () {},
                           onFollowTap: () {},
                         ),

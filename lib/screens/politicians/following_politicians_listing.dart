@@ -7,7 +7,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 ///politicians listing
@@ -39,17 +39,16 @@ class FollowingPoliticiansListing extends StatelessWidget {
                       ///found widget
                       const Align(
                           alignment: Alignment.center,
-                          child: NoPoliticianExist(
+                          child: NoDataFound(
                             title: "No data found",
                             subTitle:
                                 "You are not following to any politicians yet, Please go to discover section and follow the politicians you like",
                           ))
                       : ListView.builder(
-                          controller: politicianController
-                              .followingPoliticiansScrollController,
-                          itemCount: politicianController
-                                  .followingPoliticians?.length ??
-                              0,
+                          controller:
+                              politicianController.followingPoliticiansScrollController,
+                          itemCount:
+                              politicianController.followingPoliticians?.length ?? 0,
                           padding: EdgeInsets.symmetric(horizontal: 12.w),
                           itemBuilder: (context, index) {
                             return Container(
@@ -68,16 +67,13 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                                   ?.toString() !=
                                               "0"
                                       ? Get.find<AppConfigController>()
-                                          .getPartyNameFromId(
-                                              politicianController
-                                                  .followingPoliticians?[index]
-                                                  .page
-                                                  ?.partyAffiliationId)
+                                          .getPartyNameFromId(politicianController
+                                              .followingPoliticians?[index]
+                                              .page
+                                              ?.partyAffiliationId)
                                       : null,
-                                  name: politicianController
-                                          .followingPoliticians?[index]
-                                          .page
-                                          ?.displayName ??
+                                  name: politicianController.followingPoliticians?[index]
+                                          .page?.displayName ??
                                       "",
                                   isFollowed: 1,
                                   followers:
@@ -86,17 +82,13 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                   errorImage: splitFullNameToFirstAndLastName(politicianController.followingPoliticians![index].page!.displayName!),
                                   about: politicianController.followingPoliticians?[index].page?.about,
                                   onTap: () {
-                                    politicianController.politicianDetail =
-                                        null;
+                                    politicianController.politicianDetail = null;
                                     politicianController
                                         .clearLocaleExperiencesFormsAndListing();
-                                    politicianController
-                                        .getPoliticianDetailRequest(
-                                            politicianController
-                                                .followingPoliticians![index]
-                                                .page!
-                                                .pageableId!,
-                                            isPrivate: false);
+                                    politicianController.getPoliticianDetailRequest(
+                                        politicianController.followingPoliticians![index]
+                                            .page!.pageableId!,
+                                        isPrivate: false);
                                     Get.toNamed(routeHomePoliticianProfile,
                                         arguments: false);
                                   },

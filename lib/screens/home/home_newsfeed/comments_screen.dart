@@ -17,7 +17,7 @@ import 'package:select_elect/screens/components/news_feed_widgets/comment_widget
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/util.dart';
 
 class CommentsScreen extends StatelessWidget {
@@ -63,7 +63,7 @@ class CommentsScreen extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: const NoPoliticianExist(
+                        child: const NoDataFound(
                           title: AppTexts.noCommentsFound,
                           subTitle: AppTexts.addCommentToThePost,
                         ),
@@ -72,18 +72,14 @@ class CommentsScreen extends StatelessWidget {
               else
                 Expanded(
                     child: ListView.builder(
-                        itemCount:
-                            commentsController.commentsListing?.length ?? 0,
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 16.w, vertical: 12.h),
+                        itemCount: commentsController.commentsListing?.length ?? 0,
+                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                         itemBuilder: (context, index) {
                           return CommentWidget(
                             index: index,
                             comments: commentsController.commentsListing,
                             hasChild: (commentsController
-                                        .commentsListing?[index]
-                                        .replies
-                                        ?.isNotEmpty ??
+                                        .commentsListing?[index].replies?.isNotEmpty ??
                                     false)
                                 ? true
                                 : false,
@@ -103,22 +99,19 @@ class CommentsScreen extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-                    decoration: const BoxDecoration(
-                        color: AppColors.background,
-                        boxShadow: [
-                          BoxShadow(
-                              spreadRadius: 0,
-                              blurRadius: 24,
-                              offset: Offset(0, -8),
-                              color: AppColors.generalBGG)
-                        ]),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    decoration:
+                        const BoxDecoration(color: AppColors.background, boxShadow: [
+                      BoxShadow(
+                          spreadRadius: 0,
+                          blurRadius: 24,
+                          offset: Offset(0, -8),
+                          color: AppColors.generalBGG)
+                    ]),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (commentsCon.commentLocaleModel.value.replyingTo !=
-                            null)
+                        if (commentsCon.commentLocaleModel.value.replyingTo != null)
                           Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
@@ -130,8 +123,8 @@ class CommentsScreen extends StatelessWidget {
                               ),
                               Text(
                                 " ${commentsCon.commentLocaleModel.value.replyingTo ?? ""}",
-                                style: AppTextStyle.bodySmallBold
-                                    .copyWith(fontSize: 14.sp),
+                                style:
+                                    AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
                               ),
                               Container(
                                 height: 2,
@@ -143,25 +136,20 @@ class CommentsScreen extends StatelessWidget {
                               ),
                               TextButtonWidget(
                                 onTap: () {
-                                  commentsCon.commentLocaleModel.value
-                                      .isLongPress = false;
-                                  commentsCon.commentLocaleModel.value.isReply =
+                                  commentsCon.commentLocaleModel.value.isLongPress =
                                       false;
-                                  commentsCon.commentLocaleModel.value.id =
-                                      null;
-                                  commentsCon.commentLocaleModel.value
-                                      .replyingTo = null;
+                                  commentsCon.commentLocaleModel.value.isReply = false;
+                                  commentsCon.commentLocaleModel.value.id = null;
+                                  commentsCon.commentLocaleModel.value.replyingTo = null;
                                   commentsCon.update();
                                 },
                                 label: AppTexts.cancel,
                                 textStyle: AppTextStyle.bodySmallBold.copyWith(
-                                    fontSize: 12.sp,
-                                    color: AppColors.statesError500),
+                                    fontSize: 12.sp, color: AppColors.statesError500),
                               )
                             ],
                           ),
-                        if (commentsCon.commentLocaleModel.value.replyingTo !=
-                            null)
+                        if (commentsCon.commentLocaleModel.value.replyingTo != null)
                           WidgetSpacer(
                             height: 8.h,
                           ),
@@ -178,11 +166,10 @@ class CommentsScreen extends StatelessWidget {
                                 },
                                 maxLines: 4,
                                 minLines: 1,
-                                autoFocused: commentsCon
-                                            .commentLocaleModel.value.isReply ==
-                                        true
-                                    ? true
-                                    : false,
+                                autoFocused:
+                                    commentsCon.commentLocaleModel.value.isReply == true
+                                        ? true
+                                        : false,
                                 hintText:
                                     "${AppTexts.commentAs} ${Get.find<UserController>().userModel.value.firstName} ${Get.find<UserController>().userModel.value.lastName}",
                                 contentPadding: EdgeInsets.symmetric(
@@ -193,8 +180,7 @@ class CommentsScreen extends StatelessWidget {
                                   Util.chooseProfileToCommentFrom();
                                 },
                                 onChanged: (value) {
-                                  commentsCon.commentLocaleModel.value.text =
-                                      value;
+                                  commentsCon.commentLocaleModel.value.text = value;
                                   commentsCon.update();
                                 },
                               ),
@@ -206,26 +192,19 @@ class CommentsScreen extends StatelessWidget {
                               svg: AppAssets.send,
                               onTap: () async {
                                 commentsCon.commentLocaleModel.value.userId =
-                                    Get.find<UserController>()
-                                        .userModel
-                                        .value
-                                        .id!;
-                                if (commentsController
-                                        .commentLocaleModel.value.id ==
+                                    Get.find<UserController>().userModel.value.id!;
+                                if (commentsController.commentLocaleModel.value.id ==
                                     null) {
-                                  if (commentsCon.commentLocaleModel.value
-                                              .parentId !=
+                                  if (commentsCon.commentLocaleModel.value.parentId !=
                                           null &&
-                                      commentsCon.commentLocaleModel.value
-                                              .parentId !=
+                                      commentsCon.commentLocaleModel.value.parentId !=
                                           0) {
                                     commentsCon.addAReplyToAComment(
                                         commentsCon.commentLocaleModel.value);
                                   } else {
                                     GeneralResponseModel? generaLResponse =
-                                        await Get.find<HomeController>()
-                                            .addCommentOnTap(commentsCon
-                                                .commentLocaleModel.value);
+                                        await Get.find<HomeController>().addCommentOnTap(
+                                            commentsCon.commentLocaleModel.value);
                                     if (generaLResponse != null) {
                                       commentsCon.commentTextController.clear();
                                       commentsCon.commentsListing ??= [];
@@ -233,37 +212,31 @@ class CommentsScreen extends StatelessWidget {
                                           0,
                                           GlobalCommentModel.fromJson(
                                               generaLResponse.data));
-                                      commentsCon
-                                          .commentEffectOnPoliticianTimeline(
-                                              commentsCon.commentLocaleModel
-                                                  .value.postId);
-                                      commentsCon
-                                          .commentEffectOnPartyOrgaTimeline(
-                                              commentsCon.commentLocaleModel
-                                                  .value.postId);
+                                      commentsCon.commentEffectOnPoliticianTimeline(
+                                          commentsCon.commentLocaleModel.value.postId);
+                                      commentsCon.commentEffectOnPartyOrgaTimeline(
+                                          commentsCon.commentLocaleModel.value.postId);
                                       commentsCon.commentEffectOnUsersTimeline(
-                                          commentsCon
-                                              .commentLocaleModel.value.postId);
+                                          commentsCon.commentLocaleModel.value.postId);
                                       commentsCon.update();
                                     }
                                   }
                                 } else {
                                   GeneralResponseModel? generaLResponse =
-                                      await commentsController
-                                          .updateCommentRequest(commentsCon
-                                              .commentLocaleModel.value);
+                                      await commentsController.updateCommentRequest(
+                                          commentsCon.commentLocaleModel.value);
                                 }
                               },
                               showBorder: false,
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 12.w, vertical: 12.h),
-                              fillColor: (commentsCon.commentLocaleModel.value
-                                          .text?.isNotEmpty ??
+                              padding:
+                                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                              fillColor: (commentsCon
+                                          .commentLocaleModel.value.text?.isNotEmpty ??
                                       false)
                                   ? AppColors.primary
                                   : AppColors.generalDisabled,
-                              iconColor: (commentsCon.commentLocaleModel.value
-                                          .text?.isNotEmpty ??
+                              iconColor: (commentsCon
+                                          .commentLocaleModel.value.text?.isNotEmpty ??
                                       false)
                                   ? AppColors.white
                                   : AppColors.generalOnDisabled,

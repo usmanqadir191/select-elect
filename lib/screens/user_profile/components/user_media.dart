@@ -6,7 +6,7 @@ import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/screens/components/profile_media.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 
 class UserMedia extends StatelessWidget {
   const UserMedia({Key? key}) : super(key: key);
@@ -14,8 +14,7 @@ class UserMedia extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
-      return GetBuilder<ProfileViewController>(
-          builder: (profileViewController) {
+      return GetBuilder<ProfileViewController>(builder: (profileViewController) {
         if (profileViewController.timelineListing == null) {
           return const Column(
             children: [
@@ -34,7 +33,7 @@ class UserMedia extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: const NoPoliticianExist(
+                        child: const NoDataFound(
                           title: "No data found",
                           subTitle: "There is nothing here",
                         ),
@@ -66,8 +65,7 @@ class UserMedia extends StatelessWidget {
                           Get.toNamed(routeVideoPostPreview);
                         }
                       },
-                      path:
-                          profileViewController.mediaListing![index].mediaPath,
+                      path: profileViewController.mediaListing![index].mediaPath,
                       isVideo: false,
                     );
                   },

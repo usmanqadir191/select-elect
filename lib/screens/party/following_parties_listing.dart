@@ -7,7 +7,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 ///following parties listing
@@ -39,15 +39,13 @@ class FollowingPartiesListing extends StatelessWidget {
                       ///found widget
                       const Align(
                           alignment: Alignment.center,
-                          child: NoPoliticianExist(
+                          child: NoDataFound(
                             title: AppTexts.notFound,
                             subTitle: AppTexts.goToDiscoverToFollowParties,
                           ))
                       : ListView.builder(
-                          controller:
-                              partyController.followingPartiesScrollController,
-                          itemCount:
-                              partyController.followingParties?.length ?? 0,
+                          controller: partyController.followingPartiesScrollController,
+                          itemCount: partyController.followingParties?.length ?? 0,
                           padding: EdgeInsets.symmetric(horizontal: 12.w),
                           itemBuilder: (context, index) {
                             return Container(
@@ -56,38 +54,33 @@ class FollowingPartiesListing extends StatelessWidget {
                                   isPolitician: true,
                                   partyName: partyController.checkForPartyAffiliationName(
                                       partyController.followingParties![index]),
-                                  name: partyController.followingParties?[index]
-                                          .page?.displayName ??
+                                  name: partyController
+                                          .followingParties?[index].page?.displayName ??
                                       "",
                                   isFollowed: 1,
                                   followers: partyController
-                                          .followingParties?[index]
-                                          .followersCount
+                                          .followingParties?[index].followersCount
                                           ?.toString() ??
                                       "0",
                                   imageUrl: partyController
-                                          .followingParties?[index]
-                                          .page
-                                          ?.profileImage ??
+                                          .followingParties?[index].page?.profileImage ??
                                       "",
                                   errorImage: splitFullNameToFirstAndLastName(
-                                      partyController.followingParties![index]
-                                          .page!.displayName!),
+                                      partyController
+                                          .followingParties![index].page!.displayName!),
                                   about: partyController.followingParties?[index].page?.about,
                                   onTap: () {
                                     partyController.partyDetail = null;
                                     partyController.isPublic.value = true;
                                     partyController.getPartyDetailRequest(
-                                        partyController.followingParties![index]
-                                            .page!.pageableId!,
+                                        partyController
+                                            .followingParties![index].page!.pageableId!,
                                         isPrivate: false);
-                                    Get.toNamed(routeViewPartyScreen,
-                                        arguments: false);
+                                    Get.toNamed(routeViewPartyScreen, arguments: false);
                                   },
                                   followOnTap: () {
                                     partyController.unfollowButtonOnTap(
-                                        id: partyController
-                                            .followingParties![index].id);
+                                        id: partyController.followingParties![index].id);
                                   }),
                             );
                           }),

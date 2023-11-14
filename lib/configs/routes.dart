@@ -42,7 +42,6 @@ import 'package:select_elect/screens/business/products/create_product.dart';
 import 'package:select_elect/screens/business/products/product_detail.dart';
 import 'package:select_elect/screens/business/view_vendor_profile/vendor_all_stats/vendor_stats.dart';
 import 'package:select_elect/screens/business/view_vendor_profile/view_vendor.dart';
-import 'package:select_elect/screens/components/product_components/empty_cart.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/discover/search.dart';
 import 'package:select_elect/screens/home/home.dart';
@@ -739,7 +738,9 @@ class Routes {
     ),
     GetPage(
       name: routeCreateProduct,
-      page: () => const TKDismiss(CreateNewProduct()),
+      page: () => TKDismiss(CreateNewProduct(
+        fromEdit: Get.arguments as bool,
+      )),
     ),
     GetPage(
       name: routeCreatePolls,

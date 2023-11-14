@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:select_elect/model/global/timeline_models/post_media.dart';
 
 class GlobalProductModel {
@@ -37,8 +39,15 @@ class GlobalProductModel {
     userId = json['user_id'];
     productTitle = json['product_title'];
     slug = json['slug'];
-    isTopProduct = json['is_top_product'];
-    price = json['price'];
+    isTopProduct =
+        json['is_top_product'] != null && json['is_top_product'].runtimeType == String
+            ? int.parse(json['is_top_product'])
+            : json['is_top_product'];
+
+    price = json['price'] != null && json['price'].runtimeType == String
+        ? int.parse(json['price'])
+        : json['price'];
+
     salePrice = json['sale_price'];
     status = json['status'];
     if (json['medias'] != null) {
@@ -50,7 +59,7 @@ class GlobalProductModel {
     if (json['categories'] != null) {
       categories = <Categories>[];
       json['categories'].forEach((v) {
-        categories!.add(new Categories.fromJson(v));
+        categories!.add(Categories.fromJson(v));
       });
     }
     description = json['description'];

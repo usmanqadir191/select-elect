@@ -25,7 +25,8 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class CreateNewProduct extends StatelessWidget {
-  const CreateNewProduct({super.key});
+  final bool fromEdit;
+  const CreateNewProduct({super.key, required this.fromEdit});
 
   @override
   Widget build(BuildContext context) {
@@ -118,8 +119,6 @@ class CreateNewProduct extends StatelessWidget {
                   onSaved: (value) {
                     vendorController.addUpProductDetailToLocal(
                         value, ProductDetailsEnums.name);
-
-                    //  vendorController.localCreateProduct.value.productName = value ?? "";
                   },
                   validator: (value) {
                     return simpleValidator(value, null);
@@ -228,7 +227,8 @@ class CreateNewProduct extends StatelessWidget {
               if (vendorController.localCreateProduct.value.productMedia?.isEmpty ?? true)
                 AddMediaPlaceholder(
                   onPressed: () async {
-                    List<XFile>? images = await Util.pickImage();
+                    List<XFile>? images =
+                        await Util.pickImage(source: ImageSource.gallery);
                     vendorController.addedSelectedImagesToCreatePostModel(images ?? []);
                   },
                   height: 160.h,

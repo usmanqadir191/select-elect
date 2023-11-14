@@ -85,7 +85,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   RxBool isProductAddToCart = false.obs;
   RxInt productCounter = 0.obs;
   RxList<GlobalProductModel> globalProductList = <GlobalProductModel>[].obs;
-  RxList<GlobalProductModel> globalTop3ProductList = <GlobalProductModel>[].obs;
+  RxList<GlobalProductModel> globalTopProductList = <GlobalProductModel>[].obs;
   Rx<GlobalProductModel> productDetail = GlobalProductModel().obs;
   GlobalPaginationModel productPagination = GlobalPaginationModel();
   RxList<GlobalCategoryModel> globalCategoryList = <GlobalCategoryModel>[].obs;
@@ -957,6 +957,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         getProductListApi(
           businessId: vendorOrBusinessDetail?.page?.user?.id.toString(),
         );
+        getTopProductListApi();
         //checkForDetailList(partyDetail);
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -1228,28 +1229,17 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
                   sortOrder: "Desc"));
       if (generalResponseModel?.status?.success == true) {
         if (productPagination.currentPage == 1) {
+          log("getProductListing");
           globalProductList.value = List<GlobalProductModel>.from(
                   generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
               .toList();
           update();
-          globalProductList.forEach((element) {
-            if (element.isTopProduct == 1) {
-              globalTop3ProductList.add(element);
-              update();
-            }
-          });
         } else {
           globalProductList.value = [];
           globalProductList.addAll(List<GlobalProductModel>.from(
                   generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
               .toList());
           update();
-          globalProductList.forEach((element) {
-            if (element.isTopProduct == 1) {
-              globalTop3ProductList.add(element);
-              update();
-            }
-          });
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           productPagination = generalResponseModel!.globalPaginationModel!;
@@ -1265,6 +1255,28 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       log("exception in get products => ${e.toString()}");
     }
     globalProductList.value ??= <GlobalProductModel>[].obs;
+    update();
+  }
+
+  /// get Top-products
+  getTopProductListApi() async {
+    try {
+      GeneralResponseModel? generalResponseModel = await VendorRepository()
+          .getTopProductRepo(vendorOrBusinessDetail?.page?.user?.id ?? 0);
+      if (generalResponseModel?.status?.success == true) {
+        globalTopProductList.value = List<GlobalProductModel>.from(
+                generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
+            .toList();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get top- products => ${e.toString()}");
+    }
     update();
   }
 

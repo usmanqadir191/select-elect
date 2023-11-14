@@ -16,7 +16,7 @@ import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/education_accordion.dart';
 import 'package:select_elect/screens/home_politician_profile/component/social_media_accordion.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 
 class ViewPartyDetailTab extends StatelessWidget {
   final List<List<String>>? detailList;
@@ -43,8 +43,7 @@ class ViewPartyDetailTab extends StatelessWidget {
       }
 
       String? phones() {
-        if (partyController.partyDetail?.page?.phoneNumber?.isNotEmpty ??
-            false) {
+        if (partyController.partyDetail?.page?.phoneNumber?.isNotEmpty ?? false) {
           String phones = '';
           partyController.partyDetail?.page?.phoneNumber?.map((e) {
             if (phones == "") {
@@ -79,21 +78,17 @@ class ViewPartyDetailTab extends StatelessWidget {
                   children: [
                     Text(
                       partyController.detailList[index][0],
-                      style: AppTextStyle.headingH6
-                          .copyWith(fontSize: 20.w, height: 1.6),
+                      style: AppTextStyle.headingH6.copyWith(fontSize: 20.w, height: 1.6),
                     ),
                     Padding(
                       padding: EdgeInsets.only(top: 4.h),
                       child: GeneralExpandableText(
-                        max: partyController.detailList[index][1].length > 190
-                            ? 0.24
-                            : 1,
+                        max: partyController.detailList[index][1].length > 190 ? 0.24 : 1,
                         mainTextStyle: AppTextStyle.bodyNormalRegular,
                         seeTextStyle: AppTextStyle.bodyNormalBold
                             .copyWith(color: AppColors.statesError500),
-                        isExpanded: partyController.selectIndex.value == index
-                            ? true
-                            : false,
+                        isExpanded:
+                            partyController.selectIndex.value == index ? true : false,
                         onTap: () {
                           partyController.updateSelectedIndexOnPartyView(index);
                         },
@@ -113,13 +108,11 @@ class ViewPartyDetailTab extends StatelessWidget {
               },
             ),
           ),
-          if (partyController
-              .contactInfoHeadingVisibility(partyController.partyDetail))
+          if (partyController.contactInfoHeadingVisibility(partyController.partyDetail))
             CommonDividerLightColor(
               padding: 16.w,
             ),
-          if (partyController
-              .contactInfoHeadingVisibility(partyController.partyDetail))
+          if (partyController.contactInfoHeadingVisibility(partyController.partyDetail))
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
@@ -127,24 +120,18 @@ class ViewPartyDetailTab extends StatelessWidget {
                 children: [
                   Text(
                     AppTexts.contactInfo,
-                    style: AppTextStyle.headingH6
-                        .copyWith(fontSize: 20.sp, height: 1.6),
+                    style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
                   ),
-                  if (partyController.partyDetail?.page?.email?.isNotEmpty ==
-                          true &&
-                      (partyController
-                              .partyDetail?.page?.email?[0].isNotEmpty ??
-                          false))
+                  if (partyController.partyDetail?.page?.email?.isNotEmpty == true &&
+                      (partyController.partyDetail?.page?.email?[0].isNotEmpty ?? false))
                     CommonInfoTile(
                       svg: AppAssets.envelope,
                       data: emails() ?? "",
                       showAngleRight: false,
                     ),
-                  if (partyController
-                              .partyDetail?.page?.phoneNumber?.isNotEmpty ==
+                  if (partyController.partyDetail?.page?.phoneNumber?.isNotEmpty ==
                           true &&
-                      (partyController
-                              .partyDetail?.page?.phoneNumber?[0].isNotEmpty ??
+                      (partyController.partyDetail?.page?.phoneNumber?[0].isNotEmpty ??
                           false))
                     CommonInfoTile(
                       svg: AppAssets.phoneSvg,
@@ -160,14 +147,10 @@ class ViewPartyDetailTab extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 12.h),
                     child: SocialMediaAccordion(
-                      facebookLink:
-                          partyController.partyDetail?.page?.facebookLink,
-                      twitterLink:
-                          partyController.partyDetail?.page?.twitterLink,
-                      linkedInLink:
-                          partyController.partyDetail?.page?.linkedInLink,
-                      youtubeLink:
-                          partyController.partyDetail?.page?.youtubeLink,
+                      facebookLink: partyController.partyDetail?.page?.facebookLink,
+                      twitterLink: partyController.partyDetail?.page?.twitterLink,
+                      linkedInLink: partyController.partyDetail?.page?.linkedInLink,
+                      youtubeLink: partyController.partyDetail?.page?.youtubeLink,
                     ),
                   )
                 ],
@@ -187,15 +170,14 @@ class ViewPartyDetailTab extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Text(
                         AppTexts.manifesto,
-                        style: AppTextStyle.headingH6
-                            .copyWith(fontSize: 20.sp, height: 1.6),
+                        style:
+                            AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
                       ),
                     ),
                   ],
                 ),
                 Container(
-                    margin:
-                        EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                    margin: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
                     decoration: BoxDecoration(
                         border: Border.all(
                           color: AppColors.generalTertiary,
@@ -205,8 +187,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                       alignment: Alignment.center,
                       children: [
                         Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 2.w, vertical: 2.h),
+                          padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
                           child: Image.asset(
                             "assets/images/pdf.png",
                             height: 160.h,
@@ -226,8 +207,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                           boxShape: BoxShape.circle,
                           fillColor: AppColors.primary100,
                           iconSize: 28.h,
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 14.w, vertical: 14.h),
+                          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
                         ),
                       ],
                     )),
@@ -284,18 +264,17 @@ class ViewPartyDetailTab extends StatelessWidget {
                               alignment: Alignment.center,
                               child: Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 16.w),
-                                child: const NoPoliticianExist(
+                                child: const NoDataFound(
                                   title: AppTexts.noPoliticianFound,
                                   subTitle:
                                       "No politician found associated with this party",
                                 ),
                               ))
                           : ListView.builder(
-                              controller: partyController
-                                  .associatedPoliticiansScrollController,
-                              itemCount: partyController
-                                      .associatedPoliticians?.length ??
-                                  0,
+                              controller:
+                                  partyController.associatedPoliticiansScrollController,
+                              itemCount:
+                                  partyController.associatedPoliticians?.length ?? 0,
                               shrinkWrap: false,
                               physics: const ClampingScrollPhysics(),
                               scrollDirection: Axis.horizontal,
@@ -303,20 +282,17 @@ class ViewPartyDetailTab extends StatelessWidget {
                               itemBuilder: (context, index) {
                                 return CommonUserCard(
                                   isPolitician: true,
-                                  partyName: partyController
-                                      .partyDetail?.page?.displayName,
+                                  partyName:
+                                      partyController.partyDetail?.page?.displayName,
                                   name: partyController
-                                          .associatedPoliticians?[index]
-                                          .displayName ??
+                                          .associatedPoliticians?[index].displayName ??
                                       "",
                                   followers: partyController
-                                          .associatedPoliticians?[index]
-                                          .followersCount
+                                          .associatedPoliticians?[index].followersCount
                                           .toString() ??
                                       "0",
                                   imageUrl: partyController
-                                          .associatedPoliticians?[index]
-                                          .profileImage ??
+                                          .associatedPoliticians?[index].profileImage ??
                                       "",
                                 );
                               },
@@ -325,9 +301,7 @@ class ViewPartyDetailTab extends StatelessWidget {
               ],
             ),
           if (partyController.isParty.isTrue &&
-              (partyController
-                      .partyDetail?.page?.positionOnIssues?.isNotEmpty ??
-                  false))
+              (partyController.partyDetail?.page?.positionOnIssues?.isNotEmpty ?? false))
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
@@ -338,8 +312,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                   ),
                   const CommonDividerLightColor(),
 
-                  if (partyController
-                          .partyDetail?.page?.positionOnIssues?.isNotEmpty ??
+                  if (partyController.partyDetail?.page?.positionOnIssues?.isNotEmpty ??
                       false)
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -351,15 +324,13 @@ class ViewPartyDetailTab extends StatelessWidget {
                         ),
                         Container(
                           margin: EdgeInsets.symmetric(vertical: 12.h),
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 16.w, vertical: 0.h),
+                          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8),
-                              border:
-                                  Border.all(color: AppColors.generalTertiary)),
+                              border: Border.all(color: AppColors.generalTertiary)),
                           child: ListView.builder(
-                            itemCount: partyController.partyDetail?.page
-                                    ?.positionOnIssues?.length ??
+                            itemCount: partyController
+                                    .partyDetail?.page?.positionOnIssues?.length ??
                                 0,
                             shrinkWrap: true,
                             physics: const ClampingScrollPhysics(),
@@ -373,24 +344,18 @@ class ViewPartyDetailTab extends StatelessWidget {
                                           .positionOnIssues![index].isOpened!);
                                   partyController.update();
                                 },
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 0.w, vertical: 12.h),
+                                padding:
+                                    EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
                                 heading: partyController.partyDetail?.page
                                         ?.positionOnIssues?[index].title ??
                                     "",
-                                svgImg: partyController
-                                            .partyDetail
-                                            ?.page
-                                            ?.positionOnIssues![index]
-                                            .isOpened ==
+                                svgImg: partyController.partyDetail?.page
+                                            ?.positionOnIssues![index].isOpened ==
                                         true
                                     ? AppAssets.angleUp
                                     : AppAssets.angleDown,
-                                expandData: partyController
-                                            .partyDetail
-                                            ?.page
-                                            ?.positionOnIssues![index]
-                                            .isOpened ==
+                                expandData: partyController.partyDetail?.page
+                                            ?.positionOnIssues![index].isOpened ==
                                         true
                                     ? Container(
                                         margin: EdgeInsets.only(bottom: 16.h),

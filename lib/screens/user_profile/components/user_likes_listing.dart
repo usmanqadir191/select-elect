@@ -8,7 +8,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 
 ///post liker/'s listing widget
 ///
@@ -17,8 +17,7 @@ class LikedListing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<PostStatisticsController>(
-        builder: (postStatisticsController) {
+    return GetBuilder<PostStatisticsController>(builder: (postStatisticsController) {
       return Padding(
         padding: EdgeInsets.symmetric(
           horizontal: 16.0.w,
@@ -46,12 +45,11 @@ class LikedListing extends StatelessWidget {
                   totalItems: 10,
                 ),
               )
-            else if (postStatisticsController
-                    .postStatisticsData.last.likers?.isEmpty ??
+            else if (postStatisticsController.postStatisticsData.last.likers?.isEmpty ??
                 true)
               const Expanded(
                 child: Center(
-                  child: NoPoliticianExist(
+                  child: NoDataFound(
                     title: "No Data Found",
                     subTitle: "There's nothing here",
                   ),
@@ -62,32 +60,28 @@ class LikedListing extends StatelessWidget {
                 false)
               Expanded(
                 child: ListView.builder(
-                    itemCount: postStatisticsController
-                            .postStatisticsData.last.likers?.length ??
-                        0,
+                    itemCount:
+                        postStatisticsController.postStatisticsData.last.likers?.length ??
+                            0,
                     shrinkWrap: false,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 8.0.h),
                         child: UsersListItemWidget(
-                          imagePath: postStatisticsController.postStatisticsData
-                              .last.likers?[index].profileImage,
+                          imagePath: postStatisticsController
+                              .postStatisticsData.last.likers?[index].profileImage,
                           title:
                               '${postStatisticsController.postStatisticsData.last.likers![index].firstName!} ${postStatisticsController.postStatisticsData.last.likers![index].lastName!}',
                           isFollowed: postStatisticsController
-                              .postStatisticsData
-                              .last
-                              .likers?[index]
-                              .isFollowed,
+                              .postStatisticsData.last.likers?[index].isFollowed,
                           subTitle: postStatisticsController
                               .postStatisticsData.last.likers?[index].address,
                           onPressed: () {
-                            Get.find<DiscoverSearchController>()
-                                .goToUserDetailsScreen(
-                                    postStatisticsController
-                                        .postStatisticsData.last.likers![index],
-                                    removeController: true);
+                            Get.find<DiscoverSearchController>().goToUserDetailsScreen(
+                                postStatisticsController
+                                    .postStatisticsData.last.likers![index],
+                                removeController: true);
                           },
                           onFollowTap: () {},
                         ),

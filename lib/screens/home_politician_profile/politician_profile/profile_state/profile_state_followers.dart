@@ -12,7 +12,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
-import 'package:select_elect/screens/politicians/components/no_politician_exists.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 
 class ProfileStateFollowers extends StatelessWidget {
   final bool? isFollowers;
@@ -56,7 +56,7 @@ class ProfileStateFollowers extends StatelessWidget {
                 : statesController.statisticsData.last.followings?.isEmpty ?? true)
               const Expanded(
                 child: Center(
-                  child: NoPoliticianExist(
+                  child: NoDataFound(
                     title: "No Followers found",
                     subTitle:
                         "You don't have any followers yet, Complete your profile to reach more people",
