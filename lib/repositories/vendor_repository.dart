@@ -147,4 +147,49 @@ class VendorRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///get product Listing
+  Future<GeneralResponseModel?> getProductListingRepo(
+      {Map<String, dynamic>? queryParams = ApiHelper.productDefaultParam}) async {
+    dynamic resultData = await super.get(
+        "get product listing",
+        super.getApiUrls()[getBusinessProduct]!.replace(queryParameters: queryParams),
+        super.getAuthHeader());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+
+  ///get product detail
+  Future<GeneralResponseModel?> getProductDetailRepo(int id) async {
+    try {
+      dynamic resultData = await super.get(
+          "get product detail",
+          Uri.parse("${super.getApiUrls()[getProductDetail]!}/$id"),
+          super.getAuthHeader());
+
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("get product detail exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///delete product
+  Future<GeneralResponseModel?> deleteProductRepo(int id) async {
+    try {
+      dynamic resultData = await super.delete("delete product",
+          Uri.parse("${super.getApiUrls()[deleteProduct]!}/$id"), super.getAuthHeader());
+
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("delete product exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///get Categories
+  Future<GeneralResponseModel?> getCategoryRepo() async {
+    dynamic resultData = await super.get("get product categories",
+        super.getApiUrls()[getCategories]!, super.getAuthHeader());
+    return GeneralResponseModel.fromJson(resultData);
+  }
 }

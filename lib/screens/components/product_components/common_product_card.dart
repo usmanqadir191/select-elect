@@ -99,7 +99,7 @@ class CommonProductCard extends StatelessWidget {
                           height: 4,
                         ),
                         Text(
-                          "\$10/100 pcs",
+                          "\$$price",
                           style: AppTextStyle.bodySmallRegular
                               .copyWith(color: AppColors.generalSecondary),
                         ),

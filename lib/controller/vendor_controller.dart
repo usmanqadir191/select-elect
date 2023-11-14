@@ -17,10 +17,12 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_city_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_party_detail_model.dart';
+import 'package:select_elect/model/global/global_product_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/model/global/global_category_model.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
@@ -82,6 +84,14 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   Rx<LocalAddProduct> localCreateProduct = LocalAddProduct().obs;
   RxBool isProductAddToCart = false.obs;
   RxInt productCounter = 0.obs;
+  RxList<GlobalProductModel> globalProductList = <GlobalProductModel>[].obs;
+  RxList<GlobalProductModel> globalTop3ProductList = <GlobalProductModel>[].obs;
+  Rx<GlobalProductModel> productDetail = GlobalProductModel().obs;
+  GlobalPaginationModel productPagination = GlobalPaginationModel();
+  RxList<GlobalCategoryModel> globalCategoryList = <GlobalCategoryModel>[].obs;
+  ScrollController? myProductController = ScrollController();
+  RxBool descriptionSeeLess = false.obs;
+
   @override
   void onInit() {
     lastUnFollowedObject = null;
@@ -91,6 +101,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     getFollowingVendorsListing(Get.find<UserController>().userModel.value.id!);
     addListenerToMyVendorsScrolling();
     addListenerToFollowingVendorsScrolling();
+    addListenerToMyVendorProductScrolling();
     super.onInit();
   }
 
@@ -116,6 +127,23 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     });
   }
 
+  /// Listener for Business -Product scrolling
+  /// Scrolling Controller - Infinite Scroll
+  ///
+  addListenerToMyVendorProductScrolling() {
+    myProductController!.addListener(() {
+      log("in listener");
+      if (myProductController!.position.maxScrollExtent ==
+          myProductController!.position.pixels) {
+        log("in if");
+        if (productPagination.currentPage! < productPagination.lastPage!) {
+          log("in inner if");
+          getProductListApi(updatePage: true);
+        }
+      }
+    });
+  }
+
   ///add listener to following vendors listing
   ///scrolling controller
   ///
@@ -136,6 +164,11 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       currentStep.value = step;
       update();
     }
+  }
+
+  updateDescriptionSeeLess(bool value) {
+    descriptionSeeLess.value = value;
+    update();
   }
 
   String? checkForAddVendorState() {
@@ -921,6 +954,9 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
             GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
         currentVendorId?.value = vendorOrBusinessDetail!.id!;
         currentPageId?.value = vendorOrBusinessDetail!.page!.id!;
+        getProductListApi(
+          businessId: vendorOrBusinessDetail?.page?.user?.id.toString(),
+        );
         //checkForDetailList(partyDetail);
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -1144,4 +1180,164 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 
 */
+
+  ///create New Products
+  ///
+  Future<GeneralResponseModel?> createNewProductApi() async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel = await VendorRepository()
+        .createProductRepo(localCreateProduct.value,
+            vendorOrBusinessDetail?.page?.user?.id.toString() ?? "");
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+
+      GlobalProductModel? productModel =
+          GlobalProductModel.fromJson(generalResponseModel.data);
+      localCreateProduct.value = LocalAddProduct();
+      globalProductList.insert(0, productModel);
+      Util.dismiss();
+      Navigator.of(Get.context!).pop();
+      update();
+    } else if (generalResponseModel?.status?.success == false &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
+  }
+
+  /// get products
+  getProductListApi({
+    bool updatePage = false,
+    String? businessId,
+  }) async {
+    try {
+      if (updatePage == true &&
+          productPagination.currentPage! < productPagination.lastPage!) {
+        productPagination.currentPage = productPagination.currentPage! + 1;
+      }
+      GeneralResponseModel? generalResponseModel = await VendorRepository()
+          .getProductListingRepo(
+              queryParams: ApiHelper.getProductQueryParam(
+                  businessId: businessId,
+                  perPage: 5,
+                  sortField: "created_at",
+                  sortOrder: "Desc"));
+      if (generalResponseModel?.status?.success == true) {
+        if (productPagination.currentPage == 1) {
+          globalProductList.value = List<GlobalProductModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
+              .toList();
+          update();
+          globalProductList.forEach((element) {
+            if (element.isTopProduct == 1) {
+              globalTop3ProductList.add(element);
+              update();
+            }
+          });
+        } else {
+          globalProductList.value = [];
+          globalProductList.addAll(List<GlobalProductModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
+              .toList());
+          update();
+          globalProductList.forEach((element) {
+            if (element.isTopProduct == 1) {
+              globalTop3ProductList.add(element);
+              update();
+            }
+          });
+        }
+        if (generalResponseModel?.globalPaginationModel != null) {
+          productPagination = generalResponseModel!.globalPaginationModel!;
+        }
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get products => ${e.toString()}");
+    }
+    globalProductList.value ??= <GlobalProductModel>[].obs;
+    update();
+  }
+
+  ///Get Product detail
+  getProductDetailRequest(int id) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await VendorRepository().getProductDetailRepo(id);
+      if (generalResponseModel?.status?.success == true) {
+        productDetail.value =
+            GlobalProductModel.fromJson(generalResponseModel?.data ?? {});
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        productDetail.value = GlobalProductModel();
+        Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
+      } else {
+        productDetail.value = GlobalProductModel();
+        Util.showToast(AppTexts.errorTryAGainLater);
+        update();
+      }
+    } catch (e) {
+      log("exception in product detail request => ${e.toString()}");
+      productDetail.value = GlobalProductModel();
+    }
+    update();
+  }
+
+  /// get category
+  getAllCategoryApi() async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await VendorRepository().getCategoryRepo();
+      if (generalResponseModel?.status?.success == true) {
+        globalCategoryList.value = List<GlobalCategoryModel>.from(
+                generalResponseModel?.data.map((e) => GlobalCategoryModel.fromJson(e)))
+            .toList();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get product-category => ${e.toString()}");
+    }
+    update();
+  }
+
+  deleteProductRequest(int id) async {
+    try {
+      Util.showLoading(AppTexts.loading);
+      GeneralResponseModel? generalResponseModel =
+          await VendorRepository().deleteProductRepo(id);
+      if (generalResponseModel?.status?.success == true) {
+        globalProductList.removeWhere((element) => element.id == id);
+        Util.dismiss();
+        Get.back();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
+        Util.dismiss();
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+
+      log("exception in delete product  => ${e.toString()}");
+    }
+    update();
+  }
 }

@@ -1,5 +1,5 @@
+import 'dart:developer';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -30,6 +30,7 @@ class CreateNewProduct extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
+      log("${vendorController.vendorOrBusinessDetail?.page?.user?.id}");
       return Scaffold(
         backgroundColor: AppColors.white,
         appBar: customAppBar(
@@ -46,12 +47,12 @@ class CreateNewProduct extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 child: MainButton(
-                    onTap: () async {},
+                    onTap: () async {
+                      await vendorController.createNewProductApi();
+                    },
                     padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 6.w),
                     textColor: AppColors.white,
                     isActive: vendorController.createProductValidation(),
-                    // titleStyle: AppTextStyle.bodySmallBold
-                    //     .copyWith(color: AppColors.generalOnDisabled),
                     title: AppTexts.create),
               )
             ]),
@@ -167,7 +168,7 @@ class CreateNewProduct extends StatelessWidget {
                   },
                   onChanged: (value) {
                     vendorController.addUpProductDetailToLocal(
-                        value, ProductDetailsEnums.categoryName);
+                        value, ProductDetailsEnums.subCategoryName);
                   },
                   filled: false),
               WidgetSpacer(

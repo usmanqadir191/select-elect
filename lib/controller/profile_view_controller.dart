@@ -34,9 +34,9 @@ class ProfileViewController extends GetxController
   GlobalPaginationModel? myTimelinePagination = GlobalPaginationModel();
   GlobalPaginationModel? myMediaPagination = GlobalPaginationModel();
   List<GlobalTimelineModel>? myTimelineListing;
-  List<PostMedia>? myMediaListing;
+  List<Medias>? myMediaListing;
   List<GlobalTimelineModel>? timelineListing;
-  List<PostMedia>? mediaListing;
+  List<Medias>? mediaListing;
 
   @override
   Future<void> onInit() async {
@@ -52,13 +52,11 @@ class ProfileViewController extends GetxController
   ///profile scrolling state
   listenToUserProfileScrollingState() {
     scrollController!.addListener(() {
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.forward) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
         isProfileScroll.value = false;
         update();
       }
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.reverse) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
         isProfileScroll.value = true;
         update();
       }
@@ -114,8 +112,7 @@ class ProfileViewController extends GetxController
       if (mediaScrollController.hasClients) {
         if (mediaScrollController.position.pixels ==
             mediaScrollController.position.maxScrollExtent) {
-          if ((mediaPagination?.currentPage ?? 0) <
-              (mediaPagination?.lastPage ?? 0)) {
+          if ((mediaPagination?.currentPage ?? 0) < (mediaPagination?.lastPage ?? 0)) {
             getUserMediaRequest(userGlobal.value.id!, updatePage: true);
           }
         }
@@ -126,8 +123,8 @@ class ProfileViewController extends GetxController
   ///on page view change function
   ///
   onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel) {
-    int? index = timelineListing!
-        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    int? index =
+        timelineListing!.indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
       timelineListing?[index].currentVisibleMedia = page + 1;
     }
@@ -137,8 +134,8 @@ class ProfileViewController extends GetxController
   ///post caption read more on tap to read the complete caption of post
   ///
   readMorePostCaption(GlobalTimelineModel? globalTimelineModel) {
-    int? index = timelineListing!
-        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    int? index =
+        timelineListing!.indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
       timelineListing?[index].isExpanded = true;
     }
@@ -148,16 +145,15 @@ class ProfileViewController extends GetxController
   ///post caption read less on tap to hide the most part of caption
   ///
   readLessPostCaption(GlobalTimelineModel? globalTimelineModel) {
-    int? index = timelineListing!
-        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    int? index =
+        timelineListing!.indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
       timelineListing?[index].isExpanded = false;
     }
     update();
   }
 
-  followUnFollowOnTap(
-      int? isFollowed, int followableId, int followerableId) async {
+  followUnFollowOnTap(int? isFollowed, int followableId, int followerableId) async {
     GeneralResponseModel? generalResponseModel;
     if (isFollowed == 1) {
       generalResponseModel = await Get.find<CommonApiController>()
@@ -177,8 +173,7 @@ class ProfileViewController extends GetxController
         userGlobal.value.followersCount = userGlobal.value.followersCount! + 1;
       }
       addBackToDiscoverOnUnFollow();
-      Get.find<DiscoverSearchController>().followUnFollowEffectForUsers(
-          followableId,
+      Get.find<DiscoverSearchController>().followUnFollowEffectForUsers(followableId,
           isUnfollow: isFollowed == 1 ? true : false);
       Get.find<DiscoverSearchController>().update();
       update();
@@ -208,14 +203,12 @@ class ProfileViewController extends GetxController
 
     try {
       UserGlobal? discoverModel = userGlobal.value;
-      discoverSearchController.discoverMainModel?.suggestedUsers
-          ?.add(discoverModel);
+      discoverSearchController.discoverMainModel?.suggestedUsers?.add(discoverModel);
       if (discoverSearchController.searchController.text.isNotEmpty) {
         log(discoverSearchController.searchController.text);
         if (("${userGlobal.value.firstName!} ${userGlobal.value.lastName!}")
             .toLowerCase()
-            .contains(
-                discoverSearchController.searchController.text.toLowerCase())) {
+            .contains(discoverSearchController.searchController.text.toLowerCase())) {
           discoverSearchController.discoverSearchModel?.suggestedUsers ??= [];
           discoverSearchController.discoverSearchModel?.suggestedUsers
               ?.add(discoverModel);
@@ -223,8 +216,7 @@ class ProfileViewController extends GetxController
       }
 
       if ((discoverSearchController.suggestedUsersListing?.length ?? 0) <
-          (discoverSearchController.suggestedUsersPagination.currentPage! *
-              10)) {
+          (discoverSearchController.suggestedUsersPagination.currentPage! * 10)) {
         discoverSearchController.suggestedUsersListing?.add(discoverModel);
       }
     } catch (e) {
@@ -235,8 +227,7 @@ class ProfileViewController extends GetxController
 
   ///get listing of timeline posts
   ///
-  getTimelineListingRequest(int id,
-      {bool? updatePage = false, isPrivate = false}) async {
+  getTimelineListingRequest(int id, {bool? updatePage = false, isPrivate = false}) async {
     try {
       GeneralResponseModel? generalResponseModel = await UserRepository()
           .getMyTimeLineListing(id,
@@ -246,23 +237,22 @@ class ProfileViewController extends GetxController
         if (updatePage) {
           timelineListing ??= [];
           timelineListing!.addAll(List<GlobalTimelineModel>.from(
-              generalResponseModel?.data
-                  .map((e) => GlobalTimelineModel.fromJson(e))).toList());
+                  generalResponseModel?.data.map((e) => GlobalTimelineModel.fromJson(e)))
+              .toList());
           if (isPrivate!) {
             myTimelineListing ??= [];
-            myTimelineListing!.addAll(List<GlobalTimelineModel>.from(
-                generalResponseModel?.data
-                    .map((e) => GlobalTimelineModel.fromJson(e))).toList());
+            myTimelineListing!.addAll(List<GlobalTimelineModel>.from(generalResponseModel
+                ?.data
+                .map((e) => GlobalTimelineModel.fromJson(e))).toList());
             myTimelinePagination = generalResponseModel?.globalPaginationModel;
           }
         } else {
-          timelineListing = List<GlobalTimelineModel>.from(generalResponseModel
-              ?.data
-              .map((e) => GlobalTimelineModel.fromJson(e))).toList();
+          timelineListing = List<GlobalTimelineModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalTimelineModel.fromJson(e)))
+              .toList();
           if (isPrivate!) {
-            myTimelineListing = List<GlobalTimelineModel>.from(
-                generalResponseModel?.data
-                    .map((e) => GlobalTimelineModel.fromJson(e))).toList();
+            myTimelineListing = List<GlobalTimelineModel>.from(generalResponseModel?.data
+                .map((e) => GlobalTimelineModel.fromJson(e))).toList();
             myTimelinePagination = generalResponseModel?.globalPaginationModel;
           }
         }
@@ -285,8 +275,7 @@ class ProfileViewController extends GetxController
 
   ///get listing of user's uploaded media
   ///
-  getUserMediaRequest(int id,
-      {bool? updatePage = false, isPrivate = false}) async {
+  getUserMediaRequest(int id, {bool? updatePage = false, isPrivate = false}) async {
     try {
       GeneralResponseModel? generalResponseModel =
           await UserRepository().getUserMediaRepo(
@@ -296,23 +285,22 @@ class ProfileViewController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           mediaListing ??= [];
-          mediaListing!.addAll(List<PostMedia>.from(
-                  generalResponseModel?.data.map((e) => PostMedia.fromJson(e)))
-              .toList());
+          mediaListing!.addAll(
+              List<Medias>.from(generalResponseModel?.data.map((e) => Medias.fromJson(e)))
+                  .toList());
           if (isPrivate!) {
             myMediaListing ??= [];
-            myMediaListing!.addAll(List<PostMedia>.from(generalResponseModel
-                ?.data
-                .map((e) => PostMedia.fromJson(e))).toList());
+            myMediaListing!.addAll(List<Medias>.from(
+                generalResponseModel?.data.map((e) => Medias.fromJson(e))).toList());
             myMediaPagination = generalResponseModel?.globalPaginationModel;
           }
         } else {
-          mediaListing = List<PostMedia>.from(
-                  generalResponseModel?.data.map((e) => PostMedia.fromJson(e)))
-              .toList();
+          mediaListing =
+              List<Medias>.from(generalResponseModel?.data.map((e) => Medias.fromJson(e)))
+                  .toList();
           if (isPrivate!) {
-            myMediaListing = List<PostMedia>.from(generalResponseModel?.data
-                .map((e) => PostMedia.fromJson(e))).toList();
+            myMediaListing = List<Medias>.from(
+                generalResponseModel?.data.map((e) => Medias.fromJson(e))).toList();
             myMediaPagination = generalResponseModel?.globalPaginationModel;
           }
         }

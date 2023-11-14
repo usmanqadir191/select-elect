@@ -84,15 +84,20 @@ class ApiHelper {
   ///
   String appConfig = "app-config";
 
-  ///vendor related end points
+  ///Business related end points
   ///
   String createVendor = "businesses";
   String myVendorsListing = "businesses/";
   String getVendorOrBusinessDetail = "businesses/";
   String updateVendorOrBusinessDetail = "businesses/";
 
-  ///Product
+  ///Business- Product end point
+  ///
   String createProduct = "products";
+  String getBusinessProduct = "products";
+  String getProductDetail = "products";
+  String deleteProduct = "products";
+  String getCategories = "categories";
 
   ///organization related end points
   ///
@@ -310,6 +315,10 @@ class ApiHelper {
 
       ///Business - Product
       createProduct: Uri.parse("$baseURL/$createProduct"),
+      getBusinessProduct: Uri.parse("$baseURL/$getBusinessProduct"),
+      getCategories: Uri.parse("$baseURL/$getCategories"),
+      getProductDetail: Uri.parse("$baseURL/$getProductDetail"),
+      deleteProduct: Uri.parse("$baseURL/$deleteProduct"),
     };
   }
 
@@ -500,6 +509,57 @@ class ApiHelper {
     if (posterName != null && posterName.isNotEmpty) {
       params.addAll({"poster_name": posterName});
     }
+    return params;
+  }
+
+  ///Business default param
+  static const Map<String, String> productDefaultParam = {
+    "perPage": "5",
+    "sortOrder": "Desc",
+    "sortField": "created_at",
+  };
+
+  ///Business - Product Query Param
+  static getProductQueryParam({
+    int? perPage,
+    String? sortOrder,
+    String? sortField,
+    String? businessId,
+    bool? isPublic,
+    int? maxPrice,
+    int? minPrice,
+    int? subCategoryId,
+    int? categoryId,
+  }) {
+    Map<String, dynamic> params = {};
+    if (perPage != null) {
+      params.addAll({"perPage": perPage.toString()});
+    }
+    if (sortOrder != null && sortOrder.isNotEmpty) {
+      params.addAll({"sortOrder": sortOrder.toString()});
+    }
+    if (sortField != null && sortField.isNotEmpty) {
+      params.addAll({"sortField": sortField.toString()});
+    }
+    if (businessId != null && businessId.isNotEmpty) {
+      params.addAll({"business_id": businessId});
+    }
+    if (isPublic == true) {
+      params.addAll({"is_public": "1"});
+    }
+    if (maxPrice != null) {
+      params.addAll({"max_price": jsonEncode(maxPrice)});
+    }
+    if (minPrice != null) {
+      params.addAll({"min_price": jsonEncode(minPrice)});
+    }
+    if (subCategoryId != null) {
+      params.addAll({"sub_category_id": jsonEncode(subCategoryId)});
+    }
+    if (categoryId != null) {
+      params.addAll({"category_id": jsonEncode(categoryId)});
+    }
+
     return params;
   }
 

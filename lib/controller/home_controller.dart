@@ -1092,7 +1092,7 @@ class HomeController extends GetxController
         Get.find<ProfileViewController>().mediaListing ??= [];
         Get.find<ProfileViewController>().mediaListing!.addAll(
             GlobalTimelineModel.fromJson(generalResponseModel.data).postMedia
-                as Iterable<PostMedia>);
+                as Iterable<Medias>);
         Get.find<ProfileViewController>().update();
       }
     }

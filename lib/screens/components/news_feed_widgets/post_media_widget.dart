@@ -10,7 +10,7 @@ import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 
 class PostMediaWidget extends StatelessWidget {
-  final List<PostMedia> postMedia;
+  final List<Medias> postMedia;
   final GlobalTimelineModel? globalTimelineModel;
   final Function(int page)? onPageChanged;
   final Function()? mediaOnTap;
