@@ -125,12 +125,16 @@ class ProductsListing extends StatelessWidget {
                           price:
                               "${businessController.globalTopProductList[index].price}/1 pcs",
                           errorImage: '',
-                          quantity: '1',
+                          quantity: cartController.giveProductQuantityFromCart(
+                              businessController.globalTopProductList[index].id
+                                  .toString()),
                           onTap: () {
+                            /// Go To Product Detail Screen
                             Get.toNamed(routeProductDetail,
                                 arguments: fromProfile ?? false);
                           },
                           orderOnTap: () {
+                            /// Add To Cart Function
                             cartController.addToCart(
                                 CartProduct(
                                     businessController.globalTopProductList[index].id
@@ -138,7 +142,34 @@ class ProductsListing extends StatelessWidget {
                                     businessController.globalTopProductList[index],
                                     businessController.globalTopProductList[index].price
                                         .toString()),
-                                1);
+                                1,
+                                "+1");
+                          },
+                          plusOnTap: () {
+                            cartController.addToCart(
+                                CartProduct(
+                                    businessController.globalTopProductList[index].id
+                                        .toString(),
+                                    businessController.globalTopProductList[index],
+                                    businessController.globalTopProductList[index].price
+                                        .toString()),
+                                1,
+                                "+1");
+
+                            /// Increment To Cart Function
+                          },
+                          minusOnTap: () {
+                            cartController.addToCart(
+                                CartProduct(
+                                    businessController.globalTopProductList[index].id
+                                        .toString(),
+                                    businessController.globalTopProductList[index],
+                                    businessController.globalTopProductList[index].price
+                                        .toString()),
+                                1,
+                                "-1");
+
+                            /// Decrement To Cart Function
                           },
                         );
                       }),

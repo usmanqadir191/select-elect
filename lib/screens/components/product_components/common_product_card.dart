@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -16,7 +15,7 @@ class CommonProductCard extends StatelessWidget {
   final String name, imageUrl, errorImage;
   final String? price;
   final Function()? onTap;
-  final Function()? orderOnTap;
+  final Function()? orderOnTap, minusOnTap, plusOnTap;
   final EdgeInsetsGeometry? margin;
   final bool? isAddToCart;
   final String? quantity;
@@ -32,6 +31,8 @@ class CommonProductCard extends StatelessWidget {
     this.margin,
     this.isAddToCart = false,
     this.quantity,
+    this.minusOnTap,
+    this.plusOnTap,
   });
 
   @override
@@ -134,7 +135,9 @@ class CommonProductCard extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: AddToCartButton(
-                    text: "${quantity}", minusOnTap: () {}, plusOnTap: () {}),
+                    text: "${quantity}",
+                    minusOnTap: minusOnTap ?? () {},
+                    plusOnTap: plusOnTap ?? () {}),
               ),
             WidgetSpacer(
               height: 8.h,
