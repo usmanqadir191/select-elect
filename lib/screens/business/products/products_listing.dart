@@ -1,12 +1,16 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/cart_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_vendor/local_order/local_cart.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
@@ -21,122 +25,80 @@ class ProductsListing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<VendorController>(builder: (businessController) {
-      return Stack(
-        children: [
-          // if (businessController.timelinePosts == null)
-          //   const Column(
-          //     children: [
-          //       Expanded(
-          //         child: ListViewShimmer(
-          //           totalItems: 8,
-          //         ),
-          //       ),
-          //     ],
-          //   )
-          // else if (businessController.timelinePosts!.isEmpty)
-          //
-          //   ///no products
-          //   ///found widget
-          //   Column(
-          //     children: [
-          //       Expanded(
-          //         child: Align(
-          //             alignment: Alignment.center,
-          //             child: Padding(
-          //               padding: EdgeInsets.symmetric(horizontal: 16.w),
-          //               child: NoPoliticianExist(
-          //                 title: AppTexts.noProductsHeading,
-          //                 subTitle: fromProfile!
-          //                     ? AppTexts.tapOnPlusButtonToCreateProducts
-          //                     : AppTexts.noProductsYet,
-          //               ),
-          //             )),
-          //       ),
-          //     ],
-          //   )
-          // else
+    return GetBuilder<CartController>(builder: (cartController) {
+      return GetBuilder<VendorController>(builder: (businessController) {
+        return Stack(
+          children: [
+            // if (businessController.timelinePosts == null)
+            //   const Column(
+            //     children: [
+            //       Expanded(
+            //         child: ListViewShimmer(
+            //           totalItems: 8,
+            //         ),
+            //       ),
+            //     ],
+            //   )
+            // else if (businessController.timelinePosts!.isEmpty)
+            //
+            //   ///no products
+            //   ///found widget
+            //   Column(
+            //     children: [
+            //       Expanded(
+            //         child: Align(
+            //             alignment: Alignment.center,
+            //             child: Padding(
+            //               padding: EdgeInsets.symmetric(horizontal: 16.w),
+            //               child: NoPoliticianExist(
+            //                 title: AppTexts.noProductsHeading,
+            //                 subTitle: fromProfile!
+            //                     ? AppTexts.tapOnPlusButtonToCreateProducts
+            //                     : AppTexts.noProductsYet,
+            //               ),
+            //             )),
+            //       ),
+            //     ],
+            //   )
+            // else
 
-          ListView(children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                WidgetSpacer(height: 12.h),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Row(
-                    children: [
-                      JobFilter(
-                          text: AppTexts.all,
-                          showIcon: false,
-                          onTap: () {
-                            // vendorController.businessSearchModel.value.isUnionShop = 1;
-                            // vendorController.update();
-                          }),
-                      WidgetSpacer(width: 8.h),
-                      JobFilter(
-                          text: AppTexts.hidden,
-                          showIcon: false,
-                          onTap: () {
-                            // vendorController.businessSearchModel.value.isUnionShop = 1;
-                            // vendorController.update();
-                          }),
-                    ],
-                  ),
-                ),
-                WidgetSpacer(height: 12.h),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Text(
-                    AppTexts.top3Products,
-                    style: AppTextStyle.headingsH5,
-                  ),
-                ),
-                GridView.builder(
-                    itemCount: businessController.globalTopProductList.length,
-                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                        maxCrossAxisExtent: 220.w,
-                        mainAxisExtent: 288.h,
-                        mainAxisSpacing: 12.h,
-                        crossAxisSpacing: 12.w),
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    padding: EdgeInsets.only(
-                      left: 16.w,
-                      right: 16.w,
-                      top: 12.h,
-                    ),
-                    itemBuilder: (context, index) {
-                      return CommonProductCard(
-                        isAddToCart: false,
-                        name:
-                            businessController.globalTopProductList[index].productTitle ??
-                                "",
-                        imageUrl: businessController
-                                .globalTopProductList[index].medias?[0].mediaPath ??
-                            "",
-                        price:
-                            "${businessController.globalTopProductList[index].price}/1 pcs",
-                        errorImage: '',
-                        onTap: () {
-                          Get.toNamed(routeProductDetail,
-                              arguments: fromProfile ?? false);
-                        },
-                        orderOnTap: () {},
-                      );
-                    }),
-                WidgetSpacer(height: 6.h),
-                if (businessController.globalProductList.isNotEmpty)
+            ListView(children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  WidgetSpacer(height: 12.h),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Row(
+                      children: [
+                        JobFilter(
+                            text: AppTexts.all,
+                            showIcon: false,
+                            onTap: () {
+                              // vendorController.businessSearchModel.value.isUnionShop = 1;
+                              // vendorController.update();
+                            }),
+                        WidgetSpacer(width: 8.h),
+                        JobFilter(
+                            text: AppTexts.hidden,
+                            showIcon: false,
+                            onTap: () {
+                              // vendorController.businessSearchModel.value.isUnionShop = 1;
+                              // vendorController.update();
+                            }),
+                      ],
+                    ),
+                  ),
+                  WidgetSpacer(height: 12.h),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
-                      AppTexts.exploreMore,
+                      AppTexts.top3Products,
                       style: AppTextStyle.headingsH5,
                     ),
                   ),
-                if (businessController.globalProductList.isNotEmpty)
                   GridView.builder(
-                      itemCount: businessController.globalProductList.length,
+                      itemCount: businessController.globalTopProductList.length,
                       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                           maxCrossAxisExtent: 220.w,
                           mainAxisExtent: 288.h,
@@ -144,92 +106,142 @@ class ProductsListing extends StatelessWidget {
                           crossAxisSpacing: 12.w),
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      controller: businessController.myProductController,
                       padding: EdgeInsets.only(
-                          left: 16.w, right: 16.w, bottom: 70.h),
+                        left: 16.w,
+                        right: 16.w,
+                        top: 12.h,
+                      ),
                       itemBuilder: (context, index) {
                         return CommonProductCard(
-                          isAddToCart: false,
+                          isAddToCart: cartController.checkIfProductExistInCart(
+                              businessController.globalTopProductList[index].id
+                                  .toString()),
                           name: businessController
-                                  .globalProductList[index].productTitle ??
+                                  .globalTopProductList[index].productTitle ??
                               "",
-                          imageUrl: businessController.globalProductList[index]
-                                  .medias?[0].mediaPath ??
+                          imageUrl: businessController
+                                  .globalTopProductList[index].medias?[0].mediaPath ??
                               "",
                           price:
-                              "${businessController.globalProductList[index].price}",
+                              "${businessController.globalTopProductList[index].price}/1 pcs",
                           errorImage: '',
+                          quantity: '1',
                           onTap: () {
                             Get.toNamed(routeProductDetail,
-                                arguments: fromProfile);
-                            businessController.getProductDetailRequest(
-                                businessController
-                                        .globalProductList[index].id ??
-                                    1);
+                                arguments: fromProfile ?? false);
                           },
-                          orderOnTap: () {},
+                          orderOnTap: () {
+                            cartController.addToCart(
+                                CartProduct(
+                                    businessController.globalTopProductList[index].id
+                                        .toString(),
+                                    businessController.globalTopProductList[index],
+                                    businessController.globalTopProductList[index].price
+                                        .toString()),
+                                1);
+                          },
                         );
                       }),
-                // else
-                //   const Center(
-                //       child: NoDataFound(
-                //     title: 'No Product Found',
-                //     subTitle: 'No Product added by this business yet',
-                //   )),
-              ],
-            ),
-          ]),
-          if (fromProfile!)
-            Positioned(
-                bottom: 20.h,
-                left: 0,
-                right: 16.w,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Container(
-                      decoration:
-                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
-                        CustomBoxShadow.boxShadow(
-                            color: AppColors.primary700.withOpacity(
-                              0.32,
-                            ),
-                            blurRadius: 40,
-                            spreadRadius: 0,
-                            offset: const Offset(0, 12)),
-                      ]),
-                      child: CommonIconButton(
-                        onTap: () {
-                          // Get.find<HomeController>()
-                          //         .createPostModel
-                          //         .value
-                          //         .typeId =
-                          //     businessController
-                          //         .vendorOrBusinessDetail?.page?.id!;
-                          // Get.find<HomeController>()
-                          //     .createPostModel
-                          //     .value
-                          //     .type = PageTypeEnums.Page;
-                          // Get.find<HomeController>()
-                          //     .createPostModel
-                          //     .value
-                          //     .pageType = PageTypeEnums.Politician;
-                          Get.toNamed(routeCreateProduct, arguments: false);
-                          businessController.getAllCategoryApi();
-                        },
-                        svg: AppAssets.add,
-                        showBorder: false,
-                        boxShape: BoxShape.circle,
-                        iconSize: 20.h,
-                        padding: EdgeInsets.all(18.h),
-                        fillColor: AppColors.primary,
-                        iconColor: AppColors.white,
+                  WidgetSpacer(height: 6.h),
+                  if (businessController.globalProductList.isNotEmpty)
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                      child: Text(
+                        AppTexts.exploreMore,
+                        style: AppTextStyle.headingsH5,
                       ),
                     ),
-                  ],
-                ))
-        ],
-      );
+                  if (businessController.globalProductList.isNotEmpty)
+                    GridView.builder(
+                        itemCount: businessController.globalProductList.length,
+                        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                            maxCrossAxisExtent: 220.w,
+                            mainAxisExtent: 288.h,
+                            mainAxisSpacing: 12.h,
+                            crossAxisSpacing: 12.w),
+                        physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        controller: businessController.myProductController,
+                        padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
+                        itemBuilder: (context, index) {
+                          return CommonProductCard(
+                            isAddToCart: false,
+                            name: businessController
+                                    .globalProductList[index].productTitle ??
+                                "",
+                            imageUrl: businessController
+                                    .globalProductList[index].medias?[0].mediaPath ??
+                                "",
+                            price: "${businessController.globalProductList[index].price}",
+                            errorImage: '',
+                            onTap: () {
+                              Get.toNamed(routeProductDetail, arguments: fromProfile);
+                              businessController.getProductDetailRequest(
+                                  businessController.globalProductList[index].id ?? 1);
+                            },
+                            orderOnTap: () {},
+                          );
+                        }),
+                  // else
+                  //   const Center(
+                  //       child: NoDataFound(
+                  //     title: 'No Product Found',
+                  //     subTitle: 'No Product added by this business yet',
+                  //   )),
+                ],
+              ),
+            ]),
+            if (fromProfile!)
+              Positioned(
+                  bottom: 20.h,
+                  left: 0,
+                  right: 16.w,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                          CustomBoxShadow.boxShadow(
+                              color: AppColors.primary700.withOpacity(
+                                0.32,
+                              ),
+                              blurRadius: 40,
+                              spreadRadius: 0,
+                              offset: const Offset(0, 12)),
+                        ]),
+                        child: CommonIconButton(
+                          onTap: () {
+                            // Get.find<HomeController>()
+                            //         .createPostModel
+                            //         .value
+                            //         .typeId =
+                            //     businessController
+                            //         .vendorOrBusinessDetail?.page?.id!;
+                            // Get.find<HomeController>()
+                            //     .createPostModel
+                            //     .value
+                            //     .type = PageTypeEnums.Page;
+                            // Get.find<HomeController>()
+                            //     .createPostModel
+                            //     .value
+                            //     .pageType = PageTypeEnums.Politician;
+                            Get.toNamed(routeCreateProduct, arguments: false);
+                            businessController.getAllCategoryApi();
+                          },
+                          svg: AppAssets.add,
+                          showBorder: false,
+                          boxShape: BoxShape.circle,
+                          iconSize: 20.h,
+                          padding: EdgeInsets.all(18.h),
+                          fillColor: AppColors.primary,
+                          iconColor: AppColors.white,
+                        ),
+                      ),
+                    ],
+                  ))
+          ],
+        );
+      });
     });
   }
 }

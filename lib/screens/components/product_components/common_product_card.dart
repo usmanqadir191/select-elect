@@ -19,6 +19,7 @@ class CommonProductCard extends StatelessWidget {
   final Function()? orderOnTap;
   final EdgeInsetsGeometry? margin;
   final bool? isAddToCart;
+  final String? quantity;
 
   const CommonProductCard({
     super.key,
@@ -30,6 +31,7 @@ class CommonProductCard extends StatelessWidget {
     this.orderOnTap,
     this.margin,
     this.isAddToCart = false,
+    this.quantity,
   });
 
   @override
@@ -131,7 +133,8 @@ class CommonProductCard extends StatelessWidget {
             else
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                child: AddToCartButton(text: "2", minusOnTap: () {}, plusOnTap: () {}),
+                child: AddToCartButton(
+                    text: "${quantity}", minusOnTap: () {}, plusOnTap: () {}),
               ),
             WidgetSpacer(
               height: 8.h,

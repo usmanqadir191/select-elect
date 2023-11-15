@@ -105,6 +105,13 @@ class VendorRepository extends ApiHelper {
     return GeneralResponseModel.fromJson(resultData);
   }
 
+  /*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//--------------------------Create Product Repo--------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
   /// Create Products
   Future<GeneralResponseModel?> createProductRepo(
       LocalAddProduct localAddProduct, String userId) async {
@@ -199,5 +206,36 @@ class VendorRepository extends ApiHelper {
         Uri.parse("${super.getApiUrls()[getTopProducts]!}?business_id=$id"),
         super.getAuthHeader());
     return GeneralResponseModel.fromJson(resultData);
+  }
+
+/*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//--------------------------CART REPO--------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  ///get Order Listing
+  Future<GeneralResponseModel?> getOrderListingRepo(
+      {Map<String, dynamic>? queryParams = ApiHelper.productDefaultParam}) async {
+    dynamic resultData = await super.get(
+        "get order listing",
+        super.getApiUrls()[orderListing]!.replace(queryParameters: queryParams),
+        super.getAuthHeader());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+
+  /// Order Detail
+  Future<GeneralResponseModel?> getOrderDetailRepo(int id) async {
+    try {
+      dynamic resultData = await super.get("get Order detail",
+          Uri.parse("${super.getApiUrls()[orderDetails]!}/$id"), super.getAuthHeader());
+
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("get Order detail exception => ${e.toString()}");
+      return null;
+    }
   }
 }
