@@ -14,6 +14,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/global_category_model.dart';
 import 'package:select_elect/model/local/add_vendor/product/local_add_product.dart';
 import 'package:select_elect/screens/components/ad_media_placeholder.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
@@ -21,12 +22,14 @@ import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_switch.dart';
 import 'package:select_elect/screens/components/selected_media/selected_image.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/components/text_field/auto_complete%20textfield.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class CreateNewProduct extends StatelessWidget {
   final bool fromEdit;
+
   const CreateNewProduct({super.key, required this.fromEdit});
 
   @override
@@ -137,6 +140,35 @@ class CreateNewProduct extends StatelessWidget {
               WidgetSpacer(
                 height: 16.h,
               ),
+
+              ///position name text field
+              TextFieldWithSuggestion(
+                controller: vendorController.categoryController,
+                outerLabelText: AppTexts.category,
+                isRequired: true,
+                showLabel: true,
+                filled: false,
+                hintText: "e.g T-Shirt",
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                onSaved: (String? newValue) {
+                  vendorController.addUpProductDetailToLocal(
+                      newValue, ProductDetailsEnums.categoryName);
+                },
+                onChanged: (String? newValue) {
+                  vendorController.addUpProductDetailToLocal(
+                      newValue, ProductDetailsEnums.categoryName);
+                },
+                suggestions: vendorController.globalCategoryList,
+                onItemSubmitted: (GlobalCategoryModel value) {
+                  vendorController.addUpProductDetailToLocal(
+                      value, ProductDetailsEnums.categoryName);
+                  vendorController.update();
+                },
+                validator: (value) {
+                  return simpleValidator(value, null);
+                },
+              ),
               CommonTextFieldNewWithLabel(
                   outerLabelText: AppTexts.categoryName,
                   isRequired: true,
@@ -240,7 +272,8 @@ class CreateNewProduct extends StatelessWidget {
                   onPressed: () async {
                     List<XFile>? images =
                         await Util.pickImage(source: ImageSource.gallery);
-                    vendorController.addedSelectedImagesToCreatePostModel(images ?? []);
+                    vendorController
+                        .addedSelectedImagesToCreatePostModel(images ?? []);
                   },
                   height: 160.h,
                   textStyle: AppTextStyle.bodySmallRegular.copyWith(

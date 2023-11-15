@@ -3,12 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class TextFieldWithSuggestion extends StatefulWidget {
@@ -26,6 +23,7 @@ class TextFieldWithSuggestion extends StatefulWidget {
   final TextStyle? textStyle, hintStyle;
   final List<TextInputFormatter>? inputFormatters;
   final bool? filled;
+  final dynamic suggestions;
   final EdgeInsetsGeometry? contentPadding;
   final bool? readOnly,
       obscure,
@@ -106,7 +104,8 @@ class TextFieldWithSuggestion extends StatefulWidget {
       this.minLines,
       this.lineHeight,
       this.textInputAction,
-      required this.onItemSubmitted})
+      required this.onItemSubmitted,
+      this.suggestions})
       : super(key: key);
 
   @override
@@ -114,9 +113,8 @@ class TextFieldWithSuggestion extends StatefulWidget {
 }
 
 class TextFieldWithSuggestionState extends State<TextFieldWithSuggestion> {
-  late AutoCompleteTextField<GlobalPartyLevelModel> textField;
-  GlobalKey<AutoCompleteTextFieldState<GlobalPartyLevelModel>> key =
-      GlobalKey();
+  late AutoCompleteTextField<dynamic> textField;
+  GlobalKey<AutoCompleteTextFieldState<dynamic>> key = GlobalKey();
   String selectedValue = "";
 
   @override
@@ -146,7 +144,7 @@ class TextFieldWithSuggestionState extends State<TextFieldWithSuggestion> {
           WidgetSpacer(
             height: 8.h,
           ),
-        textField = AutoCompleteTextField<GlobalPartyLevelModel>(
+        textField = AutoCompleteTextField<dynamic>(
           key: key,
           controller: widget.controller,
           decoration: InputDecoration(
@@ -260,7 +258,7 @@ class TextFieldWithSuggestionState extends State<TextFieldWithSuggestion> {
                   )
                 : null,
           ),
-          suggestions: Get.find<AppConfigController>().positions,
+          suggestions: widget.suggestions,
           clearOnSubmit: false,
           itemFilter: (item, query) {
             return item.name!.toLowerCase().contains(query.toLowerCase());

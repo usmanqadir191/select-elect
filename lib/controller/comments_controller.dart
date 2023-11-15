@@ -14,6 +14,7 @@ import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_comment_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/comment_model.dart';
+import 'package:select_elect/model/local/history_models/comments_history_model.dart';
 
 class CommentsController extends GetxController {
   Rx<CommentModel> commentLocaleModel = CommentModel().obs;
@@ -24,6 +25,7 @@ class CommentsController extends GetxController {
 
   List<GlobalCommentModel>? commentsListing;
   GlobalPaginationModel? commentsPagination = GlobalPaginationModel();
+  List<CommentsHistoryModel> commentsHistoryListing = [];
 
   CommentsController({required this.globalTimelineModel});
 

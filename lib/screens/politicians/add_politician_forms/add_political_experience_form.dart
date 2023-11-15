@@ -265,6 +265,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                   outerLabelText: AppTexts.position,
                   isRequired: true,
                   showLabel: true,
+                  suggestions: Get.find<AppConfigController>().positions,
                   onSaved: (String? newValue) {
                     politicianController
                         .localPoliticalExperience.value.positionName = newValue;
