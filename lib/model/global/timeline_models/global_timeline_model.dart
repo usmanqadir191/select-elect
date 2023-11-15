@@ -13,10 +13,12 @@ class GlobalTimelineModel {
     this.commentsCount,
     this.sharesCount,
     this.postMedia,
+    this.commentStatus = 1,
     this.isExpanded = false,
     this.currentVisibleMedia = 1,
     this.user,
     this.isLiked = false,
+    this.page,
   });
 
   GlobalTimelineModel.fromJson(dynamic json) {
@@ -30,6 +32,7 @@ class GlobalTimelineModel {
     commentsCount = json['comments_count'] ?? 0;
     sharesCount = json['shares_count'] ?? 0;
     isExpanded = false;
+    commentStatus = json['comment_status'] ?? 1;
     currentVisibleMedia = 1;
     if (json['post_media'] != null) {
       postMedia = [];
@@ -59,6 +62,7 @@ class GlobalTimelineModel {
   int? sharesCount;
   bool? isExpanded;
   int? currentVisibleMedia;
+  int? commentStatus;
   List<Medias>? postMedia;
   UserGlobal? user;
   String? createdAt;
@@ -80,6 +84,7 @@ class GlobalTimelineModel {
     map['shares_count'] = sharesCount;
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
+    map['comment_status'] = commentStatus;
 
     if (user != null) {
       map['userable_object'] = user?.toJson();

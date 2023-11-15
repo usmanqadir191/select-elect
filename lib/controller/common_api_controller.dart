@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:path/path.dart' as p;
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/local_data_controllers/post_synchronization_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -338,7 +339,6 @@ class CommonApiController extends GetxController implements GetxService {
               1
           ? await CommonRepository().updatePositionOnIssueRepo(positionOnIssue)
           : await CommonRepository().createPositionOnIssueRepo(positionOnIssue);
-      log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -378,7 +378,6 @@ class CommonApiController extends GetxController implements GetxService {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().updatePositionOnIssueRepo(positionOnIssue);
-      log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         PositionOnIssueLocal? positionOnIssue =
@@ -396,49 +395,6 @@ class CommonApiController extends GetxController implements GetxService {
             PositionOnIssueLocal(description: IssueDescription()).obs;
         positionOnIssueLocal?.value.description?.description = null;
         updatePositionOnIssuesLocally(positionOnIssue.id, generalResponseModel);
-
-        // if (Get.isRegistered<PoliticianController>()) {
-        //   Get.find<PoliticianController>().politicianDetail?.page?.positionOnIssues ??=
-        //       [];
-        //   int? index = Get.find<PoliticianController>()
-        //       .politicianDetail
-        //       ?.page
-        //       ?.positionOnIssues
-        //       ?.indexWhere((element) => element.id == positionOnIssue.id);
-        //   if (index != null) {
-        //     Get.find<PoliticianController>()
-        //         .politicianDetail
-        //         ?.page
-        //         ?.positionOnIssues
-        //         ?.removeAt(index);
-        //     Get.find<PoliticianController>()
-        //         .politicianDetail
-        //         ?.page
-        //         ?.positionOnIssues
-        //         ?.insert(index, PositionOnIssueLocal.fromJson(generalResponseModel.data));
-        //   }
-        //   Get.find<PoliticianController>().update();
-        // } else if (pageType == PageTypeEnums.Political_Party) {
-        //   log("party");
-        //   if (Get.isRegistered<PartyController>()) {
-        //     Get.find<PartyController>().partyDetail?.page?.positionOnIssues ??= [];
-        //     int? index = Get.find<PartyController>()
-        //         .partyDetail
-        //         ?.page
-        //         ?.positionOnIssues
-        //         ?.indexWhere((element) => element.id == positionOnIssue.id);
-        //     if (index != null) {
-        //       Get.find<PartyController>()
-        //           .partyDetail
-        //           ?.page
-        //           ?.positionOnIssues
-        //           ?.removeAt(index);
-        //       Get.find<PartyController>().partyDetail?.page?.positionOnIssues?.insert(
-        //           index, PositionOnIssueLocal.fromJson(generalResponseModel.data));
-        //     }
-        //     Get.find<PartyController>().update();
-        //   }
-        // }
         positionOnIssueLocal =
             PositionOnIssueLocal(description: IssueDescription()).obs;
         Util.dismiss();
@@ -469,7 +425,7 @@ class CommonApiController extends GetxController implements GetxService {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().deletePositionOnIssueRepo(id);
-      log('general response model => ${generalResponseModel?.toJson()}');
+
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -535,7 +491,6 @@ class CommonApiController extends GetxController implements GetxService {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().reOrderPositionOnIssuesRepo(issuesOrder);
-      log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -565,7 +520,6 @@ class CommonApiController extends GetxController implements GetxService {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().becomeVolunteerRepo(volunteerLocal);
-      log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -624,7 +578,6 @@ class CommonApiController extends GetxController implements GetxService {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().deletePostRepoRequest(id);
-      log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -763,7 +716,6 @@ class CommonApiController extends GetxController implements GetxService {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().deleteCommentRepoRequest(id);
-      log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -790,7 +742,6 @@ class CommonApiController extends GetxController implements GetxService {
     try {
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().getCommentListingRepo(id, page);
-      log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
@@ -868,5 +819,53 @@ class CommonApiController extends GetxController implements GetxService {
         Get.find<PartyController>().update();
       }
     }
+  }
+
+  ///delete media request function
+  ///
+  Future<GeneralResponseModel?> deleteMediaRequestFunction(
+      List<int> mediaId) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().deleteMediaRepoFunction(mediaId);
+      if (generalResponseModel?.status?.success == true) {
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in delete media request => ${e.toString()}");
+    }
+    return null;
+  }
+
+  ///turn on/off comments request function
+  ///
+  Future<GeneralResponseModel?> turnOnOffCommentsRequestFunction(
+      int postId, TimelineTypeEnums timelineTypeEnum, int commentStatus) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .turnOnOffCommentsRepoFunction(postId, commentStatus);
+      if (generalResponseModel?.status?.success == true) {
+        Get.find<PostSynchronizationController>().postCommentsOnOffChangeEffect(
+            postId, timelineTypeEnum, commentStatus);
+        Util.dismiss();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("Exception in on/off comments request => ${e.toString()}");
+      Util.dismiss();
+    }
+    Util.dismiss();
+    return null;
   }
 }

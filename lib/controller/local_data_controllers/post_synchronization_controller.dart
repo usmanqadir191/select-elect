@@ -7,95 +7,94 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 
 class PostSynchronizationController extends GetxController
     implements GetxService {
-  postPrivacyChangeEffect(CreatePostModel post,
-      TimelineTypeEnums timelineTypeEnum, newPrivacyLevel) {
+  postUpdateChangeEffect(
+      CreatePostModel post,
+      TimelineTypeEnums timelineTypeEnum,
+      newPrivacyLevel,
+      GlobalTimelineModel updatedPost) {
     if (timelineTypeEnum == TimelineTypeEnums.PoliticianTimeline) {
-      postPrivacyUpdateEffectOnPoliticianTimeline(post, newPrivacyLevel);
+      postUpdateEffectOnPoliticianTimeline(post, newPrivacyLevel, updatedPost);
     } else if (timelineTypeEnum == TimelineTypeEnums.PartyTimeline) {
-      postPrivacyUpdateEffectOnPartyOrgaTimeline(post, newPrivacyLevel);
+      postUpdateEffectOnPartyOrgaTimeline(post, newPrivacyLevel, updatedPost);
     } else if (timelineTypeEnum == TimelineTypeEnums.UserTimeline) {
-      postPrivacyUpdateEffectOnUserTimeline(post, newPrivacyLevel);
+      postUpdateEffectOnUserTimeline(post, newPrivacyLevel, updatedPost);
     } else if (timelineTypeEnum == TimelineTypeEnums.BusinessTimeline) {
-      postPrivacyUpdateEffectOnBusinessTimeline(post, newPrivacyLevel);
+      postUpdateEffectOnBusinessTimeline(post, newPrivacyLevel);
     }
-    postPrivacyUpdateEffectOnNewsFeedPosts(post, newPrivacyLevel);
+    postUpdateEffectOnNewsFeedPosts(post, newPrivacyLevel, updatedPost);
   }
 
   ///privacy updation effect on newsfeed's posts
   ///
-  postPrivacyUpdateEffectOnNewsFeedPosts(
-      CreatePostModel post, newPrivacyLevel) {
+  postUpdateEffectOnNewsFeedPosts(
+      CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     log("in news feed privacy updation function");
     if (Get.isRegistered<HomeController>()) {
       HomeController homeController = Get.find<HomeController>();
-      homeController.newsFeedListing
-          ?.where((element) => element.id == post.id)
-          .every((e) {
-        log("in every function");
-        e.status = newPrivacyLevel;
-        log("element privacy after updation => ${e.status}");
-        log("new privacy level => ${newPrivacyLevel}");
-        homeController.update();
-        return true;
-      });
+      int? newsFeedIndex = homeController.newsFeedListing
+          ?.indexWhere((element) => element.id == post.id);
+      if (newsFeedIndex != null && newsFeedIndex != -1) {
+        homeController.newsFeedListing?.removeAt(newsFeedIndex);
+        homeController.newsFeedListing?.insert(newsFeedIndex, updatedPost);
+      }
     }
   }
 
-  ///privacy updation effect on politician's timeline
+  /// updation effect on politician's timeline
   ///
-  postPrivacyUpdateEffectOnPoliticianTimeline(
-      CreatePostModel post, newPrivacyLevel) {
+  postUpdateEffectOnPoliticianTimeline(
+      CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<PoliticianController>()) {
       PoliticianController politicianController =
           Get.find<PoliticianController>();
-      politicianController.timelineListing
-          ?.where((element) => element.id == post.id)
-          .every((e) {
-        e.status = newPrivacyLevel;
-        politicianController.update();
-        return true;
-      });
-      politicianController.myTimelineListing
-          ?.where((element) => element.id == post.id)
-          .every((e) {
-        e.status = newPrivacyLevel;
-        politicianController.update();
-        return true;
-      });
+      int? timelineIndex = politicianController.timelineListing
+          ?.indexWhere((element) => element.id == post.id);
+      if (timelineIndex != null && timelineIndex != -1) {
+        politicianController.timelineListing?.removeAt(timelineIndex);
+        politicianController.timelineListing
+            ?.insert(timelineIndex, updatedPost);
+      }
+      int? myTimelineIndex = politicianController.myTimelineListing
+          ?.indexWhere((element) => element.id == post.id);
+      if (myTimelineIndex != null && myTimelineIndex != -1) {
+        politicianController.myTimelineListing?.removeAt(myTimelineIndex);
+        politicianController.myTimelineListing
+            ?.insert(myTimelineIndex, updatedPost);
+      }
+      politicianController.update();
     }
   }
 
-  ///privacy updation effect on Party's or organization's timeline
+  /// updation effect on Party's or organization's timeline
   ///
-  postPrivacyUpdateEffectOnPartyOrgaTimeline(
-      CreatePostModel post, newPrivacyLevel) {
+  postUpdateEffectOnPartyOrgaTimeline(
+      CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
-      partyController.timelineListing
-          ?.where((element) => element.id == post.id)
-          .every((e) {
-        e.status = newPrivacyLevel;
-        partyController.update();
-        return true;
-      });
-      partyController.myTimelineListing
-          ?.where((element) => element.id == post.id)
-          .every((e) {
-        e.status = newPrivacyLevel;
-        partyController.update();
-        return true;
-      });
+      int? timelineIndex = partyController.timelineListing
+          ?.indexWhere((element) => element.id == post.id);
+      if (timelineIndex != null && timelineIndex != -1) {
+        partyController.timelineListing?.removeAt(timelineIndex);
+        partyController.timelineListing?.insert(timelineIndex, updatedPost);
+      }
+      int? myTimelineIndex = partyController.myTimelineListing
+          ?.indexWhere((element) => element.id == post.id);
+      if (myTimelineIndex != null && myTimelineIndex != -1) {
+        partyController.myTimelineListing?.removeAt(myTimelineIndex);
+        partyController.myTimelineListing?.insert(myTimelineIndex, updatedPost);
+      }
+      partyController.update();
     }
   }
 
-  ///privacy updation effect on Business's timeline
+  /// updation effect on Business's timeline
   ///
-  postPrivacyUpdateEffectOnBusinessTimeline(
-      CreatePostModel post, newPrivacyLevel) {
+  postUpdateEffectOnBusinessTimeline(CreatePostModel post, newPrivacyLevel) {
     if (Get.isRegistered<VendorController>()) {
       ///TODO of vendor timeline post privacy change effect
       // VendorController vendorController = Get.find<
@@ -115,17 +114,135 @@ class PostSynchronizationController extends GetxController
     }
   }
 
-  ///privacy updation effect on user's timeline
+  /// updation effect on user's timeline
   ///
-  postPrivacyUpdateEffectOnUserTimeline(CreatePostModel post, newPrivacyLevel) {
+  postUpdateEffectOnUserTimeline(
+      CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
+    if (Get.isRegistered<ProfileViewController>()) {
+      ProfileViewController profileViewController =
+          Get.find<ProfileViewController>();
+      profileViewController.userProfileDetailsList.every((profile) {
+        int? index = profile.timelineListing
+            ?.indexWhere((postData) => postData.id == post.id);
+        if (index != null && index != -1) {
+          profile.timelineListing?.removeAt(index);
+          profile.timelineListing?.insert(index, updatedPost);
+        }
+        profileViewController.update();
+        return true;
+      });
+    }
+  }
+
+  ///comments turned on/off reflection for news and timelines
+  ///
+  postCommentsOnOffChangeEffect(
+      int postId, TimelineTypeEnums timelineTypeEnum, int commentStatus) {
+    if (timelineTypeEnum == TimelineTypeEnums.PoliticianTimeline) {
+      postCommentsOnOffEffectOnPoliticianTimeline(postId, commentStatus);
+    } else if (timelineTypeEnum == TimelineTypeEnums.PartyTimeline) {
+      postCommentsOnOffEffectOnPartyOrgaTimeline(postId, commentStatus);
+    } else if (timelineTypeEnum == TimelineTypeEnums.UserTimeline) {
+      postCommentsOnOffEffectOnUserTimeline(postId, commentStatus);
+    } else if (timelineTypeEnum == TimelineTypeEnums.BusinessTimeline) {
+      postCommentsOnOffEffectOnBusinessTimeline(postId, commentStatus);
+    }
+    postCommentsOnOffEffectOnNewsFeedPosts(postId, commentStatus);
+  }
+
+  ///privacy updation effect on newsfeed's posts
+  ///
+  postCommentsOnOffEffectOnNewsFeedPosts(int postId, int commentStatus) {
+    if (Get.isRegistered<HomeController>()) {
+      HomeController homeController = Get.find<HomeController>();
+      homeController.newsFeedListing
+          ?.where((element) => element.id == postId)
+          .every((e) {
+        e.commentStatus = commentStatus;
+        homeController.update();
+        return true;
+      });
+    }
+  }
+
+  ///comments on/off updation effect on politician's timeline
+  ///
+  postCommentsOnOffEffectOnPoliticianTimeline(int postId, int commentStatus) {
+    if (Get.isRegistered<PoliticianController>()) {
+      PoliticianController politicianController =
+          Get.find<PoliticianController>();
+      politicianController.timelineListing
+          ?.where((element) => element.id == postId)
+          .every((e) {
+        e.commentStatus = commentStatus;
+        politicianController.update();
+        return true;
+      });
+      politicianController.myTimelineListing
+          ?.where((element) => element.id == postId)
+          .every((e) {
+        e.commentStatus = commentStatus;
+        politicianController.update();
+        return true;
+      });
+    }
+  }
+
+  ///comments on/off updation effect on Party's or organization's timeline
+  ///
+  postCommentsOnOffEffectOnPartyOrgaTimeline(int postId, int commentStatus) {
+    if (Get.isRegistered<PartyController>()) {
+      PartyController partyController = Get.find<PartyController>();
+      partyController.timelineListing
+          ?.where((element) => element.id == postId)
+          .every((e) {
+        e.commentStatus = commentStatus;
+        partyController.update();
+        return true;
+      });
+      partyController.myTimelineListing
+          ?.where((element) => element.id == postId)
+          .every((e) {
+        e.commentStatus = commentStatus;
+        partyController.update();
+        return true;
+      });
+    }
+  }
+
+  ///comments on/off updation effect on Business's timeline
+  ///
+  postCommentsOnOffEffectOnBusinessTimeline(int postId, int commentStatus) {
+    if (Get.isRegistered<VendorController>()) {
+      ///TODO of vendor timeline post privacy change effect
+      // VendorController vendorController = Get.find<
+      //     VendorController>();
+      // vendorController.timelineListing?.where((element) =>
+      // element.id == post.id).every((e) {
+      //   e.status = newPrivacyLevel;
+      //   vendorController.update();
+      //   return true;
+      // });
+      // vendorController.myTimelineListing?.where((element) =>
+      // element.id == post.id).every((e) {
+      //   e.status = newPrivacyLevel;
+      //   vendorController.update();
+      //   return true;
+      // });
+    }
+  }
+
+  ///comments on/off updation effect on user's timeline
+  ///
+  postCommentsOnOffEffectOnUserTimeline(int postId, int commentStatus) {
     if (Get.isRegistered<ProfileViewController>()) {
       ProfileViewController profileViewController =
           Get.find<ProfileViewController>();
       profileViewController.userProfileDetailsList.every((profile) {
         profile.timelineListing
-            ?.where((postData) => postData.id == post.id)
+            ?.where((postData) => postData.id == postId)
             .every((innerLevelPost) {
-          innerLevelPost.status = newPrivacyLevel;
+          innerLevelPost.commentStatus = commentStatus;
           profileViewController.update();
           return true;
         });

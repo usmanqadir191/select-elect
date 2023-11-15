@@ -444,4 +444,40 @@ class CommonRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///delete media repo function
+  ///
+  Future<GeneralResponseModel?>? deleteMediaRepoFunction(
+      List<int> mediaId) async {
+    try {
+      dynamic resultData = await super.post(
+          "deleteMedia",
+          super.getApiUrls()[deleteMedia]!,
+          super.getAuthHeader(),
+          <String, dynamic>{"media_ids": mediaId});
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in delete media repo function => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///turn on/off comments for post repo function
+  ///
+  Future<GeneralResponseModel?>? turnOnOffCommentsRepoFunction(
+      int postId, int commentStatus) async {
+    try {
+      dynamic resultData = await super.post(
+          "changeCommentsStatus",
+          super.getApiUrls()[changeCommentStatus]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "post_id": postId,
+        "comments_status": commentStatus
+      });
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in on/off comments repo function => ${e.toString()}");
+      return null;
+    }
+  }
 }

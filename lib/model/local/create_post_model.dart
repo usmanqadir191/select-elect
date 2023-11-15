@@ -9,6 +9,7 @@ class CreatePostModel {
   PageTypeEnums? type;
   int? typeId;
   PageTypeEnums? pageType;
+  List<int>? deletedMedia;
   TimelineTypeEnums? timelineTypeEnum;
   List<LocalPostMediaModel>? postMedia;
   List<Medias>? previousMedia;
@@ -20,5 +21,8 @@ class CreatePostModel {
       this.type = PageTypeEnums.Page,
       this.typeId,
       this.pageType,
-      this.postMedia});
+      this.deletedMedia,
+      this.timelineTypeEnum,
+      this.postMedia,
+      this.previousMedia});
 }

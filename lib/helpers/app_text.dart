@@ -159,6 +159,7 @@ class AppTexts {
   static const String editPost = "Edit post";
   static const String deletePost = "Delete post";
   static const String turnOffComments = "Turn off comments";
+  static const String turnOnComments = "Turn on comments";
   static const String myInfo = "My Info";
   static const String viewProfile = "View Profile";
   static const String organizations = "Organizations";
@@ -695,4 +696,5 @@ class AppTexts {
   static const qty = "Qty";
   static const phoneNo = "Phone No.";
   static const gettingProfileDetails = "Getting Profile Details";
+  static const commentsTurnedOff = "Comments has been turned off for this post";
 }

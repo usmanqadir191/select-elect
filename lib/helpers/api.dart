@@ -164,6 +164,8 @@ class ApiHelper {
   String deletePost = 'posts/';
   String userMedia = 'media/';
   String getPostCommentsLikes = 'get-post-comment-likers';
+  String deleteMedia = 'delete-media';
+  String changeCommentStatus = 'post-comments-status';
 
   ///comments end points
   ///
@@ -314,6 +316,8 @@ class ApiHelper {
       getComments: Uri.parse("$baseURL/$getComments"),
       deleteComment: Uri.parse("$baseURL/$deleteComment"),
       getPostCommentsLikes: Uri.parse("$baseURL/$getPostCommentsLikes"),
+      deleteMedia: Uri.parse("$baseURL/$deleteMedia"),
+      changeCommentStatus: Uri.parse("$baseURL/$changeCommentStatus"),
 
       ///Jobs URIs
       postJob: Uri.parse("$baseURL/$postJob"),

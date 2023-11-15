@@ -1274,6 +1274,7 @@ class Util {
                   ),
                   listTileItemWidget(AppAssets.editSvg, AppTexts.editPost,
                       onTap: () {
+                    Get.back();
                     Get.find<HomeController>()
                         .dataAssignmentToUpdatePost(post, timelineTypeEnum);
                   }),
@@ -1295,7 +1296,16 @@ class Util {
                     padding: EdgeInsets.symmetric(vertical: 4.h),
                     child: const CommonDivider(),
                   ),
-                  listTileItemWidget(AppAssets.cross, AppTexts.turnOffComments),
+                  listTileItemWidget(
+                      AppAssets.cross,
+                      post.commentStatus == 1
+                          ? AppTexts.turnOffComments
+                          : AppTexts.turnOnComments, onTap: () {
+                    Get.back();
+                    Get.find<CommonApiController>()
+                        .turnOnOffCommentsRequestFunction(post.id!,
+                            timelineTypeEnum, post.commentStatus == 1 ? 0 : 1);
+                  }),
                   WidgetSpacer(
                     height: 4.h,
                   ),

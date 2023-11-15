@@ -370,14 +370,43 @@ class CreatePostScreen extends StatelessWidget {
                                         mediaPreviewCon.update();
                                         Get.toNamed(routeImagePreview);
                                       },
-                                      onTap: () {
-                                        homeController
-                                            .createPostModel.value.postMedia!
-                                            .remove(homeController
-                                                .createPostModel
-                                                .value
-                                                .postMedia![index]);
-                                        homeController.update();
+                                      onTap: () async {
+                                        if ((homeController
+                                                    .createPostModel
+                                                    .value
+                                                    .previousMedia
+                                                    ?.length ??
+                                                0) >
+                                            index) {
+                                          homeController.createPostModel.value
+                                              .deletedMedia ??= [];
+                                          homeController.createPostModel.value
+                                              .deletedMedia
+                                              ?.add(homeController
+                                                  .createPostModel
+                                                  .value
+                                                  .previousMedia![index]
+                                                  .id!);
+                                          homeController.update();
+                                          homeController.createPostModel.value
+                                              .previousMedia!
+                                              .removeAt(index);
+                                        } else {
+                                          homeController
+                                              .createPostModel.value.postMedia!
+                                              .remove(homeController
+                                                      .createPostModel
+                                                      .value
+                                                      .postMedia![
+                                                  index -
+                                                      (homeController
+                                                              .createPostModel
+                                                              .value
+                                                              .previousMedia
+                                                              ?.length ??
+                                                          0)]);
+                                          homeController.update();
+                                        }
                                       },
                                     );
                                   }

@@ -1240,13 +1240,20 @@ class HomeController extends GetxController
       TimelineTypeEnums timelineTypeEnum, String? newPrivacyLevel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
+      if (postModel.deletedMedia?.isNotEmpty ?? false) {
+        GeneralResponseModel? response = await Get.find<CommonApiController>()
+            .deleteMediaRequestFunction(postModel.deletedMedia!);
+      }
       GeneralResponseModel? generalResponseModel =
           await HomeRepository().updatePostRepoFunction(postModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         newsFeedListing ??= [];
-        Get.find<PostSynchronizationController>().postPrivacyChangeEffect(
-            postModel, timelineTypeEnum, newPrivacyLevel);
+        Get.find<PostSynchronizationController>().postUpdateChangeEffect(
+            postModel,
+            timelineTypeEnum,
+            newPrivacyLevel,
+            GlobalTimelineModel.fromJson(generalResponseModel.data));
         Util.dismiss();
         Get.back();
         createPostModel.value = CreatePostModel();
