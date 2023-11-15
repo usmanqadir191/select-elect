@@ -22,6 +22,7 @@ import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -3367,6 +3368,146 @@ class Util {
             ],
           ),
         );
+      }),
+    );
+  }
+
+  void productPriceFilter() {
+    final GlobalKey<FormState> formKey = GlobalKey();
+    Get.bottomSheet(
+      ignoreSafeArea: false,
+      isDismissible: true,
+      isScrollControlled: true,
+      enterBottomSheetDuration: const Duration(milliseconds: 200),
+      exitBottomSheetDuration: const Duration(milliseconds: 200),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      backgroundColor: AppColors.white,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topRight: Radius.circular(16.r),
+        topLeft: Radius.circular(16.r),
+      )),
+      enableDrag: false,
+      StatefulBuilder(builder: (context, StateSetter setState) {
+        return GetBuilder<VendorController>(builder: (vendorController) {
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            child: Form(
+              key: formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      Get.back();
+                    },
+                    child: Container(
+                      margin: EdgeInsets.symmetric(vertical: 8.h),
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(AppAssets.cross),
+                          WidgetSpacer(
+                            width: 20.w,
+                          ),
+                          Text(
+                            AppTexts.price,
+                            style: AppTextStyle.headingH6,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  Text(
+                    AppTexts.price,
+                    style: AppTextStyle.bodySmallMedium,
+                  ),
+                  WidgetSpacer(
+                    height: 8.h,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: CommonTextFieldNewWithLabel(
+                            outerLabelText: "",
+                            isRequired: false,
+                            hintText: AppTexts.min,
+                            showLabel: false,
+                            contentPadding: EdgeInsets.symmetric(
+                                horizontal: 12.w, vertical: 12.h),
+                            onSaved: (value) {
+                              vendorController
+                                  .localProductSearch.value.minPrice = value;
+                            },
+                            validator: (value) {
+                              return simpleValidator(value, null);
+                            },
+                            onChanged: (value) {
+                              vendorController
+                                  .localProductSearch.value.minPrice = value;
+                              vendorController.update();
+                            },
+                            filled: false),
+                      ),
+                      WidgetSpacer(
+                        width: 8.w,
+                      ),
+                      Expanded(
+                        child: CommonTextFieldNewWithLabel(
+                            outerLabelText: "",
+                            isRequired: false,
+                            hintText: AppTexts.max,
+                            showLabel: false,
+                            contentPadding: EdgeInsets.symmetric(
+                                horizontal: 12.w, vertical: 12.h),
+                            onSaved: (value) {
+                              vendorController
+                                  .localProductSearch.value.maxPrice = value;
+                              log(vendorController
+                                  .localProductSearch.value.maxPrice
+                                  .toString());
+                            },
+                            validator: (value) {
+                              return simpleValidator(value, null);
+                            },
+                            onChanged: (value) {
+                              log("value===>${value}");
+                              vendorController
+                                  .localProductSearch.value.maxPrice = value;
+                              vendorController.update();
+                            },
+                            filled: false),
+                      ),
+                    ],
+                  ),
+                  WidgetSpacer(
+                    height: 24.h,
+                  ),
+                  SizedBox(
+                    width: double.infinity,
+                    child: MainButton(
+                      title: AppTexts.apply,
+                      isActive: true,
+                      onTap: () {
+                        if (formKey.currentState!.validate()) {
+                          formKey.currentState!.save();
+                          vendorController?.searchFromProducts();
+                          Get.back();
+                        }
+                      },
+                    ),
+                  ),
+                  WidgetSpacer(
+                    height: Platform.isIOS ? 28.h : 15.h,
+                  )
+                ],
+              ),
+            ),
+          );
+        });
       }),
     );
   }
