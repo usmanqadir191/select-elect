@@ -1115,7 +1115,6 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
               queryParams: ApiHelper.getProductQueryParam(
                   businessId: businessId,
                   perPage: 5,
-                  includeTopProduct: 0,
                   sortField: "created_at",
                   sortOrder: "Desc"));
       if (generalResponseModel?.status?.success == true) {
