@@ -664,10 +664,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   }
 
   bool searchBusinessModelValidation() {
-    if (businessSearchModel.value.isUnionShop != null &&
-        businessSearchModel.value.searchKeyWord != null &&
-        businessSearchModel.value.searchKeyWord!.isNotEmpty &&
-        businessSearchModel.value.cityId != null &&
+    if (businessSearchModel.value.isUnionShop != null ||
+        (businessSearchModel.value.searchKeyWord != null &&
+            businessSearchModel.value.searchKeyWord!.isNotEmpty) ||
+        businessSearchModel.value.cityId != null ||
         businessSearchModel.value.stateId != null) {
       return true;
     } else {
@@ -860,44 +860,51 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     update();
   }
 
-  ///Business Search -
+  ///Business Search
   getBusinessSearchListingRequest({bool updatePage = false}) async {
     try {
       if (updatePage == true) {
         businessSearchPagination.currentPage = businessSearchPagination.currentPage! + 1;
       }
-      GeneralResponseModel? generalResponseModel =
-          await VendorRepository().getMyVendorsRepo(
-              queryParams: ApiHelper.getBusinessSearchQueryParam(
-        isPublic: 1,
-        stateId: businessSearchModel.value.stateId,
-        cityId: businessSearchModel.value.cityId,
-        isUnionShop: businessSearchModel.value.isUnionShop,
-      ));
-      if (generalResponseModel?.status?.success == true) {
-        if (businessSearchPagination.currentPage != 1) {
-          myBusinessSearch?.addAll(List<GlobalVendorModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
-              .toList());
+      if (businessSearchModel.value.cityId != null ||
+          businessSearchModel.value.stateId != null ||
+          businessSearchModel.value.searchKeyWord != null ||
+          businessSearchModel.value.isUnionShop != null) {
+        GeneralResponseModel? generalResponseModel =
+            await VendorRepository().getMyVendorsRepo(
+                queryParams: ApiHelper.getBusinessSearchQueryParam(
+          isPublic: 1,
+          stateId: businessSearchModel.value.stateId,
+          cityId: businessSearchModel.value.cityId,
+          isUnionShop: businessSearchModel.value.isUnionShop,
+        ));
+        if (generalResponseModel?.status?.success == true) {
+          if (businessSearchPagination.currentPage != 1) {
+            myBusinessSearch?.addAll(List<GlobalVendorModel>.from(
+                    generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
+                .toList());
+          } else {
+            myBusinessSearch = List<GlobalVendorModel>.from(
+                    generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
+                .toList();
+          }
+          if (generalResponseModel?.globalPaginationModel != null) {
+            businessSearchPagination = generalResponseModel!.globalPaginationModel!;
+          }
+          update();
+        } else if (generalResponseModel?.status?.success == false &&
+            generalResponseModel?.status?.message != null) {
+          Util.showToast(generalResponseModel!.status!.message!);
         } else {
-          myBusinessSearch = List<GlobalVendorModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
-              .toList();
+          Util.showToast(AppTexts.errorTryAGainLater);
         }
-        if (generalResponseModel?.globalPaginationModel != null) {
-          businessSearchPagination = generalResponseModel!.globalPaginationModel!;
-        }
-        update();
-      } else if (generalResponseModel?.status?.success == false &&
-          generalResponseModel?.status?.message != null) {
-        Util.showToast(generalResponseModel!.status!.message!);
       } else {
-        Util.showToast(AppTexts.errorTryAGainLater);
+        log("No Data in search model");
       }
     } catch (e) {
       log("exception in get business search => ${e.toString()}");
     }
-    myBusinessSearch ??= [];
+    myBusinessSearch ??= null;
     update();
   }
 

@@ -132,42 +132,34 @@ class ProductsListing extends StatelessWidget {
                             /// Go To Product Detail Screen
                             Get.toNamed(routeProductDetail,
                                 arguments: fromProfile ?? false);
+                            businessController.getProductDetailRequest(
+                                businessController.globalTopProductList[index].id ?? 1);
                           },
                           orderOnTap: () {
                             /// Add To Cart Function
                             cartController.addToCart(
-                                CartProduct(
-                                    businessController.globalTopProductList[index].id
-                                        .toString(),
-                                    businessController.globalTopProductList[index],
-                                    businessController.globalTopProductList[index].price
-                                        .toString()),
-                                1,
-                                "+1");
+                              CartProduct(
+                                  businessController.globalTopProductList[index].id
+                                      .toString(),
+                                  businessController.globalTopProductList[index],
+                                  businessController.globalTopProductList[index].price
+                                      .toString()),
+                              1,
+                            );
                           },
                           plusOnTap: () {
-                            cartController.addToCart(
-                                CartProduct(
-                                    businessController.globalTopProductList[index].id
-                                        .toString(),
-                                    businessController.globalTopProductList[index],
-                                    businessController.globalTopProductList[index].price
-                                        .toString()),
-                                1,
-                                "+1");
+                            cartController.productIncrement(
+                              businessController.globalTopProductList[index].id
+                                  .toString(),
+                            );
 
                             /// Increment To Cart Function
                           },
                           minusOnTap: () {
-                            cartController.addToCart(
-                                CartProduct(
-                                    businessController.globalTopProductList[index].id
-                                        .toString(),
-                                    businessController.globalTopProductList[index],
-                                    businessController.globalTopProductList[index].price
-                                        .toString()),
-                                1,
-                                "-1");
+                            cartController.productDecrement(
+                              businessController.globalTopProductList[index].id
+                                  .toString(),
+                            );
 
                             /// Decrement To Cart Function
                           },
@@ -196,7 +188,9 @@ class ProductsListing extends StatelessWidget {
                         padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
                         itemBuilder: (context, index) {
                           return CommonProductCard(
-                            isAddToCart: false,
+                            isAddToCart: cartController.checkIfProductExistInCart(
+                                businessController.globalProductList[index].id
+                                    .toString()),
                             name: businessController
                                     .globalProductList[index].productTitle ??
                                 "",
@@ -205,12 +199,36 @@ class ProductsListing extends StatelessWidget {
                                 "",
                             price: "${businessController.globalProductList[index].price}",
                             errorImage: '',
+                            quantity: cartController.giveProductQuantityFromCart(
+                                businessController.globalProductList[index].id
+                                    .toString()),
                             onTap: () {
                               Get.toNamed(routeProductDetail, arguments: fromProfile);
                               businessController.getProductDetailRequest(
                                   businessController.globalProductList[index].id ?? 1);
                             },
-                            orderOnTap: () {},
+                            orderOnTap: () {
+                              /// Add To Cart Function
+                              cartController.addToCart(
+                                CartProduct(
+                                    businessController.globalProductList[index].id
+                                        .toString(),
+                                    businessController.globalProductList[index],
+                                    businessController.globalProductList[index].price
+                                        .toString()),
+                                1,
+                              );
+                            },
+                            plusOnTap: () {
+                              cartController.productIncrement(
+                                businessController.globalProductList[index].id.toString(),
+                              );
+                            },
+                            minusOnTap: () {
+                              cartController.productDecrement(
+                                businessController.globalProductList[index].id.toString(),
+                              );
+                            },
                           );
                         }),
                   // else

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -5,6 +7,7 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/model/local/add_vendor/business_search_model.dart';
 import 'package:select_elect/screens/business/business_search/business_location.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
@@ -16,22 +19,40 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class BusinessSearch extends StatelessWidget {
-  const BusinessSearch({super.key});
+  BusinessSearch({super.key});
+  TextEditingController searchText = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
+      log("${vendorController.myBusinessSearch}");
       return Scaffold(
         backgroundColor: AppColors.white,
         appBar: customAppBar(
+            onLeadingTap: () {
+              Get.back();
+              vendorController.businessSearchModel.value = BusinessSearchModel();
+              vendorController.myBusinessSearch = null;
+              vendorController.update();
+            },
             titleWidget: CommonTextFieldNewWithLabel(
               outerLabelText: "",
               hintText: "Search Business",
               showLabel: false,
               disableBorder: true,
+              controller: searchText,
               prefixSvg: AppAssets.search,
               isDense: true,
               prefixHeight: 10,
+              onFieldSubmit: (value) async {
+                await vendorController.getBusinessSearchListingRequest();
+              },
+              suffixSvg: searchText.text.isNotEmpty ? AppAssets.cross : null,
+              suffixOnTap: () {
+                searchText.clear();
+                vendorController.businessSearchModel.value.searchKeyWord = null;
+                vendorController.update();
+              },
               autoFocused: false,
               prefixWidth: 10,
               contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
@@ -62,7 +83,7 @@ class BusinessSearch extends StatelessWidget {
                         text: AppTexts.unionShop,
                         isShowIcon: false,
                         onTap: () {
-                          vendorController.businessSearchModel.value.isUnionShop = 0;
+                          vendorController.businessSearchModel.value.isUnionShop = null;
                           vendorController.update();
                         })
                   else
@@ -72,6 +93,7 @@ class BusinessSearch extends StatelessWidget {
                         onTap: () {
                           vendorController.businessSearchModel.value.isUnionShop = 1;
                           vendorController.update();
+                          vendorController.getBusinessSearchListingRequest();
                         }),
                   WidgetSpacer(
                     width: 8.w,
@@ -113,9 +135,11 @@ class BusinessSearch extends StatelessWidget {
               vendorController.myBusinessSearch == null
                   ? const CircularProgressIndicator.adaptive()
                   : vendorController.myBusinessSearch!.isEmpty
-                      ? const NoDataFound(
-                          title: "No Data Found ",
-                          subTitle: "We cannot find any matches for you search term")
+                      ? const Expanded(
+                          child: NoDataFound(
+                              title: "No Data Found ",
+                              subTitle: "We cannot find any matches for you search term"),
+                        )
                       : Expanded(
                           child: ListView.builder(
                             itemCount: vendorController.myBusinessSearch?.length,
@@ -130,15 +154,20 @@ class BusinessSearch extends StatelessWidget {
                                   partyName: "",
                                   name: vendorController.myBusinessSearch?[index].name ??
                                       "",
-                                  followers: '3.5k',
-                                  imageUrl: "",
-                                  errorImage: splitFullNameToFirstAndLastName("AB Ac"),
+                                  followers:
+                                      '${vendorController.myBusinessSearch?[index].page?.user?.followersCount ?? 0}',
+                                  imageUrl:
+                                      "${vendorController.myBusinessSearch?[index].page?.profileImage}",
+                                  errorImage: splitFullNameToFirstAndLastName(
+                                      "${vendorController.myBusinessSearch?[index].name}"),
                                   about:
-                                      "In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content. ",
+                                      "${vendorController.myBusinessSearch?[index].page?.about} ",
                                   followOnTap: () {
-                                    ///Follow On Tap
+                                    ///TODO -Follow On Tap
                                   },
-                                  onTap: () {},
+                                  onTap: () {
+                                    ///TODO -On Tap- open Detail
+                                  },
                                 ),
                               );
                             },
