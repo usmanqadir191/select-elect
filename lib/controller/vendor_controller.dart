@@ -59,6 +59,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///we are getting from APIs or using or multiple screens
   UserGlobal? lastUnFollowedObject;
   List<GlobalVendorModel>? myVendors;
+  List<GlobalVendorModel>? myBusinessSearch;
   List<UserGlobal>? followingVendors;
   GlobalPartyDetailModel? vendorOrBusinessDetail;
   RxInt? currentVendorId = 0.obs;
@@ -76,10 +77,12 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///city list-
   List<GlobalCityModel> cityList = [];
 
-  /// vendor Search
+  /// Business  Search
   Rx<BusinessSearchModel> businessSearchModel = BusinessSearchModel().obs;
+  GlobalPaginationModel businessSearchPagination = GlobalPaginationModel();
+  ScrollController? businessSearchController = ScrollController();
 
-  ///Product
+  ///Product - Listing - search - controller
   Rx<LocalAddProduct> localCreateProduct = LocalAddProduct().obs;
   RxBool isProductAddToCart = false.obs;
   RxInt productCounter = 0.obs;
@@ -159,6 +162,18 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         if (followingVendorPagination.currentPage! <
             followingVendorPagination.lastPage!) {
           getVendorsListingRequest(updatePage: true);
+        }
+      }
+    });
+  }
+
+  /// add listener for business search infinte scrolling
+  addListenerToBusinessSearchScrolling() {
+    businessSearchController!.addListener(() {
+      if (businessSearchController!.position.maxScrollExtent ==
+          businessSearchController!.position.pixels) {
+        if (businessSearchPagination.currentPage! < businessSearchPagination.lastPage!) {
+          getBusinessSearchListingRequest(updatePage: true);
         }
       }
     });
@@ -648,6 +663,18 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     }
   }
 
+  bool searchBusinessModelValidation() {
+    if (businessSearchModel.value.isUnionShop != null &&
+        businessSearchModel.value.searchKeyWord != null &&
+        businessSearchModel.value.searchKeyWord!.isNotEmpty &&
+        businessSearchModel.value.cityId != null &&
+        businessSearchModel.value.stateId != null) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -749,7 +776,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
-//----------------------------VENDORS REPO/API FUNCTIONS---------------------------\\
+//----------------------------BUSINESS REPO/API FUNCTIONS---------------------------\\
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 
 */
@@ -830,6 +857,47 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       log("exception in get vendors => ${e.toString()}");
     }
     myVendors ??= [];
+    update();
+  }
+
+  ///Business Search -
+  getBusinessSearchListingRequest({bool updatePage = false}) async {
+    try {
+      if (updatePage == true) {
+        businessSearchPagination.currentPage = businessSearchPagination.currentPage! + 1;
+      }
+      GeneralResponseModel? generalResponseModel =
+          await VendorRepository().getMyVendorsRepo(
+              queryParams: ApiHelper.getBusinessSearchQueryParam(
+        isPublic: 1,
+        stateId: businessSearchModel.value.stateId,
+        cityId: businessSearchModel.value.cityId,
+        isUnionShop: businessSearchModel.value.isUnionShop,
+      ));
+      if (generalResponseModel?.status?.success == true) {
+        if (businessSearchPagination.currentPage != 1) {
+          myBusinessSearch?.addAll(List<GlobalVendorModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
+              .toList());
+        } else {
+          myBusinessSearch = List<GlobalVendorModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
+              .toList();
+        }
+        if (generalResponseModel?.globalPaginationModel != null) {
+          businessSearchPagination = generalResponseModel!.globalPaginationModel!;
+        }
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get business search => ${e.toString()}");
+    }
+    myBusinessSearch ??= [];
     update();
   }
 
