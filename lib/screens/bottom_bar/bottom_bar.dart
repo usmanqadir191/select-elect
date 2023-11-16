@@ -176,7 +176,6 @@ class _BottomNavBarState extends State<BottomNavBar> {
                   child: InkWell(
                     onTap: () {
                       dashboardController.updateCurrentIndex(0);
-
                       Util().createPostOrPoll();
                     },
                     child: Column(

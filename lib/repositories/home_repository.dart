@@ -48,9 +48,22 @@ class HomeRepository extends ApiHelper {
     try {
       final fields = <String, String>{
         "status": createPostModel.postPrivacy?.name ?? "",
-        "description": createPostModel.postText ?? "",
         "user_id": createPostModel.typeId.toString(),
       };
+      if (createPostModel.isPoll == false) {
+        fields.addAll({
+          "description": createPostModel.postText ?? "",
+        });
+      } else {
+        fields.addAll({
+          "poll[question]": createPostModel.pollQuestion ?? "",
+          "poll[expiration_date]": createPostModel.pollQuestion ?? "",
+          "poll[expiration_time]": createPostModel.pollQuestion ?? "",
+        });
+        for (int i = 0; i < createPostModel.pollAnswers!.length; i++) {
+          fields.addAll({"poll[answers][$i]": createPostModel.pollAnswers![i]});
+        }
+      }
       List<File> files = [];
       for (int i = 0; i < (createPostModel.postMedia?.length ?? 0); i++) {
         fields.addAll({

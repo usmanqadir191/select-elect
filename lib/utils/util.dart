@@ -3312,11 +3312,12 @@ class Util {
               ),
               GestureDetector(
                 onTap: () {
-                  Get.find<HomeController>().createPostModel.value.typeId =
+                  HomeController homeController = Get.find<HomeController>();
+                  homeController.createPostModel.value.typeId =
                       Get.find<UserController>().userModel.value.id!;
-                  Get.find<HomeController>().createPostModel.value.type =
+                  homeController.createPostModel.value.type =
                       PageTypeEnums.User;
-                  Get.find<HomeController>().createPostModel.value.pageType =
+                  homeController.createPostModel.value.pageType =
                       PageTypeEnums.User;
                   Get.back();
                   Get.toNamed(routeCreatePost);
@@ -3342,6 +3343,14 @@ class Util {
               GestureDetector(
                 onTap: () {
                   Get.back();
+                  HomeController homeController = Get.find<HomeController>();
+                  homeController.createPostModel.value.typeId =
+                      Get.find<UserController>().userModel.value.id!;
+                  homeController.createPostModel.value.type =
+                      PageTypeEnums.User;
+                  homeController.createPostModel.value.pageType =
+                      PageTypeEnums.User;
+                  homeController.createPostModel.value.isPoll = true;
                   Get.toNamed(routeCreatePolls);
                 },
                 child: Padding(

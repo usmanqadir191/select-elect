@@ -8,11 +8,16 @@ class CreatePostModel {
   PostPrivacyEnum? postPrivacy;
   PageTypeEnums? type;
   int? typeId;
+  bool? isPoll;
   PageTypeEnums? pageType;
   List<int>? deletedMedia;
   TimelineTypeEnums? timelineTypeEnum;
   List<LocalPostMediaModel>? postMedia;
   List<Medias>? previousMedia;
+  String? pollQuestion;
+  String? pollExpirationDate;
+  String? pollExpirationTime;
+  List<String>? pollAnswers;
 
   CreatePostModel(
       {this.id,
@@ -20,9 +25,14 @@ class CreatePostModel {
       this.postPrivacy = PostPrivacyEnum.public,
       this.type = PageTypeEnums.Page,
       this.typeId,
+      this.isPoll,
       this.pageType,
       this.deletedMedia,
       this.timelineTypeEnum,
       this.postMedia,
-      this.previousMedia});
+      this.previousMedia,
+      this.pollQuestion,
+      this.pollAnswers,
+      this.pollExpirationDate,
+      this.pollExpirationTime});
 }

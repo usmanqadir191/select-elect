@@ -945,11 +945,10 @@ class HomeController extends GetxController
             ));
 
     if (picked != null && picked != pollCalenderPicker) {
-      String? toShow;
       pollCalenderPicker = picked;
       var parse = DateTime.parse(pollCalenderPicker.toString());
 
-      toShow = formatDate(parse, [
+      pollExpireDate.text = formatDate(parse, [
         dd,
         ' ',
         M,
@@ -957,8 +956,7 @@ class HomeController extends GetxController
         ' ',
         yyyy,
       ]);
-      pollExpireDate.text = toShow;
-      // dateForApi = formattedDate;
+      createPostModel.value.pollExpirationDate = pollExpireDate.text;
       update();
     }
   }
@@ -997,6 +995,7 @@ class HomeController extends GetxController
     );
     if (time != null) {
       pollExpireTime.text = time.format(context);
+      createPostModel.value.pollExpirationTime = pollExpireTime.text;
       log("${time.format(context)}");
       update();
     }
@@ -1116,6 +1115,14 @@ class HomeController extends GetxController
   createPostRequest(CreatePostModel postModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
+      if (postModel.isPoll == true) {
+        postModel.pollAnswers = [];
+        for (int i = 0; i < pollList.length; i++) {
+          postModel.pollAnswers!.add(pollList[i].textEditingController!.text);
+          pollList[i].textEditingController!.dispose();
+        }
+      }
+      log("answers length => ${postModel.pollAnswers?.length}");
       GeneralResponseModel? generalResponseModel =
           await HomeRepository().createPostRequest(postModel);
       if (generalResponseModel?.status?.success == true) {
@@ -1123,6 +1130,7 @@ class HomeController extends GetxController
         newsFeedListing ??= [];
         newsFeedListing!
             .insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+        pollList = [];
         addPostToPagesOrUserTimeline(postModel, generalResponseModel);
         Util.dismiss();
         Get.back();
