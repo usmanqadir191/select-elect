@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -55,17 +57,16 @@ class BusinessLocationSearch extends StatelessWidget {
               label: AppTexts.state,
               hintText: Text(
                 AppTexts.egArizona,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               validator: (value) {
                 return null;
               },
-              isRequired: true,
+              isRequired: false,
               items: Get.find<AppConfigController>()
                   .states
-                  .map((GlobalStateModel item) =>
-                      DropdownMenuItem<GlobalStateModel>(
+                  .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
                         value: item,
                         child: Text(
                           item.state!,
@@ -74,15 +75,13 @@ class BusinessLocationSearch extends StatelessWidget {
                       ))
                   .toList(),
               onChanged: (dynamic value) {
-                for (int i = 0;
-                    i < Get.find<AppConfigController>().states.length;
-                    i++) {
+                for (int i = 0; i < Get.find<AppConfigController>().states.length; i++) {
                   if (Get.find<AppConfigController>().states[i].state ==
                       value.state.toString()) {
                     vendorController.cityList =
-                        Get.find<AppConfigController>().states[i].stateCities ??
-                            [];
+                        Get.find<AppConfigController>().states[i].stateCities ?? [];
                     vendorController.update();
+                    log(vendorController.cityList.toString());
                   }
                 }
                 vendorController.businessSearchModel.value.stateId = value.id;
@@ -100,13 +99,13 @@ class BusinessLocationSearch extends StatelessWidget {
               label: AppTexts.city,
               hintText: Text(
                 AppTexts.egArizona,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               validator: (value) {
                 return null;
               },
-              isRequired: true,
+              isRequired: false,
               items: vendorController.cityList
                   .map((GlobalCityModel i) => DropdownMenuItem<GlobalCityModel>(
                         value: i,
@@ -131,21 +130,18 @@ class BusinessLocationSearch extends StatelessWidget {
               width: double.infinity,
               child: MainButton(
                 title: AppTexts.apply,
-                isActive: vendorController.businessSearchModel.value.stateId !=
-                            null ||
-                        vendorController.businessSearchModel.value.cityId !=
-                            null
+                isActive: vendorController.businessSearchModel.value.stateId != null ||
+                        vendorController.businessSearchModel.value.cityId != null
                     ? true
                     : false,
-                textColor: vendorController.businessSearchModel.value.stateId !=
-                            null ||
-                        vendorController.businessSearchModel.value.cityId !=
-                            null
+                textColor: vendorController.businessSearchModel.value.stateId != null ||
+                        vendorController.businessSearchModel.value.cityId != null
                     ? AppColors.white
                     : AppColors.generalOnDisabled,
                 onTap: () {
                   if (formKey.currentState!.validate()) {
                     formKey.currentState!.save();
+                    vendorController.getBusinessSearchListingRequest();
                     Get.back();
                   }
                 },

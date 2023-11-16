@@ -730,7 +730,7 @@ class Routes {
     ),
     GetPage(
       name: routeBusinessSearch,
-      page: () => const TKDismiss(BusinessSearch()),
+      page: () => TKDismiss(BusinessSearch()),
     ),
     GetPage(
       name: routeCreateProduct,
