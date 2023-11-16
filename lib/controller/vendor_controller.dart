@@ -181,7 +181,8 @@ class VendorController extends GetxController
     businessSearchController!.addListener(() {
       if (businessSearchController!.position.maxScrollExtent ==
           businessSearchController!.position.pixels) {
-        if (businessSearchPagination.currentPage! < businessSearchPagination.lastPage!) {
+        if (businessSearchPagination.currentPage! <
+            businessSearchPagination.lastPage!) {
           getBusinessSearchListingRequest(updatePage: true);
         }
       }
@@ -762,14 +763,16 @@ class VendorController extends GetxController
         .first
         .title
         ?.toString();
-    localCreateProduct.value.subCategoryId = product.categories
+    localCreateProduct.value.subCategoryId = product
+        .categories?.first.subCategories
         ?.where((element) =>
             element.parentCategoryId != null && element.parentCategoryId != 0)
         .toList()
         .first
         .id
         ?.toString();
-    localCreateProduct.value.subCategoryName = product.categories
+    localCreateProduct.value.subCategoryName = product
+        .categories?.first.subCategories
         ?.where((element) =>
             element.parentCategoryId != null && element.parentCategoryId != 0)
         .toList()
@@ -780,12 +783,14 @@ class VendorController extends GetxController
     subCategoryController.text = localCreateProduct.value.subCategoryName ?? "";
     localCreateProduct.value.description = product.description;
     localCreateProduct.value.productName = product.productTitle;
-    localCreateProduct.value.price = product.price;
+    localCreateProduct.value.price = product.price?.toString();
     localCreateProduct.value.preiousMedia = product.medias;
+    log("current product status => ${product.isTopProduct}");
     localCreateProduct.value.isTopProduct = product.isTopProduct?.toString();
+    log("local product status => ${localCreateProduct.value.isTopProduct}");
     localCreateProduct.value.id = product.id;
     update();
-    Get.toNamed(routeCreateProduct);
+    Get.toNamed(routeCreateProduct, arguments: true);
   }
 
   ///verification document data assignment to edit
@@ -935,7 +940,8 @@ class VendorController extends GetxController
   getBusinessSearchListingRequest({bool updatePage = false}) async {
     try {
       if (updatePage == true) {
-        businessSearchPagination.currentPage = businessSearchPagination.currentPage! + 1;
+        businessSearchPagination.currentPage =
+            businessSearchPagination.currentPage! + 1;
       }
       GeneralResponseModel? generalResponseModel =
           await VendorRepository().getMyVendorsRepo(
@@ -948,15 +954,16 @@ class VendorController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         if (businessSearchPagination.currentPage != 1) {
           myBusinessSearch?.addAll(List<GlobalVendorModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
-              .toList());
+              generalResponseModel?.data
+                  .map((e) => GlobalVendorModel.fromJson(e))).toList());
         } else {
-          myBusinessSearch = List<GlobalVendorModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
-              .toList();
+          myBusinessSearch = List<GlobalVendorModel>.from(generalResponseModel
+              ?.data
+              .map((e) => GlobalVendorModel.fromJson(e))).toList();
         }
         if (generalResponseModel?.globalPaginationModel != null) {
-          businessSearchPagination = generalResponseModel!.globalPaginationModel!;
+          businessSearchPagination =
+              generalResponseModel!.globalPaginationModel!;
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -1222,15 +1229,31 @@ class VendorController extends GetxController
   Future<GeneralResponseModel?> createNewProductApi() async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel = await VendorRepository()
-        .createProductRepo(localCreateProduct.value,
+        .createUpdateProductRepo(localCreateProduct.value,
             vendorOrBusinessDetail?.page?.user?.id.toString() ?? "");
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
 
       GlobalProductModel? productModel =
           GlobalProductModel.fromJson(generalResponseModel.data);
+      if (localCreateProduct.value.id == null) {
+        if (localCreateProduct.value.isTopProduct == "1") {
+          globalTopProductList.insert(0, productModel);
+        } else {
+          globalProductList.insert(0, productModel);
+        }
+      } else {
+        if (localCreateProduct.value.isTopProduct == "1") {
+          globalTopProductList
+              .removeWhere((element) => element.id == productModel.id);
+          globalTopProductList.insert(0, productModel);
+        } else {
+          globalProductList
+              .removeWhere((element) => element.id == productModel.id);
+          globalProductList.insert(0, productModel);
+        }
+      }
       localCreateProduct.value = LocalAddProduct();
-      globalProductList.insert(0, productModel);
       Util.dismiss();
       Navigator.of(Get.context!).pop();
       update();

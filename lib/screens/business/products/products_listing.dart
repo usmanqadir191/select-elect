@@ -110,6 +110,7 @@ class ProductsListing extends StatelessWidget {
                       ),
                       itemBuilder: (context, index) {
                         return CommonProductCard(
+                          isPrivate: fromProfile,
                           isAddToCart: cartController.checkIfProductExistInCart(
                               businessController.globalTopProductList[index].id
                                   .toString()),
@@ -150,10 +151,13 @@ class ProductsListing extends StatelessWidget {
                           plusOnTap: () {
                             cartController.addToCart(
                                 CartProduct(
-                                    businessController.globalTopProductList[index].id
+                                    businessController
+                                        .globalTopProductList[index].id
                                         .toString(),
-                                    businessController.globalTopProductList[index],
-                                    businessController.globalTopProductList[index].price
+                                    businessController
+                                        .globalTopProductList[index],
+                                    businessController
+                                        .globalTopProductList[index].price
                                         .toString()),
                                 1,
                                 "+1");
@@ -163,15 +167,22 @@ class ProductsListing extends StatelessWidget {
                           minusOnTap: () {
                             cartController.addToCart(
                                 CartProduct(
-                                    businessController.globalTopProductList[index].id
+                                    businessController
+                                        .globalTopProductList[index].id
                                         .toString(),
-                                    businessController.globalTopProductList[index],
-                                    businessController.globalTopProductList[index].price
+                                    businessController
+                                        .globalTopProductList[index],
+                                    businessController
+                                        .globalTopProductList[index].price
                                         .toString()),
                                 1,
                                 "-1");
 
                             /// Decrement To Cart Function
+                          },
+                          editProductOnTap: () {
+                            businessController.dataAssignmentToUpdateProduct(
+                                businessController.globalTopProductList[index]);
                           },
                         );
                       }),
@@ -201,6 +212,7 @@ class ProductsListing extends StatelessWidget {
                         itemBuilder: (context, index) {
                           return CommonProductCard(
                             isAddToCart: false,
+                            isPrivate: fromProfile,
                             name: businessController
                                     .globalProductList[index].productTitle ??
                                 "",
@@ -220,7 +232,25 @@ class ProductsListing extends StatelessWidget {
                                           .globalProductList[index].id ??
                                       1);
                             },
-                            orderOnTap: () {},
+                            orderOnTap: () {
+                              /// Add To Cart Function
+                              cartController.addToCart(
+                                  CartProduct(
+                                      businessController
+                                          .globalTopProductList[index].id
+                                          .toString(),
+                                      businessController
+                                          .globalTopProductList[index],
+                                      businessController
+                                          .globalTopProductList[index].price
+                                          .toString()),
+                                  1,
+                                  "+1");
+                            },
+                            editProductOnTap: () {
+                              businessController.dataAssignmentToUpdateProduct(
+                                  businessController.globalProductList[index]);
+                            },
                           );
                         }),
                 ],

@@ -45,7 +45,7 @@ class CreateNewProduct extends StatelessWidget {
             },
             showBackButton: true,
             centerTitle: false,
-            title: AppTexts.addProduct,
+            title: fromEdit ? AppTexts.editProduct : AppTexts.addProduct,
             elevation: 5,
             actions: [
               Padding(
@@ -58,7 +58,7 @@ class CreateNewProduct extends StatelessWidget {
                         EdgeInsets.only(bottom: 3.h, left: 6.w, right: 6.w),
                     textColor: AppColors.white,
                     isActive: vendorController.createProductValidation(),
-                    title: AppTexts.create),
+                    title: fromEdit ? AppTexts.edit : AppTexts.create),
               )
             ]),
         body: SingleChildScrollView(
@@ -120,6 +120,8 @@ class CreateNewProduct extends StatelessWidget {
               CommonTextFieldNewWithLabel(
                   outerLabelText: AppTexts.productName,
                   isRequired: true,
+                  initialText:
+                      vendorController.localCreateProduct.value.productName,
                   hintText: "e.g T-Shirt",
                   contentPadding:
                       EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -243,6 +245,7 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.price,
                   isRequired: true,
                   hintText: "e.g \$10",
+                  initialText: vendorController.localCreateProduct.value.price,
                   contentPadding:
                       EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
@@ -264,6 +267,8 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.description,
                   isRequired: false,
                   hintText: AppTexts.writeAboutYourProducts,
+                  initialText:
+                      vendorController.localCreateProduct.value.description,
                   contentPadding:
                       EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {

@@ -47,19 +47,23 @@ class MainButton extends StatelessWidget {
         clipBehavior: Clip.none,
         style: ElevatedButton.styleFrom(
             elevation: 0,
-            padding: padding ?? EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+            padding: padding ??
+                EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
             // minimumSize: Size(width ?? MediaQuery.of(context).size.width, height ?? 48.h),
-            backgroundColor:
-                isOutlined == true ? AppColors.background : color ?? AppColors.primary,
+            backgroundColor: isOutlined == true
+                ? AppColors.background
+                : color ?? AppColors.primary,
             foregroundColor: isOutlined == true
                 ? AppColors.generalDisabled
                 : color ?? AppColors.primary,
             disabledForegroundColor: AppColors.generalDisabled,
             side: isOutlined == true
-                ? BorderSide(color: borderColor ?? AppColors.generalTertiary, width: 1.w)
+                ? BorderSide(
+                    color: borderColor ?? AppColors.generalTertiary, width: 1.w)
                 : BorderSide.none,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? kBorderRadius8),
             )),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -70,7 +74,7 @@ class MainButton extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   SvgPicture.asset(
-                    AppAssets.add,
+                    icon ?? AppAssets.add,
                     width: 12.w,
                     height: 12.h,
                   ),

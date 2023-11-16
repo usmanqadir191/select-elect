@@ -1,3 +1,4 @@
+import 'package:select_elect/model/global/global_category_model.dart';
 import 'package:select_elect/model/global/timeline_models/post_media.dart';
 
 class GlobalProductModel {
@@ -10,7 +11,7 @@ class GlobalProductModel {
   dynamic salePrice;
   int? status;
   List<Medias>? medias;
-  List<Categories>? categories;
+  List<GlobalCategoryModel>? categories;
   String? description;
   int? createdBy;
   int? updatedBy;
@@ -40,7 +41,7 @@ class GlobalProductModel {
     isTopProduct = json['is_top_product'] != null &&
             json['is_top_product'].runtimeType == String
         ? int.parse(json['is_top_product'])
-        : json['is_top_product'];
+        : json['is_top_product'] ?? 0;
 
     price = json['price'] != null && json['price'].runtimeType == String
         ? double.parse(json['price'])
@@ -55,9 +56,9 @@ class GlobalProductModel {
       });
     }
     if (json['categories'] != null) {
-      categories = <Categories>[];
+      categories = <GlobalCategoryModel>[];
       json['categories'].forEach((v) {
-        categories!.add(Categories.fromJson(v));
+        categories!.add(GlobalCategoryModel.fromJson(v));
       });
     }
     description = json['description'];
@@ -88,55 +89,6 @@ class GlobalProductModel {
     data['updated_by'] = updatedBy;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
-    return data;
-  }
-}
-
-class Categories {
-  int? id;
-  int? parentCategoryId;
-  String? title;
-  String? categoryImage;
-  int? createdBy;
-  int? updatedBy;
-  String? createdAt;
-  String? updatedAt;
-  String? deletedAt;
-
-  Categories(
-      {this.id,
-      this.parentCategoryId,
-      this.title,
-      this.categoryImage,
-      this.createdBy,
-      this.updatedBy,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt});
-
-  Categories.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    parentCategoryId = json['parent_category_id'];
-    title = json['title'];
-    categoryImage = json['category_image'];
-    createdBy = json['created_by'];
-    updatedBy = json['updated_by'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-    deletedAt = json['deleted_at'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['parent_category_id'] = parentCategoryId;
-    data['title'] = title;
-    data['category_image'] = categoryImage;
-    data['created_by'] = createdBy;
-    data['updated_by'] = updatedBy;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
-    data['deleted_at'] = deletedAt;
     return data;
   }
 }

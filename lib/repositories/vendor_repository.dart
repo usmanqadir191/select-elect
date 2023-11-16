@@ -123,7 +123,7 @@ class VendorRepository extends ApiHelper {
 */
 
   /// Create Products
-  Future<GeneralResponseModel?> createProductRepo(
+  Future<GeneralResponseModel?> createUpdateProductRepo(
       LocalAddProduct localAddProduct, String userId) async {
     try {
       final fields = <String, String>{
@@ -133,13 +133,16 @@ class VendorRepository extends ApiHelper {
         "price": jsonEncode(double.parse(localAddProduct.price ?? "0")),
         "description": localAddProduct.description ?? "",
       };
+      if (localAddProduct.id != null) {
+        fields.addAll({"_method": "put"});
+      }
       if (localAddProduct.categoryId != null) {
         fields.addAll({"category_id": localAddProduct.categoryId ?? ""});
       } else {
         fields.addAll({"category_name": localAddProduct.categoryName ?? ""});
       }
       if (localAddProduct.subCategoryId != null) {
-        fields.addAll({"sub_category_id": localAddProduct.categoryId ?? ""});
+        fields.addAll({"sub_category_id": localAddProduct.subCategoryId ?? ""});
       } else {
         fields.addAll(
             {"sub_category_name": localAddProduct.subCategoryName ?? ""});
@@ -160,7 +163,10 @@ class VendorRepository extends ApiHelper {
         files.add(localAddProduct.productMedia![i].mediaFile!);
       }
       var data = await CommonRepository().createPostMultiPartRequest(
-          super.getApiUrls()[createProduct]!,
+          localAddProduct.id != null
+              ? Uri.parse(
+                  "${super.getApiUrls()[editProduct]!}${localAddProduct.id}")
+              : super.getApiUrls()[createProduct]!,
           super.getAuthHeader(),
           files,
           fields);
