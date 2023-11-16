@@ -1,6 +1,8 @@
+import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 
 class LocalAddProduct {
+  int? id;
   String? productName;
   String? categoryId;
   String? categoryName;
@@ -10,9 +12,11 @@ class LocalAddProduct {
   String? description;
   String? isTopProduct;
   List<LocalPostMediaModel>? productMedia;
+  List<Medias>? preiousMedia;
 
   LocalAddProduct(
-      {this.productName,
+      {this.id,
+      this.productName,
       this.categoryName,
       this.categoryId,
       this.subCategoryId,
@@ -20,5 +24,6 @@ class LocalAddProduct {
       this.price,
       this.description,
       this.isTopProduct,
-      this.productMedia});
+      this.productMedia,
+      this.preiousMedia});
 }

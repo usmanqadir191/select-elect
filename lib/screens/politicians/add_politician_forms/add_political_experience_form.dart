@@ -265,6 +265,8 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                   outerLabelText: AppTexts.position,
                   isRequired: true,
                   showLabel: true,
+                  // selectedValue: politicianController
+                  //     .localPoliticalExperience.value.positionName,
                   suggestions: Get.find<AppConfigController>().positions,
                   onSaved: (String? newValue) {
                     politicianController
@@ -276,16 +278,30 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                         .localPoliticalExperience.value.positionName = newValue;
                     politicianController.update();
                   },
-                  onItemSubmitted: (GlobalPartyLevelModel value) {
+                  onItemSubmitted: (value) {
                     politicianController
                         .localPoliticalExperience.value.positionName = value.id;
                     politicianController.positionController.text =
                         value.name ?? "";
                     print(value.id);
                     politicianController.update();
+                    return true;
                   },
                   validator: (value) {
                     return null;
+                  },
+                  itemBuilder: (context, item) {
+                    return ListTile(
+                      title: Text(item.name!),
+                    );
+                  },
+                  itemFilter: (item, query) {
+                    return item.name!
+                        .toLowerCase()
+                        .contains(query.toLowerCase());
+                  },
+                  itemSorter: (a, b) {
+                    return a.name!.compareTo(b.name!);
                   },
                 ),
                 // CommonTextFieldNewWithLabel(

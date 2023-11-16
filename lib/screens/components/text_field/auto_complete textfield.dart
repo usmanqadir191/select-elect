@@ -16,6 +16,7 @@ class TextFieldWithSuggestion extends StatefulWidget {
   final Widget? prefixWidget;
   final String? hintText;
   final String? prefixText;
+  final String? selectedValue;
   final int? maxLines;
   final int? minLines;
   final bool? showLabel;
@@ -34,7 +35,6 @@ class TextFieldWithSuggestion extends StatefulWidget {
       isRequired;
   final FormFieldValidator<String>? validator;
   final FormFieldSetter<String>? onSaved, onFieldSubmit;
-  final dynamic onItemSubmitted;
   final VoidCallback? onTap;
   final VoidCallback? suffixOnTap, prefixOnTap;
   final EdgeInsets? suffixPadding, prefixPadding;
@@ -51,6 +51,11 @@ class TextFieldWithSuggestion extends StatefulWidget {
   final double? borderRadius;
   final double? lineHeight;
   final TextInputAction? textInputAction;
+  final dynamic fieldType;
+  final bool Function(dynamic, String) itemFilter;
+  final int Function(dynamic, dynamic) itemSorter;
+  final Widget Function(BuildContext, dynamic) itemBuilder;
+  final Function(dynamic)? onItemSubmitted;
 
   TextFieldWithSuggestion(
       {Key? key,
@@ -104,8 +109,13 @@ class TextFieldWithSuggestion extends StatefulWidget {
       this.minLines,
       this.lineHeight,
       this.textInputAction,
-      required this.onItemSubmitted,
-      this.suggestions})
+      this.onItemSubmitted,
+      this.suggestions,
+      this.fieldType,
+      required this.itemFilter,
+      required this.itemSorter,
+      required this.itemBuilder,
+      this.selectedValue})
       : super(key: key);
 
   @override
@@ -115,7 +125,6 @@ class TextFieldWithSuggestion extends StatefulWidget {
 class TextFieldWithSuggestionState extends State<TextFieldWithSuggestion> {
   late AutoCompleteTextField<dynamic> textField;
   GlobalKey<AutoCompleteTextFieldState<dynamic>> key = GlobalKey();
-  String selectedValue = "";
 
   @override
   Widget build(BuildContext context) {
@@ -260,25 +269,24 @@ class TextFieldWithSuggestionState extends State<TextFieldWithSuggestion> {
           ),
           suggestions: widget.suggestions,
           clearOnSubmit: false,
-          itemFilter: (item, query) {
-            return item.name!.toLowerCase().contains(query.toLowerCase());
-          },
-          itemSorter: (a, b) {
-            return a.name!.compareTo(b.name!);
-          },
-          itemSubmitted: (item) {
-            setState(() {
-              selectedValue = item.name!;
-              textField.textField?.controller?.text = item.name!;
-              widget.onItemSubmitted(item);
-              print(item);
-            });
-          },
-          itemBuilder: (context, item) {
-            return ListTile(
-              title: Text(item.name!),
-            );
-          },
+          itemFilter: widget.itemFilter,
+          //     (item, query) {
+          //   return item.name!.toLowerCase().contains(query.toLowerCase());
+          // },
+          itemSorter: widget.itemSorter,
+          //     (a, b) {
+          //   return a.name!.compareTo(b.name!);
+          // },
+          itemSubmitted: widget.onItemSubmitted,
+          // (item) {
+          // // setState(() {
+          // //   selectedValue = item.name!;
+          // //   textField.textField?.controller?.text = item.name!;
+          // //   widget.onItemSubmitted(item);
+          // //   print(item);
+          // // });
+          // },
+          itemBuilder: widget.itemBuilder,
           textChanged: widget.onChanged,
           textSubmitted: widget.onFieldSubmit,
         ),

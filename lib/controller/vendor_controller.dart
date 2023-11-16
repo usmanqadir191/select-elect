@@ -46,6 +46,7 @@ class VendorController extends GetxController
   RxBool isUnionShop = false.obs;
   TextfieldTagsController? tagController;
   TextEditingController categoryController = TextEditingController();
+  TextEditingController subCategoryController = TextEditingController();
 
   ///scrolling controllers
   ///
@@ -94,6 +95,8 @@ class VendorController extends GetxController
   GlobalPaginationModel productPagination = GlobalPaginationModel();
   GlobalPaginationModel productSearchPagination = GlobalPaginationModel();
   RxList<GlobalCategoryModel> globalCategoryList = <GlobalCategoryModel>[].obs;
+  RxList<GlobalCategoryModel> globalSubCategoryList =
+      <GlobalCategoryModel>[].obs;
   ScrollController? myProductController = ScrollController();
   ScrollController myProductSearchController = ScrollController();
   RxBool descriptionSeeLess = false.obs;
@@ -632,11 +635,11 @@ class VendorController extends GetxController
         update();
         break;
       case ProductDetailsEnums.categoryId:
-        localCreateProduct.value.categoryId = value;
+        localCreateProduct.value.categoryId = value.toString();
         update();
         break;
       case ProductDetailsEnums.subCategoryId:
-        localCreateProduct.value.subCategoryId = value;
+        localCreateProduct.value.subCategoryId = value.toString();
         update();
         break;
       case ProductDetailsEnums.price:
@@ -715,6 +718,47 @@ class VendorController extends GetxController
       log("exception in vendor contact info data assignment => ${e.toString()}");
     }
     update();
+  }
+
+  dataAssignmentToUpdateProduct(GlobalProductModel product) {
+    localCreateProduct.value.categoryId = product.categories
+        ?.where((element) =>
+            element.parentCategoryId == null || element.parentCategoryId == 0)
+        .toList()
+        .first
+        .id
+        ?.toString();
+    localCreateProduct.value.categoryName = product.categories
+        ?.where((element) =>
+            element.parentCategoryId == null || element.parentCategoryId == 0)
+        .toList()
+        .first
+        .title
+        ?.toString();
+    localCreateProduct.value.subCategoryId = product.categories
+        ?.where((element) =>
+            element.parentCategoryId != null && element.parentCategoryId != 0)
+        .toList()
+        .first
+        .id
+        ?.toString();
+    localCreateProduct.value.subCategoryName = product.categories
+        ?.where((element) =>
+            element.parentCategoryId != null && element.parentCategoryId != 0)
+        .toList()
+        .first
+        .title
+        ?.toString();
+    categoryController.text = localCreateProduct.value.categoryName ?? "";
+    subCategoryController.text = localCreateProduct.value.subCategoryName ?? "";
+    localCreateProduct.value.description = product.description;
+    localCreateProduct.value.productName = product.productTitle;
+    localCreateProduct.value.price = product.price;
+    localCreateProduct.value.preiousMedia = product.medias;
+    localCreateProduct.value.isTopProduct = product.isTopProduct?.toString();
+    localCreateProduct.value.id = product.id;
+    update();
+    Get.toNamed(routeCreateProduct);
   }
 
   ///verification document data assignment to edit

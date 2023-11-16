@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:select_elect/model/global/timeline_models/post_media.dart';
 
 class GlobalProductModel {
@@ -8,8 +6,8 @@ class GlobalProductModel {
   String? productTitle;
   String? slug;
   int? isTopProduct;
-  int? price;
-  String? salePrice;
+  dynamic price;
+  dynamic salePrice;
   int? status;
   List<Medias>? medias;
   List<Categories>? categories;
@@ -39,13 +37,13 @@ class GlobalProductModel {
     userId = json['user_id'];
     productTitle = json['product_title'];
     slug = json['slug'];
-    isTopProduct =
-        json['is_top_product'] != null && json['is_top_product'].runtimeType == String
-            ? int.parse(json['is_top_product'])
-            : json['is_top_product'];
+    isTopProduct = json['is_top_product'] != null &&
+            json['is_top_product'].runtimeType == String
+        ? int.parse(json['is_top_product'])
+        : json['is_top_product'];
 
     price = json['price'] != null && json['price'].runtimeType == String
-        ? int.parse(json['price'])
+        ? double.parse(json['price'])
         : json['price'];
 
     salePrice = json['sale_price'];

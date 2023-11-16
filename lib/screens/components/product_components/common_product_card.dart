@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -20,6 +19,7 @@ class CommonProductCard extends StatelessWidget {
   final EdgeInsetsGeometry? margin;
   final bool? isAddToCart;
   final String? quantity;
+  final Function()? editProductOnTap;
 
   const CommonProductCard({
     super.key,
@@ -32,6 +32,7 @@ class CommonProductCard extends StatelessWidget {
     this.margin,
     this.isAddToCart = false,
     this.quantity,
+    this.editProductOnTap,
   });
 
   @override
@@ -68,7 +69,8 @@ class CommonProductCard extends StatelessWidget {
                   width: 173.w,
                   height: 140.h,
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(color: AppColors.secondary100),
+                  decoration:
+                      const BoxDecoration(color: AppColors.secondary100),
                   child: Text(
                     splitFullNameToFirstAndLastName(name),
                     textAlign: TextAlign.center,
@@ -114,7 +116,7 @@ class CommonProductCard extends StatelessWidget {
             WidgetSpacer(
               height: 14.h,
             ),
-            if (isAddToCart != null && isAddToCart == false)
+            if (isAddToCart == false)
               orderOnTap != null
                   ? Padding(
                       padding: EdgeInsets.symmetric(horizontal: 12.w),
@@ -123,18 +125,34 @@ class CommonProductCard extends StatelessWidget {
                         icon: AppAssets.add,
                         isIconLeft: true,
                         isActive: true,
-                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-                        titleStyle: AppTextStyle.bodyNormalBold
-                            .copyWith(fontSize: 16.sp, color: AppColors.background),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 16.w, vertical: 6.h),
+                        titleStyle: AppTextStyle.bodyNormalBold.copyWith(
+                            fontSize: 16.sp, color: AppColors.background),
                         onTap: orderOnTap,
                       ),
                     )
                   : const SizedBox()
-            else
+            else if (editProductOnTap == null)
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: AddToCartButton(
                     text: "${quantity}", minusOnTap: () {}, plusOnTap: () {}),
+              )
+            else
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: MainButton(
+                  title: AppTexts.editProduct,
+                  icon: AppAssets.editSvg,
+                  isIconLeft: true,
+                  isActive: true,
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                  titleStyle: AppTextStyle.bodyNormalBold
+                      .copyWith(fontSize: 16.sp, color: AppColors.background),
+                  onTap: editProductOnTap,
+                ),
               ),
             WidgetSpacer(
               height: 8.h,

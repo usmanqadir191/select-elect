@@ -14,7 +14,6 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
-import 'package:select_elect/model/global/global_category_model.dart';
 import 'package:select_elect/model/local/add_vendor/product/local_add_product.dart';
 import 'package:select_elect/screens/components/ad_media_placeholder.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
@@ -50,13 +49,13 @@ class CreateNewProduct extends StatelessWidget {
             elevation: 5,
             actions: [
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 child: MainButton(
                     onTap: () async {
                       await vendorController.createNewProductApi();
                     },
                     padding:
-                        EdgeInsets.symmetric(vertical: 6.h, horizontal: 6.w),
+                        EdgeInsets.only(bottom: 3.h, left: 6.w, right: 6.w),
                     textColor: AppColors.white,
                     isActive: vendorController.createProductValidation(),
                     title: AppTexts.create),
@@ -144,7 +143,7 @@ class CreateNewProduct extends StatelessWidget {
               ///position name text field
               TextFieldWithSuggestion(
                 controller: vendorController.categoryController,
-                outerLabelText: AppTexts.category,
+                outerLabelText: AppTexts.categoryName,
                 isRequired: true,
                 showLabel: true,
                 filled: false,
@@ -152,63 +151,91 @@ class CreateNewProduct extends StatelessWidget {
                 contentPadding:
                     EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (String? newValue) {
+                  vendorController.categoryController.text = newValue ?? "";
                   vendorController.addUpProductDetailToLocal(
                       newValue, ProductDetailsEnums.categoryName);
                 },
                 onChanged: (String? newValue) {
+                  vendorController.categoryController.text = newValue ?? "";
                   vendorController.addUpProductDetailToLocal(
                       newValue, ProductDetailsEnums.categoryName);
                 },
                 suggestions: vendorController.globalCategoryList,
-                onItemSubmitted: (GlobalCategoryModel value) {
+                onItemSubmitted: (value) {
+                  vendorController.categoryController.text = value.title ?? "";
+                  try {
+                    vendorController.globalSubCategoryList.value =
+                        value.subCategories ?? [];
+                  } catch (e) {
+                    log("exception => ${e.toString()}");
+                  }
                   vendorController.addUpProductDetailToLocal(
-                      value, ProductDetailsEnums.categoryName);
-                  vendorController.update();
+                      value.id, ProductDetailsEnums.categoryId);
                 },
                 validator: (value) {
                   return simpleValidator(value, null);
                 },
+                itemBuilder: (context, item) {
+                  return ListTile(
+                    title: Text(item.title!),
+                  );
+                },
+                itemFilter: (item, query) {
+                  return item.title!
+                      .toLowerCase()
+                      .contains(query.toLowerCase());
+                },
+                itemSorter: (a, b) {
+                  return a.title!.compareTo(b.title!);
+                },
               ),
-              CommonTextFieldNewWithLabel(
-                  outerLabelText: AppTexts.categoryName,
-                  isRequired: true,
-                  hintText: "e.g T-Shirt",
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                  onSaved: (value) {
-                    vendorController.addUpProductDetailToLocal(
-                        value, ProductDetailsEnums.categoryName);
-                  },
-                  validator: (value) {
-                    return simpleValidator(value, null);
-                  },
-                  onChanged: (value) {
-                    vendorController.addUpProductDetailToLocal(
-                        value, ProductDetailsEnums.categoryName);
-                    vendorController.update();
-                  },
-                  filled: false),
               WidgetSpacer(
                 height: 16.h,
               ),
-              CommonTextFieldNewWithLabel(
-                  outerLabelText: AppTexts.subCategoryName,
-                  isRequired: false,
-                  hintText: "e.g Half Sleeves",
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                  onSaved: (value) {
-                    vendorController.addUpProductDetailToLocal(
-                        value, ProductDetailsEnums.subCategoryName);
-                  },
-                  validator: (value) {
-                    return null;
-                  },
-                  onChanged: (value) {
-                    vendorController.addUpProductDetailToLocal(
-                        value, ProductDetailsEnums.subCategoryName);
-                  },
-                  filled: false),
+
+              ///position name text field
+              TextFieldWithSuggestion(
+                controller: vendorController.subCategoryController,
+                outerLabelText: AppTexts.subCategoryName,
+                isRequired: true,
+                showLabel: true,
+                filled: false,
+                hintText: "e.g Half Sleeves",
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                onSaved: (String? newValue) {
+                  vendorController.subCategoryController.text = newValue ?? "";
+                  vendorController.addUpProductDetailToLocal(
+                      newValue, ProductDetailsEnums.subCategoryName);
+                },
+                onChanged: (String? newValue) {
+                  vendorController.subCategoryController.text = newValue ?? "";
+                  vendorController.addUpProductDetailToLocal(
+                      newValue, ProductDetailsEnums.subCategoryName);
+                },
+                suggestions: vendorController.globalSubCategoryList,
+                onItemSubmitted: (value) {
+                  vendorController.subCategoryController.text = value.title;
+                  vendorController.addUpProductDetailToLocal(
+                      value.id, ProductDetailsEnums.subCategoryId);
+                },
+                validator: (value) {
+                  return simpleValidator(value, null);
+                },
+                itemBuilder: (context, item) {
+                  return ListTile(
+                    title: Text(item.title!),
+                  );
+                },
+                itemFilter: (item, query) {
+                  return item.title!
+                      .toLowerCase()
+                      .contains(query.toLowerCase());
+                },
+                itemSorter: (a, b) {
+                  return a.title!.compareTo(b.title!);
+                },
+              ),
               WidgetSpacer(
                 height: 16.h,
               ),
