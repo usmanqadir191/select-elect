@@ -9,6 +9,7 @@ import 'package:select_elect/screens/business/business_search/business_location.
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -33,8 +34,7 @@ class BusinessSearch extends StatelessWidget {
               prefixHeight: 10,
               autoFocused: false,
               prefixWidth: 10,
-              contentPadding:
-                  EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+              contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
               fillColor: AppColors.generalBG1,
               onSaved: (value) {},
               validator: (value) {
@@ -109,33 +109,41 @@ class BusinessSearch extends StatelessWidget {
             WidgetSpacer(
               height: 16.h,
             ),
-            Expanded(
-              child: ListView.builder(
-                itemCount: 3,
-                shrinkWrap: true,
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                physics: const BouncingScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return Container(
-                    margin: EdgeInsets.only(bottom: 12.h),
-                    child: CommonDiscoverCard(
-                      isPolitician: false,
-                      partyName: "",
-                      name: "UserName",
-                      followers: '3.5k',
-                      imageUrl: "",
-                      errorImage: splitFullNameToFirstAndLastName("AB Ac"),
-                      about:
-                          "In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content. ",
-                      followOnTap: () {
-                        ///Follow On Tap
-                      },
-                      onTap: () {},
-                    ),
-                  );
-                },
-              ),
-            ),
+            if (vendorController.searchBusinessModelValidation() == true)
+              vendorController.myBusinessSearch == null
+                  ? const CircularProgressIndicator.adaptive()
+                  : vendorController.myBusinessSearch!.isEmpty
+                      ? const NoDataFound(
+                          title: "No Data Found ",
+                          subTitle: "We cannot find any matches for you search term")
+                      : Expanded(
+                          child: ListView.builder(
+                            itemCount: vendorController.myBusinessSearch?.length,
+                            shrinkWrap: true,
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            physics: const BouncingScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              return Container(
+                                margin: EdgeInsets.only(bottom: 12.h),
+                                child: CommonDiscoverCard(
+                                  isPolitician: false,
+                                  partyName: "",
+                                  name: vendorController.myBusinessSearch?[index].name ??
+                                      "",
+                                  followers: '3.5k',
+                                  imageUrl: "",
+                                  errorImage: splitFullNameToFirstAndLastName("AB Ac"),
+                                  about:
+                                      "In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content. ",
+                                  followOnTap: () {
+                                    ///Follow On Tap
+                                  },
+                                  onTap: () {},
+                                ),
+                              );
+                            },
+                          ),
+                        ),
           ],
         ),
       );

@@ -15,7 +15,7 @@ class CommonProductCard extends StatelessWidget {
   final String name, imageUrl, errorImage;
   final String? price;
   final Function()? onTap;
-  final Function()? orderOnTap;
+  final Function()? orderOnTap, minusOnTap, plusOnTap;
   final EdgeInsetsGeometry? margin;
   final bool? isAddToCart;
   final String? quantity;
@@ -32,6 +32,8 @@ class CommonProductCard extends StatelessWidget {
     this.margin,
     this.isAddToCart = false,
     this.quantity,
+    this.minusOnTap,
+    this.plusOnTap,
     this.editProductOnTap,
   });
 
@@ -69,8 +71,7 @@ class CommonProductCard extends StatelessWidget {
                   width: 173.w,
                   height: 140.h,
                   alignment: Alignment.center,
-                  decoration:
-                      const BoxDecoration(color: AppColors.secondary100),
+                  decoration: const BoxDecoration(color: AppColors.secondary100),
                   child: Text(
                     splitFullNameToFirstAndLastName(name),
                     textAlign: TextAlign.center,
@@ -125,10 +126,9 @@ class CommonProductCard extends StatelessWidget {
                         icon: AppAssets.add,
                         isIconLeft: true,
                         isActive: true,
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 16.w, vertical: 6.h),
-                        titleStyle: AppTextStyle.bodyNormalBold.copyWith(
-                            fontSize: 16.sp, color: AppColors.background),
+                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                        titleStyle: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.background),
                         onTap: orderOnTap,
                       ),
                     )
@@ -137,6 +137,9 @@ class CommonProductCard extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: AddToCartButton(
+                    text: "${quantity}",
+                    minusOnTap: minusOnTap ?? () {},
+                    plusOnTap: plusOnTap ?? () {}),
                     text: "${quantity}", minusOnTap: () {}, plusOnTap: () {}),
               )
             else

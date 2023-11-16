@@ -9,12 +9,22 @@ class CartController extends GetxController implements GetxService {
   List<MyCartModel> myCartList = [];
 
   /// Add Product to Cart
-  void addToCart(CartProduct product, int quantity) {
+  void addToCart(CartProduct product, int quantity, String value) {
     if (myCartList.isNotEmpty) {
       myCartList.every(
         (item) {
           if (item.product.id == product.id) {
-            item.quantity += 1;
+            if (value == "+1") {
+              item.quantity += 1;
+            } else {
+              if (item.quantity > 1) {
+                item.quantity -= 1;
+              } else {
+                myCartList.remove(item);
+                log("no negative or zero value");
+                update();
+              }
+            }
 
             return true;
           } else {
@@ -43,9 +53,16 @@ class CartController extends GetxController implements GetxService {
     return false;
   }
 
-  // int giveProductQuantityFromCart(String id){
-  //
-  // }
+  String giveProductQuantityFromCart(String id) {
+    for (var element in myCartList) {
+      if (element.product.id == id) {
+        return element.quantity.toString();
+      } else {
+        return "";
+      }
+    }
+    return "";
+  }
 
   /// Total Price Calculate
   double calculateTotalPrice() {

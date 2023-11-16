@@ -608,6 +608,42 @@ class ApiHelper {
     return params;
   }
 
+  ///Business - Search Query Param
+  static getBusinessSearchQueryParam({
+    int? perPage = 100,
+    String? sortOrder = "Desc",
+    String? sortField = "created_at",
+    int? isPublic,
+    int? stateId,
+    int? cityId,
+    int? isUnionShop,
+  }) {
+    Map<String, dynamic> params = {};
+
+    if (perPage != null) {
+      params.addAll({"perPage": perPage.toString()});
+    }
+    if (sortOrder != null && sortOrder.isNotEmpty) {
+      params.addAll({"sortOrder": sortOrder.toString()});
+    }
+    if (sortField != null && sortField.isNotEmpty) {
+      params.addAll({"sortField": sortField.toString()});
+    }
+    if (isPublic != null) {
+      params.addAll({"is_public": jsonEncode(isPublic)});
+    }
+    if (stateId != null) {
+      params.addAll({"state_id": jsonEncode(stateId)});
+    }
+    if (cityId != null) {
+      params.addAll({"city_id": jsonEncode(cityId)});
+    }
+    if (isUnionShop != null) {
+      params.addAll({"is_union_shop": jsonEncode(isUnionShop)});
+    }
+    return params;
+  }
+
   ///default query params for listing/index apis
   ///
   static Map<String, dynamic> discoverApiParams = {
