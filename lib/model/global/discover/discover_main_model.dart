@@ -1,3 +1,4 @@
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
@@ -24,32 +25,35 @@ class DiscoverMainModel {
 
   ///from json method to format data from json to dart
   DiscoverMainModel.fromJson(dynamic json) {
-    if (json['Politician'] != null) {
+    if (json[PageTypeEnums.Politician.name] != null) {
       suggestedPoliticians = List<DiscoverPolitician>.from(
               json['Politician'].map((e) => DiscoverPolitician.fromJson(e)))
           .toList();
     }
-    if (json['Political Party'] != null) {
-      suggestedParties = List<DiscoverPartyModel>.from(json['Political Party']
-          .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+    if (json[PageTypeEnums.Political_Party.name.replaceAll("_", " ")] != null) {
+      suggestedParties = List<DiscoverPartyModel>.from(
+          json[PageTypeEnums.Political_Party.name.replaceAll("_", " ")]
+              .map((e) => DiscoverPartyModel.fromJson(e))).toList();
     }
-    if (json['Organization'] != null) {
+    if (json[PageTypeEnums.Organization.name] != null) {
       suggestedOrganizations = List<DiscoverPartyModel>.from(
-              json['Organization'].map((e) => DiscoverPartyModel.fromJson(e)))
+          json[PageTypeEnums.Organization.name]
+              .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+    }
+    if (json[PageTypeEnums.Business.name] != null) {
+      suggestedVendors = List<DiscoverPartyModel>.from(
+          json[PageTypeEnums.Business.name]
+              .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+    }
+    if (json[PageTypeEnums.User.name] != null) {
+      suggestedUsers = List<UserGlobal>.from(
+              json[PageTypeEnums.User.name].map((e) => UserGlobal.fromJson(e)))
           .toList();
     }
-    if (json['Vendor'] != null) {
-      suggestedVendors = List<DiscoverPartyModel>.from(
-          json['Vendor'].map((e) => DiscoverPartyModel.fromJson(e))).toList();
-    }
-    if (json['User'] != null) {
-      suggestedUsers =
-          List<UserGlobal>.from(json['User'].map((e) => UserGlobal.fromJson(e)))
-              .toList();
-    }
-    if (json['Posts'] != null) {
+    if (json["${PageTypeEnums.User.name}s"] != null) {
       searchedPosts = List<GlobalTimelineModel>.from(
-          json['Posts'].map((e) => GlobalTimelineModel.fromJson(e))).toList();
+          json["${PageTypeEnums.User.name}s"]
+              .map((e) => GlobalTimelineModel.fromJson(e))).toList();
     }
   }
 }
