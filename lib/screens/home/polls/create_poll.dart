@@ -120,8 +120,6 @@ class CreatePoll extends StatelessWidget {
                         contentPadding: EdgeInsets.symmetric(
                             horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
-                          homeController
-                              .createPostModel.value.pollExpirationTime = value;
                           homeController.update();
                         },
                         suffixSvg: AppAssets.clockSvg,
@@ -132,8 +130,6 @@ class CreatePoll extends StatelessWidget {
                           return simpleValidator(value, null);
                         },
                         onChanged: (value) {
-                          homeController
-                              .createPostModel.value.pollExpirationTime = value;
                           homeController.update();
                         },
                         filled: false),

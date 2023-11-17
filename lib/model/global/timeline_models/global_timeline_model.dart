@@ -1,4 +1,5 @@
 import 'package:select_elect/model/global/page.dart';
+import 'package:select_elect/model/global/timeline_models/global_poll.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
 import 'post_media.dart';
@@ -33,6 +34,10 @@ class GlobalTimelineModel {
     sharesCount = json['shares_count'] ?? 0;
     isExpanded = false;
     commentStatus = json['comment_status'] ?? 1;
+    expirationDate = json['expiration_date'];
+    expirationTime = json['expiration_time'];
+    votesCount = json['votes_count'] ?? 0;
+    allowMultiSelect = json['allow_multiselect'] ?? 0;
     currentVisibleMedia = 1;
     if (json['post_media'] != null) {
       postMedia = [];
@@ -46,6 +51,9 @@ class GlobalTimelineModel {
       });
     }
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
+    pollModel = json['pole_question'] != null
+        ? GlobalPollModel.fromJson(json['pole_question'])
+        : null;
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     isLiked = json['is_liked'] ?? false;
@@ -64,6 +72,11 @@ class GlobalTimelineModel {
   int? currentVisibleMedia;
   int? commentStatus;
   List<Medias>? postMedia;
+  String? expirationDate;
+  String? expirationTime;
+  int? votesCount;
+  int? allowMultiSelect;
+  GlobalPollModel? pollModel;
   UserGlobal? user;
   String? createdAt;
   String? updatedAt;
@@ -85,6 +98,11 @@ class GlobalTimelineModel {
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
     map['comment_status'] = commentStatus;
+    map['expiration_date'] = expirationDate;
+    map['expiration_time'] = expirationTime;
+    map['votes_count'] = votesCount;
+    map['allow_multiselect'] = allowMultiSelect;
+    map['pole_question'] = pollModel?.toJson();
 
     if (user != null) {
       map['userable_object'] = user?.toJson();

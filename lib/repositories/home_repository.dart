@@ -57,8 +57,8 @@ class HomeRepository extends ApiHelper {
       } else {
         fields.addAll({
           "poll[question]": createPostModel.pollQuestion ?? "",
-          "poll[expiration_date]": createPostModel.pollQuestion ?? "",
-          "poll[expiration_time]": createPostModel.pollQuestion ?? "",
+          "poll[expiration_date]": createPostModel.pollExpirationDate ?? "",
+          "poll[expiration_time]": createPostModel.pollExpirationTime ?? "",
         });
         for (int i = 0; i < createPostModel.pollAnswers!.length; i++) {
           fields.addAll({"poll[answers][$i]": createPostModel.pollAnswers![i]});

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
@@ -19,6 +20,7 @@ import 'package:select_elect/model/global/timeline_models/global_timeline_model.
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
+import 'package:select_elect/screens/components/news_feed_widgets/poll_widget.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/post_caption_widget.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/post_media_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -32,7 +34,7 @@ class NewsFeedWidget extends StatelessWidget {
   final bool? isLocked, isIssue, isLiked;
   final Function()? captionReadLessOnTap;
   final Function()? captionReadMoreOnTap;
-  final Function()? likeOnTap, commentOnTap;
+  final Function()? likeOnTap;
   final GlobalTimelineModel? globalTimelineModel;
   final PageTypeEnums? pageTypeEnums;
   final TimelineTypeEnums timelineTypeEnum;
@@ -51,7 +53,6 @@ class NewsFeedWidget extends StatelessWidget {
       this.pageTypeEnums,
       this.likeOnTap,
       this.isLiked = false,
-      this.commentOnTap,
       required this.index,
       required this.timelineTypeEnum})
       : super(key: key);
@@ -61,7 +62,7 @@ class NewsFeedWidget extends StatelessWidget {
     return Container(
       color: AppColors.background,
       child: Padding(
-        padding: EdgeInsets.all(16.h),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
@@ -182,8 +183,8 @@ class NewsFeedWidget extends StatelessWidget {
                 ),
                 CommonIconButton(
                   onTap: () {
-                    Util.feedPostActionButtonSheet(context,
-                        globalTimelineModel!, commentOnTap, timelineTypeEnum,
+                    Util.feedPostActionButtonSheet(
+                        context, globalTimelineModel!, timelineTypeEnum,
                         fromProfile: fromProfile);
                   },
                   svg: AppAssets.menu,
@@ -192,54 +193,72 @@ class NewsFeedWidget extends StatelessWidget {
                 )
               ],
             ),
-            if (globalTimelineModel?.description?.isNotEmpty ?? false)
-              WidgetSpacer(
-                height: 12.h,
-              ),
-            PostCaptionWidget(
-              isIssue: isIssue,
-              issueText: globalTimelineModel?.description ?? issueTxt ?? "",
-              readLessOnTap: captionReadLessOnTap,
-              isExpanded: globalTimelineModel?.isExpanded,
-              readMoreOnTap: captionReadMoreOnTap,
-            ),
-            if (globalTimelineModel?.description?.isNotEmpty ?? false)
-              WidgetSpacer(
-                height: 12.h,
-              ),
-            if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
-              PostMediaWidget(
-                postMedia: globalTimelineModel!.postMedia!,
-                globalTimelineModel: globalTimelineModel,
-                mediaOnTap: () {
-                  Get.put(MediaPreviewController());
-                  Get.find<MediaPreviewController>()
-                      .updateGlobalTimelineModel(globalTimelineModel!);
-                  Get.find<MediaPreviewController>().update();
-                  Get.toNamed(routeImagePostPreview);
-                },
-                onPageChanged: (int page) {
-                  if (pageTypeEnums == null) {
-                    Get.find<HomeController>()
-                        .onPageViewChange(page, globalTimelineModel);
-                  } else if (pageTypeEnums == PageTypeEnums.Politician) {
-                    Get.find<PoliticianController>()
-                        .onPageViewChange(page, globalTimelineModel);
-                  } else if (pageTypeEnums == PageTypeEnums.Political_Party ||
-                      pageTypeEnums == PageTypeEnums.Organization) {
-                    Get.find<PartyController>()
-                        .onPageViewChange(page, globalTimelineModel);
+            if (globalTimelineModel?.pollModel != null)
+              Column(
+                children: [
+                  WidgetSpacer(
+                    height: 6.h,
+                  ),
+                  PollWidget(
+                    globalTimelineModel: globalTimelineModel!,
+                  ),
+                ],
+              )
+            else
+              Column(
+                children: [
+                  if (globalTimelineModel?.description?.isNotEmpty ?? false)
+                    WidgetSpacer(
+                      height: 12.h,
+                    ),
+                  PostCaptionWidget(
+                    isIssue: isIssue,
+                    issueText:
+                        globalTimelineModel?.description ?? issueTxt ?? "",
+                    readLessOnTap: captionReadLessOnTap,
+                    isExpanded: globalTimelineModel?.isExpanded,
+                    readMoreOnTap: captionReadMoreOnTap,
+                  ),
+                  if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
+                    WidgetSpacer(
+                      height: 12.h,
+                    ),
+                  if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
+                    PostMediaWidget(
+                      postMedia: globalTimelineModel!.postMedia!,
+                      globalTimelineModel: globalTimelineModel,
+                      mediaOnTap: () {
+                        Get.put(MediaPreviewController());
+                        Get.find<MediaPreviewController>()
+                            .updateGlobalTimelineModel(globalTimelineModel!);
+                        Get.find<MediaPreviewController>().update();
+                        Get.toNamed(routeImagePostPreview);
+                      },
+                      onPageChanged: (int page) {
+                        if (pageTypeEnums == null) {
+                          Get.find<HomeController>()
+                              .onPageViewChange(page, globalTimelineModel);
+                        } else if (pageTypeEnums == PageTypeEnums.Politician) {
+                          Get.find<PoliticianController>()
+                              .onPageViewChange(page, globalTimelineModel);
+                        } else if (pageTypeEnums ==
+                                PageTypeEnums.Political_Party ||
+                            pageTypeEnums == PageTypeEnums.Organization) {
+                          Get.find<PartyController>()
+                              .onPageViewChange(page, globalTimelineModel);
 
-                    ///TODO of party and organization timeline media page view
-                  } else if (pageTypeEnums == PageTypeEnums.Business) {
-                    // Get.find<VendorController>()
-                    //     .onPageViewChange(page, globalTimelineModel);
-                    ///TODO of vendor timeline media page view
-                  } else {
-                    Get.find<ProfileViewController>()
-                        .onPageViewChange(page, globalTimelineModel, index);
-                  }
-                },
+                          ///TODO of party and organization timeline media page view
+                        } else if (pageTypeEnums == PageTypeEnums.Business) {
+                          // Get.find<VendorController>()
+                          //     .onPageViewChange(page, globalTimelineModel);
+                          ///TODO of vendor timeline media page view
+                        } else {
+                          Get.find<ProfileViewController>().onPageViewChange(
+                              page, globalTimelineModel, index);
+                        }
+                      },
+                    ),
+                ],
               ),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -263,21 +282,28 @@ class NewsFeedWidget extends StatelessWidget {
                   },
                   iconOnTap: likeOnTap,
                 ),
-                GestureDetector(
-                  onTap: commentOnTap,
-                  child: IconButtonWithCount(
-                    iconWidth: 22.w,
-                    iconHeight: 20.h,
-                    iconPath: AppAssets.comment,
-                    iconPadding: EdgeInsets.only(
-                        left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
-                    textPadding: EdgeInsets.only(
-                        left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
-                    countWithUnit:
-                        globalTimelineModel?.commentsCount?.toString() ?? "0",
-                    color: AppColors.generalSecondary,
-                  ),
-                ),
+                if (globalTimelineModel?.pollModel == null)
+                  GestureDetector(
+                    onTap: () {
+                      Get.put(CommentsController());
+                      Get.find<CommentsController>()
+                          .goToCommentsScreen(globalTimelineModel!);
+                    },
+                    child: IconButtonWithCount(
+                      iconWidth: 22.w,
+                      iconHeight: 20.h,
+                      iconPath: AppAssets.comment,
+                      iconPadding: EdgeInsets.only(
+                          left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
+                      textPadding: EdgeInsets.only(
+                          left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
+                      countWithUnit:
+                          globalTimelineModel?.commentsCount?.toString() ?? "0",
+                      color: AppColors.generalSecondary,
+                    ),
+                  )
+                else
+                  const SizedBox(),
                 IconButtonWithCount(
                   textOnTap: () {
                     // Get.toNamed(routePostInfo);

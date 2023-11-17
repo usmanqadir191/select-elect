@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
-import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class UserTimeLine extends StatelessWidget {
@@ -118,12 +117,6 @@ class UserTimeLine extends StatelessWidget {
                                         .userProfileDetailsList[profileIndex]
                                         .timelineListing![index]
                                         .id!);
-                          },
-                          commentOnTap: () {
-                            Get.toNamed(routeCommentsScreen,
-                                arguments: profileViewController
-                                    .userProfileDetailsList[profileIndex]
-                                    .timelineListing?[index]);
                           },
                           pageTypeEnums: PageTypeEnums.User,
                         ),

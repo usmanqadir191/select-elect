@@ -11,15 +11,16 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
-import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class PartyTimeLine extends StatelessWidget {
   final bool? fromProfile;
   final bool? isPrivateView;
 
-  const PartyTimeLine({super.key, this.fromProfile, this.isPrivateView = false});
+  const PartyTimeLine(
+      {super.key, this.fromProfile, this.isPrivateView = false});
 
   @override
   Widget build(BuildContext context) {
@@ -77,8 +78,10 @@ class PartyTimeLine extends StatelessWidget {
                             title: returnNameForPost(
                                 partyController.timelineListing?[index].user,
                                 partyController.timelineListing?[index].page),
-                            globalTimelineModel: partyController.timelineListing?[index],
-                            isLiked: partyController.timelineListing?[index].isLiked,
+                            globalTimelineModel:
+                                partyController.timelineListing?[index],
+                            isLiked:
+                                partyController.timelineListing?[index].isLiked,
                             captionReadMoreOnTap: () {
                               partyController.readMorePostCaption(
                                   partyController.timelineListing?[index]);
@@ -88,15 +91,14 @@ class PartyTimeLine extends StatelessWidget {
                                   partyController.timelineListing?[index]);
                             },
                             likeOnTap: () {
-                              partyController.timelineListing?[index].isLiked == true
+                              partyController.timelineListing?[index].isLiked ==
+                                      true
                                   ? Get.find<HomeController>().unlikeAPost(
-                                      partyController.timelineListing![index].id!)
+                                      partyController
+                                          .timelineListing![index].id!)
                                   : Get.find<HomeController>().likeAPost(
-                                      partyController.timelineListing![index].id!);
-                            },
-                            commentOnTap: () {
-                              Get.toNamed(routeCommentsScreen,
-                                  arguments: partyController.timelineListing![index]);
+                                      partyController
+                                          .timelineListing![index].id!);
                             },
                             pageTypeEnums: partyController.isParty.isTrue
                                 ? PageTypeEnums.Political_Party
@@ -116,7 +118,8 @@ class PartyTimeLine extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Container(
-                      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      decoration:
+                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
                         CustomBoxShadow.boxShadow(
                             color: AppColors.primary700.withOpacity(
                               0.32,
@@ -127,9 +130,15 @@ class PartyTimeLine extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
-                          Get.find<HomeController>().createPostModel.value.typeId =
+                          Get.find<HomeController>()
+                                  .createPostModel
+                                  .value
+                                  .typeId =
                               partyController.partyDetail?.page?.user!.id!;
-                          Get.find<HomeController>().createPostModel.value.pageType =
+                          Get.find<HomeController>()
+                                  .createPostModel
+                                  .value
+                                  .pageType =
                               partyController.isParty.isTrue
                                   ? PageTypeEnums.Political_Party
                                   : PageTypeEnums.Organization;

@@ -635,7 +635,6 @@ class VendorController extends GetxController
 
   addUpProductDetailToLocal(
       dynamic value, ProductDetailsEnums productDetailEnums) {
-    localCreateProduct.value ??= LocalAddProduct();
     log("addedd");
     switch (productDetailEnums) {
       case ProductDetailsEnums.name:
@@ -958,15 +957,16 @@ class VendorController extends GetxController
         if (generalResponseModel?.status?.success == true) {
           if (businessSearchPagination.currentPage != 1) {
             myBusinessSearch?.addAll(List<GlobalVendorModel>.from(
-                    generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
-                .toList());
+                generalResponseModel?.data
+                    .map((e) => GlobalVendorModel.fromJson(e))).toList());
           } else {
-            myBusinessSearch = List<GlobalVendorModel>.from(
-                    generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
-                .toList();
+            myBusinessSearch = List<GlobalVendorModel>.from(generalResponseModel
+                ?.data
+                .map((e) => GlobalVendorModel.fromJson(e))).toList();
           }
           if (generalResponseModel?.globalPaginationModel != null) {
-            businessSearchPagination = generalResponseModel!.globalPaginationModel!;
+            businessSearchPagination =
+                generalResponseModel!.globalPaginationModel!;
           }
           update();
         } else if (generalResponseModel?.status?.success == false &&
@@ -1318,7 +1318,6 @@ class VendorController extends GetxController
     } catch (e) {
       log("exception in get products => ${e.toString()}");
     }
-    globalProductList.value ??= <GlobalProductModel>[].obs;
     update();
   }
 

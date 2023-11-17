@@ -593,14 +593,22 @@ class HomeController extends GetxController
   ///reset local comment model
   ///
   resetLocalCommentModel() {
-    Get.find<CommentsController>().commentLocaleModel.value.parentId = null;
-    Get.find<CommentsController>().commentLocaleModel.value.id = null;
-    Get.find<CommentsController>().commentLocaleModel.value.text = null;
-    Get.find<CommentsController>().commentLocaleModel.value.commentImage = null;
-    Get.find<CommentsController>().commentLocaleModel.value.isLongPress = null;
-    Get.find<CommentsController>().commentLocaleModel.value.isReply = null;
-    Get.find<CommentsController>().commentLocaleModel.value.replyingTo = null;
-    Get.find<CommentsController>().update();
+    CommentsController comController = Get.find<CommentsController>();
+    comController
+        .commentsHistoryListing.last.commentLocaleModel.value.parentId = null;
+    comController.commentsHistoryListing.last.commentLocaleModel.value.id =
+        null;
+    comController.commentsHistoryListing.last.commentLocaleModel.value.text =
+        null;
+    comController.commentsHistoryListing.last.commentLocaleModel.value
+        .commentImage = null;
+    comController.commentsHistoryListing.last.commentLocaleModel.value
+        .isLongPress = null;
+    comController.commentsHistoryListing.last.commentLocaleModel.value.isReply =
+        null;
+    comController
+        .commentsHistoryListing.last.commentLocaleModel.value.replyingTo = null;
+    comController.update();
   }
 
   ///get current position if any
@@ -957,6 +965,14 @@ class HomeController extends GetxController
         yyyy,
       ]);
       createPostModel.value.pollExpirationDate = pollExpireDate.text;
+      createPostModel.value.pollExpirationDate =
+          functionToFormatTheDate(parse.toString(), [
+        yyyy,
+        '-',
+        mm,
+        '-',
+        dd,
+      ]);
       update();
     }
   }
@@ -995,8 +1011,9 @@ class HomeController extends GetxController
     );
     if (time != null) {
       pollExpireTime.text = time.format(context);
-      createPostModel.value.pollExpirationTime = pollExpireTime.text;
-      log("${time.format(context)}");
+      createPostModel.value.pollExpirationTime =
+          functionToFormatTheTime(time, context);
+      log(createPostModel.value.pollExpirationTime!);
       update();
     }
   }
@@ -1119,7 +1136,6 @@ class HomeController extends GetxController
         postModel.pollAnswers = [];
         for (int i = 0; i < pollList.length; i++) {
           postModel.pollAnswers!.add(pollList[i].textEditingController!.text);
-          pollList[i].textEditingController!.dispose();
         }
       }
       log("answers length => ${postModel.pollAnswers?.length}");
@@ -1249,7 +1265,7 @@ class HomeController extends GetxController
     Util.showLoading(AppTexts.pleaseWait);
     try {
       if (postModel.deletedMedia?.isNotEmpty ?? false) {
-        GeneralResponseModel? response = await Get.find<CommonApiController>()
+        await Get.find<CommonApiController>()
             .deleteMediaRequestFunction(postModel.deletedMedia!);
       }
       GeneralResponseModel? generalResponseModel =

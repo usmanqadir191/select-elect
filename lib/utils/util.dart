@@ -1207,11 +1207,8 @@ class Util {
   }
 
   ///feed post reaction bottom sheet
-  static feedPostActionButtonSheet(
-      BuildContext context,
-      GlobalTimelineModel post,
-      Function()? commentOnTap,
-      TimelineTypeEnums timelineTypeEnum,
+  static feedPostActionButtonSheet(BuildContext context,
+      GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum,
       {bool? fromProfile = false}) {
     return Get.bottomSheet(
       Padding(
@@ -1223,9 +1220,8 @@ class Util {
           children: [
             listTileItemWidget(AppAssets.comment, AppTexts.comment, onTap: () {
               Navigator.pop(context);
-              if (commentOnTap != null) {
-                commentOnTap();
-              }
+              Get.put(CommentsController());
+              Get.find<CommentsController>().goToCommentsScreen(post);
             }),
             Padding(
               padding: EdgeInsets.symmetric(vertical: 4.h),
@@ -1394,11 +1390,14 @@ class Util {
               try {
                 CommentsController commentsController =
                     Get.find<CommentsController>();
-                commentsController.commentLocaleModel.value.isLongPress = false;
-                commentsController.commentLocaleModel.value.isReply = true;
-                commentsController.commentLocaleModel.value.parentId =
-                    commentModel.id!;
-                commentsController.commentLocaleModel.value.replyingTo =
+                commentsController.commentsHistoryListing.last
+                    .commentLocaleModel.value.isLongPress = false;
+                commentsController.commentsHistoryListing.last
+                    .commentLocaleModel.value.isReply = true;
+                commentsController.commentsHistoryListing.last
+                    .commentLocaleModel.value.parentId = commentModel.id!;
+                commentsController.commentsHistoryListing.last
+                        .commentLocaleModel.value.replyingTo =
                     "${commentModel.user?.firstName ?? ""} ${commentModel.user?.lastName ?? ""}";
                 Navigator.pop(context);
                 commentsController.update();
@@ -1428,7 +1427,8 @@ class Util {
                     try {
                       CommentsController commentsController =
                           Get.find<CommentsController>();
-                      commentsController.commentLocaleModel.value =
+                      commentsController.commentsHistoryListing.last
+                              .commentLocaleModel.value =
                           CommentModel(
                               id: commentModel.id.toString(),
                               userId: commentModel.userId,
@@ -1437,8 +1437,11 @@ class Util {
                               text: commentModel.commentText,
                               parentId: commentModel.parentId);
                       print(commentModel.toJson());
-                      commentsController.commentTextController.text =
-                          commentModel.commentText ?? "";
+                      commentsController
+                          .commentsHistoryListing
+                          .last
+                          .commentTextController
+                          .text = commentModel.commentText ?? "";
                       Navigator.pop(context);
                       commentsController.update();
                       FocusScope.of(context).requestFocus();

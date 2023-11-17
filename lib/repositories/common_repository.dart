@@ -480,4 +480,24 @@ class CommonRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///repo function to vote on a poll
+  ///
+  Future<GeneralResponseModel?>? repoFunctionToVoteOnPoll(
+      int userId, int pollQuestionId, int pollAnswerId) async {
+    try {
+      dynamic resultData = await super.post(
+          "voteOnPoll",
+          super.getApiUrls()[voteOnPoll]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "user_id": userId,
+        "poll_question_id": pollQuestionId,
+        "poll_answer_id": pollAnswerId,
+      });
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in vote on a poll repo => ${e.toString()}");
+      return null;
+    }
+  }
 }

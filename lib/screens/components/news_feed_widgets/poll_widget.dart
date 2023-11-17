@@ -1,15 +1,19 @@
-import "dart:developer";
-
 import "package:flutter/material.dart";
 import "package:flutter_polls/flutter_polls.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
+import "package:get/get.dart";
+import "package:select_elect/controller/common_api_controller.dart";
+import "package:select_elect/controller/user_controller.dart";
 import "package:select_elect/helpers/app_colors.dart";
 import "package:select_elect/helpers/app_text_style.dart";
+import "package:select_elect/model/global/timeline_models/global_timeline_model.dart";
 import "package:select_elect/screens/components/spacers/spacer.dart";
 import "package:select_elect/utils/extra_function.dart";
 
 class PollWidget extends StatelessWidget {
-  const PollWidget({super.key});
+  final GlobalTimelineModel globalTimelineModel;
+
+  const PollWidget({super.key, required this.globalTimelineModel});
 
   @override
   Widget build(BuildContext context) {
@@ -17,32 +21,44 @@ class PollWidget extends StatelessWidget {
       child: FlutterPolls(
         pollId: pollData['id'].toString(),
         onVoted: (PollOption pollOption, int newTotalVotes) async {
-          log("here");
-          print('Voted: ${pollOption.id}');
+          Get.find<CommonApiController>().voteOnPoll(
+              Get.find<UserController>().userModel.value.id!,
+              globalTimelineModel.pollModel!.id!,
+              int.parse(pollOption.id.toString()));
           return true;
         },
         pollOptionsBorderRadius: BorderRadius.circular(8.r),
         pollOptionsHeight: 48.h,
-        pollTitle: Text("Who would win the upcoming Presidential election 2024?",
-            style: AppTextStyle.bodyNormalRegular),
-        heightBetweenTitleAndOptions: 12.h,
+        pollTitle: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(
+                globalTimelineModel.pollModel?.question ?? "",
+                style: AppTextStyle.bodyNormalRegular,
+                textAlign: TextAlign.start,
+              ),
+            ),
+          ],
+        ),
+        heightBetweenTitleAndOptions: 8.h,
         pollOptions: List<PollOption>.from(
-          pollData['options'].map(
+          globalTimelineModel.pollModel!.poleAnswers!.map(
             (option) {
               var a = PollOption(
-                id: option['id'].toString(),
+                id: option.id.toString(),
                 title: Align(
                   alignment: Alignment.centerLeft,
                   child: Padding(
                     padding: EdgeInsets.only(left: 16.w),
                     child: Text(
-                      option['title'],
+                      option.answer!,
                       style: AppTextStyle.bodyNormalRegular,
                       textAlign: TextAlign.end,
                     ),
                   ),
                 ),
-                votes: option['votes'],
+                votes: 10,
               );
               return a;
             },

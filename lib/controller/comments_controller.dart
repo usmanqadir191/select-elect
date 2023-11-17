@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
@@ -17,46 +18,54 @@ import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/history_models/comments_history_model.dart';
 
 class CommentsController extends GetxController {
-  Rx<CommentModel> commentLocaleModel = CommentModel().obs;
-  TextEditingController commentTextController = TextEditingController();
-  Rx<FocusNode> focusNode = FocusNode().obs;
-  RxBool isBottomSheetOpened = false.obs;
-  GlobalTimelineModel? globalTimelineModel;
-
-  List<GlobalCommentModel>? commentsListing;
-  GlobalPaginationModel? commentsPagination = GlobalPaginationModel();
   List<CommentsHistoryModel> commentsHistoryListing = [];
 
-  CommentsController({required this.globalTimelineModel});
-
-  @override
-  void onInit() {
-    if (globalTimelineModel != null) {
-      log("getting comments");
-      getCommentsListingRequest(globalTimelineModel!.id!);
-      commentLocaleModel.value.postId = globalTimelineModel!.id!;
-    }
-    super.onInit();
-    ever(isBottomSheetOpened, (value) {
-      isBottomSheetOpened.value = value;
-    });
-  }
+  CommentsController();
 
   updateCommentLocaleModel(CommentModel commentModel) {
-    commentLocaleModel.value = commentModel;
+    commentsHistoryListing.last.commentLocaleModel.value = commentModel;
     update();
   }
 
   updateFocusNode(FocusNode focus) {
-    focusNode.value = focus;
+    commentsHistoryListing.last.focusNode.value = focus;
   }
 
   checkBottomSheetStatus() {
     if (Get.isBottomSheetOpen == true) {
-      isBottomSheetOpened.value = true;
+      commentsHistoryListing.last.isBottomSheetOpened.value = true;
     } else {
-      isBottomSheetOpened.value = false;
+      commentsHistoryListing.last.isBottomSheetOpened.value = false;
     }
+  }
+
+  goToCommentsScreen(GlobalTimelineModel globalTimelineModel) {
+    CommentsHistoryModel commentsHistoryModel = CommentsHistoryModel(
+        globalTimelineModel: globalTimelineModel,
+        commentLocaleModel: CommentModel(
+          postId: globalTimelineModel.id!,
+          userId: Get.find<UserController>().userModel.value.id!,
+        ).obs,
+        index:
+            commentsHistoryListing.isEmpty ? 0 : commentsHistoryListing.length,
+        commentTextController: TextEditingController(),
+        focusNode: FocusNode().obs,
+        isBottomSheetOpened: false.obs,
+        commentsPagination: GlobalPaginationModel(),
+        commentsScrollerController: ScrollController());
+    commentsHistoryListing.add(commentsHistoryModel);
+    getCommentsListingRequest(globalTimelineModel.id!);
+    Get.toNamed(routeCommentsScreen,
+            arguments: commentsHistoryListing.length - 1)
+        ?.then((value) {
+      commentsHistoryListing.last.commentsScrollerController.dispose();
+      commentsHistoryListing.last.commentTextController.dispose();
+      commentsHistoryListing.removeLast();
+      if (commentsHistoryListing.isEmpty) {
+        Get.delete<CommentsController>();
+      }
+    });
+    update();
   }
 
   ///function to get news feed listing for home page
@@ -65,25 +74,29 @@ class CommentsController extends GetxController {
     try {
       GeneralResponseModel? generalResponseModel =
           await Get.find<CommonApiController>().getCommentsListingRequest(
-              postId, updatePage! ? commentsPagination?.currentPage : null);
+              postId,
+              updatePage!
+                  ? commentsHistoryListing.last.commentsPagination?.currentPage
+                  : null);
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
-          commentsListing ??= [];
-          commentsListing!.addAll(List<GlobalCommentModel>.from(
-              generalResponseModel?.data
+          commentsHistoryListing.last.commentsListing ??= [];
+          commentsHistoryListing.last.commentsListing!.addAll(
+              List<GlobalCommentModel>.from(generalResponseModel?.data
                   .map((e) => GlobalCommentModel.fromJson(e))).toList());
         } else {
-          commentsListing = List<GlobalCommentModel>.from(generalResponseModel
-              ?.data
-              .map((e) => GlobalCommentModel.fromJson(e))).toList();
+          commentsHistoryListing.last.commentsListing =
+              List<GlobalCommentModel>.from(generalResponseModel?.data
+                  .map((e) => GlobalCommentModel.fromJson(e))).toList();
         }
-        commentsPagination = generalResponseModel?.globalPaginationModel ??
-            GlobalPaginationModel();
+        commentsHistoryListing.last.commentsPagination =
+            generalResponseModel?.globalPaginationModel ??
+                GlobalPaginationModel();
       }
     } catch (e) {
       log("Exception in parsing comments data=> ${e.toString()}");
     }
-    commentsListing ??= [];
+    commentsHistoryListing.last.commentsListing ??= [];
     update();
   }
 
@@ -97,26 +110,34 @@ class CommentsController extends GetxController {
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       if (parentId != null && parentId != 0) {
-        int? index =
-            commentsListing?.indexWhere((element) => element.id == parentId);
+        int? index = commentsHistoryListing.last.commentsListing
+            ?.indexWhere((element) => element.id == parentId);
         if (index != null && index != -1) {
-          int? replyIndex = commentsListing![index]
-              .replies
+          int? replyIndex = commentsHistoryListing
+              .last.commentsListing![index].replies
               ?.indexWhere((element) => element.id == commentId);
           if (replyIndex != null && replyIndex != -1) {
-            commentsListing?[index].replies![replyIndex].likesCount =
-                (commentsListing?[index].replies![replyIndex].likesCount ?? 0) +
-                    1;
-            commentsListing?[index].replies![replyIndex].isLiked = true;
+            commentsHistoryListing.last.commentsListing?[index]
+                .replies![replyIndex].likesCount = (commentsHistoryListing
+                        .last
+                        .commentsListing?[index]
+                        .replies![replyIndex]
+                        .likesCount ??
+                    0) +
+                1;
+            commentsHistoryListing.last.commentsListing?[index]
+                .replies![replyIndex].isLiked = true;
           }
         }
       } else {
-        int? index =
-            commentsListing?.indexWhere((element) => element.id == commentId);
+        int? index = commentsHistoryListing.last.commentsListing
+            ?.indexWhere((element) => element.id == commentId);
         if (index != null && index != -1) {
-          commentsListing?[index].likesCount =
-              (commentsListing?[index].likesCount ?? 0) + 1;
-          commentsListing?[index].isLiked = true;
+          commentsHistoryListing.last.commentsListing?[index].likesCount =
+              (commentsHistoryListing.last.commentsListing?[index].likesCount ??
+                      0) +
+                  1;
+          commentsHistoryListing.last.commentsListing?[index].isLiked = true;
         }
       }
       update();
@@ -133,26 +154,34 @@ class CommentsController extends GetxController {
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       if (parentId != null && parentId != 0) {
-        int? index =
-            commentsListing?.indexWhere((element) => element.id == parentId);
+        int? index = commentsHistoryListing.last.commentsListing
+            ?.indexWhere((element) => element.id == parentId);
         if (index != null && index != -1) {
-          int? replyIndex = commentsListing![index]
-              .replies
+          int? replyIndex = commentsHistoryListing
+              .last.commentsListing![index].replies
               ?.indexWhere((element) => element.id == commentId);
           if (replyIndex != null && replyIndex != -1) {
-            commentsListing?[index].replies![replyIndex].likesCount =
-                (commentsListing?[index].replies![replyIndex].likesCount ?? 0) -
-                    1;
-            commentsListing?[index].replies![replyIndex].isLiked = false;
+            commentsHistoryListing.last.commentsListing?[index]
+                .replies![replyIndex].likesCount = (commentsHistoryListing
+                        .last
+                        .commentsListing?[index]
+                        .replies![replyIndex]
+                        .likesCount ??
+                    0) -
+                1;
+            commentsHistoryListing.last.commentsListing?[index]
+                .replies![replyIndex].isLiked = false;
           }
         }
       } else {
-        int? index =
-            commentsListing?.indexWhere((element) => element.id == commentId);
+        int? index = commentsHistoryListing.last.commentsListing
+            ?.indexWhere((element) => element.id == commentId);
         if (index != null && index != -1) {
-          commentsListing?[index].likesCount =
-              (commentsListing?[index].likesCount ?? 0) - 1;
-          commentsListing?[index].isLiked = false;
+          commentsHistoryListing.last.commentsListing?[index].likesCount =
+              (commentsHistoryListing.last.commentsListing?[index].likesCount ??
+                      0) -
+                  1;
+          commentsHistoryListing.last.commentsListing?[index].isLiked = false;
         }
       }
       update();
@@ -165,12 +194,11 @@ class CommentsController extends GetxController {
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().addCommentRequest(commentModel);
     if (generalResponse?.status?.success == true) {
-      int? index = commentsListing
+      int? index = commentsHistoryListing.last.commentsListing
           ?.indexWhere((element) => element.id == commentModel.parentId);
       if (index != null && index != -1) {
-        commentsListing?[index].replies ??= [];
-        commentsListing?[index]
-            .replies!
+        commentsHistoryListing.last.commentsListing?[index].replies ??= [];
+        commentsHistoryListing.last.commentsListing?[index].replies!
             .add(GlobalCommentModel.fromJson(generalResponse!.data));
       }
       resetLocalCommentModel();
@@ -186,23 +214,23 @@ class CommentsController extends GetxController {
             .updateCommentRequest(commentModel);
     if (generalResponse?.status?.success == true) {
       if (commentModel.parentId == null || commentModel.parentId == 0) {
-        int? index = commentsListing
+        int? index = commentsHistoryListing.last.commentsListing
             ?.indexWhere((element) => element.id.toString() == commentModel.id);
         if (index != null && index != -1) {
-          commentsListing ??= [];
-          commentsListing!.removeAt(index);
-          commentsListing!.insert(
+          commentsHistoryListing.last.commentsListing ??= [];
+          commentsHistoryListing.last.commentsListing!.removeAt(index);
+          commentsHistoryListing.last.commentsListing!.insert(
               index, GlobalCommentModel.fromJson(generalResponse!.data));
         }
       } else {
-        int? index = commentsListing
+        int? index = commentsHistoryListing.last.commentsListing
             ?.indexWhere((element) => element.id == commentModel.parentId);
         if (index != null && index != -1) {
-          commentsListing?[index].replies ??= [];
-          commentsListing?[index].replies!.removeWhere(
-              (element) => element.id.toString() == commentModel.id);
-          commentsListing?[index]
-              .replies!
+          commentsHistoryListing.last.commentsListing?[index].replies ??= [];
+          commentsHistoryListing.last.commentsListing?[index].replies!
+              .removeWhere(
+                  (element) => element.id.toString() == commentModel.id);
+          commentsHistoryListing.last.commentsListing?[index].replies!
               .insert(0, GlobalCommentModel.fromJson(generalResponse!.data));
         }
       }
@@ -218,19 +246,20 @@ class CommentsController extends GetxController {
         await Get.find<CommonApiController>().deleteCommentRequest(id);
     if (generalResponse?.status?.success == true) {
       if (parentId != null && parentId != 0) {
-        int? index =
-            commentsListing?.indexWhere((element) => element.id == parentId);
+        int? index = commentsHistoryListing.last.commentsListing
+            ?.indexWhere((element) => element.id == parentId);
         if (index != null && index != -1) {
-          commentsListing?[index].replies ??= [];
-          commentsListing?[index]
-              .replies!
+          commentsHistoryListing.last.commentsListing?[index].replies ??= [];
+          commentsHistoryListing.last.commentsListing?[index].replies!
               .removeWhere((element) => element.id == id);
         }
       } else {
-        int? index = commentsListing?.indexWhere((element) => element.id == id);
+        int? index = commentsHistoryListing.last.commentsListing
+            ?.indexWhere((element) => element.id == id);
         if (index != null && index != -1) {
-          int? postId = commentsListing?[index].postId;
-          commentsListing?.removeAt(index);
+          int? postId =
+              commentsHistoryListing.last.commentsListing?[index].postId;
+          commentsHistoryListing.last.commentsListing?.removeAt(index);
           deleteCommentEffectForNewsFeedANDTimelines(postId!);
         }
       }
@@ -241,16 +270,14 @@ class CommentsController extends GetxController {
   ///reset local comment model
   ///
   resetLocalCommentModel() {
-    commentLocaleModel.value.id = null;
-    commentLocaleModel.value.userId = null;
-    commentLocaleModel.value.parentId = null;
-    commentLocaleModel.value.id = null;
-    commentLocaleModel.value.text = null;
-    commentLocaleModel.value.commentImage = null;
-    commentLocaleModel.value.isLongPress = null;
-    commentLocaleModel.value.isReply = null;
-    commentLocaleModel.value.replyingTo = null;
-    commentTextController.clear();
+    commentsHistoryListing.last.commentLocaleModel.value.id = null;
+    commentsHistoryListing.last.commentLocaleModel.value.parentId = null;
+    commentsHistoryListing.last.commentLocaleModel.value.text = null;
+    commentsHistoryListing.last.commentLocaleModel.value.commentImage = null;
+    commentsHistoryListing.last.commentLocaleModel.value.isLongPress = null;
+    commentsHistoryListing.last.commentLocaleModel.value.isReply = null;
+    commentsHistoryListing.last.commentLocaleModel.value.replyingTo = null;
+    commentsHistoryListing.last.commentTextController.clear();
     update();
   }
 

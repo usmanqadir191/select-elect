@@ -868,4 +868,31 @@ class CommonApiController extends GetxController implements GetxService {
     Util.dismiss();
     return null;
   }
+
+  ///api function to vote on poll
+  ///
+  Future<GeneralResponseModel?> voteOnPoll(
+      int userId, int pollQuestionId, int pollAnswerId) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .repoFunctionToVoteOnPoll(userId, pollQuestionId, pollAnswerId);
+      if (generalResponseModel?.status?.success == true) {
+        // Get.find<PostSynchronizationController>().postCommentsOnOffChangeEffect(
+        //     postId, timelineTypeEnum, commentStatus);
+        Util.dismiss();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("Exception in on/off comments request => ${e.toString()}");
+      Util.dismiss();
+    }
+    Util.dismiss();
+    return null;
+  }
 }

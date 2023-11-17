@@ -12,6 +12,8 @@ class CommentsHistoryModel {
   RxBool isBottomSheetOpened = false.obs;
   GlobalTimelineModel? globalTimelineModel;
   List<GlobalCommentModel>? commentsListing;
+  int index;
+  ScrollController commentsScrollerController = ScrollController();
   GlobalPaginationModel? commentsPagination = GlobalPaginationModel();
 
   CommentsHistoryModel(
@@ -21,5 +23,7 @@ class CommentsHistoryModel {
       required this.isBottomSheetOpened,
       this.globalTimelineModel,
       this.commentsListing,
+      required this.index,
+      required this.commentsScrollerController,
       this.commentsPagination});
 }

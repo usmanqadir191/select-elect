@@ -20,6 +20,7 @@ import 'package:select_elect/utils/util.dart';
 
 class BusinessSearch extends StatelessWidget {
   BusinessSearch({super.key});
+
   TextEditingController searchText = TextEditingController();
 
   @override
@@ -31,7 +32,8 @@ class BusinessSearch extends StatelessWidget {
         appBar: customAppBar(
             onLeadingTap: () {
               Get.back();
-              vendorController.businessSearchModel.value = BusinessSearchModel();
+              vendorController.businessSearchModel.value =
+                  BusinessSearchModel();
               vendorController.myBusinessSearch = null;
               vendorController.update();
             },
@@ -55,7 +57,8 @@ class BusinessSearch extends StatelessWidget {
               },
               autoFocused: false,
               prefixWidth: 10,
-              contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
               fillColor: AppColors.generalBG1,
               onSaved: (value) {},
               validator: (value) {
@@ -78,12 +81,14 @@ class BusinessSearch extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.only(left: 16.w, right: 16.w),
                 children: [
-                  if (vendorController.businessSearchModel.value.isUnionShop == 1)
+                  if (vendorController.businessSearchModel.value.isUnionShop ==
+                      1)
                     JobFilterFilled(
                         text: AppTexts.unionShop,
                         isShowIcon: false,
                         onTap: () {
-                          vendorController.businessSearchModel.value.isUnionShop = null;
+                          vendorController
+                              .businessSearchModel.value.isUnionShop = null;
                           vendorController.update();
                         })
                   else
@@ -91,23 +96,29 @@ class BusinessSearch extends StatelessWidget {
                         text: AppTexts.unionShop,
                         showIcon: false,
                         onTap: () {
-                          vendorController.businessSearchModel.value.isUnionShop = 1;
+                          vendorController
+                              .businessSearchModel.value.isUnionShop = 1;
                           vendorController.update();
                           vendorController.getBusinessSearchListingRequest();
                         }),
                   WidgetSpacer(
                     width: 8.w,
                   ),
-                  if (vendorController.businessSearchModel.value.stateId != null ||
+                  if (vendorController.businessSearchModel.value.stateId !=
+                          null ||
                       vendorController.businessSearchModel.value.cityId != null)
                     JobFilterFilled(
                         text:
                             "${vendorController.businessSearchModel.value.stateName ?? ""} ${vendorController.businessSearchModel.value.stateName != null && vendorController.businessSearchModel.value.stateName!.isNotEmpty && vendorController.businessSearchModel.value.cityName != null && vendorController.businessSearchModel.value.cityName!.isNotEmpty ? "," : ""} ${vendorController.businessSearchModel.value.cityName ?? ""}",
                         onTap: () {
-                          vendorController.businessSearchModel.value.stateId = null;
-                          vendorController.businessSearchModel.value.cityId = null;
-                          vendorController.businessSearchModel.value.cityName = null;
-                          vendorController.businessSearchModel.value.stateName = null;
+                          vendorController.businessSearchModel.value.stateId =
+                              null;
+                          vendorController.businessSearchModel.value.cityId =
+                              null;
+                          vendorController.businessSearchModel.value.cityName =
+                              null;
+                          vendorController.businessSearchModel.value.stateName =
+                              null;
                           vendorController.cityList.clear();
                           vendorController.update();
                         })
@@ -138,11 +149,13 @@ class BusinessSearch extends StatelessWidget {
                       ? const Expanded(
                           child: NoDataFound(
                               title: "No Data Found ",
-                              subTitle: "We cannot find any matches for you search term"),
+                              subTitle:
+                                  "We cannot find any matches for you search term"),
                         )
                       : Expanded(
                           child: ListView.builder(
-                            itemCount: vendorController.myBusinessSearch?.length,
+                            itemCount:
+                                vendorController.myBusinessSearch?.length,
                             shrinkWrap: true,
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
                             physics: const BouncingScrollPhysics(),
@@ -152,7 +165,8 @@ class BusinessSearch extends StatelessWidget {
                                 child: CommonDiscoverCard(
                                   isPolitician: false,
                                   partyName: "",
-                                  name: vendorController.myBusinessSearch?[index].name ??
+                                  name: vendorController
+                                          .myBusinessSearch?[index].name ??
                                       "",
                                   followers:
                                       '${vendorController.myBusinessSearch?[index].page?.user?.followersCount ?? 0}',

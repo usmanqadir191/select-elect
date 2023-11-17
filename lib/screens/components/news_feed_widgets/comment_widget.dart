@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/post_statistics_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -38,24 +39,35 @@ class CommentWidget extends StatelessWidget {
             lineWidth: 1),
         avatarRoot: (context, data) => PreferredSize(
               preferredSize: Size(40.w, 40.h),
-              child: UserAvatar(
-                radius: 20.h,
-                imagePath: data?[index!].user?.profileImage,
-                errorText: splitFullNameToFirstAndLastName(
-                    "${data?[index!].user?.firstName ?? ""} ${data?[index!].user?.lastName ?? ""}"),
+              child: GestureDetector(
+                onTap: () {
+                  Get.put(ProfileViewController());
+                  Get.find<ProfileViewController>().goToUserDetailsScreen(
+                      data![index!].user!,
+                      isPublicView: data[index!].user?.id !=
+                              Get.find<UserController>().userModel.value.id
+                          ? true
+                          : false);
+                },
+                child: UserAvatar(
+                  radius: 20.h,
+                  imagePath: data?[index!].user?.profileImage,
+                  errorText: splitFullNameToFirstAndLastName(
+                      "${data?[index!].user?.firstName ?? ""} ${data?[index!].user?.lastName ?? "@"}"),
+                ),
               ),
             ),
-        avatarChild: (context, data) =>
-            PreferredSize(preferredSize: Size(0.w, 40.h), child: SizedBox()
-                // UserAvatar(
-                //   radius: 20.h,
-                //   imagePath: data.user?.profileImage,
-                //   errorText: splitFullNameToFirstAndLastName(
-                //       (data.user?.firstName ?? "@") +
-                //           " " +
-                //           (data.user?.lastName ?? "")),
-                // ),
-                ),
+        avatarChild: (context, data) => PreferredSize(
+            preferredSize: Size(0.w, 40.h), child: const SizedBox()
+            // UserAvatar(
+            //   radius: 20.h,
+            //   imagePath: data.user?.profileImage,
+            //   errorText: splitFullNameToFirstAndLastName(
+            //       (data.user?.firstName ?? "@") +
+            //           " " +
+            //           (data.user?.lastName ?? "")),
+            // ),
+            ),
         contentChild: (context, data) {
           return CommentWidget(
             comment: data,
@@ -98,8 +110,10 @@ class CommentContent extends StatelessWidget {
           GestureDetector(
             onTap: () {},
             onLongPress: () {
-              commentsCon.commentLocaleModel.value.isLongPress = true;
-              commentsCon.commentLocaleModel.value.isReply = false;
+              commentsCon.commentsHistoryListing.last.commentLocaleModel.value
+                  .isLongPress = true;
+              commentsCon.commentsHistoryListing.last.commentLocaleModel.value
+                  .isReply = false;
               commentsCon.update();
               if (commentModel?.createdBy ==
                   Get.find<UserController>().userModel.value.id) {
@@ -113,7 +127,9 @@ class CommentContent extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(8.h),
               decoration: BoxDecoration(
-                  color: commentsCon.commentLocaleModel.value.id == id
+                  color: commentsCon.commentsHistoryListing.last
+                              .commentLocaleModel.value.id ==
+                          id
                       ? AppColors.primary100
                       : AppColors.generalBG1,
                   borderRadius: BorderRadius.circular(kBorderRadius8)),
@@ -200,12 +216,18 @@ class CommentContent extends StatelessWidget {
                     ),
                     IconButtonWithCount(
                       textOnTap: () {
-                        commentsCon.commentLocaleModel.value.isLongPress =
-                            false;
-                        commentsCon.commentLocaleModel.value.isReply = true;
-                        commentsCon.commentLocaleModel.value.parentId =
-                            commentModel!.id!;
-                        commentsCon.commentLocaleModel.value.replyingTo =
+                        commentsCon.commentsHistoryListing.last
+                            .commentLocaleModel.value.isLongPress = false;
+                        commentsCon.commentsHistoryListing.last
+                            .commentLocaleModel.value.isReply = true;
+                        commentsCon
+                            .commentsHistoryListing
+                            .last
+                            .commentLocaleModel
+                            .value
+                            .parentId = commentModel!.id!;
+                        commentsCon.commentsHistoryListing.last
+                                .commentLocaleModel.value.replyingTo =
                             "${commentModel?.user?.firstName ?? ""} ${commentModel?.user?.lastName ?? ""}";
                         commentsCon.update();
                       },

@@ -11,8 +11,8 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
-import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class BusinessTimeLine extends StatelessWidget {
@@ -76,26 +76,28 @@ class BusinessTimeLine extends StatelessWidget {
                             title: returnNameForPost(
                                 businessController.timelinePosts?[index].user,
                                 businessController.timelinePosts?[index].page),
-                            globalTimelineModel: businessController.timelinePosts?[index],
+                            globalTimelineModel:
+                                businessController.timelinePosts?[index],
                             captionReadMoreOnTap: () {
                               // businessController.readMorePostCaption(
                               //     businessController.timelinePosts?[index]);
                             },
-                            isLiked: businessController.timelinePosts?[index].isLiked,
+                            isLiked: businessController
+                                .timelinePosts?[index].isLiked,
                             captionReadLessOnTap: () {
                               // businessController.readLessPostCaption(
                               //     businessController.timelinePosts?[index]);
                             },
                             likeOnTap: () {
-                              businessController.timelinePosts?[index].isLiked == true
+                              businessController
+                                          .timelinePosts?[index].isLiked ==
+                                      true
                                   ? Get.find<HomeController>().unlikeAPost(
-                                      businessController.timelinePosts![index].id!)
+                                      businessController
+                                          .timelinePosts![index].id!)
                                   : Get.find<HomeController>().likeAPost(
-                                      businessController.timelinePosts![index].id!);
-                            },
-                            commentOnTap: () {
-                              Get.toNamed(routeCommentsScreen,
-                                  arguments: businessController.timelinePosts![index]);
+                                      businessController
+                                          .timelinePosts![index].id!);
                             },
                             pageTypeEnums: PageTypeEnums.Politician,
                           ),
@@ -113,7 +115,8 @@ class BusinessTimeLine extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Container(
-                      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      decoration:
+                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
                         CustomBoxShadow.boxShadow(
                             color: AppColors.primary700.withOpacity(
                               0.32,
@@ -124,10 +127,16 @@ class BusinessTimeLine extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
-                          Get.find<HomeController>().createPostModel.value.typeId =
-                              businessController.vendorOrBusinessDetail?.page?.user!.id!;
-                          Get.find<HomeController>().createPostModel.value.pageType =
-                              PageTypeEnums.Politician;
+                          Get.find<HomeController>()
+                                  .createPostModel
+                                  .value
+                                  .typeId =
+                              businessController
+                                  .vendorOrBusinessDetail?.page?.user!.id!;
+                          Get.find<HomeController>()
+                              .createPostModel
+                              .value
+                              .pageType = PageTypeEnums.Politician;
                           Get.toNamed(routeCreatePost);
                         },
                         svg: AppAssets.add,
