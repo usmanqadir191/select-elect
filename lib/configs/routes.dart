@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/Order_Controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/controller/cart_controller.dart';
 import 'package:select_elect/controller/comments_controller.dart';
@@ -36,6 +37,7 @@ import 'package:select_elect/screens/business/add_business/vendor_form_scucess.d
 import 'package:select_elect/screens/business/add_business/vendor_verify_document.dart';
 import 'package:select_elect/screens/business/business_screen.dart';
 import 'package:select_elect/screens/business/business_search/business_search.dart';
+import 'package:select_elect/screens/business/cart/inquiry_sent_success.dart';
 import 'package:select_elect/screens/business/cart/send_inquiry.dart';
 import 'package:select_elect/screens/business/cart/view_cart.dart';
 import 'package:select_elect/screens/business/edit_vendor/edit_vendor_profile.dart';
@@ -192,6 +194,7 @@ const routeBusinessSearch = '/routeBusinessSearch';
 const routeCreateProduct = '/routeCreateProduct';
 const routeViewCart = '/routeViewCart';
 const routeSendInquiry = '/routeSendInquiry';
+const routeSendInquirySuccess = '/routeSendInquirySuccess';
 const routeOrderListing = '/routeOrderListing';
 const routeOrderDetails = '/routeOrderDetails';
 const routeProductSearch = '/routeProductSearch';
@@ -748,14 +751,20 @@ class Routes {
     ),
     GetPage(
       name: routeSendInquiry,
-      page: () => const TKDismiss(SendInquiry()),
+      page: () => TKDismiss(SendInquiry()),
     ),
     GetPage(
-      name: routeOrderListing,
-      page: () => TKDismiss(OrderListing(
-        fromBusinessDrawer: Get.arguments as bool,
-      )),
+      name: routeSendInquirySuccess,
+      page: () => TKDismiss(InquirySentSuccessfully()),
     ),
+    GetPage(
+        name: routeOrderListing,
+        page: () => TKDismiss(OrderListing(
+              fromBusinessDrawer: Get.arguments as bool,
+            )),
+        binding: BindingsBuilder(() {
+          Get.put(OrderController(isPrivate: RxBool(Get.arguments as bool))).onInit();
+        })),
     GetPage(
       name: routeOrderDetails,
       page: () => TKDismiss(OrderDetails(

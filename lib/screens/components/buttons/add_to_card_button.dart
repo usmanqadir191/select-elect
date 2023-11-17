@@ -28,6 +28,7 @@ class AddToCartButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Material(
+            color: Colors.transparent,
             child: InkWell(
               onTap: minusOnTap,
               child: Padding(
@@ -47,6 +48,7 @@ class AddToCartButton extends StatelessWidget {
             style: AppTextStyle.bodySmallBold,
           ),
           Material(
+            color: Colors.transparent,
             child: InkWell(
               onTap: plusOnTap,
               child: Padding(

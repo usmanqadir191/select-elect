@@ -2,7 +2,7 @@ class LocalCreateOrderModel {
   String? note;
   String? amount;
   String? totalItems;
-  List<OrderItems>? orderItem;
+  List<Map>? orderItem;
 
   LocalCreateOrderModel({this.note, this.amount, this.totalItems, this.orderItem});
 }

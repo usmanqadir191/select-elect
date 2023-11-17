@@ -7,6 +7,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/add_to_card_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class CommonCartProduct extends StatelessWidget {
   final String imageUrl, productHeading, price, count;
@@ -38,7 +39,9 @@ class CommonCartProduct extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
                   child: CachedNetworkImage(
-                    imageUrl: imageUrl,
+                    imageUrl: imageUrl.contains("http")
+                        ? imageUrl
+                        : addBaseUrlToImagePath(imageUrl),
                     fit: BoxFit.cover,
                     height: 80.h,
                     width: 80.h,

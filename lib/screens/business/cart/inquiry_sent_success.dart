@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -46,7 +47,7 @@ class InquirySentSuccessfully extends StatelessWidget {
             ),
             MainButton(
                 onTap: () {
-                  Get.back();
+                  Get.until((route) => route.settings.name == routeViewVendor);
                 },
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                 isActive: true,

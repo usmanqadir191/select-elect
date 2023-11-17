@@ -5,6 +5,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 import '../../../helpers/app_assets.dart';
 
@@ -27,7 +28,7 @@ class CommonDetailItem extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(8.r),
             child: CachedNetworkImage(
-              imageUrl: imgUrl,
+              imageUrl: addBaseUrlToImagePath(imgUrl),
               fit: BoxFit.cover,
               height: 80.h,
               width: 80.h,
@@ -50,7 +51,8 @@ class CommonDetailItem extends StatelessWidget {
             children: [
               Text(
                 "${AppTexts.qty}: $qty",
-                style: AppTextStyle.captionMedium,
+                style: AppTextStyle.captionMedium
+                    .copyWith(color: AppColors.generalSecondary),
               ),
               Text(
                 heading,
@@ -58,7 +60,7 @@ class CommonDetailItem extends StatelessWidget {
               ),
               Text(
                 "\$$price",
-                style: AppTextStyle.bodyNormalBold,
+                style: AppTextStyle.bodySmallRegular,
               ),
             ],
           )
