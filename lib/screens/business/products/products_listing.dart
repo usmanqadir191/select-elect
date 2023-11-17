@@ -118,9 +118,7 @@ class ProductsListing extends StatelessWidget {
                                   .globalTopProductList[index].productTitle ??
                               "",
                           imageUrl: businessController
-                                  .globalTopProductList[index]
-                                  .medias?[0]
-                                  .mediaPath ??
+                                  .globalTopProductList[index].medias?[0].mediaPath ??
                               "",
                           price:
                               "${businessController.globalTopProductList[index].price}/1 pcs",
@@ -138,14 +136,16 @@ class ProductsListing extends StatelessWidget {
                           orderOnTap: () {
                             /// Add To Cart Function
                             cartController.addToCart(
-                              CartProduct(
-                                  businessController.globalTopProductList[index].id
-                                      .toString(),
-                                  businessController.globalTopProductList[index],
-                                  businessController.globalTopProductList[index].price
-                                      .toString()),
-                              1,
-                            );
+                                CartProduct(
+                                    businessController.globalTopProductList[index].id
+                                        .toString(),
+                                    businessController.globalTopProductList[index],
+                                    businessController.globalTopProductList[index].price
+                                        .toString()),
+                                1,
+                                double.parse(businessController
+                                    .globalTopProductList[index].price
+                                    .toString()));
                           },
                           plusOnTap: () {
                             cartController.productIncrement(
@@ -157,9 +157,9 @@ class ProductsListing extends StatelessWidget {
                           },
                           minusOnTap: () {
                             cartController.productDecrement(
-                              businessController.globalTopProductList[index].id
-                                  .toString(),
-                            );
+                                businessController.globalTopProductList[index].id
+                                    .toString(),
+                                false);
 
                             /// Decrement To Cart Function
                           },
@@ -172,8 +172,7 @@ class ProductsListing extends StatelessWidget {
                   WidgetSpacer(height: 6.h),
                   if (businessController.globalProductList.isNotEmpty)
                     Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 12.h),
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                       child: Text(
                         AppTexts.exploreMore,
                         style: AppTextStyle.headingsH5,
@@ -190,11 +189,9 @@ class ProductsListing extends StatelessWidget {
                         physics: const NeverScrollableScrollPhysics(),
                         shrinkWrap: true,
                         controller: businessController.myProductController,
-                        padding: EdgeInsets.only(
-                            left: 16.w, right: 16.w, bottom: 70.h),
+                        padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
                         itemBuilder: (context, index) {
                           return CommonProductCard(
-                        
                             isPrivate: fromProfile,
                             isAddToCart: cartController.checkIfProductExistInCart(
                                 businessController.globalProductList[index].id
@@ -203,38 +200,42 @@ class ProductsListing extends StatelessWidget {
                                     .globalProductList[index].productTitle ??
                                 "",
                             imageUrl: businessController
-                                    .globalProductList[index]
-                                    .medias?[0]
-                                    .mediaPath ??
+                                    .globalProductList[index].medias?[0].mediaPath ??
                                 "",
-                            price:
-                                "${businessController.globalProductList[index].price}",
+                            price: "${businessController.globalProductList[index].price}",
                             errorImage: '',
                             quantity: cartController.giveProductQuantityFromCart(
                                 businessController.globalProductList[index].id
                                     .toString()),
                             onTap: () {
-                              Get.toNamed(routeProductDetail,
-                                  arguments: fromProfile);
+                              Get.toNamed(routeProductDetail, arguments: fromProfile);
                               businessController.getProductDetailRequest(
-                                  businessController
-                                          .globalProductList[index].id ??
-                                      1);
+                                  businessController.globalProductList[index].id ?? 1);
+                            },
+                            minusOnTap: () {
+                              cartController.productDecrement(
+                                  businessController.globalProductList[index].id
+                                      .toString(),
+                                  false);
+                            },
+                            plusOnTap: () {
+                              cartController.productIncrement(
+                                businessController.globalProductList[index].id.toString(),
+                              );
                             },
                             orderOnTap: () {
                               /// Add To Cart Function
                               cartController.addToCart(
                                   CartProduct(
-                                      businessController
-                                          .globalTopProductList[index].id
+                                      businessController.globalTopProductList[index].id
                                           .toString(),
-                                      businessController
-                                          .globalTopProductList[index],
-                                      businessController
-                                          .globalTopProductList[index].price
+                                      businessController.globalTopProductList[index],
+                                      businessController.globalTopProductList[index].price
                                           .toString()),
                                   1,
-                          );
+                                  double.parse(businessController
+                                      .globalTopProductList[index].price
+                                      .toString()));
                             },
                             editProductOnTap: () {
                               businessController.dataAssignmentToUpdateProduct(
@@ -254,8 +255,7 @@ class ProductsListing extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Container(
-                        decoration:
-                            BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                        decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
                           CustomBoxShadow.boxShadow(
                               color: AppColors.primary700.withOpacity(
                                 0.32,

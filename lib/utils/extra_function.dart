@@ -475,6 +475,25 @@ functionToFormatTheTime(TimeOfDay time, context) {
   );
 }
 
+launchCaller(String phoneNumber) async {
+  Uri url = Uri(scheme: "tel", path: phoneNumber);
+  if (await canLaunchUrl(url)) {
+    await launchUrl(url);
+  } else {
+    throw 'Could not launch $url';
+  }
+}
+
+Future sendEmail(String fromEmail, String subject, String body) async {
+  Uri emailUri = Uri.parse("mailto:$fromEmail");
+  emailUri = Uri.parse("mailto:$fromEmail?subject=$subject&body=$body");
+  if (await launchUrl(emailUri)) {
+    //app opened
+  } else {
+    //app is not opened
+  }
+}
+
 void pickFile() async {
   final result = await FilePicker.platform.pickFiles(allowMultiple: false);
 
