@@ -1234,14 +1234,21 @@ class Util {
                 Util.showToast("Copied");
               });
             }),
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 4.h),
-              child: const CommonDivider(),
-            ),
-            listTileItemWidget(AppAssets.download, AppTexts.downloadPhotos,
-                onTap: () {
-              ///TODO of download photos
-            }),
+            if (post.postMedia?.isNotEmpty ?? false)
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 4.h),
+                child: const CommonDivider(),
+              ),
+            if (post.postMedia?.isNotEmpty ?? false)
+              listTileItemWidget(AppAssets.download, AppTexts.downloadPhotos,
+                  onTap: () {
+                Get.back();
+                if (post.postMedia?.isNotEmpty ?? false) {
+                  downloadMediaToDevice(post.postMedia!
+                      .map((e) => addBaseUrlToImagePath(e.mediaPath.toString()))
+                      .toList());
+                }
+              }),
             Padding(
               padding: EdgeInsets.symmetric(vertical: 4.h),
               child: const CommonDivider(),

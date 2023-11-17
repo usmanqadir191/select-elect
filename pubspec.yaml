@@ -94,6 +94,10 @@ dependencies:
   build_runner: ^2.4.6
 
 
+  #post images images downloader
+  flutter_file_downloader: ^1.1.4
+
+
 
 
 

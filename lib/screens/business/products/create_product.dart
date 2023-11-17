@@ -297,9 +297,12 @@ class CreateNewProduct extends StatelessWidget {
               WidgetSpacer(
                 height: 8.h,
               ),
-              if (vendorController
-                      .localCreateProduct.value.productMedia?.isEmpty ??
-                  true)
+              if ((vendorController
+                          .localCreateProduct.value.productMedia?.isEmpty ??
+                      true) &&
+                  (vendorController
+                          .localCreateProduct.value.previousMedia?.isEmpty ??
+                      true))
                 AddMediaPlaceholder(
                   onPressed: () async {
                     List<XFile>? images =
@@ -316,66 +319,103 @@ class CreateNewProduct extends StatelessWidget {
                 )
               else
                 GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisExtent: 140.h,
-                      crossAxisSpacing: 8.h,
-                      mainAxisSpacing: 8.h),
-                  itemBuilder: (BuildContext context, int index) {
-                    if ((index ==
-                            vendorController.localCreateProduct.value
-                                .productMedia!.length) &&
-                        vendorController
-                                .localCreateProduct.value.productMedia!.length <
-                            4) {
-                      return AddMediaPlaceholder(
-                        onPressed: () async {
-                          List<XFile>? images = await Util.pickImage();
-                          vendorController.addedSelectedImagesToCreatePostModel(
-                              images ?? []);
-                        },
-                        height: 160.h,
-                        width: 358.w,
-                        isAddMore: true,
-                        title: AppTexts.mediaGuidelineText,
-                      );
-                    } else {
-                      return ImageSelectedWidget(
-                        image: vendorController.localCreateProduct.value
-                            .productMedia![index].mediaFile!,
-                        previewOnTap: () {
-                          if (Get.isRegistered<MediaPreviewController>()) {
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        mainAxisExtent: 140.h,
+                        crossAxisSpacing: 8.h,
+                        mainAxisSpacing: 8.h),
+                    itemBuilder: (BuildContext context, int index) {
+                      if ((index ==
+                              (vendorController.localCreateProduct.value
+                                          .productMedia?.length ??
+                                      0) +
+                                  (vendorController.localCreateProduct.value
+                                          .previousMedia?.length ??
+                                      0)) &&
+                          ((vendorController.localCreateProduct.value
+                                          .productMedia?.length ??
+                                      0) +
+                                  (vendorController.localCreateProduct.value
+                                          .previousMedia?.length ??
+                                      0)) <
+                              4) {
+                        return AddMediaPlaceholder(
+                          onPressed: () async {
+                            List<XFile>? images = await Util.pickImage();
+                            vendorController
+                                .addedSelectedImagesToCreatePostModel(
+                                    images ?? []);
+                          },
+                          height: 160.h,
+                          width: 358.w,
+                          isAddMore: true,
+                          title: AppTexts.mediaGuidelineText,
+                        );
+                      } else {
+                        return ImageSelectedWidget(
+                          networkImagePath: vendorController
+                                  .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
+                                      index)
+                              ? vendorController.localCreateProduct.value
+                                  .previousMedia![index].mediaPath!
+                              : null,
+                          image: vendorController
+                                  .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
+                                      index)
+                              ? null
+                              : vendorController
+                                  .localCreateProduct
+                                  .value
+                                  .productMedia![index -
+                                      (vendorController.localCreateProduct.value
+                                              .previousMedia?.length ??
+                                          0)]
+                                  .mediaFile!,
+                          previewOnTap: () {
+                            Get.put(MediaPreviewController());
                             Get.find<MediaPreviewController>().updateFile(
                                 vendorController.localCreateProduct.value
                                     .productMedia![index]);
                             Get.find<MediaPreviewController>().update();
-                            Get.toNamed(routeImagePreview);
-                          }
-                        },
-                        onTap: () {
-                          vendorController
-                              .localCreateProduct.value.productMedia!
-                              .remove(vendorController.localCreateProduct.value
-                                  .productMedia![index]);
-                          vendorController.update();
-                        },
-                      );
-                    }
-                  },
-                  itemCount: (vendorController.localCreateProduct.value
-                                  .productMedia?.length ??
-                              0) <
-                          4
-                      ? ((vendorController.localCreateProduct.value.productMedia
-                                  ?.length ??
-                              0) +
-                          1)
-                      : vendorController
-                              .localCreateProduct.value.productMedia?.length ??
-                          0,
-                ),
+                            Get.toNamed(routeImagePreview)?.then((value) =>
+                                Get.delete<MediaPreviewController>());
+                          },
+                          onTap: () async {
+                            if ((vendorController.localCreateProduct.value
+                                        .previousMedia?.length ??
+                                    0) >
+                                index) {
+                              vendorController
+                                  .localCreateProduct.value.deletedMedia ??= [];
+                              vendorController
+                                  .localCreateProduct.value.deletedMedia
+                                  ?.add(vendorController.localCreateProduct
+                                      .value.previousMedia![index].id!);
+                              vendorController.update();
+                              vendorController
+                                  .localCreateProduct.value.previousMedia!
+                                  .removeAt(index);
+                            } else {
+                              vendorController
+                                  .localCreateProduct.value.productMedia!
+                                  .remove(vendorController.localCreateProduct
+                                          .value.productMedia![
+                                      index -
+                                          (vendorController
+                                                  .localCreateProduct
+                                                  .value
+                                                  .previousMedia
+                                                  ?.length ??
+                                              0)]);
+                              vendorController.update();
+                            }
+                          },
+                        );
+                      }
+                    },
+                    itemCount: vendorController.returnItemCountForPostMedia()),
               WidgetSpacer(
                 height: Platform.isIOS ? 48.h : 32.h,
               ),

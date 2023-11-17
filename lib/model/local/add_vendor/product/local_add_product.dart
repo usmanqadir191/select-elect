@@ -12,7 +12,8 @@ class LocalAddProduct {
   String? description;
   String? isTopProduct;
   List<LocalPostMediaModel>? productMedia;
-  List<Medias>? preiousMedia;
+  List<Medias>? previousMedia;
+  List<int>? deletedMedia;
 
   LocalAddProduct(
       {this.id,
@@ -25,5 +26,6 @@ class LocalAddProduct {
       this.description,
       this.isTopProduct,
       this.productMedia,
-      this.preiousMedia});
+      this.previousMedia,
+      this.deletedMedia});
 }

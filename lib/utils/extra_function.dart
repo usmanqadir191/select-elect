@@ -8,6 +8,7 @@ import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_file_downloader/flutter_file_downloader.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -21,6 +22,7 @@ import 'package:select_elect/model/global/states_models/volunteer_work_types.dar
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/position_badges/elected.dart';
 import 'package:select_elect/screens/components/position_badges/running.dart';
+import 'package:select_elect/utils/util.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -499,6 +501,23 @@ void pickFile() async {
 
   // if no file is picked
   if (result == null) return;
+}
+
+///global function to download media from post
+///
+downloadMediaToDevice(List<dynamic> media) async {
+  FileDownloader.setLogEnabled(true);
+  FileDownloader.setMaximumParallelDownloads(10);
+  Util.showToast(
+      "Downloading has been started, for progress see notification bar");
+  await FileDownloader.downloadFiles(
+      urls: media.map((e) => e.toString()).toList(),
+      isParallel: true,
+      onAllDownloaded: () {
+        Util.showToast("Media Downloaded successfully");
+      },
+      downloadDestination: DownloadDestinations.publicDownloads,
+      notificationType: NotificationType.progressOnly);
 }
 
 final calenderThemeData = ThemeData().copyWith(
