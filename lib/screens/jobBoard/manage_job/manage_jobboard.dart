@@ -24,33 +24,30 @@ class ManageJobBoard extends StatelessWidget {
     return GetBuilder<JobBoardController>(builder: (jobController) {
       return Scaffold(
         backgroundColor: AppColors.white,
-        appBar: customAppBar(
-            title: AppTexts.manageJob,
-            centerTitle: false,
-            actions: [
-              AppBarActionButton(
-                  onTap: () {
-                    Get.toNamed(routeJobSearch, arguments: true);
-                  },
-                  svg: AppAssets.search),
-              WidgetSpacer(
-                width: 16.w,
-              ),
-              GestureDetector(
-                onTap: () {
-                  Get.toNamed(routeCreateJob);
-                },
-                child: SvgPicture.asset(
-                  AppAssets.add,
-                  width: 16.w,
-                  height: 16.w,
-                  color: AppColors.generalPrimary,
-                ),
-              ),
-              WidgetSpacer(
-                width: 16.w,
-              )
-            ]),
+        appBar: customAppBar(title: AppTexts.manageJob, centerTitle: false, actions: [
+          AppBarActionButton(
+              onTap: () {
+                Get.toNamed(routeJobSearch, arguments: true);
+              },
+              svg: AppAssets.search),
+          WidgetSpacer(
+            width: 16.w,
+          ),
+          GestureDetector(
+            onTap: () {
+              Get.toNamed(routeCreateJob);
+            },
+            child: SvgPicture.asset(
+              AppAssets.add,
+              width: 16.w,
+              height: 16.w,
+              color: AppColors.generalPrimary,
+            ),
+          ),
+          WidgetSpacer(
+            width: 16.w,
+          )
+        ]),
         body: jobController.globalMyListOfJob.isEmpty ||
                 jobController.globalMyListOfJob == []
             ? const Center(
@@ -131,33 +128,28 @@ class ManageJobBoard extends StatelessWidget {
                             return GestureDetector(
                               onTap: () {
                                 jobController.getJobDetailRequest(
-                                    jobController.globalMyListOfJob[index].id ??
-                                        0);
+                                    jobController.globalMyListOfJob[index].id ?? 0);
                                 Get.toNamed(routeManageJobDetails);
                               },
                               child: CommonJobCard(
-                                  title: jobController
-                                          .globalMyListOfJob[index].title ??
-                                      "",
+                                  title:
+                                      jobController.globalMyListOfJob[index].title ?? "",
                                   cityState:
                                       "${jobController.globalMyListOfJob[index].city?.name ?? ""} , ${jobController.globalMyListOfJob[index].state?.state ?? ""} · ${postTimeFormat(jobController.globalMyListOfJob[index].createdAt ?? DateTime.now().toString())} ",
-                                  field: jobController.globalMyListOfJob[index]
-                                          .jobCategory ??
+                                  field: jobController
+                                          .globalMyListOfJob[index].jobCategory ??
                                       "",
                                   salary:
-                                      "${jobController.globalMyListOfJob[index].minSalary}-${jobController.globalMyListOfJob[index].maxSalary}/ ${jobController.globalMyListOfJob[index].salaryType}",
-                                  jobType: jobController
-                                          .globalMyListOfJob[index].jobType ??
+                                      "${jobController.globalMyListOfJob[index].minSalary}-${jobController.globalMyListOfJob[index].maxSalary}/ ${jobController.globalMyListOfJob[index].salaryType?.replaceAll("_", " ").capitalize}",
+                                  jobType: jobController.globalMyListOfJob[index].jobType
+                                          ?.replaceAll("_", " ")
+                                          .capitalize ??
                                       "",
                                   userName: jobController
-                                          .globalMyListOfJob[index]
-                                          .user
-                                          ?.firstName ??
+                                          .globalMyListOfJob[index].user?.firstName ??
                                       "",
                                   userImage: jobController
-                                          .globalMyListOfJob[index]
-                                          .user
-                                          ?.profileImage ??
+                                          .globalMyListOfJob[index].user?.profileImage ??
                                       "",
                                   applyOnTap: () {}),
                             );

@@ -28,6 +28,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_stats.dart';
 import 'package:select_elect/screens/organization/organization_states.dart';
+import 'package:select_elect/screens/party/party_drawer.dart';
 import 'package:select_elect/screens/party/view_party/party_timeline.dart';
 import 'package:select_elect/screens/party/view_party/view_party_detail_tab.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -51,6 +52,10 @@ class ViewPartyScreen extends StatelessWidget {
           centerTitle: false,
           scrollUnderElevation: 0.0,
           actions: [
+            const PartyDrawer(),
+            WidgetSpacer(
+              width: 4.w,
+            ),
             SvgPicture.asset(
               AppAssets.search,
             ),
@@ -67,8 +72,7 @@ class ViewPartyScreen extends StatelessWidget {
                   : null,
               onSelected: (value) async {
                 if (value == 0) {
-                  await shareIndent(
-                      partyController.partyDetail?.name ?? "", "text");
+                  await shareIndent(partyController.partyDetail?.name ?? "", "text");
                 } else if (value == 1) {
                   FlutterClipboard.copy(partyController.partyDetail?.name ?? "")
                       .then((value) {
@@ -125,10 +129,9 @@ class ViewPartyScreen extends StatelessWidget {
                             ),
                           SliverToBoxAdapter(
                             child: PoliticianProfileImage(
-                                coverImage: partyController
-                                    .partyDetail?.page?.bannerImage,
-                                profile: partyController
-                                    .partyDetail?.page?.profileImage,
+                                coverImage:
+                                    partyController.partyDetail?.page?.bannerImage,
+                                profile: partyController.partyDetail?.page?.profileImage,
                                 errorImage: splitFullNameToFirstAndLastName(
                                     partyController.partyDetail?.name ?? ""),
                                 isPublicView: !(isPrivateView ?? false),
@@ -157,13 +160,11 @@ class ViewPartyScreen extends StatelessWidget {
                                 ? PoliticianStats(
                                     partyName: Get.find<AppConfigController>()
                                         .getPartyNameFromId(partyController
-                                                .partyDetail
-                                                ?.page
-                                                ?.partyAffiliationId ??
+                                                .partyDetail?.page?.partyAffiliationId ??
                                             0),
-                                    politicianName: partyController
-                                            .partyDetail?.page?.displayName ??
-                                        "",
+                                    politicianName:
+                                        partyController.partyDetail?.page?.displayName ??
+                                            "",
                                     position:
                                         "${partyController.partyDetail?.level?.name}",
                                     positionDate: "",
@@ -175,91 +176,78 @@ class ViewPartyScreen extends StatelessWidget {
                                         "${partyController.partyDetail?.page?.endorsedCount ?? 0}",
                                     likes:
                                         "${partyController.partyDetail?.page?.likesCount}",
-                                    isLiked: partyController
-                                                .partyDetail?.page?.isLiked ==
-                                            true
-                                        ? 1
-                                        : 0,
+                                    isLiked:
+                                        partyController.partyDetail?.page?.isLiked == true
+                                            ? 1
+                                            : 0,
                                     isPosition: false,
                                     isPolitician: false,
-                                    isVolunteered: partyController
-                                        .partyDetail?.page?.isVolunteered,
+                                    isVolunteered:
+                                        partyController.partyDetail?.page?.isVolunteered,
                                     volunteers:
                                         "${partyController.partyDetail?.page?.volunteersCount}",
                                     isPrivateView: isPrivateView,
-                                    state: partyController
-                                        .partyDetail?.state?.state,
-                                    county: partyController
-                                        .partyDetail?.county?.countyName,
+                                    state: partyController.partyDetail?.state?.state,
+                                    county:
+                                        partyController.partyDetail?.county?.countyName,
                                     followerOnTap: () {
                                       Get.find<FollowUnFollowDataController>()
                                           .partyOrganizationFollowersCountOnTap(
-                                              partyController
-                                                  .partyDetail!.page!,
+                                              partyController.partyDetail!.page!,
                                               isPrivate: isPrivateView!);
                                     },
                                     endorseByOnTap: () {
                                       Get.find<EndorsementsDataController>()
                                           .partyOrganizationEndorsedCountOnTap(
-                                              partyController
-                                                  .partyDetail!.page!,
+                                              partyController.partyDetail!.page!,
                                               isPrivate: isPrivateView);
                                     },
                                     endorsementOnTap: () {
                                       Get.find<EndorsementsDataController>()
                                           .partyEndorsementsCountOnTap(
-                                              partyController
-                                                  .partyDetail!.page!,
+                                              partyController.partyDetail!.page!,
                                               isPrivateView: isPrivateView);
                                     },
                                     likesOnTap: () {
                                       Get.find<LikeUnLikeDataController>()
                                           .partyOrgaLikesCountOnTap(
-                                              partyController
-                                                  .partyDetail!.page!,
+                                              partyController.partyDetail!.page!,
                                               isPrivateView: isPrivateView);
                                     },
                                     volunteerOnTap: () {
                                       Get.find<VolunteersDataController>()
                                           .partyOrganizationVolunteersCountOnTap(
-                                              partyController
-                                                  .partyDetail!.page!,
+                                              partyController.partyDetail!.page!,
                                               isPrivateView: isPrivateView);
                                     },
-                                    isFollowed: partyController.partyDetail
-                                                ?.page?.user?.isFollowed ==
+                                    isFollowed: partyController
+                                                .partyDetail?.page?.user?.isFollowed ==
                                             true
                                         ? 1
                                         : 0,
-                                    isEndorsed: partyController
-                                        .partyDetail?.page?.isEndorsed,
+                                    isEndorsed:
+                                        partyController.partyDetail?.page?.isEndorsed,
                                     followOnTap: () {
-                                      UserGlobal user = partyController
-                                          .partyDetail!.page!.user!;
-                                      user.page =
-                                          partyController.partyDetail!.page!;
-                                      followUnFollowDataController
-                                          .followUnFollowOnTap(user,
-                                              FollowablePlaces.partyDetails,
-                                              pageType:
-                                                  PageTypeEnums.Political_Party,
-                                              isGeneralSearch: false);
+                                      UserGlobal user =
+                                          partyController.partyDetail!.page!.user!;
+                                      user.page = partyController.partyDetail!.page!;
+                                      followUnFollowDataController.followUnFollowOnTap(
+                                          user, FollowablePlaces.partyDetails,
+                                          pageType: PageTypeEnums.Political_Party,
+                                          isGeneralSearch: false);
                                     },
-                                    endorseOnTap: partyController.partyDetail
-                                                ?.page?.isEndorsed ==
-                                            true
-                                        ? null
-                                        : () {
-                                            partyController
-                                                .goToEndorsementRoute(
-                                                    PageTypeEnums
-                                                        .Political_Party);
-                                          },
-                                    likeOnTap: partyController
-                                                .partyDetail?.page?.isLiked ==
-                                            true
-                                        ? partyController.unlikeButtonOnTap
-                                        : partyController.likeButtonOnTap,
+                                    endorseOnTap:
+                                        partyController.partyDetail?.page?.isEndorsed ==
+                                                true
+                                            ? null
+                                            : () {
+                                                partyController.goToEndorsementRoute(
+                                                    PageTypeEnums.Political_Party);
+                                              },
+                                    likeOnTap:
+                                        partyController.partyDetail?.page?.isLiked == true
+                                            ? partyController.unlikeButtonOnTap
+                                            : partyController.likeButtonOnTap,
                                     becomeVolunteerOnTap: () {
                                       print(partyController.isParty.value);
                                       partyController.goToVolunteerRoute(
@@ -270,10 +258,10 @@ class ViewPartyScreen extends StatelessWidget {
                                     },
                                   )
                                 : OrganizationStats(
-                                    politicianName: partyController.partyDetail?.name ??
-                                        "",
-                                    position: partyController.partyDetail?.level?.name ??
-                                        "",
+                                    politicianName:
+                                        partyController.partyDetail?.name ?? "",
+                                    position:
+                                        partyController.partyDetail?.level?.name ?? "",
                                     followers:
                                         "${partyController.partyDetail?.page?.user?.followersCount}",
                                     endorsements:
@@ -282,91 +270,69 @@ class ViewPartyScreen extends StatelessWidget {
                                         "${partyController.partyDetail?.page?.likesCount}",
                                     volunteers:
                                         "${partyController.partyDetail?.page?.volunteersCount}",
-                                    state:
-                                        partyController
-                                                    .partyDetail?.ideology !=
-                                                null
-                                            ? partyController
-                                                    .partyDetail?.ideology?.name ??
-                                                ""
-                                            : "",
-                                    county: partyController
-                                                .partyDetail?.ideology !=
-                                            null
-                                        ? partyController
-                                                .partyDetail?.type?.name ??
+                                    state: partyController.partyDetail?.ideology != null
+                                        ? partyController.partyDetail?.ideology?.name ??
                                             ""
                                         : "",
+                                    county: partyController.partyDetail?.ideology != null
+                                        ? partyController.partyDetail?.type?.name ?? ""
+                                        : "",
                                     isPrivateView: isPrivateView,
-                                    isLiked: partyController
-                                        .partyDetail?.page?.isLiked,
-                                    isFollowed:
-                                        partyController.partyDetail?.page?.user
-                                            ?.isFollowed,
+                                    isLiked: partyController.partyDetail?.page?.isLiked,
+                                    isFollowed: partyController
+                                        .partyDetail?.page?.user?.isFollowed,
                                     isEndorsed:
-                                        partyController
-                                            .partyDetail?.page?.isEndorsed,
-                                    isVolunteered: partyController
-                                        .partyDetail?.page?.isVolunteered,
+                                        partyController.partyDetail?.page?.isEndorsed,
+                                    isVolunteered:
+                                        partyController.partyDetail?.page?.isVolunteered,
                                     likesOnTap: () {
                                       Get.find<LikeUnLikeDataController>()
                                           .partyOrgaLikesCountOnTap(
-                                              partyController
-                                                  .partyDetail!.page!,
+                                              partyController.partyDetail!.page!,
                                               isPrivateView: isPrivateView);
                                     },
                                     followOnTap: () {
-                                      UserGlobal user = partyController
-                                          .partyDetail!.page!.user!;
-                                      user.page =
-                                          partyController.partyDetail!.page!;
-                                      followUnFollowDataController
-                                          .followUnFollowOnTap(
-                                              user,
-                                              FollowablePlaces
-                                                  .organizationDetails,
-                                              pageType:
-                                                  PageTypeEnums.Organization,
-                                              isGeneralSearch: false);
+                                      UserGlobal user =
+                                          partyController.partyDetail!.page!.user!;
+                                      user.page = partyController.partyDetail!.page!;
+                                      followUnFollowDataController.followUnFollowOnTap(
+                                          user, FollowablePlaces.organizationDetails,
+                                          pageType: PageTypeEnums.Organization,
+                                          isGeneralSearch: false);
                                     },
-                                    endorseOnTap: partyController.partyDetail
-                                                ?.page?.isEndorsed ==
-                                            true
-                                        ? null
-                                        : () {
-                                            partyController
-                                                .goToEndorsementRoute(
+                                    endorseOnTap:
+                                        partyController.partyDetail?.page?.isEndorsed ==
+                                                true
+                                            ? null
+                                            : () {
+                                                partyController.goToEndorsementRoute(
                                                     PageTypeEnums.Organization);
-                                          },
-                                    likeOnTap: partyController
-                                                .partyDetail?.page?.isLiked ==
-                                            true
-                                        ? partyController.unlikeButtonOnTap
-                                        : partyController.likeButtonOnTap,
+                                              },
+                                    likeOnTap:
+                                        partyController.partyDetail?.page?.isLiked == true
+                                            ? partyController.unlikeButtonOnTap
+                                            : partyController.likeButtonOnTap,
                                     followerOnTap: () {
                                       Get.find<FollowUnFollowDataController>()
                                           .partyOrganizationFollowersCountOnTap(
-                                              partyController
-                                                  .partyDetail!.page!,
+                                              partyController.partyDetail!.page!,
                                               isPrivate: isPrivateView!);
                                     },
                                     endorsedOnTap: () {
                                       Get.find<EndorsementsDataController>()
                                           .partyOrganizationEndorsedCountOnTap(
-                                              partyController
-                                                  .partyDetail!.page!,
+                                              partyController.partyDetail!.page!,
                                               isPrivate: isPrivateView);
                                     },
                                     volunteerOnTap: () {
                                       Get.find<VolunteersDataController>()
                                           .partyOrganizationVolunteersCountOnTap(
-                                              partyController
-                                                  .partyDetail!.page!,
+                                              partyController.partyDetail!.page!,
                                               isPrivateView: isPrivateView);
                                     },
                                     becomeVolunteerOnTap: () {
-                                      partyController.goToVolunteerRoute(
-                                          PageTypeEnums.Organization);
+                                      partyController
+                                          .goToVolunteerRoute(PageTypeEnums.Organization);
                                     },
                                     editProfileOnTap: () {
                                       partyController.updateIsParty(false);
@@ -394,8 +360,7 @@ class ViewPartyScreen extends StatelessWidget {
                                   Container(
                                       color: AppColors.generalBG1,
                                       child: PartyTimeLine(
-                                        fromProfile:
-                                            isPrivateView! ? true : false,
+                                        fromProfile: isPrivateView! ? true : false,
                                         isPrivateView: isPrivateView,
                                       )),
                                 ],
@@ -429,8 +394,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

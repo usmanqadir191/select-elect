@@ -1,0 +1,105 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/screens/components/common_drawer_widget.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+
+class PartyDrawer extends StatelessWidget {
+  const PartyDrawer({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton(
+        color: AppColors.white,
+        padding: EdgeInsets.zero,
+        position: PopupMenuPosition.under,
+        constraints: BoxConstraints.expand(width: Get.width, height: 220),
+        offset: Offset.zero,
+        elevation: 10,
+        icon: SvgPicture.asset(AppAssets.gridSvg),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
+        itemBuilder: (context) {
+          return [
+            PopupMenuItem<int>(
+                value: 1,
+                padding: EdgeInsets.zero,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          CommonDrawerWidget(
+                              heading: AppTexts.jobBoard,
+                              iconSvg: AppAssets.jobBoardSvg,
+                              onTap: () {}),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          CommonDrawerWidget(
+                              heading: AppTexts.event,
+                              iconSvg: AppAssets.eventSvg,
+                              onTap: () {}),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          CommonDrawerWidget(
+                              heading: AppTexts.ads,
+                              iconSvg: AppAssets.adSvg,
+                              onTap: () {}),
+                        ],
+                      ),
+                    ),
+                    WidgetSpacer(
+                      height: 32.h,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          CommonDrawerWidget(
+                              heading: AppTexts.volunteers,
+                              iconSvg: AppAssets.volunteerSvg,
+                              onTap: () {}),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          CommonDrawerWidget(
+                              heading: AppTexts.members,
+                              iconSvg: AppAssets.memberSvg,
+                              onTap: () {
+                                Get.toNamed(routeMemberListing)!
+                                    .then((value) => Navigator.of(context).pop());
+                              }),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          CommonDrawerWidget(
+                              heading: AppTexts.meetings,
+                              iconSvg: AppAssets.meetingSvg,
+                              onTap: () {
+                                Get.toNamed(routeMeetingScreen)!
+                                    .then((value) => Navigator.of(context).pop());
+                              }),
+                        ],
+                      ),
+                    ),
+                  ],
+                )),
+          ];
+        },
+        onSelected: (value) {});
+  }
+}

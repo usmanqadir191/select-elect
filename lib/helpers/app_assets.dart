@@ -158,4 +158,6 @@ class AppAssets {
   static const minusSvg = "${assetsIcon}minus.svg";
   static const deleteSvgIcon = "${assetsIcon}deleteSvg.svg";
   static const emptyCart = "${assetsIcon}emptyCart.svg";
+  static const memberSvg = "${assetsIcon}memberSvg.svg";
+  static const meetingSvg = "${assetsIcon}meetingSvg.svg";
 }

@@ -12,7 +12,7 @@ import 'package:select_elect/screens/components/job_components/job_filter.dart';
 import 'package:select_elect/screens/components/job_components/location_bottomsheet_data.dart';
 import 'package:select_elect/screens/components/job_components/poster_bottomsheet_data.dart';
 import 'package:select_elect/screens/components/job_components/salary_bottomsheet_data.dart';
-import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -83,7 +83,7 @@ class JobBoardSearch extends StatelessWidget {
                             jobController.jobSearchModel.value.cityName != null)
                           JobFilterFilled(
                               text:
-                                  "${jobController.jobSearchModel.value.stateName} ${jobController.jobSearchModel.value.stateName != null && jobController.jobSearchModel.value.stateName!.isNotEmpty && jobController.jobSearchModel.value.cityName != null && jobController.jobSearchModel.value.cityName!.isNotEmpty ? "," : ""} ${jobController.jobSearchModel.value.cityName}",
+                                  "${jobController.jobSearchModel.value.stateName ?? ""} ${jobController.jobSearchModel.value.stateName != null && jobController.jobSearchModel.value.stateName!.isNotEmpty && jobController.jobSearchModel.value.cityName != null && jobController.jobSearchModel.value.cityName!.isNotEmpty ? "," : ""} ${jobController.jobSearchModel.value.cityName ?? ""}",
                               onTap: () {
                                 jobController.jobSearchModel.value.state = null;
                                 jobController.jobSearchModel.value.city = null;
@@ -166,47 +166,58 @@ class JobBoardSearch extends StatelessWidget {
                     ),
                   ],
                 )),
-            Expanded(
-                child: jobController.isLoading.isTrue
-                    ? const Center(
-                        child: JobListViewShimmer(
-                        totalItems: 8,
-                      ))
-                    : ListView.builder(
-                        itemCount: jobController.globalSearchJobList.length,
-                        shrinkWrap: true,
-                        controller: jobController.jobSearchScrollController,
-                        physics: const NeverScrollableScrollPhysics(),
-                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-                        itemBuilder: (context, index) {
-                          return GestureDetector(
-                            onTap: () {
-                              jobController.getJobDetailRequest(
-                                  jobController.globalSearchJobList[index].id ?? 0);
-                              Get.toNamed(routeManageJobDetails);
-                            },
-                            child: CommonJobCard(
-                                title:
-                                    jobController.globalSearchJobList[index].title ?? "",
-                                cityState:
-                                    "${jobController.globalSearchJobList[index].city?.name ?? ""} , ${jobController.globalSearchJobList[index].state?.state ?? ""} · ${postTimeFormat(jobController.globalSearchJobList[index].createdAt ?? DateTime.now().toString())} ",
-                                field: jobController
-                                        .globalSearchJobList[index].jobCategory ??
-                                    "",
-                                salary:
-                                    "${jobController.globalSearchJobList[index].minSalary}-${jobController.globalSearchJobList[index].maxSalary}/ ${jobController.globalSearchJobList[index].salaryType}",
-                                jobType:
-                                    jobController.globalSearchJobList[index].jobType ??
-                                        "",
-                                userName: jobController
-                                        .globalSearchJobList[index].user?.firstName ??
-                                    "",
-                                userImage: jobController
-                                        .globalSearchJobList[index].user?.profileImage ??
-                                    "",
-                                applyOnTap: () {}),
-                          );
-                        }))
+            if (jobController.checkIfAnyJobSearchFilterApplied() == true)
+              jobController.globalSearchJobList == null
+                  ? const CircularProgressIndicator.adaptive()
+                  : jobController.globalSearchJobList!.isEmpty
+                      ? const Expanded(
+                          child: NoDataFound(
+                              title: "No Data Found ",
+                              subTitle: "We cannot find any matches for you search term"),
+                        )
+                      : Expanded(
+                          child: ListView.builder(
+                              itemCount: jobController.globalSearchJobList?.length ?? 0,
+                              shrinkWrap: true,
+                              controller: jobController.jobSearchScrollController,
+                              physics: const NeverScrollableScrollPhysics(),
+                              padding:
+                                  EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                              itemBuilder: (context, index) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    jobController.getJobDetailRequest(
+                                        jobController.globalSearchJobList?[index].id ??
+                                            0);
+                                    Get.toNamed(routeManageJobDetails);
+                                  },
+                                  child: CommonJobCard(
+                                      title: jobController
+                                              .globalSearchJobList?[index].title ??
+                                          "",
+                                      cityState:
+                                          "${jobController.globalSearchJobList?[index].city?.name ?? ""} , ${jobController.globalSearchJobList?[index].state?.state ?? ""} · ${postTimeFormat(jobController.globalSearchJobList?[index].createdAt ?? DateTime.now().toString())} ",
+                                      field: jobController
+                                              .globalSearchJobList?[index].jobCategory
+                                              ?.replaceAll("_", " ")
+                                              .capitalize ??
+                                          "",
+                                      salary:
+                                          "${jobController.globalSearchJobList?[index].minSalary}-${jobController.globalSearchJobList?[index].maxSalary}/ ${jobController.globalSearchJobList?[index].salaryType?.replaceAll("_", " ").capitalize}",
+                                      jobType: jobController
+                                              .globalSearchJobList?[index].jobType
+                                              ?.replaceAll("_", " ")
+                                              .capitalize ??
+                                          "",
+                                      userName: jobController.globalSearchJobList?[index]
+                                              .user?.firstName ??
+                                          "",
+                                      userImage: jobController.globalSearchJobList?[index]
+                                              .user?.profileImage ??
+                                          "",
+                                      applyOnTap: () {}),
+                                );
+                              }))
           ],
         ),
       );
