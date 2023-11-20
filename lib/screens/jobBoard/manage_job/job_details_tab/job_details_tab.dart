@@ -47,7 +47,10 @@ class JobDetailTab extends StatelessWidget {
                           color: AppColors.primary100,
                           borderRadius: BorderRadius.circular(400.r)),
                       child: Text(
-                        jobController.myJobDetail?.jobCategory ?? "",
+                        jobController.myJobDetail?.jobCategory
+                                ?.replaceAll("_", " ")
+                                .capitalize ??
+                            "",
                         style: AppTextStyle.captionMedium.copyWith(
                           color: AppColors.primary700,
                         ),
@@ -62,7 +65,10 @@ class JobDetailTab extends StatelessWidget {
                           color: AppColors.secondary100,
                           borderRadius: BorderRadius.circular(400.r)),
                       child: Text(
-                        jobController.myJobDetail?.jobType ?? "",
+                        jobController.myJobDetail?.jobType
+                                ?.replaceAll("_", " ")
+                                .capitalize ??
+                            "",
                         style: AppTextStyle.captionMedium.copyWith(
                           color: AppColors.secondary,
                         ),
@@ -77,7 +83,7 @@ class JobDetailTab extends StatelessWidget {
                           color: AppColors.statesSuccess100,
                           borderRadius: BorderRadius.circular(400.r)),
                       child: Text(
-                        "${jobController.myJobDetail?.minSalary ?? ""}-${jobController.myJobDetail?.maxSalary ?? ""}/${jobController.myJobDetail?.salaryType ?? ""}",
+                        "${jobController.myJobDetail?.minSalary ?? ""}-${jobController.myJobDetail?.maxSalary ?? ""}/${jobController.myJobDetail?.salaryType?.replaceAll("_", " ").capitalize ?? ""}",
                         style: AppTextStyle.captionMedium.copyWith(
                           color: AppColors.statesSuccess500,
                         ),

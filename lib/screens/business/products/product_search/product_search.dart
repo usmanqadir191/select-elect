@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -11,6 +13,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/product_components/common_product_card.dart';
+import 'package:select_elect/screens/components/shimmer/product_listing_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/util.dart';
@@ -88,6 +91,7 @@ class ProductsSearch extends StatelessWidget {
                             vendorController.localProductSearch.value.categoryId = null;
                             vendorController.localProductSearch.value.subCategoryId =
                                 null;
+                            vendorController.searchFromProducts();
                             vendorController.update();
                           })
                     else
@@ -103,11 +107,11 @@ class ProductsSearch extends StatelessWidget {
                         vendorController.localProductSearch.value.minPrice != null)
                       JobFilterFilled(
                           text:
-                              "${"\$${vendorController.localProductSearch.value.minPrice ?? ""}"} ${vendorController.localProductSearch.value.minPrice != null && vendorController.localProductSearch.value.minPrice!.isNotEmpty && vendorController.localProductSearch.value.maxPrice != null && vendorController.localProductSearch.value.maxPrice!.isNotEmpty ? "," : ""} ${"\$${vendorController.localProductSearch.value.maxPrice ?? ""}"}",
+                              "${"${vendorController.localProductSearch.value.minPrice != null ? "\$" : ""}${vendorController.localProductSearch.value.minPrice ?? ""}"} ${vendorController.localProductSearch.value.minPrice != null && vendorController.localProductSearch.value.minPrice!.isNotEmpty && vendorController.localProductSearch.value.maxPrice != null && vendorController.localProductSearch.value.maxPrice!.isNotEmpty ? "," : ""} ${"${vendorController.localProductSearch.value.maxPrice != null ? "\$" : ""}${vendorController.localProductSearch.value.maxPrice ?? ""}"}",
                           onTap: () {
                             vendorController.localProductSearch.value.maxPrice = null;
                             vendorController.localProductSearch.value.minPrice = null;
-                            // vendorController.searchFromProducts();
+                            vendorController.searchFromProducts();
                             vendorController.update();
                           })
                     else
@@ -121,51 +125,70 @@ class ProductsSearch extends StatelessWidget {
             WidgetSpacer(
               height: 16.h,
             ),
-            if (vendorController.globalSearchProductList.isNotEmpty)
-              Expanded(
-                child: GridView.builder(
-                    itemCount: vendorController.globalSearchProductList.length,
-                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                        maxCrossAxisExtent: 220.w,
-                        mainAxisExtent: 288.h,
-                        mainAxisSpacing: 12.h,
-                        crossAxisSpacing: 12.w),
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    controller: vendorController.myProductSearchController,
-                    padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
-                    itemBuilder: (context, index) {
-                      return CommonProductCard(
-                        isAddToCart: false,
-                        name: vendorController
-                                .globalSearchProductList[index].productTitle ??
-                            "",
-                        imageUrl: vendorController
-                                .globalSearchProductList[index].medias?[0].mediaPath ??
-                            "",
-                        price: "${vendorController.globalSearchProductList[index].price}",
-                        errorImage: '',
-                        onTap: () {
-                          Get.toNamed(routeProductDetail, arguments: false);
-                          vendorController.getProductDetailRequest(
-                              vendorController.globalSearchProductList[index].id ?? 1);
-                        },
-                        orderOnTap: () {},
-                      );
-                    }),
-              )
-            else
-              vendorController.localProductSearch.value.minPrice != null &&
-                      vendorController.localProductSearch.value.maxPrice != null &&
-                      vendorController.localProductSearch.value.productName != null &&
-                      vendorController.localProductSearch.value.categoryId != null &&
-                      vendorController.localProductSearch.value.subCategoryId != null
-                  ? Expanded(
-                      child: NoDataFound(
-                          title: "No Product Found",
-                          subTitle: "We cannot find any matches for you search term"),
+            // ProductListingShimmer(),
+
+            if (vendorController.checkIfAnyProductSearchSelected() == true)
+              vendorController.globalSearchProductList == null
+                  ? const ProductListingShimmer(
+                      length: 4,
                     )
-                  : SizedBox()
+                  : vendorController.globalSearchProductList!.isEmpty
+                      ? const Expanded(
+                          child: NoDataFound(
+                              title: "No Data Found ",
+                              subTitle: "We cannot find any matches for you search term"),
+                        )
+                      : Expanded(
+                          child: GridView.builder(
+                              itemCount:
+                                  vendorController.globalSearchProductList?.length ?? 0,
+                              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                                  maxCrossAxisExtent: 220.w,
+                                  mainAxisExtent: 288.h,
+                                  mainAxisSpacing: 12.h,
+                                  crossAxisSpacing: 12.w),
+                              physics: const NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              controller: vendorController.myProductSearchController,
+                              padding:
+                                  EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
+                              itemBuilder: (context, index) {
+                                return CommonProductCard(
+                                  isAddToCart: false,
+                                  name: vendorController
+                                          .globalSearchProductList?[index].productTitle ??
+                                      "",
+                                  imageUrl: vendorController
+                                          .globalSearchProductList?[index]
+                                          .medias?[0]
+                                          .mediaPath ??
+                                      "",
+                                  price:
+                                      "${vendorController.globalSearchProductList?[index].price}",
+                                  errorImage: '',
+                                  onTap: () {
+                                    Get.toNamed(routeProductDetail, arguments: false);
+                                    vendorController.getProductDetailRequest(
+                                        vendorController
+                                                .globalSearchProductList?[index].id ??
+                                            1);
+                                  },
+                                  orderOnTap: () {},
+                                );
+                              }),
+                        ),
+            // else
+            //   vendorController.localProductSearch.value.minPrice != null &&
+            //           vendorController.localProductSearch.value.maxPrice != null &&
+            //           vendorController.localProductSearch.value.productName != null &&
+            //           vendorController.localProductSearch.value.categoryId != null &&
+            //           vendorController.localProductSearch.value.subCategoryId != null
+            //       ? Expanded(
+            //           child: NoDataFound(
+            //               title: "No Product Found",
+            //               subTitle: "We cannot find any matches for you search term"),
+            //         )
+            //       : SizedBox()
           ],
         ),
       );

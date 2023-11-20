@@ -59,10 +59,16 @@ class JobBoardExplore extends StatelessWidget {
                         title: jobController.globalMyListOfJob[index].title ?? "",
                         cityState:
                             "${jobController.globalMyListOfJob[index].city?.name ?? ""} , ${jobController.globalMyListOfJob[index].state?.state ?? ""} · ${postTimeFormat(jobController.globalMyListOfJob[index].createdAt ?? DateTime.now().toString())} ",
-                        field: jobController.globalMyListOfJob[index].jobCategory ?? "",
+                        field: jobController.globalMyListOfJob[index].jobCategory
+                                ?.replaceAll("_", " ")
+                                .capitalize ??
+                            "",
                         salary:
-                            "${jobController.globalMyListOfJob[index].minSalary}-${jobController.globalMyListOfJob[index].maxSalary}/ ${jobController.globalMyListOfJob[index].salaryType}",
-                        jobType: jobController.globalMyListOfJob[index].jobType ?? "",
+                            "${jobController.globalMyListOfJob[index].minSalary}-${jobController.globalMyListOfJob[index].maxSalary}/ ${jobController.globalMyListOfJob[index].salaryType?.replaceAll("_", " ").capitalize}",
+                        jobType: jobController.globalMyListOfJob[index].jobType
+                                ?.replaceAll("_", " ")
+                                .capitalize ??
+                            "",
                         userName:
                             jobController.globalMyListOfJob[index].user?.firstName ?? "",
                         userImage:

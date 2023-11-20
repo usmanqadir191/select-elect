@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/jobboard_controller.dart';
@@ -12,7 +11,6 @@ import 'package:select_elect/screens/components/buttons/app_barr_action_button.d
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/jobBoard/jobboard_home_drawer.dart';
 import 'package:select_elect/screens/jobBoard/jobboard_home_tab/jobboard_applied.dart';
 import 'package:select_elect/screens/jobBoard/jobboard_home_tab/jobboard_explore.dart';
 import 'package:select_elect/screens/jobBoard/jobboard_home_tab/my_cv.dart';
@@ -25,12 +23,7 @@ class JobBoardHome extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<JobBoardController>(builder: (jobController) {
       return Scaffold(
-        // key: _scaffoldKey,
         backgroundColor: AppColors.background,
-        // endDrawer: Drawer(
-        //     backgroundColor: Colors.white,
-        //     width: 318.w,
-        //     child: const JobBoardHomeDrawer()),
         appBar: customAppBar(
             showBackButton: true,
             title: AppTexts.jobBoard,
@@ -41,14 +34,6 @@ class JobBoardHome extends StatelessWidget {
                     Get.toNamed(routeJobSearch, arguments: false);
                   },
                   svg: AppAssets.search),
-              // GestureDetector(
-              //   onTap: () {
-              //     _scaffoldKey.currentState!.openEndDrawer();
-              //   },
-              //   child: SvgPicture.asset(
-              //     AppAssets.filterSvg,
-              //   ),
-              // ),
               WidgetSpacer(
                 width: 16.w,
               )
@@ -63,7 +48,6 @@ class JobBoardHome extends StatelessWidget {
                 child: Container(
                   color: AppColors.background,
                   child: TabBarView(
-                    // controller: partyController.tabController,
                     children: [
                       jobController.globalMyListOfJob.isEmpty
                           ? const Center(
