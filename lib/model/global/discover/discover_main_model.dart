@@ -1,6 +1,7 @@
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
+import 'package:select_elect/model/global/global_job_list_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
@@ -12,6 +13,7 @@ class DiscoverMainModel {
       suggestedIssues;
   List<UserGlobal>? suggestedUsers;
   List<GlobalTimelineModel>? searchedPosts;
+  List<GlobalJobListingModel>? jobsSearch;
 
   ///default constructor
   DiscoverMainModel({
@@ -54,6 +56,11 @@ class DiscoverMainModel {
       searchedPosts = List<GlobalTimelineModel>.from(
           json["${PageTypeEnums.User.name}s"]
               .map((e) => GlobalTimelineModel.fromJson(e))).toList();
+    }
+    if (json[PageTypeEnums.jobs.name] != null) {
+      jobsSearch = List<GlobalJobListingModel>.from(
+          json[PageTypeEnums.jobs.name]
+              .map((e) => GlobalJobListingModel.fromJson(e))).toList();
     }
   }
 }

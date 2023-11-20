@@ -79,6 +79,7 @@ enum PageTypeEnums {
   Page,
   Post,
   Comment,
+  jobs,
 }
 
 ///Followable type enums

@@ -20,7 +20,8 @@ class OrganizationFollowUnfollowReflectionFunctions {
       FollowablePlaces followablePlace, UserGlobal user,
       {bool? isUnfollow = false}) {
     if (isUnfollow!) {
-      if (followablePlace == FollowablePlaces.generalSearch) {
+      if (followablePlace == FollowablePlaces.generalSearch ||
+          Get.find<DiscoverSearchController>().isGeneralSearch.isTrue) {
         organizationUnfollowEffectOnGeneralSearch(user);
       } else {
         organizationUnfollowEffectOnDiscover(user);
@@ -32,7 +33,8 @@ class OrganizationFollowUnfollowReflectionFunctions {
           .followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: true);
       unfollowEffectOnFollowedOrganizations(user);
     } else {
-      if (followablePlace == FollowablePlaces.generalSearch) {
+      if (followablePlace == FollowablePlaces.generalSearch ||
+          Get.find<DiscoverSearchController>().isGeneralSearch.isTrue) {
         organizationFollowEffectOnGeneralSearch(user);
       } else {
         organizationFollowEffectOnDiscoverSearch(user);
@@ -42,6 +44,7 @@ class OrganizationFollowUnfollowReflectionFunctions {
       UserFollowUnfollowReflectionFunctions
           .followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: false);
       followEffectOnNewsFeed(user.id!);
+      followEffectOnOrganizationProfileDetails(user);
     }
   }
 
@@ -54,13 +57,15 @@ class OrganizationFollowUnfollowReflectionFunctions {
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedOrganizations
-        ?.map((element) {
+        ?.every((element) {
       if (element.page?.user?.id == user.id) {
         element.page?.user?.isFollowed = false;
         element.page?.user?.followersCount =
             (element.page?.user?.followersCount ?? 0) - 1;
       }
+      return true;
     });
+    discoverSearchController.update();
   }
 
   ///unfollow effect on organization details
@@ -103,24 +108,6 @@ class OrganizationFollowUnfollowReflectionFunctions {
         discoverSearchController.discoverMainModel?.suggestedOrganizations
             ?.add(DiscoverPartyModel(
           details: GlobalVendorModel(id: page?.pageableId),
-          page: page,
-        ));
-      }
-    }
-    if (discoverSearchController.discoverSearchModel != null &&
-        discoverSearchController.discoverSearchModel?.suggestedOrganizations !=
-            null) {
-      discoverSearchController.discoverSearchModel?.suggestedOrganizations ??=
-          [];
-      if (user.firstName!
-          .startsWith(discoverSearchController.searchController.text)) {
-        Page? page = user.page;
-        page?.user = user;
-        discoverSearchController.discoverSearchModel?.suggestedOrganizations
-            ?.add(DiscoverPartyModel(
-          details: GlobalVendorModel(
-            id: page?.pageableId,
-          ),
           page: page,
         ));
       }
@@ -185,14 +172,14 @@ class OrganizationFollowUnfollowReflectionFunctions {
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedOrganizations
-        ?.map((element) {
+        ?.every((element) {
       if (element.page?.user?.id == user.id) {
         element.page?.user?.isFollowed = true;
         element.page?.user?.followersCount =
             (element.page?.user?.followersCount ?? 0) + 1;
       }
+      return true;
     });
-    organizationFollowEffectOnDiscoverMain(user);
     discoverSearchController.update();
   }
 

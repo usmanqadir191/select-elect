@@ -17,7 +17,8 @@ class UserFollowUnfollowReflectionFunctions {
       FollowablePlaces followablePlace, UserGlobal user,
       {bool? isUnfollow = false}) {
     if (isUnfollow!) {
-      if (followablePlace == FollowablePlaces.generalSearch) {
+      if (followablePlace == FollowablePlaces.generalSearch ||
+          Get.find<DiscoverSearchController>().isGeneralSearch.isTrue) {
         userUnfollowEffectOnGeneralSearch(user);
       } else {
         userFollowEffectOnDiscoverSearch(user);
@@ -29,7 +30,8 @@ class UserFollowUnfollowReflectionFunctions {
       userUnfollowEffectFromDiscoverSeeAll(user);
     } else {
       log("in else");
-      if (followablePlace == FollowablePlaces.generalSearch) {
+      if (followablePlace == FollowablePlaces.generalSearch ||
+          Get.find<DiscoverSearchController>().isGeneralSearch.isTrue) {
         userFollowEffectOnGeneralSearch(user);
       } else {
         userFollowEffectOnDiscoverSearch(user);
@@ -96,16 +98,6 @@ class UserFollowUnfollowReflectionFunctions {
       if (discoverSearchController.discoverMainModel!.suggestedUsers!.length <
           10) {
         discoverSearchController.discoverMainModel?.suggestedUsers?.add(user);
-      }
-    }
-    if (discoverSearchController.discoverSearchModel != null &&
-        discoverSearchController.discoverSearchModel?.suggestedUsers != null) {
-      discoverSearchController.discoverSearchModel?.suggestedUsers ??= [];
-      if (user.firstName!
-              .startsWith(discoverSearchController.searchController.text) ||
-          user.lastName!
-              .startsWith(discoverSearchController.searchController.text)) {
-        discoverSearchController.discoverSearchModel?.suggestedUsers?.add(user);
       }
     }
     discoverSearchController.update();

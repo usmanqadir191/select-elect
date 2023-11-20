@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/common_search_item/common_search
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/search_text_field.dart';
+import 'package:select_elect/screens/discover/search_tabs/jobs_search.dart';
 import 'package:select_elect/screens/discover/search_tabs/search_candidate.dart';
 import 'package:select_elect/screens/discover/search_tabs/search_people.dart';
 import 'package:select_elect/screens/discover/search_tabs/search_post.dart';
@@ -110,7 +111,7 @@ class SearchScreen extends StatelessWidget {
                               isGeneral: searchController.isGeneralSearch.value,
                             ),
                             Container(),
-                            Container(),
+                            JobSearch(),
                           ],
                         ),
                       ),

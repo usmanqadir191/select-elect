@@ -365,6 +365,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
     discoverSearchModel?.suggestedUsers ??= [];
     discoverSearchModel?.suggestedOrganizations ??= [];
     discoverSearchModel?.searchedPosts ??= [];
+    discoverSearchModel?.jobsSearch ??= [];
     update();
   }
 

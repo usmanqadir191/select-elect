@@ -21,38 +21,28 @@ class BusinessFollowUnfollowReflectionFunctions {
       FollowablePlaces followablePlace, UserGlobal user,
       {bool? isUnfollow = false}) {
     if (isUnfollow!) {
-      if (followablePlace == FollowablePlaces.generalSearch) {
+      if (followablePlace == FollowablePlaces.generalSearch ||
+          Get.find<DiscoverSearchController>().isGeneralSearch.isTrue) {
         businessUnfollowEffectOnGeneralSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverSeeAll ||
-          followablePlace == FollowablePlaces.discoverMain ||
-          followablePlace == FollowablePlaces.discoverSearch) {
-        businessUnfollowEffectFromDiscoverSeeAll(user);
-        businessUnfollowEffectOnDiscover(user);
-      } else if (followablePlace == FollowablePlaces.politicianDetail) {
-        businessUnfollowEffectOnDiscover(user);
-        businessUnfollowEffectOnGeneralSearch(user);
-        businessUnfollowEffectFromDiscoverSeeAll(user);
-        unfollowEffectOnNewsFeed(user);
+      } else {
+        businessUnFollowEffectOnDiscoverSearch(user);
       }
-      followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: true);
+
+      businessUnfollowEffectFromDiscoverSeeAll(user);
+      businessUnfollowEffectOnDiscover(user);
+      unfollowEffectOnNewsFeed(user);
       UserFollowUnfollowReflectionFunctions
           .followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: true);
     } else {
-      if (followablePlace == FollowablePlaces.generalSearch) {
+      if (followablePlace == FollowablePlaces.generalSearch ||
+          Get.find<DiscoverSearchController>().isGeneralSearch.isTrue) {
         businessFollowEffectOnGeneralSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverSearch) {
-        businessFollowEffectOnDiscoverSearch(user);
-      } else if (followablePlace == FollowablePlaces.discoverMain) {
-        businessFollowEffectOnDiscoverMain(user);
-      } else if (followablePlace == FollowablePlaces.discoverSeeAll) {
-        businessFollowEffectOnDiscoverSeeAll(user);
-        businessFollowEffectOnDiscoverMain(user);
       } else {
-        businessFollowEffectOnGeneralSearch(user);
-        businessFollowEffectOnDiscoverMain(user);
-        businessFollowEffectOnDiscoverSeeAll(user);
-        followEffectOnNewsFeed(user.id!);
+        businessFollowEffectOnDiscoverSearch(user);
       }
+      businessFollowEffectOnDiscoverMain(user);
+      businessFollowEffectOnDiscoverSeeAll(user);
+      followEffectOnNewsFeed(user.id!);
       unfollowEffectOnFollowedBusiness(user);
       followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: false);
       UserFollowUnfollowReflectionFunctions
@@ -66,21 +56,25 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///business unfollow effect from general search
   ///
   static businessUnfollowEffectOnGeneralSearch(UserGlobal user) {
+    log("unfollow general search");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedVendors
-        ?.map((element) {
+        ?.every((element) {
       if (element.page?.user?.id == user.id) {
         element.page?.user?.isFollowed = false;
         element.page?.user?.followersCount =
             (element.page?.user?.followersCount ?? 0) - 1;
       }
+      return true;
     });
+    discoverSearchController.update();
   }
 
   ///unfollow effect on business details
   ///
   static unfollowEffectOnBusinessProfileDetails(UserGlobal user) {
+    log("un follow profile details");
     if (Get.isRegistered<PartyController>()) {
       VendorController vendorController = Get.find<VendorController>();
       vendorController.vendorOrBusinessDetail?.page?.user?.isFollowed = false;
@@ -96,6 +90,7 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///unfollow effect on discover main, and discover search screen
   ///
   static businessUnfollowEffectOnDiscover(UserGlobal user) {
+    log("unfollow on discover");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     if (discoverSearchController.discoverMainModel != null &&
@@ -112,29 +107,13 @@ class BusinessFollowUnfollowReflectionFunctions {
         ));
       }
     }
-    if (discoverSearchController.discoverSearchModel != null &&
-        discoverSearchController.discoverSearchModel?.suggestedVendors !=
-            null) {
-      discoverSearchController.discoverSearchModel?.suggestedVendors ??= [];
-      if (user.firstName!
-          .startsWith(discoverSearchController.searchController.text)) {
-        Page? page = user.page;
-        page?.user = user;
-        discoverSearchController.discoverSearchModel?.suggestedVendors
-            ?.add(DiscoverPartyModel(
-          details: GlobalVendorModel(
-            id: page?.pageableId,
-          ),
-          page: page,
-        ));
-      }
-    }
     discoverSearchController.update();
   }
 
   ///business unfollow effect discover see all parties
   ///
   static businessUnfollowEffectFromDiscoverSeeAll(UserGlobal user) {
+    log("unfollow in discover see all");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     if (discoverSearchController.suggestedVendorsListing != null &&
@@ -158,6 +137,7 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///check for unfollow effect in news feed if user
   ///unfollow an business which exits in user's newsfeed
   static unfollowEffectOnNewsFeed(UserGlobal user) {
+    log("un follow on news feed");
     HomeController homeController = Get.find<HomeController>();
     homeController.newsFeedListing?.every((element) {
       if (element.user?.id == user.id) {
@@ -172,11 +152,39 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///check for unfollow effect on followed businesses if user
   ///unfollow an business which exits in followed businesses
   static unfollowEffectOnFollowedBusiness(UserGlobal user) {
+    log("unfollowed on followed business");
     if (Get.isRegistered<VendorController>()) {
       VendorController vendorController = Get.find<VendorController>();
       vendorController.followingVendors
           ?.removeWhere((element) => element.id == user.id);
       vendorController.update();
+    }
+  }
+
+  ///business follow effect on discover search
+  ///
+  static businessUnFollowEffectOnDiscoverSearch(UserGlobal user) {
+    log("unfollow on discover search");
+    DiscoverSearchController discoverSearchController =
+        Get.find<DiscoverSearchController>();
+    if (discoverSearchController.discoverSearchModel != null &&
+        discoverSearchController.discoverSearchModel?.suggestedVendors !=
+            null) {
+      discoverSearchController.discoverSearchModel?.suggestedVendors ??= [];
+      if (user.firstName!
+          .startsWith(discoverSearchController.searchController.text)) {
+        Page? page = user.page;
+        page?.user = user;
+        page?.user?.followersCount = (page.user?.followersCount ?? 0) - 1;
+        page?.user?.isFollowed = false;
+        discoverSearchController.discoverSearchModel?.suggestedVendors
+            ?.add(DiscoverPartyModel(
+          details: GlobalVendorModel(
+            id: page?.pageableId,
+          ),
+          page: page,
+        ));
+      }
     }
   }
 
@@ -186,6 +194,7 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///business follow effect on discover search
   ///
   static businessFollowEffectOnDiscoverSearch(UserGlobal user) {
+    log("follow on discover search");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedVendors
@@ -196,23 +205,25 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///business follow effect on discover search
   ///
   static businessFollowEffectOnGeneralSearch(UserGlobal user) {
+    log("follow effect on general search");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedVendors
-        ?.map((element) {
+        ?.every((element) {
       if (element.page?.user?.id == user.id) {
         element.page?.user?.isFollowed = true;
         element.page?.user?.followersCount =
             (element.page?.user?.followersCount ?? 0) + 1;
       }
+      return true;
     });
-    businessFollowEffectOnDiscoverMain(user);
     discoverSearchController.update();
   }
 
   ///business follow effect on discover main model
   ///
   static businessFollowEffectOnDiscoverMain(UserGlobal user) {
+    log("follow on discover main");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverMainModel?.suggestedVendors
@@ -227,6 +238,7 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///user follow effect on discover see all business model
   ///
   static businessFollowEffectOnDiscoverSeeAll(UserGlobal user) {
+    log("follow on dsicover see all");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.suggestedVendorsListing
@@ -245,6 +257,7 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///
   static followUnFollowEffectOnUSerFollowingsList(UserGlobal user,
       {bool? isUnfollow = false}) {
+    log("in n=general search");
     if (Get.isRegistered<ProfileViewController>() &&
         Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
       log("in profile view followings counter setter");
@@ -297,6 +310,7 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///check for follow effect in news feed if user
   ///follow a business which exits in user's newsfeed
   static followEffectOnNewsFeed(int followId) {
+    log("follow on news feed");
     HomeController homeController = Get.find<HomeController>();
     homeController.newsFeedListing?.every((element) {
       if (element.user?.id == followId) {
@@ -311,6 +325,7 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///follow effect on business details
   ///
   static followEffectOnBusinessProfileDetails(UserGlobal user) {
+    log("follow on profile details");
     if (Get.isRegistered<PartyController>()) {
       VendorController vendorController = Get.find<VendorController>();
       vendorController.vendorOrBusinessDetail?.page?.user?.isFollowed = true;
