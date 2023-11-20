@@ -18,7 +18,9 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class JobBoardController extends GetxController {
-  JobBoardController({required this.isPrivate});
+  JobBoardController({
+    required this.isPrivate,
+  });
   Rx<CreateJobModel> localCreateJob = CreateJobModel().obs;
   Rx<JobEducationMD> localJobEducation = JobEducationMD().obs;
   Rx<JobExperienceMd> localJobExperience = JobExperienceMd().obs;

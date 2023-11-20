@@ -924,7 +924,6 @@ final List<String> sortPostBy = [
 ];
 
 final List<String> posterType = [
-  AppTexts.politician,
   AppTexts.organization,
   AppTexts.party,
 ];

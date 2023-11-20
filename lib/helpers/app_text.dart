@@ -681,6 +681,21 @@ class AppTexts {
   static const viewParty = "View Party";
   static const accept = "Accept";
   static const upcoming = "Upcoming";
+  static const createMeeting = "Create a Meeting";
+  static const meetingAgenda = "Meeting Agenda";
+  static const physical = "Physical";
+  static const online = "Online";
+  static const addInvites = "Add Invitees";
+  static const persons = "Add Invitees";
+  static const invitees = "Invitees";
+  static const date = "Date";
+  static const time = "Time";
+  static const type = "Type";
+  static const attachment = "Attachment";
+  static const invitationSent = "Invitation sent";
+  static const meetingImageGuide =
+      "You can upload max 4 files. Only PDF and JPEG are supported. Max file size is 500MB ";
+  static const yourMeetingHasBeenSentTo = "Your meeting invite has been sent to invitees";
 
   static const anInActiveMemberCannotAccess =
       "An inactive member cannot access your page";
