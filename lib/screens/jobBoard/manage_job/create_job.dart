@@ -388,16 +388,7 @@ class CreateJob extends StatelessWidget {
                     onTap: () async {
                       if (formKey.currentState!.validate()) {
                         formKey.currentState!.save();
-                        await jobController.createJobRequest(
-                          jobModel,
-                          Get.find<PoliticianController>()
-                                  .myProfileDetails
-                                  ?.page
-                                  ?.user
-                                  ?.id
-                                  .toString() ??
-                              "",
-                        );
+                        await jobController.createJobRequest(jobModel);
                       }
                       // Get.toNamed(routePostSuccess);
                     },

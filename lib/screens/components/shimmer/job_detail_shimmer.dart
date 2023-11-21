@@ -29,14 +29,14 @@ class JobDetailShimmer extends StatelessWidget {
                 width: 358.w,
               ),
               WidgetSpacer(
-                height: 6.h,
+                height: 8.h,
               ),
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(2.r),
                   color: AppColors.white,
                 ),
-                height: 20.h,
+                height: 24.h,
                 width: 245.w,
               ),
               WidgetSpacer(
@@ -110,7 +110,18 @@ class JobDetailShimmer extends StatelessWidget {
                   borderRadius: BorderRadius.circular(2.r),
                   color: AppColors.white,
                 ),
-                height: 40.h,
+                height: 20.h,
+                width: 200.w,
+              ),
+              WidgetSpacer(
+                height: 8.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2.r),
+                  color: AppColors.white,
+                ),
+                height: 50.h,
                 width: 358.w,
               ),
               WidgetSpacer(
@@ -121,7 +132,117 @@ class JobDetailShimmer extends StatelessWidget {
                   borderRadius: BorderRadius.circular(2.r),
                   color: AppColors.white,
                 ),
-                height: 190.h,
+                height: 28.h,
+                width: 250.w,
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2.r),
+                  color: AppColors.white,
+                ),
+                height: 20.h,
+                width: 358.w,
+              ),
+              WidgetSpacer(
+                height: 6.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2.r),
+                  color: AppColors.white,
+                ),
+                height: 20.h,
+                width: 358.w,
+              ),
+              WidgetSpacer(
+                height: 6.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2.r),
+                  color: AppColors.white,
+                ),
+                height: 20.h,
+                width: 358.w,
+              ),
+              WidgetSpacer(
+                height: 6.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2.r),
+                  color: AppColors.white,
+                ),
+                height: 20.h,
+                width: 358.w,
+              ),
+              WidgetSpacer(
+                height: 6.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2.r),
+                  color: AppColors.white,
+                ),
+                height: 20.h,
+                width: 358.w,
+              ),
+              WidgetSpacer(
+                height: 6.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2.r),
+                  color: AppColors.white,
+                ),
+                height: 20.h,
+                width: 358.w,
+              ),
+              WidgetSpacer(
+                height: 6.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2.r),
+                  color: AppColors.white,
+                ),
+                height: 20.h,
+                width: 358.w,
+              ),
+              WidgetSpacer(
+                height: 6.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2.r),
+                  color: AppColors.white,
+                ),
+                height: 20.h,
+                width: 358.w,
+              ),
+              WidgetSpacer(
+                height: 6.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2.r),
+                  color: AppColors.white,
+                ),
+                height: 20.h,
+                width: 358.w,
+              ),
+              WidgetSpacer(
+                height: 6.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2.r),
+                  color: AppColors.white,
+                ),
+                height: 20.h,
                 width: 358.w,
               ),
             ],

@@ -17,6 +17,7 @@ import 'package:select_elect/controller/post_statistics_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/Report/notification_appeal_details.dart';
 import 'package:select_elect/screens/Report/notification_report_detail.dart';
 import 'package:select_elect/screens/Report/report_screen.dart';
@@ -74,6 +75,8 @@ import 'package:select_elect/screens/jobBoard/manage_job/job_post_sccuess.dart';
 import 'package:select_elect/screens/jobBoard/manage_job/manage_job_detail.dart';
 import 'package:select_elect/screens/jobBoard/manage_job/manage_jobboard.dart';
 import 'package:select_elect/screens/map/google_map.dart';
+import 'package:select_elect/screens/meeting/add_invitees.dart';
+import 'package:select_elect/screens/meeting/create_meeting.dart';
 import 'package:select_elect/screens/meeting/meeting_screen.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/orders/order_details.dart';
@@ -248,6 +251,8 @@ const routeAddNewMemberInvitation = "/routeAddNewMemberInvitation";
 
 ///meeting
 const routeMeetingScreen = "/routeMeetingScreen";
+const routeCreateMeeting = "/routeCreateMeeting";
+const routeAddInvitees = "/routeAddInvitees";
 
 class Routes {
   static final routes = [
@@ -705,7 +710,9 @@ class Routes {
         name: routeProfileJobBoard,
         page: () => TKDismiss(JobBoardHome()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<JobBoardController>(() => JobBoardController(isPrivate: false.obs));
+          Get.lazyPut<JobBoardController>(() => JobBoardController(
+                isPrivate: false.obs,
+              ));
           Get.find<JobBoardController>();
         })),
     GetPage(
@@ -724,7 +731,9 @@ class Routes {
         name: routeMangeJobBoard,
         page: () => const TKDismiss(ManageJobBoard()),
         binding: BindingsBuilder(() {
-          Get.put(JobBoardController(isPrivate: true.obs)).onInit();
+          Get.put(JobBoardController(
+            isPrivate: true.obs,
+          )).onInit();
         })),
     GetPage(
       name: routePostSuccess,
@@ -768,7 +777,7 @@ class Routes {
     ),
     GetPage(
       name: routeSendInquirySuccess,
-      page: () => TKDismiss(InquirySentSuccessfully()),
+      page: () => const TKDismiss(InquirySentSuccessfully()),
     ),
     GetPage(
         name: routeOrderListing,
@@ -790,7 +799,7 @@ class Routes {
     ),
     GetPage(
         name: routeMemberListing,
-        page: () => TKDismiss(
+        page: () => const TKDismiss(
               MembersListing(),
             ),
         binding: BindingsBuilder(() {
@@ -802,11 +811,19 @@ class Routes {
     ),
     GetPage(
       name: routeAddNewMemberInvitation,
-      page: () => TKDismiss(MemberInvitationFromNotification()),
+      page: () => const TKDismiss(MemberInvitationFromNotification()),
     ),
     GetPage(
       name: routeMeetingScreen,
-      page: () => TKDismiss(MeetingScreen()),
+      page: () => const TKDismiss(MeetingScreen()),
+    ),
+    GetPage(
+      name: routeCreateMeeting,
+      page: () => const TKDismiss(CreateMeeting()),
+    ),
+    GetPage(
+      name: routeAddInvitees,
+      page: () => const TKDismiss(AddInvites()),
     ),
   ];
 }

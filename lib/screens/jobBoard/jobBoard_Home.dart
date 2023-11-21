@@ -16,6 +16,8 @@ import 'package:select_elect/screens/jobBoard/jobboard_home_tab/jobboard_explore
 import 'package:select_elect/screens/jobBoard/jobboard_home_tab/my_cv.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
+import '../components/no_data_exists.dart';
+
 class JobBoardHome extends StatelessWidget {
   JobBoardHome({super.key});
   // final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -49,14 +51,16 @@ class JobBoardHome extends StatelessWidget {
                   color: AppColors.background,
                   child: TabBarView(
                     children: [
-                      jobController.globalMyListOfJob.isEmpty
+                      jobController.globalMyListOfJob == null
                           ? const Center(
                               child: JobListViewShimmer(
                               totalItems: 4,
                             ))
-                          : JobBoardExplore(),
-                      JobBoardApplied(),
-                      MyCV(),
+                          : jobController.globalMyListOfJob!.isEmpty
+                              ? const NoDataFound(title: "No jobs founds", subTitle: "")
+                              : const JobBoardExplore(),
+                      const JobBoardApplied(),
+                      const MyCV(),
                     ],
                   ),
                 ),

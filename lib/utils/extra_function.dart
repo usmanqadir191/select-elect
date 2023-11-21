@@ -77,8 +77,7 @@ String? phoneValidator(String? value, String? validationError) {
 }
 
 getUserCurrentAddress() async {
-  List<Placemark> placemarks =
-      await placemarkFromCoordinates(52.2165157, 6.9437819);
+  List<Placemark> placemarks = await placemarkFromCoordinates(52.2165157, 6.9437819);
   return placemarks.first;
 }
 
@@ -92,8 +91,7 @@ String? simpleValidator(String? value, String? validationMsg) {
 
 ///function to split full name
 ///into first and last name
-dynamic splitFullNameToFirstAndLastName(String fullName,
-    {bool? isSplitOnly = false}) {
+dynamic splitFullNameToFirstAndLastName(String fullName, {bool? isSplitOnly = false}) {
   var names = fullName.split(" ");
   names.removeWhere((element) => element == "");
   if (names.length <= 2) {
@@ -152,8 +150,7 @@ addBaseUrlToImagePath(String? imagePath) {
 Future<Uri?> generateDynamicLink(String email) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
-      link: Uri.parse(
-          "https://selectelectstagging.page.link/resetPassword?email=$email"),
+      link: Uri.parse("https://selectelectstagging.page.link/resetPassword?email=$email"),
       uriPrefix: "https://selectelectstagging.page.link",
       androidParameters:
           const AndroidParameters(packageName: "com.selectnelect.greelogix"),
@@ -181,19 +178,16 @@ Future<Uri?> generateDynamicLink(String email) async {
 
 ///function to format volunteer types into single string
 ///
-String formatVolunteerTypesToSingleString(
-    List<VolunteerWorkTypes> volunteerTypes) {
+String formatVolunteerTypesToSingleString(List<VolunteerWorkTypes> volunteerTypes) {
   String volunteerTypesString = '';
   if (volunteerTypes.length == 1) {
     volunteerTypesString = volunteerTypes[0].name ?? "";
   } else {
     for (int i = 0; i < volunteerTypes.length; i++) {
       if (i < volunteerTypes.length - 1) {
-        volunteerTypesString =
-            "$volunteerTypesString${volunteerTypes[i].name!}, ";
+        volunteerTypesString = "$volunteerTypesString${volunteerTypes[i].name!}, ";
       } else {
-        volunteerTypesString =
-            "$volunteerTypesString & ${volunteerTypes[i].name}";
+        volunteerTypesString = "$volunteerTypesString & ${volunteerTypes[i].name}";
       }
     }
   }
@@ -208,7 +202,7 @@ String returnNameForPost(UserGlobal? user, page.Page? page) {
   if (page != null) {
     return page.displayName!;
   } else if (user != null) {
-    return "${user.firstName!} ${user.lastName ?? ""}";
+    return "${user.firstName ?? ""} ${user.lastName ?? ""}";
   } else {
     return "@user";
   }
@@ -229,11 +223,9 @@ String? returnImageForPost(UserGlobal? user, page.Page? page) {
 ///return image for post
 ///
 bool isShowFollowOnTimeLine(UserGlobal? user, page.Page? page) {
-  if (page != null &&
-      page.createdBy != Get.find<UserController>().userModel.value.id) {
+  if (page != null && page.createdBy != Get.find<UserController>().userModel.value.id) {
     return !(page.isFollowed!);
-  } else if (user != null &&
-      user.id != Get.find<UserController>().userModel.value.id) {
+  } else if (user != null && user.id != Get.find<UserController>().userModel.value.id) {
     return !(user.isFollowed!);
   } else {
     return false;
@@ -242,8 +234,7 @@ bool isShowFollowOnTimeLine(UserGlobal? user, page.Page? page) {
 
 ///generate dynamic link for reset password
 ///
-Future<Uri?> generateDynamicLinkForPageProfile(
-    int id, PageTypeEnums pageType) async {
+Future<Uri?> generateDynamicLinkForPageProfile(int id, PageTypeEnums pageType) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
       link: Uri.parse(
@@ -293,8 +284,7 @@ String? handleLinkData(PendingDynamicLinkData? data) {
 ///get dynamic link
 ///
 Future<String?> getDynamicLink() async {
-  PendingDynamicLinkData? data =
-      await FirebaseDynamicLinks.instance.getInitialLink();
+  PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
   if (data != null) {
     final queryParams = data.link.queryParameters;
     if (queryParams.isNotEmpty) {
@@ -508,8 +498,7 @@ void pickFile() async {
 downloadMediaToDevice(List<dynamic> media) async {
   FileDownloader.setLogEnabled(true);
   FileDownloader.setMaximumParallelDownloads(10);
-  Util.showToast(
-      "Downloading has been started, for progress see notification bar");
+  Util.showToast("Downloading has been started, for progress see notification bar");
   await FileDownloader.downloadFiles(
       urls: media.map((e) => e.toString()).toList(),
       isParallel: true,
@@ -866,6 +855,7 @@ final List<String> filterIssues = [
   "Judicial",
   "School Board",
 ];
+
 final List<String> notificationFilter = [
   AppTexts.unReadAll,
 ];
@@ -876,13 +866,7 @@ final List<String> notificationPageFilter = [
   "Politician Name",
 ];
 
-final List<String> natureOfIssue = [
-  "Issue 1",
-  "Issue 2",
-  "Issue 3",
-  "Issue 4",
-  "Other"
-];
+final List<String> natureOfIssue = ["Issue 1", "Issue 2", "Issue 3", "Issue 4", "Other"];
 
 final List<Map<String, dynamic>> adsData = [
   {
@@ -941,7 +925,6 @@ final List<String> sortPostBy = [
 ];
 
 final List<String> posterType = [
-  AppTexts.politician,
   AppTexts.organization,
   AppTexts.party,
 ];
@@ -953,8 +936,7 @@ final List<String> pollOption = [
 
 Map<dynamic, dynamic> pollData = {
   'id': 1,
-  'question':
-      'Is Flutter the best framework for building cross-platform applications?',
+  'question': 'Is Flutter the best framework for building cross-platform applications?',
   'end_date': DateTime(2023, 11, 21),
   'options': [
     {
@@ -974,3 +956,12 @@ Map<dynamic, dynamic> pollData = {
     },
   ],
 };
+
+final List<String> issueDummy = [
+  "Federal",
+  "State",
+  "County",
+  "City",
+  "Judicial",
+  "School Board",
+];
