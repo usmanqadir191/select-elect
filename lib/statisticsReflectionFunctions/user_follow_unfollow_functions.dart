@@ -178,14 +178,13 @@ class UserFollowUnfollowReflectionFunctions {
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedUsers
-        ?.map((element) {
+        ?.every((element) {
       if (element.id == user.id) {
         element.isFollowed = true;
         element.followersCount = (element.followersCount ?? 0) + 1;
       }
+      return true;
     });
-    userFollowEffectOnDiscoverMain(user);
-    discoverSearchController.update();
   }
 
   ///user follow effect on discover main model

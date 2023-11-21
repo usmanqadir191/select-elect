@@ -394,7 +394,7 @@ class PartyController extends GetxController
       if (timelineScrollController!.position.maxScrollExtent ==
           timelineScrollController!.position.pixels) {
         if (timelinePagination.currentPage! < timelinePagination.lastPage!) {
-          getPartyOrgTimelineListing(partyDetail?.id ?? 0,
+          getPartyOrgTimelineListing(partyDetail?.page!.user!.id! ?? 0,
               updatePage: true, isPrivate: !isPublic.value);
         }
       }
@@ -1250,7 +1250,7 @@ class PartyController extends GetxController
         }
         checkForDetailList(partyDetail);
         getAssociatedPoliticiansListingRequest(partyDetail!.id!);
-        getPartyOrgTimelineListing(partyDetail!.page!.id!,
+        getPartyOrgTimelineListing(partyDetail!.page!.user!.id!,
             isPrivate: isPrivate);
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

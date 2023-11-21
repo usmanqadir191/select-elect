@@ -1100,6 +1100,12 @@ class HomeController extends GetxController
         newsFeedListing!
             .insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
         pollList = [];
+        pollList.add(LocalPollOption(
+            hintText: "Option 1",
+            textEditingController: TextEditingController()));
+        pollList.add(LocalPollOption(
+            hintText: "Option 2",
+            textEditingController: TextEditingController()));
         addPostToPagesOrUserTimeline(postModel, generalResponseModel);
         Util.dismiss();
         Get.back();
