@@ -101,7 +101,7 @@ class JobBoardController extends GetxController {
     final DateTime? picked = await showDatePicker(
         context: context,
         initialDate: DateTime.now(),
-        firstDate: DateTime(1930),
+        firstDate: DateTime.now(),
         lastDate: DateTime(2300),
         builder: (context, Widget? child) => Theme(
               data: calenderThemeData,
@@ -169,6 +169,7 @@ class JobBoardController extends GetxController {
           GlobalJobListingModel.fromJson(generalResponseModel.data);
       jobExpiryAt.clear();
       dateForApi = "";
+      cityList = [];
       if (globalMyListOfJob == null) {
         globalMyListOfJob = [];
         globalMyListOfJob?.insert(0, jobsModel);
@@ -359,12 +360,18 @@ class JobBoardController extends GetxController {
     }
   }
 
+  updateCityList(List<GlobalCityModel> cities) {
+    cityList = cities;
+    update();
+  }
+
   void clearJobSearch() {
     globalSearchJobList?.clear();
     myJobSearchPagination = GlobalPaginationModel();
     jobSearchScrollController = ScrollController();
     jobSearchModel.value = JobSearchModel();
-    cityList.clear();
+    cityList = [];
+
     update();
   }
 }

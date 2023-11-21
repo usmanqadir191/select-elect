@@ -6,7 +6,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/jobboard_controller.dart';
-import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -32,7 +31,7 @@ class CreateJob extends StatelessWidget {
       return Scaffold(
         backgroundColor: AppColors.white,
         appBar: customAppBar(onLeadingTap: () {
-          jobController.cityList.clear();
+          jobController.cityList = [];
           jobController.update();
           Get.back();
         }),
@@ -116,7 +115,7 @@ class CreateJob extends StatelessWidget {
                     return DropdownMenuItem<String>(
                       value: Get.find<AppConfigController>().jobTypes[key].toString(),
                       child: Text(
-                        key.replaceAll("_", " "),
+                        key.replaceAll("_", " ").toString().capitalize ?? "",
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyle.bodyNormalRegular,
@@ -229,6 +228,9 @@ class CreateJob extends StatelessWidget {
                     outerLabelText: AppTexts.expiresAt,
                     isRequired: true,
                     readOnly: true,
+                    onTap: () {
+                      jobController.openCalender(context);
+                    },
                     hintText: "e.g 20 Dec 2023",
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -273,24 +275,33 @@ class CreateJob extends StatelessWidget {
                       .toList(),
                   onChanged: (dynamic value) {
                     jobModel.states = value.id.toString();
-                    for (int i = 0;
-                        i < Get.find<AppConfigController>().states.length;
-                        i++) {
-                      if (Get.find<AppConfigController>().states[i].state ==
-                          value.state.toString()) {
-                        log(value.state.toString());
-                        log(Get.find<AppConfigController>()
-                            .states[i]
-                            .stateCities
-                            .toString());
-                        jobController.cityList =
-                            Get.find<AppConfigController>().states[i].stateCities ?? [];
-
-                        jobController.update();
-                      }
-                    }
-
                     jobController.update();
+                    jobController.updateCityList(Get.find<AppConfigController>()
+                        .getCityListFromStateId(value.state.toString()));
+                    // for (int i = 0;
+                    //     i < Get.find<AppConfigController>().states.length;
+                    //     i++) {
+                    //   if (Get.find<AppConfigController>().states[i].state ==
+                    //       value.state.toString()) {
+                    //     if (Get.find<AppConfigController>().states[i].stateCities !=
+                    //             null &&
+                    //         Get.find<AppConfigController>()
+                    //             .states[i]
+                    //             .stateCities!
+                    //             .isNotEmpty) {
+                    //       jobController.updateCityList(
+                    //           Get.find<AppConfigController>().states[i].stateCities!);
+                    //       // jobController.cityList =
+                    //       //     Get.find<AppConfigController>().states[i].stateCities!;
+                    //       // jobController.update();
+                    //     } else {
+                    //       log("hereee12");
+                    //       jobController.updateCityList([]);
+                    //       // jobController.cityList = [];
+                    //       // jobController.update();
+                    //     }
+                    //   }
+                    // }
                   },
                 ),
                 WidgetSpacer(

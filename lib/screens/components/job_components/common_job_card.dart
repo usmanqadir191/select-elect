@@ -13,6 +13,7 @@ class CommonJobCard extends StatelessWidget {
   final double? width;
   final Function() applyOnTap;
   final String? userImage, userName;
+  final bool? isPrivate;
   const CommonJobCard({
     super.key,
     required this.title,
@@ -24,6 +25,7 @@ class CommonJobCard extends StatelessWidget {
     this.width,
     this.userImage,
     this.userName,
+    this.isPrivate = false,
   });
 
   @override
@@ -57,14 +59,15 @@ class CommonJobCard extends StatelessWidget {
                   ),
                 ],
               ),
-              MainButton(
-                title: AppTexts.apply,
-                isActive: true,
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                titleStyle:
-                    AppTextStyle.bodyNormalBold.copyWith(color: AppColors.background),
-                onTap: applyOnTap,
-              ),
+              if (isPrivate == false)
+                MainButton(
+                  title: AppTexts.apply,
+                  isActive: true,
+                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                  titleStyle:
+                      AppTextStyle.bodyNormalBold.copyWith(color: AppColors.background),
+                  onTap: applyOnTap,
+                ),
             ],
           ),
           WidgetSpacer(

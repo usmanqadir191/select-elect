@@ -13,6 +13,7 @@ import 'package:select_elect/screens/components/job_components/location_bottomsh
 import 'package:select_elect/screens/components/job_components/poster_bottomsheet_data.dart';
 import 'package:select_elect/screens/components/job_components/salary_bottomsheet_data.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -168,7 +169,11 @@ class JobBoardSearch extends StatelessWidget {
                 )),
             if (jobController.checkIfAnyJobSearchFilterApplied() == true)
               jobController.globalSearchJobList == null
-                  ? const CircularProgressIndicator.adaptive()
+                  ? const Expanded(
+                      child: JobListViewShimmer(
+                        totalItems: 5,
+                      ),
+                    )
                   : jobController.globalSearchJobList!.isEmpty
                       ? const Expanded(
                           child: NoDataFound(

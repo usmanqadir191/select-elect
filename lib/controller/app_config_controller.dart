@@ -421,4 +421,20 @@ class AppConfigController extends GetxController implements GetxService {
     }
     return null;
   }
+
+  getCityListFromStateId(
+    String name,
+  ) {
+    for (GlobalStateModel stateModel in states) {
+      if (stateModel.state == name) {
+        return stateModel.stateCities ?? [];
+        // for (GlobalCityModel cityModel in stateModel.stateCities ?? []) {
+        //   if (cityModel. == name) {
+        //     return cityModel.name;
+        //   }
+        // }
+      }
+    }
+    return null;
+  }
 }

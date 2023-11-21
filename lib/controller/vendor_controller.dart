@@ -874,7 +874,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         myVendors ??= [];
         myVendors!.insert(0, globalVendorModel);
         localAddVendor.value = AddVendorModel();
-        cityList.clear();
+        cityList = [];
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
