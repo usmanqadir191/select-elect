@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -175,6 +174,7 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
                 AppTextStyle.bodyNormalRegular
                     .copyWith(color: AppColors.generalPlaceHolder, fontSize: 12.sp),
             hintTextDirection: widget.hintDirection,
+
             contentPadding: widget.contentPadding ??
                 EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             enabledBorder: widget.disableBorder == true

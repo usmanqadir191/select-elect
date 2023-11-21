@@ -44,8 +44,7 @@ class CommonDropdownFormField extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<CommonDropdownFormField> createState() =>
-      _CommonDropdownFormFieldState();
+  State<CommonDropdownFormField> createState() => _CommonDropdownFormFieldState();
 }
 
 class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
@@ -105,8 +104,7 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
             fillColor: AppColors.background,
             filled: true,
             contentPadding: widget.contentPadding ??
-                EdgeInsets.only(
-                    top: 14.h, bottom: 14.h, right: 16.w, left: 0.w),
+                EdgeInsets.only(top: 14.h, bottom: 14.h, right: 16.w, left: 0.w),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(15),
             ),
@@ -154,13 +152,11 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
                     fontSize: 12,
                   ),
                   enabledBorder: const UnderlineInputBorder(
-                      borderSide:
-                          BorderSide(color: AppColors.generalPlaceHolder)),
+                      borderSide: BorderSide(color: AppColors.generalPlaceHolder)),
                   focusedBorder: const UnderlineInputBorder(
                       borderSide: BorderSide(color: AppColors.primary)),
                   border: const UnderlineInputBorder(
-                      borderSide:
-                          BorderSide(color: AppColors.generalPlaceHolder))),
+                      borderSide: BorderSide(color: AppColors.generalPlaceHolder))),
               cursorColor: AppColors.primary,
             ),
           ),
