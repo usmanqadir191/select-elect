@@ -6,10 +6,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/helpers/fcm_config.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/discover/discover_screen.dart';
@@ -176,7 +178,10 @@ class _BottomNavBarState extends State<BottomNavBar> {
                   child: InkWell(
                     onTap: () {
                       dashboardController.updateCurrentIndex(0);
-                      Util().createPostOrPoll();
+                      Util().createPostOrPoll(
+                          Get.find<UserController>().userModel.value.id!,
+                          PageTypeEnums.User,
+                          TimelineTypeEnums.UserTimeline);
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,

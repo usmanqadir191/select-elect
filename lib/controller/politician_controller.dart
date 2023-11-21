@@ -1129,7 +1129,7 @@ class PoliticianController extends GetxController
         currentPageId.value = politicianDetail!.page!.id!;
         currentPoliticianId.value = politicianDetail!.id!;
 
-        getPoliticiansTimelineListing(politicianDetail!.page!.id!,
+        getPoliticiansTimelineListing(politicianDetail!.page!.user!.id!,
             isPrivate: isPrivate);
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

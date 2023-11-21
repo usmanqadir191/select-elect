@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -14,6 +13,7 @@ import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widg
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class PoliticianTimeLine extends StatelessWidget {
   final bool? fromProfile;
@@ -130,17 +130,22 @@ class PoliticianTimeLine extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
-                          Get.find<HomeController>()
-                                  .createPostModel
-                                  .value
-                                  .typeId =
+                          // Get.find<HomeController>()
+                          //         .createPostModel
+                          //         .value
+                          //         .typeId =
+                          //     politicianController
+                          //         .politicianDetail?.page?.user!.id!;
+                          // Get.find<HomeController>()
+                          //     .createPostModel
+                          //     .value
+                          //     .pageType = PageTypeEnums.Politician;
+                          // Get.toNamed(routeCreatePost);
+                          Util().createPostOrPoll(
                               politicianController
-                                  .politicianDetail?.page?.user!.id!;
-                          Get.find<HomeController>()
-                              .createPostModel
-                              .value
-                              .pageType = PageTypeEnums.Politician;
-                          Get.toNamed(routeCreatePost);
+                                  .politicianDetail!.page!.user!.id!,
+                              PageTypeEnums.Politician,
+                              TimelineTypeEnums.PoliticianTimeline);
                         },
                         svg: AppAssets.add,
                         showBorder: false,

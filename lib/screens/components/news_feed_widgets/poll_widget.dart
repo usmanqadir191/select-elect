@@ -58,7 +58,7 @@ class PollWidget extends StatelessWidget {
                     ),
                   ),
                 ),
-                votes: 10,
+                votes: option.votesCount ?? 0,
               );
               return a;
             },

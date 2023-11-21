@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -14,6 +13,7 @@ import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widg
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class PartyTimeLine extends StatelessWidget {
   final bool? fromProfile;
@@ -130,19 +130,25 @@ class PartyTimeLine extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
-                          Get.find<HomeController>()
-                                  .createPostModel
-                                  .value
-                                  .typeId =
-                              partyController.partyDetail?.page?.user!.id!;
-                          Get.find<HomeController>()
-                                  .createPostModel
-                                  .value
-                                  .pageType =
+                          // Get.find<HomeController>()
+                          //         .createPostModel
+                          //         .value
+                          //         .typeId =
+                          //     partyController.partyDetail?.page?.user!.id!;
+                          // Get.find<HomeController>()
+                          //         .createPostModel
+                          //         .value
+                          //         .pageType =
+                          //     partyController.isParty.isTrue
+                          //         ? PageTypeEnums.Political_Party
+                          //         : PageTypeEnums.Organization;
+                          // Get.toNamed(routeCreatePost);
+                          Util().createPostOrPoll(
+                              partyController.partyDetail!.page!.user!.id!,
                               partyController.isParty.isTrue
                                   ? PageTypeEnums.Political_Party
-                                  : PageTypeEnums.Organization;
-                          Get.toNamed(routeCreatePost);
+                                  : PageTypeEnums.Organization,
+                              TimelineTypeEnums.PartyTimeline);
                         },
                         svg: AppAssets.add,
                         showBorder: false,
