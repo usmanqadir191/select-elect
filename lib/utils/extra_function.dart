@@ -202,7 +202,7 @@ String returnNameForPost(UserGlobal? user, page.Page? page) {
   if (page != null) {
     return page.displayName!;
   } else if (user != null) {
-    return "${user.firstName!} ${user.lastName!}";
+    return "${user.firstName ?? ""} ${user.lastName ?? ""}";
   } else {
     return "@user";
   }
@@ -855,6 +855,7 @@ final List<String> filterIssues = [
   "Judicial",
   "School Board",
 ];
+
 final List<String> notificationFilter = [
   AppTexts.unReadAll,
 ];
@@ -955,3 +956,12 @@ Map<dynamic, dynamic> pollData = {
     },
   ],
 };
+
+final List<String> issueDummy = [
+  "Federal",
+  "State",
+  "County",
+  "City",
+  "Judicial",
+  "School Board",
+];

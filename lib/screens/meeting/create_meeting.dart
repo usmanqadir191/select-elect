@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/ad_media_placeholder.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -26,7 +26,9 @@ class CreateMeeting extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
           child: MainButton(
-              onTap: () async {},
+              onTap: () async {
+                Get.toNamed(routeAddInvitees);
+              },
               padding: EdgeInsets.only(bottom: 3.h, left: 6.w, right: 6.w),
               textColor: AppColors.white,
               isActive: true,

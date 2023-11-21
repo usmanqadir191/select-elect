@@ -54,8 +54,8 @@ class PosterBottomSheetData extends StatelessWidget {
               label: AppTexts.posterType,
               hintText: Text(
                 AppTexts.select,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               items: posterType
                   .map((String item) => DropdownMenuItem<String>(
@@ -77,9 +77,8 @@ class PosterBottomSheetData extends StatelessWidget {
             CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.posterName,
                 isRequired: false,
-                hintText: "e.g. Joe Biden",
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                hintText: "Name",
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
                   jobController.jobSearchModel.value.posterName = value;
                 },
@@ -98,13 +97,11 @@ class PosterBottomSheetData extends StatelessWidget {
               width: double.infinity,
               child: MainButton(
                 title: AppTexts.apply,
-                isActive: jobController.jobSearchModel.value.posterType !=
-                            null ||
+                isActive: jobController.jobSearchModel.value.posterType != null ||
                         jobController.jobSearchModel.value.posterName != null
                     ? true
                     : false,
-                textColor: jobController.jobSearchModel.value.posterType !=
-                            null ||
+                textColor: jobController.jobSearchModel.value.posterType != null ||
                         jobController.jobSearchModel.value.posterName != null
                     ? AppColors.white
                     : AppColors.generalOnDisabled,

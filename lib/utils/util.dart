@@ -3236,6 +3236,7 @@ class Util {
                       Get.find<UserController>().userModel.value.id!;
                   homeController.createPostModel.value.type = PageTypeEnums.User;
                   homeController.createPostModel.value.pageType = PageTypeEnums.User;
+                  homeController.createPostModel.value.isPoll = false;
                   Get.back();
                   Get.toNamed(routeCreatePost);
                 },

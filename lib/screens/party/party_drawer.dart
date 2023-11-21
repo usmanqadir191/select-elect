@@ -43,7 +43,10 @@ class PartyDrawer extends StatelessWidget {
                           CommonDrawerWidget(
                               heading: AppTexts.jobBoard,
                               iconSvg: AppAssets.jobBoardSvg,
-                              onTap: () {}),
+                              onTap: () {
+                                Get.toNamed(routeMangeJobBoard)!
+                                    .then((value) => Navigator.pop(context));
+                              }),
                           SizedBox(
                             width: 30.w,
                           ),

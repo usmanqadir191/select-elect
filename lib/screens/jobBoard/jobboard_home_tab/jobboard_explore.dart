@@ -21,7 +21,8 @@ class JobBoardExplore extends StatelessWidget {
         shrinkWrap: true,
         children: [
           WidgetSpacer(height: 16.h),
-          if (jobController.globalMyListOfJob.isEmpty)
+          if (jobController.globalMyListOfJob == null &&
+              jobController.globalMyListOfJob!.isEmpty)
             Center(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -42,37 +43,38 @@ class JobBoardExplore extends StatelessWidget {
                 ],
               ),
             ),
-          if (jobController.globalMyListOfJob.isNotEmpty)
+          if (jobController.globalMyListOfJob != null &&
+              jobController.globalMyListOfJob!.isNotEmpty)
             ListView.builder(
                 controller: jobController.jobScrollController,
-                itemCount: jobController.globalMyListOfJob.length,
+                itemCount: jobController.globalMyListOfJob?.length ?? 0,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
                       jobController.getJobDetailRequest(
-                          jobController.globalMyListOfJob[index].id ?? 0);
+                          jobController.globalMyListOfJob?[index].id ?? 0);
                       Get.toNamed(routeJobDetail);
                     },
                     child: CommonJobCard(
-                        title: jobController.globalMyListOfJob[index].title ?? "",
+                        title: jobController.globalMyListOfJob?[index].title ?? "",
                         cityState:
-                            "${jobController.globalMyListOfJob[index].city?.name ?? ""} , ${jobController.globalMyListOfJob[index].state?.state ?? ""} · ${postTimeFormat(jobController.globalMyListOfJob[index].createdAt ?? DateTime.now().toString())} ",
-                        field: jobController.globalMyListOfJob[index].jobCategory
+                            "${jobController.globalMyListOfJob?[index].city?.name ?? ""} , ${jobController.globalMyListOfJob?[index].state?.state ?? ""} · ${postTimeFormat(jobController.globalMyListOfJob?[index].createdAt ?? DateTime.now().toString())} ",
+                        field: jobController.globalMyListOfJob?[index].jobCategory
                                 ?.replaceAll("_", " ")
                                 .capitalize ??
                             "",
                         salary:
-                            "${jobController.globalMyListOfJob[index].minSalary}-${jobController.globalMyListOfJob[index].maxSalary}/ ${jobController.globalMyListOfJob[index].salaryType?.replaceAll("_", " ").capitalize}",
-                        jobType: jobController.globalMyListOfJob[index].jobType
+                            "${jobController.globalMyListOfJob?[index].minSalary}-${jobController.globalMyListOfJob?[index].maxSalary}/ ${jobController.globalMyListOfJob?[index].salaryType?.replaceAll("_", " ").capitalize}",
+                        jobType: jobController.globalMyListOfJob?[index].jobType
                                 ?.replaceAll("_", " ")
                                 .capitalize ??
                             "",
                         userName:
-                            jobController.globalMyListOfJob[index].user?.firstName ?? "",
+                            jobController.globalMyListOfJob?[index].user?.firstName ?? "",
                         userImage:
-                            jobController.globalMyListOfJob[index].user?.profileImage ??
+                            jobController.globalMyListOfJob?[index].user?.profileImage ??
                                 "",
                         applyOnTap: () {
                           Get.toNamed(routeApplyJob);
