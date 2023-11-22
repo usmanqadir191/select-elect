@@ -51,6 +51,7 @@ class ViewVendorScreen extends StatelessWidget {
             const BusinessDrawer(),
             GestureDetector(
               onTap: () {
+                ///Todo :- uncomment -search
                 // vendorController.getAllCategoryApi();
                 // Get.toNamed(routeProductSearch);
               },

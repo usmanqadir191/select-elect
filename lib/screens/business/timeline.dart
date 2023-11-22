@@ -122,8 +122,9 @@ class BusinessTimeLine extends StatelessWidget {
                           Get.find<HomeController>().createPostModel.value.typeId =
                               businessController.vendorOrBusinessDetail?.page?.user!.id!;
                           Get.find<HomeController>().createPostModel.value.pageType =
-                              PageTypeEnums.Politician;
-
+                              PageTypeEnums.Business;
+                          Get.find<HomeController>().createPostModel.value.isPoll = false;
+                          Get.find<HomeController>().update();
                           Get.toNamed(routeCreatePost);
                         },
                         svg: AppAssets.add,

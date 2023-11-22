@@ -895,6 +895,8 @@ class HomeController extends GetxController
   }
 
   Future<void> openCalender(BuildContext context) async {
+    log("openC");
+    log("pickhhed-->${pollCalenderPicker}");
     final DateTime? picked = await showDatePicker(
         context: context,
         initialDate: DateTime.now(),
@@ -904,8 +906,10 @@ class HomeController extends GetxController
               data: calenderThemeData,
               child: child!,
             ));
-
+    log("picked-->${picked}");
+    log("picked-->${pollCalenderPicker}");
     if (picked != null && picked != pollCalenderPicker) {
+      log("not-matches");
       pollCalenderPicker = picked;
       var parse = DateTime.parse(pollCalenderPicker.toString());
 
@@ -926,7 +930,9 @@ class HomeController extends GetxController
         '-',
         dd,
       ]);
+      pollCalenderPicker = DateTime.now();
       update();
+      log(createPostModel.value.pollExpirationDate.toString());
     }
   }
 
@@ -1110,6 +1116,8 @@ class HomeController extends GetxController
         Util.dismiss();
         Get.back();
         createPostModel.value = CreatePostModel();
+        pollCalenderPicker = DateTime.now();
+        update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);
@@ -1165,12 +1173,15 @@ class HomeController extends GetxController
             .timelineListing!
             .insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
         Get.find<ProfileViewController>().userProfileDetailsList.last.mediaListing ??= [];
-        Get.find<ProfileViewController>()
-            .userProfileDetailsList
-            .last
-            .mediaListing!
-            .addAll(GlobalTimelineModel.fromJson(generalResponseModel.data).postMedia
-                as Iterable<Medias>);
+        if (GlobalTimelineModel.fromJson(generalResponseModel.data).postMedia != null) {
+          Get.find<ProfileViewController>()
+              .userProfileDetailsList
+              .last
+              .mediaListing!
+              .addAll(GlobalTimelineModel.fromJson(generalResponseModel.data).postMedia
+                  as Iterable<Medias>);
+        }
+
         Get.find<ProfileViewController>().update();
       }
     }

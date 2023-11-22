@@ -49,6 +49,8 @@ class GlobalTimelineModel {
       json['post_medias'].forEach((v) {
         postMedia?.add(Medias.fromJson(v));
       });
+    } else {
+      json['post_media'] = null;
     }
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
     pollModel = json['pole_question'] != null

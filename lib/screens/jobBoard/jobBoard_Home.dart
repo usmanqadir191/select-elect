@@ -33,7 +33,8 @@ class JobBoardHome extends StatelessWidget {
             actions: [
               AppBarActionButton(
                   onTap: () {
-                    Get.toNamed(routeJobSearch, arguments: false);
+                    ///Todo :- uncomment - search
+                    // Get.toNamed(routeJobSearch, arguments: false);
                   },
                   svg: AppAssets.search),
               WidgetSpacer(

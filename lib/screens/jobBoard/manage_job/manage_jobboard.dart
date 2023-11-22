@@ -27,7 +27,8 @@ class ManageJobBoard extends StatelessWidget {
         appBar: customAppBar(title: AppTexts.manageJob, centerTitle: false, actions: [
           AppBarActionButton(
               onTap: () {
-                Get.toNamed(routeJobSearch, arguments: true);
+                ///Todo :- Uncomment search
+                ///   Get.toNamed(routeJobSearch, arguments: true);
               },
               svg: AppAssets.search),
           WidgetSpacer(

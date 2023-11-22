@@ -28,6 +28,7 @@ class CreatePoll extends StatelessWidget {
             onLeadingTap: () {
               homeController.pollExpireDate.clear();
               homeController.pollExpireTime.clear();
+              homeController.pollCalenderPicker = DateTime.now();
               homeController.createPostModel.value = CreatePostModel();
               homeController.update();
               Get.back();
