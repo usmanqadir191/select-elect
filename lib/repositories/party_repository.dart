@@ -24,7 +24,7 @@ class PartyRepository extends ApiHelper {
       "level_id": addPartyModel.partyDetails.partyLevel?.id.toString(),
       "party_affiliation_id": addPartyModel.partyDetails.partyAffiliation != null
           ? addPartyModel.partyDetails.partyAffiliation!.id.toString()
-          : "",
+          : null,
       "ideology": addPartyModel.partyDetails.ideology?.id.toString(),
       "mission_statement": addPartyModel.partyDetails.missionStatement,
       "email": addPartyModel.partyContactInfo?.emails ?? [],

@@ -420,7 +420,7 @@ class ApiHelper {
       {int? page,
       int? perPage,
       String? action,
-      String? type,
+      String? type = "User",
       int? id,
       String? actionType}) {
     Map<String, String> params = {};
@@ -434,9 +434,9 @@ class ApiHelper {
     if (action != null) {
       params.update("action", (value) => action);
     }
-    if (type != null) {
-      params.addAll({"type": type});
-    }
+
+    params.addAll({"type": "User"});
+
     if (actionType != null) {
       params.addAll({"action_type": actionType});
     }
