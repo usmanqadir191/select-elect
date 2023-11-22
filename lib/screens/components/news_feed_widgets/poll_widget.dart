@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 import "package:flutter_polls/flutter_polls.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:get/get.dart";
+import "package:intl/intl.dart";
 import "package:select_elect/controller/common_api_controller.dart";
 import "package:select_elect/controller/user_controller.dart";
 import "package:select_elect/helpers/app_colors.dart";
@@ -92,7 +93,7 @@ class PollWidget extends StatelessWidget {
               width: 2.w,
             ),
             Text(
-              "Expires 27 Nov, 2023 at 3:10 PM",
+              "Expires ${DateFormat("MMM d, y").format(DateTime.parse(globalTimelineModel.expirationDate ?? ""))} at ${DateFormat("h:mm a").format(DateTime.parse("1970-01-01 ${globalTimelineModel.expirationTime}"))}",
               style: AppTextStyle.captionRegular,
             ),
           ],
