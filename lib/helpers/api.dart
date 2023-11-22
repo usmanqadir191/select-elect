@@ -542,9 +542,9 @@ class ApiHelper {
 
   ///Business - Product Query Param
   static getProductQueryParam({
-    int? perPage,
-    String? sortOrder,
-    String? sortField,
+    int? perPage = 5,
+    String? sortOrder = "Desc",
+    String? sortField = "created_at",
     String? businessId,
     bool? isPublic,
     int? maxPrice,
