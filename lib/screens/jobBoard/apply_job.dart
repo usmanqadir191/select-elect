@@ -20,7 +20,6 @@ import 'package:select_elect/screens/components/job_components/job_education_exp
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/text_field/phone_field_widgets.dart';
-import 'package:select_elect/screens/home_politician_profile/component/educational_achievement.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 

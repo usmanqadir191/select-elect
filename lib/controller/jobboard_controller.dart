@@ -60,6 +60,7 @@ class JobBoardController extends GetxController {
 
   ///infinite Scroll - load date
   addListenerToJobsScrolling({String? userId}) {
+    log("in listener");
     jobScrollController.addListener(() {
       if (jobScrollController.position.maxScrollExtent ==
           jobScrollController.position.pixels) {

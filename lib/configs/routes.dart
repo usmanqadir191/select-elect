@@ -17,7 +17,6 @@ import 'package:select_elect/controller/post_statistics_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
-import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/Report/notification_appeal_details.dart';
 import 'package:select_elect/screens/Report/notification_report_detail.dart';
 import 'package:select_elect/screens/Report/report_screen.dart';
