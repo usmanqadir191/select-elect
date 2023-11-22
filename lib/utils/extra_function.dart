@@ -199,8 +199,6 @@ String formatVolunteerTypesToSingleString(List<VolunteerWorkTypes> volunteerType
 ///return name for post
 ///
 String returnNameForPost(UserGlobal? user, page.Page? page) {
-  log("user--> ${user?.firstName}");
-  log("user--> ${user?.lastName}");
   if (page != null) {
     return page.displayName!;
   } else if (user != null) {

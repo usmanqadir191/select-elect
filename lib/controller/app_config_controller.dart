@@ -306,6 +306,7 @@ class AppConfigController extends GetxController implements GetxService {
         organizationIdeology = List<GlobalPartyLevelModel>.from(generalResponseModel
             .data['organizationIdeology']
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+
         dbYears =
             List<String>.from(generalResponseModel.data['years'].map((e) => e.toString()))
                 .toList();

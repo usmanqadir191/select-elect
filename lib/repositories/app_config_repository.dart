@@ -9,8 +9,10 @@ class AppConfigRepository extends ApiHelper {
   ///
   Future<GeneralResponseModel?> getConfigDataRepo(
       {Map<String, dynamic>? queryParams}) async {
+    log("here");
     dynamic resultData = await super
         .get("app config", super.getApiUrls()[appConfig]!, super.defaultHeader);
+    log("result-->${resultData.toString()}");
     return GeneralResponseModel.fromJson(resultData);
   }
 
