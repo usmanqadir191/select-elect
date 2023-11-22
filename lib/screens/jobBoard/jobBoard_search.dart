@@ -197,6 +197,7 @@ class JobBoardSearch extends StatelessWidget {
                                     Get.toNamed(routeManageJobDetails);
                                   },
                                   child: CommonJobCard(
+                                      isPrivate: fromPrivate == false ? false : true,
                                       title: jobController
                                               .globalSearchJobList?[index].title ??
                                           "",

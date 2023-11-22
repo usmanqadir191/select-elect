@@ -1250,6 +1250,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         }
       }
       localCreateProduct.value = LocalAddProduct();
+      categoryController.clear();
+      subCategoryController.clear();
       Util.dismiss();
       Navigator.of(Get.context!).pop();
       update();

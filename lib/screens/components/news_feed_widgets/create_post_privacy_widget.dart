@@ -35,30 +35,26 @@ class CreatePostPrivacyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
       return Container(
-        padding: EdgeInsets.symmetric(
-            horizontal: horizontalPadding ?? 16.w, vertical: 12.h),
+        padding:
+            EdgeInsets.symmetric(horizontal: horizontalPadding ?? 16.w, vertical: 12.h),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(kBorderRadius8),
-            border:
-                Border.all(color: borderColor ?? AppColors.generalTertiary)),
+            border: Border.all(color: borderColor ?? AppColors.generalTertiary)),
         child: Column(
           children: [
             InkWell(
               onTap: () {
-                homeController
-                    .changePostPrivacyFunction(PostPrivacyEnum.public);
+                homeController.changePostPrivacyFunction(PostPrivacyEnum.public);
                 if (fromUpdate!) {
                   homeController.updatePostFunction(
                       CreatePostModel(
                         id: globalTimelineModel!.id!,
-                        type: globalTimelineModel!.userAbleType ==
-                                PageTypeEnums.Page.name
+                        type: globalTimelineModel!.userAbleType == PageTypeEnums.Page.name
                             ? PageTypeEnums.Page
                             : PageTypeEnums.User,
                         typeId: globalTimelineModel!.userId!,
                         postText: globalTimelineModel?.description,
-                        postPrivacy:
-                            homeController.createPostModel.value.postPrivacy,
+                        postPrivacy: homeController.createPostModel.value.postPrivacy,
                       ),
                       timelineTypeEnum!,
                       PostPrivacyEnum.public.name);
@@ -70,9 +66,8 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   CustomRadioButton(
-                    isActive:
-                        homeController.createPostModel.value.postPrivacy ==
-                            PostPrivacyEnum.public,
+                    isActive: homeController.createPostModel.value.postPrivacy ==
+                        PostPrivacyEnum.public,
                   ),
                   WidgetSpacer(
                     width: 16.w,
@@ -91,13 +86,12 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                     children: [
                       Text(
                         AppTexts.public,
-                        style: AppTextStyle.bodySmallRegular
-                            .copyWith(fontSize: 14.sp),
+                        style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
                       ),
                       Text(
                         AppTexts.anyoneCanViewPost,
-                        style: AppTextStyle.bodySmallRegular.copyWith(
-                            fontSize: 14.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodySmallRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   )
@@ -111,20 +105,17 @@ class CreatePostPrivacyWidget extends StatelessWidget {
             ),
             InkWell(
               onTap: () {
-                homeController
-                    .changePostPrivacyFunction(PostPrivacyEnum.followers);
+                homeController.changePostPrivacyFunction(PostPrivacyEnum.followers);
                 if (fromUpdate!) {
                   homeController.updatePostFunction(
                       CreatePostModel(
                         id: globalTimelineModel!.id!,
-                        type: globalTimelineModel!.userAbleType ==
-                                PageTypeEnums.Page.name
+                        type: globalTimelineModel!.userAbleType == PageTypeEnums.Page.name
                             ? PageTypeEnums.Page
                             : PageTypeEnums.User,
                         typeId: globalTimelineModel!.userId!,
                         postText: globalTimelineModel?.description,
-                        postPrivacy:
-                            homeController.createPostModel.value.postPrivacy,
+                        postPrivacy: homeController.createPostModel.value.postPrivacy,
                       ),
                       timelineTypeEnum!,
                       PostPrivacyEnum.followers.name);
@@ -136,9 +127,8 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   CustomRadioButton(
-                    isActive:
-                        homeController.createPostModel.value.postPrivacy ==
-                            PostPrivacyEnum.followers,
+                    isActive: homeController.createPostModel.value.postPrivacy ==
+                        PostPrivacyEnum.followers,
                   ),
                   WidgetSpacer(
                     width: 16.w,
@@ -156,13 +146,12 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                     children: [
                       Text(
                         AppTexts.followers,
-                        style: AppTextStyle.bodySmallRegular
-                            .copyWith(fontSize: 14.sp),
+                        style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
                       ),
                       Text(
-                        AppTexts.onlyYouCanViewPost,
-                        style: AppTextStyle.bodySmallRegular.copyWith(
-                            fontSize: 14.sp, color: AppColors.generalSecondary),
+                        AppTexts.onlyFollowerCanViewPost,
+                        style: AppTextStyle.bodySmallRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   )
@@ -176,20 +165,17 @@ class CreatePostPrivacyWidget extends StatelessWidget {
             ),
             InkWell(
               onTap: () {
-                homeController
-                    .changePostPrivacyFunction(PostPrivacyEnum.private);
+                homeController.changePostPrivacyFunction(PostPrivacyEnum.private);
                 if (fromUpdate!) {
                   homeController.updatePostFunction(
                       CreatePostModel(
                         id: globalTimelineModel!.id!,
-                        type: globalTimelineModel!.userAbleType ==
-                                PageTypeEnums.Page.name
+                        type: globalTimelineModel!.userAbleType == PageTypeEnums.Page.name
                             ? PageTypeEnums.Page
                             : PageTypeEnums.User,
                         typeId: globalTimelineModel!.userId,
                         postText: globalTimelineModel?.description,
-                        postPrivacy:
-                            homeController.createPostModel.value.postPrivacy,
+                        postPrivacy: homeController.createPostModel.value.postPrivacy,
                       ),
                       timelineTypeEnum!,
                       PostPrivacyEnum.private.name);
@@ -201,9 +187,8 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   CustomRadioButton(
-                    isActive:
-                        homeController.createPostModel.value.postPrivacy ==
-                            PostPrivacyEnum.private,
+                    isActive: homeController.createPostModel.value.postPrivacy ==
+                        PostPrivacyEnum.private,
                   ),
                   WidgetSpacer(
                     width: 16.w,
@@ -221,13 +206,12 @@ class CreatePostPrivacyWidget extends StatelessWidget {
                     children: [
                       Text(
                         AppTexts.private,
-                        style: AppTextStyle.bodySmallRegular
-                            .copyWith(fontSize: 14.sp),
+                        style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
                       ),
                       Text(
                         AppTexts.onlyYouCanViewPost,
-                        style: AppTextStyle.bodySmallRegular.copyWith(
-                            fontSize: 14.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodySmallRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   )

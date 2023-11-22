@@ -110,6 +110,7 @@ class AppTexts {
   static const String public = "Public";
   static const String private = "Private";
   static const String anyoneCanViewPost = "Anyone can view the post";
+  static const String onlyFollowerCanViewPost = "Only your follower can view the post";
   static const String onlyYouCanViewPost = "Only you can view the post";
   static const String privacy = "Privacy";
   static const String media = "Media";

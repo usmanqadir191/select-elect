@@ -898,7 +898,7 @@ class HomeController extends GetxController
     final DateTime? picked = await showDatePicker(
         context: context,
         initialDate: DateTime.now(),
-        firstDate: DateTime(1930),
+        firstDate: DateTime.now(),
         lastDate: DateTime(2300),
         builder: (context, Widget? child) => Theme(
               data: calenderThemeData,
@@ -1083,8 +1083,6 @@ class HomeController extends GetxController
   createPostRequest(CreatePostModel postModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      log("poll->${postModel.isPoll}");
-
       if (postModel.isPoll == true) {
         postModel.pollAnswers = [];
         for (int i = 0; i < pollList.length; i++) {
@@ -1100,13 +1098,15 @@ class HomeController extends GetxController
         newsFeedListing!
             .insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
         pollList = [];
+        pollExpireDate.clear();
+        pollExpireTime.clear();
         pollList.add(LocalPollOption(
-            hintText: "Option 1",
-            textEditingController: TextEditingController()));
+            hintText: "Option 1", textEditingController: TextEditingController()));
         pollList.add(LocalPollOption(
-            hintText: "Option 2",
-            textEditingController: TextEditingController()));
+            hintText: "Option 2", textEditingController: TextEditingController()));
         addPostToPagesOrUserTimeline(postModel, generalResponseModel);
+        pollExpireDate.clear();
+        pollExpireTime.clear();
         Util.dismiss();
         Get.back();
         createPostModel.value = CreatePostModel();

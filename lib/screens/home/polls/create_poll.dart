@@ -6,6 +6,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
@@ -25,6 +26,10 @@ class CreatePoll extends StatelessWidget {
         backgroundColor: AppColors.white,
         appBar: customAppBar(
             onLeadingTap: () {
+              homeController.pollExpireDate.clear();
+              homeController.pollExpireTime.clear();
+              homeController.createPostModel.value = CreatePostModel();
+              homeController.update();
               Get.back();
             },
             showBackButton: true,
@@ -36,11 +41,10 @@ class CreatePoll extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 child: MainButton(
                     onTap: () async {
-                      homeController.createPostRequest(
-                          homeController.createPostModel.value);
+                      homeController
+                          .createPostRequest(homeController.createPostModel.value);
                     },
-                    padding:
-                        EdgeInsets.symmetric(vertical: 1.h, horizontal: 6.w),
+                    padding: EdgeInsets.symmetric(vertical: 1.h, horizontal: 6.w),
                     textColor: AppColors.white,
                     isActive: true,
                     title: AppTexts.post),
@@ -58,10 +62,8 @@ class CreatePoll extends StatelessWidget {
                   outerLabelText: AppTexts.pollTitle,
                   isRequired: false,
                   hintText: AppTexts.writeHere,
-                  initialText:
-                      homeController.createPostModel.value.pollQuestion,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  initialText: homeController.createPostModel.value.pollQuestion,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     homeController.createPostModel.value.pollQuestion = value;
                     homeController.update();
@@ -86,11 +88,13 @@ class CreatePoll extends StatelessWidget {
                         isRequired: false,
                         readOnly: true,
                         hintText: "e.g 20 Dec 2023",
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
+                        onTap: () {
+                          homeController.openCalender(context);
+                        },
+                        contentPadding:
+                            EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
-                          homeController
-                              .createPostModel.value.pollExpirationDate = value;
+                          homeController.createPostModel.value.pollExpirationDate = value;
                           homeController.update();
                         },
                         suffixSvg: AppAssets.calender,
@@ -101,8 +105,7 @@ class CreatePoll extends StatelessWidget {
                           return simpleValidator(value, null);
                         },
                         onChanged: (value) {
-                          homeController
-                              .createPostModel.value.pollExpirationDate = value;
+                          homeController.createPostModel.value.pollExpirationDate = value;
                           homeController.update();
                         },
                         filled: false),
@@ -117,8 +120,11 @@ class CreatePoll extends StatelessWidget {
                         isRequired: false,
                         readOnly: true,
                         hintText: "e.g 9:30PM",
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
+                        onTap: () {
+                          homeController.openTimePicker(context);
+                        },
+                        contentPadding:
+                            EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
                           homeController.update();
                         },
@@ -159,13 +165,13 @@ class CreatePoll extends StatelessWidget {
                         Expanded(
                           child: CommonTextFieldNewWithLabel(
                               outerLabelText: "",
-                              controller: homeController
-                                  .pollList[index].textEditingController,
+                              controller:
+                                  homeController.pollList[index].textEditingController,
                               isRequired: false,
                               showLabel: false,
                               hintText: homeController.pollList[index].hintText,
-                              contentPadding: EdgeInsets.symmetric(
-                                  horizontal: 12.w, vertical: 12.h),
+                              contentPadding:
+                                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                               onSaved: (value) {
                                 // jobModel.maxSalary = value;
                               },
@@ -192,8 +198,7 @@ class CreatePoll extends StatelessWidget {
                               : () {
                                   homeController.deletePollOption(index);
                                 },
-                          padding: EdgeInsets.symmetric(
-                              vertical: 15.h, horizontal: 15.w),
+                          padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
                         ),
                       ],
                     ),
@@ -217,8 +222,7 @@ class CreatePoll extends StatelessWidget {
                       homeController.addNewPollOption();
                     },
                     isActive: true,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                   ),
                 ),
               WidgetSpacer(

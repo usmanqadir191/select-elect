@@ -263,6 +263,7 @@ class PoliticianProfile extends StatelessWidget {
                                         Get.toNamed(routeEndorse);
                                       },
                                 followerOnTap: () {
+                                  print("followerONTAP");
                                   Get.find<FollowUnFollowDataController>()
                                       .politicianFollowersCountOnTap(
                                           politicianController.politicianDetail!.page!);
