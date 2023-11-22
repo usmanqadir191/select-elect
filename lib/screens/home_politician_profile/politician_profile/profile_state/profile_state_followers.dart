@@ -9,10 +9,10 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
-import 'package:select_elect/screens/components/no_data_exists.dart';
 
 class ProfileStateFollowers extends StatelessWidget {
   final bool? isFollowers;
@@ -287,10 +287,10 @@ class ProfileStateFollowers extends StatelessWidget {
                                   pageType: PageTypeEnums.User,
                                   isGeneralSearch: false);
                             } else {
-                              UserGlobal user = statesController
-                                  .statisticsData.last.followings![index];
                               followUnFollowDataController.followUnFollowOnTap(
-                                  user, FollowablePlaces.userFollowersListing,
+                                  statesController
+                                      .statisticsData.last.followings![index],
+                                  FollowablePlaces.userFollowersListing,
                                   pageType: PageTypeEnums.User,
                                   isGeneralSearch: false);
                             }
