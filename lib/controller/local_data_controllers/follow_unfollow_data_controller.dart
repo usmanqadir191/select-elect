@@ -151,14 +151,14 @@ class FollowUnFollowDataController extends GetxController
     Get.find<StatesController>().updatePageStatesTotalCount(page);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
-    Get.find<StatesController>()
-        .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Likers.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
     Get.find<StatesController>().getStatesListing(page.user!.id!,
-        action: StatesEnums.Endorsements.name);
+        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(page.id!,
+        action: StatesEnums.Likers.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(page.id!,
+        action: StatesEnums.Volunteers.name, type: PageTypeEnums.Page.name);
+    Get.find<StatesController>().getStatesListing(page.user!.id!,
+        action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
     Get.toNamed(
       routePoliticianProfileStats,
       arguments: [isPrivate, page.displayName ?? ""],
@@ -179,14 +179,14 @@ class FollowUnFollowDataController extends GetxController
     Get.find<StatesController>().updatePageStatesTotalCount(page);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
-    Get.find<StatesController>()
-        .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Likers.name);
     Get.find<StatesController>().getStatesListing(page.user!.id!,
-        action: StatesEnums.Endorsements.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
+        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(page.id!,
+        action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
+    Get.find<StatesController>().getStatesListing(page.user!.id!,
+        action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(page.id!,
+        action: StatesEnums.Volunteers.name, type: PageTypeEnums.Page.name);
     Get.toNamed(
       routeViewPartyStat,
       arguments: true,
@@ -208,10 +208,10 @@ class FollowUnFollowDataController extends GetxController
     Get.find<StatesController>().updatePageStatesTotalCount(page);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
-    Get.find<StatesController>()
-        .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(page.user!.id!,
+        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(page.id!,
+        action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
     Get.toNamed(
       routeViewVendorStats,
       arguments: isPrivate,
