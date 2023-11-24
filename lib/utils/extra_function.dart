@@ -22,6 +22,7 @@ import 'package:select_elect/model/global/states_models/volunteer_work_types.dar
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/position_badges/elected.dart';
 import 'package:select_elect/screens/components/position_badges/running.dart';
+import 'package:select_elect/screens/home/polls/sampl_poll.dart';
 import 'package:select_elect/utils/util.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -386,6 +387,22 @@ formatTheDateTime(String date) {
     mm,
     '-',
     dd,
+  ]);
+  return formatsDate;
+}
+
+formatTheDateTimeForEndorsement(String date) {
+  String formatsDate = "";
+  var parse = DateTime.parse(date);
+  log(parse.toString());
+  formatsDate = formatDate(parse, [
+    dd,
+    ' ',
+    M,
+    ' at ',
+    hh,
+    ':',
+    mm,
   ]);
   return formatsDate;
 }
@@ -909,6 +926,14 @@ const List<Tab> meetingTabs = [
   ),
   Tab(
     child: Text(AppTexts.manage),
+  ),
+];
+const List<Tab> meetingInviteesTabs = [
+  Tab(
+    child: Text(AppTexts.persons),
+  ),
+  Tab(
+    child: Text(AppTexts.invitees),
   ),
 ];
 final List<String> jobFilter = [AppTexts.active, AppTexts.expired];

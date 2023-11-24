@@ -3194,6 +3194,8 @@ class Util {
 
   void createPostOrPoll(
       int typeId, PageTypeEnums type, TimelineTypeEnums timelineTypeEnum) {
+    log("type--> ${type}");
+    log("type--> ${typeId}");
     Get.bottomSheet(
       ignoreSafeArea: false,
       isDismissible: true,
@@ -3265,10 +3267,11 @@ class Util {
                 onTap: () {
                   Get.back();
                   HomeController homeController = Get.find<HomeController>();
-                  homeController.createPostModel.value.typeId =
-                      Get.find<UserController>().userModel.value.id!;
+                  // homeController.createPostModel.value.typeId =
+                  //     Get.find<UserController>().userModel.value.id!;
+                  homeController.createPostModel.value.typeId = typeId;
                   homeController.createPostModel.value.type = PageTypeEnums.User;
-                  homeController.createPostModel.value.pageType = PageTypeEnums.User;
+                  homeController.createPostModel.value.pageType = type;
                   homeController.createPostModel.value.isPoll = true;
                   homeController.update();
                   Get.toNamed(routeCreatePolls);

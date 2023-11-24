@@ -131,8 +131,9 @@ class JobDetails extends StatelessWidget {
                             children: [
                               ClipOval(
                                 child: CommonCacheNetworkLetter(
-                                  imgUrl:
-                                      jobController.myJobDetail?.user?.profileImage ?? "",
+                                  imgUrl: jobController
+                                          .myJobDetail?.user?.page?.profileImage ??
+                                      "",
                                   width: 24.h,
                                   height: 24.h,
                                   errorImg: splitFullNameToFirstAndLastName(

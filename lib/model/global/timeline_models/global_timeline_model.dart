@@ -33,7 +33,7 @@ class GlobalTimelineModel {
     commentsCount = json['comments_count'] ?? 0;
     sharesCount = json['shares_count'] ?? 0;
     isExpanded = false;
-    commentStatus = json['comment_status'] ?? 1;
+    commentStatus = json['comments_status'] ?? 1;
     expirationDate = json['expiration_date'];
     expirationTime = json['expiration_time'];
     votesCount = json['votes_count'] ?? 0;

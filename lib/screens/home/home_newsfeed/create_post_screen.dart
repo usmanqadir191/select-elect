@@ -162,6 +162,9 @@ class CreatePostScreen extends StatelessWidget {
                             outerLabelText: AppTexts.post,
                             hintText: AppTexts.postHintText,
                             maxLines: 5,
+                            initialText: homeController.createPostModel.value.id != null
+                                ? homeController.createPostModel.value.postText
+                                : null,
                             minLines: 4,
                             onSaved: (value) {
                               homeController.createPostModel.value.postText = value;

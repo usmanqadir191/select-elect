@@ -4,6 +4,7 @@ class PoleAnswers {
     this.pollQuestionId,
     this.answer,
     this.votesCount,
+    this.isVoted,
     this.createdBy,
     this.updatedBy,
   });
@@ -13,6 +14,7 @@ class PoleAnswers {
     pollQuestionId = json['poll_question_id'];
     answer = json['answer'];
     votesCount = json['votes_count'] ?? 0;
+    isVoted = json['is_voted'] ?? 0;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
   }
@@ -21,6 +23,7 @@ class PoleAnswers {
   int? pollQuestionId;
   String? answer;
   int? votesCount;
+  int? isVoted;
   int? createdBy;
   int? updatedBy;
 

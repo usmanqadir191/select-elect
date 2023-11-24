@@ -14,6 +14,7 @@ import 'package:select_elect/screens/components/buttons/main_button_with_icon.da
 import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/screens/home/polls/sampl_poll.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class CreatePoll extends StatelessWidget {
@@ -242,7 +243,6 @@ class CreatePoll extends StatelessWidget {
               WidgetSpacer(
                 height: 30.h,
               ),
-              // PollWidget(),
             ],
           ),
         ),

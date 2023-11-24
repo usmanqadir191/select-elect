@@ -71,6 +71,8 @@ dependencies:
   super_tooltip: ^2.0.7
   flutter_polls: ^0.1.5
   avatar_stack: ^1.2.0
+  percent_indicator: ^4.2.3
+  flutter_hooks: ^0.18.4
 
   #device info package
   device_info_plus: ^9.0.3

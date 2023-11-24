@@ -115,7 +115,7 @@ class CreateJob extends StatelessWidget {
                     return DropdownMenuItem<String>(
                       value: Get.find<AppConfigController>().jobTypes[key].toString(),
                       child: Text(
-                        key.replaceAll("_", " ").toString().capitalize ?? "",
+                        key,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyle.bodyNormalRegular,

@@ -142,37 +142,37 @@ class ProductsListing extends StatelessWidget {
                             },
                             orderOnTap: () {
                               /// Add To Cart Function
-                              cartController.addToCart(
-                                  CartProduct(
-                                      businessController.globalTopProductList[index].id
-                                          .toString(),
-                                      businessController.globalTopProductList[index],
-                                      businessController.globalTopProductList[index].price
-                                          .toString()),
-                                  1,
-                                  double.parse(businessController
-                                      .globalTopProductList[index].price
-                                      .toString()));
+                              // cartController.addToCart(
+                              //     CartProduct(
+                              //         businessController.globalTopProductList[index].id
+                              //             .toString(),
+                              //         businessController.globalTopProductList[index],
+                              //         businessController.globalTopProductList[index].price
+                              //             .toString()),
+                              //     1,
+                              //     double.parse(businessController
+                              //         .globalTopProductList[index].price
+                              //         .toString()));
                             },
                             plusOnTap: () {
-                              cartController.productIncrement(
-                                businessController.globalTopProductList[index].id
-                                    .toString(),
-                              );
+                              // cartController.productIncrement(
+                              //   businessController.globalTopProductList[index].id
+                              //       .toString(),
+                              // );
 
                               /// Increment To Cart Function
                             },
                             minusOnTap: () {
-                              cartController.productDecrement(
-                                  businessController.globalTopProductList[index].id
-                                      .toString(),
-                                  false);
+                              // cartController.productDecrement(
+                              //     businessController.globalTopProductList[index].id
+                              //         .toString(),
+                              //     false);
 
                               /// Decrement To Cart Function
                             },
                             editProductOnTap: () {
-                              businessController.dataAssignmentToUpdateProduct(
-                                  businessController.globalTopProductList[index]);
+                              // businessController.dataAssignmentToUpdateProduct(
+                              //     businessController.globalTopProductList[index]);
                             },
                           );
                         }),
@@ -220,33 +220,33 @@ class ProductsListing extends StatelessWidget {
                                   businessController.globalProductList[index].id ?? 1);
                             },
                             minusOnTap: () {
-                              cartController.productDecrement(
+                              /*   cartController.productDecrement(
                                   businessController.globalProductList[index].id
                                       .toString(),
-                                  false);
+                                  false);*/
                             },
                             plusOnTap: () {
-                              cartController.productIncrement(
-                                businessController.globalProductList[index].id.toString(),
-                              );
+                              // cartController.productIncrement(
+                              //   businessController.globalProductList[index].id.toString(),
+                              // );
                             },
                             orderOnTap: () {
                               /// Add To Cart Function
-                              cartController.addToCart(
-                                  CartProduct(
-                                      businessController.globalTopProductList[index].id
-                                          .toString(),
-                                      businessController.globalTopProductList[index],
-                                      businessController.globalTopProductList[index].price
-                                          .toString()),
-                                  1,
-                                  double.parse(businessController
-                                      .globalTopProductList[index].price
-                                      .toString()));
+                              // cartController.addToCart(
+                              //     CartProduct(
+                              //         businessController.globalTopProductList[index].id
+                              //             .toString(),
+                              //         businessController.globalTopProductList[index],
+                              //         businessController.globalTopProductList[index].price
+                              //             .toString()),
+                              //     1,
+                              //     double.parse(businessController
+                              //         .globalTopProductList[index].price
+                              //         .toString()));
                             },
                             editProductOnTap: () {
-                              businessController.dataAssignmentToUpdateProduct(
-                                  businessController.globalProductList[index]);
+                              // businessController.dataAssignmentToUpdateProduct(
+                              //     businessController.globalProductList[index]);
                             },
                           );
                         }),

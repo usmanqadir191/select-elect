@@ -1035,7 +1035,6 @@ class ApiHelper {
     bool internetAvailable = await internetAvailabilityCheck(false);
     if (internetAvailable) {
       try {
-        log("uri---> ${uri}");
         http.MultipartRequest request = http.MultipartRequest("POST", uri);
         for (int i = 0; i < files.length; i++) {
           String temp = p.extension(files[i].path).replaceAll(".", "");

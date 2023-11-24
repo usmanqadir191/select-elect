@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -64,78 +66,57 @@ class HomeBallotCompareResult extends StatelessWidget {
                         child: GestureDetector(
                           onTap: () {
                             Get.put(PoliticianController(
-                                isPrivateView:
-                                    homeController.compareResult.first.id! !=
-                                            Get.find<UserController>()
-                                                .userModel
-                                                .value
-                                                .id
-                                        ? false.obs
-                                        : true.obs));
-                            Get.find<PoliticianController>()
-                                .currentPoliticianId
-                                .value = homeController.compareResult.first.id!;
-                            Get.find<PoliticianController>()
-                                    .currentPageId
-                                    .value =
+                                isPrivateView: homeController.compareResult.first.id! !=
+                                        Get.find<UserController>().userModel.value.id
+                                    ? false.obs
+                                    : true.obs));
+                            Get.find<PoliticianController>().currentPoliticianId.value =
+                                homeController.compareResult.first.id!;
+                            Get.find<PoliticianController>().currentPageId.value =
                                 homeController.compareResult.first.page!.id!;
-                            Get.find<PoliticianController>().politicianDetail =
-                                null;
-                            Get.find<PoliticianController>()
-                                .getPoliticianDetailRequest(
+                            Get.find<PoliticianController>().politicianDetail = null;
+                            Get.find<PoliticianController>().getPoliticianDetailRequest(
                               homeController.compareResult.first.id!,
-                              isPrivate:
-                                  homeController.compareResult.first.id! !=
-                                          Get.find<UserController>()
-                                              .userModel
-                                              .value
-                                              .id
-                                      ? false
-                                      : true,
+                              isPrivate: homeController.compareResult.first.id! !=
+                                      Get.find<UserController>().userModel.value.id
+                                  ? false
+                                  : true,
                             );
                             Get.toNamed(
                               routeHomePoliticianProfile,
-                              arguments:
-                                  homeController.compareResult.first.id! !=
-                                          Get.find<UserController>()
-                                              .userModel
-                                              .value
-                                              .id
-                                      ? false
-                                      : true,
+                              arguments: homeController.compareResult.first.id! !=
+                                      Get.find<UserController>().userModel.value.id
+                                  ? false
+                                  : true,
                             );
                           },
                           child: Column(
                             children: [
                               CommonCandidateImage(
-                                image: homeController.compareResult.first.page
-                                        ?.profileImage ??
+                                image: homeController
+                                        .compareResult.first.page?.profileImage ??
                                     "",
-                                errorImage: splitFullNameToFirstAndLastName(
-                                    homeController.compareResult.first.page
-                                            ?.displayName ??
-                                        ""),
+                                errorImage: splitFullNameToFirstAndLastName(homeController
+                                        .compareResult.first.page?.displayName ??
+                                    ""),
                                 width: 100.h,
                                 height: 120.h,
                                 alignment: Alignment.center,
                                 errorImageFontSize: 30.sp,
                                 showName: false,
-                                border: Border.all(
-                                    color: AppColors.primary, width: 2),
+                                border: Border.all(color: AppColors.primary, width: 2),
                               ),
                               WidgetSpacer(
                                 height: 8.h,
                               ),
                               Text(
-                                homeController.compareResult.first.page
-                                        ?.displayName ??
+                                homeController.compareResult.first.page?.displayName ??
                                     "",
-                                style: AppTextStyle.bodySmallBold
-                                    .copyWith(fontSize: 15.sp),
+                                style:
+                                    AppTextStyle.bodySmallBold.copyWith(fontSize: 15.sp),
                               ),
                               if (homeController.compareResult.isNotEmpty &&
-                                  homeController.compareResult.first
-                                          .candidacyDetails !=
+                                  homeController.compareResult.first.candidacyDetails !=
                                       null)
                                 Column(
                                   children: [
@@ -143,12 +124,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                                       height: 8.h,
                                     ),
                                     Text(
-                                      homeController
-                                              .compareResult
-                                              .first
-                                              .candidacyDetails
-                                              ?.position
-                                              ?.name ??
+                                      homeController.compareResult.first.candidacyDetails
+                                              ?.position?.name ??
                                           "",
                                       style: AppTextStyle.bodyNormalRegular
                                           .copyWith(fontSize: 14.sp),
@@ -165,78 +142,55 @@ class HomeBallotCompareResult extends StatelessWidget {
                         child: GestureDetector(
                           onTap: () {
                             Get.put(PoliticianController(
-                                isPrivateView:
-                                    homeController.compareResult.last.id! !=
-                                            Get.find<UserController>()
-                                                .userModel
-                                                .value
-                                                .id
-                                        ? false.obs
-                                        : true.obs));
-                            Get.find<PoliticianController>().politicianDetail =
-                                null;
+                                isPrivateView: homeController.compareResult.last.id! !=
+                                        Get.find<UserController>().userModel.value.id
+                                    ? false.obs
+                                    : true.obs));
+                            Get.find<PoliticianController>().politicianDetail = null;
                             Get.find<PoliticianController>().update();
-                            Get.find<PoliticianController>()
-                                .currentPoliticianId
-                                .value = homeController.compareResult.last.id!;
-                            Get.find<PoliticianController>()
-                                    .currentPageId
-                                    .value =
+                            Get.find<PoliticianController>().currentPoliticianId.value =
+                                homeController.compareResult.last.id!;
+                            Get.find<PoliticianController>().currentPageId.value =
                                 homeController.compareResult.last.page!.id!;
-                            Get.find<PoliticianController>().politicianDetail =
-                                null;
-                            Get.find<PoliticianController>()
-                                .getPoliticianDetailRequest(
-                                    homeController.compareResult.last.id!,
-                                    isPrivate: homeController
-                                                .compareResult.first.id! !=
-                                            Get.find<UserController>()
-                                                .userModel
-                                                .value
-                                                .id
-                                        ? false
-                                        : true);
+                            Get.find<PoliticianController>().politicianDetail = null;
+                            Get.find<PoliticianController>().getPoliticianDetailRequest(
+                                homeController.compareResult.last.id!,
+                                isPrivate: homeController.compareResult.first.id! !=
+                                        Get.find<UserController>().userModel.value.id
+                                    ? false
+                                    : true);
                             Get.toNamed(routeHomePoliticianProfile,
-                                arguments:
-                                    homeController.compareResult.last.id! !=
-                                            Get.find<UserController>()
-                                                .userModel
-                                                .value
-                                                .id
-                                        ? false
-                                        : true);
+                                arguments: homeController.compareResult.last.id! !=
+                                        Get.find<UserController>().userModel.value.id
+                                    ? false
+                                    : true);
                           },
                           child: Column(
                             children: [
                               CommonCandidateImage(
-                                image: homeController.compareResult.last.page
-                                        ?.profileImage ??
+                                image: homeController
+                                        .compareResult.last.page?.profileImage ??
                                     "",
                                 errorImage: splitFullNameToFirstAndLastName(
-                                    homeController.compareResult.last.page
-                                            ?.displayName ??
+                                    homeController.compareResult.last.page?.displayName ??
                                         ""),
                                 width: 100.h,
                                 height: 120.h,
                                 alignment: Alignment.center,
                                 errorImageFontSize: 30.sp,
                                 showName: false,
-                                border: Border.all(
-                                    color: AppColors.secondary, width: 2),
+                                border: Border.all(color: AppColors.secondary, width: 2),
                               ),
                               WidgetSpacer(
                                 height: 8.h,
                               ),
                               Text(
-                                homeController
-                                        .compareResult.last.page?.displayName ??
-                                    "",
-                                style: AppTextStyle.bodySmallBold
-                                    .copyWith(fontSize: 15.sp),
+                                homeController.compareResult.last.page?.displayName ?? "",
+                                style:
+                                    AppTextStyle.bodySmallBold.copyWith(fontSize: 15.sp),
                               ),
                               if (homeController.compareResult.length > 1 &&
-                                  homeController.compareResult.last
-                                          .candidacyDetails !=
+                                  homeController.compareResult.last.candidacyDetails !=
                                       null)
                                 Column(
                                   children: [
@@ -244,12 +198,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                                       height: 8.h,
                                     ),
                                     Text(
-                                      homeController
-                                              .compareResult
-                                              .last
-                                              .candidacyDetails
-                                              ?.position
-                                              ?.name ??
+                                      homeController.compareResult.last.candidacyDetails
+                                              ?.position?.name ??
                                           "",
                                       style: AppTextStyle.bodyNormalRegular
                                           .copyWith(fontSize: 14.sp),
@@ -280,15 +230,12 @@ class HomeBallotCompareResult extends StatelessWidget {
                         homeController.update();
                       },
                       showBorder:
-                          homeController.comparePoliticianDetailCo.isTrue
-                              ? false
-                              : true,
+                          homeController.comparePoliticianDetailCo.isTrue ? false : true,
                       heading: AppTexts.details,
                       svgImg: homeController.comparePoliticianDetailCo.isTrue
                           ? AppAssets.angleUp
                           : AppAssets.angleDown,
-                      expandData: homeController
-                              .comparePoliticianDetailCo.isTrue
+                      expandData: homeController.comparePoliticianDetailCo.isTrue
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
@@ -366,32 +313,20 @@ class HomeBallotCompareResult extends StatelessWidget {
                                 TableRow(children: [
                                   TableRowTile(
                                       value: Get.find<AppConfigController>()
-                                          .getStateNameFromId(homeController
-                                                      .compareResult
-                                                      .first
-                                                      .candidacyDetails
-                                                      ?.stateId !=
+                                          .getStateNameFromId(homeController.compareResult
+                                                      .first.candidacyDetails?.stateId !=
                                                   null
-                                              ? homeController
-                                                  .compareResult
-                                                  .first
-                                                  .candidacyDetails!
-                                                  .stateId!
+                                              ? homeController.compareResult.first
+                                                  .candidacyDetails!.stateId!
                                               : 0),
                                       heading: AppTexts.state),
                                   TableRowTile(
                                       value: Get.find<AppConfigController>()
-                                          .getStateNameFromId(homeController
-                                                      .compareResult
-                                                      .last
-                                                      .candidacyDetails
-                                                      ?.stateId !=
+                                          .getStateNameFromId(homeController.compareResult
+                                                      .last.candidacyDetails?.stateId !=
                                                   null
-                                              ? homeController
-                                                  .compareResult
-                                                  .last
-                                                  .candidacyDetails!
-                                                  .stateId!
+                                              ? homeController.compareResult.last
+                                                  .candidacyDetails!.stateId!
                                               : 0),
                                       heading: AppTexts.state),
                                 ]),
@@ -477,35 +412,27 @@ class HomeBallotCompareResult extends StatelessWidget {
                                 ]),
                                 TableRow(children: [
                                   TableRowTile(
-                                    value: (homeController.compareResult.first
-                                                .page?.email?.isNotEmpty ??
+                                    value: (homeController.compareResult.first.page?.email
+                                                ?.isNotEmpty ??
                                             false)
-                                        ? ((homeController
-                                                    .compareResult
-                                                    .first
-                                                    .page
-                                                    ?.email![0]
-                                                    .isNotEmpty ??
+                                        ? ((homeController.compareResult.first.page
+                                                    ?.email![0].isNotEmpty ??
                                                 false)
-                                            ? homeController.compareResult.first
-                                                .page?.email![0]
+                                            ? homeController
+                                                .compareResult.first.page?.email![0]
                                             : AppTexts.notAvailable)
                                         : AppTexts.notAvailable,
                                     heading: AppTexts.email,
                                   ),
                                   TableRowTile(
-                                    value: (homeController.compareResult.last
-                                                .page?.email?.isNotEmpty ??
+                                    value: (homeController.compareResult.last.page?.email
+                                                ?.isNotEmpty ??
                                             false)
-                                        ? ((homeController
-                                                    .compareResult
-                                                    .last
-                                                    .page
-                                                    ?.email![0]
-                                                    .isNotEmpty ??
+                                        ? ((homeController.compareResult.last.page
+                                                    ?.email![0].isNotEmpty ??
                                                 false)
-                                            ? homeController.compareResult.last
-                                                .page?.email![0]
+                                            ? homeController
+                                                .compareResult.last.page?.email![0]
                                             : AppTexts.notAvailable)
                                         : AppTexts.notAvailable,
                                     heading: AppTexts.email,
@@ -513,56 +440,52 @@ class HomeBallotCompareResult extends StatelessWidget {
                                 ]),
                                 TableRow(children: [
                                   TableRowTile(
-                                    value: homeController
-                                            .compareResult.first.dob ??
+                                    value: homeController.compareResult.first.dob ??
                                         AppTexts.notAvailable,
                                     heading: "Date of Birth",
+                                  ),
+                                  TableRowTile(
+                                    value: homeController.compareResult.last.dob ??
+                                        AppTexts.notAvailable,
+                                    heading: "Date of Birth",
+                                  ),
+                                ]),
+                                TableRow(children: [
+                                  TableRowTile(
+                                    value: homeController
+                                            .compareResult.first.page?.address ??
+                                        AppTexts.notAvailable,
+                                    heading: "Location",
                                   ),
                                   TableRowTile(
                                     value:
-                                        homeController.compareResult.last.dob ??
+                                        homeController.compareResult.last.page?.address ??
                                             AppTexts.notAvailable,
-                                    heading: "Date of Birth",
-                                  ),
-                                ]),
-                                TableRow(children: [
-                                  TableRowTile(
-                                    value: homeController.compareResult.first
-                                            .page?.address ??
-                                        AppTexts.notAvailable,
-                                    heading: "Location",
-                                  ),
-                                  TableRowTile(
-                                    value: homeController
-                                            .compareResult.last.page?.address ??
-                                        AppTexts.notAvailable,
                                     heading: "Location",
                                   ),
                                 ]),
                                 TableRow(children: [
                                   TableRowTile(
-                                    value: homeController
-                                            .compareResult.first.gender ??
+                                    value: homeController.compareResult.first.gender ??
                                         AppTexts.notAvailable,
                                     heading: "Gender",
                                   ),
                                   TableRowTile(
-                                    value: homeController
-                                            .compareResult.last.gender ??
+                                    value: homeController.compareResult.last.gender ??
                                         AppTexts.notAvailable,
                                     heading: AppTexts.gender,
                                   ),
                                 ]),
                                 TableRow(children: [
                                   TableRowTile(
-                                    value: homeController.compareResult.first
-                                            .page?.websiteLink ??
+                                    value: homeController
+                                            .compareResult.first.page?.websiteLink ??
                                         AppTexts.notAvailable,
                                     heading: AppTexts.website,
                                   ),
                                   TableRowTile(
-                                    value: homeController.compareResult.last
-                                            .page?.websiteLink ??
+                                    value: homeController
+                                            .compareResult.last.page?.websiteLink ??
                                         AppTexts.notAvailable,
                                     heading: AppTexts.website,
                                   ),
@@ -573,41 +496,38 @@ class HomeBallotCompareResult extends StatelessWidget {
                                       margin: EdgeInsets.only(top: 2.h),
                                       child: Row(
                                         children: [
-                                          if (homeController.compareResult.first
-                                                      .page?.twitterLink ==
+                                          if (homeController.compareResult.first.page
+                                                      ?.twitterLink ==
                                                   null &&
-                                              homeController.compareResult.first
-                                                      .page?.facebookLink ==
+                                              homeController.compareResult.first.page
+                                                      ?.facebookLink ==
                                                   null &&
-                                              homeController.compareResult.first
-                                                      .page?.linkedInLink ==
+                                              homeController.compareResult.first.page
+                                                      ?.linkedInLink ==
                                                   null &&
-                                              homeController.compareResult.first
-                                                      .page?.youtubeLink ==
+                                              homeController.compareResult.first.page
+                                                      ?.youtubeLink ==
                                                   null)
                                             const Padding(
-                                              padding:
-                                                  EdgeInsets.only(top: 8.0),
+                                              padding: EdgeInsets.only(top: 8.0),
                                               child: Text(
                                                 AppTexts.notAvailable,
                                               ),
                                             ),
-                                          if (homeController.compareResult.first
-                                                  .page?.facebookLink !=
+                                          if (homeController.compareResult.first.page
+                                                  ?.facebookLink !=
                                               null)
                                             GestureDetector(
                                               onTap: () {
-                                                functionToLaunchURL(
-                                                    homeController
-                                                        .compareResult
-                                                        .first
-                                                        .page!
-                                                        .facebookLink!);
+                                                functionToLaunchURL(homeController
+                                                    .compareResult
+                                                    .first
+                                                    .page!
+                                                    .facebookLink!);
                                               },
                                               child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 2.0),
+                                                padding: const EdgeInsets.symmetric(
+                                                    horizontal: 2.0),
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.facebookSvg,
@@ -616,22 +536,20 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 )),
                                               ),
                                             ),
-                                          if (homeController.compareResult.first
-                                                  .page?.twitterLink !=
+                                          if (homeController.compareResult.first.page
+                                                  ?.twitterLink !=
                                               null)
                                             GestureDetector(
                                               onTap: () {
-                                                functionToLaunchURL(
-                                                    homeController
-                                                        .compareResult
-                                                        .first
-                                                        .page!
-                                                        .twitterLink!);
+                                                functionToLaunchURL(homeController
+                                                    .compareResult
+                                                    .first
+                                                    .page!
+                                                    .twitterLink!);
                                               },
                                               child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 2.0),
+                                                padding: const EdgeInsets.symmetric(
+                                                    horizontal: 2.0),
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.twitterSvg,
@@ -640,22 +558,20 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 )),
                                               ),
                                             ),
-                                          if (homeController.compareResult.first
-                                                  .page?.youtubeLink !=
+                                          if (homeController.compareResult.first.page
+                                                  ?.youtubeLink !=
                                               null)
                                             GestureDetector(
                                               onTap: () {
-                                                functionToLaunchURL(
-                                                    homeController
-                                                        .compareResult
-                                                        .first
-                                                        .page!
-                                                        .youtubeLink!);
+                                                functionToLaunchURL(homeController
+                                                    .compareResult
+                                                    .first
+                                                    .page!
+                                                    .youtubeLink!);
                                               },
                                               child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 2.0),
+                                                padding: const EdgeInsets.symmetric(
+                                                    horizontal: 2.0),
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.youtubeSvG,
@@ -664,21 +580,19 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 )),
                                               ),
                                             ),
-                                          if (homeController.compareResult.first
-                                                  .page?.linkedInLink !=
+                                          if (homeController.compareResult.first.page
+                                                  ?.linkedInLink !=
                                               null)
                                             Padding(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 2.0),
+                                              padding: const EdgeInsets.symmetric(
+                                                  horizontal: 2.0),
                                               child: GestureDetector(
                                                 onTap: () {
-                                                  functionToLaunchURL(
-                                                      homeController
-                                                          .compareResult
-                                                          .first
-                                                          .page!
-                                                          .linkedInLink!);
+                                                  functionToLaunchURL(homeController
+                                                      .compareResult
+                                                      .first
+                                                      .page!
+                                                      .linkedInLink!);
                                                 },
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
@@ -701,38 +615,35 @@ class HomeBallotCompareResult extends StatelessWidget {
                                           if (homeController.compareResult.last.page
                                                       ?.twitterLink ==
                                                   null &&
-                                              homeController.compareResult
-                                                      .last.page?.facebookLink ==
+                                              homeController.compareResult.last.page
+                                                      ?.facebookLink ==
                                                   null &&
-                                              homeController.compareResult.last
-                                                      .page?.linkedInLink ==
+                                              homeController.compareResult.last.page
+                                                      ?.linkedInLink ==
                                                   null &&
-                                              homeController.compareResult.last
-                                                      .page?.youtubeLink ==
+                                              homeController.compareResult.last.page
+                                                      ?.youtubeLink ==
                                                   null)
                                             const Padding(
-                                              padding:
-                                                  EdgeInsets.only(top: 8.0),
+                                              padding: EdgeInsets.only(top: 8.0),
                                               child: Text(
                                                 AppTexts.notAvailable,
                                               ),
                                             ),
-                                          if (homeController.compareResult.last
-                                                  .page?.facebookLink !=
+                                          if (homeController.compareResult.last.page
+                                                  ?.facebookLink !=
                                               null)
                                             GestureDetector(
                                               onTap: () {
-                                                functionToLaunchURL(
-                                                    homeController
-                                                        .compareResult
-                                                        .last
-                                                        .page!
-                                                        .facebookLink!);
+                                                functionToLaunchURL(homeController
+                                                    .compareResult
+                                                    .last
+                                                    .page!
+                                                    .facebookLink!);
                                               },
                                               child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 2.0),
+                                                padding: const EdgeInsets.symmetric(
+                                                    horizontal: 2.0),
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.facebookSvg,
@@ -741,22 +652,20 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 )),
                                               ),
                                             ),
-                                          if (homeController.compareResult.last
-                                                  .page?.twitterLink !=
+                                          if (homeController
+                                                  .compareResult.last.page?.twitterLink !=
                                               null)
                                             GestureDetector(
                                               onTap: () {
-                                                functionToLaunchURL(
-                                                    homeController
-                                                        .compareResult
-                                                        .last
-                                                        .page!
-                                                        .twitterLink!);
+                                                functionToLaunchURL(homeController
+                                                    .compareResult
+                                                    .last
+                                                    .page!
+                                                    .twitterLink!);
                                               },
                                               child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 2.0),
+                                                padding: const EdgeInsets.symmetric(
+                                                    horizontal: 2.0),
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.twitterSvg,
@@ -765,22 +674,20 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 )),
                                               ),
                                             ),
-                                          if (homeController.compareResult.last
-                                                  .page?.youtubeLink !=
+                                          if (homeController
+                                                  .compareResult.last.page?.youtubeLink !=
                                               null)
                                             GestureDetector(
                                               onTap: () {
-                                                functionToLaunchURL(
-                                                    homeController
-                                                        .compareResult
-                                                        .last
-                                                        .page!
-                                                        .youtubeLink!);
+                                                functionToLaunchURL(homeController
+                                                    .compareResult
+                                                    .last
+                                                    .page!
+                                                    .youtubeLink!);
                                               },
                                               child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 2.0),
+                                                padding: const EdgeInsets.symmetric(
+                                                    horizontal: 2.0),
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.youtubeSvG,
@@ -789,22 +696,20 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 )),
                                               ),
                                             ),
-                                          if (homeController.compareResult.last
-                                                  .page?.linkedInLink !=
+                                          if (homeController.compareResult.last.page
+                                                  ?.linkedInLink !=
                                               null)
                                             GestureDetector(
                                               onTap: () {
-                                                functionToLaunchURL(
-                                                    homeController
-                                                        .compareResult
-                                                        .last
-                                                        .page!
-                                                        .linkedInLink!);
+                                                functionToLaunchURL(homeController
+                                                    .compareResult
+                                                    .last
+                                                    .page!
+                                                    .linkedInLink!);
                                               },
                                               child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 2.0),
+                                                padding: const EdgeInsets.symmetric(
+                                                    horizontal: 2.0),
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.linkedIcon,
@@ -828,9 +733,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                             !homeController.positionOnIssueCo.value;
                         homeController.update();
                       },
-                      showBorder: homeController.positionOnIssueCo.isTrue
-                          ? false
-                          : true,
+                      showBorder: homeController.positionOnIssueCo.isTrue ? false : true,
                       heading: AppTexts.positionOnIssues,
                       svgImg: homeController.positionOnIssueCo.isTrue
                           ? AppAssets.angleUp
@@ -839,8 +742,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
-                              children:
-                                  homeController.positionOnIssuesRecords())
+                              children: homeController.positionOnIssuesRecords())
                           : const SizedBox()),
                   CommonExpandable(
                       onExpand: () {
@@ -848,9 +750,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                             !homeController.politicalExperienceCo.value;
                         homeController.update();
                       },
-                      showBorder: homeController.politicalExperienceCo.isTrue
-                          ? false
-                          : true,
+                      showBorder:
+                          homeController.politicalExperienceCo.isTrue ? false : true,
                       heading: AppTexts.politicalExperience,
                       svgImg: homeController.politicalExperienceCo.isTrue
                           ? AppAssets.angleUp
@@ -863,8 +764,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                             )
                           : const SizedBox()),
                   CommonExpandable(
-                      showBorder:
-                          homeController.isPositionOPen.isTrue ? false : true,
+                      showBorder: homeController.isPositionOPen.isTrue ? false : true,
                       onExpand: () {
                         homeController.isPositionOPen.value =
                             !homeController.isPositionOPen.value;
@@ -878,13 +778,11 @@ class HomeBallotCompareResult extends StatelessWidget {
                           ? Table(
                               border: TableBorder.all(
                                   color: AppColors.generalTertiary, width: 1),
-                              children:
-                                  homeController.professionalExperiences(),
+                              children: homeController.professionalExperiences(),
                             )
                           : const SizedBox()),
                   CommonExpandable(
-                      showBorder:
-                          homeController.volunteerWorkCo.isTrue ? false : true,
+                      showBorder: homeController.volunteerWorkCo.isTrue ? false : true,
                       onExpand: () {
                         homeController.volunteerWorkCo.value =
                             !homeController.volunteerWorkCo.value;
@@ -907,71 +805,57 @@ class HomeBallotCompareResult extends StatelessWidget {
                             !homeController.educationCo.value;
                         homeController.update();
                       },
-                      showBorder:
-                          homeController.educationCo.isTrue ? false : true,
+                      showBorder: homeController.educationCo.isTrue ? false : true,
                       heading: AppTexts.education,
                       svgImg: homeController.educationCo.isTrue
                           ? AppAssets.angleUp
                           : AppAssets.angleDown,
                       expandData: homeController.educationCo.isTrue
                           ? ListView.builder(
-                              itemCount: (homeController.compareResult.first
-                                              .educations?.length ??
+                              itemCount: (homeController
+                                              .compareResult.first.educations?.length ??
                                           0) >
-                                      (homeController.compareResult.last
-                                              .educations?.length ??
+                                      (homeController
+                                              .compareResult.last.educations?.length ??
                                           0)
-                                  ? homeController.compareResult.first
-                                          .educations?.length ??
+                                  ? homeController
+                                          .compareResult.first.educations?.length ??
                                       0
-                                  : homeController.compareResult.last.educations
-                                          ?.length ??
+                                  : homeController
+                                          .compareResult.last.educations?.length ??
                                       0,
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
                               itemBuilder: (context, index) {
                                 return Table(
                                   border: TableBorder.all(
-                                      color: AppColors.generalTertiary,
-                                      width: 1),
+                                      color: AppColors.generalTertiary, width: 1),
                                   children: [
                                     TableRow(children: [
                                       TableRowTile(
-                                          value: (homeController
-                                                          .compareResult
-                                                          .first
-                                                          .educations
-                                                          ?.length ??
+                                          value: (homeController.compareResult.first
+                                                          .educations?.length ??
                                                       0) >
                                                   index
                                               ? ("${homeController.compareResult.first.educations?[index].degreeTitle ?? ""} - ${homeController.compareResult.first.educations?[index].schoolOrInstitute ?? ""}")
                                               : AppTexts.notAvailable,
                                           style: AppTextStyle.bodySmallBold,
-                                          heading: (homeController
-                                                          .compareResult
-                                                          .first
-                                                          .educations
-                                                          ?.length ??
+                                          heading: (homeController.compareResult.first
+                                                          .educations?.length ??
                                                       0) >
                                                   index
                                               ? "${homeController.compareResult.first.educations?[index].startYear ?? ""} – ${(homeController.compareResult.first.educations?[index].endYear ?? "")}"
                                               : "${(homeController.compareResult.last.educations?[index].startYear ?? "")} – ${(homeController.compareResult.last.educations?[index].endYear ?? "")}"),
                                       TableRowTile(
-                                          value: (homeController
-                                                          .compareResult
-                                                          .last
-                                                          .educations
-                                                          ?.length ??
+                                          value: (homeController.compareResult.last
+                                                          .educations?.length ??
                                                       0) >
                                                   index
                                               ? ("${homeController.compareResult.last.educations?[index].degreeTitle ?? ""} - ${homeController.compareResult.last.educations?[index].schoolOrInstitute ?? ""}")
                                               : AppTexts.notAvailable,
                                           style: AppTextStyle.bodySmallBold,
-                                          heading: (homeController
-                                                          .compareResult
-                                                          .last
-                                                          .educations
-                                                          ?.length ??
+                                          heading: (homeController.compareResult.last
+                                                          .educations?.length ??
                                                       0) >
                                                   index
                                               ? "${(homeController.compareResult.last.educations?[index].startYear ?? "")} – ${(homeController.compareResult.last.educations?[index].endYear ?? "")}"

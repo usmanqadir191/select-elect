@@ -73,9 +73,9 @@ class JobBoardExplore extends StatelessWidget {
                             "",
                         userName:
                             jobController.globalMyListOfJob?[index].user?.firstName ?? "",
-                        userImage:
-                            jobController.globalMyListOfJob?[index].user?.profileImage ??
-                                "",
+                        userImage: jobController
+                                .globalMyListOfJob?[index].user?.page?.profileImage ??
+                            "",
                         applyOnTap: () {
                           Get.toNamed(routeApplyJob);
                         }),

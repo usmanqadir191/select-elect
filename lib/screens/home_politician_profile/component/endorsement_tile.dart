@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/constants/constants.dart';
@@ -19,6 +21,7 @@ class EndorsementTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    log("date ${date}");
     return GestureDetector(
       onTap: onTap,
       child: Row(
@@ -38,7 +41,9 @@ class EndorsementTile extends StatelessWidget {
           ),
           Expanded(
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+              padding: EdgeInsets.symmetric(
+                  horizontal: 8.w,
+                  vertical: comment != null && comment!.isNotEmpty ? 8.h : 16.h),
               decoration: BoxDecoration(
                   color: AppColors.generalBGG,
                   borderRadius: BorderRadius.circular(kBorderRadius8)),
@@ -63,25 +68,26 @@ class EndorsementTile extends StatelessWidget {
                       WidgetSpacer(
                         width: 4.w,
                       ),
-                      Text(
-                        formatTheDateTime(
-                            date ?? DateTime.now().toString()), //"23 Jun at 3:05 PM",
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                          color: AppColors.generalPrimary,
-                          fontSize: 12.sp,
+                      if (date != null && date!.isNotEmpty)
+                        Text(
+                          formatTheDateTimeForEndorsement(date!), //"23 Jun at 3:05 PM",
+                          style: AppTextStyle.bodyNormalRegular.copyWith(
+                            color: AppColors.generalPrimary,
+                            fontSize: 12.sp,
+                          ),
                         ),
-                      ),
                     ],
                   ),
-                  SizedBox(
-                    width: 294.w,
-                    child: Text(
-                      comment ?? "",
-                      style: AppTextStyle.bodyNormalRegular.copyWith(
-                        fontSize: 16.sp,
+                  if (comment != null && comment!.isNotEmpty)
+                    SizedBox(
+                      width: 294.w,
+                      child: Text(
+                        comment ?? "",
+                        style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 16.sp,
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),

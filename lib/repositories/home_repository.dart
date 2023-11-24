@@ -9,14 +9,12 @@ import 'package:select_elect/repositories/common_repository.dart';
 class HomeRepository extends ApiHelper {
   ///API function to get ballot details
   ///
-  Future<GeneralResponseModel?> findYourBallotGetRepo(
-      String address, String year) async {
+  Future<GeneralResponseModel?> findYourBallotGetRepo(String address, String year) async {
     try {
       dynamic resultData = await super.get(
           "findYourBallot",
           super.getApiUrls()[findYourBallot]!.replace(
-              queryParameters:
-                  ApiHelper().getFindYourBallotParams(address, year)),
+              queryParameters: ApiHelper().getFindYourBallotParams(address, year)),
           super.defaultHeader);
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -43,13 +41,13 @@ class HomeRepository extends ApiHelper {
 
   ///API function to create a post
   ///
-  Future<GeneralResponseModel?> createPostRequest(
-      CreatePostModel createPostModel) async {
+  Future<GeneralResponseModel?> createPostRequest(CreatePostModel createPostModel) async {
     try {
       final fields = <String, String>{
         "status": createPostModel.postPrivacy?.name ?? "",
         "user_id": createPostModel.typeId.toString(),
       };
+
       if (createPostModel.isPoll == false) {
         fields.addAll({
           "description": createPostModel.postText ?? "",
@@ -64,18 +62,19 @@ class HomeRepository extends ApiHelper {
           fields.addAll({"poll[answers][$i]": createPostModel.pollAnswers![i]});
         }
       }
+
       List<File> files = [];
-      for (int i = 0; i < (createPostModel.postMedia?.length ?? 0); i++) {
-        fields.addAll({
-          "media[$i][media_type]": createPostModel.postMedia![i].mediaType!.name
-        });
-        files.add(createPostModel.postMedia![i].mediaFile!);
+      if (createPostModel.isPoll == false) {
+        for (int i = 0; i < (createPostModel.postMedia?.length ?? 0); i++) {
+          fields.addAll(
+              {"media[$i][media_type]": createPostModel.postMedia![i].mediaType!.name});
+          files.add(createPostModel.postMedia![i].mediaFile!);
+        }
       }
+
+      log("fields-->${fields.toString()}");
       var data = await CommonRepository().createPostMultiPartRequest(
-          super.getApiUrls()[createPost]!,
-          super.getAuthHeader(),
-          files,
-          fields);
+          super.getApiUrls()[createPost]!, super.getAuthHeader(), files, fields);
       return GeneralResponseModel.fromJson(data);
     } catch (e) {
       log("exception in create post request => ${e.toString()}");
@@ -97,9 +96,8 @@ class HomeRepository extends ApiHelper {
       };
       List<File> files = [];
       for (int i = 0; i < (createPostModel.postMedia?.length ?? 0); i++) {
-        fields.addAll({
-          "media[$i][media_type]": createPostModel.postMedia![i].mediaType!.name
-        });
+        fields.addAll(
+            {"media[$i][media_type]": createPostModel.postMedia![i].mediaType!.name});
         files.add(createPostModel.postMedia![i].mediaFile!);
       }
       var data = await CommonRepository().createPostMultiPartRequest(

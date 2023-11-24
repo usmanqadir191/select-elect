@@ -26,6 +26,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/timeline_models/poll_answer_model.dart';
 import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/ballot_result_model.dart';
@@ -307,6 +308,7 @@ class HomeController extends GetxController
         : post.status == PostPrivacyEnum.followers.name
             ? PostPrivacyEnum.followers
             : PostPrivacyEnum.private;
+    log("post --> ${post.description}");
     createPostModel.value.postText = post.description;
     createPostModel.value.typeId = post.userId;
     createPostModel.value.timelineTypeEnum = timelineTypeEnum;
@@ -1007,6 +1009,15 @@ class HomeController extends GetxController
       }
       update();
     }
+  }
+
+  findVotedAnswerId(List<PoleAnswers> pollAnswer) {
+    for (var answer in pollAnswer) {
+      if (answer.isVoted == 1) {
+        return answer.id;
+      }
+    }
+    return 0;
   }
 
   /*

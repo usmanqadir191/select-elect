@@ -19,8 +19,10 @@ class ProfileStatisticsModel {
   List<UserGlobal>? followings;
   List<Follower>? likings;
   List<Follower>? likers;
-  List<Endorsement>? endorsements;
+  List<UserGlobal>? endorsements;
+  // List<Endorsement>? endorsementList;
   List<EndorsedModel>? endorsedListing;
+  List<UserGlobal>? endorsedList;
   List<GlobalVolunteers>? volunteersListing;
   List<volunteered.GlobalVolunteeredModel>? volunteeredListing;
   int? userId;
@@ -48,6 +50,7 @@ class ProfileStatisticsModel {
     this.likers,
     this.endorsements,
     this.endorsedListing,
+    this.endorsedList,
     this.volunteersListing,
     this.volunteeredListing,
     this.followersPagination,

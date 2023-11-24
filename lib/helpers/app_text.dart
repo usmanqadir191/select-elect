@@ -687,13 +687,14 @@ class AppTexts {
   static const physical = "Physical";
   static const online = "Online";
   static const addInvites = "Add Invitees";
-  static const persons = "Add Invitees";
+  static const persons = "Persons";
   static const invitees = "Invitees";
   static const date = "Date";
   static const time = "Time";
   static const type = "Type";
   static const attachment = "Attachment";
   static const invitationSent = "Invitation sent";
+  static const selectAll = "Select All";
   static const meetingImageGuide =
       "You can upload max 4 files. Only PDF and JPEG are supported. Max file size is 500MB ";
   static const yourMeetingHasBeenSentTo = "Your meeting invite has been sent to invitees";

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -18,6 +20,7 @@ class ProfileStateEndorsement extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<StatesController>(builder: (statesController) {
+      log("title-->${title}");
       return Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -75,11 +78,10 @@ class ProfileStateEndorsement extends StatelessWidget {
                                 date: statesController
                                     .statisticsData.last.endorsements?[index].createdAt,
                                 imagePath: statesController.statisticsData.last
-                                    .endorsements?[index].endorsementable?.profileImage,
+                                    .endorsements?[index].page?.profileImage,
                                 title:
-                                    "${statesController.statisticsData.last.endorsements?[index].endorsementable?.firstName ?? ""} ${statesController.statisticsData.last.endorsements?[index].endorsementable?.lastName ?? ""}",
-                                comment: statesController.statisticsData.last
-                                    .endorsements?[index].endorsementComment,
+                                    "${statesController.statisticsData.last.endorsements?[index].firstName ?? ""} ${statesController.statisticsData.last.endorsements?[index].lastName ?? ""}",
+                                comment: "",
                               ));
                         },
                       ),

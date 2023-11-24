@@ -24,9 +24,8 @@ class HomeWarningMSG extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: showSecondaryText == false
-          ? AppColors.stateWarning100
-          : AppColors.primary100,
+      color:
+          showSecondaryText == false ? AppColors.stateWarning100 : AppColors.primary100,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Row(
         // mainAxisAlignment: MainAxisAlignment.start,
@@ -63,8 +62,8 @@ class HomeWarningMSG extends StatelessWidget {
                         showSecondaryText == false
                             ? AppTexts.pleaseOpenLinkFromEmail
                             : AppTexts.addYourDetails,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 14.sp, color: AppColors.generalPrimary),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalPrimary),
                       ),
                     )
                   ],
@@ -74,7 +73,7 @@ class HomeWarningMSG extends StatelessWidget {
                         children: [
                           GestureDetector(
                             onTap: () {
-                              Get.toNamed(routeEditUserProfile);
+                              //Get.toNamed(routeEditUserProfile);
                             },
                             child: Text(
                               AppTexts.goToProfile,

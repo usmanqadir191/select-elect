@@ -148,6 +148,7 @@ class ManageJobBoard extends StatelessWidget {
                                             userImage: jobController
                                                     .globalMyListOfJob?[index]
                                                     .user
+                                                    ?.page
                                                     ?.profileImage ??
                                                 "",
                                             applyOnTap: () {}),

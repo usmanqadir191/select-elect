@@ -62,15 +62,17 @@ class FollowingOrganizationsListing extends StatelessWidget {
                                       "",
                                   isFollowed: 1,
                                   followers: partyController
-                                          .followingOrganizations?[index].followersCount
+                                          .followingOrganizations?[index]
+                                          .page
+                                          ?.user
+                                          ?.followersCount
                                           ?.toString() ??
                                       "0",
                                   imageUrl: partyController.followingOrganizations?[index]
                                           .page?.profileImage ??
                                       "",
-                                  errorImage: splitFullNameToFirstAndLastName(
-                                      partyController.followingOrganizations![index].page!
-                                          .displayName!),
+                                  errorImage: splitFullNameToFirstAndLastName(partyController
+                                      .followingOrganizations![index].page!.displayName!),
                                   about: partyController.followingOrganizations?[index].page?.about,
                                   onTap: () {
                                     partyController.partyDetail = null;
@@ -83,18 +85,14 @@ class FollowingOrganizationsListing extends StatelessWidget {
                                     Get.toNamed(routeViewPartyScreen, arguments: false);
                                   },
                                   followOnTap: () {
-                                    UserGlobal user = partyController
-                                        .followingOrganizations![index];
+                                    UserGlobal user =
+                                        partyController.followingOrganizations![index];
                                     user.page = partyController
                                         .followingOrganizations![index].page!;
-                                    followUnFollowDataController
-                                        .followUnFollowOnTap(
-                                            user,
-                                            FollowablePlaces
-                                                .organizationDetails,
-                                            pageType:
-                                                PageTypeEnums.Organization,
-                                            isGeneralSearch: false);
+                                    followUnFollowDataController.followUnFollowOnTap(
+                                        user, FollowablePlaces.organizationDetails,
+                                        pageType: PageTypeEnums.Organization,
+                                        isGeneralSearch: false);
                                   }),
                             );
                           }),

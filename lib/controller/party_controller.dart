@@ -621,8 +621,9 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///with necessary data
   goToEndorsementRoute(PageTypeEnums pageTypeEnums) {
     Get.put(StatesController());
+
     Get.find<StatesController>().localEndorsementSetter(
-        partyDetail!.page!.id!,
+        partyDetail!.page!.user!.id!,
         partyDetail?.page?.partyAffiliationId != null &&
                 partyDetail?.page?.partyAffiliationId != 0
             ? Get.find<AppConfigController>()
@@ -1008,6 +1009,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
           localAddParty.value.partyDetails.partisanship = partisanship[1];
         }
       }
+
       if (partyDetail?.ideology != null) {
         localAddParty.value.partyDetails.ideology = Get.find<AppConfigController>()
             .getOrganizationIdeologyFromId(
@@ -1574,12 +1576,19 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///
   checkForDetailList(GlobalPartyDetailModel? partyDetailModel) {
     detailList = [];
+
     if (partyDetailModel?.page?.about != null) {
       detailList.add([AppTexts.about, partyDetail!.page!.about!]);
     }
+
     if (partyDetailModel?.ideologyId != null &&
         partyDetailModel?.ideologyId.runtimeType == String) {
-      detailList.add([AppTexts.ideology, partyDetailModel!.ideologyId ?? ""]);
+      detailList.add([
+        AppTexts.ideology,
+        Get.find<AppConfigController>()
+                .getIdeologyNameFromId(int.parse(partyDetailModel!.ideologyId ?? "")) ??
+            ""
+      ]);
     }
     if (partyDetailModel?.missionStatement != null) {
       detailList.add([AppTexts.missionStatement, partyDetail!.missionStatement]);
