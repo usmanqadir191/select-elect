@@ -75,8 +75,12 @@ class PollSample extends HookWidget {
             return AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
               child: Material(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(7.r),
+                ),
                 color: Colors.transparent,
                 child: InkWell(
+                  borderRadius: BorderRadius.circular(7.r),
                   onTap: () async {
                     votedOption.value = pollOption;
 
@@ -98,8 +102,8 @@ class PollSample extends HookWidget {
                     ),
                     decoration: BoxDecoration(
                       border: Border.all(color: AppColors.generalTertiary),
-                      borderRadius: const BorderRadius.all(
-                        Radius.circular(8),
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(7.r),
                       ),
                     ),
                     child: LinearPercentIndicator(
@@ -112,20 +116,21 @@ class PollSample extends HookWidget {
                               : pollOption.votes / totalVotes.value
                           : 0.0,
                       animation: true,
-
                       backgroundColor: Colors.white,
                       progressColor: votedOption.value?.id == pollOption.id
                           ? AppColors.primary100
                           : AppColors.generalBG1,
+                      barRadius: Radius.circular(7.r),
+
                       center: Container(
                         width: double.infinity,
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
                         child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Container(
                               child: pollOption.title,
                             ),
-                            const Spacer(),
                             if (userHasVoted.value == true)
                               Text(
                                 totalVotes.value == 0

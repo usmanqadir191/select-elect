@@ -695,6 +695,13 @@ class AppTexts {
   static const attachment = "Attachment";
   static const invitationSent = "Invitation sent";
   static const selectAll = "Select All";
+  static const goToMeeting = "Select All";
+  static const deleteMeeting = "Delete meeting";
+  static const sendMeetingMinut = "Send Meeting Minutes";
+  static const editMeeting = "Edit Meeting";
+  static const hostedBy = "Hosted by";
+  static const aboutTheMeeting = "About the meeting";
+  static const attachments = "Attachments";
   static const meetingImageGuide =
       "You can upload max 4 files. Only PDF and JPEG are supported. Max file size is 500MB ";
   static const yourMeetingHasBeenSentTo = "Your meeting invite has been sent to invitees";
@@ -703,4 +710,12 @@ class AppTexts {
       "An inactive member cannot access your page";
   static const youAreInvitedToBecomeAMember =
       "You are invited to become a member for the following party: ";
+  static const myEvents = "My Events";
+  static const eventsYourAreGoingTo = "Events you are going to";
+  static const exploreEvents = "Explore Events";
+  static const going = "Going";
+  static const createAnEvent = "Create an event";
+  static const eventName = "Event Name";
+  static const mapLocation = "Map Location";
+  static const eventDescription = "Event Description";
 }

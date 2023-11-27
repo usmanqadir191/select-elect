@@ -129,13 +129,10 @@ class PollWidget extends StatelessWidget {
               id: option.id.toString(),
               title: Align(
                 alignment: Alignment.centerLeft,
-                child: Padding(
-                  padding: EdgeInsets.only(left: 16.w),
-                  child: Text(
-                    option.answer!,
-                    style: AppTextStyle.bodyNormalRegular,
-                    textAlign: TextAlign.end,
-                  ),
+                child: Text(
+                  option.answer!,
+                  style: AppTextStyle.bodyNormalRegular,
+                  textAlign: TextAlign.end,
                 ),
               ),
               votes: option.votesCount ?? 0,

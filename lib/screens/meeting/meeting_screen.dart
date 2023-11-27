@@ -9,6 +9,8 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
+import 'package:select_elect/screens/meeting/meeting_screen_tabs/manage_meeting.dart';
+import 'package:select_elect/screens/meeting/meeting_screen_tabs/upcoming_meeting.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class MeetingScreen extends StatelessWidget {
@@ -41,8 +43,8 @@ class MeetingScreen extends StatelessWidget {
                 color: AppColors.background,
                 child: TabBarView(
                   children: [
-                    Container(),
-                    Container(),
+                    ManageMeeting(),
+                    UpcomingMeeting(),
                   ],
                 ),
               ),

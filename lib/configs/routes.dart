@@ -9,6 +9,7 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
+import 'package:select_elect/controller/meeting_controller.dart';
 import 'package:select_elect/controller/member_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
@@ -48,6 +49,10 @@ import 'package:select_elect/screens/business/view_vendor_profile/vendor_all_sta
 import 'package:select_elect/screens/business/view_vendor_profile/view_vendor.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/discover/search.dart';
+import 'package:select_elect/screens/events/manage_events/add_event/add_new_event.dart';
+import 'package:select_elect/screens/events/manage_events/event_screen.dart';
+import 'package:select_elect/screens/events/public_explore/explore_event.dart';
+import 'package:select_elect/screens/events/public_explore/explore_event_details.dart';
 import 'package:select_elect/screens/home/home.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_ballot_compare_result.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_ballot_result.dart';
@@ -76,6 +81,8 @@ import 'package:select_elect/screens/jobBoard/manage_job/manage_jobboard.dart';
 import 'package:select_elect/screens/map/google_map.dart';
 import 'package:select_elect/screens/meeting/add_invitees.dart';
 import 'package:select_elect/screens/meeting/create_meeting.dart';
+import 'package:select_elect/screens/meeting/invitation_sent_successfully.dart';
+import 'package:select_elect/screens/meeting/meeting_detail.dart';
 import 'package:select_elect/screens/meeting/meeting_screen.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/orders/order_details.dart';
@@ -252,6 +259,14 @@ const routeAddNewMemberInvitation = "/routeAddNewMemberInvitation";
 const routeMeetingScreen = "/routeMeetingScreen";
 const routeCreateMeeting = "/routeCreateMeeting";
 const routeAddInvitees = "/routeAddInvitees";
+const routeInvitationSentSuccess = "/routeInvitationSentSuccess";
+const routeMeetingDetail = "/routeMeetingDetail";
+
+///Event
+const routeExploreEvent = "/routeExploreEvent";
+const routeExploreEventDetail = "/routeExploreEventDetail";
+const routeEventScreen = "/routeEventScreen";
+const routeAddNewEvent = "/routeAddNewEvent";
 
 class Routes {
   static final routes = [
@@ -824,6 +839,34 @@ class Routes {
     GetPage(
       name: routeAddInvitees,
       page: () => const TKDismiss(AddInvites()),
+    ),
+    GetPage(
+      name: routeInvitationSentSuccess,
+      page: () => const TKDismiss(InvitationSentSuccessfully()),
+    ),
+    GetPage(
+      name: routeMeetingDetail,
+      page: () => const TKDismiss(MeetingDetailScreen()),
+    ),
+    GetPage(
+        name: routeExploreEvent,
+        page: () => const TKDismiss(ExploreEvents()),
+        binding: BindingsBuilder(() {
+          Get.put(EventController());
+        })),
+    GetPage(
+      name: routeExploreEventDetail,
+      page: () => const TKDismiss(ExploreEventDetails()),
+    ),
+    GetPage(
+        name: routeEventScreen,
+        page: () => const TKDismiss(EventScreen()),
+        binding: BindingsBuilder(() {
+          Get.put(EventController());
+        })),
+    GetPage(
+      name: routeAddNewEvent,
+      page: () => const TKDismiss(AddNewEvent()),
     ),
   ];
 }

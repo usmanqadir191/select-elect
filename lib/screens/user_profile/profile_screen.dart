@@ -191,9 +191,16 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   Expanded(
                       child: ProfileIconText(
-                          onTap: () {},
-                          svg: AppAssets.settingsSvg,
-                          heading: AppTexts.setting)),
+                          onTap: () {
+                            if (Get.find<UserController>().isGuest.isTrue) {
+                              Util.showErrorSnackBar(
+                                  AppTexts.loginOrCreateAccountToProceed);
+                            } else if (Get.find<UserController>().isLogin.isTrue) {
+                              Get.toNamed(routeExploreEvent);
+                            }
+                          },
+                          svg: AppAssets.eventSvg,
+                          heading: AppTexts.event)),
                 ],
               ),
               WidgetSpacer(
@@ -201,6 +208,14 @@ class ProfileScreen extends StatelessWidget {
               ),
               Row(
                 children: [
+                  Expanded(
+                      child: ProfileIconText(
+                          onTap: () {},
+                          svg: AppAssets.settingsSvg,
+                          heading: AppTexts.setting)),
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
                   Expanded(
                       child: Get.find<UserController>().isGuest.isFalse
                           ? ProfileIconText(
@@ -216,10 +231,6 @@ class ProfileScreen extends StatelessWidget {
                               svg: AppAssets.logoutSvg,
                               heading: AppTexts.logout)
                           : const SizedBox()),
-                  WidgetSpacer(
-                    width: 16.w,
-                  ),
-                  const Expanded(child: SizedBox())
                 ],
               ),
               WidgetSpacer(

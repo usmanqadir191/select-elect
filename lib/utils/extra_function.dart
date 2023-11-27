@@ -928,12 +928,36 @@ const List<Tab> meetingTabs = [
     child: Text(AppTexts.manage),
   ),
 ];
+const List<Tab> publicExploreEvent = [
+  Tab(
+    child: Text(AppTexts.explore),
+  ),
+  Tab(
+    child: Text(AppTexts.myEvents),
+  ),
+];
+const List<Tab> meetingDetailTab = [
+  Tab(
+    child: Text(AppTexts.details),
+  ),
+  Tab(
+    child: Text(AppTexts.invitees),
+  ),
+];
 const List<Tab> meetingInviteesTabs = [
   Tab(
     child: Text(AppTexts.persons),
   ),
   Tab(
     child: Text(AppTexts.invitees),
+  ),
+];
+const List<Tab> exploreEventDetail = [
+  Tab(
+    child: Text(AppTexts.details),
+  ),
+  Tab(
+    child: Text(AppTexts.timeline),
   ),
 ];
 final List<String> jobFilter = [AppTexts.active, AppTexts.expired];

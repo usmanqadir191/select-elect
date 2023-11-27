@@ -246,8 +246,8 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
                         ),
                       )
                     : null),
-            prefixIconConstraints: BoxConstraints(minHeight: 13.h, minWidth: 30.w),
-            suffixIconConstraints: BoxConstraints(minHeight: 13.h, minWidth: 30.w),
+            prefixIconConstraints: BoxConstraints(minHeight: 13.h, minWidth: 35.w),
+            suffixIconConstraints: BoxConstraints(minHeight: 13.h, minWidth: 35.w),
             suffixIcon: widget.obscure ?? false
                 ? Padding(
                     padding: EdgeInsets.only(right: 4.w),

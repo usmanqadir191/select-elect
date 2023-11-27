@@ -114,22 +114,22 @@ class AddNewMember extends StatelessWidget {
                     },
                     onChanged: (value) {},
                     filled: false),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                CommonTextFieldNewWithLabel(
-                    outerLabelText: AppTexts.designation,
-                    isRequired: false,
-                    hintText: "Designation",
-                    enabled: true,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                    onSaved: (value) {},
-                    validator: (value) {
-                      return null;
-                    },
-                    onChanged: (value) {},
-                    filled: false),
+                // WidgetSpacer(
+                //   height: 16.h,
+                // ),
+                // CommonTextFieldNewWithLabel(
+                //     outerLabelText: AppTexts.designation,
+                //     isRequired: false,
+                //     hintText: "Designation",
+                //     enabled: true,
+                //     contentPadding:
+                //         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                //     onSaved: (value) {},
+                //     validator: (value) {
+                //       return null;
+                //     },
+                //     onChanged: (value) {},
+                //     filled: false),
                 WidgetSpacer(
                   height: 24.h,
                 ),

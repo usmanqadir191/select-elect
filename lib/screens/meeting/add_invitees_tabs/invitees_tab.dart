@@ -5,6 +5,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/buttons/common_radio_buttonn.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
@@ -27,10 +28,10 @@ class InviteesTab extends StatelessWidget {
           textInputAction: TextInputAction.next,
           prefixSvg: AppAssets.search,
           prefixPadding: EdgeInsets.only(
-            left: 6.w,
+            left: 4.w,
           ),
           capitalization: TextCapitalization.none,
-          contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          contentPadding: EdgeInsets.symmetric(horizontal: 90.w, vertical: 12.h),
           onSaved: (value) {
             //authenticationController.updateUserLocaleModel(value, UserDataEnums.email);
           },
@@ -57,12 +58,14 @@ class InviteesTab extends StatelessWidget {
               ListView.builder(
                 itemCount: 3,
                 shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.zero,
                 itemBuilder: (context, index) {
                   return Container(
                     padding: EdgeInsets.symmetric(vertical: 12.h),
                     child: Row(
                       children: [
-                        SvgPicture.asset(AppAssets.unchecked),
+                        const CommonRadioButton(selected: false),
                         WidgetSpacer(
                           width: 16.w,
                         ),

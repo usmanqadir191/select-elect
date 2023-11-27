@@ -37,17 +37,16 @@ class CommonCacheNetworkLetter extends StatelessWidget {
     return Stack(
       children: [
         Container(
-          margin: EdgeInsets.all(showPadding == false ? 0 : 5.sp),
+          margin: EdgeInsets.all(showPadding == false ? 0.sp : 5.sp),
           child: ClipOval(
             child: CachedNetworkImage(
               imageUrl: imgUrl,
               height: height,
               width: width,
               fit: boxFit ?? BoxFit.cover,
-              progressIndicatorBuilder: (context, url, downloadProgress) =>
-                  Container(
-                      color: AppColors.generalPlaceHolder,
-                      child: const CircularProgressIndicator.adaptive()),
+              progressIndicatorBuilder: (context, url, downloadProgress) => Container(
+                  color: AppColors.generalPlaceHolder,
+                  child: const CircularProgressIndicator.adaptive()),
               errorWidget: (context, url, error) => ClipRRect(
                 borderRadius: BorderRadius.circular(2),
                 child: Container(

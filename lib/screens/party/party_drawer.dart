@@ -53,7 +53,9 @@ class PartyDrawer extends StatelessWidget {
                           CommonDrawerWidget(
                               heading: AppTexts.event,
                               iconSvg: AppAssets.eventSvg,
-                              onTap: () {}),
+                              onTap: () {
+                                Get.toNamed(routeEventScreen);
+                              }),
                           SizedBox(
                             width: 30.w,
                           ),

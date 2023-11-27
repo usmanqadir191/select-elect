@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -139,6 +140,25 @@ class CreateMeeting extends StatelessWidget {
                   // politiciansController.addUpPoliticianOfficialInfo(
                   //     AppTexts.male, PoliticianOfficialInfoEnums.gender);
                 }),
+            WidgetSpacer(
+              height: 8.h,
+            ),
+            CommonTextFieldNewWithLabel(
+                outerLabelText: AppTexts.date,
+                showLabel: false,
+                isRequired: false,
+                hintText: "Venue",
+                enabled: true,
+                suffixSvg: AppAssets.marker,
+                suffixHeight: 20.h,
+                suffixWidth: 20.h,
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                onSaved: (value) {},
+                validator: (value) {
+                  return null;
+                },
+                onChanged: (value) {},
+                filled: false),
             WidgetSpacer(
               height: 8.h,
             ),

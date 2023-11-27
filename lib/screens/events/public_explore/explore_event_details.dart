@@ -1,0 +1,125 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/meeting_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/event_widgets/common_event_detail_header.dart';
+import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/events/public_explore/explore_event_details_tab/event_detail_tab.dart';
+import 'dart:math' as math;
+import 'package:select_elect/utils/extra_function.dart';
+import '../../components/common_tabbar/coomon_tabbar.dart';
+
+class ExploreEventDetails extends StatelessWidget {
+  const ExploreEventDetails({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<EventController>(builder: (eventController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: customAppBar(actions: [
+          CommonPopUpMenuButton(
+            items: const [
+              [AppTexts.deleteMeeting, AppAssets.delete],
+            ],
+            onSelected: (value) async {
+              if (value == 0) {
+                // await shareIndent("Joseph R.Biden", "text");
+              }
+            },
+          ),
+          // WidgetSpacer(
+          //   width: 16.w,
+          // )
+        ]),
+        body: DefaultTabController(
+          length: 2,
+          child: NestedScrollView(
+            controller: eventController.meetingProfileScrollController,
+            floatHeaderSlivers: false,
+            headerSliverBuilder: (context, innerBoxIsScrolled) {
+              return [
+                SliverToBoxAdapter(
+                    child: CommonEventDetailHeader(
+                  eventImage: '',
+                  pageTitle: 'DEMOCRATE',
+                  eventTitle: 'Event Title',
+                  level: 'National level',
+                  tags: 'Fun Raising',
+                  goingOnTap: () {},
+                  onGoingTap: () {},
+                )),
+                SliverToBoxAdapter(
+                  child: WidgetSpacer(
+                    height: 7.h,
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: Container(),
+                ),
+                SliverPersistentHeader(
+                  pinned: true,
+                  floating: false,
+                  delegate: _SliverAppBarDelegate(
+                      maxHeight: 60.h,
+                      minHeight: 60.h,
+                      child: commonTabBar(exploreEventDetail)),
+                ),
+              ];
+            },
+            body: Container(
+              color: AppColors.background,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        EventDetailTab(),
+                        Container(),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    });
+  }
+}
+
+class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
+  _SliverAppBarDelegate({
+    required this.minHeight,
+    required this.maxHeight,
+    required this.child,
+  });
+
+  final double minHeight;
+  final double maxHeight;
+  final Widget child;
+
+  @override
+  double get minExtent => minHeight;
+
+  @override
+  double get maxExtent => math.max(maxHeight, minHeight);
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return SizedBox.expand(child: child);
+  }
+
+  @override
+  bool shouldRebuild(_SliverAppBarDelegate oldDelegate) {
+    return maxHeight != oldDelegate.maxHeight ||
+        minHeight != oldDelegate.minHeight ||
+        child != oldDelegate.child;
+  }
+}

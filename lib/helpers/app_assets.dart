@@ -101,6 +101,7 @@ class AppAssets {
   static const settingsSvg = "${assetsIcon}settings.svg";
   static const logoutSvg = "${assetsIcon}logout.svg";
   static const check = "${assetsIcon}check.svg";
+  static const checkEmpty = "${assetsIcon}check_empty.svg";
   static const share1 = "${assetsIcon}share1.svg";
   static const play = "${assetsIcon}play.svg";
   static const playButton = "${assetsIcon}play_button.svg";
@@ -160,4 +161,6 @@ class AppAssets {
   static const emptyCart = "${assetsIcon}emptyCart.svg";
   static const memberSvg = "${assetsIcon}memberSvg.svg";
   static const meetingSvg = "${assetsIcon}meetingSvg.svg";
+  static const urlLinkSvg = "${assetsIcon}urlLink.svg";
+  static const addUserSvg = "${assetsIcon}userAdd.svg";
 }
