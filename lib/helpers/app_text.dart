@@ -718,4 +718,13 @@ class AppTexts {
   static const eventName = "Event Name";
   static const mapLocation = "Map Location";
   static const eventDescription = "Event Description";
+  static const dateTime = "Date & Time";
+  static const startDate = "Start Date";
+  static const endDate = "End Date";
+  static const startTime = "Start Date";
+  static const endTime = "End Date";
+  static const uploadCoverPhoto = "Upload Cover Photo";
+  static const eventAdded = "Event Added";
+  static const yourEventHasBeenAdded = "Your event has been added successfully";
+  static const goToEvent = "Go to Events";
 }

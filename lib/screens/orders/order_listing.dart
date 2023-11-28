@@ -74,48 +74,69 @@ class OrderListing extends StatelessWidget {
                                             "${orderController.globalOrderList?[index].createdBy}",
                                             style: AppTextStyle.captionRegular,
                                           ),
-                                          SizedBox(
-                                            width: orderController.globalOrderList![index]
-                                                        .orderItems!.length <
-                                                    4
-                                                ? orderController.globalOrderList![index]
-                                                        .orderItems!.length *
-                                                    40
-                                                : Get.width / 2,
-                                            child: AvatarStack(
-                                              height: 50,
-                                              infoWidgetBuilder: (val) {
-                                                return Container(
-                                                  decoration: BoxDecoration(
-                                                      color: AppColors.secondary100,
-                                                      shape: BoxShape.circle,
-                                                      border: Border.all(
-                                                          color: AppColors.white,
-                                                          width: 2)),
-                                                  child: Center(
-                                                    child: Text(
-                                                      "+${orderController.globalOrderList![index].orderItems!.length}",
-                                                      style: AppTextStyle.captionBold
-                                                          .copyWith(
-                                                              color:
-                                                                  AppColors.secondary500),
+                                          if (orderController.globalOrderList![index]
+                                                  .orderItems?.length ==
+                                              1)
+                                            Container(
+                                              height: 40.h,
+                                              width: 40.h,
+                                              decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  image: DecorationImage(
+                                                      fit: BoxFit.cover,
+                                                      image: NetworkImage(
+                                                        addBaseUrlToImagePath(
+                                                          "${orderController.globalOrderList![index].orderItems?[0].product?.medias?[0].mediaPath}",
+                                                        ),
+                                                      ))),
+                                            )
+                                          else
+                                            SizedBox(
+                                              width: orderController
+                                                          .globalOrderList![index]
+                                                          .orderItems!
+                                                          .length <
+                                                      4
+                                                  ? orderController
+                                                          .globalOrderList![index]
+                                                          .orderItems!
+                                                          .length *
+                                                      40
+                                                  : Get.width / 2,
+                                              child: AvatarStack(
+                                                height: 50,
+                                                infoWidgetBuilder: (val) {
+                                                  return Container(
+                                                    decoration: BoxDecoration(
+                                                        color: AppColors.secondary100,
+                                                        shape: BoxShape.circle,
+                                                        border: Border.all(
+                                                            color: AppColors.white,
+                                                            width: 2)),
+                                                    child: Center(
+                                                      child: Text(
+                                                        "+${orderController.globalOrderList![index].orderItems!.length}",
+                                                        style: AppTextStyle.captionBold
+                                                            .copyWith(
+                                                                color: AppColors
+                                                                    .secondary500),
+                                                      ),
                                                     ),
-                                                  ),
-                                                );
-                                              },
-                                              avatars: orderController
-                                                  .globalOrderList![index].orderItems!
-                                                  .map((e) => NetworkImage(
-                                                      addBaseUrlToImagePath(e.product!
-                                                          .medias!.first.mediaPath!)))
-                                                  .toList(),
-                                              // [
-                                              //   for (var n = 0; n < 10; n++)
-                                              //     NetworkImage(
-                                              //         'https://images.unsplash.com/photo-1517329782449-810562a4ec2f?q=80&w=2926&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D$n'),
-                                              // ],
+                                                  );
+                                                },
+                                                avatars: orderController
+                                                    .globalOrderList![index].orderItems!
+                                                    .map((e) => NetworkImage(
+                                                        addBaseUrlToImagePath(e.product!
+                                                            .medias!.first.mediaPath!)))
+                                                    .toList(),
+                                                // [
+                                                //   for (var n = 0; n < 10; n++)
+                                                //     NetworkImage(
+                                                //         'https://images.unsplash.com/photo-1517329782449-810562a4ec2f?q=80&w=2926&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D$n'),
+                                                // ],
+                                              ),
                                             ),
-                                          ),
                                         ],
                                       ),
                                       WidgetSpacer(

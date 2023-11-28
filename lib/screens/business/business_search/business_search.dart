@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -61,6 +62,14 @@ class BusinessSearch extends StatelessWidget {
               onSaved: (value) {},
               validator: (value) {
                 return null;
+              },
+              onChanged: (values) {
+                searchText.text = values ?? "";
+                vendorController.businessSearchModel.value.searchKeyWord = values ?? "";
+                vendorController.update();
+                if (searchText.text.length > 1) {
+                  vendorController.getBusinessSearchListingRequest();
+                }
               },
             ),
             actions: [
@@ -169,6 +178,13 @@ class BusinessSearch extends StatelessWidget {
                                   },
                                   onTap: () {
                                     ///TODO -On Tap- open Detail
+                                    vendorController.vendorOrBusinessDetail = null;
+                                    vendorController.currentVendorId?.value =
+                                        vendorController.myBusinessSearch![index].id!;
+                                    vendorController.update();
+                                    vendorController.getVendorOrBusinessDetailRequest(
+                                        vendorController.myBusinessSearch![index].id!);
+                                    Get.toNamed(routeViewVendor, arguments: true);
                                   },
                                 ),
                               );

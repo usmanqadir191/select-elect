@@ -29,6 +29,7 @@ class ProfileViewController extends GetxController
   ///adding data to profileDetailsList
   ///
   addDataToUserProfileDetailsList(UserGlobal userGlobal, isPublicView) {
+    log("logg-->${isPublicView}");
     userProfileDetailsList.add(UserProfileDetailModel(
         isPublicView: isPublicView,
         isProfileLocked: false,
@@ -45,16 +46,11 @@ class ProfileViewController extends GetxController
     addListenerToTimelineScrollController(userProfileDetailsList.length - 1);
     addListenerToMediaScrollController(userProfileDetailsList.length - 1);
     listenToUserProfileScrollingState(userProfileDetailsList.length - 1);
-    getTimelineListingRequest(
-        userProfileDetailsList.length - 1,
-        userProfileDetailsList[userProfileDetailsList.length - 1]
-            .userGlobal!
-            .id!);
-    getUserMediaRequest(
-        userProfileDetailsList.length - 1,
-        userProfileDetailsList[userProfileDetailsList.length - 1]
-            .userGlobal!
-            .id!);
+    getTimelineListingRequest(userProfileDetailsList.length - 1,
+        userProfileDetailsList[userProfileDetailsList.length - 1].userGlobal!.id!,
+        isPrivate: isPublicView == false ? true : false);
+    getUserMediaRequest(userProfileDetailsList.length - 1,
+        userProfileDetailsList[userProfileDetailsList.length - 1].userGlobal!.id!);
     update();
   }
 
@@ -68,8 +64,7 @@ class ProfileViewController extends GetxController
     Util.dismiss();
     addDataToUserProfileDetailsList(
         UserGlobal.fromJson(generalResponseModel?.data), isPublicView);
-    Get.toNamed(routesUserProfile,
-            arguments: userProfileDetailsList.length - 1)!
+    Get.toNamed(routesUserProfile, arguments: userProfileDetailsList.length - 1)!
         .then((value) {
       Future.delayed(const Duration(milliseconds: 500), () {
         if (Get.isRegistered<ProfileViewController>()) {
@@ -132,28 +127,23 @@ class ProfileViewController extends GetxController
   ///set user model value
   ///
   setUserModel(int index) {
-    userProfileDetailsList[index].userGlobal =
-        Get.find<UserController>().userModel.value;
+    userProfileDetailsList[index].userGlobal = Get.find<UserController>().userModel.value;
     update();
   }
 
   ///add listener to user timeline scroll controller
   ///
   addListenerToTimelineScrollController(int index) {
+    log("called");
     userProfileDetailsList[index].timelineScrollController.addListener(() {
       if (userProfileDetailsList[index].timelineScrollController.hasClients) {
-        if (userProfileDetailsList[index]
-                .timelineScrollController
-                .position
-                .pixels ==
+        if (userProfileDetailsList[index].timelineScrollController.position.pixels ==
             userProfileDetailsList[index]
                 .timelineScrollController
                 .position
                 .maxScrollExtent) {
-          if ((userProfileDetailsList[index].timelinePagination?.currentPage ??
-                  0) <
-              (userProfileDetailsList[index].timelinePagination?.lastPage ??
-                  0)) {
+          if ((userProfileDetailsList[index].timelinePagination?.currentPage ?? 0) <
+              (userProfileDetailsList[index].timelinePagination?.lastPage ?? 0)) {
             getTimelineListingRequest(
                 index, userProfileDetailsList[index].userGlobal!.id!,
                 updatePage: true);
@@ -168,19 +158,14 @@ class ProfileViewController extends GetxController
   addListenerToMediaScrollController(int index) {
     userProfileDetailsList[index].mediaScrollController.addListener(() {
       if (userProfileDetailsList[index].mediaScrollController.hasClients) {
-        if (userProfileDetailsList[index]
-                .mediaScrollController
-                .position
-                .pixels ==
+        if (userProfileDetailsList[index].mediaScrollController.position.pixels ==
             userProfileDetailsList[index]
                 .mediaScrollController
                 .position
                 .maxScrollExtent) {
-          if ((userProfileDetailsList[index].mediaPagination?.currentPage ??
-                  0) <
+          if ((userProfileDetailsList[index].mediaPagination?.currentPage ?? 0) <
               (userProfileDetailsList[index].mediaPagination?.lastPage ?? 0)) {
-            getUserMediaRequest(
-                index, userProfileDetailsList[index].userGlobal!.id!,
+            getUserMediaRequest(index, userProfileDetailsList[index].userGlobal!.id!,
                 updatePage: true);
           }
         }
@@ -190,15 +175,13 @@ class ProfileViewController extends GetxController
 
   ///on page view change function
   ///
-  onPageViewChange(
-      int page, GlobalTimelineModel? globalTimelineModel, int index) {
+  onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel, int index) {
     int? elementIndex = userProfileDetailsList[index]
         .timelineListing
         ?.indexWhere((element) => element.id == globalTimelineModel?.id);
     if (elementIndex != null && elementIndex != -1) {
-      userProfileDetailsList[index]
-          .timelineListing?[elementIndex]
-          .currentVisibleMedia = page + 1;
+      userProfileDetailsList[index].timelineListing?[elementIndex].currentVisibleMedia =
+          page + 1;
     }
     update();
   }
@@ -210,8 +193,7 @@ class ProfileViewController extends GetxController
         .timelineListing
         ?.indexWhere((element) => element.id == globalTimelineModel?.id);
     if (elementIndex != null && elementIndex != -1) {
-      userProfileDetailsList.last.timelineListing?[elementIndex].isExpanded =
-          true;
+      userProfileDetailsList.last.timelineListing?[elementIndex].isExpanded = true;
     }
     update();
   }
@@ -223,8 +205,7 @@ class ProfileViewController extends GetxController
         .timelineListing!
         .indexWhere((element) => element.id == globalTimelineModel?.id);
     if (elementIndex != -1) {
-      userProfileDetailsList[index].timelineListing?[elementIndex].isExpanded =
-          false;
+      userProfileDetailsList[index].timelineListing?[elementIndex].isExpanded = false;
     }
     update();
   }
@@ -237,10 +218,7 @@ class ProfileViewController extends GetxController
       GeneralResponseModel? generalResponseModel = await UserRepository()
           .getMyTimeLineListing(id,
               page: updatePage!
-                  ? (userProfileDetailsList[index]
-                          .timelinePagination!
-                          .currentPage! +
-                      1)
+                  ? (userProfileDetailsList[index].timelinePagination!.currentPage! + 1)
                   : null,
               isPublic: isPrivate == true ? 0 : 1);
       if (generalResponseModel?.status?.success == true) {
@@ -250,9 +228,9 @@ class ProfileViewController extends GetxController
               List<GlobalTimelineModel>.from(generalResponseModel?.data
                   .map((e) => GlobalTimelineModel.fromJson(e))).toList());
         } else {
-          userProfileDetailsList[index].timelineListing =
-              List<GlobalTimelineModel>.from(generalResponseModel?.data
-                  .map((e) => GlobalTimelineModel.fromJson(e))).toList();
+          userProfileDetailsList[index].timelineListing = List<GlobalTimelineModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalTimelineModel.fromJson(e)))
+              .toList();
         }
         userProfileDetailsList[index].timelinePagination =
             generalResponseModel?.globalPaginationModel;
@@ -286,13 +264,13 @@ class ProfileViewController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           userProfileDetailsList[index].mediaListing ??= [];
-          userProfileDetailsList[index].mediaListing!.addAll(List<Medias>.from(
-                  generalResponseModel?.data.map((e) => Medias.fromJson(e)))
-              .toList());
+          userProfileDetailsList[index].mediaListing!.addAll(
+              List<Medias>.from(generalResponseModel?.data.map((e) => Medias.fromJson(e)))
+                  .toList());
         } else {
-          userProfileDetailsList[index].mediaListing = List<Medias>.from(
-                  generalResponseModel?.data.map((e) => Medias.fromJson(e)))
-              .toList();
+          userProfileDetailsList[index].mediaListing =
+              List<Medias>.from(generalResponseModel?.data.map((e) => Medias.fromJson(e)))
+                  .toList();
         }
         userProfileDetailsList[index].mediaPagination =
             generalResponseModel?.globalPaginationModel;

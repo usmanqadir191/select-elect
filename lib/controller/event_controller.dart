@@ -10,7 +10,7 @@ class EventController extends GetxController {
     if (currentStep.value == 1 || currentStep.value == 2) {
       return AppTexts.next;
     } else if (currentStep.value == 3) {
-      return AppTexts.next;
+      return AppTexts.submit;
     }
 
     return null;

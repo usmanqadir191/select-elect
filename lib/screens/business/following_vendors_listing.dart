@@ -61,16 +61,15 @@ class FollowingVendorsListing extends StatelessWidget {
                                           .followingVendors?[index].page?.displayName ??
                                       "",
                                   isFollowed: 1,
-                                  followers: vendorController
-                                          .followingVendors?[index].page?.followersCount
+                                  followers: vendorController.followingVendors?[index]
+                                          .page?.user?.followersCount
                                           ?.toString() ??
                                       "0",
                                   imageUrl: vendorController
                                           .followingVendors?[index].page?.profileImage ??
                                       "",
-                                  errorImage: splitFullNameToFirstAndLastName(
-                                      vendorController
-                                          .followingVendors![index].page!.displayName!),
+                                  errorImage: splitFullNameToFirstAndLastName(vendorController
+                                      .followingVendors![index].page!.displayName!),
                                   about: vendorController.followingVendors?[index].page?.about,
                                   onTap: () {
                                     vendorController.getVendorOrBusinessDetailRequest(
@@ -80,15 +79,14 @@ class FollowingVendorsListing extends StatelessWidget {
                                     Get.toNamed(routeViewVendor, arguments: false);
                                   },
                                   followOnTap: () {
-                                    UserGlobal user = vendorController
-                                        .followingVendors![index];
-                                    user.page = vendorController
-                                        .followingVendors![index].page;
-                                    followUnFollowDataController
-                                        .followUnFollowOnTap(user,
-                                            FollowablePlaces.businessDetails,
-                                            pageType: PageTypeEnums.Business,
-                                            isGeneralSearch: false);
+                                    UserGlobal user =
+                                        vendorController.followingVendors![index];
+                                    user.page =
+                                        vendorController.followingVendors![index].page;
+                                    followUnFollowDataController.followUnFollowOnTap(
+                                        user, FollowablePlaces.businessDetails,
+                                        pageType: PageTypeEnums.Business,
+                                        isGeneralSearch: false);
                                   }),
                             );
                           }),

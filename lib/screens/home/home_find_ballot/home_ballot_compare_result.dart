@@ -333,13 +333,13 @@ class HomeBallotCompareResult extends StatelessWidget {
                                 TableRow(children: [
                                   TableRowTile(
                                     value:
-                                        "${homeController.compareResult.first.page?.followersCount ?? 0}",
+                                        "${homeController.compareResult.first.page?.user?.followersCount ?? 0}",
                                     heading: AppTexts.follower,
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                   TableRowTile(
                                     value:
-                                        "${homeController.compareResult.last.page?.followersCount ?? 0}",
+                                        "${homeController.compareResult.last.page?.user?.followersCount ?? 0}",
                                     heading: AppTexts.follower,
                                     style: AppTextStyle.bodySmallBold,
                                   ),

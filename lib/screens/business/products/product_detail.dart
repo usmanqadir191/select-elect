@@ -46,8 +46,7 @@ class ProductDetailsScreen extends StatelessWidget {
                   ]),
                   child: GestureDetector(
                     onTap: () {
-                      ///Todo :- uncomment
-                      ///  Get.toNamed(routeViewCart);
+                      Get.toNamed(routeViewCart);
                     },
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -68,13 +67,10 @@ class ProductDetailsScreen extends StatelessWidget {
                                   .copyWith(color: AppColors.white),
                             ),
                           ),
-                          GestureDetector(
-                            onTap: () {},
-                            child: Text(
-                              AppTexts.viewCart,
-                              style: AppTextStyle.bodyNormalBold
-                                  .copyWith(color: AppColors.primary700),
-                            ),
+                          Text(
+                            AppTexts.viewCart,
+                            style: AppTextStyle.bodyNormalBold
+                                .copyWith(color: AppColors.primary700),
                           ),
                           Text(
                             "\$${cartController.calculateTotalPrice()}",
@@ -154,8 +150,9 @@ class ProductDetailsScreen extends StatelessWidget {
                                   title: AppTexts.editProduct,
                                   isActive: true,
                                   onTap: () {
-                                    ///Todo :- uncomment
-                                    //  Get.toNamed(routeCreateProduct, arguments: true);
+                                    vendorController.dataAssignmentToUpdateProduct(
+                                        vendorController.productDetail!);
+                                    Get.toNamed(routeCreateProduct, arguments: true);
                                   },
                                 ),
                               )
@@ -173,21 +170,21 @@ class ProductDetailsScreen extends StatelessWidget {
                                         isActive: true,
                                         onTap: () {
                                           ///Todo :- uncomment
-                                          // cartController.addToCart(
-                                          //     CartProduct(
-                                          //         vendorController.productDetail?.id
-                                          //                 .toString() ??
-                                          //             "",
-                                          //         vendorController.productDetail!,
-                                          //         vendorController.productDetail?.price
-                                          //                 .toString() ??
-                                          //             "0"),
-                                          //     1,
-                                          //     double.parse(vendorController
-                                          //             .productDetail?.price
-                                          //             .toString() ??
-                                          //         ""));
-                                          //------------------
+                                          cartController.addToCart(
+                                              CartProduct(
+                                                  vendorController.productDetail?.id
+                                                          .toString() ??
+                                                      "",
+                                                  vendorController.productDetail!,
+                                                  vendorController.productDetail?.price
+                                                          .toString() ??
+                                                      "0"),
+                                              1,
+                                              double.parse(vendorController
+                                                      .productDetail?.price
+                                                      .toString() ??
+                                                  ""));
+                                          // ------------------
                                           // vendorController.isProductAddToCart.toggle();
                                           // vendorController.update();
 
@@ -204,18 +201,18 @@ class ProductDetailsScreen extends StatelessWidget {
                                                 ""),
                                         minusOnTap: () {
                                           ///Todo :- uncomment
-                                          // cartController.productDecrement(
-                                          //     vendorController.productDetail?.id
-                                          //             .toString() ??
-                                          //         "",
-                                          //     false);
+                                          cartController.productDecrement(
+                                              vendorController.productDetail?.id
+                                                      .toString() ??
+                                                  "",
+                                              false);
                                         },
                                         plusOnTap: () {
                                           ///Todo :- uncomment
-                                          // cartController.productIncrement(vendorController
-                                          //         .productDetail?.id
-                                          //         .toString() ??
-                                          //     "");
+                                          cartController.productIncrement(vendorController
+                                                  .productDetail?.id
+                                                  .toString() ??
+                                              "");
                                         },
                                         padding: EdgeInsets.symmetric(
                                             vertical: 14.h, horizontal: 16.w),
@@ -309,7 +306,7 @@ class ProductDetailsScreen extends StatelessWidget {
                                   },
                                   lessOnTap: () {
                                     ///Todo :- uncomment
-                                    // vendorController.updateDescriptionSeeLess(false);
+                                    vendorController.updateDescriptionSeeLess(false);
 
                                     ///TODO of see less on product details
                                   },

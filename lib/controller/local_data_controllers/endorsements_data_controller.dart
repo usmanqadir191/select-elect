@@ -16,15 +16,18 @@ class EndorsementsDataController extends GetxController implements GetxService {
     if (isPrivateView!) {
       Get.find<HomeController>().tabController.animateTo(1);
     }
+
     Get.find<StatesController>().updatePageStatesTotalCount(page);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
-    Get.find<StatesController>().getStatesListing(page.user!.id!,
-        action: StatesEnums.Endorsements.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.user!.id!, action: StatesEnums.Endorsements.name);
     Get.find<StatesController>()
         .getStatesListing(page.id!, action: StatesEnums.Likers.name);
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followings.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
     Get.toNamed(

@@ -20,7 +20,6 @@ class ProfileStateEndorsement extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<StatesController>(builder: (statesController) {
-      log("title-->${title}");
       return Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -76,12 +75,19 @@ class ProfileStateEndorsement extends StatelessWidget {
                               margin: EdgeInsets.only(bottom: 16.h),
                               child: EndorsementTile(
                                 date: statesController
-                                    .statisticsData.last.endorsements?[index].createdAt,
+                                    .statisticsData
+                                    .last
+                                    .endorsements?[index]
+                                    .endorsedTo
+                                    ?.first
+                                    .pivot
+                                    ?.createdAt,
                                 imagePath: statesController.statisticsData.last
                                     .endorsements?[index].page?.profileImage,
                                 title:
                                     "${statesController.statisticsData.last.endorsements?[index].firstName ?? ""} ${statesController.statisticsData.last.endorsements?[index].lastName ?? ""}",
-                                comment: "",
+                                comment:
+                                    "${statesController.statisticsData.last.endorsements?[index].endorsedTo?.first.pivot?.endorsementComment}",
                               ));
                         },
                       ),

@@ -1194,7 +1194,7 @@ class Util {
   ///feed post reaction bottom sheet
   static feedPostActionButtonSheet(
       BuildContext context, GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum,
-      {bool? fromProfile = false}) {
+      {bool? fromProfile = false, bool? isPoll = false}) {
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -1203,26 +1203,30 @@ class Util {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            listTileItemWidget(AppAssets.comment, AppTexts.comment, onTap: () {
-              Navigator.pop(context);
-              Get.put(CommentsController());
-              Get.find<CommentsController>().goToCommentsScreen(post);
-            }),
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 4.h),
-              child: const CommonDivider(),
-            ),
-            listTileItemWidget(AppAssets.copy, AppTexts.copyText, onTap: () {
-              Navigator.pop(context);
-              FlutterClipboard.copy("${post.description?.toString()}").then((value) {
-                Util.showToast("Copied");
-              });
-            }),
-            if (post.postMedia?.isNotEmpty ?? false)
+            if (isPoll == false)
+              listTileItemWidget(AppAssets.comment, AppTexts.comment, onTap: () {
+                Navigator.pop(context);
+                Get.put(CommentsController());
+                Get.find<CommentsController>().goToCommentsScreen(post);
+              }),
+            if (isPoll == false)
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 4.h),
                 child: const CommonDivider(),
               ),
+            if (isPoll == false)
+              listTileItemWidget(AppAssets.copy, AppTexts.copyText, onTap: () {
+                Navigator.pop(context);
+                FlutterClipboard.copy("${post.description?.toString()}").then((value) {
+                  Util.showToast("Copied");
+                });
+              }),
+            if (isPoll == false)
+              if (post.postMedia?.isNotEmpty ?? false)
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 4.h),
+                  child: const CommonDivider(),
+                ),
             if (post.postMedia?.isNotEmpty ?? false)
               listTileItemWidget(AppAssets.download, AppTexts.downloadPhotos, onTap: () {
                 Get.back();
@@ -1232,38 +1236,43 @@ class Util {
                       .toList());
                 }
               }),
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 4.h),
-              child: const CommonDivider(),
-            ),
+            if (isPoll == false)
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 4.h),
+                child: const CommonDivider(),
+              ),
             if (fromProfile == true ||
                 (post.userId == Get.find<UserController>().userModel.value.id))
               Column(
                 children: [
-                  listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy, onTap: () {
-                    Get.back();
-                    Get.find<HomeController>().createPostModel.value.postPrivacy =
-                        post.status == PostPrivacyEnum.public.name
-                            ? PostPrivacyEnum.public
-                            : post.status == PostPrivacyEnum.followers.name
-                                ? PostPrivacyEnum.followers
-                                : PostPrivacyEnum.private;
-                    Get.find<HomeController>().update();
-                    editPostPrivacyBottomSheet(context, post, timelineTypeEnum);
-                  }),
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 4.h),
-                    child: const CommonDivider(),
-                  ),
-                  listTileItemWidget(AppAssets.editSvg, AppTexts.editPost, onTap: () {
-                    Get.back();
-                    Get.find<HomeController>()
-                        .dataAssignmentToUpdatePost(post, timelineTypeEnum);
-                  }),
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 4.h),
-                    child: const CommonDivider(),
-                  ),
+                  if (isPoll == false)
+                    listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy, onTap: () {
+                      Get.back();
+                      Get.find<HomeController>().createPostModel.value.postPrivacy =
+                          post.status == PostPrivacyEnum.public.name
+                              ? PostPrivacyEnum.public
+                              : post.status == PostPrivacyEnum.followers.name
+                                  ? PostPrivacyEnum.followers
+                                  : PostPrivacyEnum.private;
+                      Get.find<HomeController>().update();
+                      editPostPrivacyBottomSheet(context, post, timelineTypeEnum);
+                    }),
+                  if (isPoll == false)
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 4.h),
+                      child: const CommonDivider(),
+                    ),
+                  if (isPoll == false)
+                    listTileItemWidget(AppAssets.editSvg, AppTexts.editPost, onTap: () {
+                      Get.back();
+                      Get.find<HomeController>()
+                          .dataAssignmentToUpdatePost(post, timelineTypeEnum);
+                    }),
+                  if (isPoll == false)
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 4.h),
+                      child: const CommonDivider(),
+                    ),
                   listTileItemWidget(AppAssets.delete, AppTexts.deletePost, onTap: () {
                     Get.back();
                     Util.deletePoliticianPage(
@@ -1272,19 +1281,21 @@ class Util {
                       Get.find<CommonApiController>().deletePostRequest(post.id!);
                     }, forPoliticianDeletion: false);
                   }),
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 4.h),
-                    child: const CommonDivider(),
-                  ),
-                  listTileItemWidget(
-                      AppAssets.cross,
-                      post.commentStatus == 1
-                          ? AppTexts.turnOffComments
-                          : AppTexts.turnOnComments, onTap: () {
-                    Get.back();
-                    Get.find<CommonApiController>().turnOnOffCommentsRequestFunction(
-                        post.id!, timelineTypeEnum, post.commentStatus == 1 ? 0 : 1);
-                  }),
+                  if (isPoll == false)
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 4.h),
+                      child: const CommonDivider(),
+                    ),
+                  if (isPoll == false)
+                    listTileItemWidget(
+                        AppAssets.cross,
+                        post.commentStatus == 1
+                            ? AppTexts.turnOffComments
+                            : AppTexts.turnOnComments, onTap: () {
+                      Get.back();
+                      Get.find<CommonApiController>().turnOnOffCommentsRequestFunction(
+                          post.id!, timelineTypeEnum, post.commentStatus == 1 ? 0 : 1);
+                    }),
                   WidgetSpacer(
                     height: 4.h,
                   ),

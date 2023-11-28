@@ -9,7 +9,7 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
-import 'package:select_elect/controller/meeting_controller.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/member_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
@@ -50,6 +50,7 @@ import 'package:select_elect/screens/business/view_vendor_profile/view_vendor.da
 import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/discover/search.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/add_new_event.dart';
+import 'package:select_elect/screens/events/manage_events/add_event/event_submit_sccuess.dart';
 import 'package:select_elect/screens/events/manage_events/event_screen.dart';
 import 'package:select_elect/screens/events/public_explore/explore_event.dart';
 import 'package:select_elect/screens/events/public_explore/explore_event_details.dart';
@@ -267,6 +268,7 @@ const routeExploreEvent = "/routeExploreEvent";
 const routeExploreEventDetail = "/routeExploreEventDetail";
 const routeEventScreen = "/routeEventScreen";
 const routeAddNewEvent = "/routeAddNewEvent";
+const routeEventAddedSuccess = "/routeEventAddedSuccess";
 
 class Routes {
   static final routes = [
@@ -867,6 +869,10 @@ class Routes {
     GetPage(
       name: routeAddNewEvent,
       page: () => const TKDismiss(AddNewEvent()),
+    ),
+    GetPage(
+      name: routeEventAddedSuccess,
+      page: () => const TKDismiss(EventAddedSuccess()),
     ),
   ];
 }

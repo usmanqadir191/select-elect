@@ -12,6 +12,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/screens/components/ad_media_placeholder.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
@@ -37,6 +38,11 @@ class CreatePostScreen extends StatelessWidget {
               showBackButton: true,
               title: AppTexts.postInfo,
               centerTitle: false,
+              onLeadingTap: () {
+                homeController.createPostModel.value = CreatePostModel();
+                homeController.update();
+                Get.back();
+              },
               actions: [
                 Row(
                   mainAxisSize: MainAxisSize.min,

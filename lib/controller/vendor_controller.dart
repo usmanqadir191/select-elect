@@ -766,20 +766,25 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         .first
         .title
         ?.toString();
-    localCreateProduct.value.subCategoryId = product.categories?.first.subCategories
-        ?.where((element) =>
-            element.parentCategoryId != null && element.parentCategoryId != 0)
-        .toList()
-        .first
-        .id
-        ?.toString();
-    localCreateProduct.value.subCategoryName = product.categories?.first.subCategories
-        ?.where((element) =>
-            element.parentCategoryId != null && element.parentCategoryId != 0)
-        .toList()
-        .first
-        .title
-        ?.toString();
+    if (product.categories?.first.subCategories != null &&
+        product.categories!.first.subCategories!.isNotEmpty) {
+      localCreateProduct.value.subCategoryId = product.categories?.first.subCategories
+          ?.where((element) =>
+              element.parentCategoryId != null && element.parentCategoryId != 0)
+          .toList()
+          .first
+          .id
+          ?.toString();
+      localCreateProduct.value.subCategoryName = product.categories?.first.subCategories
+          ?.where((element) =>
+              element.parentCategoryId != null && element.parentCategoryId != 0)
+          .toList()
+          .first
+          .title
+          ?.toString();
+      update();
+    }
+
     categoryController.text = localCreateProduct.value.categoryName ?? "";
     subCategoryController.text = localCreateProduct.value.subCategoryName ?? "";
     localCreateProduct.value.description = product.description;
@@ -791,6 +796,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     log("local product status => ${localCreateProduct.value.isTopProduct}");
     localCreateProduct.value.id = product.id;
     update();
+
     Get.toNamed(routeCreateProduct, arguments: true);
   }
 

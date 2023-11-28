@@ -61,6 +61,9 @@ class ProductsSearch extends StatelessWidget {
                 searchText.text = values ?? "";
                 vendorController.localProductSearch.value.productName = values ?? "";
                 vendorController.update();
+                if (searchText.text.length > 2) {
+                  vendorController.searchFromProducts();
+                }
               },
             ),
             actions: [

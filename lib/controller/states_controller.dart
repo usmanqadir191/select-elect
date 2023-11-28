@@ -93,8 +93,8 @@ class StatesController extends GetxController {
     profileStatisticsModel.followingsCount = page.user?.followingsCount ?? 0;
     profileStatisticsModel.endorsedCount = page.likesCount ?? 0;
     profileStatisticsModel.volunteeredCount = page.volunteeredCount ?? 0;
-    profileStatisticsModel.endorsementsCount = page.endorsementsCount ?? 0;
-    profileStatisticsModel.endorsedCount = page.endorsedCount ?? 0;
+    profileStatisticsModel.endorsementsCount = page.user?.endorsementCount ?? 0;
+    profileStatisticsModel.endorsedCount = page.user?.endorsedCount ?? 0;
     profileStatisticsModel.volunteersCount = page.volunteersCount ?? 0;
     statisticsData.add(profileStatisticsModel);
     update();
@@ -403,12 +403,11 @@ class StatesController extends GetxController {
     log("dataa---->> ${generalResponseModel?.data}");
     if (updatePage!) {
       statisticsData.last.endorsements ??= [];
-      statisticsData.last.endorsements!.addAll(List<UserGlobal>.from(
-          generalResponseModel?.data.map((e) => UserGlobal.fromJson(e))).toList());
+      statisticsData.last.endorsements!.addAll(List<EndorsementModel>.from(
+          generalResponseModel?.data.map((e) => EndorsementModel.fromJson(e))).toList());
     } else {
-      statisticsData.last.endorsements = List<UserGlobal>.from(
-          generalResponseModel?.data.map((e) => UserGlobal.fromJson(e))).toList();
-
+      statisticsData.last.endorsements = List<EndorsementModel>.from(
+          generalResponseModel?.data.map((e) => EndorsementModel.fromJson(e))).toList();
     }
     statisticsData.last.endorsementsPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();

@@ -129,7 +129,7 @@ class Page {
     }
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
     tags = json['tags'] != null && json['tags'] != []
-        ? (json['tags'] as List).map((item) => item as String).toList()
+        ? List<Tag>.from(json['tags'].map((e) => Tag.fromJson(e))).toList()
         : null;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
@@ -178,7 +178,7 @@ class Page {
   int? createdBy;
   int? updatedBy;
   UserGlobal? user;
-  List<String>? tags;
+  List<Tag>? tags;
   String? createdAt;
   String? updatedAt;
 
@@ -219,5 +219,29 @@ class Page {
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
     return map;
+  }
+}
+
+class Tag {
+  int? id;
+  String? name;
+  int? createdBy;
+  int? updatedBy;
+  Tag({this.id, this.name, this.createdBy, this.updatedBy});
+
+  Tag.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    createdBy = json['created_by'];
+    updatedBy = json['updated_by'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['name'] = this.name;
+    data['created_by'] = this.createdBy;
+    data['updated_by'] = this.updatedBy;
+    return data;
   }
 }

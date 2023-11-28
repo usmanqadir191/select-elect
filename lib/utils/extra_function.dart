@@ -416,7 +416,7 @@ formatTheDateTimeForPostIfDifferenceIsMoreThanTowDays(String date) {
     MM,
     " ",
     dd,
-    " , ",
+    ", ",
     yyyy,
   ]);
   return formatsDate;

@@ -63,6 +63,9 @@ class JobBoardSearch extends StatelessWidget {
                 searchText.text = values ?? "";
                 jobController.jobSearchModel.value.jobTitle = values ?? "";
                 jobController.update();
+                if (searchText.text.length > 2) {
+                  jobController.searchFromJobs();
+                }
               },
             ),
             actions: [

@@ -60,7 +60,7 @@ class JobBoardExplore extends StatelessWidget {
                     child: CommonJobCard(
                         title: jobController.globalMyListOfJob?[index].title ?? "",
                         cityState:
-                            "${jobController.globalMyListOfJob?[index].city?.name ?? ""} , ${jobController.globalMyListOfJob?[index].state?.state ?? ""} · ${postTimeFormat(jobController.globalMyListOfJob?[index].createdAt ?? DateTime.now().toString())} ",
+                            "${jobController.globalMyListOfJob?[index].city?.name ?? ""}, ${jobController.globalMyListOfJob?[index].state?.state ?? ""} · ${postTimeFormat(jobController.globalMyListOfJob?[index].createdAt ?? DateTime.now().toString())} ",
                         field: jobController.globalMyListOfJob?[index].jobCategory
                                 ?.replaceAll("_", " ")
                                 .capitalize ??

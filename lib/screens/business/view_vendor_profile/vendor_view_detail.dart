@@ -112,7 +112,7 @@ class VendorViewDetailTab extends StatelessWidget {
                             ),
                             child: Text(
                               vendorController
-                                      .vendorOrBusinessDetail?.page?.tags?[index] ??
+                                      .vendorOrBusinessDetail?.page?.tags?[index].name ??
                                   "",
                               style: AppTextStyle.captionMedium
                                   .copyWith(color: AppColors.white),

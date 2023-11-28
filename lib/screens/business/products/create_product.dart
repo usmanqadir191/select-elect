@@ -34,7 +34,6 @@ class CreateNewProduct extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
-      log("${vendorController.vendorOrBusinessDetail?.page?.user?.id}");
       return Scaffold(
         backgroundColor: AppColors.white,
         appBar: customAppBar(

@@ -52,8 +52,8 @@ class ViewVendorScreen extends StatelessWidget {
             GestureDetector(
               onTap: () {
                 ///Todo :- uncomment -search
-                // vendorController.getAllCategoryApi();
-                // Get.toNamed(routeProductSearch);
+                vendorController.getAllCategoryApi();
+                Get.toNamed(routeProductSearch);
               },
               child: Padding(
                 padding: EdgeInsets.only(right: 4.w, left: 4.w),

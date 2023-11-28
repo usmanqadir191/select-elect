@@ -19,7 +19,7 @@ class ProfileStatisticsModel {
   List<UserGlobal>? followings;
   List<Follower>? likings;
   List<Follower>? likers;
-  List<UserGlobal>? endorsements;
+  List<EndorsementModel>? endorsements;
   // List<Endorsement>? endorsementList;
   List<EndorsedModel>? endorsedListing;
   List<UserGlobal>? endorsedList;

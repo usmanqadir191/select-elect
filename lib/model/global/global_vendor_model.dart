@@ -17,16 +17,14 @@ class GlobalVendorModel {
   GlobalVendorModel.fromJson(dynamic json) {
     id = json['id'] != null ? int.parse(json['id'].toString()) : null;
     name = json['name'];
-    isUnionShop = json['is_union_shop'] != null
-        ? int.parse(json['is_union_shop'].toString())
-        : 0;
+    isUnionShop =
+        json['is_union_shop'] != null ? int.parse(json['is_union_shop'].toString()) : 0;
     manifesto = json['manifesto'];
     ideology = json['ideology'];
     missionStatement = json['mission_statement'];
     partyAffiliationId = json['party_affiliation_id'];
-    partisanship = json['partisanship'] != null
-        ? int.parse(json['partisanship'].toString())
-        : 0;
+    partisanship =
+        json['partisanship'] != null ? int.parse(json['partisanship'].toString()) : 0;
     page = json['page'] != null ? Page.fromJson(json['page']) : null;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];

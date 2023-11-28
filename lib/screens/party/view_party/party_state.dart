@@ -28,9 +28,8 @@ class PartyStates extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: customAppBar(
             showBackButton: true,
-            title: !isPrivateView!
-                ? null
-                : partyController.partyDetail?.page?.displayName,
+            title:
+                !isPrivateView! ? null : partyController.partyDetail?.page?.displayName,
             titleWidget: title == null
                 ? RichText(
                     text: TextSpan(
@@ -68,8 +67,7 @@ class PartyStates extends StatelessWidget {
                             : organizationTab,
                         controller: partyController.tabController,
                         isScrollable: true,
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 16.w, vertical: 8.h)),
+                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
                     Expanded(
                       child: TabBarView(
                         controller: partyController.tabController,

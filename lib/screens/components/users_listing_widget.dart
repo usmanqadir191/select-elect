@@ -65,16 +65,15 @@ class UsersListItemWidget extends StatelessWidget {
                     children: [
                       Text(
                         title ?? "",
-                        style: AppTextStyle.bodySmallRegular
-                            .copyWith(fontSize: 14.sp),
+                        style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
                       ),
-                      if (subTitle != null)
+                      if (subTitle != null && subTitle!.isNotEmpty)
                         Padding(
                           padding: EdgeInsets.only(top: 4.h),
                           child: Text(
                             subTitle!,
-                            style: AppTextStyle.bodyNormalRegular
-                                .copyWith(fontSize: 12.sp),
+                            style:
+                                AppTextStyle.bodyNormalRegular.copyWith(fontSize: 12.sp),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -86,8 +85,7 @@ class UsersListItemWidget extends StatelessWidget {
             ),
           ),
         ),
-        if (showArrowForward == false &&
-            (onFollowTap != null || unfollowOnTap != null))
+        if (showArrowForward == false && (onFollowTap != null || unfollowOnTap != null))
           MainButton(
             onTap: isFollowed! ? unfollowOnTap : onFollowTap,
             title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,

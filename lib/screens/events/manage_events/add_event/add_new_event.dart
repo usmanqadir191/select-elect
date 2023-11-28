@@ -1,7 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/controller/meeting_controller.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -12,6 +15,8 @@ import 'package:select_elect/screens/components/custom_stepper.dart';
 import 'package:select_elect/screens/business/add_business/contact_info.dart';
 import 'package:select_elect/screens/business/add_business/upload_vendor_image.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/event_basic_info.dart';
+import 'package:select_elect/screens/events/manage_events/add_event/event_cover.dart';
+import 'package:select_elect/screens/events/manage_events/add_event/event_schedule.dart';
 
 class AddNewEvent extends StatelessWidget {
   const AddNewEvent({super.key});
@@ -26,13 +31,12 @@ class AddNewEvent extends StatelessWidget {
                 if (eventController.currentStep.value == 1 ||
                     eventController.currentStep.value == 3 ||
                     eventController.currentStep.value == 4) {
-                  if (eventController.currentStep.value == 3 ||
-                      eventController.currentStep.value == 4) {
-                    Get.back();
-                    Get.back();
-                  } else {
-                    Get.back();
-                  }
+                  // if (eventController.currentStep.value == 3 || eventController.currentStep.value == 4) {
+                  //   Get.back();
+                  //   Get.back();
+                  // } else {
+                  //   Get.back();
+                  // }
                   eventController.updateStep(1);
                 } else {
                   eventController.updateStep(eventController.currentStep.value - 1);
@@ -46,8 +50,7 @@ class AddNewEvent extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                     child: MainButton(
                         onTap: () async {
-                          if (eventController.checkForAddNewEvent() == AppTexts.next ||
-                              eventController.checkForAddNewEvent() == AppTexts.skip) {
+                          if (eventController.checkForAddNewEvent() == AppTexts.next) {
                             if (eventController.currentStep.value == 1 ||
                                 eventController.currentStep.value == 2) {
                               if (eventController.currentStep.value == 1) {
@@ -56,6 +59,9 @@ class AddNewEvent extends StatelessWidget {
                                       .updateStep(eventController.currentStep.value + 1);
                                 }
                               } else {
+                                log("here");
+                                eventController
+                                    .updateStep(eventController.currentStep.value + 1);
                                 // if (eventController.validateVendorContactInfoForm()) {
                                 //   if (eventController.validateVendorContactInfoForm()) {
                                 //     eventController.createVendorRequest(
@@ -64,6 +70,9 @@ class AddNewEvent extends StatelessWidget {
                                 // }
                               }
                             } else if (eventController.currentStep.value == 3) {
+                              log("here1");
+                              eventController
+                                  .updateStep(eventController.currentStep.value + 1);
                               // if (
                               //     vendorController.localAddVendor.value.coverPhoto !=
                               //         null) {
@@ -80,11 +89,11 @@ class AddNewEvent extends StatelessWidget {
                               //   vendorController
                               //       .updateStep(vendorController.currentStep.value + 1);
                               // }
-                            } else {
-                              // vendorController
-                              //     .updateStep(vendorController.currentStep.value + 1);
                             }
                           } else {
+                            log("submit");
+                            Get.toNamed(routeEventAddedSuccess);
+
                             // vendorController.localVerificationModel.value.pageId =
                             //     vendorController.currentPageId!.value;
                             // vendorController.addUpdateVerificationDocumentsRequest(
@@ -109,11 +118,20 @@ class AddNewEvent extends StatelessWidget {
                 CustomStepper(
                     totalSteps: 3, currentStep: eventController.currentStep.value),
                 if (eventController.currentStep.value == 1)
-                  Expanded(child: EventBasicInfo())
+                  Expanded(
+                      child: EventBasicInfo(
+                    showAppBar: false,
+                  ))
                 else if (eventController.currentStep.value == 2)
-                  Container()
+                  Expanded(
+                      child: EventSchedule(
+                    showAppBar: false,
+                  ))
                 else if (eventController.currentStep.value == 3)
-                  Container()
+                  Expanded(
+                      child: EventCoverPhoto(
+                    showAppBar: false,
+                  ))
                 else
                   const SizedBox()
               ],

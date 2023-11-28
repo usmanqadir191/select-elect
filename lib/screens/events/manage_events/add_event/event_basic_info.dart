@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -81,8 +82,11 @@ class EventBasicInfo extends StatelessWidget {
                   //     value, VendorDetailEnums.name);
                 },
                 filled: false),
+            WidgetSpacer(
+              height: 16.h,
+            ),
             CommonDropdownFormField(
-                label: AppTexts.addPartyAffiliation,
+                label: AppTexts.partyAffiliation,
                 // value:
                 // partyController.localAddParty.value.partyDetails.partyAffiliation,
                 isRequired: false,
@@ -113,12 +117,39 @@ class EventBasicInfo extends StatelessWidget {
                   //     value, PartyDetailEnums.affiliation);
                   return null;
                 }),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            CommonTextFieldNewWithLabel(
+                outerLabelText: AppTexts.mapLocation,
+                isRequired: true,
+                hintText: "Location",
+                // initialText:
+                //     vendorController.localAddVendor.value.vendorDetailModel?.vendorName,
+                enabled: true,
+                suffixSvg: AppAssets.marker,
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                onSaved: (value) {
+                  // vendorController.addUpVendorDetailToLocal(
+                  //     value, VendorDetailEnums.name);
+                },
+                validator: (value) {
+                  return simpleValidator(value, null);
+                },
+                onChanged: (value) {
+                  // vendorController.addUpVendorDetailToLocal(
+                  //     value, VendorDetailEnums.name);
+                },
+                filled: false),
+            WidgetSpacer(
+              height: 16.h,
+            ),
             CommonDropdownFormField(
-              label: AppTexts.partyLevel,
+              label: AppTexts.politicalLevel,
               // value: partyController.localAddParty.value.partyDetails.partyLevel,
-              isRequired: true,
+              isRequired: false,
               hintText: Text(
-                AppTexts.partyLevel,
+                AppTexts.politicalLevel,
                 style: AppTextStyle.bodyNormalRegular
                     .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
@@ -147,6 +178,34 @@ class EventBasicInfo extends StatelessWidget {
                 //     value, PartyDetailEnums.partyLevel);
                 return null;
               },
+            ),
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            CommonTextFieldNewWithLabel(
+                outerLabelText: AppTexts.eventDescription,
+                isRequired: true,
+                hintText: "Description",
+                // initialText:
+                //     vendorController.localAddVendor.value.vendorDetailModel?.vendorName,
+                enabled: true,
+                minLines: 6,
+                maxLines: 8,
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                onSaved: (value) {
+                  // vendorController.addUpVendorDetailToLocal(
+                  //     value, VendorDetailEnums.name);
+                },
+                validator: (value) {
+                  return simpleValidator(value, null);
+                },
+                onChanged: (value) {
+                  // vendorController.addUpVendorDetailToLocal(
+                  //     value, VendorDetailEnums.name);
+                },
+                filled: false),
+            WidgetSpacer(
+              height: 42.h,
             ),
           ],
         ),

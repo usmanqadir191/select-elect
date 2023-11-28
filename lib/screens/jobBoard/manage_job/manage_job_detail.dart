@@ -40,8 +40,8 @@ class ManageJobDetails extends StatelessWidget {
                       Util.showToast("Copied");
                     });
                   } else if (value == 2) {
-                    // await jobController
-                    //     .deleteJobRequest(jobController.myJobDetail?.id ?? 0);
+                    await jobController
+                        .deleteJobRequest(jobController.myJobDetail?.id ?? 0);
                   }
                 },
               ),
