@@ -8,6 +8,7 @@ class AppAssets {
   static const phone = "${assetsIcon}phone_icon.svg";
   static const person = "${assetsIcon}user_icon.svg";
   static const whiteHouseLogo = "${assetsImage}white_house.png";
+  static const dummyUser = "${assetsImage}dummy_user.svg";
 
   ///social login assets
   static const appleLogo = "${assetsImage}apple_logo.png";

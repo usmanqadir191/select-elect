@@ -727,4 +727,8 @@ class AppTexts {
   static const eventAdded = "Event Added";
   static const yourEventHasBeenAdded = "Your event has been added successfully";
   static const goToEvent = "Go to Events";
+  static const removeMember = "Remove Member";
+  static const youDontHaveAnyMember = "You don’t have any members";
+  static const pressThePlusToAddMember =
+      "Press the plus button on the top to add your own members";
 }

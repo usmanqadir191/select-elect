@@ -10,6 +10,7 @@ import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/meeting_controller.dart';
 import 'package:select_elect/controller/member_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
@@ -99,6 +100,7 @@ import 'package:select_elect/screens/party/add_party/introduce_party.dart';
 import 'package:select_elect/screens/party/add_party/party_verify_document.dart';
 import 'package:select_elect/screens/party/edit_party/edit_party.dart';
 import 'package:select_elect/screens/party/members/add_member.dart';
+import 'package:select_elect/screens/party/members/member_detail.dart';
 import 'package:select_elect/screens/party/members/member_invitation.dart';
 import 'package:select_elect/screens/party/members/members_listing.dart';
 import 'package:select_elect/screens/party/party_screen.dart';
@@ -255,6 +257,7 @@ const routeCreatePolls = "/routeCreatePolls";
 const routeMemberListing = "/routeMemberListing";
 const routeAddNewMember = "/routeAddNewMember";
 const routeAddNewMemberInvitation = "/routeAddNewMemberInvitation";
+const routeMemberDetail = "/routeMemberDetail";
 
 ///meeting
 const routeMeetingScreen = "/routeMeetingScreen";
@@ -831,9 +834,15 @@ class Routes {
       page: () => const TKDismiss(MemberInvitationFromNotification()),
     ),
     GetPage(
-      name: routeMeetingScreen,
-      page: () => const TKDismiss(MeetingScreen()),
+      name: routeMemberDetail,
+      page: () => const TKDismiss(MemberDetail()),
     ),
+    GetPage(
+        name: routeMeetingScreen,
+        page: () => const TKDismiss(MeetingScreen()),
+        binding: BindingsBuilder(() {
+          Get.put(MeetingController());
+        })),
     GetPage(
       name: routeCreateMeeting,
       page: () => const TKDismiss(CreateMeeting()),

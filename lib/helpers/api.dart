@@ -189,6 +189,17 @@ class ApiHelper {
   String deleteJob = "jobs";
   String updateJob = "jobs";
 
+  ///Members
+  String addMember = "add-member";
+  String getMembers = "page-members-volunteers";
+  String removeMember = "delete-member";
+
+  ///Meeting
+  String addMeeting = "meetings";
+  String getMeetings = "meetings";
+  String removeMeetings = "meetings";
+  String sendMeetingMinutes = "send-meeting-minutes";
+
   ///function to change update the base url
   ///
   updateBaseUrl(String? url) {
@@ -340,6 +351,17 @@ class ApiHelper {
       createOrder: Uri.parse("$baseURL/$createOrder"),
       orderDetails: Uri.parse("$baseURL/$orderDetails"),
       orderListing: Uri.parse("$baseURL/$orderListing"),
+
+      /// Member
+      addMember: Uri.parse("$baseURL/$addMember"),
+      getMembers: Uri.parse("$baseURL/$getMembers"),
+      removeMember: Uri.parse("$baseURL/$removeMember"),
+
+      ///Meeting
+      addMeeting: Uri.parse("$baseURL/$addMeeting"),
+      getMeetings: Uri.parse("$baseURL/$getMeetings"),
+      removeMeetings: Uri.parse("$baseURL/$removeMeetings"),
+      sendMeetingMinutes: Uri.parse("$baseURL/$sendMeetingMinutes"),
     };
   }
 

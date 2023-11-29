@@ -15,6 +15,7 @@ class UsersListItemWidget extends StatelessWidget {
   final String? title;
   final String? subTitle;
   final bool? isFollowed;
+  final bool? isPending;
   final Function()? onPressed;
   final Function()? onFollowTap;
   final Function()? unfollowOnTap;
@@ -29,7 +30,8 @@ class UsersListItemWidget extends StatelessWidget {
       this.onPressed,
       this.onFollowTap,
       this.unfollowOnTap,
-      this.showArrowForward = false})
+      this.showArrowForward = false,
+      this.isPending = false})
       : super(key: key);
 
   @override
@@ -52,7 +54,7 @@ class UsersListItemWidget extends StatelessWidget {
                     width: 43.h,
                     height: 43.h,
                     errorImg: splitFullNameToFirstAndLastName(title ?? ""),
-                    isPending: false,
+                    isPending: isPending,
                   ),
                 ),
                 WidgetSpacer(

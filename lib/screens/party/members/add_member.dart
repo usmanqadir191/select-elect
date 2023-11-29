@@ -1,10 +1,14 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/member_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_switch.dart';
@@ -18,6 +22,8 @@ class AddNewMember extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MemberController>(builder: (memberController) {
+      log("${Get.find<PartyController>().myPartyDetails?.page?.id.toString()}");
+      log("${Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString()}");
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(),
@@ -92,11 +98,18 @@ class AddNewMember extends StatelessWidget {
                     enabled: true,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                    onSaved: (value) {},
+                    onSaved: (value) {
+                      memberController.addUpMemberDetailToLocalModel(
+                          value, AddNewMemberEnum.email);
+                    },
                     validator: (value) {
                       return emailValidator(value, null);
                     },
-                    onChanged: (value) {},
+                    onChanged: (value) {
+                      memberController.addUpMemberDetailToLocalModel(
+                          value, AddNewMemberEnum.email);
+                      memberController.update();
+                    },
                     filled: false),
                 WidgetSpacer(
                   height: 16.h,
@@ -108,11 +121,18 @@ class AddNewMember extends StatelessWidget {
                     enabled: true,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                    onSaved: (value) {},
+                    onSaved: (value) {
+                      memberController.addUpMemberDetailToLocalModel(
+                          value, AddNewMemberEnum.address);
+                    },
                     validator: (value) {
                       return null;
                     },
-                    onChanged: (value) {},
+                    onChanged: (value) {
+                      memberController.addUpMemberDetailToLocalModel(
+                          value, AddNewMemberEnum.address);
+                      memberController.update();
+                    },
                     filled: false),
                 // WidgetSpacer(
                 //   height: 16.h,
@@ -138,9 +158,15 @@ class AddNewMember extends StatelessWidget {
                   child: MainButton(
                     title: AppTexts.sendInvite,
                     isActive: true,
-                    onTap: () {
+                    onTap: () async {
                       if (formKey.currentState!.validate()) {
                         formKey.currentState!.save();
+                        await memberController.addNewMemberApi(Get.find<PartyController>()
+                                .myPartyDetails
+                                ?.page
+                                ?.id
+                                .toString() ??
+                            "");
                       }
                     },
                   ),

@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/comment_model.dart';
+import 'package:select_elect/model/local/local_member_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/model/local/volunteer_model.dart';
 
@@ -331,6 +332,26 @@ class CommonRepository extends ApiHelper {
     }
   }
 
+  acceptOrDeclineVolunteer(
+      LocalVolunteerModel volunteerLocal, String status, String userId) async {
+    try {
+      dynamic resultData = await super.post(
+        "becomeVolunteer",
+        super.getApiUrls()[updateVolunteerStatus]!,
+        super.getAuthHeader(),
+        <String, dynamic>{
+          "page_id": volunteerLocal.volunteerAbleModel?.pageId,
+          "user_id": userId,
+          "status": status
+        },
+      );
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("accept/decline volunteer repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+
   ///add comment multi part request
   Future<dynamic> multiPartRequestRepoFunction(
       http.MultipartRequest multiPartRequest) async {
@@ -479,6 +500,52 @@ class CommonRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in vote on a poll repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///Add Member
+  Future<GeneralResponseModel?>? addNewMemberRepo(
+      LocalMemberModel localMemberModel, String pageId) async {
+    try {
+      dynamic resultData = await super.post("addMember", super.getApiUrls()[addMember]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "page_id": pageId,
+        "email": localMemberModel.email,
+        "address": localMemberModel.address,
+      });
+      log("result--> ${resultData}");
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in add new member repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  Future<GeneralResponseModel?> getMemberListRepo(String id) async {
+    try {
+      dynamic resultData = await super.get(
+          "get member",
+          Uri.parse("${super.getApiUrls()[getMembers]!}?page_id=$id"),
+          super.getAuthHeader());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("get member repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  Future<GeneralResponseModel?>? removeMemberRepo(String userId, String pageId) async {
+    try {
+      dynamic resultData = await super.post("removeMember",
+          super.getApiUrls()[removeMember]!, super.getAuthHeader(), <String, dynamic>{
+        "page_id": pageId,
+        "user_id": userId,
+      });
+      log("-->${resultData}");
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in remove member repo => ${e.toString()}");
       return null;
     }
   }

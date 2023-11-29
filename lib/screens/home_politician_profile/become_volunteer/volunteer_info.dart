@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/cache_network/common_cache_netwo
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/common_volunteer_info.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class VolunteerInfo extends StatelessWidget {
   final bool? isUser;
@@ -40,18 +41,17 @@ class VolunteerInfo extends StatelessWidget {
                     ClipOval(
                       child: CommonCacheNetworkLetter(
                         imgUrl: isUser!
-                            ? statesController
-                                    .selectedVolunteered?.page?.profileImage ??
+                            ? statesController.selectedVolunteered?.page?.profileImage ??
                                 ""
-                            : statesController.selectedVolunteer?.userGlobal
-                                    ?.profileImage ??
+                            : statesController
+                                    .selectedVolunteer?.userGlobal?.profileImage ??
                                 "",
                         width: 100.h,
                         height: 100.h,
                         errorImg: isUser!
-                            ? splitFullNameToFirstAndLastName(statesController
-                                    .selectedVolunteered?.page?.displayName ??
-                                "")
+                            ? splitFullNameToFirstAndLastName(
+                                statesController.selectedVolunteered?.page?.displayName ??
+                                    "")
                             : getFirstLetterOfNames(
                                 statesController
                                     .selectedVolunteer!.userGlobal!.firstName!,
@@ -66,9 +66,7 @@ class VolunteerInfo extends StatelessWidget {
                     ),
                     Text(
                       isUser!
-                          ? statesController
-                                  .selectedVolunteered?.page?.displayName ??
-                              ""
+                          ? statesController.selectedVolunteered?.page?.displayName ?? ""
                           : "${statesController.selectedVolunteer!.userGlobal!.firstName!} ${statesController.selectedVolunteer!.userGlobal!.lastName!}",
                       style: AppTextStyle.headingsH5,
                       textAlign: TextAlign.center,
@@ -108,8 +106,8 @@ class VolunteerInfo extends StatelessWidget {
                                     .copyWith(color: AppColors.generalPrimary),
                                 onTap: () {}),
                           ),
-                          if (statesController.selectedVolunteer
-                                  ?.globalVolunteerModel?.status !=
+                          if (statesController
+                                  .selectedVolunteer?.globalVolunteerModel?.status !=
                               "active")
                             Expanded(
                               child: Row(
@@ -123,8 +121,7 @@ class VolunteerInfo extends StatelessWidget {
                                         title: AppTexts.approve,
                                         isActive: true,
                                         titleStyle: AppTextStyle.bodySmallBold
-                                            .copyWith(
-                                                color: AppColors.background),
+                                            .copyWith(color: AppColors.background),
                                         onTap: () {}),
                                   ),
                                 ],
@@ -139,42 +136,93 @@ class VolunteerInfo extends StatelessWidget {
                 height: 8.h,
               ),
               CommonVolunteerInfo(
-                  heading: AppTexts.email,
-                  value: isUser!
-                      ? (Get.find<UserController>().userModel.value.email ??
-                          AppTexts.notAvailable)
-                      : (statesController
-                              .selectedVolunteer?.userGlobal?.email ??
-                          AppTexts.notAvailable),
-                  isShowArrow: true),
+                heading: AppTexts.email,
+                value: isUser!
+                    ? (Get.find<UserController>().userModel.value.email ??
+                        AppTexts.notAvailable)
+                    : (statesController.selectedVolunteer?.userGlobal?.email ??
+                        AppTexts.notAvailable),
+                isShowArrow: isUser!
+                    ? (Get.find<UserController>().userModel.value.email != null
+                        ? true
+                        : false)
+                    : (statesController.selectedVolunteer?.userGlobal?.email != null
+                        ? true
+                        : false),
+                onTap: () async {
+                  if (isUser!) {
+                    if (Get.find<UserController>().userModel.value.email != null &&
+                        Get.find<UserController>().userModel.value.email!.isNotEmpty) {
+                      await sendEmail(
+                          "${Get.find<UserController>().userModel.value.email}",
+                          "Subject",
+                          "");
+                    }
+                  } else {
+                    if (statesController.selectedVolunteer?.userGlobal?.email != null &&
+                        statesController
+                            .selectedVolunteer!.userGlobal!.email!.isNotEmpty) {
+                      await sendEmail(
+                          "${statesController.selectedVolunteer?.userGlobal?.email}",
+                          "Subject",
+                          "");
+                    }
+                  }
+                },
+              ),
               CommonVolunteerInfo(
-                  heading: AppTexts.phoneNumber,
-                  value: isUser!
-                      ? Get.find<UserController>()
-                              .userModel
-                              .value
-                              .phoneNumber ??
-                          AppTexts.notAvailable
-                      : (statesController
-                              .selectedVolunteer?.userGlobal?.phoneNumber ??
-                          AppTexts.notAvailable),
-                  isShowArrow: true),
+                onTap: () async {
+                  if (isUser!) {
+                    if (Get.find<UserController>().userModel.value.email != null &&
+                        Get.find<UserController>().userModel.value.email!.isNotEmpty) {
+                      await sendEmail(
+                          "${Get.find<UserController>().userModel.value.email}",
+                          "Subject",
+                          "");
+                    }
+                  } else {
+                    if (statesController.selectedVolunteer?.userGlobal?.phoneNumber !=
+                            null &&
+                        statesController
+                            .selectedVolunteer!.userGlobal!.phoneNumber!.isNotEmpty) {
+                      await sendEmail(
+                          "${statesController.selectedVolunteer?.userGlobal?.email}",
+                          "Subject",
+                          "");
+                    }
+                  }
+                },
+                heading: AppTexts.phoneNumber,
+                value: isUser!
+                    ? Get.find<UserController>().userModel.value.phoneNumber ??
+                        AppTexts.notAvailable
+                    : (statesController.selectedVolunteer?.userGlobal?.phoneNumber ??
+                        AppTexts.notAvailable),
+                isShowArrow: isUser!
+                    ? (Get.find<UserController>().userModel.value.phoneNumber != null
+                        ? true
+                        : false)
+                    : (statesController.selectedVolunteer?.userGlobal?.phoneNumber != null
+                        ? true
+                        : false),
+              ),
               CommonVolunteerInfo(
+                  onTap: () {},
                   heading: AppTexts.volunteerType,
                   value: formatVolunteerTypesToSingleString(isUser!
-                      ? statesController.selectedVolunteered!
-                          .globalVolunteerModel!.volunteerWorkTypes!
-                      : statesController.selectedVolunteer!
-                          .globalVolunteerModel!.volunteerWorkTypes!),
+                      ? statesController
+                          .selectedVolunteered!.globalVolunteerModel!.volunteerWorkTypes!
+                      : statesController
+                          .selectedVolunteer!.globalVolunteerModel!.volunteerWorkTypes!),
                   isShowArrow: false),
               CommonVolunteerInfo(
                   heading: AppTexts.message,
                   value: isUser!
-                      ? statesController.selectedVolunteered
-                              ?.globalVolunteerModel?.message ??
+                      ? statesController
+                              .selectedVolunteered?.globalVolunteerModel?.message ??
                           ""
-                      : statesController.selectedVolunteer!.globalVolunteerModel
-                              ?.message ??
+                      : statesController
+                              .selectedVolunteer!.globalVolunteerModel?.message ??
                           "",
                   isShowArrow: false),
             ],

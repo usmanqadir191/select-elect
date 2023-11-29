@@ -8,6 +8,9 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
+import 'package:select_elect/screens/components/meeting_widget/member_title.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
 
@@ -34,28 +37,55 @@ class MembersListing extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
               )
             ]),
-        body: SingleChildScrollView(
+        body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Column(
             children: [
-              WidgetSpacer(
-                height: 8.h,
-              ),
-              ListView.builder(
-                itemCount: 3,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return Container(
-                    padding: EdgeInsets.symmetric(vertical: 8.h),
-                    child: const UsersListItemWidget(
-                      title: "Cory Skinner",
-                      subTitle: "Designation",
-                      showArrowForward: true,
-                    ),
-                  );
-                },
-              ),
+              // WidgetSpacer(
+              //   height: 8.h,
+              // ),
+              Expanded(
+                child: memberController.globalMemberList == null
+                    ? const ListViewShimmer(
+                        totalItems: 5,
+                      )
+                    : memberController.globalMemberList!.isEmpty
+                        ? const Align(
+                            alignment: Alignment.center,
+                            child: NoDataFound(
+                              title: AppTexts.youDontHaveAnyMember,
+                              subTitle: AppTexts.pressThePlusToAddMember,
+                            ))
+                        : ListView.builder(
+                            itemCount: memberController.globalMemberList?.length,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              return Container(
+                                padding: EdgeInsets.symmetric(vertical: 8.h),
+                                child: CommonMemberTile(
+                                  onPressed: () {
+                                    memberController.updateMyMember(
+                                        memberController.globalMemberList![index]);
+                                    Get.toNamed(routeMemberDetail);
+                                  },
+                                  imagePath:
+                                      "${memberController.globalMemberList?[index].profileImage}",
+                                  title:
+                                      "${memberController.globalMemberList?[index].email}",
+                                  subTitle:
+                                      "${memberController.globalMemberList?[index].address}",
+                                  showArrowForward: true,
+                                  isPending: memberController.globalMemberList?[index]
+                                              .membersPivot?.status ==
+                                          "pending"
+                                      ? true
+                                      : false,
+                                ),
+                              );
+                            },
+                          ),
+              )
             ],
           ),
         ),

@@ -70,6 +70,19 @@ enum ProductDetailsEnums {
   description
 }
 
+enum AddNewMemberEnum { status, email, address }
+
+enum AddMeetingEnums {
+  agenda,
+  date,
+  startTime,
+  endTime,
+  type,
+  venue,
+  meetingLink,
+  description
+}
+
 enum PageTypeEnums {
   Political_Party,
   Politician,
