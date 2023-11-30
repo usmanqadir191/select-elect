@@ -1,3 +1,4 @@
+import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 
 class LocalMeetingModel {
@@ -7,20 +8,26 @@ class LocalMeetingModel {
   String? endTime;
   String? type;
   String? venue;
+  String? latitude;
+  String? longitude;
   String? meetingLink;
   String? description;
-  List<LocalPostMediaModel>? productMedia;
+  List<LocalPostMediaModel>? meetingMedia;
+  List<Medias>? previousMedia;
   List<String>? invitationList;
   LocalMeetingModel({
     this.meetingAgenda,
     this.date,
     this.startTime,
     this.endTime,
+    this.latitude,
+    this.longitude,
     this.type,
     this.venue,
     this.meetingLink,
+    this.previousMedia,
     this.description,
-    this.productMedia,
+    this.meetingMedia,
     this.invitationList,
   });
 }

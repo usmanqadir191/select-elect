@@ -23,6 +23,7 @@ class GlobalMemberModel {
   bool? isEndorsed;
   int? pageId;
   MembersPivot? membersPivot;
+  bool? isSelectedForInvites;
 
   GlobalMemberModel(
       {this.id,
@@ -48,6 +49,7 @@ class GlobalMemberModel {
       this.isFollowed,
       this.isEndorsed,
       this.pageId,
+      this.isSelectedForInvites = false,
       this.membersPivot});
 
   GlobalMemberModel.fromJson(Map<String, dynamic> json) {

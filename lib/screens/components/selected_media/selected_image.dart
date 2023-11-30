@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -56,8 +57,7 @@ class ImageSelectedWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(kBorderRadius8),
                     image: DecorationImage(
-                        image: NetworkImage(
-                            addBaseUrlToImagePath(networkImagePath)),
+                        image: NetworkImage(addBaseUrlToImagePath(networkImagePath)),
                         fit: BoxFit.cover),
                   ),
                 ),

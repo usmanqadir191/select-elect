@@ -845,7 +845,7 @@ class Routes {
         })),
     GetPage(
       name: routeCreateMeeting,
-      page: () => const TKDismiss(CreateMeeting()),
+      page: () => TKDismiss(CreateMeeting()),
     ),
     GetPage(
       name: routeAddInvitees,
