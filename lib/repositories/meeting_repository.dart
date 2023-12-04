@@ -14,25 +14,24 @@ class MeetingRepository extends ApiHelper {
       final fields = <String, String>{
         "user_id": userId,
         "meeting_agenda": localMeetingModel.meetingAgenda ?? "",
-        "date": localMeetingModel.date ?? "0",
+        "date": localMeetingModel.date ?? "",
         "start_time": localMeetingModel.startTime ?? "",
         "end_time": localMeetingModel.endTime ?? "",
         "description": localMeetingModel.description ?? "",
       };
       if (localMeetingModel.venue != null) {
         fields.addAll(
-          {"latitude": localMeetingModel.latitude ?? ""},
+          {"latitude": localMeetingModel.latitude ?? "52.776"},
         );
         fields.addAll(
-          {"longitude": localMeetingModel.longitude ?? ""},
+          {"longitude": localMeetingModel.longitude ?? "21.5148"},
         );
       }
       if (localMeetingModel.meetingLink != null) {
         fields.addAll(
-          {"meeting_page_link": localMeetingModel.meetingLink ?? ""},
+          {"meeting_link": localMeetingModel.meetingLink ?? ""},
         );
       }
-
       List<File> files = [];
       for (int i = 0; i < (localMeetingModel.meetingMedia?.length ?? 0); i++) {
         fields.addAll({

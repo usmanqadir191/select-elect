@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -33,14 +35,29 @@ class AddInvites extends StatelessWidget {
                       Get.find<MeetingController>()
                           .localCreateMeetingModel
                           .value
+                          .invitationList = [];
+                      Get.find<MeetingController>()
+                          .localCreateMeetingModel
+                          .value
                           .invitationList
                           ?.add(member.id.toString());
                       Get.find<MeetingController>().update();
+                      log("length--> ${Get.find<MeetingController>().localCreateMeetingModel.value.invitationList}");
                     }
                   }
                 }
-
-                await Get.find<MeetingController>().createNewMeetingApi();
+                if (Get.find<MeetingController>()
+                            .localCreateMeetingModel
+                            .value
+                            .invitationList !=
+                        null &&
+                    Get.find<MeetingController>()
+                        .localCreateMeetingModel
+                        .value
+                        .invitationList!
+                        .isNotEmpty) {
+                  await Get.find<MeetingController>().createNewMeetingApi();
+                }
               },
               padding: EdgeInsets.only(bottom: 3.h, left: 6.w, right: 6.w),
               textColor: AppColors.white,

@@ -9,7 +9,6 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_with_pending.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -56,7 +55,7 @@ class MemberDetail extends StatelessWidget {
                       ),
                     if (memberController.myMember?.firstName != null)
                       Text(
-                        "${memberController.myMember?.firstName}",
+                        "${memberController.myMember?.firstName}${memberController.myMember?.lastName}",
                         style: AppTextStyle.headingsH5,
                       ),
                     Text(

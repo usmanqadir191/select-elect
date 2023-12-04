@@ -695,7 +695,7 @@ class AppTexts {
   static const attachment = "Attachment";
   static const invitationSent = "Invitation sent";
   static const selectAll = "Select All";
-  static const goToMeeting = "Select All";
+  static const goToMeeting = "Go to Meetings";
   static const deleteMeeting = "Delete meeting";
   static const sendMeetingMinut = "Send Meeting Minutes";
   static const editMeeting = "Edit Meeting";

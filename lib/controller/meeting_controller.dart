@@ -5,11 +5,13 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_member_model.dart';
 import 'package:select_elect/model/local/local_meeting_model.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/repositories/meeting_repository.dart';
@@ -18,6 +20,7 @@ import 'package:select_elect/utils/util.dart';
 
 class MeetingController extends GetxController {
   Rx<LocalMeetingModel> localCreateMeetingModel = LocalMeetingModel().obs;
+  List<GlobalMemberModel>? listOfInvitedMember = [];
   TextEditingController meetingDate = TextEditingController();
   TextEditingController startTime = TextEditingController();
   TextEditingController endTime = TextEditingController();
@@ -140,7 +143,6 @@ class MeetingController extends GetxController {
   }
 
   ///Open TimePicker
-
   Future<void> openTimePicker(BuildContext context, bool isStart) async {
     final TimeOfDay? time = await showTimePicker(
       context: context,
@@ -178,6 +180,8 @@ class MeetingController extends GetxController {
         startTime.text = time.format(context);
         addUpMeetingDataToLocalModel(
             functionToFormatTheTime(time, context), AddMeetingEnums.startTime);
+        log("time-->${functionToFormatTheTime(time, context)}");
+        log("time-->${time.format(context)}");
       } else {
         endTime.text = time.format(context);
         addUpMeetingDataToLocalModel(
@@ -204,9 +208,25 @@ class MeetingController extends GetxController {
     }
   }
 
+  ///add/remove selected Member into Invitees list
+  addSelectedMemberToInviteesList(GlobalMemberModel memberModel) {
+    if (memberModel.isSelectedForInvites == true) {
+      log("add");
+      listOfInvitedMember?.add(memberModel);
+      update();
+      log("length--> ${listOfInvitedMember?.length}");
+    } else {
+      log("removed");
+      listOfInvitedMember?.remove(memberModel);
+      update();
+      log("length--> ${listOfInvitedMember?.length}");
+    }
+  }
+
   clearCreatingMeetingLocal() {
     localCreateMeetingModel.value = LocalMeetingModel();
     meetingDate.clear();
+    listOfInvitedMember?.clear();
     startTime.clear();
     endTime.clear();
     selectedDate = DateTime.now();
@@ -228,7 +248,7 @@ class MeetingController extends GetxController {
 
     GeneralResponseModel? generalResponseModel = await MeetingRepository()
         .createMeetingRepo(localCreateMeetingModel.value,
-            "${Get.find<PartyController>().myPartyDetails?.page?.id} ");
+            "${Get.find<PartyController>().myPartyDetails?.page?.user?.id} ");
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
 
@@ -237,7 +257,8 @@ class MeetingController extends GetxController {
 
       clearCreatingMeetingLocal();
       Util.dismiss();
-      Navigator.of(Get.context!).pop();
+      Get.toNamed(routeInvitationSentSuccess);
+      // Navigator.of(Get.context!).pop();
       update();
     } else if (generalResponseModel?.status?.success == false &&
         generalResponseModel?.status?.message != null) {
