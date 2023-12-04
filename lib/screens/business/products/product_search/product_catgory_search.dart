@@ -11,11 +11,12 @@ import 'package:select_elect/model/global/global_category_model.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 
 class ProductCategorySearch extends StatelessWidget {
   ProductCategorySearch({super.key});
+
   final GlobalKey<FormState> formKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
@@ -48,29 +49,32 @@ class ProductCategorySearch extends StatelessWidget {
               label: AppTexts.category,
               hintText: Text(
                 "e.g. Clothing",
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               validator: (value) {
                 return null;
               },
               isRequired: false,
               items: vendorController.globalCategoryList
-                  .map(
-                      (GlobalCategoryModel item) => DropdownMenuItem<GlobalCategoryModel>(
-                            value: item,
-                            child: Text(
-                              item.title!,
-                              style: AppTextStyle.bodyNormalRegular,
-                            ),
-                          ))
+                  .map((GlobalCategoryModel item) =>
+                      DropdownMenuItem<GlobalCategoryModel>(
+                        value: item,
+                        child: Text(
+                          item.title!,
+                          style: AppTextStyle.bodyNormalRegular,
+                        ),
+                      ))
                   .toList(),
               onChanged: (dynamic value) {
-                for (int i = 0; i < vendorController.globalCategoryList.length; i++) {
+                for (int i = 0;
+                    i < vendorController.globalCategoryList.length;
+                    i++) {
                   if (vendorController.globalCategoryList[i].title ==
                       value.title.toString()) {
                     vendorController.subCategoryList =
-                        vendorController.globalCategoryList[i].subCategories ?? [];
+                        vendorController.globalCategoryList[i].subCategories ??
+                            [];
                     vendorController.update();
                   }
                 }
@@ -89,25 +93,26 @@ class ProductCategorySearch extends StatelessWidget {
               label: AppTexts.subCategory,
               hintText: Text(
                 "e.g. Shirt",
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                style: AppTextStyle.bodyNormalRegular.copyWith(
+                    fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
               validator: (value) {
                 return null;
               },
               isRequired: false,
               items: vendorController.subCategoryList
-                  .map(
-                      (GlobalCategoryModel item) => DropdownMenuItem<GlobalCategoryModel>(
-                            value: item,
-                            child: Text(
-                              item.title!,
-                              style: AppTextStyle.bodyNormalRegular,
-                            ),
-                          ))
+                  .map((GlobalCategoryModel item) =>
+                      DropdownMenuItem<GlobalCategoryModel>(
+                        value: item,
+                        child: Text(
+                          item.title!,
+                          style: AppTextStyle.bodyNormalRegular,
+                        ),
+                      ))
                   .toList(),
               onChanged: (dynamic value) {
-                vendorController.localProductSearch.value.subCategoryId = value.id;
+                vendorController.localProductSearch.value.subCategoryId =
+                    value.id;
                 vendorController.localProductSearch.value.subCategoryName =
                     value.title.toString();
                 vendorController.update();
@@ -121,16 +126,22 @@ class ProductCategorySearch extends StatelessWidget {
               width: double.infinity,
               child: MainButton(
                 title: AppTexts.apply,
-                isActive: vendorController.localProductSearch.value.categoryName !=
-                            null ||
-                        vendorController.localProductSearch.value.subCategoryName != null
-                    ? true
-                    : false,
-                textColor: vendorController.localProductSearch.value.categoryName !=
-                            null ||
-                        vendorController.localProductSearch.value.subCategoryName != null
-                    ? AppColors.white
-                    : AppColors.generalOnDisabled,
+                isActive:
+                    vendorController.localProductSearch.value.categoryName !=
+                                null ||
+                            vendorController
+                                    .localProductSearch.value.subCategoryName !=
+                                null
+                        ? true
+                        : false,
+                textColor:
+                    vendorController.localProductSearch.value.categoryName !=
+                                null ||
+                            vendorController
+                                    .localProductSearch.value.subCategoryName !=
+                                null
+                        ? AppColors.white
+                        : AppColors.generalOnDisabled,
                 onTap: () {
                   if (formKey.currentState!.validate()) {
                     formKey.currentState!.save();

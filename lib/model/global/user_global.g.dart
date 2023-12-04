@@ -40,13 +40,14 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
       updatedAt: fields[20] as String?,
       pageId: fields[21] as int?,
       page: fields[22] as Page?,
+      isEndorsed: fields[24] as bool?,
     );
   }
 
   @override
   void write(BinaryWriter writer, UserGlobal obj) {
     writer
-      ..writeByte(23)
+      ..writeByte(24)
       ..writeByte(1)
       ..write(obj.id)
       ..writeByte(2)
@@ -92,7 +93,9 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
       ..writeByte(22)
       ..write(obj.page)
       ..writeByte(23)
-      ..write(obj.endorsementCount);
+      ..write(obj.endorsementCount)
+      ..writeByte(24)
+      ..write(obj.isEndorsed);
   }
 
   @override

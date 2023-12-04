@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
-import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
@@ -27,10 +26,11 @@ class BusinessFollowUnfollowReflectionFunctions {
       } else {
         businessUnFollowEffectOnDiscoverSearch(user);
       }
-
       businessUnfollowEffectFromDiscoverSeeAll(user);
+      unfollowEffectOnBusinessProfileDetails(user);
       businessUnfollowEffectOnDiscover(user);
       unfollowEffectOnNewsFeed(user);
+      unfollowEffectOnFollowedBusiness(user);
       UserFollowUnfollowReflectionFunctions
           .followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: true);
     } else {
@@ -40,10 +40,11 @@ class BusinessFollowUnfollowReflectionFunctions {
       } else {
         businessFollowEffectOnDiscoverSearch(user);
       }
+      followEffectOnBusinessProfileDetails(user);
       businessFollowEffectOnDiscoverMain(user);
       businessFollowEffectOnDiscoverSeeAll(user);
       followEffectOnNewsFeed(user.id!);
-      unfollowEffectOnFollowedBusiness(user);
+      followEffectOnFollowedBusiness(user);
       followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: false);
       UserFollowUnfollowReflectionFunctions
           .followUnFollowEffectOnUSerFollowingsList(user);
@@ -75,7 +76,7 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///
   static unfollowEffectOnBusinessProfileDetails(UserGlobal user) {
     log("un follow profile details");
-    if (Get.isRegistered<PartyController>()) {
+    if (Get.isRegistered<VendorController>()) {
       VendorController vendorController = Get.find<VendorController>();
       vendorController.vendorOrBusinessDetail?.page?.user?.isFollowed = false;
       vendorController.vendorOrBusinessDetail?.page?.user?.followersCount =
@@ -292,7 +293,8 @@ class BusinessFollowUnfollowReflectionFunctions {
       }
       Get.find<ProfileViewController>().update();
     }
-    if (Get.isRegistered<StatesController>()) {
+    if (Get.isRegistered<StatesController>() &&
+        Get.find<StatesController>().statisticsData.isNotEmpty) {
       log("in states followings counter setter");
       if (isUnfollow!) {
         Get.find<StatesController>().statisticsData.last.followingsCount =
@@ -326,7 +328,7 @@ class BusinessFollowUnfollowReflectionFunctions {
   ///
   static followEffectOnBusinessProfileDetails(UserGlobal user) {
     log("follow on profile details");
-    if (Get.isRegistered<PartyController>()) {
+    if (Get.isRegistered<VendorController>()) {
       VendorController vendorController = Get.find<VendorController>();
       vendorController.vendorOrBusinessDetail?.page?.user?.isFollowed = true;
       vendorController.vendorOrBusinessDetail?.page?.user?.followersCount =
@@ -334,6 +336,16 @@ class BusinessFollowUnfollowReflectionFunctions {
                       .vendorOrBusinessDetail?.page?.user?.followersCount ??
                   0) +
               1;
+      vendorController.update();
+    }
+  }
+
+  ///check for unfollow effect on followed businesses if user
+  ///unfollow an business which exits in followed businesses
+  static followEffectOnFollowedBusiness(UserGlobal user) {
+    if (Get.isRegistered<VendorController>()) {
+      VendorController vendorController = Get.find<VendorController>();
+      vendorController.followingVendors?.insert(0, user);
       vendorController.update();
     }
   }

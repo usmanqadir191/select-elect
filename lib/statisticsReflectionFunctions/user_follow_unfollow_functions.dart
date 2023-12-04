@@ -75,6 +75,7 @@ class UserFollowUnfollowReflectionFunctions {
       Get.find<UserController>().userModel.value.followingsCount =
           Get.find<UserController>().userModel.value.followingsCount! - 1;
     }
+    log("in unfollow");
     if (Get.isRegistered<ProfileViewController>()) {
       ProfileViewController profileViewController =
           Get.find<ProfileViewController>();
@@ -234,8 +235,8 @@ class UserFollowUnfollowReflectionFunctions {
         log("in unfollow");
         profileViewController.userProfileDetailsList.every((e) {
           if (e.userGlobal?.id == user.id) {
-            e.userGlobal?.followersCount =
-                (e.userGlobal?.followersCount ?? 0) - 1;
+            e.userGlobal?.followingsCount =
+                (e.userGlobal?.followingsCount ?? 0) - 1;
             e.userGlobal?.isFollowed = false;
           }
           profileViewController.update();
@@ -252,8 +253,8 @@ class UserFollowUnfollowReflectionFunctions {
       } else {
         profileViewController.userProfileDetailsList.every((e) {
           if (e.userGlobal?.id == user.id) {
-            e.userGlobal?.followersCount =
-                (e.userGlobal?.followersCount ?? 0) + 1;
+            e.userGlobal?.followingsCount =
+                (e.userGlobal?.followingsCount ?? 0) + 1;
             e.userGlobal?.isFollowed = true;
           }
           profileViewController.update();
@@ -311,8 +312,8 @@ class UserFollowUnfollowReflectionFunctions {
       } else {
         profileViewController.userProfileDetailsList.every((e) {
           if (e.userGlobal?.id == user.id) {
-            e.userGlobal?.followersCount =
-                (e.userGlobal?.followersCount ?? 0) + 1;
+            e.userGlobal?.followingsCount =
+                (e.userGlobal?.followingsCount ?? 0) + 1;
             e.userGlobal?.isFollowed = true;
           }
           profileViewController.update();

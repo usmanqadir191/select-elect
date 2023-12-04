@@ -61,6 +61,7 @@ class BusinessTimeLine extends StatelessWidget {
               children: [
                 Expanded(
                   child: ListView.builder(
+                      controller: businessController.timelineScrollController,
                       itemCount: businessController.timelinePosts?.length ?? 0,
                       physics: const ClampingScrollPhysics(),
                       shrinkWrap: false,
@@ -71,28 +72,35 @@ class BusinessTimeLine extends StatelessWidget {
                           child: NewsFeedWidget(
                             index: index,
                             fromProfile: true,
-                            timelineTypeEnum: TimelineTypeEnums.BusinessTimeline,
+                            timelineTypeEnum:
+                                TimelineTypeEnums.BusinessTimeline,
                             title: returnNameForPost(
                                 businessController.timelinePosts?[index].user,
                                 businessController.timelinePosts?[index].page),
-                            globalTimelineModel: businessController.timelinePosts?[index],
+                            globalTimelineModel:
+                                businessController.timelinePosts?[index],
                             captionReadMoreOnTap: () {
-                              // businessController.readMorePostCaption(
-                              //     businessController.timelinePosts?[index]);
+                              businessController.readMorePostCaption(
+                                  businessController.timelinePosts?[index]);
                             },
-                            isLiked: businessController.timelinePosts?[index].isLiked,
+                            isLiked: businessController
+                                .timelinePosts?[index].isLiked,
                             captionReadLessOnTap: () {
-                              // businessController.readLessPostCaption(
-                              //     businessController.timelinePosts?[index]);
+                              businessController.readLessPostCaption(
+                                  businessController.timelinePosts?[index]);
                             },
                             likeOnTap: () {
-                              businessController.timelinePosts?[index].isLiked == true
+                              businessController
+                                          .timelinePosts?[index].isLiked ==
+                                      true
                                   ? Get.find<HomeController>().unlikeAPost(
-                                      businessController.timelinePosts![index].id!)
+                                      businessController
+                                          .timelinePosts![index].id!)
                                   : Get.find<HomeController>().likeAPost(
-                                      businessController.timelinePosts![index].id!);
+                                      businessController
+                                          .timelinePosts![index].id!);
                             },
-                            pageTypeEnums: PageTypeEnums.Politician,
+                            pageTypeEnums: PageTypeEnums.Business,
                           ),
                         );
                       }),
@@ -108,7 +116,8 @@ class BusinessTimeLine extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Container(
-                      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                      decoration:
+                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
                         CustomBoxShadow.boxShadow(
                             color: AppColors.primary700.withOpacity(
                               0.32,
@@ -119,11 +128,20 @@ class BusinessTimeLine extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
-                          Get.find<HomeController>().createPostModel.value.typeId =
-                              businessController.vendorOrBusinessDetail?.page?.user!.id!;
-                          Get.find<HomeController>().createPostModel.value.pageType =
-                              PageTypeEnums.Business;
-                          Get.find<HomeController>().createPostModel.value.isPoll = false;
+                          Get.find<HomeController>()
+                                  .createPostModel
+                                  .value
+                                  .typeId =
+                              businessController
+                                  .vendorOrBusinessDetail?.page?.user!.id!;
+                          Get.find<HomeController>()
+                              .createPostModel
+                              .value
+                              .pageType = PageTypeEnums.Business;
+                          Get.find<HomeController>()
+                              .createPostModel
+                              .value
+                              .isPoll = false;
                           Get.find<HomeController>().update();
                           Get.toNamed(routeCreatePost);
                         },

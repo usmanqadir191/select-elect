@@ -1,5 +1,4 @@
 import "package:flutter/material.dart";
-import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:get/get.dart";
 import "package:intl/intl.dart";
 import "package:select_elect/controller/common_api_controller.dart";
@@ -7,7 +6,6 @@ import "package:select_elect/controller/home_controller.dart";
 import "package:select_elect/controller/user_controller.dart";
 import "package:select_elect/helpers/app_text_style.dart";
 import "package:select_elect/model/global/timeline_models/global_timeline_model.dart";
-
 import "package:select_elect/screens/home/polls/sampl_poll.dart";
 import "package:select_elect/utils/extra_function.dart";
 
@@ -111,9 +109,10 @@ class PollWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return PollSample(
       pollId: pollData['id'].toString(),
+      answers: globalTimelineModel.pollModel!.poleAnswers ?? [],
       title: globalTimelineModel.pollModel?.question ?? "",
-      hasVoted: Get.find<HomeController>()
-                  .findVotedAnswerId(globalTimelineModel.pollModel!.poleAnswers!) !=
+      hasVoted: Get.find<HomeController>().findVotedAnswerId(
+                  globalTimelineModel.pollModel!.poleAnswers!) !=
               0
           ? true
           : false,

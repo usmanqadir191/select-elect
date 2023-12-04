@@ -30,17 +30,11 @@ class Page {
       this.pageableType,
       this.pageableId,
       this.pageDocument,
-      this.followersCount = 0,
-      this.followingsCount = 0,
-      this.endorsementsCount = 0,
-      this.endorsedCount = 0,
       this.likesCount = 0,
       this.likingsCount = 0,
       this.volunteersCount = 0,
       this.volunteeredCount = 0,
-      this.isFollowed = false,
       this.isLiked = false,
-      this.isEndorsed = false,
       this.isVolunteered = false,
       this.isUnderReview = false,
       this.createdBy,
@@ -70,7 +64,8 @@ class Page {
         phoneNumber ??= [];
         phoneNumber?.add(json['phone_number']);
       } else {
-        phoneNumber = List<String>.from(json['phone_number'].map((e) => e)).toList();
+        phoneNumber =
+            List<String>.from(json['phone_number'].map((e) => e)).toList();
       }
     }
     if (json['page_document'] != null) {
@@ -92,30 +87,18 @@ class Page {
     creationDate = json['creation_date'];
     pageableType = json['pageable_type'];
     pageableId = json['pageable_id'];
-    followersCount = json['followers_count'] ?? 0;
-    followingsCount = json['followings_count'] ?? 0;
-    endorsementsCount = json['endorsements_count'] ?? 0;
-    endorsedCount = json['endorsed_count'] ?? 0;
     likesCount = json['likers_count'] ?? 0;
     likingsCount = json['likings_count'] ?? 0;
     volunteersCount = json['volunteers_count'] ?? 0;
     isLiked = json['is_liked'] ?? false;
-    if (json['is_followed'] != null) {
-      if (json['is_followed'].runtimeType == int) {
-        isFollowed = json['is_followed'] == 1 ? true : false;
-      } else {
-        isFollowed = json['is_followed'] ?? false;
-      }
-    }
-    isEndorsed = json['is_endorsed'] ?? false;
     isVolunteered = json['is_voluntered'] ?? false;
     isUnderReview = json['is_official'] == 1 ? false : true;
     if (json['position_issues'] != null &&
         (json['position_issues'].isNotEmpty ?? false)) {
       log("in position on issues section");
       positionOnIssues ??= [];
-      positionOnIssues = List<PositionOnIssueLocal>.from(
-          json['position_issues'].map((e) => PositionOnIssueLocal.fromJson(e))).toList();
+      positionOnIssues = List<PositionOnIssueLocal>.from(json['position_issues']
+          .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
       log("issues length:${positionOnIssues?.length}");
       if (positionOnIssues?.isNotEmpty ?? false) {
         positionOnIssues!.sort((issueFirst, issueSecond) => issueFirst
@@ -160,19 +143,11 @@ class Page {
   String? pageableType;
   int? pageableId;
   VerificationModel? pageDocument;
-  dynamic followersCount;
-  dynamic followingsCount;
-  dynamic endorsementsCount;
-  dynamic endorsedCount;
   dynamic likesCount;
   dynamic likingsCount;
   dynamic volunteersCount;
   dynamic volunteeredCount;
-  bool? isFollowed = false,
-      isLiked = false,
-      isEndorsed = false,
-      isVolunteered = false,
-      isUnderReview = false;
+  bool? isLiked = false, isVolunteered = false, isUnderReview = false;
   List<PositionOnIssueLocal>? positionOnIssues;
   GlobalVolunteerModel? volunteerModel;
   int? createdBy;
@@ -207,8 +182,6 @@ class Page {
     map['pageable_type'] = pageableType;
     map['pageable_id'] = pageableId;
     map['page_document'] = pageDocument?.toJson();
-    map['followers_count'] = followersCount;
-    map['endorsements_count'] = endorsementsCount;
     map['likes_count'] = likesCount;
     map['volunteers_count'] = volunteersCount;
     map['user'] = user;
@@ -227,6 +200,7 @@ class Tag {
   String? name;
   int? createdBy;
   int? updatedBy;
+
   Tag({this.id, this.name, this.createdBy, this.updatedBy});
 
   Tag.fromJson(Map<String, dynamic> json) {
@@ -237,11 +211,11 @@ class Tag {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['created_by'] = this.createdBy;
-    data['updated_by'] = this.updatedBy;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['created_by'] = createdBy;
+    data['updated_by'] = updatedBy;
     return data;
   }
 }

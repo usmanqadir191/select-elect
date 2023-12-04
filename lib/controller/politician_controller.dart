@@ -1062,7 +1062,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
 
   ///get politician detail
   ///
-  getPoliticianDetailRequest(int id, {bool? isPrivate = false}) async {
+  getPoliticianDetailRequest(int id, {bool? isPrivate = false,bool? getOtherDetails = true}) async {
     currentPositionStatus.value = PoliticalExperienceModel();
     update();
     try {
@@ -1079,9 +1079,10 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
         getPoliticalExperienceFromList();
         currentPageId.value = politicianDetail!.page!.id!;
         currentPoliticianId.value = politicianDetail!.id!;
-
-        getPoliticiansTimelineListing(politicianDetail!.page!.user!.id!,
-            isPrivate: isPrivate);
+        if(getOtherDetails!) {
+          getPoliticiansTimelineListing(politicianDetail!.page!.user!.id!,
+              isPrivate: isPrivate);
+        }
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         politicianDetail = GlobalPoliticianModel();

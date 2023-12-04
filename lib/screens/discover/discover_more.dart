@@ -14,9 +14,9 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class DiscoverMore extends StatelessWidget {
@@ -122,7 +122,7 @@ class DiscoverMore extends StatelessWidget {
                                               ?.displayName ??
                                           "",
                                       followers:
-                                          '${discoverSearchController.suggestedPoliticiansListing?[index].page?.followersCount ?? 0}',
+                                          '${discoverSearchController.suggestedPoliticiansListing?[index].page?.user?.followersCount ?? 0}',
                                       imageUrl: discoverSearchController
                                               .suggestedPoliticiansListing?[
                                                   index]
@@ -225,7 +225,7 @@ class DiscoverMore extends StatelessWidget {
                                                     ?.displayName ??
                                                 "",
                                             followers:
-                                                '${discoverSearchController.suggestedPartiesListing?[index].page?.followersCount ?? 0}',
+                                                '${discoverSearchController.suggestedPartiesListing?[index].page?.user?.followersCount ?? 0}',
                                             imageUrl:
                                                 "${discoverSearchController.suggestedPartiesListing?[index].page?.profileImage}",
                                             errorImage:
@@ -328,7 +328,7 @@ class DiscoverMore extends StatelessWidget {
                                                           ?.displayName ??
                                                       "",
                                                   followers:
-                                                      '${discoverSearchController.suggestedOrganizationsListing?[index].page?.followersCount ?? 0}',
+                                                      '${discoverSearchController.suggestedOrganizationsListing?[index].page?.user?.followersCount ?? 0}',
                                                   imageUrl:
                                                       "${discoverSearchController.suggestedOrganizationsListing?[index].page?.profileImage}",
                                                   errorImage: splitFullNameToFirstAndLastName(
@@ -431,7 +431,7 @@ class DiscoverMore extends StatelessWidget {
                                                             ?.displayName ??
                                                         "",
                                                     followers:
-                                                        '${discoverSearchController.suggestedVendorsListing?[index].page?.followersCount}',
+                                                        '${discoverSearchController.suggestedVendorsListing?[index].page?.user?.followersCount}',
                                                     imageUrl:
                                                         "${discoverSearchController.suggestedVendorsListing?[index].page?.profileImage}",
                                                     errorImage: 'AC',
@@ -461,6 +461,7 @@ class DiscoverMore extends StatelessWidget {
                                                                     .suggestedVendorsListing?[
                                                                         index]
                                                                     .page
+                                                                    ?.user
                                                                     ?.isFollowed ==
                                                                 true
                                                             ? 1

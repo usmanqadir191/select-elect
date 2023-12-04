@@ -130,17 +130,6 @@ class PoliticianTimeLine extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
-                          // Get.find<HomeController>()
-                          //         .createPostModel
-                          //         .value
-                          //         .typeId =
-                          //     politicianController
-                          //         .politicianDetail?.page?.user!.id!;
-                          // Get.find<HomeController>()
-                          //     .createPostModel
-                          //     .value
-                          //     .pageType = PageTypeEnums.Politician;
-                          // Get.toNamed(routeCreatePost);
                           Util().createPostOrPoll(
                               politicianController
                                   .politicianDetail!.page!.user!.id!,

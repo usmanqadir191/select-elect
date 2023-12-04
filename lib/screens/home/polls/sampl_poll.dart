@@ -1,18 +1,22 @@
 import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:percent_indicator/linear_percent_indicator.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/timeline_models/poll_answer_model.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:percent_indicator/linear_percent_indicator.dart';
 
 class PollSample extends HookWidget {
   String title;
   String pollId;
   bool? pollEnded;
   bool? hasVoted;
+  final List<PoleAnswers> answers;
   String expiryDate;
   String? userVotedOptionId;
   List<PollOption> pollOptions;
@@ -27,6 +31,7 @@ class PollSample extends HookWidget {
     this.hasVoted = false,
     this.userVotedOptionId = "1",
     required this.pollOptions,
+    required this.answers,
     required this.onVoted,
   });
 
@@ -90,6 +95,11 @@ class PollSample extends HookWidget {
                     );
 
                     if (success) {
+                      if (Get.find<HomeController>()
+                              .findVotedAnswerId(answers) ==
+                          pollOption.id) {
+                        log("voted option");
+                      }
                       pollOption.votes++;
                       totalVotes.value++;
                       userHasVoted.value = true;

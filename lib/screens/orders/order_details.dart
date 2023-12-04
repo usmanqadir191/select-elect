@@ -36,10 +36,12 @@ class OrderDetails extends StatelessWidget {
                       height: 12.h,
                     ),
                     const CommonOrderDetailTile(
-                        heading: AppTexts.placedOn, text: "Feb 14, 2023 · 03:12 PM"),
+                        heading: AppTexts.placedOn,
+                        text: "Feb 14, 2023 · 03:12 PM"),
                     CommonOrderDetailTile(
                         heading: "${AppTexts.order} #",
-                        text: "${orderController.orderDetail?.inquiry?.orderId}"),
+                        text:
+                            "${orderController.orderDetail?.inquiry?.orderId}"),
                     CommonOrderDetailTile(
                         heading: AppTexts.totalItem,
                         text: "${orderController.orderDetail?.totalItems}"),
@@ -69,10 +71,12 @@ class OrderDetails extends StatelessWidget {
                               "${orderController.orderDetail?.user?.firstName} ${orderController.orderDetail?.user?.lastName}"),
                     if (fromBusinessDrawer)
                       orderController.orderDetail?.user?.email != null &&
-                              orderController.orderDetail!.user!.email!.isNotEmpty
+                              orderController
+                                  .orderDetail!.user!.email!.isNotEmpty
                           ? CommonOrderDetailTile(
                               heading: AppTexts.email,
-                              text: "${orderController.orderDetail?.user?.email}",
+                              text:
+                                  "${orderController.orderDetail?.user?.email}",
                               showArrow: true,
                               onTap: () async {
                                 await sendEmail(
@@ -84,10 +88,12 @@ class OrderDetails extends StatelessWidget {
                           : const SizedBox(),
                     if (fromBusinessDrawer)
                       orderController.orderDetail?.user?.phoneNumber != null &&
-                              orderController.orderDetail!.user!.phoneNumber!.isNotEmpty
+                              orderController
+                                  .orderDetail!.user!.phoneNumber!.isNotEmpty
                           ? CommonOrderDetailTile(
                               heading: AppTexts.phoneNo,
-                              text: "${orderController.orderDetail?.user?.phoneNumber}",
+                              text:
+                                  "${orderController.orderDetail?.user?.phoneNumber}",
                               showArrow: true,
                               showDivider: false,
                               onTap: () async {
@@ -107,13 +113,14 @@ class OrderDetails extends StatelessWidget {
                       height: 12.h,
                     ),
                     ListView.builder(
-                      itemCount: orderController.orderDetail?.orderItems?.length,
+                      itemCount:
+                          orderController.orderDetail?.orderItems?.length,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         return CommonDetailItem(
                             imgUrl:
-                                "${orderController.orderDetail?.orderItems?[index].product?.medias?[index].mediaPath}",
+                                "${orderController.orderDetail?.orderItems?[index].product?.medias?.first.mediaPath}",
                             qty:
                                 "${orderController.orderDetail?.orderItems?[index].quantity}",
                             heading:

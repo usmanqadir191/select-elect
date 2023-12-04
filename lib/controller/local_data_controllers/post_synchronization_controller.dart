@@ -24,7 +24,7 @@ class PostSynchronizationController extends GetxController
     } else if (timelineTypeEnum == TimelineTypeEnums.UserTimeline) {
       postUpdateEffectOnUserTimeline(post, newPrivacyLevel, updatedPost);
     } else if (timelineTypeEnum == TimelineTypeEnums.BusinessTimeline) {
-      postUpdateEffectOnBusinessTimeline(post, newPrivacyLevel);
+      postUpdateEffectOnBusinessTimeline(post, newPrivacyLevel, updatedPost);
     }
     postUpdateEffectOnNewsFeedPosts(post, newPrivacyLevel, updatedPost);
   }
@@ -94,23 +94,24 @@ class PostSynchronizationController extends GetxController
 
   /// updation effect on Business's timeline
   ///
-  postUpdateEffectOnBusinessTimeline(CreatePostModel post, newPrivacyLevel) {
+  postUpdateEffectOnBusinessTimeline(
+      CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<VendorController>()) {
-      ///TODO of vendor timeline post privacy change effect
-      // VendorController vendorController = Get.find<
-      //     VendorController>();
-      // vendorController.timelineListing?.where((element) =>
-      // element.id == post.id).every((e) {
-      //   e.status = newPrivacyLevel;
-      //   vendorController.update();
-      //   return true;
-      // });
-      // vendorController.myTimelineListing?.where((element) =>
-      // element.id == post.id).every((e) {
-      //   e.status = newPrivacyLevel;
-      //   vendorController.update();
-      //   return true;
-      // });
+      VendorController businessController = Get.find<VendorController>();
+      int? timelineIndex = businessController.timelinePosts
+          ?.indexWhere((element) => element.id == post.id);
+      if (timelineIndex != null && timelineIndex != -1) {
+        businessController.timelinePosts?.removeAt(timelineIndex);
+        businessController.timelinePosts?.insert(timelineIndex, updatedPost);
+      }
+      int? myTimelineIndex = businessController.myTimelineListing
+          ?.indexWhere((element) => element.id == post.id);
+      if (myTimelineIndex != null && myTimelineIndex != -1) {
+        businessController.myTimelineListing?.removeAt(myTimelineIndex);
+        businessController.myTimelineListing
+            ?.insert(myTimelineIndex, updatedPost);
+      }
+      businessController.update();
     }
   }
 

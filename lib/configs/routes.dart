@@ -352,7 +352,6 @@ class Routes {
           Get.lazyPut<HomeController>(() => HomeController());
           Get.lazyPut<DiscoverSearchController>(() => DiscoverSearchController());
           Get.lazyPut<NotificationController>(() => NotificationController());
-          // Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
         })),
     GetPage(
         name: routePostInfo,
@@ -522,7 +521,6 @@ class Routes {
               isParty: Get.arguments as bool,
             )),
         binding: BindingsBuilder(() {
-          // Get.put(PartyController(isParty: RxBool(Get.arguments as bool)));
           Get.lazyPut<PartyController>(
               () => PartyController(isParty: RxBool(Get.arguments as bool)));
         })),

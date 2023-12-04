@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -22,7 +23,8 @@ class CartController extends GetxController implements GetxService {
     for (var element in myCartList) {
       if (element.product.id == id) {
         element.quantity += 1;
-        element.totalPrice = double.parse(element.product.price) * element.quantity;
+        element.totalPrice =
+            double.parse(element.product.price) * element.quantity;
       }
     }
     update();
@@ -33,7 +35,8 @@ class CartController extends GetxController implements GetxService {
       if (element.product.id == id) {
         if (element.quantity > 1) {
           element.quantity -= 1;
-          element.totalPrice = double.parse(element.product.price) * element.quantity;
+          element.totalPrice =
+              double.parse(element.product.price) * element.quantity;
         } else {
           if (fromCart == false) {
             myCartList.removeWhere((element) => element.product.id == id);
@@ -149,6 +152,7 @@ class CartController extends GetxController implements GetxService {
     if (generalResponseModel?.status?.success == true) {
       // Util.showToast(generalResponseModel!.status!.message!);
       myCartList.clear();
+      localCreateOrder.value = LocalCreateOrderModel();
       Util.dismiss();
       Get.toNamed(routeSendInquirySuccess);
       update();
