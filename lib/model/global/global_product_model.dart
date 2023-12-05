@@ -11,7 +11,7 @@ class GlobalProductModel {
   dynamic salePrice;
   int? status;
   List<Medias>? medias;
-  List<GlobalCategoryModel>? categories;
+  List<GlobalCategoryModel>? subCategory;
   String? description;
   int? createdBy;
   int? updatedBy;
@@ -38,10 +38,10 @@ class GlobalProductModel {
     userId = json['user_id'];
     productTitle = json['product_title'];
     slug = json['slug'];
-    isTopProduct = json['is_top_product'] != null &&
-            json['is_top_product'].runtimeType == String
-        ? int.parse(json['is_top_product'])
-        : json['is_top_product'] ?? 0;
+    isTopProduct =
+        json['is_top_product'] != null && json['is_top_product'].runtimeType == String
+            ? int.parse(json['is_top_product'])
+            : json['is_top_product'] ?? 0;
 
     price = json['price'] != null && json['price'].runtimeType == String
         ? double.parse(json['price'])
@@ -55,10 +55,10 @@ class GlobalProductModel {
         medias?.add(Medias.fromJson(v));
       });
     }
-    if (json['categories'] != null) {
-      categories = <GlobalCategoryModel>[];
-      json['categories'].forEach((v) {
-        categories!.add(GlobalCategoryModel.fromJson(v));
+    if (json['sub_categories'] != null) {
+      subCategory = <GlobalCategoryModel>[];
+      json['sub_categories'].forEach((v) {
+        subCategory!.add(GlobalCategoryModel.fromJson(v));
       });
     }
     description = json['description'];
@@ -81,8 +81,8 @@ class GlobalProductModel {
     if (medias != null) {
       data['medias'] = medias!.map((v) => v.toJson()).toList();
     }
-    if (categories != null) {
-      data['categories'] = categories!.map((v) => v.toJson()).toList();
+    if (subCategory != null) {
+      data['sub_categories'] = subCategory!.map((v) => v.toJson()).toList();
     }
     data['description'] = description;
     data['created_by'] = createdBy;

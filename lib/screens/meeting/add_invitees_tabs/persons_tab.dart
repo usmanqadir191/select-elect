@@ -106,7 +106,7 @@ class PersonsTabs extends StatelessWidget {
                     ListView.builder(
                       itemCount: memberController.globalMemberList?.length,
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       padding: EdgeInsets.zero,
                       itemBuilder: (context, index) {
                         return GestureDetector(
@@ -117,11 +117,16 @@ class PersonsTabs extends StatelessWidget {
                               memberController
                                   .globalMemberList![index].isSelectedForInvites = true;
                               memberController.update();
+                              meetingController.addSelectedMemberToInviteesList(
+                                  memberController.globalMemberList![index]);
                             } else {
                               memberController
                                   .globalMemberList![index].isSelectedForInvites = false;
                               memberController.update();
+                              meetingController.addSelectedMemberToInviteesList(
+                                  memberController.globalMemberList![index]);
                             }
+
                             // meetingController.selectedItems.add("${memberController.globalMemberList?[index].id}");
                             // meetingController.update();
                           },
@@ -157,14 +162,16 @@ class PersonsTabs extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "${memberController.globalMemberList?[index].email}",
+                                      "${memberController.globalMemberList?[index].firstName != null && memberController.globalMemberList![index].firstName!.isNotEmpty ? ("${memberController.globalMemberList![index].firstName}${memberController.globalMemberList![index].lastName}") : memberController.globalMemberList?[index].email}",
                                       style: AppTextStyle.bodySmallRegular,
                                     ),
                                     if (memberController
                                             .globalMemberList?[index].address !=
                                         null)
                                       Text(
-                                        "${memberController.globalMemberList?[index].address}",
+                                        memberController
+                                                .globalMemberList?[index].address ??
+                                            "",
                                         style: AppTextStyle.bodySmallRegular
                                             .copyWith(color: AppColors.generalSecondary),
                                       ),

@@ -6,7 +6,6 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
@@ -14,8 +13,8 @@ import 'package:select_elect/screens/components/buttons/main_button_with_icon.da
 import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
-import 'package:select_elect/screens/home/polls/sampl_poll.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class CreatePoll extends StatelessWidget {
   const CreatePoll({super.key});
@@ -27,11 +26,7 @@ class CreatePoll extends StatelessWidget {
         backgroundColor: AppColors.white,
         appBar: customAppBar(
             onLeadingTap: () {
-              homeController.pollExpireDate.clear();
-              homeController.pollExpireTime.clear();
-              homeController.pollCalenderPicker = DateTime.now();
-              homeController.createPostModel.value = CreatePostModel();
-              homeController.update();
+              homeController.clearPollDataWhileGoingBack();
               Get.back();
             },
             showBackButton: true,
@@ -43,8 +38,12 @@ class CreatePoll extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 child: MainButton(
                     onTap: () async {
-                      homeController
-                          .createPostRequest(homeController.createPostModel.value);
+                      if (homeController.checkPollOptionValidation() == true) {
+                        homeController
+                            .createPostRequest(homeController.createPostModel.value);
+                      } else {
+                        Util.showToast("2 options required for poll");
+                      }
                     },
                     padding: EdgeInsets.symmetric(vertical: 1.h, horizontal: 6.w),
                     textColor: AppColors.white,
@@ -180,7 +179,11 @@ class CreatePoll extends StatelessWidget {
                               validator: (value) {
                                 return simpleValidator(value, null);
                               },
-                              onChanged: (value) {},
+                              onChanged: (value) {
+                                homeController.pollList[index].textEditingController
+                                    ?.text = value ?? "";
+                                homeController.update();
+                              },
                               filled: false),
                         ),
                         WidgetSpacer(

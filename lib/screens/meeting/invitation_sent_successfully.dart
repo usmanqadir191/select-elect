@@ -44,12 +44,12 @@ class InvitationSentSuccessfully extends StatelessWidget {
               height: 24.h,
             ),
             SizedBox(
-              width: 118.w,
+              width: 150.w,
               child: MainButton(
                   onTap: () {
                     // partyController.currentStep.value = 1;
                     // partyController.update();
-                    // Get.back();
+                    Get.back();
                     Get.back();
                     Get.back();
                   },

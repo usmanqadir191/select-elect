@@ -35,9 +35,22 @@ class OrderDetails extends StatelessWidget {
                     WidgetSpacer(
                       height: 12.h,
                     ),
-                    const CommonOrderDetailTile(
+                    CommonOrderDetailTile(
                         heading: AppTexts.placedOn,
-                        text: "Feb 14, 2023 · 03:12 PM"),
+                        text:
+                            "${functionToFormatTheDate(orderController.orderDetail!.createdBy ?? "", [
+                              "M",
+                              " ",
+                              "dd",
+                              ", ",
+                              "yyyy",
+                              " · ",
+                              "hh",
+                              ":",
+                              "nn",
+                              " ",
+                              "am",
+                            ])}"),
                     CommonOrderDetailTile(
                         heading: "${AppTexts.order} #",
                         text:

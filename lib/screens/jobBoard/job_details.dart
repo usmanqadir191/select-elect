@@ -61,7 +61,7 @@ class JobDetails extends StatelessWidget {
                             style: AppTextStyle.headingsH5,
                           ),
                           Text(
-                            "${jobController.myJobDetail?.city?.name ?? ""} , ${jobController.myJobDetail?.state?.state ?? ""} · ${postTimeFormat(jobController.myJobDetail?.createdAt ?? DateTime.now().toString())}",
+                            "${jobController.myJobDetail?.city?.name ?? ""}, ${jobController.myJobDetail?.state?.state ?? ""} · ${postTimeFormat(jobController.myJobDetail?.createdAt ?? DateTime.now().toString())}",
                             style: AppTextStyle.bodySmallRegular.copyWith(
                               color: AppColors.generalSecondary,
                             ),

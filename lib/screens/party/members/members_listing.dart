@@ -72,9 +72,9 @@ class MembersListing extends StatelessWidget {
                                   imagePath:
                                       "${memberController.globalMemberList?[index].profileImage}",
                                   title:
-                                      "${memberController.globalMemberList?[index].email}",
+                                      "${memberController.globalMemberList?[index].firstName != null && memberController.globalMemberList![index].firstName!.isNotEmpty ? ("${memberController.globalMemberList![index].firstName}${memberController.globalMemberList![index].lastName}") : memberController.globalMemberList?[index].email}",
                                   subTitle:
-                                      "${memberController.globalMemberList?[index].address}",
+                                      memberController.globalMemberList?[index].address,
                                   showArrowForward: true,
                                   isPending: memberController.globalMemberList?[index]
                                               .membersPivot?.status ==

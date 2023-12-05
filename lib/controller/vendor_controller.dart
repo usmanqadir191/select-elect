@@ -805,40 +805,54 @@ class VendorController extends GetxController
   }
 
   dataAssignmentToUpdateProduct(GlobalProductModel product) {
-    localCreateProduct.value.categoryId = product.categories
-        ?.where((element) =>
-            element.parentCategoryId == null || element.parentCategoryId == 0)
-        .toList()
-        .first
-        .id
-        ?.toString();
-    localCreateProduct.value.categoryName = product.categories
-        ?.where((element) =>
-            element.parentCategoryId == null || element.parentCategoryId == 0)
-        .toList()
-        .first
-        .title
-        ?.toString();
-    if (product.categories?.first.subCategories != null &&
-        product.categories!.first.subCategories!.isNotEmpty) {
-      localCreateProduct.value.subCategoryId = product
-          .categories?.first.subCategories
-          ?.where((element) =>
-              element.parentCategoryId != null && element.parentCategoryId != 0)
-          .toList()
-          .first
-          .id
-          ?.toString();
-      localCreateProduct.value.subCategoryName = product
-          .categories?.first.subCategories
-          ?.where((element) =>
-              element.parentCategoryId != null && element.parentCategoryId != 0)
-          .toList()
-          .first
-          .title
-          ?.toString();
+    // localCreateProduct.value.categoryId = product.subCategory
+    //     ?.where((element) =>
+    //         element.parentCategoryId == null || element.parentCategoryId == 0)
+    //     .toList()
+    //     .first
+    //     .id
+    //     ?.toString();
+    if (product.subCategory != null && product.subCategory!.isNotEmpty) {
+      localCreateProduct.value.categoryId = product.subCategory![0].parentCategory != null
+          ? product.subCategory![0].parentCategory?.id.toString()
+          : "";
+      localCreateProduct.value.categoryName =
+          product.subCategory![0].parentCategory != null
+              ? product.subCategory![0].parentCategory?.title
+              : "";
       update();
     }
+
+    // localCreateProduct.value.categoryName = product.categories
+    //     ?.where((element) =>
+    //         element.parentCategoryId == null || element.parentCategoryId == 0)
+    //     .toList()
+    //     .first
+    //     .title
+    //     ?.toString();
+    if (product.subCategory != null && product.subCategory!.isNotEmpty) {
+      localCreateProduct.value.subCategoryName = product.subCategory![0].title ?? "";
+      localCreateProduct.value.subCategoryId = product.subCategory![0].id.toString();
+      update();
+    }
+    // if (product.categories?.first.subCategories != null &&
+    //     product.categories!.first.subCategories!.isNotEmpty) {
+    //   localCreateProduct.value.subCategoryId = product.categories?.first.subCategories
+    //       ?.where((element) =>
+    //           element.parentCategoryId != null && element.parentCategoryId != 0)
+    //       .toList()
+    //       .first
+    //       .id
+    //       ?.toString();
+    //   localCreateProduct.value.subCategoryName = product.categories?.first.subCategories
+    //       ?.where((element) =>
+    //           element.parentCategoryId != null && element.parentCategoryId != 0)
+    //       .toList()
+    //       .first
+    //       .title
+    //       ?.toString();
+    //   update();
+    // }
 
     categoryController.text = localCreateProduct.value.categoryName ?? "";
     subCategoryController.text = localCreateProduct.value.subCategoryName ?? "";
