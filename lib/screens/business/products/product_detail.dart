@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -30,6 +32,7 @@ class ProductDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<CartController>(builder: (cartController) {
       return GetBuilder<VendorController>(builder: (vendorController) {
+        log("category--> ${vendorController.productDetail?.subCategory?[0].title}");
         return Scaffold(
           backgroundColor: AppColors.background,
           bottomNavigationBar: fromProfile == false
@@ -252,25 +255,27 @@ class ProductDetailsScreen extends StatelessWidget {
                                 )
                               ],
                             ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(vertical: 12.h),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    AppTexts.category,
-                                    style: AppTextStyle.bodyNormalRegular,
-                                  ),
-                                  Text(
-                                    "${(vendorController.productDetail?.categories?[0].parentCategoryId == null || vendorController.productDetail?.categories?[0].parentCategoryId == 0) ? (vendorController.productDetail?.categories?[0].title) : ''}",
-                                    style: AppTextStyle.bodyNormalRegular,
-                                  )
-                                ],
+                            if (vendorController
+                                    .productDetail?.subCategory?[0].parentCategory !=
+                                null)
+                              Padding(
+                                padding: EdgeInsets.symmetric(vertical: 12.h),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      AppTexts.category,
+                                      style: AppTextStyle.bodyNormalRegular,
+                                    ),
+                                    Text(
+                                      "${vendorController.productDetail?.subCategory?[0].parentCategory != null ? vendorController.productDetail?.subCategory![0].parentCategory?.title : ''}",
+                                      style: AppTextStyle.bodyNormalRegular,
+                                    )
+                                  ],
+                                ),
                               ),
-                            ),
                             if (vendorController.productDetail != null &&
-                                vendorController.productDetail?.categories != null &&
-                                vendorController.productDetail!.categories!.length > 1)
+                                vendorController.productDetail?.subCategory != null)
                               Padding(
                                 padding: EdgeInsets.symmetric(vertical: 4.h),
                                 child: Row(
@@ -281,7 +286,7 @@ class ProductDetailsScreen extends StatelessWidget {
                                       style: AppTextStyle.bodyNormalRegular,
                                     ),
                                     Text(
-                                      "${(vendorController.productDetail?.categories?[1].parentCategoryId != null || vendorController.productDetail?.categories?[1].parentCategoryId == 1) ? (vendorController.productDetail?.categories?[1].title) : ''}",
+                                      "${vendorController.productDetail?.subCategory![0].title ?? ''}",
                                       style: AppTextStyle.bodyNormalRegular,
                                     )
                                   ],

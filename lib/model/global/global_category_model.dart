@@ -3,6 +3,7 @@ class GlobalCategoryModel {
   int? parentCategoryId;
   String? title;
   String? categoryImage;
+  GlobalCategoryModel? parentCategory;
   List<GlobalCategoryModel>? subCategories;
   int? createdBy;
   int? updatedBy;
@@ -15,7 +16,7 @@ class GlobalCategoryModel {
       this.parentCategoryId,
       this.title,
       this.categoryImage,
-      this.subCategories,
+      this.parentCategory,
       this.createdBy,
       this.updatedBy,
       this.createdAt,
@@ -27,6 +28,9 @@ class GlobalCategoryModel {
     parentCategoryId = json['parent_category_id'];
     title = json['title'];
     categoryImage = json['category_image'];
+    parentCategory = json['parent_category'] != null
+        ? GlobalCategoryModel.fromJson(json['parent_category'])
+        : null;
     if (json['sub_categories'] != null) {
       subCategories = <GlobalCategoryModel>[];
       json['sub_categories'].forEach((v) {
@@ -46,6 +50,7 @@ class GlobalCategoryModel {
     data['parent_category_id'] = parentCategoryId;
     data['title'] = title;
     data['category_image'] = categoryImage;
+    data['parent_category'] = parentCategory;
     if (subCategories != null) {
       data['sub_categories'] = subCategories!.map((v) => v.toJson()).toList();
     }

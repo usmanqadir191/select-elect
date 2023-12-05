@@ -1272,4 +1272,28 @@ class HomeController extends GetxController
     Util.dismiss();
     update();
   }
+
+  checkPollOptionValidation() {
+    for (int i = 0; i < pollList.length; i++) {
+      if (pollList[i].textEditingController != null &&
+          pollList[i].textEditingController!.text.isEmpty) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  clearPollDataWhileGoingBack() {
+    pollExpireDate.clear();
+    pollExpireTime.clear();
+    pollCalenderPicker = DateTime.now();
+    createPostModel.value = CreatePostModel();
+    pollList = [];
+    pollList.add(LocalPollOption(
+        hintText: "Option 1", textEditingController: TextEditingController()));
+    pollList.add(LocalPollOption(
+        hintText: "Option 2", textEditingController: TextEditingController()));
+    update();
+  }
 }

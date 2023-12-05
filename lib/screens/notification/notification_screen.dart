@@ -19,6 +19,7 @@ import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/notification/component/notification_widget.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class NotificationScreen extends StatelessWidget {
@@ -198,6 +199,20 @@ class NotificationScreen extends StatelessWidget {
                       child: NotificationWidget(
                         imageUrl: notificationCon.notifications?[index].image,
                         title: notificationCon.notifications?[index].title,
+                        date: functionToFormatTheDate(
+                            notificationCon.notifications?[index].createdAt ?? "", [
+                          "M",
+                          " ",
+                          "dd",
+                          ", ",
+                          "yyyy",
+                          " at ",
+                          "hh",
+                          ":",
+                          "nn",
+                          " ",
+                          "am",
+                        ]),
                         description: notificationCon.notifications?[index].description,
                         unRead: notificationCon.notifications?[index].status ==
                                 NotificationStatuses.read.name

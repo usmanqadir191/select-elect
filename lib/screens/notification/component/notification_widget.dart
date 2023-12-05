@@ -60,7 +60,7 @@ class NotificationWidget extends StatelessWidget {
                   height: 2.h,
                 ),
                 Text(
-                  "Tue at 11:30 AM",
+                  date ?? "",
                   style: AppTextStyle.bodySmallRegular
                       .copyWith(color: AppColors.generalSecondary),
                 )

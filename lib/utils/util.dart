@@ -92,17 +92,19 @@ class Util {
     List<XFile>? pickedImages;
     if (source == ImageSource.gallery) {
       if (getMultiImages != true) {
-        XFile? image = await imagePicker.pickImage(source: ImageSource.gallery);
+        XFile? image =
+            await imagePicker.pickImage(source: ImageSource.gallery, imageQuality: 75);
         if (image != null) {
           pickedImages = [];
           pickedImages.add(image);
         }
       } else {
-        pickedImages = await imagePicker.pickMultiImage();
+        pickedImages = await imagePicker.pickMultiImage(imageQuality: 75);
       }
       return pickedImages;
     } else {
-      XFile? image = await imagePicker.pickImage(source: ImageSource.camera);
+      XFile? image =
+          await imagePicker.pickImage(source: ImageSource.camera, imageQuality: 75);
       if (image != null) {
         pickedImages = [];
         pickedImages.add(image);
