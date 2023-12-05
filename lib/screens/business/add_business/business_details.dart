@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -97,6 +99,9 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                 CommonDropdownFormField(
                   dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
                   label: AppTexts.state,
+                  value: vendorController
+                          .localAddVendor.value.vendorDetailModel?.stateName ??
+                      Get.find<AppConfigController>().states.first,
                   hintText: Text(
                     AppTexts.egArizona,
                     style: AppTextStyle.bodyNormalRegular
@@ -138,6 +143,8 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                 CommonDropdownFormField(
                   dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
                   label: AppTexts.city,
+                  value:
+                      vendorController.localAddVendor.value.vendorDetailModel?.cityName,
                   hintText: Text(
                     AppTexts.egArizona,
                     style: AppTextStyle.bodyNormalRegular
@@ -214,6 +221,8 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                 TextFieldTags(
                   textfieldTagsController: vendorController.tagController,
                   textSeparators: const [' ', ','],
+                  initialTags: vendorController
+                      .localAddVendor.value.vendorDetailModel?.servicesTag,
                   letterCase: LetterCase.normal,
                   validator: (String tag) {
                     if (vendorController.tagController!.getTags!.contains(tag)) {
@@ -221,7 +230,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                     }
                     return null;
                   },
-                  inputfieldBuilder: (context, tec, fn, error, onChanged, onSubmitted) {
+                  inputfieldBuilder: (context, tec, fn, error, onChanged, onSubmit) {
                     return ((context, sc, tags, onTagDelete) {
                       return TextField(
                         controller: tec,
@@ -307,10 +316,17 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                               : null,
                         ),
                         onChanged: (value) {
+                          // log("tags=---->${tags}");
+                          // log("tags=---->${value}");
+                          // vendorController.addUpVendorDetailToLocal(
+                          //     tags, VendorDetailEnums.services);
+                        },
+                        onSubmitted: (v) {
+                          onSubmit!(v);
+                          log(v.toString());
                           vendorController.addUpVendorDetailToLocal(
                               tags, VendorDetailEnums.services);
                         },
-                        onSubmitted: onSubmitted,
                       );
                     });
                   },

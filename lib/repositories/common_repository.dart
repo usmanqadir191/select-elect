@@ -526,7 +526,20 @@ class CommonRepository extends ApiHelper {
     try {
       dynamic resultData = await super.get(
           "get member",
-          Uri.parse("${super.getApiUrls()[getMembers]!}?page_id=$id"),
+          Uri.parse("${super.getApiUrls()[pageMember]!}?page_id=$id"),
+          super.getAuthHeader());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("get member repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  Future<GeneralResponseModel?> getMemberVolunteer(String id) async {
+    try {
+      dynamic resultData = await super.get(
+          "get member",
+          Uri.parse("${super.getApiUrls()[getMembersVolunteer]!}?page_id=$id"),
           super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {

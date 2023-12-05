@@ -28,20 +28,18 @@ class CommonDetailItem extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(8.r),
             child: CachedNetworkImage(
-              imageUrl: addBaseUrlToImagePath(imgUrl),
-              fit: BoxFit.cover,
-              height: 80.h,
-              width: 80.h,
-              progressIndicatorBuilder: (context, url, downloadProgress) => Container(
-                  color: AppColors.generalPlaceHolder,
-                  child: const Center(child: CircularProgressIndicator.adaptive())),
-              errorWidget: (context, url, error) => Image.asset(
-                AppAssets.candidate1,
+                imageUrl: addBaseUrlToImagePath(imgUrl),
+                fit: BoxFit.cover,
                 height: 80.h,
                 width: 80.h,
-                fit: BoxFit.cover,
-              ),
-            ),
+                progressIndicatorBuilder: (context, url, downloadProgress) => Container(
+                    color: AppColors.generalPlaceHolder,
+                    child: const Center(child: CircularProgressIndicator.adaptive())),
+                errorWidget: (context, url, error) => Container(
+                      height: 80.h,
+                      width: 80.h,
+                      color: AppColors.generalPlaceHolder,
+                    )),
           ),
           WidgetSpacer(
             width: 16.h,

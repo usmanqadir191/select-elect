@@ -151,6 +151,46 @@ class MemberController extends GetxController {
     update();
   }
 
+  getMemberVolunteerListApi({
+    bool updatePage = false,
+    String? pageId,
+  }) async {
+    try {
+      if (updatePage == true &&
+          memberPagination.currentPage! < memberPagination.lastPage!) {
+        memberPagination.currentPage = memberPagination.currentPage! + 1;
+      }
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().getMemberVolunteer(pageId ?? "");
+      if (generalResponseModel?.status?.success == true) {
+        if (memberPagination.currentPage == 1) {
+          globalMemberList = List<GlobalMemberModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalMemberModel.fromJson(e)))
+              .toList();
+          update();
+        } else {
+          globalMemberList = [];
+          globalMemberList?.addAll(List<GlobalMemberModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalMemberModel.fromJson(e)))
+              .toList());
+          update();
+        }
+        if (generalResponseModel?.globalPaginationModel != null) {
+          memberPagination = generalResponseModel!.globalPaginationModel!;
+        }
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get member => ${e.toString()}");
+    }
+    update();
+  }
+
   ///delete member
   deleteMemberRequest(String pageId, String userId) async {
     try {
