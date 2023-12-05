@@ -196,7 +196,7 @@ class AppConfigController extends GetxController implements GetxService {
   ///function to get state name from state id
   ///
   getStateNameFromId(int id) {
-    log("state id -> ${id}");
+    log("state id -> $id");
     for (GlobalStateModel state in states) {
       if (state.id == id) {
         return state.state;

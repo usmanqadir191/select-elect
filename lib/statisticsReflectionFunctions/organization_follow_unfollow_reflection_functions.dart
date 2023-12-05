@@ -20,12 +20,7 @@ class OrganizationFollowUnfollowReflectionFunctions {
       FollowablePlaces followablePlace, UserGlobal user,
       {bool? isUnfollow = false}) {
     if (isUnfollow!) {
-      if (followablePlace == FollowablePlaces.generalSearch ||
-          Get.find<DiscoverSearchController>().isGeneralSearch.isTrue) {
-        organizationUnfollowEffectOnGeneralSearch(user);
-      } else {
-        organizationUnfollowEffectOnDiscover(user);
-      }
+      organizationUnfollowEffectOnGeneralSearch(user);
       organizationUnfollowEffectFromDiscoverSeeAll(user);
       unfollowEffectOnNewsFeed(user);
       unfollowEffectOnOrganizationProfileDetails(user);
@@ -71,6 +66,7 @@ class OrganizationFollowUnfollowReflectionFunctions {
   ///unfollow effect on organization details
   ///
   static unfollowEffectOnOrganizationProfileDetails(UserGlobal user) {
+    log("un follow on organization profile details");
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
       partyController.partyDetail?.page?.user?.isFollowed = false;

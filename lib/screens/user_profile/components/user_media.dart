@@ -4,9 +4,9 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/profile_media.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
-import 'package:select_elect/screens/components/no_data_exists.dart';
 
 class UserMedia extends StatelessWidget {
   final int profileIndex;
@@ -64,15 +64,19 @@ class UserMedia extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return ProfileMediaWidget(
                       onTap: () {
-                        if (index % 2 == 0) {
-                          Get.toNamed(routeImagePostPreview);
-                        } else {
-                          mediaPreviewCon.videoURL.value =
-                              "https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4";
-                          mediaPreviewCon.update();
-                          mediaPreviewCon.initializePlayer();
-                          Get.toNamed(routeVideoPostPreview);
-                        }
+                        // if (index % 2 == 0) {
+                        Get.toNamed(routeImagePostPreview,
+                            arguments: profileViewController
+                                .userProfileDetailsList[profileIndex]
+                                .mediaListing![index]
+                                .mediaPath);
+                        // } else {
+                        //   mediaPreviewCon.videoURL.value =
+                        //       "https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4";
+                        //   mediaPreviewCon.update();
+                        //   mediaPreviewCon.initializePlayer();
+                        //   Get.toNamed(routeVideoPostPreview);
+                        // }
                       },
                       path: profileViewController
                           .userProfileDetailsList[profileIndex]

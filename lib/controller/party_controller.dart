@@ -1125,12 +1125,14 @@ class PartyController extends GetxController
   ///
   dataAssignmentToEditUpdateVerificationDocument(
       VerificationModel verificationModel) {
+    log("in data assignment");
     try {
       localVerificationModel.value.documentType =
           verificationModel.documentType ??
               VerificationDocumentsEnums.passport_id.name;
       localVerificationModel.value.documentValue =
           verificationModel.documentValue;
+      log("document value => ${localVerificationModel.value.documentValue}");
       localVerificationModel.value.id = verificationModel.id;
       localVerificationModel.value.pageId = verificationModel.pageId;
       localVerificationModel.value.comment = verificationModel.comment;
@@ -1138,6 +1140,7 @@ class PartyController extends GetxController
     } catch (e) {
       log("exception in => ${e.toString()}");
     }
+    log("document value => ${localVerificationModel.value.documentValue}");
     update();
   }
 
@@ -1241,7 +1244,8 @@ class PartyController extends GetxController
 
   ///get party detail request
   ///
-  getPartyDetailRequest(int id, {bool? isPrivate = false,bool? getOtherDetails = true}) async {
+  getPartyDetailRequest(int id,
+      {bool? isPrivate = false, bool? getOtherDetails = true}) async {
     try {
       GeneralResponseModel? generalResponseModel =
           await PartyRepository().getPartyDetailRepo(id);
@@ -1255,7 +1259,7 @@ class PartyController extends GetxController
               GlobalPartyDetailModel.fromJson(generalResponseModel?.data);
         }
         checkForDetailList(partyDetail);
-        if(getOtherDetails!) {
+        if (getOtherDetails!) {
           getAssociatedPoliticiansListingRequest(partyDetail!.id!);
           getPartyOrgTimelineListing(partyDetail!.page!.user!.id!,
               isPrivate: isPrivate);
@@ -1617,7 +1621,8 @@ class PartyController extends GetxController
 
   ///get organization detail request
   ///
-  getOrganizationDetailRequest(int id, {bool? isPrivate = false,getOtherDetails= true}) async {
+  getOrganizationDetailRequest(int id,
+      {bool? isPrivate = false, getOtherDetails = true}) async {
     try {
       GeneralResponseModel? generalResponseModel =
           await OrganizationRepository().getOrganizationDetailRepo(id);
@@ -1632,7 +1637,7 @@ class PartyController extends GetxController
         }
         checkForDetailList(partyDetail);
         update();
-        if(getOtherDetails!) {
+        if (getOtherDetails!) {
           getPartyOrgTimelineListing(partyDetail!.page!.user!.id!,
               isPrivate: isPrivate);
         }

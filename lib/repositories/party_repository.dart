@@ -18,13 +18,15 @@ class PartyRepository extends ApiHelper {
 
   ///add politician api function
   ///
-  Future<GeneralResponseModel?> createPartyRepo(AddPartyModel addPartyModel) async {
+  Future<GeneralResponseModel?> createPartyRepo(
+      AddPartyModel addPartyModel) async {
     Map<String, dynamic> body = <String, dynamic>{
       "name": addPartyModel.partyDetails.partyName,
       "level_id": addPartyModel.partyDetails.partyLevel?.id.toString(),
-      "party_affiliation_id": addPartyModel.partyDetails.partyAffiliation != null
-          ? addPartyModel.partyDetails.partyAffiliation!.id.toString()
-          : null,
+      "party_affiliation_id":
+          addPartyModel.partyDetails.partyAffiliation != null
+              ? addPartyModel.partyDetails.partyAffiliation!.id.toString()
+              : null,
       "ideology": addPartyModel.partyDetails.ideology?.id.toString(),
       "mission_statement": addPartyModel.partyDetails.missionStatement,
       "email": addPartyModel.partyContactInfo?.emails ?? [],
@@ -38,15 +40,16 @@ class PartyRepository extends ApiHelper {
       "page_type": PageTypeEnums.Political_Party.name.replaceAll("_", " ")
     };
     if (addPartyModel.partyDetails.partyLevel?.name?.toLowerCase() == "state") {
-      body.addAll({"state_id": addPartyModel.partyDetails.state?.id.toString()});
+      body.addAll(
+          {"state_id": addPartyModel.partyDetails.state?.id.toString()});
     } else if (addPartyModel.partyDetails.partyLevel?.name?.toLowerCase() ==
         "municipal") {
       body.addAll({
         "county_id": addPartyModel.partyDetails.county?.id.toString(),
       });
     }
-    dynamic resultData = await super.post(
-        "create party", super.getApiUrls()[createParty]!, super.getAuthHeader(), body);
+    dynamic resultData = await super.post("create party",
+        super.getApiUrls()[createParty]!, super.getAuthHeader(), body);
     log("createPartyDATAAAAA--->${resultData.toString()}");
     return GeneralResponseModel.fromJson(resultData);
   }
@@ -54,7 +57,8 @@ class PartyRepository extends ApiHelper {
   ///get parties listing api function
   ///
   Future<GeneralResponseModel?> getMyPartiesRepo(
-      {Map<String, dynamic>? queryParams = ApiHelper.defaultQueryParams}) async {
+      {Map<String, dynamic>? queryParams =
+          ApiHelper.defaultQueryParams}) async {
     dynamic resultData = await super.get(
         "get my parties",
         super.getApiUrls()[getMyParties]!.replace(queryParameters: queryParams),
@@ -65,8 +69,10 @@ class PartyRepository extends ApiHelper {
   ///get party detail api function
   ///
   Future<GeneralResponseModel?> getPartyDetailRepo(int id) async {
-    dynamic resultData = await super.get("get party detail",
-        Uri.parse("${super.getApiUrls()[getPartyDetail]!}$id"), super.getAuthHeader());
+    dynamic resultData = await super.get(
+        "get party detail",
+        Uri.parse("${super.getApiUrls()[getPartyDetail]!}$id"),
+        super.getAuthHeader());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -78,17 +84,21 @@ class PartyRepository extends ApiHelper {
       "name": updatePartyModel.partyDetails.partyName,
       "level_id": updatePartyModel.partyDetails.partyLevel?.id,
       "party_affiliation_id":
-          updatePartyModel.partyDetails.partyAffiliation?.id.toString(),
-      "ideology": updatePartyModel.partyDetails.organizationIdeology?.name.toString(),
+          updatePartyModel.partyDetails.affiliation?.id.toString(),
+      "ideology": updatePartyModel.partyDetails.ideology?.id.toString(),
       "address": updatePartyModel.partyDetails.address,
       "about": updatePartyModel.partyDetails.about,
       "mission_statement": updatePartyModel.partyDetails.missionStatement,
       "page_type": PageTypeEnums.Political_Party.name.replaceAll("_", " ")
     };
-    if (updatePartyModel.partyDetails.partyLevel?.name?.toLowerCase() == "state") {
-      body.addAll({"state_id": updatePartyModel.partyDetails.state?.id.toString()});
+    if (updatePartyModel.partyDetails.partyLevel?.name?.toLowerCase() ==
+        "state") {
+      body.addAll(
+          {"state_id": updatePartyModel.partyDetails.state?.id.toString()});
     } else if (updatePartyModel.partyDetails.partyLevel?.name?.toLowerCase() ==
         "municipal") {
+      body.addAll(
+          {"state_id": updatePartyModel.partyDetails.state?.id.toString()});
       body.addAll({
         "county_id": updatePartyModel.partyDetails.county?.id.toString(),
       });
@@ -128,7 +138,8 @@ class PartyRepository extends ApiHelper {
   ///get Associated Politician
 
   Future<GeneralResponseModel?> getAssociatePolitician(
-      {Map<String, dynamic>? queryParams = ApiHelper.defaultQueryParams}) async {
+      {Map<String, dynamic>? queryParams =
+          ApiHelper.defaultQueryParams}) async {
     dynamic resultData = await super.get(
         "get party Associated Politicians",
         super

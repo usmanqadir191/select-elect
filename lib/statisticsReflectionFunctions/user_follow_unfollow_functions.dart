@@ -70,7 +70,6 @@ class UserFollowUnfollowReflectionFunctions {
   ///unfollow effect on user's details screen
   ///
   static unfollowEffectOnUserProfileDetails(UserGlobal user) {
-    print(user.toJson());
     if (Get.find<UserController>().userModel.value.id == user.id) {
       Get.find<UserController>().userModel.value.followingsCount =
           Get.find<UserController>().userModel.value.followingsCount! - 1;
@@ -367,7 +366,6 @@ class UserFollowUnfollowReflectionFunctions {
   ///follow effect on current user's states
   ///
   static followEffectOnUserProfileDetails(UserGlobal user) {
-    print(user.toJson());
     try {
       if (Get.find<UserController>().userModel.value.id == user.id) {
         Get.find<UserController>().userModel.value.followingsCount =

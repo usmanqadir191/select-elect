@@ -18,12 +18,7 @@ class PartyFollowUnfollowReflectionFunctions {
       FollowablePlaces followablePlace, UserGlobal user,
       {bool? isUnfollow = false}) {
     if (isUnfollow!) {
-      if (followablePlace == FollowablePlaces.generalSearch ||
-          Get.find<DiscoverSearchController>().isGeneralSearch.isTrue) {
-        partyUnfollowEffectOnGeneralSearch(user);
-      } else {
-        partyFollowEffectOnDiscoverSearch(user);
-      }
+      partyUnfollowEffectOnGeneralSearch(user);
       partyUnfollowEffectFromDiscoverSeeAll(user);
       partyUnfollowEffectOnDiscover(user);
       unfollowEffectOnNewsFeed(user);
@@ -62,8 +57,8 @@ class PartyFollowUnfollowReflectionFunctions {
       log("un follow in general search every");
       if (element.page?.user?.id == user.id) {
         element.page?.user?.isFollowed = false;
-        // element.page?.user?.followersCount =
-        //     (element.page?.user?.followersCount ?? 0) - 1;
+        element.page?.user?.followersCount =
+            (element.page?.user?.followersCount ?? 0) - 1;
       }
       discoverSearchController.update();
       return true;
@@ -76,9 +71,11 @@ class PartyFollowUnfollowReflectionFunctions {
     log("unfollow profile details");
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
-      partyController.partyDetail?.page?.user?.isFollowed = false;
-      partyController.partyDetail?.page?.user?.followersCount =
-          (partyController.partyDetail?.page?.user?.followersCount ?? 0) - 1;
+      // log("followers count => ${partyController.partyDetail?.page?.user?.followersCount}");
+      // partyController.partyDetail?.page?.user?.isFollowed = false;
+      // partyController.partyDetail?.page?.user?.followersCount =
+      //     (partyController.partyDetail?.page?.user?.followersCount ?? 0) - 1;
+      // log("followers count => ${partyController.partyDetail?.page?.user?.followersCount}");
       partyController.update();
     }
   }
