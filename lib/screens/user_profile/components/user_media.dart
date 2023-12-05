@@ -7,7 +7,6 @@ import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/profile_media.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
-import 'package:select_elect/screens/components/no_data_exists.dart';
 
 class UserMedia extends StatelessWidget {
   final int profileIndex;
