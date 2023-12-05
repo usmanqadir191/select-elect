@@ -27,9 +27,7 @@ class JobSearch extends StatelessWidget {
                 totalItems: 6,
               ),
             )
-          else if (discoverController
-                  .discoverSearchModel?.jobsSearch?.isEmpty ??
-              true)
+          else if (discoverController.discoverSearchModel?.jobsSearch?.isEmpty ?? true)
             const Expanded(
               child: Align(
                   alignment: Alignment.center,
@@ -41,8 +39,7 @@ class JobSearch extends StatelessWidget {
           else
             Expanded(
               child: ListView.builder(
-                  itemCount: discoverController
-                      .discoverSearchModel!.jobsSearch!.length,
+                  itemCount: discoverController.discoverSearchModel!.jobsSearch!.length,
                   shrinkWrap: true,
                   padding: EdgeInsets.symmetric(horizontal: 16.h),
                   physics: const NeverScrollableScrollPhysics(),
@@ -51,25 +48,25 @@ class JobSearch extends StatelessWidget {
                       onTap: () {
                         Get.put(JobBoardController(isPrivate: false.obs));
                         Get.find<JobBoardController>().getJobDetailRequest(
-                            discoverController.discoverSearchModel!
-                                    .jobsSearch![index].id ??
+                            discoverController
+                                    .discoverSearchModel!.jobsSearch![index].id ??
                                 0);
                         Get.toNamed(routeJobDetail)
                             ?.then((value) => Get.delete<JobBoardController>());
                       },
                       child: CommonJobCard(
-                          title: discoverController.discoverSearchModel!
-                                  .jobsSearch![index].title ??
+                          title: discoverController
+                                  .discoverSearchModel!.jobsSearch![index].title ??
                               "",
                           cityState:
                               "${discoverController.discoverSearchModel!.jobsSearch![index].city?.name ?? ""} , ${discoverController.discoverSearchModel!.jobsSearch![index].state?.state ?? ""} · ${postTimeFormat(discoverController.discoverSearchModel!.jobsSearch![index].createdAt ?? DateTime.now().toString())} ",
-                          field: discoverController.discoverSearchModel!
-                                  .jobsSearch![index].jobCategory ??
+                          field: discoverController
+                                  .discoverSearchModel!.jobsSearch![index].jobCategory ??
                               "",
                           salary:
                               "${discoverController.discoverSearchModel!.jobsSearch![index].minSalary}-${discoverController.discoverSearchModel!.jobsSearch![index].maxSalary}/ ${discoverController.discoverSearchModel!.jobsSearch![index].salaryType}",
-                          jobType: discoverController.discoverSearchModel!
-                                  .jobsSearch![index].jobType ??
+                          jobType: discoverController
+                                  .discoverSearchModel!.jobsSearch![index].jobType ??
                               "",
                           userName: discoverController.discoverSearchModel!
                                   .jobsSearch![index].user?.firstName ??
@@ -78,7 +75,7 @@ class JobSearch extends StatelessWidget {
                                   .jobsSearch![index].user?.profileImage ??
                               "",
                           applyOnTap: () {
-                            Get.toNamed(routeApplyJob);
+                            // Get.toNamed(routeApplyJob);
                           }),
                     );
                   }),

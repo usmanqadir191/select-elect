@@ -16,10 +16,8 @@ class UserMedia extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
-      return GetBuilder<ProfileViewController>(
-          builder: (profileViewController) {
-        if (profileViewController
-                .userProfileDetailsList[profileIndex].timelineListing ==
+      return GetBuilder<ProfileViewController>(builder: (profileViewController) {
+        if (profileViewController.userProfileDetailsList[profileIndex].timelineListing ==
             null) {
           return const Column(
             children: [
@@ -53,8 +51,7 @@ class UserMedia extends StatelessWidget {
               Expanded(
                 child: GridView.builder(
                   controller: profileViewController
-                      .userProfileDetailsList[profileIndex]
-                      .mediaScrollController,
+                      .userProfileDetailsList[profileIndex].mediaScrollController,
                   physics: const ClampingScrollPhysics(),
                   gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                       mainAxisSpacing: 2.h,
@@ -64,27 +61,23 @@ class UserMedia extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return ProfileMediaWidget(
                       onTap: () {
-                        if (index % 2 == 0) {
-                          Get.toNamed(routeImagePostPreview);
-                        } else {
-                          mediaPreviewCon.videoURL.value =
-                              "https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4";
-                          mediaPreviewCon.update();
-                          mediaPreviewCon.initializePlayer();
-                          Get.toNamed(routeVideoPostPreview);
-                        }
+                        // if (index % 2 == 0) {
+                        //   Get.toNamed(routeImagePostPreview);
+                        // } else {
+                        //   mediaPreviewCon.videoURL.value =
+                        //       "https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4";
+                        //   mediaPreviewCon.update();
+                        //   mediaPreviewCon.initializePlayer();
+                        //   Get.toNamed(routeVideoPostPreview);
+                        // }
                       },
-                      path: profileViewController
-                          .userProfileDetailsList[profileIndex]
-                          .mediaListing![index]
-                          .mediaPath,
+                      path: profileViewController.userProfileDetailsList[profileIndex]
+                          .mediaListing![index].mediaPath,
                       isVideo: false,
                     );
                   },
                   itemCount: profileViewController
-                          .userProfileDetailsList[profileIndex]
-                          .mediaListing
-                          ?.length ??
+                          .userProfileDetailsList[profileIndex].mediaListing?.length ??
                       0,
                 ),
               ),

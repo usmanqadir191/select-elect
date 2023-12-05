@@ -80,7 +80,7 @@ class OrderListing extends StatelessWidget {
                                                   "\n",
                                                   "hh",
                                                   ":",
-                                                  "nn",
+                                                  "m",
                                                   " ",
                                                   "am",
                                                 ])}",
@@ -138,9 +138,14 @@ class OrderListing extends StatelessWidget {
                                                 },
                                                 avatars: orderController
                                                     .globalOrderList![index].orderItems!
+                                                    .where((element) =>
+                                                        element.product != null)
                                                     .map((e) => NetworkImage(
-                                                        addBaseUrlToImagePath(e.product!
-                                                            .medias!.first.mediaPath!)))
+                                                        addBaseUrlToImagePath(
+                                                            e.product != null
+                                                                ? e.product!.medias!.first
+                                                                    .mediaPath!
+                                                                : "")))
                                                     .toList(),
                                                 // [
                                                 //   for (var n = 0; n < 10; n++)
@@ -201,16 +206,28 @@ class OrderListing extends StatelessWidget {
                                       WidgetSpacer(
                                         height: 8.h,
                                       ),
-                                      Text(
-                                        AppTexts.note,
-                                        style: AppTextStyle.captionRegular,
-                                      ),
-                                      Text(
-                                        "${orderController.globalOrderList?[index].inquiry?.note}",
-                                        style: AppTextStyle.bodyNormalRegular,
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
+                                      if (orderController
+                                                  .globalOrderList?[index].inquiry !=
+                                              null &&
+                                          orderController.globalOrderList?[index].inquiry!
+                                                  .note !=
+                                              null)
+                                        Text(
+                                          AppTexts.note,
+                                          style: AppTextStyle.captionRegular,
+                                        ),
+                                      if (orderController
+                                                  .globalOrderList?[index].inquiry !=
+                                              null &&
+                                          orderController.globalOrderList?[index].inquiry!
+                                                  .note !=
+                                              null)
+                                        Text(
+                                          "${orderController.globalOrderList?[index].inquiry?.note}",
+                                          style: AppTextStyle.bodyNormalRegular,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
                                     ],
                                   ),
                                 ),

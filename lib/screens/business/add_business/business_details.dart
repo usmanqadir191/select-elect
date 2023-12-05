@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -40,6 +42,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
+      log("city --> ${vendorController.localAddVendor.value.vendorDetailModel?.cityName?.toJson()}");
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: widget.showAppBar == true
@@ -97,6 +100,9 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                 CommonDropdownFormField(
                   dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
                   label: AppTexts.state,
+                  value: vendorController
+                          .localAddVendor.value.vendorDetailModel?.stateName ??
+                      Get.find<AppConfigController>().states.first,
                   hintText: Text(
                     AppTexts.egArizona,
                     style: AppTextStyle.bodyNormalRegular
@@ -138,6 +144,8 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                 CommonDropdownFormField(
                   dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
                   label: AppTexts.city,
+                  value:
+                      vendorController.localAddVendor.value.vendorDetailModel?.cityName,
                   hintText: Text(
                     AppTexts.egArizona,
                     style: AppTextStyle.bodyNormalRegular
