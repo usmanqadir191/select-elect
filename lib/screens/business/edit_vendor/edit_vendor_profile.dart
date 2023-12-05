@@ -201,19 +201,19 @@ class EditVendorProfile extends StatelessWidget {
                   Get.toNamed(routeVendorContactInfo, arguments: true);
                 },
               ),
-              if (vendorController.vendorOrBusinessDetail?.page?.isOfficial != 1)
-                EditProfileOfListItem(
-                  heading: AppTexts.verifyDocument,
-                  items: AppTexts.makeYourPageOfficial,
-                  onTap: () {
-                    if (vendorController.vendorOrBusinessDetail?.page?.pageDocument !=
-                        null) {
-                      vendorController.dataAssignmentToEditUpdateVerificationDocument(
-                          vendorController.vendorOrBusinessDetail!.page!.pageDocument!);
-                    }
-                    Get.toNamed(routeVendorVerificationDocs, arguments: true);
-                  },
-                ),
+              // if (vendorController.vendorOrBusinessDetail?.page?.isOfficial != 1)
+              //   EditProfileOfListItem(
+              //     heading: AppTexts.verifyDocument,
+              //     items: AppTexts.makeYourPageOfficial,
+              //     onTap: () {
+              //       if (vendorController.vendorOrBusinessDetail?.page?.pageDocument !=
+              //           null) {
+              //         vendorController.dataAssignmentToEditUpdateVerificationDocument(
+              //             vendorController.vendorOrBusinessDetail!.page!.pageDocument!);
+              //       }
+              //       Get.toNamed(routeVendorVerificationDocs, arguments: true);
+              //     },
+              //   ),
               WidgetSpacer(
                 height: 16.h,
               ),

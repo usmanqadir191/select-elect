@@ -289,7 +289,9 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         update();
         break;
       case VendorDetailEnums.services:
-        localAddVendor.value.vendorDetailModel?.servicesTag = value;
+        // localAddVendor.value.vendorDetailModel?.servicesTag = value;
+        localAddVendor.value.vendorDetailModel?.servicesTag?.add(value);
+        localAddVendor.value.vendorDetailModel?.servicesTag?.add(value);
         update();
         break;
       case VendorDetailEnums.unionShop:
@@ -756,6 +758,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           .getCityObjectFromStateFromId(
               vendorOrBusinessDetail?.stateId ?? 0, vendorOrBusinessDetail?.cityId ?? 0);
       localAddVendor.value.vendorDetailModel?.cityId = vendorOrBusinessDetail?.cityId;
+      localAddVendor.value.vendorDetailModel?.servicesTag =
+          vendorOrBusinessDetail?.page?.tags?.map((e) => e.name ?? "").toList();
       localAddVendor.value.vendorContactInfo?.address =
           vendorOrBusinessDetail?.page?.address;
       localAddVendor.value.vendorDetailModel?.about = vendorOrBusinessDetail?.page?.about;

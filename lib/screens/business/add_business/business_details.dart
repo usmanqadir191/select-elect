@@ -42,7 +42,6 @@ class _BusinessDetailsState extends State<BusinessDetails> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
-      log("city --> ${vendorController.localAddVendor.value.vendorDetailModel?.cityName?.toJson()}");
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: widget.showAppBar == true
@@ -222,6 +221,8 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                 TextFieldTags(
                   textfieldTagsController: vendorController.tagController,
                   textSeparators: const [' ', ','],
+                  initialTags: vendorController
+                      .localAddVendor.value.vendorDetailModel?.servicesTag,
                   letterCase: LetterCase.normal,
                   validator: (String tag) {
                     if (vendorController.tagController!.getTags!.contains(tag)) {
@@ -229,7 +230,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                     }
                     return null;
                   },
-                  inputfieldBuilder: (context, tec, fn, error, onChanged, onSubmitted) {
+                  inputfieldBuilder: (context, tec, fn, error, onChanged, onSubmit) {
                     return ((context, sc, tags, onTagDelete) {
                       return TextField(
                         controller: tec,
@@ -315,10 +316,17 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                               : null,
                         ),
                         onChanged: (value) {
+                          // log("tags=---->${tags}");
+                          // log("tags=---->${value}");
+                          // vendorController.addUpVendorDetailToLocal(
+                          //     tags, VendorDetailEnums.services);
+                        },
+                        onSubmitted: (v) {
+                          onSubmit!(v);
+                          log(v.toString());
                           vendorController.addUpVendorDetailToLocal(
                               tags, VendorDetailEnums.services);
                         },
-                        onSubmitted: onSubmitted,
                       );
                     });
                   },
