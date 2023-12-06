@@ -42,7 +42,7 @@ class CreatePoll extends StatelessWidget {
                         homeController
                             .createPostRequest(homeController.createPostModel.value);
                       } else {
-                        Util.showToast("2 options required for poll");
+                        Util.showToast("2 options required ");
                       }
                     },
                     padding: EdgeInsets.symmetric(vertical: 1.h, horizontal: 6.w),

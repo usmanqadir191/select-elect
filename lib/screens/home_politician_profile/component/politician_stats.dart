@@ -122,8 +122,8 @@ class PoliticianStats extends StatelessWidget {
                             children: <TextSpan>[
                               TextSpan(
                                   text: county != null ? " ·  $county" : "",
-                                  style: AppTextStyle.captionRegular.copyWith(
-                                      color: AppColors.generalSecondary)),
+                                  style: AppTextStyle.captionRegular
+                                      .copyWith(color: AppColors.generalSecondary)),
                             ],
                           ),
                         ),
@@ -173,8 +173,7 @@ class PoliticianStats extends StatelessWidget {
                   Expanded(
                     child: GestureDetector(
                         onTap: endorsementOnTap,
-                        child: commonStateCount(
-                            AppTexts.endorsements, endorsements)),
+                        child: commonStateCount(AppTexts.endorsements, endorsements)),
                   ),
                   if (isPrivateView!)
 
@@ -182,8 +181,7 @@ class PoliticianStats extends StatelessWidget {
                     Expanded(
                       child: GestureDetector(
                           onTap: endorseByOnTap,
-                          child: commonStateCount(
-                              AppTexts.endorsed, endorsedCount)),
+                          child: commonStateCount(AppTexts.endorsed, endorsedCount)),
                     ),
 
                   if (!isPrivateView!)
@@ -201,8 +199,7 @@ class PoliticianStats extends StatelessWidget {
                     Expanded(
                       child: GestureDetector(
                           onTap: isPrivateView! ? volunteerOnTap : null,
-                          child: commonStateCount(
-                              AppTexts.volunteers, volunteers)),
+                          child: commonStateCount(AppTexts.volunteers, volunteers)),
                     ),
                 ],
               ),
@@ -225,8 +222,7 @@ class PoliticianStats extends StatelessWidget {
                     Expanded(
                       child: GestureDetector(
                           onTap: isPrivateView! ? volunteerOnTap : null,
-                          child: commonStateCount(
-                              AppTexts.volunteers, volunteers)),
+                          child: commonStateCount(AppTexts.volunteers, volunteers)),
                     ),
                     const Expanded(child: SizedBox())
                   ],
@@ -247,9 +243,7 @@ class PoliticianStats extends StatelessWidget {
                   children: [
                     Expanded(
                       child: MainButton(
-                          title: isFollowed! == 1
-                              ? AppTexts.unfollow
-                              : AppTexts.follow,
+                          title: isFollowed! == 1 ? AppTexts.unfollow : AppTexts.follow,
                           isActive: true,
                           titleStyle: AppTextStyle.bodySmallBold
                               .copyWith(color: AppColors.background),
@@ -260,9 +254,7 @@ class PoliticianStats extends StatelessWidget {
                     ),
                     Expanded(
                       child: MainButton(
-                          title: isEndorsed!
-                              ? AppTexts.endorsed
-                              : AppTexts.endorse,
+                          title: isEndorsed! ? AppTexts.endorsed : AppTexts.endorse,
                           isActive: true,
                           isOutlined: true,
                           titleStyle: AppTextStyle.bodySmallBold
@@ -273,9 +265,7 @@ class PoliticianStats extends StatelessWidget {
                       width: 8.w,
                     ),
                     CommonIconButton(
-                        svg: isLiked == 1
-                            ? AppAssets.likedSvg
-                            : AppAssets.linkSvg,
+                        svg: isLiked == 1 ? AppAssets.likedSvg : AppAssets.linkSvg,
                         onTap: likeOnTap ?? () {}),
                   ],
                 ),
@@ -298,8 +288,7 @@ class PoliticianStats extends StatelessWidget {
                   height: 40.h,
                   isOutlined: false,
                   color: AppColors.secondary500,
-                  titleStyle: AppTextStyle.bodySmallBold
-                      .copyWith(color: AppColors.white),
+                  titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                   onTap: becomeVolunteerOnTap),
             ),
           )
@@ -318,36 +307,61 @@ class PoliticianStats extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
             ),
           ),
-        if ((isPrivateView ?? false) &&
-            isPolitician == true &&
-            isOfficial == false)
+        if ((isPrivateView ?? false) && isPolitician == true && isOfficial == false)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
             child: SizedBox(
-              height: 52.h,
+              height: 40.h,
               width: double.infinity,
-              child: MainButton(
-                  onTap: removeCandidacyOnTap ??
-                      () {
-                        Get.find<AppConfigController>().positionStates = [];
-                        Get.find<PoliticianController>()
-                            .localAnnounceCandidacy
-                            .value = AnnounceCandidacyModel();
-                        Get.find<AppConfigController>()
-                            .getCandidacyRelatedData();
-                        Get.find<AppConfigController>().positions = [];
-                        Get.find<AppConfigController>().update();
-                        Get.toNamed(routeAnnounceCandidacy, arguments: true);
+              child: Row(
+                children: [
+                  Expanded(
+                    child: MainButton(
+                        onTap: removeCandidacyOnTap ??
+                            () {
+                              Get.find<AppConfigController>().positionStates = [];
+                              Get.find<PoliticianController>()
+                                  .localAnnounceCandidacy
+                                  .value = AnnounceCandidacyModel();
+                              Get.find<AppConfigController>().getCandidacyRelatedData();
+                              Get.find<AppConfigController>().positions = [];
+                              Get.find<AppConfigController>().update();
+                              Get.toNamed(routeAnnounceCandidacy, arguments: true);
+                            },
+                        isActive: true,
+                        color: removeCandidacyOnTap != null
+                            ? AppColors.statesError500
+                            : AppColors.primary,
+                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
+                        title: removeCandidacyOnTap != null
+                            ? AppTexts.removeCandidacy
+                            : AppTexts.announceCandidacy),
+                  ),
+                  WidgetSpacer(
+                    width: 8.w,
+                  ),
+                  if (removeCandidacyOnTap != null)
+                    Expanded(
+                        child: MainButton(
+                      onTap: () {
+                        // Get.find<AppConfigController>().positionStates = [];
+                        // Get.find<PoliticianController>()
+                        //     .localAnnounceCandidacy
+                        //     .value = AnnounceCandidacyModel();
+                        // Get.find<AppConfigController>().getCandidacyRelatedData();
+                        // Get.find<AppConfigController>().positions = [];
+                        // Get.find<AppConfigController>().update();
+                        Get.toNamed(
+                          routeIntroduceCampaign,
+                        );
                       },
-                  isActive: true,
-                  color: removeCandidacyOnTap != null
-                      ? AppColors.statesError500
-                      : AppColors.primary,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
-                  title: removeCandidacyOnTap != null
-                      ? AppTexts.removeCandidacy
-                      : AppTexts.announceCandidacy),
+                      isActive: true,
+                      color: AppColors.primary,
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
+                      title: AppTexts.createCampaign,
+                    ))
+                ],
+              ),
             ),
           ),
       ],
@@ -365,8 +379,7 @@ class PoliticianStats extends StatelessWidget {
         ),
         Text(
           title,
-          style: AppTextStyle.captionRegular
-              .copyWith(color: AppColors.generalSecondary),
+          style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
           maxLines: 1,
         ),
       ],

@@ -40,7 +40,7 @@ class AddPartySubmitSuccess extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               Text(
-                AppTexts.applicationSubmittedDetail,
+                AppTexts.partyApplicationSubmittedDetail,
                 style:
                     AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp, height: 1.6),
                 textAlign: TextAlign.center,

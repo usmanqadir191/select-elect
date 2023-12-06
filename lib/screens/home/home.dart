@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/discover_controller.dart';
@@ -11,24 +12,54 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/home/home_drawer.dart';
 import 'package:select_elect/screens/home/home_find_ballot/home_find_ballot.dart';
 import 'package:select_elect/screens/home/home_newsfeed/home_news_feed.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-
+  HomeScreen({
+    super.key,
+  });
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
       return Scaffold(
         backgroundColor: AppColors.background,
         resizeToAvoidBottomInset: false,
+        key: _key,
+        drawer: Drawer(
+          child: HomeDrawer(),
+        ),
         appBar: customAppBar(
           showBackButton: false,
           title: AppTexts.home,
-          titleSpacing: 16.w,
+          titleSpacing: 0.w,
           centerTitle: false,
+          leadingWidth: 46.w,
+          leadingWidget: GestureDetector(
+            onTap: () {
+              _key.currentState?.openDrawer();
+            },
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                WidgetSpacer(
+                  width: 16.w,
+                ),
+                SvgPicture.asset(
+                  AppAssets.menuBurgerSvg,
+                  width: 16.w,
+                  height: 16.w,
+                  fit: BoxFit.scaleDown,
+                ),
+                WidgetSpacer(
+                  width: 12.w,
+                ),
+              ],
+            ),
+          ),
           actions: [
             AppBarActionButton(
                 onTap: () {

@@ -266,6 +266,8 @@ class AppTexts {
   static const String applicationSubmitted = "Application submitted";
   static const String applicationSubmittedDetail =
       "Your application has been submitted for review. Candidate will be created after approval";
+  static const String partyApplicationSubmittedDetail =
+      "Your application has been submitted for review. Party will be created after approval";
   static const String goToPoliticians = "Go to Politicians";
   static const String citizenCheckMark =
       "To continue! Please confirm you are a USA citizen";
@@ -731,4 +733,19 @@ class AppTexts {
   static const youDontHaveAnyMember = "You don’t have any members";
   static const pressThePlusToAddMember =
       "Press the plus button on the top to add your own members";
+  static const createCampaign = "Create Campaign";
+  static const createACampaign = "Create a Campaign";
+  static const createCampaignGuideLine =
+      "This form takes few minutes to fill. Please ensure you are providing correct information. Once the form is submitted, we’ll review it.\n\n"
+      "You’ll be filling out following information\n\n"
+      "1. Campaign Details\n"
+      "2. Profile and cover photo¬\n";
+  static const campaignDetail = "Campaign Details";
+  static const campaignName = "Campaign Name";
+  static const websiteLink = "Website Link";
+  static const bankAccountNumber = "Bank Account Number";
+  static const viewCampaign = "View Campaign";
+  static const campaignCreated = "Campaign created";
+  static const yourCampaignIsCreatedSuccess = "Your campaign is created successfully";
+  static const runBY = "Run by";
 }

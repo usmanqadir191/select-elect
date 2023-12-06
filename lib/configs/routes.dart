@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/Order_Controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
+import 'package:select_elect/controller/campaign_controller.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
@@ -48,6 +49,10 @@ import 'package:select_elect/screens/business/products/product_detail.dart';
 import 'package:select_elect/screens/business/products/product_search/product_search.dart';
 import 'package:select_elect/screens/business/view_vendor_profile/vendor_all_stats/vendor_stats.dart';
 import 'package:select_elect/screens/business/view_vendor_profile/view_vendor.dart';
+import 'package:select_elect/screens/campaign/add_campaign/add_new_campaign.dart';
+import 'package:select_elect/screens/campaign/add_campaign/campaign_created_success.dart';
+import 'package:select_elect/screens/campaign/add_campaign/introduce_campaign.dart';
+import 'package:select_elect/screens/campaign/view_campaign/view_campaign_screen.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/discover/search.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/add_new_event.dart';
@@ -273,6 +278,12 @@ const routeEventScreen = "/routeEventScreen";
 const routeAddNewEvent = "/routeAddNewEvent";
 const routeEventAddedSuccess = "/routeEventAddedSuccess";
 
+///Campaign
+const routeIntroduceCampaign = "/routeIntroduceCampaign";
+const routeAddNewCampaign = "/routeAddNewCampaign";
+const routeCampaignCreatedSuccess = "/routeCampaignCreatedSuccess";
+const routeViewCampaignScreen = "/routeViewCampaignScreen";
+
 class Routes {
   static final routes = [
     GetPage(
@@ -293,7 +304,7 @@ class Routes {
         })),
     GetPage(
       name: routeHome,
-      page: () => const TKDismiss(HomeScreen()),
+      page: () => TKDismiss(HomeScreen()),
     ),
     GetPage(
         name: routeOTP,
@@ -880,6 +891,26 @@ class Routes {
     GetPage(
       name: routeEventAddedSuccess,
       page: () => const TKDismiss(EventAddedSuccess()),
+    ),
+    GetPage(
+        name: routeIntroduceCampaign,
+        page: () => const TKDismiss(IntroduceCampaign()),
+        binding: BindingsBuilder(() {
+          Get.put(CampaignController());
+        })),
+    GetPage(
+      name: routeAddNewCampaign,
+      page: () => const TKDismiss(AddNewCampaign()),
+    ),
+    GetPage(
+      name: routeCampaignCreatedSuccess,
+      page: () => const TKDismiss(CampaignCreatedSuccess()),
+    ),
+    GetPage(
+      name: routeViewCampaignScreen,
+      page: () => TKDismiss(ViewCampaignScreen(
+        isPrivateView: Get.arguments as bool,
+      )),
     ),
   ];
 }
