@@ -147,6 +147,22 @@ class PartyController extends GetxController
     update();
   }
 
+  ///function to refresh the profile
+  ///
+  refreshThePartyProfile({bool? isPrivate = false}) async {
+    getPartyDetailRequest(partyDetail!.id!,
+        isPrivate: isPrivate, getOtherDetails: false);
+    return;
+  }
+
+  ///function to refresh the profile
+  ///
+  refreshTheOrganizationProfile({bool? isPrivate = false}) async {
+    getOrganizationDetailRequest(partyDetail!.id!,
+        isPrivate: isPrivate, getOtherDetails: true);
+    return;
+  }
+
   String? checkForAddPoliticianButtonState() {
     if (isParty.isTrue) {
       if (currentStep.value == 1 || currentStep.value == 2) {

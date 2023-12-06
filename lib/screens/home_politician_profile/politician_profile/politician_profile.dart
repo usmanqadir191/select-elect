@@ -412,13 +412,26 @@ class PoliticianProfile extends StatelessWidget {
                               Expanded(
                                 child: TabBarView(
                                   children: [
-                                    const PoliticianDetails(),
-                                    Container(
-                                        color: AppColors.generalBG1,
-                                        child: PoliticianTimeLine(
-                                          fromProfile:
-                                              isPrivateView! ? true : false,
-                                        )),
+                                    RefreshIndicator(
+                                        onRefresh: () async {
+                                          politicianController
+                                              .refreshThePoliticianProfile(
+                                                  isPrivate: isPrivateView);
+                                        },
+                                        child: const PoliticianDetails()),
+                                    RefreshIndicator(
+                                      onRefresh: () async {
+                                        politicianController
+                                            .refreshThePoliticianProfile(
+                                                isPrivate: isPrivateView);
+                                      },
+                                      child: Container(
+                                          color: AppColors.generalBG1,
+                                          child: PoliticianTimeLine(
+                                            fromProfile:
+                                                isPrivateView! ? true : false,
+                                          )),
+                                    ),
                                   ],
                                 ),
                               ),

@@ -64,19 +64,31 @@ class UserMedia extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return ProfileMediaWidget(
                       onTap: () {
-                        // if (index % 2 == 0) {
-                        Get.toNamed(routeImagePostPreview,
-                            arguments: profileViewController
+                        Get.put(MediaPreviewController());
+                        Get.find<MediaPreviewController>()
+                            .getPostDetailsRequest(profileViewController
                                 .userProfileDetailsList[profileIndex]
                                 .mediaListing![index]
-                                .mediaPath);
-                        // } else {
-                        //   mediaPreviewCon.videoURL.value =
-                        //       "https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4";
-                        //   mediaPreviewCon.update();
-                        //   mediaPreviewCon.initializePlayer();
-                        //   Get.toNamed(routeVideoPostPreview);
-                        // }
+                                .mediaableId!);
+                        Get.toNamed(routeImagePostPreview)?.then((value) {
+                          if (Get.find<MediaPreviewController>()
+                              .postDetailsListing
+                              .isNotEmpty) {
+                            Get.find<MediaPreviewController>()
+                                .postDetailsListing
+                                .removeLast();
+                            if (Get.find<MediaPreviewController>()
+                                .postDetailsListing
+                                .isNotEmpty) {
+                              Get.find<MediaPreviewController>()
+                                      .globalTimelineModel =
+                                  Get.find<MediaPreviewController>()
+                                      .postDetailsListing
+                                      .last;
+                            }
+                          }
+                          Get.find<MediaPreviewController>().update();
+                        });
                       },
                       path: profileViewController
                           .userProfileDetailsList[profileIndex]

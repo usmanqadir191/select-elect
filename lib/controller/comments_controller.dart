@@ -20,6 +20,7 @@ import 'package:select_elect/model/local/history_models/comments_history_model.d
 
 class CommentsController extends GetxController {
   List<CommentsHistoryModel> commentsHistoryListing = [];
+  bool? isLoading = false;
 
   CommentsController();
 
@@ -57,6 +58,7 @@ class CommentsController extends GetxController {
         commentsPagination: GlobalPaginationModel(),
         commentsScrollerController: ScrollController());
     commentsHistoryListing.add(commentsHistoryModel);
+    addListenerToCommentsScrolling(globalTimelineModel.id!);
     getCommentsListingRequest(globalTimelineModel.id!);
     Get.toNamed(routeCommentsScreen,
             arguments: commentsHistoryListing.length - 1)
@@ -74,7 +76,24 @@ class CommentsController extends GetxController {
     update();
   }
 
-  ///function to get news feed listing for home page
+  ///adding scrolling listener to comments listing
+  ///listing scroll controller
+  ///
+  addListenerToCommentsScrolling(int postId) {
+    commentsHistoryListing.last.commentsScrollerController.addListener(() {
+      if (commentsHistoryListing
+              .last.commentsScrollerController.position.maxScrollExtent ==
+          commentsHistoryListing
+              .last.commentsScrollerController.position.pixels) {
+        if (commentsHistoryListing.last.commentsPagination!.currentPage! <
+            commentsHistoryListing.last.commentsPagination!.lastPage!) {
+          getCommentsListingRequest(postId, updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///function to get comments listing on post
   ///
   getCommentsListingRequest(int postId, {bool? updatePage = false}) async {
     try {
@@ -82,7 +101,10 @@ class CommentsController extends GetxController {
           await Get.find<CommonApiController>().getCommentsListingRequest(
               postId,
               updatePage!
-                  ? commentsHistoryListing.last.commentsPagination?.currentPage
+                  ? (commentsHistoryListing
+                              .last.commentsPagination?.currentPage ??
+                          0) +
+                      1
                   : null);
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
@@ -197,6 +219,8 @@ class CommentsController extends GetxController {
   ///add reply to a comment
   ///
   addAReplyToAComment(CommentModel commentModel) async {
+    isLoading = true;
+    update();
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().addCommentRequest(commentModel);
     if (generalResponse?.status?.success == true) {
@@ -207,6 +231,7 @@ class CommentsController extends GetxController {
         commentsHistoryListing.last.commentsListing?[index].replies!
             .add(GlobalCommentModel.fromJson(generalResponse!.data));
       }
+      isLoading = false;
       resetLocalCommentModel();
       update();
     }

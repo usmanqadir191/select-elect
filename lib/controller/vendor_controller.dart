@@ -34,11 +34,13 @@ import 'package:select_elect/repositories/vendor_repository.dart';
 import 'package:select_elect/utils/util.dart';
 import 'package:textfield_tags/textfield_tags.dart';
 
-class VendorController extends GetxController with GetSingleTickerProviderStateMixin {
+class VendorController extends GetxController
+    with GetSingleTickerProviderStateMixin {
   TabController? tabController;
   RxInt currentStep = 1.obs;
-  Rx<VerificationModel> localVerificationModel =
-      VerificationModel(documentType: VerificationDocumentsEnums.passport_id.name).obs;
+  Rx<VerificationModel> localVerificationModel = VerificationModel(
+          documentType: VerificationDocumentsEnums.passport_id.name)
+      .obs;
   Rx<AddVendorModel> localAddVendor = AddVendorModel().obs;
   RxBool isAboutShowMore = false.obs;
   RxBool isUnionShop = false.obs;
@@ -98,12 +100,14 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   GlobalPaginationModel productPagination = GlobalPaginationModel();
   GlobalPaginationModel productSearchPagination = GlobalPaginationModel();
   RxList<GlobalCategoryModel> globalCategoryList = <GlobalCategoryModel>[].obs;
-  RxList<GlobalCategoryModel> globalSubCategoryList = <GlobalCategoryModel>[].obs;
+  RxList<GlobalCategoryModel> globalSubCategoryList =
+      <GlobalCategoryModel>[].obs;
   ScrollController? myProductController = ScrollController();
   ScrollController myProductSearchController = ScrollController();
   RxBool descriptionSeeLess = false.obs;
   List<GlobalCategoryModel> subCategoryList = [];
-  Rx<LocalProductSearchModel> localProductSearch = LocalProductSearchModel().obs;
+  Rx<LocalProductSearchModel> localProductSearch =
+      LocalProductSearchModel().obs;
   RxBool isLoading = false.obs;
 
   @override
@@ -179,7 +183,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     businessSearchController!.addListener(() {
       if (businessSearchController!.position.maxScrollExtent ==
           businessSearchController!.position.pixels) {
-        if (businessSearchPagination.currentPage! < businessSearchPagination.lastPage!) {
+        if (businessSearchPagination.currentPage! <
+            businessSearchPagination.lastPage!) {
           getBusinessSearchListingRequest(updatePage: true);
         }
       }
@@ -191,7 +196,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     myProductSearchController.addListener(() {
       if (myProductSearchController.position.maxScrollExtent ==
           myProductSearchController.position.pixels) {
-        if (productSearchPagination.currentPage! < productSearchPagination.lastPage!) {
+        if (productSearchPagination.currentPage! <
+            productSearchPagination.lastPage!) {
           searchFromProducts(
             updatePage: true,
           );
@@ -264,7 +270,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       return Get.find<AppConfigController>()
           .getPartyNameFromId(user.page?.partyAffiliationId);
     } else if (user.partyAffiliationId != null) {
-      return Get.find<AppConfigController>().getPartyNameFromId(user.partyAffiliationId!);
+      return Get.find<AppConfigController>()
+          .getPartyNameFromId(user.partyAffiliationId!);
     } else {
       return null;
     }
@@ -281,17 +288,23 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         update();
         break;
       case VendorDetailEnums.cityId:
-        localAddVendor.value.vendorDetailModel?.cityId = value;
+        localAddVendor.value.vendorDetailModel?.cityId = value.id;
+        localAddVendor.value.vendorDetailModel?.city = value;
         update();
         break;
       case VendorDetailEnums.stateId:
-        localAddVendor.value.vendorDetailModel?.stateId = value;
+        localAddVendor.value.vendorDetailModel?.stateId = value.id;
+        localAddVendor.value.vendorDetailModel?.state = value;
         update();
         break;
       case VendorDetailEnums.services:
-        // localAddVendor.value.vendorDetailModel?.servicesTag = value;
-        localAddVendor.value.vendorDetailModel?.servicesTag?.add(value);
-        localAddVendor.value.vendorDetailModel?.servicesTag?.add(value);
+        try {
+          log("tag value => $value");
+          localAddVendor.value.vendorDetailModel?.servicesTag ??= [];
+          localAddVendor.value.vendorDetailModel?.servicesTag?.add(value);
+        } catch (e) {
+          log("Exception in saving tag to local => ${e.toString()}");
+        }
         update();
         break;
       case VendorDetailEnums.unionShop:
@@ -388,8 +401,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///post caption read more on tap to read the complete caption of post
   ///
   readMorePostCaption(GlobalTimelineModel? globalTimelineModel) {
-    int? index =
-        timelinePosts!.indexWhere((element) => element.id == globalTimelineModel?.id);
+    int? index = timelinePosts!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
       timelinePosts?[index].isExpanded = true;
     }
@@ -399,8 +412,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///post caption read less on tap to hide the most part of caption
   ///
   readLessPostCaption(GlobalTimelineModel? globalTimelineModel) {
-    int? index =
-        timelinePosts!.indexWhere((element) => element.id == globalTimelineModel?.id);
+    int? index = timelinePosts!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
       timelinePosts?[index].isExpanded = false;
     }
@@ -441,11 +454,13 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
           .then((value) async {
         if (value != null) {
-          localAddVendor.value.coverPhoto = await Util().cropImage(value[0], true, false);
+          localAddVendor.value.coverPhoto =
+              await Util().cropImage(value[0], true, false);
           update();
           // localAddVendor.value.coverPhoto = File(value[0].path);
           if (localAddVendor.value.coverPhoto != null) {
-            uploadProfileAndBannerImagesRequest(localAddVendor.value, fromProfile: true);
+            uploadProfileAndBannerImagesRequest(localAddVendor.value,
+                fromProfile: true);
           }
         }
         Get.back();
@@ -454,11 +469,13 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
           .then((value) async {
         if (value != null) {
-          localAddVendor.value.coverPhoto = await Util().cropImage(value[0], true, false);
+          localAddVendor.value.coverPhoto =
+              await Util().cropImage(value[0], true, false);
 
           // localAddVendor.value.coverPhoto = File(value[0].path);
           if (localAddVendor.value.coverPhoto != null) {
-            uploadProfileAndBannerImagesRequest(localAddVendor.value, fromProfile: true);
+            uploadProfileAndBannerImagesRequest(localAddVendor.value,
+                fromProfile: true);
           }
         }
         Get.back();
@@ -487,7 +504,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           localAddVendor.value.selectedVendorId = currentVendorId!.value;
           update();
           if (localAddVendor.value.profilePhoto != null) {
-            uploadProfileAndBannerImagesRequest(localAddVendor.value, fromProfile: true);
+            uploadProfileAndBannerImagesRequest(localAddVendor.value,
+                fromProfile: true);
           }
         }
         Get.back();
@@ -502,7 +520,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           //  localAddVendor.value.profilePhoto = File(value[0].path);
           localAddVendor.value.selectedVendorId = currentVendorId!.value;
           if (localAddVendor.value.profilePhoto != null) {
-            uploadProfileAndBannerImagesRequest(localAddVendor.value, fromProfile: true);
+            uploadProfileAndBannerImagesRequest(localAddVendor.value,
+                fromProfile: true);
           }
           // uploadProfileAndBannerImagesRequest(localAddVendor.value, fromProfile: true);
         }
@@ -596,7 +615,9 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   addUpProfileOrBannerImages(
       GeneralResponseModel generalResponseModel, bool fromProfile) {
     try {
-      if (generalResponseModel.data['profile_image_full_url']?.toString().isNotEmpty ??
+      if (generalResponseModel.data['profile_image_full_url']
+              ?.toString()
+              .isNotEmpty ??
           false) {
         if (fromProfile) {
           log("fromProfile");
@@ -606,7 +627,9 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         addUpProfileImageVendor(generalResponseModel.data['user_id'],
             generalResponseModel.data['profile_image_full_url']);
       }
-      if (generalResponseModel.data['banner_image_full_url']?.toString().isNotEmpty ??
+      if (generalResponseModel.data['banner_image_full_url']
+              ?.toString()
+              .isNotEmpty ??
           false) {
         if (fromProfile) {
           vendorOrBusinessDetail?.page?.bannerImage =
@@ -659,15 +682,16 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ) {
     localCreateProduct.value.productMedia ??= [];
     files.map((e) {
-      localCreateProduct.value.productMedia!.add(
-          LocalPostMediaModel(mediaType: MediaTypeEnum.image, mediaFile: File(e.path)));
+      localCreateProduct.value.productMedia!.add(LocalPostMediaModel(
+          mediaType: MediaTypeEnum.image, mediaFile: File(e.path)));
     }).toList();
     update();
   }
 
   /// add data to local Create products
 
-  addUpProductDetailToLocal(dynamic value, ProductDetailsEnums productDetailEnums) {
+  addUpProductDetailToLocal(
+      dynamic value, ProductDetailsEnums productDetailEnums) {
     log("addedd");
     switch (productDetailEnums) {
       case ProductDetailsEnums.name:
@@ -744,31 +768,38 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       localAddVendor.value.vendorDetailModel = VendorDetailModel();
       localAddVendor.value.vendorDetailModel?.isUnionShop =
           vendorOrBusinessDetail?.isUnionShop ?? 0;
-      localAddVendor.value.vendorDetailModel?.vendorName = vendorOrBusinessDetail?.name;
-      localAddVendor.value.vendorDetailModel?.stateId = vendorOrBusinessDetail?.stateId;
-      localAddVendor.value.vendorDetailModel?.stateName = Get.find<AppConfigController>()
-          .getStateObjectFromId(vendorOrBusinessDetail?.stateId ?? 0);
+      localAddVendor.value.vendorDetailModel?.vendorName =
+          vendorOrBusinessDetail?.name;
+      localAddVendor.value.vendorDetailModel?.stateId =
+          vendorOrBusinessDetail?.stateId;
+      localAddVendor.value.vendorDetailModel?.state =
+          Get.find<AppConfigController>()
+              .getStateObjectFromId(vendorOrBusinessDetail?.stateId ?? 0);
       update();
-      if (localAddVendor.value.vendorDetailModel?.stateName != null) {
-        cityList = localAddVendor.value.vendorDetailModel?.stateName?.stateCities ?? [];
+      if (localAddVendor.value.vendorDetailModel?.state != null) {
+        cityList =
+            localAddVendor.value.vendorDetailModel?.state?.stateCities ?? [];
         update();
       }
 
-      localAddVendor.value.vendorDetailModel?.cityName = Get.find<AppConfigController>()
-          .getCityObjectFromStateFromId(
-              vendorOrBusinessDetail?.stateId ?? 0, vendorOrBusinessDetail?.cityId ?? 0);
-      localAddVendor.value.vendorDetailModel?.cityId = vendorOrBusinessDetail?.cityId;
+      localAddVendor.value.vendorDetailModel?.city =
+          Get.find<AppConfigController>().getCityObjectFromStateFromId(
+              vendorOrBusinessDetail?.stateId ?? 0,
+              vendorOrBusinessDetail?.cityId ?? 0);
+      localAddVendor.value.vendorDetailModel?.cityId =
+          vendorOrBusinessDetail?.cityId;
       localAddVendor.value.vendorDetailModel?.servicesTag =
           vendorOrBusinessDetail?.page?.tags?.map((e) => e.name ?? "").toList();
       localAddVendor.value.vendorContactInfo?.address =
           vendorOrBusinessDetail?.page?.address;
-      localAddVendor.value.vendorDetailModel?.about = vendorOrBusinessDetail?.page?.about;
+      localAddVendor.value.vendorDetailModel?.about =
+          vendorOrBusinessDetail?.page?.about;
     } catch (e) {
       log("exception in vendor details data assignment => ${e.toString()}");
     }
     update();
-    log("--> ${localAddVendor.value.vendorDetailModel?.stateName}");
-    log("--city> ${localAddVendor.value.vendorDetailModel?.cityName?.toJson()}");
+    log("--> ${localAddVendor.value.vendorDetailModel?.state}");
+    log("--city> ${localAddVendor.value.vendorDetailModel?.city?.toJson()}");
   }
 
   ///data assignment to update the vendor contact info
@@ -781,8 +812,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           vendorOrBusinessDetail?.page?.facebookLink;
       localAddVendor.value.vendorContactInfo?.twitterLink =
           vendorOrBusinessDetail?.page?.twitterLink;
-      localAddVendor.value.vendorDetailModel?.stateId = vendorOrBusinessDetail?.stateId;
-      localAddVendor.value.vendorDetailModel?.cityId = vendorOrBusinessDetail?.cityId;
+      localAddVendor.value.vendorDetailModel?.stateId =
+          vendorOrBusinessDetail?.stateId;
+      localAddVendor.value.vendorDetailModel?.cityId =
+          vendorOrBusinessDetail?.cityId;
       localAddVendor.value.vendorContactInfo?.linkedinLink =
           vendorOrBusinessDetail?.page?.linkedInLink;
       localAddVendor.value.vendorContactInfo?.ytLink =
@@ -806,9 +839,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     //     .id
     //     ?.toString();
     if (product.subCategory != null && product.subCategory!.isNotEmpty) {
-      localCreateProduct.value.categoryId = product.subCategory![0].parentCategory != null
-          ? product.subCategory![0].parentCategory?.id.toString()
-          : "";
+      localCreateProduct.value.categoryId =
+          product.subCategory![0].parentCategory != null
+              ? product.subCategory![0].parentCategory?.id.toString()
+              : "";
       localCreateProduct.value.categoryName =
           product.subCategory![0].parentCategory != null
               ? product.subCategory![0].parentCategory?.title
@@ -824,8 +858,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     //     .title
     //     ?.toString();
     if (product.subCategory != null && product.subCategory!.isNotEmpty) {
-      localCreateProduct.value.subCategoryName = product.subCategory![0].title ?? "";
-      localCreateProduct.value.subCategoryId = product.subCategory![0].id.toString();
+      localCreateProduct.value.subCategoryName =
+          product.subCategory![0].title ?? "";
+      localCreateProduct.value.subCategoryId =
+          product.subCategory![0].id.toString();
       update();
     }
     // if (product.categories?.first.subCategories != null &&
@@ -865,7 +901,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///verification document data assignment to edit
   ///verification data
   ///
-  dataAssignmentToEditUpdateVerificationDocument(VerificationModel verificationModel) {
+  dataAssignmentToEditUpdateVerificationDocument(
+      VerificationModel verificationModel) {
     try {
       localVerificationModel.value = verificationModel;
       log("locale verification model => ${localVerificationModel.value.toJson()}");
@@ -886,8 +923,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///like button On tap
   ///
   likeButtonOnTap() async {
-    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>()
-        .likeRequest(PageTypeEnums.Page.name, vendorOrBusinessDetail!.page!.id!,
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().likeRequest(
+            PageTypeEnums.Page.name,
+            vendorOrBusinessDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       vendorOrBusinessDetail?.page?.isLiked = true;
@@ -901,8 +940,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///like button On tap
   ///
   unlikeButtonOnTap() async {
-    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>()
-        .unlikeRequest(PageTypeEnums.Page.name, vendorOrBusinessDetail!.page!.id!,
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().unlikeRequest(
+            PageTypeEnums.Page.name,
+            vendorOrBusinessDetail!.page!.id!,
             Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       vendorOrBusinessDetail?.page?.isLiked = false;
@@ -922,14 +963,14 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
 
   ///create vendor or business request
   ///
-  Future<GeneralResponseModel?> createVendorRequest(AddVendorModel addVendorModel) async {
+  Future<GeneralResponseModel?> createVendorRequest(
+      AddVendorModel addVendorModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
           await VendorRepository().createVendorRepo(addVendorModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-
         localAddVendor.value.selectedVendorId = generalResponseModel.data['id'];
         currentVendorId?.value = generalResponseModel.data['id'];
         currentPageId?.value = generalResponseModel.data['page']['id'];
@@ -938,7 +979,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         GlobalVendorModel? globalVendorModel =
             GlobalVendorModel.fromJson(generalResponseModel.data);
         globalVendorModel.page ??= page.Page();
-        globalVendorModel.page?.address = addVendorModel.vendorContactInfo?.address;
+        globalVendorModel.page?.address =
+            addVendorModel.vendorContactInfo?.address;
         myVendors ??= [];
         myVendors!.insert(0, globalVendorModel);
         localAddVendor.value = AddVendorModel();
@@ -974,13 +1016,12 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
                   myVendorPagination.currentPage!));
       if (generalResponseModel?.status?.success == true) {
         if (myVendorPagination.currentPage != 1) {
-          myVendors?.addAll(List<GlobalVendorModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
-              .toList());
+          myVendors?.addAll(List<GlobalVendorModel>.from(generalResponseModel
+              ?.data
+              .map((e) => GlobalVendorModel.fromJson(e))).toList());
         } else {
-          myVendors = List<GlobalVendorModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
-              .toList();
+          myVendors = List<GlobalVendorModel>.from(generalResponseModel?.data
+              .map((e) => GlobalVendorModel.fromJson(e))).toList();
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           myVendorPagination = generalResponseModel!.globalPaginationModel!;
@@ -1002,8 +1043,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///on page view change function
   ///
   onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel) {
-    int? index =
-        timelinePosts!.indexWhere((element) => element.id == globalTimelineModel?.id);
+    int? index = timelinePosts!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
       timelinePosts?[index].currentVisibleMedia = page + 1;
     }
@@ -1014,7 +1055,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   getBusinessSearchListingRequest({bool updatePage = false}) async {
     try {
       if (updatePage == true) {
-        businessSearchPagination.currentPage = businessSearchPagination.currentPage! + 1;
+        businessSearchPagination.currentPage =
+            businessSearchPagination.currentPage! + 1;
       }
       if (businessSearchModel.value.cityId != null ||
           businessSearchModel.value.stateId != null ||
@@ -1031,15 +1073,16 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         if (generalResponseModel?.status?.success == true) {
           if (businessSearchPagination.currentPage != 1) {
             myBusinessSearch?.addAll(List<GlobalVendorModel>.from(
-                    generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
-                .toList());
+                generalResponseModel?.data
+                    .map((e) => GlobalVendorModel.fromJson(e))).toList());
           } else {
-            myBusinessSearch = List<GlobalVendorModel>.from(
-                    generalResponseModel?.data.map((e) => GlobalVendorModel.fromJson(e)))
-                .toList();
+            myBusinessSearch = List<GlobalVendorModel>.from(generalResponseModel
+                ?.data
+                .map((e) => GlobalVendorModel.fromJson(e))).toList();
           }
           if (generalResponseModel?.globalPaginationModel != null) {
-            businessSearchPagination = generalResponseModel!.globalPaginationModel!;
+            businessSearchPagination =
+                generalResponseModel!.globalPaginationModel!;
           }
           update();
         } else if (generalResponseModel?.status?.success == false &&
@@ -1075,7 +1118,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
             businessId: vendorOrBusinessDetail?.page?.user?.id.toString(),
           );
           getTopProductListApi();
-          getBusinessTimelineListing(vendorOrBusinessDetail!.page!.user!.id!);
+          getBusinessTimelineListing(vendorOrBusinessDetail!.page!.user!.id!,
+              isPrivate: isPrivate);
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -1101,34 +1145,43 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     GeneralResponseModel? generalResponseModel = await CommonApiController()
         .getTimelineRequestForAllTypeOfPages(id,
             updatePage: updatePage,
-            pageNumber: updatePage! ? ((timelinePagination.currentPage ?? 0) + 1) : 1,
+            pageNumber:
+                updatePage! ? ((timelinePagination.currentPage ?? 0) + 1) : 1,
             isPublic: isPrivate == true ? 0 : 1);
     if (generalResponseModel != null) {
       if (generalResponseModel.data != null) {
         if (updatePage) {
           timelinePosts ??= [];
-          timelinePosts!.addAll(List<GlobalTimelineModel>.from(generalResponseModel.data
-              .map((element) => GlobalTimelineModel.fromJson(element))).toList());
+          timelinePosts!.addAll(List<GlobalTimelineModel>.from(
+                  generalResponseModel.data
+                      .map((element) => GlobalTimelineModel.fromJson(element)))
+              .toList());
           if (isPrivate!) {
             timelinePosts ??= [];
-            timelinePosts!.addAll(List<GlobalTimelineModel>.from(generalResponseModel.data
-                .map((element) => GlobalTimelineModel.fromJson(element))).toList());
+            timelinePosts!.addAll(List<GlobalTimelineModel>.from(
+                    generalResponseModel.data.map(
+                        (element) => GlobalTimelineModel.fromJson(element)))
+                .toList());
           }
         } else {
-          timelinePosts = List<GlobalTimelineModel>.from(generalResponseModel.data
-              .map((element) => GlobalTimelineModel.fromJson(element))).toList();
+          timelinePosts = List<GlobalTimelineModel>.from(generalResponseModel
+                  .data
+                  .map((element) => GlobalTimelineModel.fromJson(element)))
+              .toList();
           if (isPrivate!) {
             myTimelineListing ??= [];
-            myTimelineListing = List<GlobalTimelineModel>.from(generalResponseModel.data
-                .map((element) => GlobalTimelineModel.fromJson(element))).toList();
+            myTimelineListing = List<GlobalTimelineModel>.from(
+                    generalResponseModel.data.map(
+                        (element) => GlobalTimelineModel.fromJson(element)))
+                .toList();
           }
         }
         if (isPrivate!) {
-          myTimelinePagination =
-              generalResponseModel.globalPaginationModel ?? GlobalPaginationModel();
+          myTimelinePagination = generalResponseModel.globalPaginationModel ??
+              GlobalPaginationModel();
         }
-        timelinePagination =
-            generalResponseModel.globalPaginationModel ?? GlobalPaginationModel();
+        timelinePagination = generalResponseModel.globalPaginationModel ??
+            GlobalPaginationModel();
       }
       timelinePosts ??= [];
       myTimelineListing ??= [];
@@ -1206,8 +1259,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       AddVendorModel addVendorModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      GeneralResponseModel? generalResponseModel =
-          await VendorRepository().updateVendorBusinessContactInfoRepo(addVendorModel);
+      GeneralResponseModel? generalResponseModel = await VendorRepository()
+          .updateVendorBusinessContactInfoRepo(addVendorModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         localAddVendor.value.vendorContactInfo = PartyContactInfoModel();
@@ -1238,11 +1291,12 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       {bool? isUpdate = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel = await CommonRepository()
-        .addUpdateVerificationDocumentsRepo(verificationModel, isUpdate: isUpdate);
+        .addUpdateVerificationDocumentsRepo(verificationModel,
+            isUpdate: isUpdate);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
-      localVerificationModel.value =
-          VerificationModel(documentType: VerificationDocumentsEnums.passport_id.name);
+      localVerificationModel.value = VerificationModel(
+          documentType: VerificationDocumentsEnums.passport_id.name);
       Util.dismiss();
       getVendorOrBusinessDetailRequest(vendorOrBusinessDetail!.id!,
           getOtherDetails: false);
@@ -1297,33 +1351,38 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
 
   ///get following vendors/businesses listing
   ///
-  getFollowingVendorsListing(int id, {String? type, bool? updatePage = false}) async {
+  getFollowingVendorsListing(int id,
+      {String? type, bool? updatePage = false}) async {
     int currentPage = 1;
     if (updatePage!) {
       currentPage = followingVendorPagination.currentPage! + 1;
     }
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .getStatesListingRepoFunction(ApiHelper().getCustomStatesListingParams(
-              action: StatesEnums.Followings.name,
-              type: PageTypeEnums.User.name,
-              actionType: PageTypeEnums.Business.name,
-              id: id,
-              page: currentPage,
-              perPage: 15));
+          .getStatesListingRepoFunction(ApiHelper()
+              .getCustomStatesListingParams(
+                  action: StatesEnums.Followings.name,
+                  type: PageTypeEnums.User.name,
+                  actionType: PageTypeEnums.Business.name,
+                  id: id,
+                  page: currentPage,
+                  perPage: 15));
       update();
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           followingVendors ??= [];
-          followingVendors?.addAll(List<UserGlobal>.from(generalResponseModel?.data)
-              .map((e) => UserGlobal.fromJson(e))
-              .toList());
+          followingVendors?.addAll(
+              List<UserGlobal>.from(generalResponseModel?.data)
+                  .map((e) => UserGlobal.fromJson(e))
+                  .toList());
         } else {
           followingVendors = List<UserGlobal>.from(
-              generalResponseModel?.data.map((e) => UserGlobal.fromJson(e))).toList();
+                  generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+              .toList();
         }
         followingVendorPagination =
-            generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
+            generalResponseModel?.globalPaginationModel ??
+                GlobalPaginationModel();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);
@@ -1368,10 +1427,12 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         }
       } else {
         if (localCreateProduct.value.isTopProduct == "1") {
-          globalTopProductList.removeWhere((element) => element.id == productModel.id);
+          globalTopProductList
+              .removeWhere((element) => element.id == productModel.id);
           globalTopProductList.insert(0, productModel);
         } else {
-          globalProductList.removeWhere((element) => element.id == productModel.id);
+          globalProductList
+              .removeWhere((element) => element.id == productModel.id);
           globalProductList.insert(0, productModel);
         }
       }
@@ -1413,14 +1474,14 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         if (productPagination.currentPage == 1) {
           log("getProductListing");
           globalProductList.value = List<GlobalProductModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
-              .toList();
+              generalResponseModel?.data
+                  .map((e) => GlobalProductModel.fromJson(e))).toList();
           update();
         } else {
           globalProductList.value = [];
           globalProductList.addAll(List<GlobalProductModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
-              .toList());
+              generalResponseModel?.data
+                  .map((e) => GlobalProductModel.fromJson(e))).toList());
           update();
         }
         if (generalResponseModel?.globalPaginationModel != null) {
@@ -1446,8 +1507,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           .getTopProductRepo(vendorOrBusinessDetail?.page?.user?.id ?? 0);
       if (generalResponseModel?.status?.success == true) {
         globalTopProductList.value = List<GlobalProductModel>.from(
-                generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
-            .toList();
+            generalResponseModel?.data
+                .map((e) => GlobalProductModel.fromJson(e))).toList();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -1469,12 +1530,14 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       GeneralResponseModel? generalResponseModel =
           await VendorRepository().getProductDetailRepo(id);
       if (generalResponseModel?.status?.success == true) {
-        productDetail = GlobalProductModel.fromJson(generalResponseModel?.data ?? {});
+        productDetail =
+            GlobalProductModel.fromJson(generalResponseModel?.data ?? {});
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         productDetail = GlobalProductModel();
-        Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
+        Util.showToast(
+            generalResponseModel?.status?.message ?? "Here is an error");
       } else {
         productDetail = GlobalProductModel();
         Util.showToast(AppTexts.errorTryAGainLater);
@@ -1495,8 +1558,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           await VendorRepository().getCategoryRepo();
       if (generalResponseModel?.status?.success == true) {
         globalCategoryList.value = List<GlobalCategoryModel>.from(
-                generalResponseModel?.data.map((e) => GlobalCategoryModel.fromJson(e)))
-            .toList();
+            generalResponseModel?.data
+                .map((e) => GlobalCategoryModel.fromJson(e))).toList();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -1522,7 +1585,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
-        Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
+        Util.showToast(
+            generalResponseModel?.status?.message ?? "Here is an error");
         Util.dismiss();
       } else {
         Util.dismiss();
@@ -1542,8 +1606,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   }) async {
     try {
       if (updatePage == true &&
-          productSearchPagination.currentPage! < productSearchPagination.lastPage!) {
-        productSearchPagination.currentPage = productSearchPagination.currentPage! + 1;
+          productSearchPagination.currentPage! <
+              productSearchPagination.lastPage!) {
+        productSearchPagination.currentPage =
+            productSearchPagination.currentPage! + 1;
       }
       globalSearchProductList = null;
       update();
@@ -1570,16 +1636,17 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         if (generalResponseModel?.status?.success == true) {
           if (productSearchPagination.currentPage == 1) {
             globalSearchProductList = List<GlobalProductModel>.from(
-                    generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
-                .toList();
+                generalResponseModel?.data
+                    .map((e) => GlobalProductModel.fromJson(e))).toList();
           } else {
             globalSearchProductList = [];
             globalSearchProductList?.addAll(List<GlobalProductModel>.from(
-                    generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
-                .toList());
+                generalResponseModel?.data
+                    .map((e) => GlobalProductModel.fromJson(e))).toList());
           }
           if (generalResponseModel?.globalPaginationModel != null) {
-            productSearchPagination = generalResponseModel!.globalPaginationModel!;
+            productSearchPagination =
+                generalResponseModel!.globalPaginationModel!;
           }
           update();
         } else if (generalResponseModel?.status?.success == false &&

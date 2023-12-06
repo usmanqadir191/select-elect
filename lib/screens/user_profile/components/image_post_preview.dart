@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -65,9 +66,8 @@ class ImagePostPreviewScreen extends StatelessWidget {
                                 },
                               ),
                             )
-                          : PhotoView(
-                              imageProvider:
-                                  const AssetImage(AppAssets.postImage),
+                          : const Center(
+                              child: Text(""),
                             ),
                     ),
                   ),
@@ -208,9 +208,10 @@ class ImagePostPreviewScreen extends StatelessWidget {
                             ),
                             InkWell(
                               onTap: () {
-                                Get.toNamed(routeCommentsScreen,
-                                    arguments:
-                                        mediaPreviewCon.globalTimelineModel);
+                                Get.put(CommentsController());
+                                Get.find<CommentsController>()
+                                    .goToCommentsScreen(
+                                        mediaPreviewCon.globalTimelineModel!);
                               },
                               child: IconButtonWithCount(
                                 iconWidth: 20.w,

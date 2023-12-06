@@ -71,11 +71,11 @@ class PartyFollowUnfollowReflectionFunctions {
     log("unfollow profile details");
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
-      // log("followers count => ${partyController.partyDetail?.page?.user?.followersCount}");
-      // partyController.partyDetail?.page?.user?.isFollowed = false;
-      // partyController.partyDetail?.page?.user?.followersCount =
-      //     (partyController.partyDetail?.page?.user?.followersCount ?? 0) - 1;
-      // log("followers count => ${partyController.partyDetail?.page?.user?.followersCount}");
+      log("followers count => ${partyController.partyDetail?.page?.user?.followersCount}");
+      partyController.partyDetail?.page?.user?.isFollowed = false;
+      partyController.partyDetail?.page?.user?.followersCount =
+          (partyController.partyDetail?.page?.user?.followersCount ?? 0) - 1;
+      log("followers count => ${partyController.partyDetail?.page?.user?.followersCount}");
       partyController.update();
     }
   }

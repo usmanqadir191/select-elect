@@ -62,6 +62,7 @@ class ViewPartyDetailTab extends StatelessWidget {
       return ListView(
         shrinkWrap: true,
         clipBehavior: Clip.none,
+        physics: const NeverScrollableScrollPhysics(),
         children: [
           WidgetSpacer(
             height: 16.h,

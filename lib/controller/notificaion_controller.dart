@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -21,10 +22,12 @@ class NotificationController extends GetxController implements GetxService {
   ///we are getting from server
   ///
   GlobalPaginationModel notificationsPagination = GlobalPaginationModel();
+  ScrollController notificationsScrollController = ScrollController();
   List<GlobalNotificationModel>? notifications;
 
   @override
   onInit() {
+    addListenerToNotificationsScrolling();
     getNotificationsListingRequest(updatePage: false);
     super.onInit();
   }
@@ -43,6 +46,21 @@ class NotificationController extends GetxController implements GetxService {
     selectedNotificationFilter.value = "";
     selectedSortFilter.value = "";
     update();
+  }
+
+  ///adding scrolling listener to notifications listing
+  ///listing scroll controller
+  ///
+  addListenerToNotificationsScrolling() {
+    notificationsScrollController.addListener(() {
+      if (notificationsScrollController.position.maxScrollExtent ==
+          notificationsScrollController.position.pixels) {
+        if (notificationsPagination.currentPage! <
+            notificationsPagination.lastPage!) {
+          getNotificationsListingRequest(updatePage: true);
+        }
+      }
+    });
   }
 
   ///api functions to interact with server

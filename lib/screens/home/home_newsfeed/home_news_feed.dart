@@ -130,49 +130,61 @@ class HomeNewsFeed extends StatelessWidget {
                     )
                   else
                     Expanded(
-                      child: ListView.builder(
-                          controller: homeController.newsFeedScrollController,
-                          itemCount:
-                              homeController.newsFeedListing?.length ?? 0,
-                          physics: const ClampingScrollPhysics(),
-                          padding: EdgeInsets.symmetric(vertical: 4.h),
-                          itemBuilder: (context, index) {
-                            return Padding(
-                              padding: EdgeInsets.symmetric(vertical: 4.h),
-                              child: NewsFeedWidget(
-                                index: index,
-                                fromProfile: false,
-                                timelineTypeEnum: TimelineTypeEnums.Newsfeed,
-                                globalTimelineModel:
-                                    homeController.newsFeedListing![index],
-                                title: returnNameForPost(
-                                    homeController.newsFeedListing?[index].user,
-                                    homeController
-                                        .newsFeedListing?[index].page),
-                                isLiked: homeController
-                                    .newsFeedListing?[index].isLiked,
-                                captionReadLessOnTap: () {
-                                  homeController.readLessPostCaption(
-                                      homeController.newsFeedListing?[index]);
-                                },
-                                captionReadMoreOnTap: () {
-                                  homeController.readMorePostCaption(
-                                      homeController.newsFeedListing?[index]);
-                                },
-                                likeOnTap: () {
-                                  if (homeController
-                                          .newsFeedListing?[index].isLiked ==
-                                      true) {
-                                    homeController.unlikeAPost(homeController
-                                        .newsFeedListing![index].id!);
-                                  } else {
-                                    homeController.likeAPost(homeController
-                                        .newsFeedListing![index].id!);
-                                  }
-                                },
-                              ),
-                            );
-                          }),
+                      child: RefreshIndicator(
+                        color: AppColors.primary,
+                        onRefresh: () async {
+                          Future.delayed(const Duration(seconds: 1), () {
+                            homeController.getNewsFeedListingRequest(
+                                updatePage: false);
+                          });
+
+                          return;
+                        },
+                        child: ListView.builder(
+                            controller: homeController.newsFeedScrollController,
+                            itemCount:
+                                homeController.newsFeedListing?.length ?? 0,
+                            physics: const ClampingScrollPhysics(),
+                            padding: EdgeInsets.symmetric(vertical: 4.h),
+                            itemBuilder: (context, index) {
+                              return Padding(
+                                padding: EdgeInsets.symmetric(vertical: 4.h),
+                                child: NewsFeedWidget(
+                                  index: index,
+                                  fromProfile: false,
+                                  timelineTypeEnum: TimelineTypeEnums.Newsfeed,
+                                  globalTimelineModel:
+                                      homeController.newsFeedListing![index],
+                                  title: returnNameForPost(
+                                      homeController
+                                          .newsFeedListing?[index].user,
+                                      homeController
+                                          .newsFeedListing?[index].page),
+                                  isLiked: homeController
+                                      .newsFeedListing?[index].isLiked,
+                                  captionReadLessOnTap: () {
+                                    homeController.readLessPostCaption(
+                                        homeController.newsFeedListing?[index]);
+                                  },
+                                  captionReadMoreOnTap: () {
+                                    homeController.readMorePostCaption(
+                                        homeController.newsFeedListing?[index]);
+                                  },
+                                  likeOnTap: () {
+                                    if (homeController
+                                            .newsFeedListing?[index].isLiked ==
+                                        true) {
+                                      homeController.unlikeAPost(homeController
+                                          .newsFeedListing![index].id!);
+                                    } else {
+                                      homeController.likeAPost(homeController
+                                          .newsFeedListing![index].id!);
+                                    }
+                                  },
+                                ),
+                              );
+                            }),
+                      ),
                     ),
                 ],
               ),

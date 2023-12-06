@@ -36,13 +36,16 @@ class AddPartySubmitSuccess extends StatelessWidget {
               ),
               Text(
                 AppTexts.applicationSubmitted,
-                style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.9),
+                style: AppTextStyle.headingsH5
+                    .copyWith(fontSize: 24.sp, height: 1.9),
                 textAlign: TextAlign.center,
               ),
               Text(
-                AppTexts.applicationSubmittedDetail,
-                style:
-                    AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp, height: 1.6),
+                partyController.isParty.isTrue
+                    ? AppTexts.partyCreationApplicationSubmittedDetail
+                    : AppTexts.organizationCreationApplicationSubmittedDetail,
+                style: AppTextStyle.bodySmallRegular
+                    .copyWith(fontSize: 14.sp, height: 1.6),
                 textAlign: TextAlign.center,
               ),
               WidgetSpacer(
@@ -56,7 +59,8 @@ class AddPartySubmitSuccess extends StatelessWidget {
                     Get.back();
                     Get.back();
                   },
-                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                   isActive: true,
                   title: partyController.isParty.isTrue
                       ? AppTexts.goToParty

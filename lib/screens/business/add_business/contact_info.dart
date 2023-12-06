@@ -100,11 +100,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 16.w, vertical: 16.h)),
                   validator: (value) {
-                    if (value != null && value.number.isNotEmpty) {
-                      return phoneValidator(value.completeNumber, null);
-                    } else {
-                      return null;
-                    }
+                    return phoneValidator(value?.completeNumber, null);
                   },
                   onChanged: (value) {
                     if (value.number.isNotEmpty) {
@@ -169,11 +165,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                           value, VendorContactInfoEnums.email);
                     },
                     validator: (value) {
-                      if (value != null && value.isNotEmpty) {
-                        return emailValidator(value, null);
-                      } else {
-                        return null;
-                      }
+                      return emailValidator(value, null);
                     },
                     onChanged: (value) {
                       vendorController.addUpVendorContactInfoToLocal(
