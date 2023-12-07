@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -45,8 +44,7 @@ class EventDetailTab extends StatelessWidget {
                   ? 1
                   : 0.260,
           text:
-              "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously " ??
-                  "No data found",
+              "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously ",
           isExpanded: false,
           mainTextStyle: AppTextStyle.bodyNormalRegular,
           onTap: () {
@@ -77,7 +75,7 @@ class EventDetailTab extends StatelessWidget {
                   imgUrl: addBaseUrlToImagePath(""),
                   width: 100.h,
                   height: 100.h,
-                  errorImg: splitFullNameToFirstAndLastName("Samra Shafie" ?? ""),
+                  errorImg: splitFullNameToFirstAndLastName("Samra Shafie"),
                   isPending: false,
                 ),
               ),

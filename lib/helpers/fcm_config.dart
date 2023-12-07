@@ -37,8 +37,7 @@ const InitializationSettings foregroundFcmSettings = InitializationSettings(
 // TODO this houses the methods on fcm;
 Future<void> initAndroidForegroundFcm() async {
   await foregroundFcmPlugin
-      .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>()
+      .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
       ?.createNotificationChannel(androidFcmChannel);
 }
 
@@ -159,6 +158,7 @@ void onFgNotification(BuildContext context) {
         body = message.notification!.body;
       }
       if (Platform.isAndroid) {
+        log("androdi --?notify");
         if (notification != null) {
           Util.showNotificationOnAndroid(
             message,

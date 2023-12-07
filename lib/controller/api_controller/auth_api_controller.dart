@@ -183,6 +183,9 @@ class AuthApiController extends GetxController implements GetxService {
           generalResponseModel?.data!['token']);
       Util.dismiss();
       Get.offAllNamed(routeDashboard);
+      Get.find<NotificationController>().saveUserDeviceInfoRequest(
+          generalResponseModel!.data!['user']['id'],
+          await FCMNotifications().getFCMDeviceToken() ?? "");
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {

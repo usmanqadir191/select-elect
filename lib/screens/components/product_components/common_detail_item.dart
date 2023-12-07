@@ -7,8 +7,6 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
-import '../../../helpers/app_assets.dart';
-
 class CommonDetailItem extends StatelessWidget {
   final String imgUrl, qty, heading, price;
   const CommonDetailItem(

@@ -34,8 +34,7 @@ class SearchScreen extends StatelessWidget {
               controller: searchController.searchController,
               hintText: "Search....",
               fillColor: AppColors.generalBG1,
-              contentPadding:
-                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
               onSaved: (value) {
                 ///TODO of email on saved
               },
@@ -79,8 +78,8 @@ class SearchScreen extends StatelessWidget {
                       height: 70.h,
                       child: commonTabBar(searchTabs,
                           isScrollable: true,
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 16.w, vertical: 12.h)),
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h)),
                     ),
                     Expanded(
                       child: Container(
@@ -92,8 +91,7 @@ class SearchScreen extends StatelessWidget {
                             const SearchPost(),
                             SearchCandidate(
                                 pageType: PageTypeEnums.Politician.name,
-                                isGeneral:
-                                    searchController.isGeneralSearch.value),
+                                isGeneral: searchController.isGeneralSearch.value),
                             SearchPeople(
                               isGeneral: searchController.isGeneralSearch.value,
                             ),
@@ -102,8 +100,8 @@ class SearchScreen extends StatelessWidget {
                               isGeneral: searchController.isGeneralSearch.value,
                             ),
                             SearchCandidate(
-                              pageType: PageTypeEnums.Political_Party.name
-                                  .replaceAll("_", " "),
+                              pageType:
+                                  PageTypeEnums.Political_Party.name.replaceAll("_", " "),
                               isGeneral: searchController.isGeneralSearch.value,
                             ),
                             SearchCandidate(
@@ -111,7 +109,7 @@ class SearchScreen extends StatelessWidget {
                               isGeneral: searchController.isGeneralSearch.value,
                             ),
                             Container(),
-                            JobSearch(),
+                            const JobSearch(),
                           ],
                         ),
                       ),
@@ -162,8 +160,7 @@ class SearchScreen extends StatelessWidget {
                                   searchController.searchQueries[index];
                               searchController.update();
                               searchController.getDiscoverMainData(
-                                  searchText:
-                                      searchController.searchQueries[index]);
+                                  searchText: searchController.searchQueries[index]);
                             },
                             isRecent: index == 4 - 1 ? true : false,
                             imageUrl: null,

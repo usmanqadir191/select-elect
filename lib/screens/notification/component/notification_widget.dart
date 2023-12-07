@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -42,19 +43,33 @@ class NotificationWidget extends StatelessWidget {
             secImage: iconUrl ?? AppAssets.commentSvg,
           ),
           WidgetSpacer(
-            width: 16.w,
+            width: 8.w,
           ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title ?? "",
-                  style: AppTextStyle.bodyNormalBold,
-                ),
-                Text(
-                  description ?? "",
-                  style: AppTextStyle.bodyNormalRegular,
+                RichText(
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  text: TextSpan(children: [
+                    WidgetSpan(
+                      child: Html(
+                        data: title,
+                        shrinkWrap: true,
+                        style: {
+                          "b": Style(
+                            fontSize: FontSize(16),
+                            textAlign: TextAlign.left,
+                          ),
+                          '*': Style(margin: Margins.zero),
+                        },
+                      ),
+                    ),
+                    TextSpan(
+                        text: ' "${description}"',
+                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 14.sp))
+                  ]),
                 ),
                 WidgetSpacer(
                   height: 2.h,

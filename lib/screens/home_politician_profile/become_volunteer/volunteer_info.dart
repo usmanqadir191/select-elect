@@ -12,7 +12,6 @@ import 'package:select_elect/screens/components/cache_network/common_cache_netwo
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/common_volunteer_info.dart';
 import 'package:select_elect/utils/extra_function.dart';
-import 'package:select_elect/utils/util.dart';
 
 class VolunteerInfo extends StatelessWidget {
   final bool? isUser;

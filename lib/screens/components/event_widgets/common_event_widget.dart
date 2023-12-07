@@ -7,7 +7,6 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/common_event_button.dart';
-import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
@@ -62,7 +61,7 @@ class CommonEventWidget extends StatelessWidget {
               imgUrl: addBaseUrlToImagePath(imageUrl),
               height: eventImageHeight ?? 180.h,
               width: eventImageWidth ?? 340.w,
-              errorImg: splitFullNameToFirstAndLastName("${eventTitle}"),
+              errorImg: splitFullNameToFirstAndLastName("$eventTitle"),
               boxFit: BoxFit.cover,
               borderRadius: kBorderRadius8,
               imageBorder: BorderRadius.only(
@@ -100,7 +99,7 @@ class CommonEventWidget extends StatelessWidget {
                         color: AppColors.secondary100,
                         borderRadius: BorderRadius.circular(400.r)),
                     child: Text(
-                      "${tag}",
+                      "$tag",
                       style: AppTextStyle.captionMedium
                           .copyWith(color: AppColors.secondary500),
                     ),

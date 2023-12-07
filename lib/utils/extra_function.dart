@@ -63,15 +63,12 @@ String? passwordValidator(String? value, String? validationError) {
 String? phoneValidator(String? value, String? validationError) {
   RegExp exp = RegExp(r"^\+(?:\d\s?){10,15}\d$");
   value = value.toString().trim();
-  log("in phone validation");
   if (value == 'null' || value.isEmpty) {
     return validationError ?? AppTexts.emptyField;
   } else if (value.isNotEmpty) {
     if (exp.hasMatch(value)) {
-      log("in match");
       return null;
     } else {
-      log("in invalid message");
       return AppTexts.invalidPhoneNumber;
     }
   } else {

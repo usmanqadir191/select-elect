@@ -26,8 +26,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class ProductDetailsScreen extends StatelessWidget {
   final bool fromProfile;
 
-  const ProductDetailsScreen({Key? key, required this.fromProfile})
-      : super(key: key);
+  const ProductDetailsScreen({Key? key, required this.fromProfile}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -309,39 +308,33 @@ class ProductDetailsScreen extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                            Padding(
-                              padding: EdgeInsets.only(top: 16.h),
-                              child: GeneralExpandableText(
-                                  max: (vendorController.productDetail
-                                                      ?.description ??
-                                                  "")
-                                              .length >
-                                          200
-                                      ? 0.24
-                                      : 1,
-                                  mainTextStyle: AppTextStyle.bodyNormalRegular,
-                                  seeTextStyle: AppTextStyle.bodyNormalBold
-                                      .copyWith(
-                                          color: AppColors.statesError500),
-                                  isExpanded:
-                                      vendorController.descriptionSeeLess.value,
-                                  onTap: () {
-                                    vendorController
-                                        .updateDescriptionSeeLess(true);
+                            if (vendorController.productDetail?.description != null)
+                              Padding(
+                                padding: EdgeInsets.only(top: 16.h),
+                                child: GeneralExpandableText(
+                                    max: "${vendorController.productDetail?.description}"
+                                                .length >
+                                            200
+                                        ? 0.24
+                                        : 1,
+                                    mainTextStyle: AppTextStyle.bodyNormalRegular,
+                                    seeTextStyle: AppTextStyle.bodyNormalBold
+                                        .copyWith(color: AppColors.statesError500),
+                                    isExpanded: vendorController.descriptionSeeLess.value,
+                                    onTap: () {
+                                      vendorController.updateDescriptionSeeLess(true);
 
-                                    ///TODO of see more on product details
-                                  },
-                                  lessOnTap: () {
-                                    ///Todo :- uncomment
-                                    vendorController
-                                        .updateDescriptionSeeLess(false);
+                                      ///TODO of see more on product details
+                                    },
+                                    lessOnTap: () {
+                                      ///Todo :- uncomment
+                                      vendorController.updateDescriptionSeeLess(false);
 
-                                    ///TODO of see less on product details
-                                  },
-                                  text: vendorController
-                                          .productDetail?.description ??
-                                      ""),
-                            ),
+                                      ///TODO of see less on product details
+                                    },
+                                    text:
+                                        "${vendorController.productDetail?.description}"),
+                              ),
                             WidgetSpacer(
                               height: 32.h,
                             ),

@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -30,7 +31,7 @@ class BottomNavBar extends StatefulWidget {
 
 class _BottomNavBarState extends State<BottomNavBar> {
   final List<Widget> buildScreens = [
-    const HomeScreen(),
+    HomeScreen(),
     const NotificationScreen(),
     const CreatePostScreen(),
     const DiscoverScreen(),
@@ -62,6 +63,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
   }
 
   checkNotification() async {
+    log("checkNotification");
     if (Get.find<DashboardController>()
         .foregroundNotificationListenerCalled
         .isFalse) {

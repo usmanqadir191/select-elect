@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -8,12 +7,9 @@ import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/screens/business/add_business/business_details.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_stepper.dart';
-import 'package:select_elect/screens/business/add_business/contact_info.dart';
-import 'package:select_elect/screens/business/add_business/upload_vendor_image.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/event_basic_info.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/event_cover.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/event_schedule.dart';
@@ -118,17 +114,17 @@ class AddNewEvent extends StatelessWidget {
                 CustomStepper(
                     totalSteps: 3, currentStep: eventController.currentStep.value),
                 if (eventController.currentStep.value == 1)
-                  Expanded(
+                  const Expanded(
                       child: EventBasicInfo(
                     showAppBar: false,
                   ))
                 else if (eventController.currentStep.value == 2)
-                  Expanded(
+                  const Expanded(
                       child: EventSchedule(
                     showAppBar: false,
                   ))
                 else if (eventController.currentStep.value == 3)
-                  Expanded(
+                  const Expanded(
                       child: EventCoverPhoto(
                     showAppBar: false,
                   ))

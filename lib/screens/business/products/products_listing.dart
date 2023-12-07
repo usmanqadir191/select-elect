@@ -12,7 +12,6 @@ import 'package:select_elect/model/local/add_vendor/local_order/local_cart.dart'
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
-import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/product_components/common_product_card.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 

@@ -73,6 +73,7 @@ class SalaryBottomSheetData extends StatelessWidget {
               onChanged: (dynamic value) {
                 jobController.jobSearchModel.value.salaryType = value;
                 jobController.update();
+                return null;
               },
             ),
             WidgetSpacer(
@@ -97,13 +98,13 @@ class SalaryBottomSheetData extends StatelessWidget {
                       contentPadding:
                           EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
-                        jobController.jobSearchModel.value.minSalary = value ?? null;
+                        jobController.jobSearchModel.value.minSalary = value;
                       },
                       validator: (value) {
                         return null;
                       },
                       onChanged: (value) {
-                        jobController.jobSearchModel.value.minSalary = value ?? null;
+                        jobController.jobSearchModel.value.minSalary = value;
                         jobController.update();
                       },
                       filled: false),
@@ -121,14 +122,14 @@ class SalaryBottomSheetData extends StatelessWidget {
                       contentPadding:
                           EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
-                        jobController.jobSearchModel.value.maxSalary = value ?? null;
+                        jobController.jobSearchModel.value.maxSalary = value;
                         jobController.update();
                       },
                       validator: (value) {
                         return null;
                       },
                       onChanged: (value) {
-                        jobController.jobSearchModel.value.maxSalary = value ?? null;
+                        jobController.jobSearchModel.value.maxSalary = value;
                         jobController.update();
                       },
                       filled: false),

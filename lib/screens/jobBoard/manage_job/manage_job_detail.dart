@@ -60,7 +60,7 @@ class ManageJobDetails extends StatelessWidget {
                       jobController.myJobDetail == null
                           ? const JobDetailShimmer()
                           : const JobDetailTab(),
-                      ApplicantsTab(),
+                      const ApplicantsTab(),
                     ],
                   ),
                 ),

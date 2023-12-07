@@ -289,7 +289,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                               ? SingleChildScrollView(
                                   controller: sc,
                                   scrollDirection: Axis.horizontal,
-                                  physics: BouncingScrollPhysics(),
+                                  physics: const BouncingScrollPhysics(),
                                   child: Row(
                                       children: tags.map((String tag) {
                                     return Container(
@@ -315,9 +315,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                                                     .copyWith(
                                                   color: AppColors.white,
                                                 )),
-                                            onTap: () {
-                                              print("$tag selected");
-                                            },
+                                            onTap: () {},
                                           ),
                                           const SizedBox(width: 4.0),
                                           InkWell(

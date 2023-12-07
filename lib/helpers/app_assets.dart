@@ -43,6 +43,7 @@ class AppAssets {
   static const envelope = "${assetsIcon}envelope.svg";
   static const envelopeOpen = "${assetsIcon}envelope_open.svg";
   static const phoneSvg = "${assetsIcon}phone.svg";
+  static const bankSvg = "${assetsIcon}bank.svg";
   static const personSvg = "${assetsIcon}person.svg";
   static const shareSVG = "${assetsIcon}share.svg";
   static const dividerSvg = "${assetsIcon}divider.svg";
@@ -54,6 +55,9 @@ class AppAssets {
   static const filterSvg = "${assetsIcon}filter.svg";
   static const facebookSvg = "${assetsIcon}facebook.svg";
   static const twitterSvg = "${assetsIcon}twitter.svg";
+  static const menuBurgerSvg = "${assetsIcon}menuBurger.svg";
+  static const homeDrawerSvg = "${assetsIcon}home_drawer.svg";
+  static const redCrossSvg = "${assetsIcon}red_cros.svg";
 
   ///bottomNav
   static const homeFilled = "${assetsIcon}homeFilled.svg";
@@ -91,6 +95,7 @@ class AppAssets {
   static const send = "${assetsIcon}send.svg";
   static const delete = "${assetsIcon}delete.svg";
   static const add = "${assetsIcon}add.svg";
+  static const noInternetSvg = "${assetsIcon}no_internet.svg";
 
   ///profile
   static const campaignSvg = "${assetsIcon}campaign_filled.svg";
@@ -150,6 +155,7 @@ class AppAssets {
   static const eventSvg = "${assetsIcon}event.svg";
   static const adSvg = "${assetsIcon}ads.svg";
   static const volunteerSvg = "${assetsIcon}volunteer.svg";
+  static const editProfileSvg = "${assetsIcon}editProfile.svg";
   static const settingSlider = "${assetsIcon}setting_slider.svg";
   static const interrogationSvg = "${assetsIcon}interrogation.svg";
 

@@ -21,7 +21,7 @@ class CommonRepository extends ApiHelper {
   ///function to upload banner or profile images for any type of page
   Future<GeneralResponseModel?>? uploadProfileOrBannerImagesRepo(
       String userId, File? profileImage, File? bannerImage, String type) async {
-    log("userId--> ${userId}");
+    log("userId--> $userId");
     try {
       dynamic resultData = await super.profileBannerImageUpload(
           super.getApiUrls()[uploadProfileOrBannerImage]!,
@@ -534,7 +534,7 @@ class CommonRepository extends ApiHelper {
         "email": localMemberModel.email,
         "address": localMemberModel.address,
       });
-      log("result--> ${resultData}");
+      log("result--> $resultData");
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in add new member repo => ${e.toString()}");

@@ -765,4 +765,25 @@ class AppTexts {
   static const youDontHaveAnyMember = "You don’t have any members";
   static const pressThePlusToAddMember =
       "Press the plus button on the top to add your own members";
+  static const createCampaign = "Create Campaign";
+  static const createACampaign = "Create a Campaign";
+  static const createCampaignGuideLine =
+      "This form takes few minutes to fill. Please ensure you are providing correct information. Once the form is submitted, we’ll review it.\n\n"
+      "You’ll be filling out following information\n\n"
+      "1. Campaign Details\n"
+      "2. Profile and cover photo¬\n";
+  static const campaignDetail = "Campaign Details";
+  static const campaignName = "Campaign Name";
+  static const websiteLink = "Website Link";
+  static const bankAccountNumber = "Bank Account Number";
+  static const viewCampaign = "View Campaign";
+  static const campaignCreated = "Campaign created";
+  static const yourCampaignIsCreatedSuccess =
+      "Your campaign is created successfully";
+  static const runBY = "Run by";
+  static const noInternet = "No Internet";
+  static const refresh = "Refresh";
+
+  static const youAreNotConnectedToInternet =
+      "It seems you are not connected to the internet. Please check your connection or refresh";
 }
