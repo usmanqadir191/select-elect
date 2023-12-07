@@ -94,6 +94,7 @@ class CreateJob extends StatelessWidget {
                   onChanged: (dynamic value) {
                     log("--> key $value");
                     jobModel.category = value;
+                    return null;
                   },
                 ),
                 WidgetSpacer(
@@ -124,6 +125,7 @@ class CreateJob extends StatelessWidget {
                   }).toList(),
                   onChanged: (dynamic value) {
                     jobModel.jobType = value;
+                    return null;
                   },
                 ),
                 WidgetSpacer(
@@ -156,6 +158,7 @@ class CreateJob extends StatelessWidget {
                   onChanged: (dynamic value) {
                     log("key ${value.toLowerCase()}");
                     jobModel.salaryType = value;
+                    return null;
                   },
                 ),
                 WidgetSpacer(
@@ -278,6 +281,7 @@ class CreateJob extends StatelessWidget {
                     jobController.update();
                     jobController.updateCityList(Get.find<AppConfigController>()
                         .getCityListFromStateId(value.state.toString()));
+                    return null;
                     // for (int i = 0;
                     //     i < Get.find<AppConfigController>().states.length;
                     //     i++) {
@@ -332,6 +336,7 @@ class CreateJob extends StatelessWidget {
                   onChanged: (dynamic value) {
                     log(value.id.toString());
                     jobModel.city = value.id.toString();
+                    return null;
                   },
                 ),
                 WidgetSpacer(

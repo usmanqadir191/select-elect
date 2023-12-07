@@ -8,7 +8,6 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 
 import '../../../utils/extra_function.dart';
 

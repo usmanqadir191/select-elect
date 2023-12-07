@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/member_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -79,7 +80,12 @@ class MemberDetail extends StatelessWidget {
                       textColor: AppColors.generalPrimary,
                       onTap: () async {
                         await memberController.deleteMemberRequest(
-                            "${memberController.myMember?.pageId}",
+                            Get.find<PartyController>()
+                                    .myPartyDetails
+                                    ?.page
+                                    ?.id
+                                    ?.toString() ??
+                                "",
                             "${memberController.myMember?.id}");
                       },
                     ),

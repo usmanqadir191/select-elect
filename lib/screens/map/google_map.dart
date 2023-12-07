@@ -24,7 +24,7 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
     return Scaffold(
       body: GoogleMap(
         onMapCreated: _onMapCreated,
-        initialCameraPosition: CameraPosition(
+        initialCameraPosition: const CameraPosition(
           target: _center,
           zoom: 11.0,
         ),

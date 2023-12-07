@@ -748,4 +748,9 @@ class AppTexts {
   static const campaignCreated = "Campaign created";
   static const yourCampaignIsCreatedSuccess = "Your campaign is created successfully";
   static const runBY = "Run by";
+  static const noInternet = "No Internet";
+  static const refresh = "Refresh";
+
+  static const youAreNotConnectedToInternet =
+      "It seems you are not connected to the internet. Please check your connection or refresh";
 }

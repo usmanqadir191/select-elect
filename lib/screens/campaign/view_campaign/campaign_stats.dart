@@ -2,19 +2,14 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/app_config_controller.dart';
-import 'package:select_elect/controller/politician_controller.dart';
+
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
-import 'package:select_elect/screens/components/common_info_note.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CampaignStats extends StatelessWidget {

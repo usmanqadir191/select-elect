@@ -82,10 +82,10 @@ class CommonMeetingTile extends StatelessWidget {
             children: [
               ClipOval(
                 child: CommonCacheNetworkLetter(
-                  imgUrl: addBaseUrlToImagePath("${imageUrl}"),
+                  imgUrl: addBaseUrlToImagePath(imageUrl),
                   width: 24.h,
                   height: 24.h,
-                  errorImg: splitFullNameToFirstAndLastName("${hostName}" ?? ""),
+                  errorImg: splitFullNameToFirstAndLastName(hostName),
                   isPending: false,
                   showPadding: false,
                   errorImageSize: 11.sp,

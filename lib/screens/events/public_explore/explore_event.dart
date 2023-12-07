@@ -5,7 +5,6 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/events/public_explore/explore_tabs/explore_tab.dart';
@@ -43,7 +42,7 @@ class ExploreEvents extends StatelessWidget {
             Expanded(
               child: Container(
                 color: AppColors.background,
-                child: TabBarView(
+                child: const TabBarView(
                   children: [
                     ExploreTab(),
                     MyEventTabs(),

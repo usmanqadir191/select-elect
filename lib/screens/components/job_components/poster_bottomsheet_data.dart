@@ -69,6 +69,7 @@ class PosterBottomSheetData extends StatelessWidget {
               onChanged: (dynamic value) {
                 jobController.jobSearchModel.value.posterType = value;
                 jobController.update();
+                return null;
               },
             ),
             WidgetSpacer(

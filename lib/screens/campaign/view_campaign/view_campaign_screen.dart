@@ -91,7 +91,7 @@ class ViewCampaignScreen extends StatelessWidget {
                     child: PoliticianProfileImage(
                       coverImage: "",
                       profile: "",
-                      errorImage: splitFullNameToFirstAndLastName("Ab BC" ?? ""),
+                      errorImage: splitFullNameToFirstAndLastName("Ab BC"),
                       profilePicOnTap: () {},
                       coverPicOnTap: () {},
                       isPublicView: !(isPrivateView!),

@@ -100,6 +100,14 @@ class HomeController extends GetxController
   TextEditingController pollExpireTime = TextEditingController();
   List<LocalPollOption> pollList = [];
 
+  /// Home Drawer -
+  RxBool isShowDrawerImage = true.obs;
+  RxBool isMeetingOpen = true.obs;
+  RxBool isPoliticianOpen = true.obs;
+  RxBool isPartyOpen = true.obs;
+  RxBool isOrgOpen = true.obs;
+  RxBool isBusinessOpen = true.obs;
+
   @override
   Future<void> onInit() async {
     tabController = TabController(length: 5, vsync: this);

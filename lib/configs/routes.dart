@@ -53,6 +53,7 @@ import 'package:select_elect/screens/campaign/add_campaign/add_new_campaign.dart
 import 'package:select_elect/screens/campaign/add_campaign/campaign_created_success.dart';
 import 'package:select_elect/screens/campaign/add_campaign/introduce_campaign.dart';
 import 'package:select_elect/screens/campaign/view_campaign/view_campaign_screen.dart';
+import 'package:select_elect/screens/components/no_internet/no_internet_available.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/discover/search.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/add_new_event.dart';
@@ -283,6 +284,9 @@ const routeIntroduceCampaign = "/routeIntroduceCampaign";
 const routeAddNewCampaign = "/routeAddNewCampaign";
 const routeCampaignCreatedSuccess = "/routeCampaignCreatedSuccess";
 const routeViewCampaignScreen = "/routeViewCampaignScreen";
+
+///no internet
+const routeNoInternet = "/routeNoInternet";
 
 class Routes {
   static final routes = [
@@ -911,6 +915,10 @@ class Routes {
       page: () => TKDismiss(ViewCampaignScreen(
         isPrivateView: Get.arguments as bool,
       )),
+    ),
+    GetPage(
+      name: routeNoInternet,
+      page: () => TKDismiss(NoInternetAvailable()),
     ),
   ];
 }

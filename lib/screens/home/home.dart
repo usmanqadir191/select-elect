@@ -29,7 +29,7 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         resizeToAvoidBottomInset: false,
         key: _key,
-        drawer: Drawer(
+        drawer: const Drawer(
           child: HomeDrawer(),
         ),
         appBar: customAppBar(
