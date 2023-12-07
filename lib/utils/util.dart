@@ -1299,7 +1299,8 @@ class Util {
                       padding: EdgeInsets.symmetric(vertical: 4.h),
                       child: const CommonDivider(),
                     ),
-                  listTileItemWidget(AppAssets.delete, AppTexts.deletePost,
+                  listTileItemWidget(AppAssets.delete,
+                      isPoll! ? AppTexts.deletePoll : AppTexts.deletePost,
                       onTap: () {
                     Get.back();
                     Util.deletePoliticianPage(AppTexts.deletePostConfirmation,

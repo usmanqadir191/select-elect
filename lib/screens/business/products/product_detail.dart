@@ -26,7 +26,8 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class ProductDetailsScreen extends StatelessWidget {
   final bool fromProfile;
 
-  const ProductDetailsScreen({Key? key, required this.fromProfile}) : super(key: key);
+  const ProductDetailsScreen({Key? key, required this.fromProfile})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +39,8 @@ class ProductDetailsScreen extends StatelessWidget {
           bottomNavigationBar: fromProfile == false
               ? Container(
                   height: 90.h,
-                  padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+                  padding:
+                      EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
                   decoration: BoxDecoration(color: AppColors.white, boxShadow: [
                     BoxShadow(
                       color: AppColors.primary700.withOpacity(0.16),
@@ -60,7 +62,8 @@ class ProductDetailsScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Container(
-                            padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 9.w),
+                            padding: EdgeInsets.symmetric(
+                                vertical: 4.h, horizontal: 9.w),
                             decoration: BoxDecoration(
                                 color: AppColors.primary700,
                                 borderRadius: BorderRadius.circular(4.r)),
@@ -111,8 +114,8 @@ class ProductDetailsScreen extends StatelessWidget {
                       //Get.toNamed(routeEditPoliticianProfile);
                     }
                   } else if (value == 3) {
-                    vendorController
-                        .deleteProductRequest(vendorController.productDetail?.id ?? 0);
+                    vendorController.deleteProductRequest(
+                        vendorController.productDetail?.id ?? 0);
                   }
                 },
               ),
@@ -153,19 +156,23 @@ class ProductDetailsScreen extends StatelessWidget {
                                   title: AppTexts.editProduct,
                                   isActive: true,
                                   onTap: () {
-                                    vendorController.dataAssignmentToUpdateProduct(
-                                        vendorController.productDetail!);
-                                    Get.toNamed(routeCreateProduct, arguments: true);
+                                    vendorController
+                                        .dataAssignmentToUpdateProduct(
+                                            vendorController.productDetail!);
+                                    Get.toNamed(routeCreateProduct,
+                                        arguments: true);
                                   },
                                 ),
                               )
                             else
                               cartController.checkIfProductExistInCart(
-                                          vendorController.productDetail?.id.toString() ??
+                                          vendorController.productDetail?.id
+                                                  .toString() ??
                                               "") ==
                                       false
                                   ? Padding(
-                                      padding: EdgeInsets.symmetric(vertical: 16.h),
+                                      padding:
+                                          EdgeInsets.symmetric(vertical: 16.h),
                                       child: MainButton(
                                         title: AppTexts.addToCart,
                                         isIconLeft: true,
@@ -175,11 +182,14 @@ class ProductDetailsScreen extends StatelessWidget {
                                           ///Todo :- uncomment
                                           cartController.addToCart(
                                               CartProduct(
-                                                  vendorController.productDetail?.id
+                                                  vendorController
+                                                          .productDetail?.id
                                                           .toString() ??
                                                       "",
-                                                  vendorController.productDetail!,
-                                                  vendorController.productDetail?.price
+                                                  vendorController
+                                                      .productDetail!,
+                                                  vendorController
+                                                          .productDetail?.price
                                                           .toString() ??
                                                       "0"),
                                               1,
@@ -196,12 +206,15 @@ class ProductDetailsScreen extends StatelessWidget {
                                       ),
                                     )
                                   : Padding(
-                                      padding: EdgeInsets.symmetric(vertical: 16.h),
+                                      padding:
+                                          EdgeInsets.symmetric(vertical: 16.h),
                                       child: AddToCartButton(
-                                        text: cartController.giveProductQuantityFromCart(
-                                            vendorController.productDetail?.id
-                                                    .toString() ??
-                                                ""),
+                                        text: cartController
+                                            .giveProductQuantityFromCart(
+                                                vendorController
+                                                        .productDetail?.id
+                                                        .toString() ??
+                                                    ""),
                                         minusOnTap: () {
                                           ///Todo :- uncomment
                                           cartController.productDecrement(
@@ -212,16 +225,17 @@ class ProductDetailsScreen extends StatelessWidget {
                                         },
                                         plusOnTap: () {
                                           ///Todo :- uncomment
-                                          cartController.productIncrement(vendorController
-                                                  .productDetail?.id
-                                                  .toString() ??
-                                              "");
+                                          cartController.productIncrement(
+                                              vendorController.productDetail?.id
+                                                      .toString() ??
+                                                  "");
                                         },
                                         padding: EdgeInsets.symmetric(
                                             vertical: 14.h, horizontal: 16.w),
                                       ),
                                     ),
-                            if (vendorController.productDetail?.isTopProduct == 1)
+                            if (vendorController.productDetail?.isTopProduct ==
+                                1)
                               Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -255,13 +269,14 @@ class ProductDetailsScreen extends StatelessWidget {
                                 )
                               ],
                             ),
-                            if (vendorController
-                                    .productDetail?.subCategory?[0].parentCategory !=
+                            if (vendorController.productDetail?.subCategory?[0]
+                                    .parentCategory !=
                                 null)
                               Padding(
                                 padding: EdgeInsets.symmetric(vertical: 12.h),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       AppTexts.category,
@@ -275,11 +290,13 @@ class ProductDetailsScreen extends StatelessWidget {
                                 ),
                               ),
                             if (vendorController.productDetail != null &&
-                                vendorController.productDetail?.subCategory != null)
+                                vendorController.productDetail?.subCategory !=
+                                    null)
                               Padding(
                                 padding: EdgeInsets.symmetric(vertical: 4.h),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       AppTexts.subCategory,
@@ -295,27 +312,35 @@ class ProductDetailsScreen extends StatelessWidget {
                             Padding(
                               padding: EdgeInsets.only(top: 16.h),
                               child: GeneralExpandableText(
-                                  max: "${vendorController.productDetail?.description}"
+                                  max: (vendorController.productDetail
+                                                      ?.description ??
+                                                  "")
                                               .length >
                                           200
                                       ? 0.24
                                       : 1,
                                   mainTextStyle: AppTextStyle.bodyNormalRegular,
                                   seeTextStyle: AppTextStyle.bodyNormalBold
-                                      .copyWith(color: AppColors.statesError500),
-                                  isExpanded: vendorController.descriptionSeeLess.value,
+                                      .copyWith(
+                                          color: AppColors.statesError500),
+                                  isExpanded:
+                                      vendorController.descriptionSeeLess.value,
                                   onTap: () {
-                                    vendorController.updateDescriptionSeeLess(true);
+                                    vendorController
+                                        .updateDescriptionSeeLess(true);
 
                                     ///TODO of see more on product details
                                   },
                                   lessOnTap: () {
                                     ///Todo :- uncomment
-                                    vendorController.updateDescriptionSeeLess(false);
+                                    vendorController
+                                        .updateDescriptionSeeLess(false);
 
                                     ///TODO of see less on product details
                                   },
-                                  text: "${vendorController.productDetail?.description}"),
+                                  text: vendorController
+                                          .productDetail?.description ??
+                                      ""),
                             ),
                             WidgetSpacer(
                               height: 32.h,

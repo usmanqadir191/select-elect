@@ -150,6 +150,20 @@ addBaseUrlToImagePath(String? imagePath) {
   }
 }
 
+///function to check is poll ended or not
+///
+isPollEnded(String date, String time) {
+  List<String> yMD = date.split("-");
+  List<String> hM = time.split(":");
+  DateTime? expirationDate = DateTime(int.parse(yMD.first), int.parse(yMD[1]),
+      int.parse(yMD.last), int.parse(hM.first), int.parse(hM.last));
+  if (DateTime.now().isBefore(expirationDate)) {
+    return false;
+  } else {
+    return true;
+  }
+}
+
 ///generate dynamic link for reset password
 ///
 Future<Uri?> generateDynamicLink(String email) async {
@@ -409,7 +423,7 @@ formatTheDateTimeForEndorsement(String date) {
   log("time");
   log("in local time => ${parse.toLocal()}");
   formatsDate =
-      formatDate(parse.toLocal(), [dd, ' ', M, ' at ', hh, ':', mm, ' ', "am"]);
+      formatDate(parse.toLocal(), [dd, ' ', M, ' at ', hh, ':', nn, ' ', "am"]);
   return formatsDate;
 }
 

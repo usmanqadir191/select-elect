@@ -36,13 +36,14 @@ class AddVendorSubmitSuccess extends StatelessWidget {
               ),
               Text(
                 AppTexts.applicationSubmitted,
-                style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.9),
+                style: AppTextStyle.headingsH5
+                    .copyWith(fontSize: 24.sp, height: 1.9),
                 textAlign: TextAlign.center,
               ),
               Text(
-                AppTexts.applicationSubmittedDetail,
-                style:
-                    AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp, height: 1.6),
+                AppTexts.businessCreationApplicationSubmittedDetail,
+                style: AppTextStyle.bodySmallRegular
+                    .copyWith(fontSize: 14.sp, height: 1.6),
                 textAlign: TextAlign.center,
               ),
               WidgetSpacer(
@@ -56,7 +57,8 @@ class AddVendorSubmitSuccess extends StatelessWidget {
                     Get.back();
                     Get.back();
                   },
-                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                   isActive: true,
                   title: AppTexts.goToVendor)
             ],

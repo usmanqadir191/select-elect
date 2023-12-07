@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -95,12 +96,12 @@ class AddNewVendor extends StatelessWidget {
                                             type: PageTypeEnums.Business.name);
                                 if (generalResponseModel?.status?.success ==
                                     true) {
-                                  vendorController.updateStep(
-                                      vendorController.currentStep.value + 1);
+                                  Get.toNamed(routeVendorSuccess);
                                 }
                               } else {
-                                vendorController.updateStep(
-                                    vendorController.currentStep.value + 1);
+                                // vendorController.updateStep(
+                                //     vendorController.currentStep.value + 1);
+                                Get.toNamed(routeVendorSuccess);
                               }
                             } else {
                               vendorController.updateStep(
@@ -136,7 +137,7 @@ class AddNewVendor extends StatelessWidget {
                     totalSteps: 4,
                     currentStep: vendorController.currentStep.value),
                 if (vendorController.currentStep.value == 1)
-                  Expanded(
+                  const Expanded(
                       child: BusinessDetails(
                     showAppBar: false,
                   ))

@@ -160,6 +160,7 @@ class AppTexts {
   static const String editPrivacy = "Edit privacy";
   static const String editPost = "Edit post";
   static const String deletePost = "Delete post";
+  static const String deletePoll = "Delete poll";
   static const String turnOffComments = "Turn off comments";
   static const String turnOnComments = "Turn on comments";
   static const String myInfo = "My Info";
@@ -277,6 +278,8 @@ class AppTexts {
       "Your application has been submitted for review. Party will be created after approval";
   static const String organizationCreationApplicationSubmittedDetail =
       "Your application has been submitted for review. Organization will be created after approval";
+  static const String businessCreationApplicationSubmittedDetail =
+      "Your application has been submitted for review. Business will be created after approval";
   static const String goToPoliticians = "Go to Politicians";
   static const String citizenCheckMark =
       "To continue! Please confirm you are a USA citizen";
@@ -384,6 +387,7 @@ class AppTexts {
   static const String deletePartyPage = "Delete Party Page";
   static const String deleteOrganizationPage = "Delete Organization Page";
   static const String thisProfileUnderReview = "This profile is under review";
+  static const String thisPollHasEnded = "This poll has ended";
   static const String deletePageWarning =
       "Green Party will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
   static const String organizationDeleteWaning =
