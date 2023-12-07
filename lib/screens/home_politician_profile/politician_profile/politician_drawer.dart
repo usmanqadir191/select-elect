@@ -6,7 +6,7 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/common_drawer_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PoliticianDrawer extends StatelessWidget {
@@ -20,7 +20,7 @@ class PoliticianDrawer extends StatelessWidget {
         color: AppColors.white,
         padding: EdgeInsets.zero,
         position: PopupMenuPosition.under,
-        constraints: BoxConstraints.expand(width: Get.width, height: 220),
+        constraints: BoxConstraints.expand(width: Get.width, height: 250),
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
@@ -39,48 +39,30 @@ class PoliticianDrawer extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                SvgPicture.asset(AppAssets.campaignSvg),
-                                Text(
-                                  AppTexts.campaign,
-                                  style: AppTextStyle.bodySmallRegular,
-                                ),
-                              ],
-                            ),
-                          ),
+                          CommonDrawerWidget(
+                              heading: AppTexts.campaign,
+                              iconSvg: AppAssets.campaignSvg,
+                              onTap: () {
+                                //  Get.toNamed(routeEventScreen);
+                              }),
                           WidgetSpacer(
                             width: 30.w,
                           ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                SvgPicture.asset(AppAssets.eventSvg),
-                                Text(
-                                  AppTexts.event,
-                                  style: AppTextStyle.bodySmallRegular,
-                                ),
-                              ],
-                            ),
-                          ),
+                          CommonDrawerWidget(
+                              heading: AppTexts.event,
+                              iconSvg: AppAssets.eventSvg,
+                              onTap: () {
+                                //  Get.toNamed(routeEventScreen);
+                              }),
                           WidgetSpacer(
                             width: 30.w,
                           ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                SvgPicture.asset(AppAssets.adSvg),
-                                Text(
-                                  AppTexts.ads,
-                                  style: AppTextStyle.bodySmallRegular,
-                                ),
-                              ],
-                            ),
-                          ),
+                          CommonDrawerWidget(
+                              heading: AppTexts.ads,
+                              iconSvg: AppAssets.adSvg,
+                              onTap: () {
+                                //  Get.toNamed(routeEventScreen);
+                              }),
                         ],
                       ),
                     ),
@@ -92,19 +74,21 @@ class PoliticianDrawer extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                SvgPicture.asset(AppAssets.volunteerSvg),
-                                Text(
-                                  AppTexts.volunteers,
-                                  style: AppTextStyle.bodySmallRegular,
-                                ),
-                              ],
-                            ),
+                          CommonDrawerWidget(
+                              heading: AppTexts.volunteers,
+                              iconSvg: AppAssets.volunteerSvg,
+                              onTap: () {
+                                //  Get.toNamed(routeEventScreen);
+                              }),
+                          WidgetSpacer(
+                            width: 30.w,
                           ),
-                          const Expanded(child: SizedBox()),
+                          CommonDrawerWidget(
+                              heading: AppTexts.editProfile,
+                              iconSvg: AppAssets.editProfileSvg,
+                              onTap: () {
+                                //  Get.toNamed(routeEventScreen);
+                              }),
                           WidgetSpacer(
                             width: 30.w,
                           ),

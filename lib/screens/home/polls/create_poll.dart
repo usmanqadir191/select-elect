@@ -109,8 +109,7 @@ class CreatePoll extends StatelessWidget {
                           return simpleValidator(value, null);
                         },
                         onChanged: (value) {
-                          homeController
-                              .createPostModel.value.pollExpirationDate = value;
+                          homeController.createPostModel.value.pollExpirationDate = value;
                           homeController.update();
                         },
                         filled: false),
@@ -128,8 +127,8 @@ class CreatePoll extends StatelessWidget {
                         onTap: () {
                           homeController.openTimePicker(context);
                         },
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
+                        contentPadding:
+                            EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
                           homeController.update();
                         },
@@ -170,13 +169,13 @@ class CreatePoll extends StatelessWidget {
                         Expanded(
                           child: CommonTextFieldNewWithLabel(
                               outerLabelText: "",
-                              controller: homeController
-                                  .pollList[index].textEditingController,
+                              controller:
+                                  homeController.pollList[index].textEditingController,
                               isRequired: false,
                               showLabel: false,
                               hintText: homeController.pollList[index].hintText,
-                              contentPadding: EdgeInsets.symmetric(
-                                  horizontal: 12.w, vertical: 12.h),
+                              contentPadding:
+                                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                               onSaved: (value) {
                                 // jobModel.maxSalary = value;
                               },
@@ -184,8 +183,8 @@ class CreatePoll extends StatelessWidget {
                                 return simpleValidator(value, null);
                               },
                               onChanged: (value) {
-                                homeController.pollList[index]
-                                    .textEditingController?.text = value ?? "";
+                                homeController.pollList[index].textEditingController
+                                    ?.text = value ?? "";
                                 homeController.update();
                               },
                               filled: false),
@@ -207,8 +206,7 @@ class CreatePoll extends StatelessWidget {
                               : () {
                                   homeController.deletePollOption(index);
                                 },
-                          padding: EdgeInsets.symmetric(
-                              vertical: 15.h, horizontal: 15.w),
+                          padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
                         ),
                       ],
                     ),
@@ -232,8 +230,7 @@ class CreatePoll extends StatelessWidget {
                       homeController.addNewPollOption();
                     },
                     isActive: true,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                   ),
                 ),
               WidgetSpacer(

@@ -493,18 +493,13 @@ class HomeController extends GetxController
   likePostEffectForUserTimeline(int postId) {
     if (Get.isRegistered<ProfileViewController>() &&
         Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
-      ProfileViewController profileViewController =
-          Get.find<ProfileViewController>();
-      int? index = profileViewController
-          .userProfileDetailsList.last.timelineListing
+      ProfileViewController profileViewController = Get.find<ProfileViewController>();
+      int? index = profileViewController.userProfileDetailsList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        profileViewController.userProfileDetailsList.last
-            .timelineListing?[index].likesCount = (profileViewController
-                    .userProfileDetailsList
-                    .last
-                    .timelineListing?[index]
-                    .likesCount ??
+        profileViewController.userProfileDetailsList.last.timelineListing?[index]
+            .likesCount = (profileViewController
+                    .userProfileDetailsList.last.timelineListing?[index].likesCount ??
                 0) +
             1;
         profileViewController
@@ -518,18 +513,15 @@ class HomeController extends GetxController
   ///
   likePostEffectForSearch(int postId) {
     if (Get.isRegistered<DiscoverSearchController>()) {
-      DiscoverSearchController discoverController =
-          Get.find<DiscoverSearchController>();
+      DiscoverSearchController discoverController = Get.find<DiscoverSearchController>();
       int? index = discoverController.discoverSearchModel?.searchedPosts
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        discoverController.discoverSearchModel?.searchedPosts?[index]
-            .likesCount = (discoverController
-                    .discoverSearchModel?.searchedPosts?[index].likesCount ??
-                0) +
-            1;
-        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked =
-            true;
+        discoverController.discoverSearchModel?.searchedPosts?[index].likesCount =
+            (discoverController.discoverSearchModel?.searchedPosts?[index].likesCount ??
+                    0) +
+                1;
+        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked = true;
       }
       discoverController.update();
     }
@@ -539,18 +531,15 @@ class HomeController extends GetxController
   ///
   unlikePostEffectForSearch(int postId) {
     if (Get.isRegistered<DiscoverSearchController>()) {
-      DiscoverSearchController discoverController =
-          Get.find<DiscoverSearchController>();
+      DiscoverSearchController discoverController = Get.find<DiscoverSearchController>();
       int? index = discoverController.discoverSearchModel?.searchedPosts
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        discoverController.discoverSearchModel?.searchedPosts?[index]
-            .likesCount = (discoverController
-                    .discoverSearchModel?.searchedPosts?[index].likesCount ??
-                0) -
-            1;
-        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked =
-            false;
+        discoverController.discoverSearchModel?.searchedPosts?[index].likesCount =
+            (discoverController.discoverSearchModel?.searchedPosts?[index].likesCount ??
+                    0) -
+                1;
+        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked = false;
       }
       discoverController.update();
     }
@@ -561,22 +550,17 @@ class HomeController extends GetxController
   unlikePostEffectForUserTimeline(int postId) {
     if (Get.isRegistered<ProfileViewController>() &&
         Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
-      ProfileViewController profileViewController =
-          Get.find<ProfileViewController>();
-      int? index = profileViewController
-          .userProfileDetailsList.last.timelineListing
+      ProfileViewController profileViewController = Get.find<ProfileViewController>();
+      int? index = profileViewController.userProfileDetailsList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        profileViewController.userProfileDetailsList.last
-            .timelineListing?[index].likesCount = (profileViewController
-                    .userProfileDetailsList
-                    .last
-                    .timelineListing?[index]
-                    .likesCount ??
+        profileViewController.userProfileDetailsList.last.timelineListing?[index]
+            .likesCount = (profileViewController
+                    .userProfileDetailsList.last.timelineListing?[index].likesCount ??
                 0) -
             1;
-        profileViewController.userProfileDetailsList.last
-            .timelineListing?[index].isLiked = false;
+        profileViewController
+            .userProfileDetailsList.last.timelineListing?[index].isLiked = false;
       }
       profileViewController.update();
     }
@@ -586,8 +570,7 @@ class HomeController extends GetxController
   ///
   likePostEffectForPoliticianTimeline(int postId) {
     if (Get.isRegistered<PoliticianController>()) {
-      PoliticianController politicianController =
-          Get.find<PoliticianController>();
+      PoliticianController politicianController = Get.find<PoliticianController>();
       int? index = politicianController.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
@@ -603,8 +586,7 @@ class HomeController extends GetxController
   ///
   unlikePostEffectForPoliticianTimeline(int postId) {
     if (Get.isRegistered<PoliticianController>()) {
-      PoliticianController politicianController =
-          Get.find<PoliticianController>();
+      PoliticianController politicianController = Get.find<PoliticianController>();
       int? index = politicianController.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
@@ -623,8 +605,8 @@ class HomeController extends GetxController
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().addCommentRequest(commentModel);
     if (generalResponse?.status?.success == true) {
-      int? index = newsFeedListing
-          ?.indexWhere((element) => element.id == commentModel.postId);
+      int? index =
+          newsFeedListing?.indexWhere((element) => element.id == commentModel.postId);
       if (index != null && index != -1) {
         newsFeedListing?[index].commentsCount =
             (newsFeedListing?[index].commentsCount ?? 0) + 1;

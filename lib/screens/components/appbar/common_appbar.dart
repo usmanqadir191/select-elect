@@ -15,6 +15,7 @@ PreferredSizeWidget customAppBar({
   Widget? leadingWidget,
   Widget? titleWidget,
   double? titleSpacing,
+  double? leadingWidth,
   double? elevation,
   scrollUnderElevation,
   EdgeInsetsGeometry? showButtonPadding,
@@ -59,6 +60,7 @@ PreferredSizeWidget customAppBar({
             ),
           )
         : leadingWidget,
+    leadingWidth: leadingWidth,
     actions: actions,
     bottom: bottom,
   );

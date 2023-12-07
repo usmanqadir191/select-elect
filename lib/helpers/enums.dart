@@ -72,6 +72,16 @@ enum ProductDetailsEnums {
 
 enum AddNewMemberEnum { status, email, address }
 
+enum AddCampaignDetailEnum {
+  campaignName,
+  email,
+  phoneNo,
+  website,
+  bankAccount,
+  address,
+  about
+}
+
 enum AddMeetingEnums {
   agenda,
   date,

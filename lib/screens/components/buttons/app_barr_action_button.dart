@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class AppBarActionButton extends StatelessWidget {
@@ -15,14 +16,17 @@ class AppBarActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Material(
-        color: backgroundColor,
-        shape: const CircleBorder(),
-        // clipBehavior: Clip.hardEdge,
+    return Material(
+      color: backgroundColor,
+      shape: const CircleBorder(),
+      // clipBehavior: Clip.hardEdge,
+      child: InkWell(
+        onTap: onTap,
         child: SvgPicture.asset(
           svg,
+          height: 16.h,
+          width: 16.h,
+          fit: BoxFit.scaleDown,
         ),
       ),
     );
