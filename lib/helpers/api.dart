@@ -586,6 +586,7 @@ class ApiHelper {
     String? sortOrder = "Desc",
     String? sortField = "created_at",
     String? businessId,
+    String? productKeyword,
     bool? isPublic,
     int? maxPrice,
     int? minPrice,
@@ -609,6 +610,9 @@ class ApiHelper {
 
     if (isPublic == true) {
       params.addAll({"is_public": "1"});
+    }
+    if (productKeyword != null && productKeyword.isNotEmpty) {
+      params.addAll({"searchKeyword": productKeyword});
     }
     if (maxPrice != null) {
       params.addAll({"max_price": jsonEncode(maxPrice)});
@@ -661,6 +665,7 @@ class ApiHelper {
     int? stateId,
     int? cityId,
     int? isUnionShop,
+    String? searchKeyWord,
   }) {
     Map<String, dynamic> params = {};
 
@@ -684,6 +689,9 @@ class ApiHelper {
     }
     if (isUnionShop != null) {
       params.addAll({"is_union_shop": jsonEncode(isUnionShop)});
+    }
+    if (searchKeyWord != null && searchKeyWord.isNotEmpty) {
+      params.addAll({"searchKeyword": searchKeyWord});
     }
     return params;
   }

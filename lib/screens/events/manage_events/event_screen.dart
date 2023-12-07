@@ -11,8 +11,7 @@ import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/events/manage_events/my_events.dart';
-import 'package:select_elect/screens/events/public_explore/explore_tabs/explore_tab.dart';
-import 'package:select_elect/screens/events/public_explore/explore_tabs/my_events_tab.dart';
+
 import 'package:select_elect/utils/extra_function.dart';
 
 class EventScreen extends StatelessWidget {
@@ -50,7 +49,7 @@ class EventScreen extends StatelessWidget {
                   children: [
                     // ExploreTab(),
                     Container(),
-                    MyEvents(),
+                    const MyEvents(),
                   ],
                 ),
               ),

@@ -65,6 +65,7 @@ class BusinessSearch extends StatelessWidget {
               },
               onChanged: (values) {
                 searchText.text = values ?? "";
+
                 vendorController.businessSearchModel.value.searchKeyWord = values ?? "";
                 vendorController.update();
                 if (searchText.text.length > 1) {

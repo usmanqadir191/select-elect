@@ -91,6 +91,7 @@ class LocationBottomSheetData extends StatelessWidget {
                     jobController.update();
                   }
                 }
+                return null;
 
                 // jobController.update();
                 // log("ciy-->${jobController.jobSearchModel.value.state}");
@@ -126,6 +127,7 @@ class LocationBottomSheetData extends StatelessWidget {
                 jobController.jobSearchModel.value.city = value.id;
                 jobController.jobSearchModel.value.cityName = value.name.toString();
                 jobController.update();
+                return null;
               },
             ),
             WidgetSpacer(

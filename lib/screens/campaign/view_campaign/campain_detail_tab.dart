@@ -7,7 +7,6 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/common_info/common_info_tile.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
@@ -62,7 +61,7 @@ class CampaignDetailTab extends StatelessWidget {
               // if ((politicianController.politicianDetail?.page?.email?.isNotEmpty ??
               //         false) &&
               //     politicianController.politicianDetail!.page!.email![0].isNotEmpty)
-              CommonInfoTile(
+              const CommonInfoTile(
                 svg: AppAssets.envelope,
                 data: "kevincampaign@gmail.com",
                 showAngleRight: false,
@@ -72,7 +71,7 @@ class CampaignDetailTab extends StatelessWidget {
               //     (politicianController
               //             .politicianDetail?.page?.phoneNumber?[0].isNotEmpty ??
               //         false))
-              CommonInfoTile(
+              const CommonInfoTile(
                 svg: AppAssets.phoneSvg,
                 data: "+123456789",
                 showAngleRight: false,
@@ -80,17 +79,17 @@ class CampaignDetailTab extends StatelessWidget {
               // if (politicianController.politicianDetail?.page?.address != null)
 
               // if (politicianController.politicianDetail?.page?.websiteLink != null)
-              CommonInfoTile(
+              const CommonInfoTile(
                 svg: AppAssets.globe,
                 data: "www.kevincampaign.com",
                 showAngleRight: false,
               ),
-              CommonInfoTile(
+              const CommonInfoTile(
                 svg: AppAssets.bankSvg,
                 data: "021021021021021021021",
                 showAngleRight: false,
               ),
-              CommonInfoTile(
+              const CommonInfoTile(
                 svg: AppAssets.marker,
                 data: "1600 Pennsylvania Avenue, Northwest, Washington, 20500",
                 showAngleRight: false,

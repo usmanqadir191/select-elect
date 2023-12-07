@@ -1069,6 +1069,7 @@ class VendorController extends GetxController
           stateId: businessSearchModel.value.stateId,
           cityId: businessSearchModel.value.cityId,
           isUnionShop: businessSearchModel.value.isUnionShop,
+          searchKeyWord: businessSearchModel.value.searchKeyWord,
         ));
         if (generalResponseModel?.status?.success == true) {
           if (businessSearchPagination.currentPage != 1) {
@@ -1621,6 +1622,7 @@ class VendorController extends GetxController
           perPage: 5,
           sortOrder: "Desc",
           sortField: "created_at",
+          productKeyword: localProductSearch.value.productName,
           maxPrice: localProductSearch.value.maxPrice != null &&
                   localProductSearch.value.maxPrice!.isNotEmpty
               ? int.parse(localProductSearch.value.maxPrice!)
@@ -1668,7 +1670,8 @@ class VendorController extends GetxController
   }
 
   bool? checkIfAnyProductSearchSelected() {
-    if (localProductSearch.value.categoryId != null ||
+    if (localProductSearch.value.productName != null ||
+        localProductSearch.value.categoryId != null ||
         localProductSearch.value.subCategoryId != null ||
         (localProductSearch.value.maxPrice != null &&
             localProductSearch.value.minPrice != null) ||

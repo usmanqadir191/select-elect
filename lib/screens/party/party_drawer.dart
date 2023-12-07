@@ -21,7 +21,7 @@ class PartyDrawer extends StatelessWidget {
         color: AppColors.white,
         padding: EdgeInsets.zero,
         position: PopupMenuPosition.under,
-        constraints: BoxConstraints.expand(width: Get.width, height: 220),
+        constraints: BoxConstraints.expand(width: Get.width, height: 360),
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
@@ -98,6 +98,29 @@ class PartyDrawer extends StatelessWidget {
                                 Get.toNamed(routeMeetingScreen)!
                                     .then((value) => Navigator.of(context).pop());
                               }),
+                        ],
+                      ),
+                    ),
+                    WidgetSpacer(
+                      height: 32.h,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          CommonDrawerWidget(
+                              heading: AppTexts.editProfile,
+                              iconSvg: AppAssets.editProfileSvg,
+                              onTap: () {}),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          const Expanded(child: SizedBox()),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          const Expanded(child: SizedBox())
                         ],
                       ),
                     ),

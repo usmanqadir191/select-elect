@@ -138,7 +138,9 @@ class MyCV extends StatelessWidget {
                       ),
                     ))
                 .toList(),
-            onChanged: (dynamic value) {},
+            onChanged: (dynamic value) {
+              return null;
+            },
           ),
           WidgetSpacer(
             height: 16.h,
@@ -162,7 +164,9 @@ class MyCV extends StatelessWidget {
                       ),
                     ))
                 .toList(),
-            onChanged: (dynamic value) {},
+            onChanged: (dynamic value) {
+              return null;
+            },
           ),
           WidgetSpacer(
             height: 16.h,

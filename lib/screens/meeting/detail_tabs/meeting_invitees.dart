@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/screens/components/buttons/common_radio_buttonn.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class MeetingDetailInvitees extends StatelessWidget {
@@ -33,7 +30,7 @@ class MeetingDetailInvitees extends StatelessWidget {
               ListView.builder(
                 itemCount: 3,
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.zero,
                 itemBuilder: (context, index) {
                   return Container(
@@ -45,8 +42,7 @@ class MeetingDetailInvitees extends StatelessWidget {
                             imgUrl: addBaseUrlToImagePath(""),
                             width: 40.h,
                             height: 40.h,
-                            errorImg:
-                                splitFullNameToFirstAndLastName("Samra Shafie" ?? ""),
+                            errorImg: splitFullNameToFirstAndLastName("Samra Shafie"),
                             isPending: false,
                           ),
                         ),
@@ -82,7 +78,7 @@ class MeetingDetailInvitees extends StatelessWidget {
                 itemCount: 2,
                 shrinkWrap: true,
                 padding: EdgeInsets.zero,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return Container(
                     padding: EdgeInsets.symmetric(vertical: 12.h),
@@ -93,8 +89,7 @@ class MeetingDetailInvitees extends StatelessWidget {
                             imgUrl: addBaseUrlToImagePath(""),
                             width: 40.h,
                             height: 40.h,
-                            errorImg:
-                                splitFullNameToFirstAndLastName("Samra Shafie" ?? ""),
+                            errorImg: splitFullNameToFirstAndLastName("Samra Shafie"),
                             isPending: false,
                           ),
                         ),

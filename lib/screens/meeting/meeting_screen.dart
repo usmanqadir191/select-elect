@@ -41,7 +41,7 @@ class MeetingScreen extends StatelessWidget {
             Expanded(
               child: Container(
                 color: AppColors.background,
-                child: TabBarView(
+                child: const TabBarView(
                   children: [
                     ManageMeeting(),
                     UpcomingMeeting(),
