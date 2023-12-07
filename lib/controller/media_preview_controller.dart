@@ -57,7 +57,7 @@ class MediaPreviewController extends GetxController
   ///
   updateGlobalTimelineModel(GlobalTimelineModel timelinePost) {
     globalTimelineModel = timelinePost;
-    postDetailsListing?.add(timelinePost);
+    postDetailsListing.add(timelinePost);
     update();
   }
 
