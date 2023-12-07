@@ -47,11 +47,18 @@ Future<void> init() async {
   await Hive.openBox(AppTexts.appConfig);
   await Hive.openBox(AppTexts.configGetTime);
   await Hive.openBox(AppTexts.discoverSearchBox);
+
   await checkPermissions();
-  await initAndroidForegroundFcm();
-  await enableIOSForeground();
+  if (GetPlatform.isIOS) {
+    await enableIOSForeground();
+  } else if (GetPlatform.isAndroid) {
+    await initAndroidForegroundFcm();
+  }
+
+  // await initAndroidForegroundFcm();
+  // await enableIOSForeground();
   await requestDeviceFcmPermissions();
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  await FirebaseMessaging.instance.getInitialMessage();
 }
 
 Future<void> hiveInIt() async {
