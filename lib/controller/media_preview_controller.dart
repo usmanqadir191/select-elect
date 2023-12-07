@@ -5,15 +5,19 @@ import 'package:chewie/chewie.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/model/local/video_seek_bar.dart';
+import 'package:select_elect/repositories/home_repository.dart';
+import 'package:select_elect/utils/util.dart';
 import 'package:video_player/video_player.dart';
 
 class MediaPreviewController extends GetxController
     with GetSingleTickerProviderStateMixin
     implements GetxService {
-  SystemUiOverlayStyle currentStyle = SystemUiOverlayStyle.dark.copyWith(
+  SystemUiOverlayStyle currentStyle = SystemUiOverlayStyle.light.copyWith(
     statusBarColor: AppColors.black,
     systemNavigationBarColor: AppColors.black,
   );
@@ -27,6 +31,7 @@ class MediaPreviewController extends GetxController
   RxBool isReadMoreCaption = false.obs;
   RxString imageURL = "".obs;
   RxString videoURL = "".obs;
+  List<GlobalTimelineModel> postDetailsListing = [];
   GlobalTimelineModel? globalTimelineModel;
   LocalPostMediaModel? file;
   Timer? timer;
@@ -52,6 +57,7 @@ class MediaPreviewController extends GetxController
   ///
   updateGlobalTimelineModel(GlobalTimelineModel timelinePost) {
     globalTimelineModel = timelinePost;
+    postDetailsListing?.add(timelinePost);
     update();
   }
 
@@ -137,6 +143,34 @@ class MediaPreviewController extends GetxController
   ///
   disposeMedia() {
     videoPlayerController?.dispose();
+    update();
+  }
+
+  ///get post detail request
+  ///
+  getPostDetailsRequest(int postId) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await HomeRepository().getPostDetailsRepo(postId);
+      if (generalResponseModel?.status?.success == true) {
+        globalTimelineModel =
+            GlobalTimelineModel.fromJson(generalResponseModel?.data);
+        postDetailsListing.add(globalTimelineModel!);
+        Util.dismiss();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in get post details request => ${e.toString()}");
+    }
+    Util.dismiss();
     update();
   }
 }

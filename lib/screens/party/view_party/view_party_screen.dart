@@ -385,18 +385,34 @@ class ViewPartyScreen extends StatelessWidget {
                       body: Container(
                         color: AppColors.background,
                         child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             Expanded(
                               child: TabBarView(
                                 children: [
-                                  const ViewPartyDetailTab(),
-                                  Container(
-                                      color: AppColors.generalBG1,
-                                      child: PartyTimeLine(
-                                        fromProfile:
-                                            isPrivateView! ? true : false,
-                                        isPrivateView: isPrivateView,
-                                      )),
+                                  RefreshIndicator(
+                                      onRefresh: () async {
+                                        partyController.refreshThePartyProfile(
+                                          isPrivate: isPrivateView,
+                                        );
+                                      },
+                                      child: const ViewPartyDetailTab()),
+                                  RefreshIndicator(
+                                    onRefresh: () async {
+                                      partyController
+                                          .getPartyOrgTimelineListing(
+                                              partyController
+                                                  .partyDetail!.page!.user!.id!,
+                                              isPrivate: isPrivateView);
+                                    },
+                                    child: Container(
+                                        color: AppColors.generalBG1,
+                                        child: PartyTimeLine(
+                                          fromProfile:
+                                              isPrivateView! ? true : false,
+                                          isPrivateView: isPrivateView,
+                                        )),
+                                  ),
                                 ],
                               ),
                             ),

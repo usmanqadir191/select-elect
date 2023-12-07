@@ -11,8 +11,12 @@ class NotificationsRepository extends ApiHelper {
   Future<GeneralResponseModel?>? getNotificationsListingRepo(
       {Map<String, String>? params}) async {
     try {
-      dynamic resultData = await super.get("notificationsListing",
-          super.getApiUrls()[notificationsListing]!, super.getAuthHeader());
+      dynamic resultData = await super.get(
+          "notificationsListing",
+          super
+              .getApiUrls()[notificationsListing]!
+              .replace(queryParameters: params),
+          super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in get notifications listing api repo => ${e.toString()}");

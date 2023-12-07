@@ -1156,7 +1156,7 @@ class HomeController extends GetxController
     update();
   }
 
-  ///get parties listing added by me
+  ///function to compare two candidates
   ///
   compareTwoCandidates(List<int> ids) async {
     Util.showLoading(AppTexts.pleaseWait);
@@ -1387,10 +1387,16 @@ class HomeController extends GetxController
   }
 
   checkPollOptionValidation() {
-    for (int i = 0; i < pollList.length; i++) {
-      if (pollList[i].textEditingController != null &&
-          pollList[i].textEditingController!.text.isEmpty) {
-        return false;
+    if (pollList.length < 2) {
+      Util.showToast("Add at least two options for poll");
+    } else {
+      for (int i = 0; i < pollList.length; i++) {
+        if (pollList[i].textEditingController != null &&
+            pollList[i].textEditingController!.text.isEmpty) {
+          Util.showToast(
+              "Please add poll option value or delete the option without value");
+          return false;
+        }
       }
     }
 

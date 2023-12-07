@@ -25,7 +25,7 @@ import 'package:textfield_tags/textfield_tags.dart';
 class BusinessDetails extends StatefulWidget {
   final bool? showAppBar;
 
-  BusinessDetails({super.key, this.showAppBar});
+  const BusinessDetails({super.key, this.showAppBar});
 
   @override
   State<BusinessDetails> createState() => _BusinessDetailsState();
@@ -33,6 +33,7 @@ class BusinessDetails extends StatefulWidget {
 
 class _BusinessDetailsState extends State<BusinessDetails> {
   double? _distanceToField;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -100,12 +101,12 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                   dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
                   label: AppTexts.state,
                   value: vendorController
-                          .localAddVendor.value.vendorDetailModel?.stateName ??
+                          .localAddVendor.value.vendorDetailModel?.state ??
                       Get.find<AppConfigController>().states.first,
                   hintText: Text(
                     AppTexts.egArizona,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   validator: (value) {
                     return null;
@@ -113,7 +114,8 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                   isRequired: true,
                   items: Get.find<AppConfigController>()
                       .states
-                      .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
+                      .map((GlobalStateModel item) =>
+                          DropdownMenuItem<GlobalStateModel>(
                             value: item,
                             child: Text(
                               item.state!,
@@ -125,16 +127,24 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                     for (int i = 0;
                         i < Get.find<AppConfigController>().states.length;
                         i++) {
-                      if (Get.find<AppConfigController>().states[i].state ==
-                          value.state.toString()) {
+                      if (Get.find<AppConfigController>().states[i].id ==
+                          value.id) {
                         vendorController.cityList =
-                            Get.find<AppConfigController>().states[i].stateCities ?? [];
+                            Get.find<AppConfigController>()
+                                    .states[i]
+                                    .stateCities ??
+                                [];
                         vendorController.update();
                       }
                     }
                     vendorController.addUpVendorDetailToLocal(
-                        value.id, VendorDetailEnums.stateId);
+                        value, VendorDetailEnums.stateId);
                     return null;
+                  },
+                  onSaved: (v) {
+                    vendorController.addUpVendorDetailToLocal(
+                        v, VendorDetailEnums.stateId);
+                    return;
                   },
                 ),
                 WidgetSpacer(
@@ -143,19 +153,20 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                 CommonDropdownFormField(
                   dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
                   label: AppTexts.city,
-                  value:
-                      vendorController.localAddVendor.value.vendorDetailModel?.cityName,
+                  value: vendorController
+                      .localAddVendor.value.vendorDetailModel?.city,
                   hintText: Text(
                     AppTexts.egArizona,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   validator: (value) {
                     return null;
                   },
                   isRequired: true,
                   items: vendorController.cityList
-                      .map((GlobalCityModel i) => DropdownMenuItem<GlobalCityModel>(
+                      .map((GlobalCityModel i) =>
+                          DropdownMenuItem<GlobalCityModel>(
                             value: i,
                             child: Text(
                               i.name!,
@@ -165,8 +176,13 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                       .toList(),
                   onChanged: (dynamic value) {
                     vendorController.addUpVendorDetailToLocal(
-                        value.id, VendorDetailEnums.cityId);
+                        value, VendorDetailEnums.cityId);
                     return null;
+                  },
+                  onSaved: (v) {
+                    vendorController.addUpVendorDetailToLocal(
+                        v, VendorDetailEnums.cityId);
+                    return;
                   },
                 ),
                 WidgetSpacer(
@@ -182,8 +198,8 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                     Container(
                       height: 40.h,
                       decoration: BoxDecoration(
-                          color: vendorController.localAddVendor.value.vendorDetailModel
-                                      ?.isUnionShop ==
+                          color: vendorController.localAddVendor.value
+                                      .vendorDetailModel?.isUnionShop ==
                                   1
                               ? AppColors.primary
                               : AppColors.white,
@@ -196,14 +212,15 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                               width: 1),
                           borderRadius: BorderRadius.circular(100.r)),
                       child: CustomSwitch(
-                          value: vendorController.localAddVendor.value.vendorDetailModel
-                                      ?.isUnionShop ==
+                          value: vendorController.localAddVendor.value
+                                      .vendorDetailModel?.isUnionShop ==
                                   1
                               ? true
                               : false,
                           onChanged: (value) {
                             vendorController.addUpVendorDetailToLocal(
-                                value == true ? 1 : 0, VendorDetailEnums.unionShop);
+                                value == true ? 1 : 0,
+                                VendorDetailEnums.unionShop);
                           }),
                     )
                   ],
@@ -225,12 +242,14 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                       .localAddVendor.value.vendorDetailModel?.servicesTag,
                   letterCase: LetterCase.normal,
                   validator: (String tag) {
-                    if (vendorController.tagController!.getTags!.contains(tag)) {
+                    if (vendorController.tagController!.getTags!
+                        .contains(tag)) {
                       return 'you already entered that';
                     }
                     return null;
                   },
-                  inputfieldBuilder: (context, tec, fn, error, onChanged, onSubmit) {
+                  inputfieldBuilder:
+                      (context, tec, fn, error, onChanged, onSubmit) {
                     return ((context, sc, tags, onTagDelete) {
                       return TextField(
                         controller: tec,
@@ -264,7 +283,8 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                           hintStyle: AppTextStyle.bodyNormalRegular
                               .copyWith(color: AppColors.generalPlaceHolder),
                           prefixIconConstraints: BoxConstraints(
-                              maxWidth: _distanceToField! * 0.74, minHeight: 3.w),
+                              maxWidth: _distanceToField! * 0.74,
+                              minHeight: 3.w),
                           prefixIcon: tags.isNotEmpty
                               ? SingleChildScrollView(
                                   controller: sc,
@@ -280,16 +300,19 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                                         color: AppColors.primary,
                                       ),
                                       margin: EdgeInsets.only(
-                                          left: 4.w, right: tags.length > 4 ? 30.w : 4.w),
+                                          left: 4.w,
+                                          right: tags.length > 4 ? 30.w : 4.w),
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 8.w, vertical: 4.h),
                                       child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
                                           InkWell(
                                             child: Text(tag.capitalize ?? "",
-                                                style:
-                                                    AppTextStyle.captionMedium.copyWith(
+                                                style: AppTextStyle
+                                                    .captionMedium
+                                                    .copyWith(
                                                   color: AppColors.white,
                                                 )),
                                             onTap: () {
@@ -306,6 +329,13 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                                             ),
                                             onTap: () {
                                               onTagDelete(tag);
+                                              vendorController
+                                                  .localAddVendor
+                                                  .value
+                                                  .vendorDetailModel
+                                                  ?.servicesTag
+                                                  ?.remove(tag);
+                                              vendorController.update();
                                             },
                                           )
                                         ],
@@ -316,16 +346,13 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                               : null,
                         ),
                         onChanged: (value) {
-                          // log("tags=---->${tags}");
-                          // log("tags=---->${value}");
-                          // vendorController.addUpVendorDetailToLocal(
-                          //     tags, VendorDetailEnums.services);
+                          //
                         },
                         onSubmitted: (v) {
                           onSubmit!(v);
                           log(v.toString());
                           vendorController.addUpVendorDetailToLocal(
-                              tags, VendorDetailEnums.services);
+                              v, VendorDetailEnums.services);
                         },
                       );
                     });
@@ -340,8 +367,8 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                     hintText: AppTexts.writeHere,
                     minLines: 4,
                     maxLines: 4,
-                    initialText:
-                        vendorController.localAddVendor.value.vendorDetailModel?.about,
+                    initialText: vendorController
+                        .localAddVendor.value.vendorDetailModel?.about,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
@@ -368,17 +395,22 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                         width: double.infinity,
                         child: MainButton(
                             onTap: () {
-                              if (vendorController.validateVendorDetailsForm()) {
+                              if (vendorController
+                                  .validateVendorDetailsForm()) {
                                 if (widget.showAppBar ?? false) {
-                                  if (vendorController.vendorDetailsFormKey.currentState!
+                                  if (vendorController
+                                      .vendorDetailsFormKey.currentState!
                                       .validate()) {
-                                    vendorController.vendorDetailsFormKey.currentState!
-                                        .save();
                                     vendorController
-                                            .localAddVendor.value.selectedVendorId =
+                                        .vendorDetailsFormKey.currentState!
+                                        .save();
+                                    vendorController.localAddVendor.value
+                                            .selectedVendorId =
                                         vendorController.currentVendorId?.value;
-                                    vendorController.updateVendorPersonalInfoRequest(
-                                        vendorController.localAddVendor.value);
+                                    vendorController
+                                        .updateVendorPersonalInfoRequest(
+                                            vendorController
+                                                .localAddVendor.value);
                                   }
                                 }
                               }

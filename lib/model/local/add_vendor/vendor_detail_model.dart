@@ -6,8 +6,8 @@ class VendorDetailModel {
   int? isUnionShop = 0;
   int? cityId;
   int? stateId;
-  GlobalCityModel? cityName;
-  GlobalStateModel? stateName;
+  GlobalCityModel? city;
+  GlobalStateModel? state;
   List<String>? servicesTag;
 
   VendorDetailModel({
@@ -15,8 +15,8 @@ class VendorDetailModel {
     this.about,
     this.isUnionShop = 0,
     this.cityId,
-    this.cityName,
-    this.stateName,
+    this.city,
+    this.state,
     this.stateId,
     this.servicesTag,
   });
