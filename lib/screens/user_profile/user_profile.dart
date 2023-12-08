@@ -286,17 +286,6 @@ class UserProfile extends StatelessWidget {
                         ]),
                         child: CommonIconButton(
                           onTap: () {
-                            // Get.find<HomeController>()
-                            //         .createPostModel
-                            //         .value
-                            //         .typeId =
-                            //     profileViewCon.userProfileDetailsList[index]
-                            //         .userGlobal!.id!;
-                            // Get.find<HomeController>()
-                            //     .createPostModel
-                            //     .value
-                            //     .pageType = PageTypeEnums.User;
-                            // Get.toNamed(routeCreatePost);
                             Util().createPostOrPoll(
                                 profileViewCon.userProfileDetailsList[index]
                                     .userGlobal!.id!,

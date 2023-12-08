@@ -252,6 +252,7 @@ class HomeNewsFeed extends StatelessWidget {
                                           poleAnswer.votesCount! + 1;
                                       poleAnswer.isVoted = 1;
                                     }
+                                    homeController.update();
                                   },
                                 ),
                               );

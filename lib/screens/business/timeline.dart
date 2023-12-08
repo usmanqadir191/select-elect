@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -21,6 +20,7 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/home/polls/sampl_poll.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class BusinessTimeLine extends StatelessWidget {
   final bool? fromProfile;
@@ -170,6 +170,7 @@ class BusinessTimeLine extends StatelessWidget {
                                     poleAnswer.votesCount! + 1;
                                 poleAnswer.isVoted = 1;
                               }
+                              businessController.update();
                             },
                           ),
                         );
@@ -198,22 +199,11 @@ class BusinessTimeLine extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
-                          Get.find<HomeController>()
-                                  .createPostModel
-                                  .value
-                                  .typeId =
+                          Util().createPostOrPoll(
                               businessController
-                                  .vendorOrBusinessDetail?.page?.user!.id!;
-                          Get.find<HomeController>()
-                              .createPostModel
-                              .value
-                              .pageType = PageTypeEnums.Business;
-                          Get.find<HomeController>()
-                              .createPostModel
-                              .value
-                              .isPoll = false;
-                          Get.find<HomeController>().update();
-                          Get.toNamed(routeCreatePost);
+                                  .vendorOrBusinessDetail!.page!.user!.id!,
+                              PageTypeEnums.Business,
+                              TimelineTypeEnums.BusinessTimeline);
                         },
                         svg: AppAssets.add,
                         showBorder: false,

@@ -200,19 +200,6 @@ class PartyTimeLine extends StatelessWidget {
                       ]),
                       child: CommonIconButton(
                         onTap: () {
-                          // Get.find<HomeController>()
-                          //         .createPostModel
-                          //         .value
-                          //         .typeId =
-                          //     partyController.partyDetail?.page?.user!.id!;
-                          // Get.find<HomeController>()
-                          //         .createPostModel
-                          //         .value
-                          //         .pageType =
-                          //     partyController.isParty.isTrue
-                          //         ? PageTypeEnums.Political_Party
-                          //         : PageTypeEnums.Organization;
-                          // Get.toNamed(routeCreatePost);
                           Util().createPostOrPoll(
                               partyController.partyDetail!.page!.user!.id!,
                               partyController.isParty.isTrue
