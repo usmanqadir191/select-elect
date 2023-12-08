@@ -21,7 +21,7 @@ class BusinessDrawer extends StatelessWidget {
         color: AppColors.white,
         padding: EdgeInsets.zero,
         position: PopupMenuPosition.under,
-        constraints: BoxConstraints.expand(width: Get.width, height: 220),
+        constraints: BoxConstraints.expand(width: Get.width, height: 240),
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),

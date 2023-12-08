@@ -1,0 +1,308 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
+import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
+import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
+import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
+import 'package:super_tooltip/super_tooltip.dart';
+
+class SharePostScreen extends StatelessWidget {
+  const SharePostScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<HomeController>(builder: (homeController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: customAppBar(
+            showBackButton: true,
+            title: AppTexts.sharePost,
+            centerTitle: false,
+            onLeadingTap: () {
+              // homeController.createPostModel.value = CreatePostModel();
+              // homeController.update();
+              Get.back();
+            },
+            actions: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 11.h),
+                    child: Center(
+                      child: MainButton(
+                        onTap: () {},
+                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                        textColor: AppColors.white,
+                        isActive: true,
+                        titleStyle: AppTextStyle.bodySmallBold.copyWith(
+                          color: AppColors.white,
+                          height: 0,
+                        ),
+                        title: AppTexts.post,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            ]),
+        body: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              Text(
+                AppTexts.originalPost,
+                style: AppTextStyle.bodySmallMedium.copyWith(
+                  fontSize: 14.sp,
+                ),
+              ),
+              WidgetSpacer(
+                height: 8.h,
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                decoration: BoxDecoration(
+                    color: AppColors.primary100,
+                    borderRadius: BorderRadius.circular(8.r)),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        UserAvatar(
+                          radius: 20.r,
+                        ),
+                        WidgetSpacer(
+                          width: 12.w,
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Emma Watson",
+                              style: AppTextStyle.bodySmallBold,
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  "12h ·",
+                                  style: AppTextStyle.captionRegular,
+                                ),
+                                WidgetSpacer(
+                                  width: 3.w,
+                                ),
+                                SvgPicture.asset(
+                                  AppAssets.globe,
+                                  height: 12.h,
+                                  width: 12.h,
+                                  fit: BoxFit.scaleDown,
+                                  color: AppColors.generalSecondary,
+                                )
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    SvgPicture.asset(
+                      AppAssets.angleDown,
+                      height: 16.h,
+                      width: 16.h,
+                    )
+                  ],
+                ),
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    AppTexts.shareAs,
+                    style: AppTextStyle.bodySmallMedium.copyWith(
+                      fontSize: 14.sp,
+                    ),
+                  ),
+                ],
+              ),
+              WidgetSpacer(
+                height: 8.h,
+              ),
+              GestureDetector(
+                onTap: () {
+                  Util.chooseAccountForPost();
+                },
+                child: Container(
+                  padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                  decoration: BoxDecoration(
+                      // color: AppColors.primary100,
+                      borderRadius: BorderRadius.circular(kBorderRadius8),
+                      border: Border.all(
+                        color: AppColors.generalTertiary,
+                      )),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          UserAvatar(
+                            radius: 20.r,
+                          ),
+                          WidgetSpacer(
+                            width: 16.w,
+                          ),
+                          Text(
+                            "Cory Skinner",
+                            style: AppTextStyle.bodyNormalRegular.copyWith(
+                                color: AppColors.generalPrimary, fontSize: 14.sp),
+                          )
+                        ],
+                      ),
+                      SvgDisplayComponent(
+                        iconPath: AppAssets.arrowForward,
+                        height: 14.h,
+                        width: 7.17,
+                      )
+                    ],
+                  ),
+                ),
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              Row(
+                children: [
+                  Text(
+                    AppTexts.associateWithIssue,
+                    style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+                  ),
+                  GestureDetector(
+                      onTap: () async {
+                        await homeController.toolTipController.showTooltip();
+                      },
+                      child: SuperTooltip(
+                        popupDirection: TooltipDirection.up,
+                        backgroundColor: AppColors.generalPrimary,
+                        controller: homeController.toolTipController,
+                        sigmaX: 0.0,
+                        sigmaY: 0.0,
+                        barrierColor: Colors.transparent,
+                        shadowColor: Colors.transparent,
+                        borderRadius: 8.r,
+                        arrowLength: 10.h,
+                        arrowTipDistance: 16.h,
+                        arrowBaseWidth: 18.w,
+                        left: 16.w,
+                        right: 56.w,
+                        content: Text(AppTexts.anIssueIsLikeATagToKeepPost,
+                            softWrap: true,
+                            style: AppTextStyle.bodySmallRegular
+                                .copyWith(color: AppColors.white)),
+                        child: Container(
+                            margin: EdgeInsets.symmetric(horizontal: 4.w),
+                            child: SvgPicture.asset(AppAssets.interrogationSvg)),
+                      )),
+                ],
+              ),
+              WidgetSpacer(
+                height: 8.h,
+              ),
+              CommonDropdownFormField(
+                dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
+                label: null,
+                isRequired: false,
+                validator: (value) {
+                  return simpleValidator(value, null);
+                },
+                hintText: Text(
+                  AppTexts.select,
+                  style: AppTextStyle.bodyNormalRegular
+                      .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                ),
+                items: issueDummy.map((key) {
+                  return DropdownMenuItem<String>(
+                    value: key,
+                    child: Text(
+                      key,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyle.bodyNormalRegular,
+                    ),
+                  );
+                }).toList(),
+                onChanged: (dynamic value) {
+                  return null;
+                },
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              CommonTextFieldNewWithLabel(
+                outerLabelText: AppTexts.shareYourOpinion,
+                hintText: AppTexts.postHintText,
+                maxLines: 5,
+                initialText: homeController.createPostModel.value.id != null
+                    ? homeController.createPostModel.value.postText
+                    : null,
+                minLines: 4,
+                onSaved: (value) {
+                  // homeController.createPostModel.value.postText = value;
+                  // homeController.update();
+                },
+                validator: (value) {
+                  return simpleValidator(value, "");
+                },
+                onChanged: (value) {
+                  // homeController.createPostModel.value.postText = value;
+                  // homeController.update();
+                },
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    AppTexts.privacy,
+                    style: AppTextStyle.bodySmallMedium.copyWith(
+                      fontSize: 14.sp,
+                    ),
+                  ),
+                ],
+              ),
+              WidgetSpacer(
+                height: 8.h,
+              ),
+              const CreatePostPrivacyWidget(),
+            ],
+          ),
+        ),
+      );
+    });
+  }
+}

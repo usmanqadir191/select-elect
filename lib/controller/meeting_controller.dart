@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:developer';
 import 'dart:io';
 
@@ -180,8 +182,6 @@ class MeetingController extends GetxController {
         startTime.text = time.format(context);
         addUpMeetingDataToLocalModel(
             functionToFormatTheTime(time, context), AddMeetingEnums.startTime);
-        log("time-->${functionToFormatTheTime(time, context)}");
-        log("time-->${time.format(context)}");
       } else {
         endTime.text = time.format(context);
         addUpMeetingDataToLocalModel(

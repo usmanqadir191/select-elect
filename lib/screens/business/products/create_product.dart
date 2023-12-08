@@ -154,6 +154,7 @@ class CreateNewProduct extends StatelessWidget {
                 },
                 onChanged: (String? newValue) {
                   vendorController.categoryController.text = newValue ?? "";
+                  vendorController.localCreateProduct.value.categoryId = null;
                   vendorController.addUpProductDetailToLocal(
                       newValue, ProductDetailsEnums.categoryName);
                 },
@@ -199,11 +200,13 @@ class CreateNewProduct extends StatelessWidget {
                 contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (String? newValue) {
                   vendorController.subCategoryController.text = newValue ?? "";
+
                   vendorController.addUpProductDetailToLocal(
                       newValue, ProductDetailsEnums.subCategoryName);
                 },
                 onChanged: (String? newValue) {
                   vendorController.subCategoryController.text = newValue ?? "";
+                  vendorController.localCreateProduct.value.subCategoryId = null;
                   vendorController.addUpProductDetailToLocal(
                       newValue, ProductDetailsEnums.subCategoryName);
                 },
