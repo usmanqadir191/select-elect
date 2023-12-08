@@ -148,7 +148,6 @@ class AddPartyDetailScreen extends StatelessWidget {
                     onChanged: (dynamic value) {
                       partyController.addUpPartyDetailsToLocal(
                           value, PartyDetailEnums.affiliation);
-                      print(value.toJson());
                       return null;
                     },
                     onSaved: (dynamic value) {

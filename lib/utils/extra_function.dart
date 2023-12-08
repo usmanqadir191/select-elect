@@ -155,8 +155,6 @@ isPollEnded(String date, String time) {
 
   DateTime? expirationDate = DateTime(int.parse(yMD.first), int.parse(yMD[1]),
       int.parse(yMD.last), int.parse(hM.first), int.parse(hM[1]));
-  print("expiration time => $expirationDate");
-  print("current date time time => ${DateTime.now().toUtc().toLocal()}");
   if (DateTime.now().toLocal().isBefore(expirationDate)) {
     return false;
   } else {

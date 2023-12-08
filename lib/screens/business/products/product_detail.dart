@@ -303,7 +303,9 @@ class ProductDetailsScreen extends StatelessWidget {
                                       style: AppTextStyle.bodyNormalRegular,
                                     ),
                                     Text(
-                                      "${vendorController.productDetail?.subCategory![0].title ?? ''}",
+                                      vendorController.productDetail
+                                              ?.subCategory![0].title ??
+                                          '',
                                       style: AppTextStyle.bodyNormalRegular,
                                     )
                                   ],

@@ -28,7 +28,6 @@ class EditPartyDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PartyController>(builder: (partyController) {
-      print(partyController.partyDetail?.page?.displayName);
       return Scaffold(
         backgroundColor: AppColors.white,
         appBar: customAppBar(),

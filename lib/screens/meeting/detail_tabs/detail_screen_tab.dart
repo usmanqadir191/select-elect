@@ -103,7 +103,8 @@ class DetailScreenTab extends StatelessWidget {
         ),
         Text(
           AppTexts.hostedBy,
-          style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.generalSecondary),
+          style: AppTextStyle.bodySmallBold
+              .copyWith(color: AppColors.generalSecondary),
         ),
         Container(
           margin: EdgeInsets.symmetric(vertical: 8.h),
@@ -114,7 +115,7 @@ class DetailScreenTab extends StatelessWidget {
                   imgUrl: addBaseUrlToImagePath(""),
                   width: 48.h,
                   height: 48.h,
-                  errorImg: splitFullNameToFirstAndLastName("Samra Shafie" ?? ""),
+                  errorImg: splitFullNameToFirstAndLastName("Samra Shafie"),
                   isPending: false,
                 ),
               ),
@@ -143,8 +144,7 @@ class DetailScreenTab extends StatelessWidget {
                   ? 1
                   : 0.260,
           text:
-              "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously " ??
-                  "No data found",
+              "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously ",
           isExpanded: false,
           mainTextStyle: AppTextStyle.bodyNormalRegular,
           onTap: () {

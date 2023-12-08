@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/controller/Order_Controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/controller/campaign_controller.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
-import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/meeting_controller.dart';
 import 'package:select_elect/controller/member_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
+import 'package:select_elect/controller/order_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/post_statistics_controller.dart';
@@ -78,15 +78,15 @@ import 'package:select_elect/screens/home_politician_profile/politician_profile/
 import 'package:select_elect/screens/issues/issue_screen.dart';
 import 'package:select_elect/screens/issues/view_issue/issue_stats.dart';
 import 'package:select_elect/screens/issues/view_issue/view_issue_screen.dart';
-import 'package:select_elect/screens/jobBoard/apply_job.dart';
-import 'package:select_elect/screens/jobBoard/jobBoard_Home.dart';
-import 'package:select_elect/screens/jobBoard/jobBoard_search.dart';
-import 'package:select_elect/screens/jobBoard/job_details.dart';
-import 'package:select_elect/screens/jobBoard/manage_job/applicants_info.dart';
-import 'package:select_elect/screens/jobBoard/manage_job/create_job.dart';
-import 'package:select_elect/screens/jobBoard/manage_job/job_post_sccuess.dart';
-import 'package:select_elect/screens/jobBoard/manage_job/manage_job_detail.dart';
-import 'package:select_elect/screens/jobBoard/manage_job/manage_jobboard.dart';
+import 'package:select_elect/screens/job_board/apply_job.dart';
+import 'package:select_elect/screens/job_board/job_board_Home.dart';
+import 'package:select_elect/screens/job_board/job_board_search.dart';
+import 'package:select_elect/screens/job_board/job_details.dart';
+import 'package:select_elect/screens/job_board/manage_job/applicants_info.dart';
+import 'package:select_elect/screens/job_board/manage_job/create_job.dart';
+import 'package:select_elect/screens/job_board/manage_job/job_post_sccuess.dart';
+import 'package:select_elect/screens/job_board/manage_job/manage_job_detail.dart';
+import 'package:select_elect/screens/job_board/manage_job/manage_jobboard.dart';
 import 'package:select_elect/screens/map/google_map.dart';
 import 'package:select_elect/screens/meeting/add_invitees.dart';
 import 'package:select_elect/screens/meeting/create_meeting.dart';
@@ -173,13 +173,16 @@ const routeSharePost = '/routeSharePost';
 const routePoliticiansScreen = '/routePoliticiansScreen';
 const routeIntroducePolitician = '/routeIntroducePolitician';
 const routeAddPolitician = '/routeAddPolitician';
-const routeAddPoliticianRequestSubmitted = '/routeAddPoliticianRequestSubmitted';
+const routeAddPoliticianRequestSubmitted =
+    '/routeAddPoliticianRequestSubmitted';
 const routeEditPoliticianProfile = '/routeEditPoliticianProfile';
 const routePoliticianName = '/routePoliticianName';
 const routePoliticianOfficialInfo = '/routePoliticianOfficialInfo';
 const routePoliticianExperience = '/routePoliticianExperience';
-const routePoliticianProfessionalExperience = '/routePoliticianProfessionalExperience';
-const routePoliticianVolunteerExperience = '/routePoliticianVolunteerExperience';
+const routePoliticianProfessionalExperience =
+    '/routePoliticianProfessionalExperience';
+const routePoliticianVolunteerExperience =
+    '/routePoliticianVolunteerExperience';
 const routePoliticianEducation = '/routePoliticianEducation';
 const routePoliticianPositionIssues = '/routePoliticianPositionIssues';
 const routeAnnounceCandidacy = '/routeAnnounceCandidacy';
@@ -300,13 +303,15 @@ class Routes {
         name: routeOnBoarding,
         page: () => const TKDismiss(OnBoarding()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeLogin,
         page: () => TKDismiss(LoginScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeHome,
@@ -318,13 +323,15 @@ class Routes {
               isLogin: Get.arguments as bool?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeSignUp,
         page: () => TKDismiss(SignUpScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeHomeBallotResult,
@@ -367,7 +374,8 @@ class Routes {
           Get.put<DashboardController>(DashboardController());
           Get.lazyPut<MediaPreviewController>(() => MediaPreviewController());
           Get.lazyPut<HomeController>(() => HomeController());
-          Get.lazyPut<DiscoverSearchController>(() => DiscoverSearchController());
+          Get.lazyPut<DiscoverSearchController>(
+              () => DiscoverSearchController());
           Get.lazyPut<NotificationController>(() => NotificationController());
         })),
     GetPage(
@@ -389,7 +397,8 @@ class Routes {
         name: routeForgotPassword,
         page: () => TKDismiss(ForgotPassword()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
         name: routeChangePassword,
@@ -397,7 +406,8 @@ class Routes {
               email: Get.arguments as String?,
             )),
         binding: BindingsBuilder(() {
-          Get.lazyPut<AuthenticationController>(() => AuthenticationController());
+          Get.lazyPut<AuthenticationController>(
+              () => AuthenticationController());
         })),
     GetPage(
       name: routeEndorse,
@@ -455,7 +465,8 @@ class Routes {
         name: routeSearch,
         page: () => const TKDismiss(SearchScreen()),
         binding: BindingsBuilder(() {
-          Get.lazyPut<DiscoverSearchController>(() => DiscoverSearchController());
+          Get.lazyPut<DiscoverSearchController>(
+              () => DiscoverSearchController());
         })),
     GetPage(
         name: routePoliticiansScreen,
@@ -743,7 +754,7 @@ class Routes {
     ),
     GetPage(
         name: routeProfileJobBoard,
-        page: () => TKDismiss(JobBoardHome()),
+        page: () => const TKDismiss(JobBoardHome()),
         binding: BindingsBuilder(() {
           Get.lazyPut<JobBoardController>(() => JobBoardController(
                 isPrivate: false.obs,
@@ -820,7 +831,8 @@ class Routes {
               fromBusinessDrawer: Get.arguments as bool,
             )),
         binding: BindingsBuilder(() {
-          Get.put(OrderController(isPrivate: RxBool(Get.arguments as bool))).onInit();
+          Get.put(OrderController(isPrivate: RxBool(Get.arguments as bool)))
+              .onInit();
         })),
     GetPage(
       name: routeOrderDetails,
@@ -920,7 +932,7 @@ class Routes {
     ),
     GetPage(
       name: routeNoInternet,
-      page: () => TKDismiss(NoInternetAvailable()),
+      page: () => const TKDismiss(NoInternetAvailable()),
     ),
     GetPage(
       name: routeSharePost,

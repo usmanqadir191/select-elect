@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
-import 'package:select_elect/model/local/JobMd/create_job_model.dart';
+import 'package:select_elect/model/local/job_md/create_job_model.dart';
 
 class JobRepository extends ApiHelper {
   ///post job
@@ -46,8 +46,10 @@ class JobRepository extends ApiHelper {
   ///get job detail
   Future<GeneralResponseModel?> getJobDetailRepo(int id) async {
     try {
-      dynamic resultData = await super.get("get jobs detail",
-          Uri.parse("${super.getApiUrls()[getJobDetail]!}/$id"), super.getAuthHeader());
+      dynamic resultData = await super.get(
+          "get jobs detail",
+          Uri.parse("${super.getApiUrls()[getJobDetail]!}/$id"),
+          super.getAuthHeader());
 
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -59,8 +61,10 @@ class JobRepository extends ApiHelper {
   ///delete job
   Future<GeneralResponseModel?> deleteJobRepo(int id) async {
     try {
-      dynamic resultData = await super.delete("delete job",
-          Uri.parse("${super.getApiUrls()[deleteJob]!}/$id"), super.getAuthHeader());
+      dynamic resultData = await super.delete(
+          "delete job",
+          Uri.parse("${super.getApiUrls()[deleteJob]!}/$id"),
+          super.getAuthHeader());
 
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {

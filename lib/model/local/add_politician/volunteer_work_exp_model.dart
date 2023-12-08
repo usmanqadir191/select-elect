@@ -34,8 +34,8 @@ class VolunteerWorkExpModel {
     startYear = json['start_year'];
     endYear = json['end_year'];
     stateId = json['state_id'];
-    volunteerTitle = json['volunteer_title'] ?? null;
-    organization = json['organization_name'] ?? null;
+    volunteerTitle = json['volunteer_title'];
+    organization = json['organization_name'];
     roleDescription = json['role_description'];
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];

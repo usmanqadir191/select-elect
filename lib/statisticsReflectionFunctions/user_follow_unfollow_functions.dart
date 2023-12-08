@@ -403,7 +403,6 @@ class UserFollowUnfollowReflectionFunctions {
         ProfileViewController profileViewController =
             Get.find<ProfileViewController>();
         log("in profile view controller");
-        print(profileViewController.userProfileDetailsList.length);
         profileViewController.userProfileDetailsList.every((userProfile) {
           log("in profile mapping");
           log("in profile details list => ${userProfile.userGlobal?.toJson()}");

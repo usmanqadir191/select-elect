@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,7 +20,6 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
-import 'dart:math' as math;
 
 class ViewCampaignScreen extends StatelessWidget {
   final bool? isPrivateView;
@@ -74,7 +75,8 @@ class ViewCampaignScreen extends StatelessWidget {
                     Util.showToast("Copied");
                   });
                 } else if (value == 2) {
-                  Get.toNamed(routeReport, arguments: {"reportFrom": "Politician"});
+                  Get.toNamed(routeReport,
+                      arguments: {"reportFrom": "Politician"});
                 }
               },
             ),
@@ -158,7 +160,7 @@ class ViewCampaignScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: TabBarView(
-                        children: [CampaignDetailTab(), Container()],
+                        children: [const CampaignDetailTab(), Container()],
                       ),
                     ),
                   ],
@@ -188,7 +190,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

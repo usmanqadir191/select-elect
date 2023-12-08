@@ -43,7 +43,7 @@ class _CommonAdsState extends State<CommonAds> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: double.infinity,
       child: Column(
         children: [

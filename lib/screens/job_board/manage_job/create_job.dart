@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -12,7 +13,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/global/global_city_model.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
-import 'package:select_elect/model/local/JobMd/create_job_model.dart';
+import 'package:select_elect/model/local/job_md/create_job_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
@@ -25,6 +26,7 @@ class CreateJob extends StatelessWidget {
 
   GlobalKey<FormState> formKey = GlobalKey();
   CreateJobModel jobModel = CreateJobModel();
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<JobBoardController>(builder: (jobController) {
@@ -75,13 +77,17 @@ class CreateJob extends StatelessWidget {
                   },
                   hintText: Text(
                     AppTexts.egMarketing,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
-                  items: Get.find<AppConfigController>().jobCategoryType.keys.map((key) {
+                  items: Get.find<AppConfigController>()
+                      .jobCategoryType
+                      .keys
+                      .map((key) {
                     return DropdownMenuItem<String>(
-                      value:
-                          Get.find<AppConfigController>().jobCategoryType[key].toString(),
+                      value: Get.find<AppConfigController>()
+                          .jobCategoryType[key]
+                          .toString(),
                       child: Text(
                         // Get.find<AppConfigController>().jobCategoryType[key]!,
                         key.replaceAll("_", " ").toString().capitalize ?? "",
@@ -105,16 +111,19 @@ class CreateJob extends StatelessWidget {
                   label: AppTexts.jobType,
                   hintText: Text(
                     AppTexts.fullTime,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   validator: (value) {
                     return simpleValidator(value, null);
                   },
                   isRequired: true,
-                  items: Get.find<AppConfigController>().jobTypes.keys.map((key) {
+                  items:
+                      Get.find<AppConfigController>().jobTypes.keys.map((key) {
                     return DropdownMenuItem<String>(
-                      value: Get.find<AppConfigController>().jobTypes[key].toString(),
+                      value: Get.find<AppConfigController>()
+                          .jobTypes[key]
+                          .toString(),
                       child: Text(
                         key,
                         maxLines: 1,
@@ -136,17 +145,21 @@ class CreateJob extends StatelessWidget {
                   label: AppTexts.salaryType,
                   hintText: Text(
                     AppTexts.perYear,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   validator: (value) {
                     return simpleValidator(value, null);
                   },
                   isRequired: true,
-                  items: Get.find<AppConfigController>().jobSalaryType.keys.map((key) {
+                  items: Get.find<AppConfigController>()
+                      .jobSalaryType
+                      .keys
+                      .map((key) {
                     return DropdownMenuItem<String>(
-                      value:
-                          Get.find<AppConfigController>().jobSalaryType[key].toString(),
+                      value: Get.find<AppConfigController>()
+                          .jobSalaryType[key]
+                          .toString(),
                       child: Text(
                         key.replaceAll("_", " ").toString().capitalize ?? "",
                         maxLines: 1,
@@ -189,8 +202,8 @@ class CreateJob extends StatelessWidget {
                           hintText: AppTexts.min,
                           showLabel: false,
                           inputType: TextInputType.number,
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12.w, vertical: 12.h),
                           onSaved: (value) {
                             jobModel.minSalary = value;
                           },
@@ -210,8 +223,8 @@ class CreateJob extends StatelessWidget {
                           hintText: AppTexts.max,
                           showLabel: false,
                           inputType: TextInputType.number,
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12.w, vertical: 12.h),
                           onSaved: (value) {
                             jobModel.maxSalary = value;
                           },
@@ -257,17 +270,18 @@ class CreateJob extends StatelessWidget {
                   label: AppTexts.state,
                   hintText: Text(
                     AppTexts.egArizona,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   validator: (value) {
-                    log("--->>${value}");
-                    return simpleValidator(value != null ? value.state : "", null);
+                    return simpleValidator(
+                        value != null ? value.state : "", null);
                   },
                   isRequired: true,
                   items: Get.find<AppConfigController>()
                       .states
-                      .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
+                      .map((GlobalStateModel item) =>
+                          DropdownMenuItem<GlobalStateModel>(
                             value: item,
                             child: Text(
                               item.state!,
@@ -316,15 +330,17 @@ class CreateJob extends StatelessWidget {
                   label: AppTexts.city,
                   hintText: Text(
                     AppTexts.egArizona,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   validator: (value) {
-                    return simpleValidator(value != null ? value.name : "", null);
+                    return simpleValidator(
+                        value != null ? value.name : "", null);
                   },
                   isRequired: true,
                   items: jobController.cityList
-                      .map((GlobalCityModel i) => DropdownMenuItem<GlobalCityModel>(
+                      .map((GlobalCityModel i) =>
+                          DropdownMenuItem<GlobalCityModel>(
                             value: i,
                             child: Text(
                               i.name!,

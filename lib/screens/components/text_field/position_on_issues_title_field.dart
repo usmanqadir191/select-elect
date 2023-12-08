@@ -274,7 +274,6 @@ class PositionOnIssuesTitleFieldState
               selectedValue = item.title!;
               textField.textField?.controller?.text = item.title!;
               widget.onItemSubmitted(item);
-              print(item);
             });
           },
           itemBuilder: (context, item) {

@@ -31,8 +31,7 @@ class UserMedia extends StatelessWidget {
             ],
           );
         } else if (profileViewController
-                .userProfileDetailsList[profileIndex].mediaListing!.isEmpty ??
-            true) {
+            .userProfileDetailsList[profileIndex].mediaListing!.isEmpty) {
           return Column(
             children: [
               Expanded(

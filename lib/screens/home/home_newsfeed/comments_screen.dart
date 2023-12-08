@@ -370,15 +370,13 @@ class CommentsScreen extends StatelessWidget {
                                                   }
                                                 }
                                               } else {
-                                                GeneralResponseModel?
-                                                    generaLResponse =
-                                                    await commentsController
-                                                        .updateCommentRequest(
-                                                            commentsCon
-                                                                .commentsHistoryListing[
-                                                                    profileId]
-                                                                .commentLocaleModel
-                                                                .value);
+                                                await commentsController
+                                                    .updateCommentRequest(
+                                                        commentsCon
+                                                            .commentsHistoryListing[
+                                                                profileId]
+                                                            .commentLocaleModel
+                                                            .value);
                                               }
                                             }
                                           : () {},

@@ -215,9 +215,7 @@ class PartyController extends GetxController
 
   void addNewEmailField({String? initialText}) {
     emailLists.add(TextEditingController(
-        text: (initialText != [] && (initialText?.isNotEmpty ?? false))
-            ? initialText
-            : ""));
+        text: ((initialText?.isNotEmpty ?? false)) ? initialText : ""));
     log(emailLists.length.toString());
     update();
   }

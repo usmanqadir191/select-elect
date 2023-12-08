@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -10,8 +12,8 @@ import 'package:select_elect/screens/components/event_widgets/common_event_detai
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/events/public_explore/explore_event_details_tab/event_detail_tab.dart';
-import 'dart:math' as math;
 import 'package:select_elect/utils/extra_function.dart';
+
 import '../../components/common_tabbar/coomon_tabbar.dart';
 
 class ExploreEventDetails extends StatelessWidget {
@@ -79,7 +81,7 @@ class ExploreEventDetails extends StatelessWidget {
                   Expanded(
                     child: TabBarView(
                       children: [
-                        EventDetailTab(),
+                        const EventDetailTab(),
                         Container(),
                       ],
                     ),
@@ -112,7 +114,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

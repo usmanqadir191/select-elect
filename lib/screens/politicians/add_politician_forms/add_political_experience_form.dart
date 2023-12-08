@@ -283,7 +283,6 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                         .localPoliticalExperience.value.positionName = value.id;
                     politicianController.positionController.text =
                         value.name ?? "";
-                    print(value.id);
                     politicianController.update();
                     return true;
                   },

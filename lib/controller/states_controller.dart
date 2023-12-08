@@ -12,7 +12,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
-import 'package:select_elect/model/global/states_models/Endorsement.dart';
+import 'package:select_elect/model/global/states_models/_endorsement.dart';
 import 'package:select_elect/model/global/states_models/follower.dart';
 import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
 import 'package:select_elect/model/global/states_models/global_volunteered_model.dart'
@@ -589,7 +589,6 @@ class StatesController extends GetxController {
 
   becomeAVolunteerRequest(LocalVolunteerModel localVolunteerModel) async {
     Util.showLoading(AppTexts.processing);
-    print(localVolunteerModel.pageTypeEnums);
     try {
       GeneralResponseModel? generalResponseModel =
           await Get.find<CommonApiController>()

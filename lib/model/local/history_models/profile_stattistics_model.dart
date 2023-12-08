@@ -1,6 +1,6 @@
 import 'package:select_elect/model/global/global_pagination_model.dart';
-import 'package:select_elect/model/global/states_models/EndorsedModel.dart';
-import 'package:select_elect/model/global/states_models/Endorsement.dart';
+import 'package:select_elect/model/global/states_models/_endorsement.dart';
+import 'package:select_elect/model/global/states_models/endorsed_model.dart';
 import 'package:select_elect/model/global/states_models/follower.dart';
 import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
 import 'package:select_elect/model/global/states_models/global_volunteered_model.dart'

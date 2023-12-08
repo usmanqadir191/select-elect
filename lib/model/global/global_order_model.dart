@@ -33,7 +33,8 @@ class GlobalOrderModel {
     totalItems = json['total_items'];
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
 
-    inquiry = json['inquiry'] != null ? Inquiry.fromJson(json['inquiry']) : null;
+    inquiry =
+        json['inquiry'] != null ? Inquiry.fromJson(json['inquiry']) : null;
     if (json['orderItems'] != null) {
       orderItems = <OrderItems>[];
       json['orderItems'].forEach((v) {
@@ -82,7 +83,7 @@ class Inquiry {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['order_id'] = orderId;
     data['note'] = note;
@@ -126,8 +127,9 @@ class OrderItems {
     id = json['id'];
     orderId = json['order_id'];
     productId = json['product_id'];
-    product =
-        json['product'] != null ? GlobalProductModel.fromJson(json['product']) : null;
+    product = json['product'] != null
+        ? GlobalProductModel.fromJson(json['product'])
+        : null;
     quantity = json['quantity'];
     price = json['price'];
     totalAmount = json['total_amount'];

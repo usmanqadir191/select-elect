@@ -77,7 +77,8 @@ class ViewCart extends StatelessWidget {
                       cartController.clearCart();
                     },
                     child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 12.w),
+                      padding: EdgeInsets.symmetric(
+                          vertical: 16.h, horizontal: 12.w),
                       child: Text(
                         AppTexts.clearAll,
                         style: AppTextStyle.bodySmallBold
@@ -109,23 +110,24 @@ class ViewCart extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     return CommonCartProduct(
-                        imageUrl: cartController.myCartList[index].product.productModel
-                                .medias?[0].mediaPath ??
+                        imageUrl: cartController.myCartList[index].product
+                                .productModel.medias?[0].mediaPath ??
                             "",
-                        productHeading: cartController
-                                .myCartList[index].product.productModel.productTitle ??
+                        productHeading: cartController.myCartList[index].product
+                                .productModel.productTitle ??
                             "",
                         price:
                             "${cartController.myCartList[index].product.productModel.price}",
-                        count:
-                            "${cartController.giveProductQuantityFromCart(cartController.myCartList[index].product.id)}",
+                        count: cartController.giveProductQuantityFromCart(
+                            cartController.myCartList[index].product.id),
                         deleteOnTap: () {
                           ///  Cart- Product Delete
                           cartController.deleteProductFromCart(index);
                         },
                         minusOnTap: () {
                           cartController.productDecrement(
-                              cartController.myCartList[index].product.id, true);
+                              cartController.myCartList[index].product.id,
+                              true);
                         },
                         plusOnTap: () {
                           cartController.productIncrement(
