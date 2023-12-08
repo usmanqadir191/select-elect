@@ -148,7 +148,7 @@ class ProductsSearch extends StatelessWidget {
                                   mainAxisExtent: 288.h,
                                   mainAxisSpacing: 12.h,
                                   crossAxisSpacing: 12.w),
-                              physics: const NeverScrollableScrollPhysics(),
+                              physics: const ScrollPhysics(),
                               shrinkWrap: true,
                               controller: vendorController.myProductSearchController,
                               padding:

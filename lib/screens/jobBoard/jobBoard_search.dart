@@ -186,9 +186,9 @@ class JobBoardSearch extends StatelessWidget {
                       : Expanded(
                           child: ListView.builder(
                               itemCount: jobController.globalSearchJobList?.length ?? 0,
-                              shrinkWrap: true,
+                              shrinkWrap: false,
                               controller: jobController.jobSearchScrollController,
-                              physics: const NeverScrollableScrollPhysics(),
+                              physics: const ScrollPhysics(),
                               padding:
                                   EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                               itemBuilder: (context, index) {
