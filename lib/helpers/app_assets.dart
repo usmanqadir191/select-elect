@@ -136,6 +136,7 @@ class AppAssets {
   static const cakeSvg = "${assetsIcon}cake.svg";
   static const gallerySvg = "${assetsIcon}gallery.svg";
   static const orderNow = "${assetsIcon}order_now.svg";
+  static const compareSvg = "${assetsIcon}compare_Icon.svg";
 
   ///Discover
   static const recentSvg = "${assetsIcon}recent.svg";

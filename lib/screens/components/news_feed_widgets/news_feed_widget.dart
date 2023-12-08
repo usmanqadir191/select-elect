@@ -316,7 +316,7 @@ class NewsFeedWidget extends StatelessWidget {
                   const SizedBox(),
                 IconButtonWithCount(
                   textOnTap: () {
-                    // Get.toNamed(routePostInfo);
+                    Get.toNamed(routeSharePost);
                   },
                   iconWidth: 40.w,
                   iconHeight: 38.h,

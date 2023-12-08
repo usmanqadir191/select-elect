@@ -163,6 +163,7 @@ class ApplyForJob extends StatelessWidget {
                       .toList(),
                   onChanged: (dynamic value) {
                     applyJobModel.state = value;
+                    return null;
                   },
                   validator: (value) {
                     return simpleValidator(value, null);
@@ -192,6 +193,7 @@ class ApplyForJob extends StatelessWidget {
                       .toList(),
                   onChanged: (dynamic value) {
                     applyJobModel.city = value;
+                    return null;
                   },
                   validator: (value) {
                     return simpleValidator(value, null);

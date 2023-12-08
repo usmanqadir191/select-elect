@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:developer' as devtools;
 import 'dart:io';
-
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -58,7 +57,9 @@ Future<void> disableIOSForeground() async {
 }
 
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  onBgNotification(message);
+  onBgNotification(
+    message,
+  );
 }
 
 Future<void> requestDeviceFcmPermissions() async {
@@ -118,12 +119,14 @@ Future<void> handleInitialFcmMessage(
 // HANDLING SHOW NOTIFICATIONS
 Future<void> onBgNotification(RemoteMessage message) async {
   final msg = "Handling a background notification ${message.data}";
-  final msg2 = "Handling a background notification ${message.notification}";
+  final msg2 = "Handling a background notification title ${message.notification?.title}";
+  final msg4 = "Handling a background notification body ${message.notification?.body}";
   final msg3 = "Handling a background notification $message";
 
   log("data = $msg");
   log("notification = $msg2");
   log("message = $msg3");
+  log("message = $msg4");
 }
 
 //HANDLING TAPS
@@ -157,8 +160,9 @@ void onFgNotification(BuildContext context) {
         title = message.notification!.title;
         body = message.notification!.body;
       }
+      log("noti-->$title");
+      log("body-->$body");
       if (Platform.isAndroid) {
-        log("androdi --?notify");
         if (notification != null) {
           Util.showNotificationOnAndroid(
             message,

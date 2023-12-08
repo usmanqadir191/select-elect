@@ -71,8 +71,7 @@ class OrderController extends GetxController {
     String? userId,
   }) async {
     try {
-      if (updatePage == true &&
-          myOrderPagination.currentPage! < myOrderPagination.lastPage!) {
+      if (updatePage == true) {
         myOrderPagination.currentPage = myOrderPagination.currentPage! + 1;
       }
       GeneralResponseModel? generalResponseModel =
@@ -80,6 +79,7 @@ class OrderController extends GetxController {
               queryParams: ApiHelper.getOrderListingQueryParam(
         userId: userId,
         perPage: 5,
+        page: myOrderPagination.currentPage,
         sortField: "created_at",
         sortOrder: "Desc",
       ));
@@ -90,7 +90,7 @@ class OrderController extends GetxController {
               .toList();
           update();
         } else {
-          globalOrderList = [];
+          globalOrderList ??= [];
           globalOrderList?.addAll(List<GlobalOrderModel>.from(
                   generalResponseModel?.data.map((e) => GlobalOrderModel.fromJson(e)))
               .toList());

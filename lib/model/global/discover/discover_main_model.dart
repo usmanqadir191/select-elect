@@ -29,8 +29,7 @@ class DiscoverMainModel {
   DiscoverMainModel.fromJson(dynamic json) {
     if (json[PageTypeEnums.Politician.name] != null) {
       suggestedPoliticians = List<DiscoverPolitician>.from(
-              json['Politician'].map((e) => DiscoverPolitician.fromJson(e)))
-          .toList();
+          json['Politician'].map((e) => DiscoverPolitician.fromJson(e))).toList();
     }
     if (json[PageTypeEnums.Political_Party.name.replaceAll("_", " ")] != null) {
       suggestedParties = List<DiscoverPartyModel>.from(
@@ -43,24 +42,21 @@ class DiscoverMainModel {
               .map((e) => DiscoverPartyModel.fromJson(e))).toList();
     }
     if (json[PageTypeEnums.Business.name] != null) {
-      suggestedVendors = List<DiscoverPartyModel>.from(
-          json[PageTypeEnums.Business.name]
-              .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+      suggestedVendors = List<DiscoverPartyModel>.from(json[PageTypeEnums.Business.name]
+          .map((e) => DiscoverPartyModel.fromJson(e))).toList();
     }
     if (json[PageTypeEnums.User.name] != null) {
       suggestedUsers = List<UserGlobal>.from(
-              json[PageTypeEnums.User.name].map((e) => UserGlobal.fromJson(e)))
-          .toList();
+          json[PageTypeEnums.User.name].map((e) => UserGlobal.fromJson(e))).toList();
     }
-    if (json["${PageTypeEnums.User.name}s"] != null) {
-      searchedPosts = List<GlobalTimelineModel>.from(
-          json["${PageTypeEnums.User.name}s"]
-              .map((e) => GlobalTimelineModel.fromJson(e))).toList();
+    if (json["${PageTypeEnums.Post.name}s"] != null) {
+      searchedPosts = List<GlobalTimelineModel>.from(json["${PageTypeEnums.Post.name}s"]
+          .map((e) => GlobalTimelineModel.fromJson(e))).toList();
     }
     if (json[PageTypeEnums.jobs.name] != null) {
       jobsSearch = List<GlobalJobListingModel>.from(
-          json[PageTypeEnums.jobs.name]
-              .map((e) => GlobalJobListingModel.fromJson(e))).toList();
+              json[PageTypeEnums.jobs.name].map((e) => GlobalJobListingModel.fromJson(e)))
+          .toList();
     }
   }
 }

@@ -60,14 +60,13 @@ class ProductsListing extends StatelessWidget {
             // else
 
             ListView(children: [
-              // if (businessController.globalTopProductList.isNotEmpty &&
-              //     businessController.globalProductList.isNotEmpty)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   WidgetSpacer(height: 12.h),
                   if (businessController.globalTopProductList.isNotEmpty ||
-                      businessController.globalProductList.isNotEmpty)
+                      (businessController.globalProductList != null &&
+                          businessController.globalProductList!.isNotEmpty))
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Row(
@@ -176,7 +175,8 @@ class ProductsListing extends StatelessWidget {
                           );
                         }),
                   WidgetSpacer(height: 6.h),
-                  if (businessController.globalProductList.isNotEmpty)
+                  if (businessController.globalProductList != null &&
+                      businessController.globalProductList!.isNotEmpty)
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                       child: Text(
@@ -184,15 +184,16 @@ class ProductsListing extends StatelessWidget {
                         style: AppTextStyle.headingsH5,
                       ),
                     ),
-                  if (businessController.globalProductList.isNotEmpty)
+                  if (businessController.globalProductList != null &&
+                      businessController.globalProductList!.isNotEmpty)
                     GridView.builder(
-                        itemCount: businessController.globalProductList.length,
+                        itemCount: businessController.globalProductList?.length ?? 0,
                         gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                             maxCrossAxisExtent: 220.w,
                             mainAxisExtent: 288.h,
                             mainAxisSpacing: 12.h,
                             crossAxisSpacing: 12.w),
-                        physics: const NeverScrollableScrollPhysics(),
+                        physics: const ScrollPhysics(),
                         shrinkWrap: true,
                         controller: businessController.myProductController,
                         padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
@@ -200,66 +201,67 @@ class ProductsListing extends StatelessWidget {
                           return CommonProductCard(
                             isPrivate: fromProfile,
                             isAddToCart: cartController.checkIfProductExistInCart(
-                                businessController.globalProductList[index].id
-                                    .toString()),
+                                businessController.globalProductList?[index].id
+                                        .toString() ??
+                                    "0"),
                             name: businessController
-                                    .globalProductList[index].productTitle ??
+                                    .globalProductList?[index].productTitle ??
                                 "",
                             imageUrl: businessController
-                                    .globalProductList[index].medias?[0].mediaPath ??
+                                    .globalProductList?[index].medias?[0].mediaPath ??
                                 "",
-                            price: "${businessController.globalProductList[index].price}",
+                            price:
+                                "${businessController.globalProductList?[index].price}",
                             errorImage: '',
                             quantity: cartController.giveProductQuantityFromCart(
-                                businessController.globalProductList[index].id
-                                    .toString()),
+                                businessController.globalProductList?[index].id
+                                        .toString() ??
+                                    "0"),
                             onTap: () {
                               Get.toNamed(routeProductDetail, arguments: fromProfile);
                               businessController.getProductDetailRequest(
-                                  businessController.globalProductList[index].id ?? 1);
+                                  businessController.globalProductList?[index].id ?? 1);
                             },
                             minusOnTap: () {
                               cartController.productDecrement(
-                                  businessController.globalProductList[index].id
-                                      .toString(),
+                                  businessController.globalProductList?[index].id
+                                          .toString() ??
+                                      "0",
                                   false);
                             },
                             plusOnTap: () {
                               cartController.productIncrement(
-                                businessController.globalProductList[index].id.toString(),
+                                businessController.globalProductList?[index].id
+                                        .toString() ??
+                                    "0",
                               );
                             },
                             orderOnTap: () {
                               /// Add To Cart Function
                               cartController.addToCart(
                                   CartProduct(
-                                      businessController.globalProductList[index].id
-                                          .toString(),
-                                      businessController.globalProductList[index],
-                                      businessController.globalProductList[index].price
-                                          .toString()),
+                                      businessController.globalProductList?[index].id
+                                              .toString() ??
+                                          "0",
+                                      businessController.globalProductList![index],
+                                      businessController.globalProductList?[index].price
+                                              .toString() ??
+                                          "0"),
                                   1,
                                   double.parse(businessController
-                                      .globalProductList[index].price
-                                      .toString()));
+                                          .globalProductList?[index].price
+                                          .toString() ??
+                                      ""));
                             },
                             editProductOnTap: () {
                               Get.toNamed(routeCreateProduct, arguments: true);
                               businessController.dataAssignmentToUpdateProduct(
-                                  businessController.globalProductList[index]);
+                                  businessController.globalProductList![index]);
                             },
                           );
                         }),
                 ],
               )
-              // else
-              //   Container(
-              //       margin: EdgeInsets.symmetric(vertical: 16.h),
-              //       child: NoDataFound(
-              //           title: "No products found",
-              //           subTitle: fromProfile == true
-              //               ? "Please tap plus button to add new products"
-              //               : ""))
             ]),
             if (fromProfile!)
               Positioned(
