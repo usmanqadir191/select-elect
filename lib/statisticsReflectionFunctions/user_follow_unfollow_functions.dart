@@ -225,13 +225,13 @@ class UserFollowUnfollowReflectionFunctions {
   ///
   static followUnFollowEffectOnUSerFollowingsList(UserGlobal user,
       {bool? isUnfollow = false}) {
-    if (Get.isRegistered<ProfileViewController>() &&
-        Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
-      ProfileViewController profileViewController =
-          Get.find<ProfileViewController>();
-      log("in profile view followings counter setter");
-      if (isUnfollow!) {
-        log("in unfollow");
+    log("in profile view followings counter setter");
+    if (isUnfollow!) {
+      log("in unfollow");
+      if (Get.isRegistered<ProfileViewController>() &&
+          Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
+        ProfileViewController profileViewController =
+            Get.find<ProfileViewController>();
         profileViewController.userProfileDetailsList.every((e) {
           if (e.userGlobal?.id == user.id) {
             e.userGlobal?.followingsCount =
@@ -241,15 +241,29 @@ class UserFollowUnfollowReflectionFunctions {
           profileViewController.update();
           return true;
         });
-        if (Get.isRegistered<StatesController>()) {
-          log("in states controller");
-          StatesController statesController = Get.find<StatesController>();
-
-          statesController.statisticsData.last.followings
-              ?.removeWhere((element) => element.id == user.id);
-          statesController.update();
-        }
-      } else {
+      }
+      if (Get.isRegistered<StatesController>()) {
+        log("in states controller");
+        StatesController statesController = Get.find<StatesController>();
+        statesController.statisticsData.last.followings
+            ?.removeWhere((element) => element.id == user.id);
+        statesController.statisticsData.every((e) {
+          e.followers?.every((element) {
+            if (element.id == user.id) {
+              element.isFollowed = false;
+              element.followersCount = element.followersCount! - 1;
+            }
+            return true;
+          });
+          return true;
+        });
+        statesController.update();
+      }
+    } else {
+      if (Get.isRegistered<ProfileViewController>() &&
+          Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
+        ProfileViewController profileViewController =
+            Get.find<ProfileViewController>();
         profileViewController.userProfileDetailsList.every((e) {
           if (e.userGlobal?.id == user.id) {
             e.userGlobal?.followingsCount =
@@ -259,21 +273,35 @@ class UserFollowUnfollowReflectionFunctions {
           profileViewController.update();
           return true;
         });
-        if (Get.isRegistered<StatesController>()) {
-          StatesController statesController = StatesController();
-          statesController.statisticsData.every((e) {
-            if (e.userId == user.id) {
-              statesController.statisticsData.map((e) {
-                e.followings?.add(user);
-              });
-              statesController.update();
+        profileViewController.update();
+      }
+      if (Get.isRegistered<StatesController>()) {
+        log("in states follow");
+        StatesController statesController = Get.find<StatesController>();
+        statesController.statisticsData.every((e) {
+          log("in states follow followings");
+          statesController.statisticsData.map((e) {
+            e.followings?.add(user);
+          });
+          statesController.update();
+          return true;
+        });
+        statesController.statisticsData.every((e) {
+          log("in statistics data");
+          e.followers?.every((element) {
+            log("in statistics data followers");
+            if (element.id == user.id) {
+              log("in statistics data followers if");
+              element.isFollowed = true;
+              element.followersCount = element.followersCount! + 1;
+              Get.find<StatesController>().update();
             }
             return true;
           });
-          Get.find<StatesController>().update();
-        }
+          return true;
+        });
+        Get.find<StatesController>().update();
       }
-      profileViewController.update();
     }
   }
 
@@ -285,7 +313,7 @@ class UserFollowUnfollowReflectionFunctions {
         Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
       ProfileViewController profileViewController =
           Get.find<ProfileViewController>();
-
+      log("in followings setting");
       if (isUnfollow!) {
         profileViewController.userProfileDetailsList.every((e) {
           if (e.userGlobal?.id == user.id) {

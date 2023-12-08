@@ -1427,13 +1427,13 @@ class VendorController extends GetxController
           globalProductList.insert(0, productModel);
         }
       } else {
+        globalTopProductList
+            .removeWhere((element) => element.id == productModel.id);
+        globalProductList
+            .removeWhere((element) => element.id == productModel.id);
         if (localCreateProduct.value.isTopProduct == "1") {
-          globalTopProductList
-              .removeWhere((element) => element.id == productModel.id);
           globalTopProductList.insert(0, productModel);
         } else {
-          globalProductList
-              .removeWhere((element) => element.id == productModel.id);
           globalProductList.insert(0, productModel);
         }
       }
@@ -1607,7 +1607,8 @@ class VendorController extends GetxController
   }) async {
     try {
       if (updatePage == true) {
-        productSearchPagination.currentPage = productSearchPagination.currentPage! + 1;
+        productSearchPagination.currentPage =
+            productSearchPagination.currentPage! + 1;
       }
       // // globalSearchProductList = null;
       // update();

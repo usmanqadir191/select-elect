@@ -272,6 +272,7 @@ class AppTexts {
   static const String passportId = "Passport ID";
   static const String drivingLicenceId = "Driving License Id";
   static const String applicationSubmitted = "Application submitted";
+  static const String noInternet = "No Internet";
   static const String applicationSubmittedDetail =
       "Your application has been submitted for review. Candidate will be created after approval";
   static const String partyCreationApplicationSubmittedDetail =
@@ -781,7 +782,6 @@ class AppTexts {
   static const yourCampaignIsCreatedSuccess =
       "Your campaign is created successfully";
   static const runBY = "Run by";
-  static const noInternet = "No Internet";
   static const refresh = "Refresh";
 
   static const youAreNotConnectedToInternet =

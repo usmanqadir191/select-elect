@@ -864,12 +864,14 @@ class ApiHelper {
         }
       } catch (e) {
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
     } else {
-      Util.showErrorSnackBar(AppTexts.internetNotAvailable);
       return null;
     }
   }
@@ -903,7 +905,10 @@ class ApiHelper {
       } catch (e) {
         log("exception in putt => ${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
@@ -941,7 +946,10 @@ class ApiHelper {
       } catch (e) {
         log("exception in putt => ${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
@@ -986,7 +994,10 @@ class ApiHelper {
         }
       } catch (e) {
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         } else {
           log("Exception -> $apiName -> $e");
@@ -994,7 +1005,10 @@ class ApiHelper {
         }
       }
     } else {
-      Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+      if (Get.currentRoute == routeNoInternet) {
+      } else {
+        Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+      }
       return null;
     }
   }
@@ -1032,7 +1046,10 @@ class ApiHelper {
       } catch (e) {
         log("exception in delete => ${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
@@ -1090,7 +1107,10 @@ class ApiHelper {
         Util.dismiss();
         log("Exception in upload profile and banner images${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar("internet_not_available".tr);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
@@ -1142,7 +1162,10 @@ class ApiHelper {
         Util.dismiss();
         log("Exception in create post repo${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar("internet_not_available".tr);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
@@ -1220,7 +1243,11 @@ class ApiHelper {
         connectivityResult == ConnectivityResult.wifi) {
       return true;
     } else {
-      Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+      if (Get.currentRoute == routeNoInternet) {
+      } else {
+        Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+        Get.toNamed(routeNoInternet);
+      }
       if (fromInternetCheckScreen == false) {
         ///TODO of go to internet not available route
       }
