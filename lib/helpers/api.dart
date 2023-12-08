@@ -497,8 +497,8 @@ class ApiHelper {
   };
 
   static getJobQueryParam({
-    int? page,
-    int? perPage,
+    int? page = 1,
+    int? perPage = 10,
     String? userId,
     bool? isGeneralSearch,
     int? stateId,
@@ -567,6 +567,7 @@ class ApiHelper {
   ///Business - Product Query Param
   static getProductQueryParam({
     int? perPage = 5,
+    int? page = 1,
     String? sortOrder = "Desc",
     String? sortField = "created_at",
     String? businessId,
@@ -581,6 +582,9 @@ class ApiHelper {
     Map<String, dynamic> params = {};
     if (businessId != null && businessId.isNotEmpty) {
       params.addAll({"business_id": businessId});
+    }
+    if (page != null) {
+      params.addAll({"page": page.toString()});
     }
     if (perPage != null) {
       params.addAll({"perPage": perPage.toString()});

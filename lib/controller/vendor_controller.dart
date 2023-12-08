@@ -1542,18 +1542,18 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     bool updatePage = false,
   }) async {
     try {
-      if (updatePage == true &&
-          productSearchPagination.currentPage! < productSearchPagination.lastPage!) {
+      if (updatePage == true) {
         productSearchPagination.currentPage = productSearchPagination.currentPage! + 1;
       }
-      globalSearchProductList = null;
-      update();
+      // // globalSearchProductList = null;
+      // update();
       if (checkIfAnyProductSearchSelected() == true) {
         GeneralResponseModel? generalResponseModel =
             await VendorRepository().getProductListingRepo(
                 queryParams: ApiHelper.getProductQueryParam(
           businessId: vendorOrBusinessDetail?.page?.user?.id.toString() ?? "",
           perPage: 5,
+          page: productSearchPagination.currentPage,
           sortOrder: "Desc",
           sortField: "created_at",
           productKeyword: localProductSearch.value.productName,
@@ -1571,11 +1571,13 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         ));
         if (generalResponseModel?.status?.success == true) {
           if (productSearchPagination.currentPage == 1) {
+            log("iff");
             globalSearchProductList = List<GlobalProductModel>.from(
                     generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
                 .toList();
           } else {
-            globalSearchProductList = [];
+            log("elseeee");
+            globalSearchProductList ??= [];
             globalSearchProductList?.addAll(List<GlobalProductModel>.from(
                     generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e)))
                 .toList());

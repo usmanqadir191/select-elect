@@ -47,11 +47,15 @@ class JobBoardController extends GetxController {
     if (isPrivate.isFalse) {
       getMyJobListing();
       addListenerToJobsScrolling();
+      addListenerToJobsSearchScrolling();
     } else {
       getMyJobListing(
           userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ??
               "");
       addListenerToJobsScrolling(
+          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ??
+              "");
+      addListenerToJobsSearchScrolling(
           userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ??
               "");
     }
@@ -198,14 +202,13 @@ class JobBoardController extends GetxController {
     String? userId,
   }) async {
     try {
-      if (updatePage == true &&
-          myJobPagination.currentPage! < myJobPagination.lastPage!) {
+      if (updatePage == true) {
         myJobPagination.currentPage = myJobPagination.currentPage! + 1;
       }
       GeneralResponseModel? generalResponseModel = await jobRepository.getMyJobListing(
           queryParams: ApiHelper.getJobQueryParam(
         userId: userId,
-        page: 1,
+        page: myJobPagination.currentPage,
         perPage: 5,
       ));
       if (generalResponseModel?.status?.success == true) {
@@ -213,7 +216,7 @@ class JobBoardController extends GetxController {
           globalMyListOfJob = List<GlobalJobListingModel>.from(generalResponseModel?.data
               .map((e) => GlobalJobListingModel.fromJson(e))).toList();
         } else {
-          globalMyListOfJob = [];
+          globalMyListOfJob ??= [];
           globalMyListOfJob?.addAll(List<GlobalJobListingModel>.from(generalResponseModel
               ?.data
               .map((e) => GlobalJobListingModel.fromJson(e))).toList());
@@ -293,10 +296,9 @@ class JobBoardController extends GetxController {
     bool updatePage = false,
   }) async {
     try {
-      globalSearchJobList = null;
-      update();
-      if (updatePage == true &&
-          myJobSearchPagination.currentPage! < myJobSearchPagination.lastPage!) {
+      // globalSearchJobList = null;
+      // update();
+      if (updatePage == true) {
         myJobSearchPagination.currentPage = myJobSearchPagination.currentPage! + 1;
       }
       if (checkIfAnyJobSearchFilterApplied() == true) {
@@ -305,7 +307,7 @@ class JobBoardController extends GetxController {
           userId: isPrivate.isTrue
               ? Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString()
               : null,
-          page: 1,
+          page: myJobSearchPagination.currentPage,
           perPage: 5,
           cityId: jobSearchModel.value.city,
           stateId: jobSearchModel.value.state,
@@ -323,7 +325,7 @@ class JobBoardController extends GetxController {
                 ?.data
                 .map((e) => GlobalJobListingModel.fromJson(e))).toList();
           } else {
-            globalMyListOfJob = [];
+            globalMyListOfJob ??= [];
             globalSearchJobList?.addAll(List<GlobalJobListingModel>.from(
                 generalResponseModel?.data
                     .map((e) => GlobalJobListingModel.fromJson(e))).toList());
