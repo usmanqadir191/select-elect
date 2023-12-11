@@ -54,7 +54,7 @@ class PositionOnIssuesTitleField extends StatefulWidget {
   final double? lineHeight;
   final TextInputAction? textInputAction;
 
-  PositionOnIssuesTitleField(
+  const PositionOnIssuesTitleField(
       {Key? key,
       this.labelText,
       required this.outerLabelText,
