@@ -11,15 +11,16 @@ import 'package:select_elect/screens/components/buttons/app_barr_action_button.d
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/jobBoard/jobboard_home_tab/jobboard_applied.dart';
-import 'package:select_elect/screens/jobBoard/jobboard_home_tab/jobboard_explore.dart';
-import 'package:select_elect/screens/jobBoard/jobboard_home_tab/my_cv.dart';
+import 'package:select_elect/screens/job_board/jobboard_home_tab/jobboard_applied.dart';
+import 'package:select_elect/screens/job_board/jobboard_home_tab/jobboard_explore.dart';
+import 'package:select_elect/screens/job_board/jobboard_home_tab/my_cv.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 import '../components/no_data_exists.dart';
 
 class JobBoardHome extends StatelessWidget {
-  JobBoardHome({super.key});
+  const JobBoardHome({super.key});
+
   // final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   @override
   Widget build(BuildContext context) {
@@ -46,7 +47,8 @@ class JobBoardHome extends StatelessWidget {
           child: Column(
             children: [
               commonTabBar(userJobBoardTabs,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
               Expanded(
                 child: Container(
                   color: AppColors.background,
@@ -58,7 +60,8 @@ class JobBoardHome extends StatelessWidget {
                               totalItems: 4,
                             ))
                           : jobController.globalMyListOfJob!.isEmpty
-                              ? const NoDataFound(title: "No jobs founds", subTitle: "")
+                              ? const NoDataFound(
+                                  title: "No jobs founds", subTitle: "")
                               : const JobBoardExplore(),
                       const JobBoardApplied(),
                       const MyCV(),

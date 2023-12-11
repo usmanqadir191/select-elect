@@ -274,7 +274,7 @@ class ProfileStateFollowers extends StatelessWidget {
                                   .statisticsData.last.followers![index];
                               followUnFollowDataController.followUnFollowOnTap(
                                   user, FollowablePlaces.userFollowersListing,
-                                  pageType: PageTypeEnums.User,
+                                  pageType: PageTypeEnums.Politician,
                                   isGeneralSearch: false);
                             }
                           },
@@ -284,14 +284,14 @@ class ProfileStateFollowers extends StatelessWidget {
                                   .statisticsData.last.followers![index];
                               followUnFollowDataController.followUnFollowOnTap(
                                   user, FollowablePlaces.userFollowersListing,
-                                  pageType: PageTypeEnums.User,
+                                  pageType: PageTypeEnums.Politician,
                                   isGeneralSearch: false);
                             } else {
                               followUnFollowDataController.followUnFollowOnTap(
                                   statesController
                                       .statisticsData.last.followings![index],
                                   FollowablePlaces.userFollowersListing,
-                                  pageType: PageTypeEnums.User,
+                                  pageType: PageTypeEnums.Politician,
                                   isGeneralSearch: false);
                             }
                           },

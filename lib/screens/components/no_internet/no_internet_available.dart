@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -27,13 +28,15 @@ class NoInternetAvailable extends StatelessWidget {
             height: 24.h,
           ),
           Text(
-            AppTexts.applicationSubmitted,
-            style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.9),
+            AppTexts.noInternet,
+            style:
+                AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.9),
             textAlign: TextAlign.center,
           ),
           Text(
             AppTexts.youAreNotConnectedToInternet,
-            style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp, height: 1.6),
+            style: AppTextStyle.bodySmallRegular
+                .copyWith(fontSize: 14.sp, height: 1.6),
             textAlign: TextAlign.center,
           ),
           WidgetSpacer(
@@ -43,7 +46,7 @@ class NoInternetAvailable extends StatelessWidget {
             width: 100.w,
             child: MainButton(
                 onTap: () {
-                  Get.back();
+                  Get.offAllNamed(routeSplash);
                 },
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                 isActive: true,

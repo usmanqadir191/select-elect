@@ -26,6 +26,7 @@ class CommonEventWidget extends StatelessWidget {
   final double? eventImageHeight, eventImageWidth, buttonWidth;
   final Function()? onGoingTap, onEventEdit;
   final bool? isPrivate;
+
   CommonEventWidget(
       {super.key,
       required this.imageUrl,
@@ -61,7 +62,7 @@ class CommonEventWidget extends StatelessWidget {
               imgUrl: addBaseUrlToImagePath(imageUrl),
               height: eventImageHeight ?? 180.h,
               width: eventImageWidth ?? 340.w,
-              errorImg: splitFullNameToFirstAndLastName("$eventTitle"),
+              errorImg: splitFullNameToFirstAndLastName(eventTitle),
               boxFit: BoxFit.cover,
               borderRadius: kBorderRadius8,
               imageBorder: BorderRadius.only(
@@ -94,7 +95,8 @@ class CommonEventWidget extends StatelessWidget {
               children: [
                 if (tag != null)
                   Container(
-                    padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                     decoration: BoxDecoration(
                         color: AppColors.secondary100,
                         borderRadius: BorderRadius.circular(400.r)),
@@ -109,7 +111,8 @@ class CommonEventWidget extends StatelessWidget {
                 ),
                 Text(
                   pageTitle,
-                  style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
+                  style: AppTextStyle.captionBold
+                      .copyWith(color: AppColors.primary),
                 ),
                 Text(
                   eventTitle,
@@ -160,11 +163,11 @@ class CommonEventWidget extends StatelessWidget {
                   children: [
                     ClipOval(
                       child: CommonCacheNetworkLetter(
-                        imgUrl: addBaseUrlToImagePath("$hostImageUrl"),
+                        imgUrl: addBaseUrlToImagePath(hostImageUrl),
                         width: 24.h,
                         height: 24.h,
                         showPadding: false,
-                        errorImg: splitFullNameToFirstAndLastName("$hostName" ?? ""),
+                        errorImg: splitFullNameToFirstAndLastName(hostName),
                         isPending: false,
                         errorImageSize: 10.sp,
                       ),
@@ -173,7 +176,7 @@ class CommonEventWidget extends StatelessWidget {
                       width: 16.w,
                     ),
                     Text(
-                      "$hostName",
+                      hostName,
                       style: AppTextStyle.bodyNormalMedium,
                     ),
                   ],

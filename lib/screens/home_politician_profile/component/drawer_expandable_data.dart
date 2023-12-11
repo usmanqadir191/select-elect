@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
-
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -18,8 +17,7 @@ class DrawerExpandableData extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-        child: Column(
+    return Column(
       children: [
         WidgetSpacer(
           height: 7.h,
@@ -90,6 +88,6 @@ class DrawerExpandableData extends StatelessWidget {
           },
         )
       ],
-    ));
+    );
   }
 }

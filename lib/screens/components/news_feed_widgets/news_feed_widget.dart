@@ -219,7 +219,8 @@ class NewsFeedWidget extends StatelessWidget {
                     ),
                   PostCaptionWidget(
                     isIssue: isIssue,
-                    issueText: globalTimelineModel?.description ?? issueTxt ?? "",
+                    issueText:
+                        globalTimelineModel?.description ?? issueTxt ?? "",
                     readLessOnTap: captionReadLessOnTap,
                     isExpanded: globalTimelineModel?.isExpanded,
                     readMoreOnTap: captionReadMoreOnTap,
@@ -246,7 +247,8 @@ class NewsFeedWidget extends StatelessWidget {
                         } else if (pageTypeEnums == PageTypeEnums.Politician) {
                           Get.find<PoliticianController>()
                               .onPageViewChange(page, globalTimelineModel);
-                        } else if (pageTypeEnums == PageTypeEnums.Political_Party ||
+                        } else if (pageTypeEnums ==
+                                PageTypeEnums.Political_Party ||
                             pageTypeEnums == PageTypeEnums.Organization) {
                           Get.find<PartyController>()
                               .onPageViewChange(page, globalTimelineModel);
@@ -257,8 +259,8 @@ class NewsFeedWidget extends StatelessWidget {
                           //     .onPageViewChange(page, globalTimelineModel);
                           ///TODO of vendor timeline media page view
                         } else {
-                          Get.find<ProfileViewController>()
-                              .onPageViewChange(page, globalTimelineModel, index);
+                          Get.find<ProfileViewController>().onPageViewChange(
+                              page, globalTimelineModel, index);
                         }
                       },
                     ),
@@ -335,15 +337,18 @@ class NewsFeedWidget extends StatelessWidget {
   goToProfileDetailsFromPosts() {
     if (globalTimelineModel?.user?.pageId == null) {
       Get.put(ProfileViewController());
-      Get.find<ProfileViewController>().goToUserDetailsScreen(globalTimelineModel!.user!,
+      Get.find<ProfileViewController>().goToUserDetailsScreen(
+          globalTimelineModel!.user!,
           isPublicView: globalTimelineModel!.user!.id !=
                   Get.find<UserController>().userModel.value.id!
               ? true
               : false,
           removeController: true);
-    } else if (globalTimelineModel?.page?.pageableType == PageTypeEnums.Politician.name) {
+    } else if (globalTimelineModel?.page?.pageableType ==
+        PageTypeEnums.Politician.name) {
       Get.find<DiscoverSearchController>().goToPoliticiansDetailsScreen(
-          globalTimelineModel!.page!.pageableId!, globalTimelineModel!.page!.id!,
+          globalTimelineModel!.page!.pageableId!,
+          globalTimelineModel!.page!.id!,
           isPublicView: globalTimelineModel!.page!.createdBy !=
                   Get.find<UserController>().userModel.value.id!
               ? true
@@ -369,7 +374,8 @@ class NewsFeedWidget extends StatelessWidget {
             ? false
             : true,
       );
-    } else if (globalTimelineModel?.page?.pageableType == PageTypeEnums.Business.name) {
+    } else if (globalTimelineModel?.page?.pageableType ==
+        PageTypeEnums.Business.name) {
       Get.find<DiscoverSearchController>().goToVendorDetailsScreen(
         globalTimelineModel!.page!.pageableId!,
         globalTimelineModel!.page!.id!,

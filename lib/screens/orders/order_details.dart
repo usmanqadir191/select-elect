@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/controller/Order_Controller.dart';
+import 'package:select_elect/controller/order_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -13,6 +13,7 @@ import 'package:select_elect/utils/extra_function.dart';
 
 class OrderDetails extends StatelessWidget {
   final bool fromBusinessDrawer;
+
   const OrderDetails({super.key, required this.fromBusinessDrawer});
 
   @override
@@ -53,7 +54,8 @@ class OrderDetails extends StatelessWidget {
                             ])}"),
                     CommonOrderDetailTile(
                         heading: "${AppTexts.order} #",
-                        text: "${orderController.orderDetail?.inquiry?.orderId}"),
+                        text:
+                            "${orderController.orderDetail?.inquiry?.orderId}"),
                     CommonOrderDetailTile(
                         heading: AppTexts.totalItem,
                         text: "${orderController.orderDetail?.totalItems}"),
@@ -65,7 +67,8 @@ class OrderDetails extends StatelessWidget {
                       CommonOrderDetailTile(
                           heading: AppTexts.note,
                           showDivider: false,
-                          text: "${orderController.orderDetail?.inquiry?.note}"),
+                          text:
+                              "${orderController.orderDetail?.inquiry?.note}"),
                     WidgetSpacer(
                       height: 12.h,
                     ),
@@ -85,10 +88,12 @@ class OrderDetails extends StatelessWidget {
                               "${orderController.orderDetail?.user?.firstName} ${orderController.orderDetail?.user?.lastName}"),
                     if (fromBusinessDrawer)
                       orderController.orderDetail?.user?.email != null &&
-                              orderController.orderDetail!.user!.email!.isNotEmpty
+                              orderController
+                                  .orderDetail!.user!.email!.isNotEmpty
                           ? CommonOrderDetailTile(
                               heading: AppTexts.email,
-                              text: "${orderController.orderDetail?.user?.email}",
+                              text:
+                                  "${orderController.orderDetail?.user?.email}",
                               showArrow: true,
                               onTap: () async {
                                 await sendEmail(
@@ -100,10 +105,12 @@ class OrderDetails extends StatelessWidget {
                           : const SizedBox(),
                     if (fromBusinessDrawer)
                       orderController.orderDetail?.user?.phoneNumber != null &&
-                              orderController.orderDetail!.user!.phoneNumber!.isNotEmpty
+                              orderController
+                                  .orderDetail!.user!.phoneNumber!.isNotEmpty
                           ? CommonOrderDetailTile(
                               heading: AppTexts.phoneNo,
-                              text: "${orderController.orderDetail?.user?.phoneNumber}",
+                              text:
+                                  "${orderController.orderDetail?.user?.phoneNumber}",
                               showArrow: true,
                               showDivider: false,
                               onTap: () async {
@@ -123,7 +130,8 @@ class OrderDetails extends StatelessWidget {
                       height: 12.h,
                     ),
                     ListView.builder(
-                      itemCount: orderController.orderDetail?.orderItems?.length,
+                      itemCount:
+                          orderController.orderDetail?.orderItems?.length,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
@@ -132,8 +140,12 @@ class OrderDetails extends StatelessWidget {
                                 "${orderController.orderDetail?.orderItems?[index].product?.medias?.first.mediaPath}",
                             qty:
                                 "${orderController.orderDetail?.orderItems?[index].quantity}",
-                            heading:
-                                "${orderController.orderDetail?.orderItems?[index].product?.productTitle ?? "Product not available"}",
+                            heading: orderController
+                                    .orderDetail
+                                    ?.orderItems?[index]
+                                    .product
+                                    ?.productTitle ??
+                                "Product not available",
                             price:
                                 "${orderController.orderDetail?.orderItems?[index].price}");
                       },

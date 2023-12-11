@@ -25,8 +25,8 @@ class CampaignDrawer extends StatelessWidget {
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: (context) {
           return [
             PopupMenuItem<int>(
@@ -85,8 +85,8 @@ class CampaignDrawer extends StatelessWidget {
                               heading: AppTexts.members,
                               iconSvg: AppAssets.memberSvg,
                               onTap: () {
-                                Get.toNamed(routeMemberListing)!
-                                    .then((value) => Navigator.of(context).pop());
+                                Get.toNamed(routeMemberListing)!.then(
+                                    (value) => Navigator.of(context).pop());
                               }),
                           SizedBox(
                             width: 30.w,
@@ -95,8 +95,8 @@ class CampaignDrawer extends StatelessWidget {
                               heading: AppTexts.meetings,
                               iconSvg: AppAssets.meetingSvg,
                               onTap: () {
-                                Get.toNamed(routeMeetingScreen)!
-                                    .then((value) => Navigator.of(context).pop());
+                                Get.toNamed(routeMeetingScreen)!.then(
+                                    (value) => Navigator.of(context).pop());
                               }),
                         ],
                       ),
@@ -116,11 +116,11 @@ class CampaignDrawer extends StatelessWidget {
                           SizedBox(
                             width: 30.w,
                           ),
-                          Expanded(child: SizedBox()),
+                          const Expanded(child: SizedBox()),
                           SizedBox(
                             width: 30.w,
                           ),
-                          Expanded(child: SizedBox()),
+                          const Expanded(child: SizedBox()),
                         ],
                       ),
                     ),

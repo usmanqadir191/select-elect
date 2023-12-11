@@ -150,9 +150,10 @@ addBaseUrlToImagePath(String? imagePath) {
 isPollEnded(String date, String time) {
   List<String> yMD = date.split("-");
   List<String> hM = time.split(":");
+
   DateTime? expirationDate = DateTime(int.parse(yMD.first), int.parse(yMD[1]),
-      int.parse(yMD.last), int.parse(hM.first), int.parse(hM.last));
-  if (DateTime.now().isBefore(expirationDate)) {
+      int.parse(yMD.last), int.parse(hM.first), int.parse(hM[1]));
+  if (DateTime.now().toLocal().isBefore(expirationDate)) {
     return false;
   } else {
     return true;

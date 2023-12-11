@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/Order_Controller.dart';
+import 'package:select_elect/controller/order_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -37,8 +37,8 @@ class OrderListing extends StatelessWidget {
                 : orderController.globalOrderList!.isEmpty
                     ? const Expanded(
                         child: Center(
-                            child:
-                                NoDataFound(title: "No Order Available", subTitle: "")),
+                            child: NoDataFound(
+                                title: "No Order Available", subTitle: "")),
                       )
                     : Expanded(
                         child: RefreshIndicator(
@@ -60,8 +60,10 @@ class OrderListing extends StatelessWidget {
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
                             child: ListView.builder(
                               shrinkWrap: false,
-                              controller: orderController.myOrderScrollController,
-                              itemCount: orderController.globalOrderList?.length,
+                              controller:
+                                  orderController.myOrderScrollController,
+                              itemCount:
+                                  orderController.globalOrderList?.length,
                               physics: const ScrollPhysics(),
                               itemBuilder: (context, index) {
                                 return GestureDetector(
@@ -69,18 +71,22 @@ class OrderListing extends StatelessWidget {
                                     Get.toNamed(routeOrderDetails,
                                         arguments: fromBusinessDrawer);
                                     orderController.getOrderDetailRequest(
-                                        orderController.globalOrderList?[index].id ?? 0);
+                                        orderController
+                                                .globalOrderList?[index].id ??
+                                            0);
                                   },
                                   child: Container(
                                     margin: EdgeInsets.only(bottom: 12.h),
                                     padding: EdgeInsets.symmetric(
                                         vertical: 16.h, horizontal: 16.w),
                                     decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(8.r),
-                                        border:
-                                            Border.all(color: AppColors.generalTertiary)),
+                                        borderRadius:
+                                            BorderRadius.circular(8.r),
+                                        border: Border.all(
+                                            color: AppColors.generalTertiary)),
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Row(
                                           mainAxisAlignment:
@@ -100,10 +106,13 @@ class OrderListing extends StatelessWidget {
                                                     " ",
                                                     "am",
                                                   ])}",
-                                              style: AppTextStyle.captionRegular,
+                                              style:
+                                                  AppTextStyle.captionRegular,
                                             ),
-                                            if (orderController.globalOrderList![index]
-                                                    .orderItems?.length ==
+                                            if (orderController
+                                                    .globalOrderList![index]
+                                                    .orderItems
+                                                    ?.length ==
                                                 1)
                                               Container(
                                                 height: 40.h,
@@ -120,31 +129,38 @@ class OrderListing extends StatelessWidget {
                                               )
                                             else
                                               SizedBox(
-                                                width: orderController
-                                                            .globalOrderList![index]
-                                                            .orderItems!
-                                                            .length <
-                                                        4
-                                                    ? orderController
-                                                            .globalOrderList![index]
-                                                            .orderItems!
-                                                            .length *
-                                                        40
-                                                    : Get.width / 2,
+                                                width:
+                                                    orderController
+                                                                .globalOrderList![
+                                                                    index]
+                                                                .orderItems!
+                                                                .length <
+                                                            4
+                                                        ? orderController
+                                                                .globalOrderList![
+                                                                    index]
+                                                                .orderItems!
+                                                                .length *
+                                                            40
+                                                        : Get.width / 2,
                                                 child: AvatarStack(
                                                   height: 50,
                                                   infoWidgetBuilder: (val) {
                                                     return Container(
                                                       decoration: BoxDecoration(
-                                                          color: AppColors.secondary100,
-                                                          shape: BoxShape.circle,
+                                                          color: AppColors
+                                                              .secondary100,
+                                                          shape:
+                                                              BoxShape.circle,
                                                           border: Border.all(
-                                                              color: AppColors.white,
+                                                              color: AppColors
+                                                                  .white,
                                                               width: 2)),
                                                       child: Center(
                                                         child: Text(
                                                           "+${orderController.globalOrderList![index].orderItems!.length}",
-                                                          style: AppTextStyle.captionBold
+                                                          style: AppTextStyle
+                                                              .captionBold
                                                               .copyWith(
                                                                   color: AppColors
                                                                       .secondary500),
@@ -153,14 +169,19 @@ class OrderListing extends StatelessWidget {
                                                     );
                                                   },
                                                   avatars: orderController
-                                                      .globalOrderList![index].orderItems!
+                                                      .globalOrderList![index]
+                                                      .orderItems!
                                                       .where((element) =>
-                                                          element.product != null)
+                                                          element.product !=
+                                                          null)
                                                       .map((e) => NetworkImage(
                                                           addBaseUrlToImagePath(
                                                               e.product != null
-                                                                  ? e.product!.medias!
-                                                                      .first.mediaPath!
+                                                                  ? e
+                                                                      .product!
+                                                                      .medias!
+                                                                      .first
+                                                                      .mediaPath!
                                                                   : "")))
                                                       .toList(),
                                                   // [
@@ -185,11 +206,13 @@ class OrderListing extends StatelessWidget {
                                               children: [
                                                 Text(
                                                   "${AppTexts.order} #",
-                                                  style: AppTextStyle.captionRegular,
+                                                  style: AppTextStyle
+                                                      .captionRegular,
                                                 ),
                                                 Text(
                                                   "${orderController.globalOrderList?[index].inquiry?.orderId}",
-                                                  style: AppTextStyle.bodyNormalBold,
+                                                  style: AppTextStyle
+                                                      .bodyNormalBold,
                                                 )
                                               ],
                                             ),
@@ -199,11 +222,13 @@ class OrderListing extends StatelessWidget {
                                               children: [
                                                 Text(
                                                   AppTexts.items,
-                                                  style: AppTextStyle.captionRegular,
+                                                  style: AppTextStyle
+                                                      .captionRegular,
                                                 ),
                                                 Text(
                                                   "${orderController.globalOrderList?[index].totalItems}",
-                                                  style: AppTextStyle.bodyNormalBold,
+                                                  style: AppTextStyle
+                                                      .bodyNormalBold,
                                                 )
                                               ],
                                             ),
@@ -213,11 +238,13 @@ class OrderListing extends StatelessWidget {
                                               children: [
                                                 Text(
                                                   AppTexts.price,
-                                                  style: AppTextStyle.captionRegular,
+                                                  style: AppTextStyle
+                                                      .captionRegular,
                                                 ),
                                                 Text(
                                                   "${orderController.globalOrderList?[index].totalAmount}",
-                                                  style: AppTextStyle.bodyNormalBold,
+                                                  style: AppTextStyle
+                                                      .bodyNormalBold,
                                                 )
                                               ],
                                             ),
@@ -227,24 +254,31 @@ class OrderListing extends StatelessWidget {
                                           height: 8.h,
                                         ),
                                         if (orderController
-                                                    .globalOrderList?[index].inquiry !=
+                                                    .globalOrderList?[index]
+                                                    .inquiry !=
                                                 null &&
-                                            orderController.globalOrderList?[index]
-                                                    .inquiry!.note !=
+                                            orderController
+                                                    .globalOrderList?[index]
+                                                    .inquiry!
+                                                    .note !=
                                                 null)
                                           Text(
                                             AppTexts.note,
                                             style: AppTextStyle.captionRegular,
                                           ),
                                         if (orderController
-                                                    .globalOrderList?[index].inquiry !=
+                                                    .globalOrderList?[index]
+                                                    .inquiry !=
                                                 null &&
-                                            orderController.globalOrderList?[index]
-                                                    .inquiry!.note !=
+                                            orderController
+                                                    .globalOrderList?[index]
+                                                    .inquiry!
+                                                    .note !=
                                                 null)
                                           Text(
                                             "${orderController.globalOrderList?[index].inquiry?.note}",
-                                            style: AppTextStyle.bodyNormalRegular,
+                                            style:
+                                                AppTextStyle.bodyNormalRegular,
                                             maxLines: 2,
                                             overflow: TextOverflow.ellipsis,
                                           ),

@@ -35,7 +35,8 @@ class PersonsTabs extends StatelessWidget {
                 left: 6.w,
               ),
               capitalization: TextCapitalization.none,
-              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               onSaved: (value) {
                 //authenticationController.updateUserLocaleModel(value, UserDataEnums.email);
               },
@@ -62,18 +63,22 @@ class PersonsTabs extends StatelessWidget {
                       meetingController.update();
                       if (meetingController.selectAll.isTrue) {
                         for (int i = 0;
-                            i < (memberController.globalMemberList?.length ?? 0);
+                            i <
+                                (memberController.globalMemberList?.length ??
+                                    0);
                             i++) {
-                          memberController.globalMemberList?[i].isSelectedForInvites =
-                              true;
+                          memberController
+                              .globalMemberList?[i].isSelectedForInvites = true;
                           memberController.update();
                         }
                       } else {
                         for (int i = 0;
-                            i < (memberController.globalMemberList?.length ?? 0);
+                            i <
+                                (memberController.globalMemberList?.length ??
+                                    0);
                             i++) {
-                          memberController.globalMemberList?[i].isSelectedForInvites =
-                              false;
+                          memberController.globalMemberList?[i]
+                              .isSelectedForInvites = false;
                           memberController.update();
                         }
                       }
@@ -82,13 +87,15 @@ class PersonsTabs extends StatelessWidget {
                       padding: EdgeInsets.only(top: 8.h, bottom: 4.h),
                       child: Row(
                         children: [
-                          CommonRadioButton(selected: meetingController.selectAll.value),
+                          CommonRadioButton(
+                              selected: meetingController.selectAll.value),
                           WidgetSpacer(
                             width: 8.w,
                           ),
                           Text(
                             AppTexts.selectAll,
-                            style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                            style: AppTextStyle.bodyNormalRegular
+                                .copyWith(fontSize: 16),
                           ),
                         ],
                       ),
@@ -111,17 +118,17 @@ class PersonsTabs extends StatelessWidget {
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           onTap: () {
-                            if (memberController
-                                    .globalMemberList![index].isSelectedForInvites ==
+                            if (memberController.globalMemberList![index]
+                                    .isSelectedForInvites ==
                                 false) {
-                              memberController
-                                  .globalMemberList![index].isSelectedForInvites = true;
+                              memberController.globalMemberList![index]
+                                  .isSelectedForInvites = true;
                               memberController.update();
                               meetingController.addSelectedMemberToInviteesList(
                                   memberController.globalMemberList![index]);
                             } else {
-                              memberController
-                                  .globalMemberList![index].isSelectedForInvites = false;
+                              memberController.globalMemberList![index]
+                                  .isSelectedForInvites = false;
                               memberController.update();
                               meetingController.addSelectedMemberToInviteesList(
                                   memberController.globalMemberList![index]);
@@ -135,7 +142,8 @@ class PersonsTabs extends StatelessWidget {
                             child: Row(
                               children: [
                                 CommonRadioButton(
-                                    selected: memberController.globalMemberList![index]
+                                    selected: memberController
+                                                .globalMemberList![index]
                                                 .isSelectedForInvites ==
                                             true
                                         ? true
@@ -150,8 +158,7 @@ class PersonsTabs extends StatelessWidget {
                                     width: 40.h,
                                     height: 40.h,
                                     errorImg: splitFullNameToFirstAndLastName(
-                                        "${memberController.globalMemberList?[index].firstName ?? memberController.globalMemberList?[index].email}" ??
-                                            ""),
+                                        "${memberController.globalMemberList?[index].firstName ?? memberController.globalMemberList?[index].email}"),
                                     isPending: false,
                                   ),
                                 ),
@@ -170,10 +177,13 @@ class PersonsTabs extends StatelessWidget {
                                         null)
                                       Text(
                                         memberController
-                                                .globalMemberList?[index].address ??
+                                                .globalMemberList?[index]
+                                                .address ??
                                             "",
                                         style: AppTextStyle.bodySmallRegular
-                                            .copyWith(color: AppColors.generalSecondary),
+                                            .copyWith(
+                                                color:
+                                                    AppColors.generalSecondary),
                                       ),
                                   ],
                                 )

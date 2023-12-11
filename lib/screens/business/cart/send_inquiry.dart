@@ -33,17 +33,22 @@ class SendInquiry extends StatelessWidget {
                   hintText: "John doe",
                   autoFocused: false,
                   // readOnly: true,
-                  enabled: Get.find<UserController>().userModel.value.firstName == null
-                      ? true
-                      : false,
-                  readOnly: Get.find<UserController>().userModel.value.firstName == null
-                      ? false
-                      : true,
+                  enabled:
+                      Get.find<UserController>().userModel.value.firstName ==
+                              null
+                          ? true
+                          : false,
+                  readOnly:
+                      Get.find<UserController>().userModel.value.firstName ==
+                              null
+                          ? false
+                          : true,
                   initialText:
                       "${Get.find<UserController>().userModel.value.firstName} ${Get.find<UserController>().userModel.value.lastName} ",
                   textInputAction: TextInputAction.next,
                   capitalization: TextCapitalization.none,
-                  contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                   onSaved: (value) {},
                   validator: (value) {
                     return null;
@@ -51,9 +56,11 @@ class SendInquiry extends StatelessWidget {
 
                   onChanged: (value) {},
 
-                  filled: Get.find<UserController>().userModel.value.firstName == null
-                      ? false
-                      : true,
+                  filled:
+                      Get.find<UserController>().userModel.value.firstName ==
+                              null
+                          ? false
+                          : true,
                   fillColor: AppColors.generalDisabled,
                 ),
                 WidgetSpacer(
@@ -63,18 +70,19 @@ class SendInquiry extends StatelessWidget {
                   outerLabelText: AppTexts.email,
                   hintText: "",
                   autoFocused: false,
-                  enabled: Get.find<UserController>().userModel.value.email == null
-                      ? true
-                      : false,
-                  readOnly: Get.find<UserController>().userModel.value.email == null
-                      ? false
-                      : true,
-                  initialText: Get.find<UserController>().userModel.value.email == null
-                      ? null
-                      : Get.find<UserController>().userModel.value.email,
+                  enabled:
+                      Get.find<UserController>().userModel.value.email == null
+                          ? true
+                          : false,
+                  readOnly:
+                      Get.find<UserController>().userModel.value.email == null
+                          ? false
+                          : true,
+                  initialText: Get.find<UserController>().userModel.value.email,
                   textInputAction: TextInputAction.next,
                   capitalization: TextCapitalization.none,
-                  contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                   onSaved: (value) {},
                   validator: (value) {
                     return emailValidator(value, null);
@@ -83,9 +91,10 @@ class SendInquiry extends StatelessWidget {
                     // authenticationController.updateUserLocaleModel(
                     //     value, UserDataEnums.email);
                   },
-                  filled: Get.find<UserController>().userModel.value.email == null
-                      ? false
-                      : true,
+                  filled:
+                      Get.find<UserController>().userModel.value.email == null
+                          ? false
+                          : true,
                   fillColor: AppColors.generalDisabled,
                 ),
                 WidgetSpacer(
@@ -99,26 +108,34 @@ class SendInquiry extends StatelessWidget {
                 IntlPhoneField(
                   disableLengthCheck: true,
                   decoration: PhoneFieldWidgets.phoneFieldInputDecoration(
-                    filled: Get.find<UserController>().userModel.value.phoneNumber == null
+                    filled: Get.find<UserController>()
+                                .userModel
+                                .value
+                                .phoneNumber ==
+                            null
                         ? false
                         : true,
                     fillColor: AppColors.generalDisabled,
                   ),
-                  readOnly: Get.find<UserController>().userModel.value.phoneNumber == null
-                      ? false
-                      : true,
-                  enabled: Get.find<UserController>().userModel.value.phoneNumber == null
-                      ? true
-                      : false,
+                  readOnly:
+                      Get.find<UserController>().userModel.value.phoneNumber ==
+                              null
+                          ? false
+                          : true,
+                  enabled:
+                      Get.find<UserController>().userModel.value.phoneNumber ==
+                              null
+                          ? true
+                          : false,
                   initialValue:
-                      Get.find<UserController>().userModel.value.phoneNumber == null
-                          ? null
-                          : Get.find<UserController>().userModel.value.phoneNumber,
+                      Get.find<UserController>().userModel.value.phoneNumber,
                   autofocus: false,
                   textInputAction: TextInputAction.done,
-                  pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+                  pickerDialogStyle:
+                      PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                   inputFormatters: phoneInputFormatters(),
-                  dropdownDecoration: PhoneFieldWidgets.phoneFieldBoxDecoration(),
+                  dropdownDecoration:
+                      PhoneFieldWidgets.phoneFieldBoxDecoration(),
                   validator: (value) {
                     return phoneValidator(value?.completeNumber, null);
                   },
@@ -134,7 +151,8 @@ class SendInquiry extends StatelessWidget {
                   autoFocused: false,
                   textInputAction: TextInputAction.next,
                   capitalization: TextCapitalization.none,
-                  contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                   onSaved: (value) {
                     cartController.localCreateOrder.value.note = value;
                   },

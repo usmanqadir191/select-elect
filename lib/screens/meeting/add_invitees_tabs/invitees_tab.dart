@@ -34,7 +34,8 @@ class InviteesTab extends StatelessWidget {
               left: 4.w,
             ),
             capitalization: TextCapitalization.none,
-            contentPadding: EdgeInsets.symmetric(horizontal: 90.w, vertical: 12.h),
+            contentPadding:
+                EdgeInsets.symmetric(horizontal: 90.w, vertical: 12.h),
             onSaved: (value) {
               //authenticationController.updateUserLocaleModel(value, UserDataEnums.email);
             },
@@ -68,17 +69,17 @@ class InviteesTab extends StatelessWidget {
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
-                          if (meetingController
-                                  .listOfInvitedMember![index].isSelectedForInvites ==
+                          if (meetingController.listOfInvitedMember![index]
+                                  .isSelectedForInvites ==
                               false) {
-                            meetingController
-                                .listOfInvitedMember![index].isSelectedForInvites = true;
+                            meetingController.listOfInvitedMember![index]
+                                .isSelectedForInvites = true;
                             meetingController.update();
                             meetingController.addSelectedMemberToInviteesList(
                                 meetingController.listOfInvitedMember![index]);
                           } else {
-                            meetingController
-                                .listOfInvitedMember![index].isSelectedForInvites = false;
+                            meetingController.listOfInvitedMember![index]
+                                .isSelectedForInvites = false;
                             meetingController.update();
                             meetingController.addSelectedMemberToInviteesList(
                                 meetingController.listOfInvitedMember![index]);
@@ -89,7 +90,8 @@ class InviteesTab extends StatelessWidget {
                           child: Row(
                             children: [
                               CommonRadioButton(
-                                  selected: meetingController.listOfInvitedMember![index]
+                                  selected: meetingController
+                                              .listOfInvitedMember![index]
                                               .isSelectedForInvites ==
                                           true
                                       ? true
@@ -104,8 +106,7 @@ class InviteesTab extends StatelessWidget {
                                   width: 40.h,
                                   height: 40.h,
                                   errorImg: splitFullNameToFirstAndLastName(
-                                      "${meetingController.listOfInvitedMember?[index].firstName ?? meetingController.listOfInvitedMember?[index].email}" ??
-                                          ""),
+                                      "${meetingController.listOfInvitedMember?[index].firstName ?? meetingController.listOfInvitedMember?[index].email}"),
                                   isPending: false,
                                 ),
                               ),
@@ -120,14 +121,18 @@ class InviteesTab extends StatelessWidget {
                                     style: AppTextStyle.bodySmallRegular,
                                   ),
                                   if (meetingController
-                                          .listOfInvitedMember?[index].address !=
+                                          .listOfInvitedMember?[index]
+                                          .address !=
                                       null)
                                     Text(
                                       meetingController
-                                              .listOfInvitedMember?[index].address ??
+                                              .listOfInvitedMember?[index]
+                                              .address ??
                                           "",
                                       style: AppTextStyle.bodySmallRegular
-                                          .copyWith(color: AppColors.generalSecondary),
+                                          .copyWith(
+                                              color:
+                                                  AppColors.generalSecondary),
                                     ),
                                 ],
                               )
@@ -141,7 +146,8 @@ class InviteesTab extends StatelessWidget {
               ),
             )
           else
-            const NoDataFound(title: "Please Select Persons first", subTitle: "")
+            const NoDataFound(
+                title: "Please Select Persons first", subTitle: "")
         ],
       );
     });

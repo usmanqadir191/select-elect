@@ -35,7 +35,8 @@ class MemberInvitationFromNotification extends StatelessWidget {
               width: double.infinity,
               padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
               decoration: BoxDecoration(
-                  color: AppColors.primary100, borderRadius: BorderRadius.circular(8.r)),
+                  color: AppColors.primary100,
+                  borderRadius: BorderRadius.circular(8.r)),
               child: Column(
                 children: [
                   ClipOval(
@@ -43,7 +44,7 @@ class MemberInvitationFromNotification extends StatelessWidget {
                       imgUrl: addBaseUrlToImagePath(""),
                       width: 100.h,
                       height: 100.h,
-                      errorImg: splitFullNameToFirstAndLastName("New Party" ?? ""),
+                      errorImg: splitFullNameToFirstAndLastName("New Party"),
                       isPending: false,
                       errorImageSize: 32.sp,
                     ),
@@ -53,7 +54,8 @@ class MemberInvitationFromNotification extends StatelessWidget {
                   ),
                   Text(
                     "DEMOCRATS",
-                    style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
+                    style: AppTextStyle.captionBold
+                        .copyWith(color: AppColors.primary),
                   ),
                   Text(
                     "New Party",

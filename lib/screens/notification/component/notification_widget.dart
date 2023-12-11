@@ -67,8 +67,9 @@ class NotificationWidget extends StatelessWidget {
                       ),
                     ),
                     TextSpan(
-                        text: ' "${description}"',
-                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 14.sp))
+                        text: " ${description ?? ""}",
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 14.sp))
                   ]),
                 ),
                 WidgetSpacer(

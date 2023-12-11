@@ -30,9 +30,8 @@ class AddNewPhoneNumber extends StatelessWidget {
           ? Get.find<AppConfigController>()
               .getCountryCodeFromDialCode(controller.text.split("-").first)
           : Get.find<AppConfigController>().getCountryCodeFromDialCode("+1");
-      controller.text = controller.text.isNotEmpty ? controller.text.split("-").last : "";
-      log("country code: ${countryCode}");
-      log("country code: ${controller.text}");
+      controller.text =
+          controller.text.isNotEmpty ? controller.text.split("-").last : "";
     }
 
     return GetBuilder<PartyController>(builder: (partyController) {
@@ -44,10 +43,11 @@ class AddNewPhoneNumber extends StatelessWidget {
           keyboardType: TextInputType.number,
           inputFormatters: phoneInputFormatters(),
           decoration: PhoneFieldWidgets.phoneFieldInputDecoration(
-              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
               suffixSvg: AppAssets.delete,
               suffixOnTap: () {
-                log("index: ${index}");
+                log("index: $index");
                 log("length: ${partyController.phoneList.length}");
                 partyController.removePhone(index);
               }),
@@ -58,7 +58,8 @@ class AddNewPhoneNumber extends StatelessWidget {
             ///TODO of phone number on changed
           },
           onSaved: (value) {
-            if (partyController.phoneList[index].text.contains(value!.countryCode)) {
+            if (partyController.phoneList[index].text
+                .contains(value!.countryCode)) {
             } else {
               partyController.phoneList[index].text =
                   "${value.countryCode}-${value.number}";

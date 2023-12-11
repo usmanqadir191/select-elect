@@ -11,9 +11,9 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_city_model.dart';
 import 'package:select_elect/model/global/global_job_list_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
-import 'package:select_elect/model/local/JobMd/apply_job_model.dart';
-import 'package:select_elect/model/local/JobMd/create_job_model.dart';
-import 'package:select_elect/model/local/JobMd/job_search.dart';
+import 'package:select_elect/model/local/job_md/apply_job_model.dart';
+import 'package:select_elect/model/local/job_md/create_job_model.dart';
+import 'package:select_elect/model/local/job_md/job_search.dart';
 import 'package:select_elect/repositories/job_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -22,6 +22,7 @@ class JobBoardController extends GetxController {
   JobBoardController({
     required this.isPrivate,
   });
+
   Rx<CreateJobModel> localCreateJob = CreateJobModel().obs;
   Rx<JobEducationMD> localJobEducation = JobEducationMD().obs;
   Rx<JobExperienceMd> localJobExperience = JobExperienceMd().obs;
@@ -42,6 +43,7 @@ class JobBoardController extends GetxController {
   PageTypeEnums? pageEnum;
   String dateForApi = "";
   RxBool isPrivate = false.obs;
+
   @override
   void onInit() {
     if (isPrivate.isFalse) {
@@ -50,13 +52,28 @@ class JobBoardController extends GetxController {
       addListenerToJobsSearchScrolling();
     } else {
       getMyJobListing(
-          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ??
+          userId: Get.find<PartyController>()
+                  .myPartyDetails
+                  ?.page
+                  ?.user
+                  ?.id
+                  .toString() ??
               "");
       addListenerToJobsScrolling(
-          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ??
+          userId: Get.find<PartyController>()
+                  .myPartyDetails
+                  ?.page
+                  ?.user
+                  ?.id
+                  .toString() ??
               "");
       addListenerToJobsSearchScrolling(
-          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ??
+          userId: Get.find<PartyController>()
+                  .myPartyDetails
+                  ?.page
+                  ?.user
+                  ?.id
+                  .toString() ??
               "");
     }
     super.onInit();
@@ -80,7 +97,8 @@ class JobBoardController extends GetxController {
     jobSearchScrollController.addListener(() {
       if (jobSearchScrollController.position.maxScrollExtent ==
           jobSearchScrollController.position.pixels) {
-        if (myJobSearchPagination.currentPage! < myJobSearchPagination.lastPage!) {
+        if (myJobSearchPagination.currentPage! <
+            myJobSearchPagination.lastPage!) {
           searchFromJobs(
             updatePage: true,
           );
@@ -90,6 +108,7 @@ class JobBoardController extends GetxController {
   }
 
   DateTime selectedDate = DateTime.now();
+
   addEducationToList() {
     list.add(JobEducationMD(
         startYear: "2016",
@@ -149,6 +168,7 @@ class JobBoardController extends GetxController {
     isLoading.value = value;
     update();
   }
+
 /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -165,7 +185,8 @@ class JobBoardController extends GetxController {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel = await jobRepository.postNewJob(
       createJobModel,
-      Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "",
+      Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ??
+          "",
     );
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
@@ -205,21 +226,23 @@ class JobBoardController extends GetxController {
       if (updatePage == true) {
         myJobPagination.currentPage = myJobPagination.currentPage! + 1;
       }
-      GeneralResponseModel? generalResponseModel = await jobRepository.getMyJobListing(
-          queryParams: ApiHelper.getJobQueryParam(
+      GeneralResponseModel? generalResponseModel =
+          await jobRepository.getMyJobListing(
+              queryParams: ApiHelper.getJobQueryParam(
         userId: userId,
         page: myJobPagination.currentPage,
         perPage: 5,
       ));
       if (generalResponseModel?.status?.success == true) {
         if (myJobPagination.currentPage == 1) {
-          globalMyListOfJob = List<GlobalJobListingModel>.from(generalResponseModel?.data
-              .map((e) => GlobalJobListingModel.fromJson(e))).toList();
+          globalMyListOfJob = List<GlobalJobListingModel>.from(
+              generalResponseModel?.data
+                  .map((e) => GlobalJobListingModel.fromJson(e))).toList();
         } else {
           globalMyListOfJob ??= [];
-          globalMyListOfJob?.addAll(List<GlobalJobListingModel>.from(generalResponseModel
-              ?.data
-              .map((e) => GlobalJobListingModel.fromJson(e))).toList());
+          globalMyListOfJob?.addAll(List<GlobalJobListingModel>.from(
+              generalResponseModel?.data
+                  .map((e) => GlobalJobListingModel.fromJson(e))).toList());
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           myJobPagination = generalResponseModel!.globalPaginationModel!;
@@ -245,14 +268,16 @@ class JobBoardController extends GetxController {
       GeneralResponseModel? generalResponseModel =
           await jobRepository.getJobDetailRepo(id);
       if (generalResponseModel?.status?.success == true) {
-        myJobDetail = GlobalJobListingModel.fromJson(generalResponseModel?.data ?? {});
+        myJobDetail =
+            GlobalJobListingModel.fromJson(generalResponseModel?.data ?? {});
 
         update();
         log(myJobDetail!.toJson().toString());
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         myJobDetail = GlobalJobListingModel();
-        Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
+        Util.showToast(
+            generalResponseModel?.status?.message ?? "Here is an error");
       } else {
         myJobDetail = GlobalJobListingModel();
         Util.showToast(AppTexts.errorTryAGainLater);
@@ -269,7 +294,8 @@ class JobBoardController extends GetxController {
   deleteJobRequest(int id) async {
     try {
       Util.showLoading(AppTexts.loading);
-      GeneralResponseModel? generalResponseModel = await jobRepository.deleteJobRepo(id);
+      GeneralResponseModel? generalResponseModel =
+          await jobRepository.deleteJobRepo(id);
       if (generalResponseModel?.status?.success == true) {
         globalMyListOfJob?.removeWhere((element) => element.id == id);
         Util.dismiss();
@@ -277,7 +303,8 @@ class JobBoardController extends GetxController {
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
-        Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
+        Util.showToast(
+            generalResponseModel?.status?.message ?? "Here is an error");
         Util.dismiss();
       } else {
         Util.dismiss();
@@ -299,13 +326,20 @@ class JobBoardController extends GetxController {
       // globalSearchJobList = null;
       // update();
       if (updatePage == true) {
-        myJobSearchPagination.currentPage = myJobSearchPagination.currentPage! + 1;
+        myJobSearchPagination.currentPage =
+            myJobSearchPagination.currentPage! + 1;
       }
       if (checkIfAnyJobSearchFilterApplied() == true) {
-        GeneralResponseModel? generalResponseModel = await jobRepository.getMyJobListing(
-            queryParams: ApiHelper.getJobQueryParam(
+        GeneralResponseModel? generalResponseModel =
+            await jobRepository.getMyJobListing(
+                queryParams: ApiHelper.getJobQueryParam(
           userId: isPrivate.isTrue
-              ? Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString()
+              ? Get.find<PartyController>()
+                  .myPartyDetails
+                  ?.page
+                  ?.user
+                  ?.id
+                  .toString()
               : null,
           page: myJobSearchPagination.currentPage,
           perPage: 5,
@@ -321,9 +355,9 @@ class JobBoardController extends GetxController {
         ));
         if (generalResponseModel?.status?.success == true) {
           if (myJobSearchPagination.currentPage == 1) {
-            globalSearchJobList = List<GlobalJobListingModel>.from(generalResponseModel
-                ?.data
-                .map((e) => GlobalJobListingModel.fromJson(e))).toList();
+            globalSearchJobList = List<GlobalJobListingModel>.from(
+                generalResponseModel?.data
+                    .map((e) => GlobalJobListingModel.fromJson(e))).toList();
           } else {
             globalMyListOfJob ??= [];
             globalSearchJobList?.addAll(List<GlobalJobListingModel>.from(
@@ -331,7 +365,8 @@ class JobBoardController extends GetxController {
                     .map((e) => GlobalJobListingModel.fromJson(e))).toList());
           }
           if (generalResponseModel?.globalPaginationModel != null) {
-            myJobSearchPagination = generalResponseModel!.globalPaginationModel!;
+            myJobSearchPagination =
+                generalResponseModel!.globalPaginationModel!;
           }
           update();
         } else if (generalResponseModel?.status?.success == false &&

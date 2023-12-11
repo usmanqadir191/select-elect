@@ -10,8 +10,8 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/job_detail_shimmer.dart';
-import 'package:select_elect/screens/jobBoard/manage_job/job_details_tab/applicants_tab.dart';
-import 'package:select_elect/screens/jobBoard/manage_job/job_details_tab/job_details_tab.dart';
+import 'package:select_elect/screens/job_board/manage_job/job_details_tab/applicants_tab.dart';
+import 'package:select_elect/screens/job_board/manage_job/job_details_tab/job_details_tab.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -51,7 +51,8 @@ class ManageJobDetails extends StatelessWidget {
           child: Column(
             children: [
               commonTabBar(manageJobDetailTabs,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
               Expanded(
                 child: Container(
                   color: AppColors.background,

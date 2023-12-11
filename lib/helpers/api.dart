@@ -229,7 +229,8 @@ class ApiHelper {
       changePassword: Uri.parse("$baseURL/$changePassword"),
       resetPassword: Uri.parse("$baseURL/$resetPassword"),
       isPhoneSignedUp: Uri.parse("$baseURL/$isPhoneSignedUp"),
-      uploadProfileBannerImages: Uri.parse("$baseURL/$uploadProfileBannerImages"),
+      uploadProfileBannerImages:
+          Uri.parse("$baseURL/$uploadProfileBannerImages"),
       deleteUserImages: Uri.parse("$baseURL/$deleteUserImages"),
       updateUserProfile: Uri.parse("$baseURL/$updateUserProfile"),
       addUserDevice: Uri.parse("$baseURL/$addUserDevice"),
@@ -241,14 +242,17 @@ class ApiHelper {
       getPoliticiansListing: Uri.parse("$baseURL/$getPoliticiansListing"),
       getPoliticianDetail: Uri.parse("$baseURL/$getPoliticianDetail"),
       updatePoliticianDetail: Uri.parse("$baseURL/$updatePoliticianDetail"),
-      addProfessionalExperience: Uri.parse("$baseURL/$addProfessionalExperience"),
-      updateProfessionalExperience: Uri.parse("$baseURL/$updateProfessionalExperience"),
+      addProfessionalExperience:
+          Uri.parse("$baseURL/$addProfessionalExperience"),
+      updateProfessionalExperience:
+          Uri.parse("$baseURL/$updateProfessionalExperience"),
       addEducation: Uri.parse("$baseURL/$addEducation"),
       updateEducationDetail: Uri.parse("$baseURL/$updateEducationDetail"),
       addVolunteerExperience: Uri.parse("$baseURL/$addVolunteerExperience"),
       updateVolunteer: Uri.parse("$baseURL/$updateVolunteer"),
       addPoliticalExperience: Uri.parse("$baseURL/$addPoliticalExperience"),
-      updatePoliticalExperience: Uri.parse("$baseURL/$updatePoliticalExperience"),
+      updatePoliticalExperience:
+          Uri.parse("$baseURL/$updatePoliticalExperience"),
       announceCandidacy: Uri.parse("$baseURL/$announceCandidacy"),
       deleteCandidacy: Uri.parse("$baseURL/$deleteCandidacy"),
       candidacyRelatedData: Uri.parse("$baseURL/$candidacyRelatedData"),
@@ -277,9 +281,12 @@ class ApiHelper {
 
       ///common end point uris
       ///
-      uploadProfileOrBannerImage: Uri.parse("$baseURL/$uploadProfileOrBannerImage"),
-      uploadVerificationDocument: Uri.parse("$baseURL/$uploadVerificationDocument"),
-      updateVerificationDocument: Uri.parse("$baseURL/$updateVerificationDocument"),
+      uploadProfileOrBannerImage:
+          Uri.parse("$baseURL/$uploadProfileOrBannerImage"),
+      uploadVerificationDocument:
+          Uri.parse("$baseURL/$uploadVerificationDocument"),
+      updateVerificationDocument:
+          Uri.parse("$baseURL/$updateVerificationDocument"),
       deletePage: Uri.parse("$baseURL/$deletePage"),
       removePageImages: Uri.parse("$baseURL/$removePageImages"),
       follow: Uri.parse("$baseURL/$follow"),
@@ -416,7 +423,11 @@ class ApiHelper {
   ///get newsFeedParams
   ///
   Map<String, String> getNewsFeedParams(int? id,
-      {int? page, int? perPage, bool? isGeneral, int? isPublic = 0, int? isPrivate = 0}) {
+      {int? page,
+      int? perPage,
+      bool? isGeneral,
+      int? isPublic = 0,
+      int? isPrivate = 0}) {
     Map<String, String> params = {};
     params.addAll(newsFeedParams);
     if (page != null) {
@@ -461,7 +472,7 @@ class ApiHelper {
       params.update("action", (value) => action);
     }
 
-    params.addAll({"type": type == null ? "User" : type});
+    params.addAll({"type": type ?? "User"});
 
     if (actionType != null) {
       params.addAll({"action_type": actionType});
@@ -475,7 +486,8 @@ class ApiHelper {
   Map<String, String> getImageHeaders() {
     String token = Get.find<UserController>().token.value;
     return <String, String>{
-      "Content-Type": "multipart/form-data; boundary=<calculated when request is sent>",
+      "Content-Type":
+          "multipart/form-data; boundary=<calculated when request is sent>",
       "Accept": "*/*",
       // "Accept-Language": "en-US",
       "charset": "UTF-8",
@@ -825,7 +837,8 @@ class ApiHelper {
 
   ///get type request
   ///
-  Future<dynamic> get(String apiName, Uri uri, Map<String, String>? header) async {
+  Future<dynamic> get(
+      String apiName, Uri uri, Map<String, String>? header) async {
     log("Header = ${header ?? defaultHeader}");
     log("uri = ${header ?? uri}");
     bool internetAvailable = await internetAvailabilityCheck(false);
@@ -841,19 +854,24 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {"success": false, "message": jsonDecode(response.body)['message']}
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
           };
         } else {
           return null;
         }
       } catch (e) {
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
     } else {
-      Util.showErrorSnackBar(AppTexts.internetNotAvailable);
       return null;
     }
   }
@@ -867,8 +885,8 @@ class ApiHelper {
     if (internetAvailable) {
       try {
         log("body data => ${body.toString()}");
-        http.Response response =
-            await http.put(uri, headers: header ?? defaultHeader, body: jsonEncode(body));
+        http.Response response = await http.put(uri,
+            headers: header ?? defaultHeader, body: jsonEncode(body));
         log("API => Put => Link => ${uri.toString()}");
         log("API => Put => data => ${response.body}");
         bool responseGood = await responseIsGoodCheck(apiName, response);
@@ -876,7 +894,10 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {"success": false, "message": jsonDecode(response.body)['message']}
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
           };
         } else {
           return null;
@@ -884,7 +905,10 @@ class ApiHelper {
       } catch (e) {
         log("exception in putt => ${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
@@ -911,7 +935,10 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {"success": false, "message": jsonDecode(response.body)['message']}
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
           };
         } else {
           return null;
@@ -919,7 +946,10 @@ class ApiHelper {
       } catch (e) {
         log("exception in putt => ${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
@@ -964,7 +994,10 @@ class ApiHelper {
         }
       } catch (e) {
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         } else {
           log("Exception -> $apiName -> $e");
@@ -972,7 +1005,10 @@ class ApiHelper {
         }
       }
     } else {
-      Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+      if (Get.currentRoute == routeNoInternet) {
+      } else {
+        Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+      }
       return null;
     }
   }
@@ -999,7 +1035,10 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {"success": false, "message": jsonDecode(response.body)['message']}
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
           };
         } else {
           return null;
@@ -1007,7 +1046,10 @@ class ApiHelper {
       } catch (e) {
         log("exception in delete => ${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
@@ -1016,8 +1058,12 @@ class ApiHelper {
     }
   }
 
-  Future<dynamic> profileBannerImageUpload(Uri uri, Map<String, String>? header,
-      File? profileImage, File? bannerImage, Map<String, String>? fieldsData) async {
+  Future<dynamic> profileBannerImageUpload(
+      Uri uri,
+      Map<String, String>? header,
+      File? profileImage,
+      File? bannerImage,
+      Map<String, String>? fieldsData) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
     if (internetAvailable) {
       try {
@@ -1061,7 +1107,10 @@ class ApiHelper {
         Util.dismiss();
         log("Exception in upload profile and banner images${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar("internet_not_available".tr);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
@@ -1070,8 +1119,11 @@ class ApiHelper {
     }
   }
 
-  Future<dynamic> createPostMultiPartRequest(Uri uri, Map<String, String>? header,
-      List<File> files, Map<String, String>? fieldsData) async {
+  Future<dynamic> createPostMultiPartRequest(
+      Uri uri,
+      Map<String, String>? header,
+      List<File> files,
+      Map<String, String>? fieldsData) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
     if (internetAvailable) {
       try {
@@ -1110,7 +1162,10 @@ class ApiHelper {
         Util.dismiss();
         log("Exception in create post repo${e.toString()}");
         if (e.toString().contains("Failed host lookup")) {
-          Util.showErrorSnackBar("internet_not_available".tr);
+          if (Get.currentRoute == routeNoInternet) {
+          } else {
+            Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+          }
           return null;
         }
       }
@@ -1121,7 +1176,8 @@ class ApiHelper {
 
   ///function to check the response validation
   ///
-  Future<bool> responseIsGoodCheck(String apiName, http.Response response) async {
+  Future<bool> responseIsGoodCheck(
+      String apiName, http.Response response) async {
     if (response.statusCode == 404) {
       log("********* Response 404 *********");
       log(apiName);
@@ -1144,12 +1200,15 @@ class ApiHelper {
       return true;
     } else if (response.statusCode == 401 ||
         (jsonDecode(response.body) != null &&
-            GeneralResponseModel.fromJson(jsonDecode(response.body)).status?.code ==
+            GeneralResponseModel.fromJson(jsonDecode(response.body))
+                    .status
+                    ?.code ==
                 "401")) {
       log("********* Response 401 *********");
       log(apiName);
       log("${response.body}.");
-      if (Get.routing.current != routeSplash && Get.routing.current != routeOnBoarding) {
+      if (Get.routing.current != routeSplash &&
+          Get.routing.current != routeOnBoarding) {
         await Get.find<UserController>().logoutLocally();
         Get.offAllNamed(routeSplash);
         return false;
@@ -1184,7 +1243,11 @@ class ApiHelper {
         connectivityResult == ConnectivityResult.wifi) {
       return true;
     } else {
-      Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+      if (Get.currentRoute == routeNoInternet) {
+      } else {
+        Util.showErrorSnackBar(AppTexts.internetNotAvailable);
+        Get.toNamed(routeNoInternet);
+      }
       if (fromInternetCheckScreen == false) {
         ///TODO of go to internet not available route
       }

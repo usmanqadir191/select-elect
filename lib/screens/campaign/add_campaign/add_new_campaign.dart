@@ -25,7 +25,8 @@ class AddNewCampaign extends StatelessWidget {
                 if (campaignController.currentStep.value == 1) {
                   Get.back();
                 } else {
-                  campaignController.updateStep(campaignController.currentStep.value - 1);
+                  campaignController
+                      .updateStep(campaignController.currentStep.value - 1);
                 }
               },
               showBackButton: true,
@@ -33,26 +34,31 @@ class AddNewCampaign extends StatelessWidget {
               actions: [
                 Center(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                     child: MainButton(
                         onTap: () async {
-                          if (campaignController.checkForAddNewEvent() == AppTexts.next) {
+                          if (campaignController.checkForAddNewEvent() ==
+                              AppTexts.next) {
                             if (campaignController.currentStep.value == 1) {
-                              if (campaignController.validateCampaignDetailsForm()) {
-                                campaignController
-                                    .updateStep(campaignController.currentStep.value + 1);
+                              if (campaignController
+                                  .validateCampaignDetailsForm()) {
+                                campaignController.updateStep(
+                                    campaignController.currentStep.value + 1);
                               }
                             }
                           } else {
                             Get.toNamed(routeCampaignCreatedSuccess);
                           }
                         },
-                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                        padding: EdgeInsets.symmetric(
+                            vertical: 6.h, horizontal: 12.w),
                         textColor: AppColors.white,
                         isActive: true,
-                        titleStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
-                        title: campaignController.checkForAddNewEvent() ?? AppTexts.next),
+                        titleStyle: AppTextStyle.bodySmallBold
+                            .copyWith(color: AppColors.white),
+                        title: campaignController.checkForAddNewEvent() ??
+                            AppTexts.next),
                   ),
                 )
               ]),
@@ -63,11 +69,12 @@ class AddNewCampaign extends StatelessWidget {
                   height: 10.h,
                 ),
                 CustomStepper(
-                    totalSteps: 2, currentStep: campaignController.currentStep.value),
+                    totalSteps: 2,
+                    currentStep: campaignController.currentStep.value),
                 if (campaignController.currentStep.value == 1)
-                  Expanded(child: CampaignDetails())
+                  const Expanded(child: CampaignDetails())
                 else if (campaignController.currentStep.value == 2)
-                  Expanded(child: UploadCampaignImages())
+                  const Expanded(child: UploadCampaignImages())
                 else
                   const SizedBox()
               ],

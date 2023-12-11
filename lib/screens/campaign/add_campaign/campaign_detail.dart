@@ -109,7 +109,8 @@ class CampaignDetails extends StatelessWidget {
                   //     ?.split('-')
                   //     .last,
                   languageCode: "en",
-                  pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+                  pickerDialogStyle:
+                      PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                   keyboardType: TextInputType.number,
                   inputFormatters: phoneInputFormatters(),
                   decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
@@ -119,7 +120,7 @@ class CampaignDetails extends StatelessWidget {
                   onChanged: (value) {
                     if (value.number.isNotEmpty) {
                       campaignController.addUpCampaignDetailToLocalModel(
-                          "${value?.countryCode}-${value?.number}",
+                          "${value.countryCode}-${value.number}",
                           AddCampaignDetailEnum.phoneNo);
                     }
                   },

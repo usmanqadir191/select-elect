@@ -20,8 +20,8 @@ class EndorsementsDataController extends GetxController implements GetxService {
     Get.find<StatesController>().updatePageStatesTotalCount(page);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
-    Get.find<StatesController>()
-        .getStatesListing(page.user!.id!, action: StatesEnums.Endorsements.name);
+    Get.find<StatesController>().getStatesListing(page.user!.id!,
+        action: StatesEnums.Endorsements.name);
     Get.find<StatesController>()
         .getStatesListing(page.id!, action: StatesEnums.Likers.name);
     Get.find<StatesController>()
@@ -91,7 +91,7 @@ class EndorsementsDataController extends GetxController implements GetxService {
 
   ///party's or organization's endorsed count on tap
   ///
-  partyOrganizationEndorsedCountOnTap(Page page, {bool, isPrivate = false}) {
+  partyOrganizationEndorsedCountOnTap(Page page, {bool? v, isPrivate = false}) {
     Get.find<PartyController>().isParty.isTrue
         ? Get.find<PartyController>().tabController?.animateTo(2)
         : Get.find<PartyController>().tabController?.animateTo(1);

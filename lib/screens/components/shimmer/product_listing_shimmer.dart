@@ -19,7 +19,8 @@ class ProductShimmer extends StatelessWidget {
             children: [
               Container(
                 decoration: BoxDecoration(
-                    color: AppColors.white, borderRadius: BorderRadius.circular(4.r)),
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(4.r)),
                 height: 140.h,
                 width: 173.w,
               ),
@@ -64,6 +65,7 @@ class ProductShimmer extends StatelessWidget {
 
 class ProductListingShimmer extends StatelessWidget {
   final int length;
+
   const ProductListingShimmer({super.key, required this.length});
 
   @override
@@ -80,7 +82,7 @@ class ProductListingShimmer extends StatelessWidget {
           shrinkWrap: true,
           padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
           itemBuilder: (context, index) {
-            return ProductShimmer();
+            return const ProductShimmer();
           }),
     );
   }

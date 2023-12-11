@@ -9,7 +9,6 @@ import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
@@ -190,15 +189,11 @@ class ImagePostPreviewScreen extends StatelessWidget {
                                 if (mediaPreviewCon
                                         .globalTimelineModel?.isLiked ==
                                     true) {
-                                  GeneralResponseModel? generalResponseModel =
-                                      await Get.find<HomeController>()
-                                          .unlikeAPost(mediaPreviewCon
-                                              .globalTimelineModel!.id!);
+                                  await Get.find<HomeController>().unlikeAPost(
+                                      mediaPreviewCon.globalTimelineModel!.id!);
                                 } else {
-                                  GeneralResponseModel? generalResponseModel =
-                                      await Get.find<HomeController>()
-                                          .likeAPost(mediaPreviewCon
-                                              .globalTimelineModel!.id!);
+                                  await Get.find<HomeController>().likeAPost(
+                                      mediaPreviewCon.globalTimelineModel!.id!);
                                 }
                                 mediaPreviewCon.update();
                               },

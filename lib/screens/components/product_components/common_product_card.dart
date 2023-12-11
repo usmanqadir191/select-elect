@@ -73,7 +73,8 @@ class CommonProductCard extends StatelessWidget {
                   width: 173.w,
                   height: 140.h,
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(color: AppColors.secondary100),
+                  decoration:
+                      const BoxDecoration(color: AppColors.secondary100),
                   child: Text(
                     splitFullNameToFirstAndLastName(name),
                     textAlign: TextAlign.center,
@@ -128,18 +129,20 @@ class CommonProductCard extends StatelessWidget {
                         icon: AppAssets.add,
                         isIconLeft: true,
                         isActive: true,
-                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-                        titleStyle: AppTextStyle.bodyNormalBold
-                            .copyWith(fontSize: 16.sp, color: AppColors.background),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 16.w, vertical: 6.h),
+                        titleStyle: AppTextStyle.bodyNormalBold.copyWith(
+                            fontSize: 16.sp, color: AppColors.background),
                         onTap: orderOnTap,
                       ),
                     )
                   : const SizedBox()
             else if (isPrivate == false)
               Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                   child: AddToCartButton(
-                      text: "${quantity}",
+                      text: "$quantity",
                       minusOnTap: minusOnTap ?? () {},
                       plusOnTap: plusOnTap ?? () {}))
             else
@@ -150,7 +153,8 @@ class CommonProductCard extends StatelessWidget {
                   icon: AppAssets.editPencilWhite,
                   isIconLeft: true,
                   isActive: true,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                   titleStyle: AppTextStyle.bodyNormalBold
                       .copyWith(fontSize: 16.sp, color: AppColors.background),
                   onTap: editProductOnTap,

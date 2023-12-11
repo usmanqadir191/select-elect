@@ -87,6 +87,8 @@ class _PollSampleState extends State<PollSample> {
                             widget.globalTimelineModel!.expirationTime!) ==
                         false) {
                       widget.onVote!(pollOption);
+                    } else {
+                      setState(() {});
                     }
                   },
                   child: Container(

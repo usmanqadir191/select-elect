@@ -1,4 +1,4 @@
-import 'package:select_elect/model/local/IssueDescription.dart';
+import 'package:select_elect/model/local/issue_description.dart';
 import 'package:select_elect/model/local/position_issue_order.dart';
 
 class PositionOnIssueLocal {
