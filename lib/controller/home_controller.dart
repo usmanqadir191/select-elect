@@ -110,6 +110,9 @@ class HomeController extends GetxController
   RxBool isOrgOpen = true.obs;
   RxBool isBusinessOpen = true.obs;
 
+  ///Share a post
+  RxBool isSharedPostOpen = false.obs;
+
   @override
   Future<void> onInit() async {
     tabController = TabController(length: 5, vsync: this);

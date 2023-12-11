@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/utils/util.dart';
 
 final _firebaseMessaging = FirebaseMessaging.instance;
@@ -22,7 +23,7 @@ const AndroidNotificationChannel androidFcmChannel = AndroidNotificationChannel(
 );
 
 const InitializationSettings foregroundFcmSettings = InitializationSettings(
-  android: AndroidInitializationSettings('@mipmap/launcher_icon'),
+  android: AndroidInitializationSettings('@mipmap/app_icon'),
   iOS: DarwinInitializationSettings(
     requestAlertPermission: true,
     requestBadgePermission: true,
@@ -127,6 +128,28 @@ Future<void> onBgNotification(RemoteMessage message) async {
   log("notification = $msg2");
   log("message = $msg3");
   log("message = $msg4");
+
+  //
+  // final InitializationSettings initializationSettings = InitializationSettings(
+  //     android: foregroundFcmSettings.android, iOS: null, macOS: null);
+  //
+  // await foregroundFcmPlugin.initialize(initializationSettings);
+  // const AndroidNotificationDetails androidNotificationDetails =
+  //     AndroidNotificationDetails('mychannel', 'channela',
+  //         channelDescription: 'your channel description',
+  //         importance: Importance.max,
+  //         priority: Priority.high,
+  //         ticker: 'ticker');
+  //
+  // const NotificationDetails platformChannelSpecifics =
+  //     NotificationDetails(android: androidNotificationDetails);
+  // await foregroundFcmPlugin.show(
+  //   0,
+  //   message.notification?.title,
+  //   message.notification?.body,
+  //   platformChannelSpecifics,
+  //   payload: message.data["body"],
+  // );
 }
 
 //HANDLING TAPS

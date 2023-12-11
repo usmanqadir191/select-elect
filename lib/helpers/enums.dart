@@ -82,6 +82,22 @@ enum AddCampaignDetailEnum {
   about
 }
 
+enum AddEventDetailEnum {
+  name,
+  category,
+  partyAffiliation,
+  location,
+  politicalLevel,
+  description
+}
+
+enum AddEventScheduleEnum {
+  startDate,
+  endDate,
+  startTime,
+  endTime,
+}
+
 enum AddMeetingEnums {
   agenda,
   date,

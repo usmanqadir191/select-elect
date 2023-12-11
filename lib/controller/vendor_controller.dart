@@ -736,6 +736,14 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     }
   }
 
+  bool containsUSACountryCode(String phoneNumber) {
+    // Define a regular expression pattern to match the USA country code "+1"
+    RegExp usaCountryCodePattern = RegExp(r"^\+1");
+
+    // Use the hasMatch method to check if the phone number contains the USA country code
+    return usaCountryCodePattern.hasMatch(phoneNumber);
+  }
+
   /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//

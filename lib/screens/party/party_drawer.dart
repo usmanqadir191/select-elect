@@ -4,6 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/local_data_Controllers/volunteers_data_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -77,7 +79,15 @@ class PartyDrawer extends StatelessWidget {
                           CommonDrawerWidget(
                               heading: AppTexts.volunteers,
                               iconSvg: AppAssets.volunteerSvg,
-                              onTap: () {}),
+                              onTap: () {
+                                Get.back();
+                                Get.find<VolunteersDataController>()
+                                    .partyOrganizationVolunteersCountOnTap(
+                                  Get.find<PartyController>().partyDetail!.page!,
+                                  isPrivateView: true,
+                                  isFromDrawer: true,
+                                );
+                              }),
                           SizedBox(
                             width: 30.w,
                           ),

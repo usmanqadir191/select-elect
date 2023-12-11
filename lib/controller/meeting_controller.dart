@@ -13,9 +13,12 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_meeting_model.dart';
 import 'package:select_elect/model/global/global_member_model.dart';
+import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/local/local_meeting_model.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
+import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/meeting_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -23,10 +26,23 @@ import 'package:select_elect/utils/util.dart';
 class MeetingController extends GetxController {
   Rx<LocalMeetingModel> localCreateMeetingModel = LocalMeetingModel().obs;
   List<GlobalMemberModel>? listOfInvitedMember = [];
+  List<GlobalMeetingModel>? globalMeetingList;
+  GlobalPaginationModel meetingPagination = GlobalPaginationModel();
+  ScrollController? meetingScrollController = ScrollController();
   TextEditingController meetingDate = TextEditingController();
   TextEditingController startTime = TextEditingController();
   TextEditingController endTime = TextEditingController();
   RxBool selectAll = false.obs;
+
+  @override
+  void onInit() {
+    getMeetingListApi(
+        pageId:
+            Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
+    // addListenerToMemberScrolling(
+    //     Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ?? "");
+    super.onInit();
+  }
 
   /// assign add new meeting data based on enum to local model
   addUpMeetingDataToLocalModel(dynamic value, AddMeetingEnums addMeetingEnums) {
@@ -211,15 +227,11 @@ class MeetingController extends GetxController {
   ///add/remove selected Member into Invitees list
   addSelectedMemberToInviteesList(GlobalMemberModel memberModel) {
     if (memberModel.isSelectedForInvites == true) {
-      log("add");
       listOfInvitedMember?.add(memberModel);
       update();
-      log("length--> ${listOfInvitedMember?.length}");
     } else {
-      log("removed");
       listOfInvitedMember?.remove(memberModel);
       update();
-      log("length--> ${listOfInvitedMember?.length}");
     }
   }
 
@@ -269,5 +281,44 @@ class MeetingController extends GetxController {
       Util.showToast(AppTexts.errorTryAGainLater);
     }
     return null;
+  }
+
+  getMeetingListApi({
+    bool updatePage = false,
+    String? pageId,
+  }) async {
+    try {
+      if (updatePage == true) {
+        meetingPagination.currentPage = meetingPagination.currentPage! + 1;
+      }
+      GeneralResponseModel? generalResponseModel =
+          await MeetingRepository().getMeetingListRepo(pageId ?? "");
+      if (generalResponseModel?.status?.success == true) {
+        if (meetingPagination.currentPage == 1) {
+          globalMeetingList = List<GlobalMeetingModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
+              .toList();
+          update();
+        } else {
+          globalMeetingList ??= [];
+          globalMeetingList?.addAll(List<GlobalMeetingModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
+              .toList());
+          update();
+        }
+        if (generalResponseModel?.globalPaginationModel != null) {
+          meetingPagination = generalResponseModel!.globalPaginationModel!;
+        }
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get meeting list => ${e.toString()}");
+    }
+    update();
   }
 }

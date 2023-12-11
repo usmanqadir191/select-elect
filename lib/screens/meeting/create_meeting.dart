@@ -6,6 +6,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/meeting_controller.dart';
 import 'package:select_elect/controller/member_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -40,7 +41,12 @@ class CreateMeeting extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 child: MainButton(
                     onTap: () async {
-                      Get.put(MemberController());
+                      Get.put(MemberController()).getMemberVolunteerListApi(
+                          pageId: Get.find<PartyController>()
+                              .myPartyDetails
+                              ?.page
+                              ?.id
+                              ?.toString());
                       Get.toNamed(routeAddInvitees);
                     },
                     padding: EdgeInsets.only(bottom: 3.h, left: 6.w, right: 6.w),

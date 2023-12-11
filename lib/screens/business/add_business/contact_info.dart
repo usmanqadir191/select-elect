@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -26,7 +27,6 @@ class AddVendorContactInfoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
-      print("${vendorController.localAddVendor.value.vendorContactInfo?.address}");
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: showAppBar == true
@@ -86,6 +86,15 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                   height: 8.h,
                 ),
                 IntlPhoneField(
+                  initialCountryCode: (vendorController.localAddVendor.value
+                              .vendorContactInfo?.phone?.isNotEmpty ??
+                          false)
+                      ? vendorController.containsUSACountryCode(vendorController
+                              .localAddVendor.value.vendorContactInfo!.phone![0]
+                              .toString())
+                          ? "US"
+                          : null
+                      : null,
                   disableLengthCheck: true,
                   initialValue: (vendorController.localAddVendor.value.vendorContactInfo
                               ?.phone?.isNotEmpty ??

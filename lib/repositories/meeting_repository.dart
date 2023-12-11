@@ -56,11 +56,13 @@ class MeetingRepository extends ApiHelper {
   ///Get Meeting repo
   Future<GeneralResponseModel?> getMeetingListRepo(String id) async {
     try {
-      dynamic resultData = await super.get("get meetings",
-          Uri.parse("${super.getApiUrls()[getMeetings]!}/$id"), super.getAuthHeader());
+      dynamic resultData = await super.get(
+          "get meetings list",
+          Uri.parse("${super.getApiUrls()[getMeetings]!}?user_id=$id"),
+          super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("get meeting repo exception => ${e.toString()}");
+      log("get meeting list repo exception => ${e.toString()}");
       return null;
     }
   }

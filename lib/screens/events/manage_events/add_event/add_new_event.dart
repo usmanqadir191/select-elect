@@ -33,7 +33,7 @@ class AddNewEvent extends StatelessWidget {
                   // } else {
                   //   Get.back();
                   // }
-                  eventController.updateStep(1);
+                  Get.back();
                 } else {
                   eventController.updateStep(eventController.currentStep.value - 1);
                 }
@@ -58,42 +58,15 @@ class AddNewEvent extends StatelessWidget {
                                 log("here");
                                 eventController
                                     .updateStep(eventController.currentStep.value + 1);
-                                // if (eventController.validateVendorContactInfoForm()) {
-                                //   if (eventController.validateVendorContactInfoForm()) {
-                                //     eventController.createVendorRequest(
-                                //         eventController.localAddVendor.value);
-                                //   }
-                                // }
                               }
                             } else if (eventController.currentStep.value == 3) {
                               log("here1");
                               eventController
                                   .updateStep(eventController.currentStep.value + 1);
-                              // if (
-                              //     vendorController.localAddVendor.value.coverPhoto !=
-                              //         null) {
-                              //   GeneralResponseModel? generalResponseModel =
-                              //       await vendorController
-                              //           .uploadProfileAndBannerImagesRequest(
-                              //               vendorController.localAddVendor.value,
-                              //               type: PageTypeEnums.Business.name);
-                              //   if (generalResponseModel?.status?.success == true) {
-                              //     vendorController
-                              //         .updateStep(vendorController.currentStep.value + 1);
-                              //   }
-                              // } else {
-                              //   vendorController
-                              //       .updateStep(vendorController.currentStep.value + 1);
-                              // }
                             }
                           } else {
                             log("submit");
                             Get.toNamed(routeEventAddedSuccess);
-
-                            // vendorController.localVerificationModel.value.pageId =
-                            //     vendorController.currentPageId!.value;
-                            // vendorController.addUpdateVerificationDocumentsRequest(
-                            //     vendorController.localVerificationModel.value);
                           }
                         },
                         padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),

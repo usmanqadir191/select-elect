@@ -33,7 +33,7 @@ class MeetingScreen extends StatelessWidget {
         )
       ]),
       body: DefaultTabController(
-        length: 2,
+        length: 3,
         child: Column(
           children: [
             commonTabBar(meetingTabs,
@@ -41,10 +41,11 @@ class MeetingScreen extends StatelessWidget {
             Expanded(
               child: Container(
                 color: AppColors.background,
-                child: const TabBarView(
+                child: TabBarView(
                   children: [
                     ManageMeeting(),
                     UpcomingMeeting(),
+                    Container(),
                   ],
                 ),
               ),

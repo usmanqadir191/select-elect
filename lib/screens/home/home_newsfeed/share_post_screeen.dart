@@ -8,14 +8,19 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
+import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
+import 'package:select_elect/screens/home/polls/sampl_poll.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 import 'package:super_tooltip/super_tooltip.dart';
@@ -84,51 +89,144 @@ class SharePostScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                     color: AppColors.primary100,
                     borderRadius: BorderRadius.circular(8.r)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: Column(
                   children: [
-                    Row(
-                      children: [
-                        UserAvatar(
-                          radius: 20.r,
-                        ),
-                        WidgetSpacer(
-                          width: 12.w,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Emma Watson",
-                              style: AppTextStyle.bodySmallBold,
-                            ),
-                            Row(
-                              children: [
-                                Text(
-                                  "12h ·",
-                                  style: AppTextStyle.captionRegular,
-                                ),
-                                WidgetSpacer(
-                                  width: 3.w,
-                                ),
-                                SvgPicture.asset(
-                                  AppAssets.globe,
-                                  height: 12.h,
-                                  width: 12.h,
-                                  fit: BoxFit.scaleDown,
-                                  color: AppColors.generalSecondary,
-                                )
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
+                    GestureDetector(
+                      onTap: () {
+                        homeController.isSharedPostOpen.toggle();
+                        homeController.update();
+                      },
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              UserAvatar(
+                                radius: 20.r,
+                              ),
+                              WidgetSpacer(
+                                width: 12.w,
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Emma Watson",
+                                    style: AppTextStyle.bodySmallBold,
+                                  ),
+                                  Row(
+                                    children: [
+                                      Text(
+                                        "12h ·",
+                                        style: AppTextStyle.captionRegular,
+                                      ),
+                                      WidgetSpacer(
+                                        width: 3.w,
+                                      ),
+                                      SvgPicture.asset(
+                                        AppAssets.globe,
+                                        height: 12.h,
+                                        width: 12.h,
+                                        fit: BoxFit.scaleDown,
+                                        color: AppColors.generalSecondary,
+                                      )
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          SvgPicture.asset(
+                            AppAssets.angleDown,
+                            height: 16.h,
+                            width: 16.h,
+                          )
+                        ],
+                      ),
                     ),
-                    SvgPicture.asset(
-                      AppAssets.angleDown,
-                      height: 16.h,
-                      width: 16.h,
-                    )
+                    if (homeController.isSharedPostOpen.isTrue)
+                      NewsFeedWidget(
+                        index: 1,
+                        fromProfile: false,
+                        // isIssue: true,
+                        // issueTxt: "issues",
+                        timelineTypeEnum: TimelineTypeEnums.Newsfeed,
+                        globalTimelineModel: GlobalTimelineModel(
+                            description:
+                                "We are introducing new construction policies w.e.f 23rd of August 2023, in Ohio. Don't forget to watch us on Youtube",
+                            likesCount: 2,
+                            commentsCount: 2,
+                            postMedia: [
+                              Medias(
+                                  mediaPath:
+                                      "https://images.unsplash.com/photo-1575936123452-b67c3203c357?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+                            ]),
+                        showPostStates: false,
+                        showPostUserData: false,
+                        postBgColor: AppColors.primary100,
+                        title: "Ab",
+                        isLiked: false,
+                        captionReadLessOnTap: () {
+                          // homeController.readLessPostCaption(
+                          //     homeController.newsFeedListing?[index]);
+                        },
+                        captionReadMoreOnTap: () {
+                          // homeController.readMorePostCaption(
+                          //     homeController.newsFeedListing?[index]);
+                        },
+                        likeOnTap: () {
+                          // if (homeController.newsFeedListing?[index].isLiked == true) {
+                          //   homeController
+                          //       .unlikeAPost(homeController.newsFeedListing![index].id!);
+                          // } else {
+                          //   homeController
+                          //       .likeAPost(homeController.newsFeedListing![index].id!);
+                          // }
+                        },
+                        onVote: (PollOption pollOption) async {
+                          // int id = Get.find<HomeController>().findVotedAnswerId(
+                          //     homeController
+                          //         .newsFeedListing![index].pollModel!.poleAnswers!);
+                          // GeneralResponseModel? response =
+                          //     await Get.find<CommonApiController>().voteOnPoll(
+                          //         Get.find<UserController>().userModel.value.id!,
+                          //         homeController.newsFeedListing![index].pollModel!.id!,
+                          //         int.parse(pollOption.id.toString()));
+                          // if (id == 0) {
+                          //   if (response?.status?.success == true) {
+                          //     log("iin if");
+                          //     PoleAnswers poleAnswer = homeController
+                          //         .newsFeedListing![index].pollModel!.poleAnswers!
+                          //         .where(
+                          //             (element) => element.id.toString() == pollOption.id)
+                          //         .toList()
+                          //         .first;
+                          //     poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                          //     poleAnswer.isVoted = 1;
+                          //     homeController.newsFeedListing![index].votesCount =
+                          //         homeController.newsFeedListing![index].votesCount! + 1;
+                          //   }
+                          // } else {
+                          //   log("in else");
+                          //   PoleAnswers votedAnswer = homeController
+                          //       .newsFeedListing![index].pollModel!.poleAnswers!
+                          //       .where((element) => element.id == id)
+                          //       .toList()
+                          //       .first;
+                          //   votedAnswer.votesCount = votedAnswer.votesCount! - 1;
+                          //   votedAnswer.isVoted = 0;
+                          //   PoleAnswers poleAnswer = homeController
+                          //       .newsFeedListing![index].pollModel!.poleAnswers!
+                          //       .where(
+                          //           (element) => element.id.toString() == pollOption.id)
+                          //       .toList()
+                          //       .first;
+                          //   poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                          //   poleAnswer.isVoted = 1;
+                          // }
+                          // homeController.update();
+                        },
+                      ),
                   ],
                 ),
               ),
