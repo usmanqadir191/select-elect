@@ -5,12 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 
 class SearchTextField extends StatefulWidget {
-  SearchTextField(
+  const SearchTextField(
       {Key? key,
       this.labelText,
       this.initialText,
@@ -68,21 +68,27 @@ class SearchTextField extends StatefulWidget {
   final String? prefixText;
   final int? maxLines;
   final int? minLines;
-  TextDirection? hintDirection;
+  final TextDirection? hintDirection;
   final TextStyle? textStyle, hintStyle;
   final List<TextInputFormatter>? inputFormatters;
-  bool? filled;
-  EdgeInsetsGeometry? contentPadding;
-  bool? readOnly, obscure, enabled, disableBorder, autoFocused, isDense, isRequired;
-  FormFieldValidator<String>? validator;
-  FormFieldSetter<String>? onSaved, onFieldSubmit;
-  VoidCallback? onTap;
+  final bool? filled;
+  final EdgeInsetsGeometry? contentPadding;
+  final bool? readOnly,
+      obscure,
+      enabled,
+      disableBorder,
+      autoFocused,
+      isDense,
+      isRequired;
+  final FormFieldValidator<String>? validator;
+  final FormFieldSetter<String>? onSaved, onFieldSubmit;
+  final VoidCallback? onTap;
   final VoidCallback? suffixOnTap, prefixOnTap;
   final EdgeInsets? suffixPadding, prefixPadding;
   final double? suffixHeight, suffixWidth, prefixHeight, prefixWidth;
-  TextEditingController? controller;
-  AutovalidateMode? autoValidateMode;
-  void Function(String? text)? onChanged;
+  final TextEditingController? controller;
+  final AutovalidateMode? autoValidateMode;
+  final void Function(String? text)? onChanged;
   final Color? fillColor, cursorColor;
   final TextDirection? textDirection;
   final FocusNode? focusNode;
@@ -109,7 +115,8 @@ class _SearchTextFieldState extends State<SearchTextField> {
       initialValue: widget.initialText,
       controller: widget.controller,
       // textDirection: TextDirection.rtl,
-      style: widget.textStyle ?? AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
+      style: widget.textStyle ??
+          AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
       obscureText: (widget.obscure ?? false) ? hidePassword : false,
       onChanged: widget.onChanged,
       cursorColor: widget.cursorColor ?? AppColors.primary,
@@ -130,8 +137,8 @@ class _SearchTextFieldState extends State<SearchTextField> {
                   color: AppColors.generalBG,
                   width: 1,
                 ),
-                borderRadius:
-                    BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
+                borderRadius: BorderRadius.circular(
+                    widget.borderRadius ?? kBorderRadius8),
               ),
         hintStyle: widget.hintStyle ??
             AppTextStyle.bodyNormalRegular
@@ -146,8 +153,8 @@ class _SearchTextFieldState extends State<SearchTextField> {
                   color: AppColors.generalBG,
                   width: 1,
                 ),
-                borderRadius:
-                    BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
+                borderRadius: BorderRadius.circular(
+                    widget.borderRadius ?? kBorderRadius8),
               ),
         border: widget.disableBorder == true
             ? null
@@ -156,8 +163,8 @@ class _SearchTextFieldState extends State<SearchTextField> {
                   color: AppColors.generalBG,
                   width: 1,
                 ),
-                borderRadius:
-                    BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
+                borderRadius: BorderRadius.circular(
+                    widget.borderRadius ?? kBorderRadius8),
               ),
         errorBorder: widget.disableBorder == true
             ? null
@@ -166,11 +173,12 @@ class _SearchTextFieldState extends State<SearchTextField> {
                   color: AppColors.generalBG,
                   width: 1,
                 ),
-                borderRadius:
-                    BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
+                borderRadius: BorderRadius.circular(
+                    widget.borderRadius ?? kBorderRadius8),
               ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
+          borderRadius:
+              BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
         ),
         alignLabelWithHint: true,
         labelText: widget.labelText,
@@ -215,7 +223,8 @@ class _SearchTextFieldState extends State<SearchTextField> {
               )
             : widget.suffixSvg != null
                 ? Padding(
-                    padding: widget.suffixPadding ?? EdgeInsets.only(right: 4.w),
+                    padding:
+                        widget.suffixPadding ?? EdgeInsets.only(right: 4.w),
                     child: IconButton(
                       onPressed: widget.suffixOnTap,
                       icon: SvgPicture.asset(

@@ -16,7 +16,7 @@ import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/custom_switch.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/text_field/auto_complete%20textfield.dart';
+import 'package:select_elect/screens/components/text_field/auto_complete_textfield.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 import '../../../../constants/constants.dart';

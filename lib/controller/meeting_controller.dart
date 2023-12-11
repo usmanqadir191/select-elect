@@ -18,7 +18,6 @@ import 'package:select_elect/model/global/global_member_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/local/local_meeting_model.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
-import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/meeting_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -37,8 +36,13 @@ class MeetingController extends GetxController {
   @override
   void onInit() {
     getMeetingListApi(
-        pageId:
-            Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
+        pageId: Get.find<PartyController>()
+                .myPartyDetails
+                ?.page
+                ?.user
+                ?.id
+                .toString() ??
+            "");
     // addListenerToMemberScrolling(
     //     Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ?? "");
     super.onInit();
@@ -92,8 +96,8 @@ class MeetingController extends GetxController {
   ) {
     localCreateMeetingModel.value.meetingMedia ??= [];
     files.map((e) {
-      localCreateMeetingModel.value.meetingMedia!.add(
-          LocalPostMediaModel(mediaType: MediaTypeEnum.image, mediaFile: File(e.path)));
+      localCreateMeetingModel.value.meetingMedia!.add(LocalPostMediaModel(
+          mediaType: MediaTypeEnum.image, mediaFile: File(e.path)));
     }).toList();
     update();
   }
@@ -121,6 +125,7 @@ class MeetingController extends GetxController {
 
   ///Open Calender
   DateTime selectedDate = DateTime.now();
+
   Future<void> openCalender(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
         context: context,
@@ -295,15 +300,15 @@ class MeetingController extends GetxController {
           await MeetingRepository().getMeetingListRepo(pageId ?? "");
       if (generalResponseModel?.status?.success == true) {
         if (meetingPagination.currentPage == 1) {
-          globalMeetingList = List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
-              .toList();
+          globalMeetingList = List<GlobalMeetingModel>.from(generalResponseModel
+              ?.data
+              .map((e) => GlobalMeetingModel.fromJson(e))).toList();
           update();
         } else {
           globalMeetingList ??= [];
           globalMeetingList?.addAll(List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
-              .toList());
+              generalResponseModel?.data
+                  .map((e) => GlobalMeetingModel.fromJson(e))).toList());
           update();
         }
         if (generalResponseModel?.globalPaginationModel != null) {

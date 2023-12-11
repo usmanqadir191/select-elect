@@ -27,7 +27,7 @@ class CommonEventWidget extends StatelessWidget {
   final Function()? onGoingTap, onEventEdit;
   final bool? isPrivate;
 
-  CommonEventWidget(
+  const CommonEventWidget(
       {super.key,
       required this.imageUrl,
       required this.eventTitle,

@@ -6,8 +6,8 @@ import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
@@ -25,7 +25,8 @@ class ProfileStateVolunteer extends StatelessWidget {
             ? customAppBar(
                 showBackButton: true,
                 // title: "Volunteer",
-                titleWidget: GetBuilder<StatesController>(builder: (statesController) {
+                titleWidget:
+                    GetBuilder<StatesController>(builder: (statesController) {
                   return RichText(
                     text: TextSpan(
                       text: AppTexts.volunteers,
@@ -63,13 +64,15 @@ class ProfileStateVolunteer extends StatelessWidget {
                 WidgetSpacer(
                   height: 18.h,
                 ),
-              if (statesController.statisticsData.last.volunteersListing == null)
+              if (statesController.statisticsData.last.volunteersListing ==
+                  null)
                 const Expanded(
                   child: ListViewShimmer(
                     totalItems: 8,
                   ),
                 )
-              else if (statesController.statisticsData.last.volunteersListing?.isEmpty ??
+              else if (statesController
+                      .statisticsData.last.volunteersListing?.isEmpty ??
                   true)
                 const Expanded(
                   child: Align(
@@ -84,32 +87,49 @@ class ProfileStateVolunteer extends StatelessWidget {
                 Expanded(
                   child: ListView.builder(
                     controller: statesController.volunteersScrollController,
-                    itemCount:
-                        statesController.statisticsData.last.volunteersListing?.length ??
-                            0,
+                    itemCount: statesController
+                            .statisticsData.last.volunteersListing?.length ??
+                        0,
                     shrinkWrap: false,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return Container(
                         margin: EdgeInsets.only(bottom: 24.h),
                         child: UsersListItemWidget(
-                          imagePath: statesController.statisticsData.last
-                              .volunteersListing?[index].userGlobal?.profileImage,
-                          title: (statesController.statisticsData.last
-                                      .volunteersListing?[index].userGlobal?.firstName ??
+                          imagePath: statesController
+                              .statisticsData
+                              .last
+                              .volunteersListing?[index]
+                              .userGlobal
+                              ?.profileImage,
+                          title: (statesController
+                                      .statisticsData
+                                      .last
+                                      .volunteersListing?[index]
+                                      .userGlobal
+                                      ?.firstName ??
                                   "") +
                               (" ${statesController.statisticsData.last.volunteersListing?[index].userGlobal?.lastName ?? ""}"),
-                          subTitle: statesController.statisticsData.last
-                                  .volunteersListing?[index].userGlobal?.address ??
+                          subTitle: statesController
+                                  .statisticsData
+                                  .last
+                                  .volunteersListing?[index]
+                                  .userGlobal
+                                  ?.address ??
                               "",
                           isFollowed: index % 2 == 0 ? false : true,
                           onPressed: () {
-                            statesController.selectedVolunteer = statesController
-                                .statisticsData.last.volunteersListing?[index];
+                            statesController.selectedVolunteer =
+                                statesController.statisticsData.last
+                                    .volunteersListing?[index];
                             Get.toNamed(routeVolunteerInfo, arguments: [
                               false,
-                              statesController.statisticsData.last
-                                  .volunteersListing?[index].globalVolunteerModel?.status
+                              statesController
+                                  .statisticsData
+                                  .last
+                                  .volunteersListing?[index]
+                                  .globalVolunteerModel
+                                  ?.status
                             ]);
                           },
                           onFollowTap: () {},

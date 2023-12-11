@@ -12,13 +12,12 @@ class VolunteersDataController extends GetxController implements GetxService {
   ///politician volunteers count On tap
   ///
   politicianVolunteersCountOnTap(Page page,
-      {isPrivate = false, dynamic isFromDrawer = false}) {
+      {isPrivate = false, bool? isFromDrawer = false}) {
     Get.put(StatesController());
     Get.find<StatesController>().updatePageStatesTotalCount(page);
     if (isFromDrawer == false) {
       Get.find<HomeController>().tabController.animateTo(4);
     }
-
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
@@ -26,8 +25,8 @@ class VolunteersDataController extends GetxController implements GetxService {
         .getStatesListing(page.id!, action: StatesEnums.Likers.name);
     Get.find<StatesController>()
         .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.user!.id!, action: StatesEnums.Endorsements.name);
+    Get.find<StatesController>().getStatesListing(page.user!.id!,
+        action: StatesEnums.Endorsements.name);
     if (isFromDrawer == false) {
       Get.toNamed(
         routePoliticianProfileStats,
@@ -55,8 +54,8 @@ class VolunteersDataController extends GetxController implements GetxService {
         .getStatesListing(page.id!, action: StatesEnums.Likers.name);
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.user!.id!, action: StatesEnums.Endorsements.name);
+    Get.find<StatesController>().getStatesListing(page.user!.id!,
+        action: StatesEnums.Endorsements.name);
     Get.find<StatesController>()
         .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
 

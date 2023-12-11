@@ -30,7 +30,8 @@ class ExploreTab extends StatelessWidget {
               ),
               Text(
                 AppTexts.seeAll,
-                style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.secondary500),
+                style: AppTextStyle.bodySmallBold
+                    .copyWith(color: AppColors.secondary500),
               ),
             ],
           ),
@@ -51,7 +52,7 @@ class ExploreTab extends StatelessWidget {
                 onTap: () {
                   Get.toNamed(routeExploreEventDetail);
                 },
-                child: CommonEventWidget(
+                child: const CommonEventWidget(
                     imageUrl: "",
                     eventTitle: "Event Title",
                     pageTitle: "DEMOCRATS",

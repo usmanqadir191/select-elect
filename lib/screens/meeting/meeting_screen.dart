@@ -20,7 +20,8 @@ class MeetingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: customAppBar(centerTitle: false, title: AppTexts.meetings, actions: [
+      appBar:
+          customAppBar(centerTitle: false, title: AppTexts.meetings, actions: [
         SvgPicture.asset(AppAssets.search),
         CommonIconButton(
           onTap: () {
@@ -43,8 +44,8 @@ class MeetingScreen extends StatelessWidget {
                 color: AppColors.background,
                 child: TabBarView(
                   children: [
-                    ManageMeeting(),
-                    UpcomingMeeting(),
+                    const ManageMeeting(),
+                    const UpcomingMeeting(),
                     Container(),
                   ],
                 ),

@@ -992,7 +992,6 @@ class ApiHelper {
         } else {
           return null;
         }
-        return null;
       } catch (e) {
         if (e.toString().contains("Failed host lookup")) {
           if (Get.currentRoute == routeNoInternet) {

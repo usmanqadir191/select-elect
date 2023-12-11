@@ -43,7 +43,7 @@ class PositionOnIssuesTitleField extends StatefulWidget {
   final double? suffixHeight, suffixWidth, prefixHeight, prefixWidth;
   final TextEditingController? controller;
   final AutovalidateMode? autoValidateMode;
-  void Function(String? text)? onChanged;
+  final void Function(String? text)? onChanged;
   final Color? fillColor, cursorColor;
   final TextDirection? textDirection;
   final FocusNode? focusNode;

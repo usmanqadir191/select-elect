@@ -4,10 +4,10 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:developer' as devtools;
 import 'dart:io';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/utils/util.dart';
 
 final _firebaseMessaging = FirebaseMessaging.instance;
@@ -37,7 +37,8 @@ const InitializationSettings foregroundFcmSettings = InitializationSettings(
 // TODO this houses the methods on fcm;
 Future<void> initAndroidForegroundFcm() async {
   await foregroundFcmPlugin
-      .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+      .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>()
       ?.createNotificationChannel(androidFcmChannel);
 }
 
@@ -120,8 +121,10 @@ Future<void> handleInitialFcmMessage(
 // HANDLING SHOW NOTIFICATIONS
 Future<void> onBgNotification(RemoteMessage message) async {
   final msg = "Handling a background notification ${message.data}";
-  final msg2 = "Handling a background notification title ${message.notification?.title}";
-  final msg4 = "Handling a background notification body ${message.notification?.body}";
+  final msg2 =
+      "Handling a background notification title ${message.notification?.title}";
+  final msg4 =
+      "Handling a background notification body ${message.notification?.body}";
   final msg3 = "Handling a background notification $message";
 
   log("data = $msg");
