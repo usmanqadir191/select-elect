@@ -195,6 +195,7 @@ class UserFollowUnfollowReflectionFunctions {
   static userFollowEffectOnDiscoverMain(UserGlobal user) {
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
+    log("in user discover main");
     discoverSearchController.discoverMainModel?.suggestedUsers
         ?.removeWhere((element) => element.id == user.id);
     if (discoverSearchController.discoverMainModel!.suggestedUsers!.length <

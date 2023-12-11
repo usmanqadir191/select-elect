@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -185,6 +186,23 @@ class HomeNewsFeed extends StatelessWidget {
                                     } else {
                                       homeController.likeAPost(homeController
                                           .newsFeedListing![index].id!);
+                                    }
+                                  },
+                                  followOnTap: () async {
+                                    GeneralResponseModel? response =
+                                        await Get.find<
+                                                FollowUnFollowDataController>()
+                                            .followUnFollowOnTap(
+                                                homeController
+                                                    .newsFeedListing![index]
+                                                    .user!,
+                                                FollowablePlaces
+                                                    .newsFeedListing,
+                                                pageType: PageTypeEnums.Post);
+                                    if (response?.status?.success == true) {
+                                      homeController.newsFeedListing![index]
+                                          .user?.isFollowed = true;
+                                      homeController.update();
                                     }
                                   },
                                   onVote: (PollOption pollOption) async {

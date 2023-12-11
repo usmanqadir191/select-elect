@@ -23,9 +23,15 @@ class CommentWidget extends StatelessWidget {
   final List<GlobalCommentModel>? comments;
   final int? index;
   final GlobalCommentModel? comment;
+  final bool? isChild;
 
   const CommentWidget(
-      {Key? key, this.hasChild, this.comment, this.comments, this.index = 0})
+      {Key? key,
+      this.hasChild,
+      this.comment,
+      this.comments,
+      this.index = 0,
+      this.isChild = false})
       : super(key: key);
 
   @override
@@ -38,7 +44,7 @@ class CommentWidget extends StatelessWidget {
                 : Colors.transparent,
             lineWidth: 1),
         avatarRoot: (context, data) => PreferredSize(
-              preferredSize: Size(40.w, 40.h),
+              preferredSize: isChild! ? Size(30.w, 30.h) : Size(40.w, 40.h),
               child: GestureDetector(
                 onTap: () {
                   Get.put(ProfileViewController());
@@ -50,29 +56,30 @@ class CommentWidget extends StatelessWidget {
                           : false);
                 },
                 child: UserAvatar(
-                  radius: 20.h,
+                  radius: isChild! ? 17.h : 20.h,
                   imagePath: data?[index!].user?.profileImage,
                   errorText: splitFullNameToFirstAndLastName(
                       "${data?[index!].user?.firstName ?? ""} ${data?[index!].user?.lastName ?? "@"}"),
                 ),
               ),
             ),
-        avatarChild: (context, data) => PreferredSize(
-            preferredSize: Size(0.w, 40.h), child: const SizedBox()
-            // UserAvatar(
-            //   radius: 20.h,
-            //   imagePath: data.user?.profileImage,
-            //   errorText: splitFullNameToFirstAndLastName(
-            //       (data.user?.firstName ?? "@") +
-            //           " " +
-            //           (data.user?.lastName ?? "")),
-            // ),
-            ),
+        avatarChild: (context, data) =>
+            PreferredSize(preferredSize: Size(0, 32.h), child: const SizedBox()
+                // UserAvatar(
+                //   radius: 20.h,
+                //   imagePath: data.user?.profileImage,
+                //   errorText: splitFullNameToFirstAndLastName(
+                //       (data.user?.firstName ?? "@") +
+                //           " " +
+                //           (data.user?.lastName ?? "")),
+                // ),
+                ),
         contentChild: (context, data) {
           return CommentWidget(
             comment: data,
             comments: [data],
             index: 0,
+            isChild: true,
             hasChild: data.replies != null && (data.replies.isNotEmpty ?? false)
                 ? true
                 : false,

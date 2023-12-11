@@ -85,6 +85,27 @@ class FollowUnFollowDataController extends GetxController
           followablePlace, user,
           isUnfollow: false);
       update();
+    } else if (followablePlace == FollowablePlaces.newsFeedListing) {
+      log("news feed followable place");
+      try {
+        PoliticianFollowUnfollowReflectionFunctions
+            .followUnfollowEffectOnPoliticians(followablePlace, user,
+                isUnfollow: false);
+        PartyFollowUnfollowReflectionFunctions.followUnfollowEffectOnParties(
+            followablePlace, user,
+            isUnfollow: false);
+        OrganizationFollowUnfollowReflectionFunctions
+            .followUnfollowEffectOnOrganizations(followablePlace, user,
+                isUnfollow: false);
+        BusinessFollowUnfollowReflectionFunctions
+            .followUnfollowEffectOnBusiness(followablePlace, user,
+                isUnfollow: false);
+        UserFollowUnfollowReflectionFunctions.followUnfollowEffectOnUsers(
+            followablePlace, user,
+            isUnfollow: false);
+      } catch (e) {
+        log("Exception in follow reflection for news feed => ${e.toString()}");
+      }
     }
   }
 
@@ -264,7 +285,7 @@ class FollowUnFollowDataController extends GetxController
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
         action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
-        action: StatesEnums.Volunteers.name, type: PageTypeEnums.User.name);
+        action: StatesEnums.Volunteered.name, type: PageTypeEnums.User.name);
     Get.toNamed(
       routeMyInfo,
     )?.then((value) {

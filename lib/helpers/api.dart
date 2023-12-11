@@ -992,6 +992,7 @@ class ApiHelper {
         } else {
           return null;
         }
+        return null;
       } catch (e) {
         if (e.toString().contains("Failed host lookup")) {
           if (Get.currentRoute == routeNoInternet) {
@@ -1195,6 +1196,11 @@ class ApiHelper {
       return true;
     } else if (response.statusCode == 403) {
       log("********* Response 403 *********");
+      log(apiName);
+      log("${response.body}.");
+      return true;
+    } else if (response.statusCode == 200 || response.statusCode == 201) {
+      log("********* Response Is Good *********");
       log(apiName);
       log("${response.body}.");
       return true;

@@ -20,6 +20,7 @@ import 'package:select_elect/model/local/history_models/comments_history_model.d
 
 class CommentsController extends GetxController {
   List<CommentsHistoryModel> commentsHistoryListing = [];
+  List<GlobalCommentModel> formattedComments = [];
   bool? isLoading = false;
 
   CommentsController();

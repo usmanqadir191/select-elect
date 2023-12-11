@@ -459,7 +459,10 @@ class CommonRepository extends ApiHelper {
               .replace(queryParameters: super.getCommentsQueryParams(page)),
           super.getAuthHeader(),
           <String, dynamic>{"post_id": postId});
-      return GeneralResponseModel.fromJson(resultData);
+      return GeneralResponseModel(
+          status: Status(
+              success: true, code: "200", message: "Comments got successfully"),
+          data: resultData);
     } catch (e) {
       log("Exception in getting comments listing repo => ${e.toString()}");
       return null;

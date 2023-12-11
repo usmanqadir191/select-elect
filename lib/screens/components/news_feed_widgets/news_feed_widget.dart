@@ -35,7 +35,7 @@ class NewsFeedWidget extends StatelessWidget {
   final bool? isLocked, isIssue, isLiked;
   final Function()? captionReadLessOnTap;
   final Function()? captionReadMoreOnTap;
-  final Function()? likeOnTap;
+  final Function()? likeOnTap, followOnTap;
   final GlobalTimelineModel? globalTimelineModel;
   final PageTypeEnums? pageTypeEnums;
   final TimelineTypeEnums timelineTypeEnum;
@@ -57,7 +57,8 @@ class NewsFeedWidget extends StatelessWidget {
       this.isLiked = false,
       required this.index,
       required this.timelineTypeEnum,
-      this.onVote})
+      this.onVote,
+      this.followOnTap})
       : super(key: key);
 
   @override
@@ -128,7 +129,7 @@ class NewsFeedWidget extends StatelessWidget {
                                   Material(
                                     color: Colors.transparent,
                                     child: InkWell(
-                                      onTap: () {},
+                                      onTap: followOnTap,
                                       child: Text(
                                         AppTexts.follow,
                                         style: AppTextStyle.bodySmallBold

@@ -127,8 +127,7 @@ class EndorsementsDataController extends GetxController implements GetxService {
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
         action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
-        action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
-
+        action: StatesEnums.Volunteered.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
