@@ -84,7 +84,9 @@ class PartyStates extends StatelessWidget {
                               padding: EdgeInsets.symmetric(horizontal: 16.w),
                               child: const UserProfileStateEndorsed()),
                           const ProfileStateLikes(),
-                          const ProfileStateVolunteer(),
+                          const ProfileStateVolunteer(
+                            isFromDrawer: false,
+                          ),
                         ],
                       ),
                     ),

@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/local_data_Controllers/volunteers_data_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -78,6 +80,15 @@ class PoliticianDrawer extends StatelessWidget {
                               heading: AppTexts.volunteers,
                               iconSvg: AppAssets.volunteerSvg,
                               onTap: () {
+                                Get.back();
+                                Get.find<VolunteersDataController>()
+                                    .politicianVolunteersCountOnTap(
+                                  Get.find<PoliticianController>()
+                                      .politicianDetail!
+                                      .page!,
+                                  isPrivate: true,
+                                  isFromDrawer: true,
+                                );
                                 //  Get.toNamed(routeEventScreen);
                               }),
                           WidgetSpacer(

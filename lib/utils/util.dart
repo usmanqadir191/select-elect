@@ -559,25 +559,6 @@ class Util {
     );
   }
 
-// static String getTime(dynamic time) {
-//   return DateFormat().add_jm().format(DateFormat("HH:mm:ss").parse(time));
-// }
-// static String getISODate(String date) {
-//   DateTime now = DateTime.parse(date);
-//   return formatDate(now, [
-//     D,
-//     ', ',
-//     dd,
-//     ' ',
-//     M,
-//   ]);
-// }
-//
-// static String geCompleteDate(dynamic date) {
-//   String tempDate = DateFormat("EE, d MMM,").add_jm().format(date);
-//   return tempDate;
-// }
-
 // static void showNotificationOnAndroid(
 //     RemoteMessage message, String title, String body, BuildContext context,
 //     {required String payload}) {

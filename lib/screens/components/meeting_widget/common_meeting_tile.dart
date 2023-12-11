@@ -9,16 +9,18 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class CommonMeetingTile extends StatelessWidget {
-  final String meetingTitle, venue, dateOrTime, imageUrl, hostName;
+  final String meetingTitle, dateOrTime, imageUrl, hostName;
   final bool? isOnline;
+  final String? meetingLink, venue;
   const CommonMeetingTile({
     super.key,
     required this.meetingTitle,
-    required this.venue,
+    this.venue,
     required this.dateOrTime,
     required this.imageUrl,
     required this.hostName,
     this.isOnline = false,
+    this.meetingLink,
   });
 
   @override
@@ -50,7 +52,7 @@ class CommonMeetingTile extends StatelessWidget {
                 width: 16.h,
               ),
               Text(
-                venue,
+                isOnline == true ? meetingLink ?? "" : venue ?? "",
                 style: AppTextStyle.captionRegular,
               ),
             ],

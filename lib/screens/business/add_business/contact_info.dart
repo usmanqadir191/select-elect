@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -27,104 +28,193 @@ class AddVendorContactInfoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
-      return WillPopScope(
-        onWillPop: () async {
-          if (showAppBar == true) {
-            vendorController.localAddVendor.value = AddVendorModel();
-          }
-          return true;
-        },
-        child: Scaffold(
-          backgroundColor: AppColors.background,
-          appBar: showAppBar == true
-              ? customAppBar(
-                  showBackButton: true,
-                )
-              : null,
-          body: Form(
-            key: vendorController.vendorContactInfoFormKey,
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  WidgetSpacer(
-                    height: 8.h,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text(
-                        AppTexts.contactInfo,
-                        style: AppTextStyle.headingsH5,
-                      ),
-                    ],
-                  ),
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
-                  CommonTextFieldNewWithLabel(
-                      outerLabelText: AppTexts.officialSite,
-                      isRequired: false,
-                      hintText: "https://www.exofficialwebsite.com",
-                      initialText: vendorController
-                          .vendorOrBusinessDetail?.page?.websiteLink,
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: showAppBar == true
+            ? customAppBar(
+                showBackButton: true,
+              )
+            : null,
+        body: Form(
+          key: vendorController.vendorContactInfoFormKey,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                WidgetSpacer(
+                  height: 8.h,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppTexts.contactInfo,
+                      style: AppTextStyle.headingsH5,
+                    ),
+                  ],
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonTextFieldNewWithLabel(
+                    outerLabelText: AppTexts.officialSite,
+                    isRequired: false,
+                    hintText: "https://www.exofficialwebsite.com",
+                    initialText:
+                        vendorController.vendorOrBusinessDetail?.page?.websiteLink,
+                    capitalization: TextCapitalization.none,
+                    contentPadding:
+                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    onSaved: (value) {
+                      vendorController.addUpVendorContactInfoToLocal(
+                          value, VendorContactInfoEnums.officialWebsite);
+                    },
+                    validator: (value) {
+                      return null;
+                    },
+                    onChanged: (value) {
+                      vendorController.addUpVendorContactInfoToLocal(
+                          value, VendorContactInfoEnums.officialWebsite);
+                    },
+                    filled: false),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                PhoneFieldWidgets.phoneFieldLabel(
+                    labelText: AppTexts.phoneNumber, isRequired: true),
+                WidgetSpacer(
+                  height: 8.h,
+                ),
+                IntlPhoneField(
+                  initialCountryCode: (vendorController.localAddVendor.value
+                              .vendorContactInfo?.phone?.isNotEmpty ??
+                          false)
+                      ? vendorController.containsUSACountryCode(vendorController
+                              .localAddVendor.value.vendorContactInfo!.phone![0]
+                              .toString())
+                          ? "US"
+                          : null
+                      : null,
+                  disableLengthCheck: true,
+                  initialValue: (vendorController.localAddVendor.value.vendorContactInfo
+                              ?.phone?.isNotEmpty ??
+                          false)
+                      ? vendorController.localAddVendor.value.vendorContactInfo!.phone![0]
+                      : null,
+                  pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+                  keyboardType: TextInputType.number,
+                  inputFormatters: phoneInputFormatters(),
+                  decoration: PhoneFieldWidgets.phoneFieldInputDecoration(
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h)),
+                  validator: (value) {
+                    return phoneValidator(value?.completeNumber, null);
+                  },
+                  onChanged: (value) {
+                    if (value.number.isNotEmpty) {
+                      vendorController.addUpVendorContactInfoToLocal(
+                          value.completeNumber, VendorContactInfoEnums.phone);
+                    }
+                  },
+                  onSaved: (value) {
+                    if (value?.number != null && value?.number.isNotEmpty == true) {
+                      vendorController.addUpVendorContactInfoToLocal(
+                          value?.completeNumber, VendorContactInfoEnums.phone);
+                    }
+                  },
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonTextFieldNewWithLabel(
+                    outerLabelText: AppTexts.address,
+                    hintText: "Arizona, USA",
+                    isRequired: true,
+                    initialText: showAppBar == true
+                        ? vendorController.localAddVendor.value.vendorContactInfo?.address
+                        : Get.find<UserController>().currentAddress.value,
+                    contentPadding:
+                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    suffixSvg: AppAssets.marker,
+                    suffixOnTap: () {
+                      Get.find<UserController>().getCurrentPosition();
+                    },
+                    onSaved: (value) {
+                      vendorController.addUpVendorContactInfoToLocal(
+                          value, VendorContactInfoEnums.address);
+                    },
+                    validator: (value) {
+                      return simpleValidator(value, null);
+                    },
+                    onChanged: (value) {
+                      vendorController.addUpVendorContactInfoToLocal(
+                          value, VendorContactInfoEnums.address);
+                    },
+                    filled: false),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonTextFieldNewWithLabel(
+                      outerLabelText: AppTexts.email,
+                      isRequired: true,
+                      hintText: "e.g. johndoe@gmail.com",
+                      initialText: (vendorController.localAddVendor.value
+                                  .vendorContactInfo?.emails?.isNotEmpty ??
+                              false)
+                          ? vendorController.localAddVendor.value
+                              .vendorContactInfo!.emails![0]
+                          : null,
                       capitalization: TextCapitalization.none,
                       contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         vendorController.addUpVendorContactInfoToLocal(
-                            value, VendorContactInfoEnums.officialWebsite);
+                            value, VendorContactInfoEnums.email);
                       },
                       validator: (value) {
-                        return null;
+                        return emailValidator(value, null);
                       },
                       onChanged: (value) {
                         vendorController.addUpVendorContactInfoToLocal(
-                            value, VendorContactInfoEnums.officialWebsite);
+                            value, VendorContactInfoEnums.email);
                       },
                       filled: false),
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
-                  PhoneFieldWidgets.phoneFieldLabel(
-                      labelText: AppTexts.phoneNumber, isRequired: true),
-                  WidgetSpacer(
-                    height: 8.h,
-                  ),
-                  IntlPhoneField(
-                    disableLengthCheck: true,
-                    initialValue: (vendorController.localAddVendor.value
-                                .vendorContactInfo?.phone?.isNotEmpty ??
-                            false)
-                        ? vendorController
-                            .localAddVendor.value.vendorContactInfo!.phone![0]
-                        : null,
-                    pickerDialogStyle:
-                        PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
-                    keyboardType: TextInputType.number,
-                    inputFormatters: phoneInputFormatters(),
-                    decoration: PhoneFieldWidgets.phoneFieldInputDecoration(
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 16.w, vertical: 16.h)),
-                    validator: (value) {
-                      return phoneValidator(value?.completeNumber, null);
-                    },
-                    onChanged: (value) {
-                      if (value.number.isNotEmpty) {
-                        vendorController.addUpVendorContactInfoToLocal(
-                            value.completeNumber, VendorContactInfoEnums.phone);
-                      }
-                    },
-                    onSaved: (value) {
-                      if (value?.number != null &&
-                          value?.number.isNotEmpty == true) {
-                        vendorController.addUpVendorContactInfoToLocal(
-                            value?.completeNumber,
-                            VendorContactInfoEnums.phone);
-                      }
-                    },
-                  ),
+                // CommonTextFieldNewWithLabel(
+                //     outerLabelText: AppTexts.email,
+                //     isRequired: true,
+                //     hintText: "e.g. johndoe@gmail.com",
+                //     initialText: (vendorController.localAddVendor.value.vendorContactInfo
+                //                 ?.emails?.isNotEmpty ??
+                //             false)
+                //         ? vendorController
+                //             .localAddVendor.value.vendorContactInfo!.phone![0]
+                //         : null,
+                //     pickerDialogStyle:
+                //         PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+                //     keyboardType: TextInputType.number,
+                //     inputFormatters: phoneInputFormatters(),
+                //     decoration: PhoneFieldWidgets.phoneFieldInputDecoration(
+                //         contentPadding: EdgeInsets.symmetric(
+                //             horizontal: 16.w, vertical: 16.h)),
+                //     validator: (value) {
+                //       return phoneValidator(value?.completeNumber, null);
+                //     },
+                //     onChanged: (value) {
+                //       if (value.number.isNotEmpty) {
+                //         vendorController.addUpVendorContactInfoToLocal(
+                //             value.completeNumber, VendorContactInfoEnums.phone);
+                //       }
+                //     },
+                //     onSaved: (value) {
+                //       if (value?.number != null &&
+                //           value?.number.isNotEmpty == true) {
+                //         vendorController.addUpVendorContactInfoToLocal(
+                //             value?.completeNumber,
+                //             VendorContactInfoEnums.phone);
+                //       }
+                //     },
+                //   ),
                   WidgetSpacer(
                     height: 16.h,
                   ),
@@ -397,8 +487,8 @@ class AddVendorContactInfoScreen extends StatelessWidget {
               ),
             ),
           ),
-        ),
       );
     });
-  }
+
+}
 }

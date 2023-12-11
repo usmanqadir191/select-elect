@@ -11,6 +11,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/global_notification_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/filter_chip/common_filter_chip.dart';
@@ -56,8 +57,7 @@ class NotificationScreen extends StatelessWidget {
               width: 150.w,
               onSelected: (value) {
                 if (value == 0) {
-                  Get.find<NotificationController>()
-                      .markAsReadNotificationsRequest(null);
+                  Get.find<NotificationController>().markAsReadNotificationsRequest(null);
                 } else if (value == 1) {
                   Get.find<NotificationController>()
                       .markAsUnreadNotificationsRequest(null);
@@ -79,8 +79,7 @@ class NotificationScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Row(
                 children: [
-                  if (notificationCon
-                          .selectedNotificationFilter.value.isNotEmpty ||
+                  if (notificationCon.selectedNotificationFilter.value.isNotEmpty ||
                       notificationCon.selectedSortFilter.value.isNotEmpty)
                     InkWell(
                       onTap: () {
@@ -103,21 +102,21 @@ class NotificationScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(40.r),
                       ),
                       onTap: () {
-                        notificationCon.updateSelectedNotificationFilter(
-                            AppTexts.unReadAll);
+                        notificationCon
+                            .updateSelectedNotificationFilter(AppTexts.unReadAll);
                       },
                       child: Container(
                         margin: EdgeInsets.only(right: 8.h),
                         child: CommonFilterChip(
                           text: AppTexts.unReadAll,
-                          bgColor: notificationCon
-                                  .selectedNotificationFilter.value.isEmpty
-                              ? AppColors.white
-                              : AppColors.primary,
-                          textColor: notificationCon
-                                  .selectedNotificationFilter.value.isEmpty
-                              ? AppColors.generalPrimary
-                              : AppColors.white,
+                          bgColor:
+                              notificationCon.selectedNotificationFilter.value.isEmpty
+                                  ? AppColors.white
+                                  : AppColors.primary,
+                          textColor:
+                              notificationCon.selectedNotificationFilter.value.isEmpty
+                                  ? AppColors.generalPrimary
+                                  : AppColors.white,
                         ),
                       ),
                     ),
@@ -127,13 +126,11 @@ class NotificationScreen extends StatelessWidget {
                       Util.notificationPagesSort();
                     },
                     child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
                       decoration: BoxDecoration(
-                          color:
-                              notificationCon.selectedSortFilter.value.isEmpty
-                                  ? AppColors.white
-                                  : AppColors.primary,
+                          color: notificationCon.selectedSortFilter.value.isEmpty
+                              ? AppColors.white
+                              : AppColors.primary,
                           borderRadius: BorderRadius.circular(50.r),
                           border: Border.all(color: AppColors.generalTertiary)),
                       child: Row(
@@ -143,8 +140,7 @@ class NotificationScreen extends StatelessWidget {
                                 ? AppTexts.sort
                                 : notificationCon.selectedSortFilter.value,
                             style: AppTextStyle.captionMedium.copyWith(
-                              color: notificationCon
-                                      .selectedSortFilter.value.isEmpty
+                              color: notificationCon.selectedSortFilter.value.isEmpty
                                   ? AppColors.generalPrimary
                                   : AppColors.white,
                             ),
@@ -154,10 +150,9 @@ class NotificationScreen extends StatelessWidget {
                           ),
                           Icon(
                             Icons.arrow_drop_down,
-                            color:
-                                notificationCon.selectedSortFilter.value.isEmpty
-                                    ? AppColors.generalPrimary
-                                    : AppColors.white,
+                            color: notificationCon.selectedSortFilter.value.isEmpty
+                                ? AppColors.generalPrimary
+                                : AppColors.white,
                           )
                         ],
                       ),
@@ -196,8 +191,7 @@ class NotificationScreen extends StatelessWidget {
                   color: AppColors.primary,
                   onRefresh: () async {
                     Future.delayed(const Duration(seconds: 1), () {
-                      notificationCon.getNotificationsListingRequest(
-                          updatePage: false);
+                      notificationCon.getNotificationsListingRequest(updatePage: false);
                     });
 
                     return;
@@ -207,41 +201,39 @@ class NotificationScreen extends StatelessWidget {
                     controller: notificationCon.notificationsScrollController,
                     itemCount: notificationCon.notifications?.length ?? 0,
                     physics: const ScrollPhysics(),
-                    padding:
-                        EdgeInsets.only(bottom: Platform.isIOS ? 32.h : 16.h),
+                    padding: EdgeInsets.only(bottom: Platform.isIOS ? 32.h : 16.h),
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
-                          Get.toNamed(routeAccountAccessBlock);
+                          notificationCon.getSingleNotificationDetail(
+                              notificationCon.notifications?[index] ??
+                                  GlobalNotificationModel());
+                          notificationCon.routeNotificationBasesOnType();
+                          //   Get.toNamed(routeAccountAccessBlock);
                         },
                         child: NotificationWidget(
                           imageUrl: notificationCon.notifications?[index].image,
                           title: notificationCon.notifications?[index].title,
                           date: functionToFormatTheDate(
-                              notificationCon.notifications?[index].createdAt ??
-                                  "",
-                              [
-                                "M",
-                                " ",
-                                "dd",
-                                ", ",
-                                "yyyy",
-                                " at ",
-                                "hh",
-                                ":",
-                                "nn",
-                                " ",
-                                "am",
-                              ]),
-                          description:
-                              notificationCon.notifications?[index].description,
-                          unRead:
-                              notificationCon.notifications?[index].status ==
-                                      NotificationStatuses.read.name
-                                  ? false
-                                  : true,
-                          name: notificationCon
-                              .notifications?[index].resourceName,
+                              notificationCon.notifications?[index].createdAt ?? "", [
+                            "M",
+                            " ",
+                            "dd",
+                            ", ",
+                            "yyyy",
+                            " at ",
+                            "hh",
+                            ":",
+                            "nn",
+                            " ",
+                            "am",
+                          ]),
+                          description: notificationCon.notifications?[index].description,
+                          unRead: notificationCon.notifications?[index].status ==
+                                  NotificationStatuses.read.name
+                              ? false
+                              : true,
+                          name: notificationCon.notifications?[index].resourceName,
                         ),
                       );
                     },

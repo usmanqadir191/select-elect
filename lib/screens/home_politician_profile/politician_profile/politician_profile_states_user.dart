@@ -19,8 +19,7 @@ class PoliticianProfileStatesUser extends StatelessWidget {
   final String? title;
   final bool? isPrivateView;
 
-  const PoliticianProfileStatesUser(
-      {super.key, this.isPrivateView = false, this.title});
+  const PoliticianProfileStatesUser({super.key, this.isPrivateView = false, this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -66,8 +65,7 @@ class PoliticianProfileStatesUser extends StatelessWidget {
                     commonTabBar(homePoliticianStatsTab,
                         controller: homeController.tabController,
                         isScrollable: true,
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 16.w, vertical: 8.h)),
+                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
                     Expanded(
                       child: TabBarView(
                         controller: homeController.tabController,
@@ -87,7 +85,9 @@ class PoliticianProfileStatesUser extends StatelessWidget {
                             ),
                           ),
                           const ProfileStateLikes(),
-                          const ProfileStateVolunteer(),
+                          const ProfileStateVolunteer(
+                            isFromDrawer: false,
+                          ),
                         ],
                       ),
                     ),

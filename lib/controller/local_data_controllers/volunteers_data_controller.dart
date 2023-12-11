@@ -11,10 +11,14 @@ import 'package:select_elect/model/global/user_global.dart';
 class VolunteersDataController extends GetxController implements GetxService {
   ///politician volunteers count On tap
   ///
-  politicianVolunteersCountOnTap(Page page, {isPrivate = false}) {
+  politicianVolunteersCountOnTap(Page page,
+      {isPrivate = false, dynamic isFromDrawer = false}) {
     Get.put(StatesController());
     Get.find<StatesController>().updatePageStatesTotalCount(page);
-    Get.find<HomeController>().tabController.animateTo(4);
+    if (isFromDrawer == false) {
+      Get.find<HomeController>().tabController.animateTo(4);
+    }
+
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
@@ -22,21 +26,28 @@ class VolunteersDataController extends GetxController implements GetxService {
         .getStatesListing(page.id!, action: StatesEnums.Likers.name);
     Get.find<StatesController>()
         .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
-    Get.find<StatesController>().getStatesListing(page.user!.id!,
-        action: StatesEnums.Endorsements.name);
-    Get.toNamed(
-      routePoliticianProfileStats,
-      arguments: [isPrivate, page.displayName ?? ""],
-    );
+    Get.find<StatesController>()
+        .getStatesListing(page.user!.id!, action: StatesEnums.Endorsements.name);
+    if (isFromDrawer == false) {
+      Get.toNamed(
+        routePoliticianProfileStats,
+        arguments: [isPrivate, page.displayName ?? ""],
+      );
+    } else {
+      Get.toNamed(routeDrawerVolunteer, arguments: true);
+    }
   }
 
   ///party's organization's volunteers count on tap
   ///
   partyOrganizationVolunteersCountOnTap(Page page,
-      {bool? isPrivateView = false}) {
-    Get.find<PartyController>().isParty.isTrue
-        ? Get.find<PartyController>().tabController?.animateTo(4)
-        : Get.find<PartyController>().tabController?.animateTo(3);
+      {bool? isPrivateView = false, isFromDrawer = false}) {
+    if (isFromDrawer == false) {
+      Get.find<PartyController>().isParty.isTrue
+          ? Get.find<PartyController>().tabController?.animateTo(4)
+          : Get.find<PartyController>().tabController?.animateTo(3);
+    }
+
     Get.put(StatesController());
     Get.find<StatesController>().updatePageStatesTotalCount(page);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
@@ -44,14 +55,19 @@ class VolunteersDataController extends GetxController implements GetxService {
         .getStatesListing(page.id!, action: StatesEnums.Likers.name);
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(page.user!.id!,
-        action: StatesEnums.Endorsements.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.user!.id!, action: StatesEnums.Endorsements.name);
     Get.find<StatesController>()
         .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
-    Get.toNamed(
-      routeViewPartyStat,
-      arguments: isPrivateView,
-    );
+
+    if (isFromDrawer == false) {
+      Get.toNamed(
+        routeViewPartyStat,
+        arguments: isPrivateView,
+      );
+    } else {
+      Get.toNamed(routeDrawerVolunteer, arguments: true);
+    }
   }
 
   ///User's volunteered count on tap

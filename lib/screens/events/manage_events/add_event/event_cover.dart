@@ -48,57 +48,53 @@ class EventCoverPhoto extends StatelessWidget {
                     width: double.infinity,
                     height: 170.h,
                     margin: EdgeInsets.only(bottom: 42.h),
-                    child:
-                        // partyCon.localAddParty.value.coverPhoto != null
-                        //     ? Image.file(
-                        //   partyCon.localAddParty.value.coverPhoto!,
-                        //   height: 170.h,
-                        //   width: double.infinity,
-                        //   fit: BoxFit.cover,
-                        // )
-                        //     :
-                        Image.asset(
-                      AppAssets.eventCoverImage,
-                      height: 170.h,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                    ),
+                    child: eventController.localAddEvent.value.coverPhoto != null
+                        ? Image.file(
+                            eventController.localAddEvent.value.coverPhoto!,
+                            height: 170.h,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          )
+                        : Image.asset(
+                            AppAssets.eventCoverImage,
+                            height: 170.h,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
                   ),
                   Positioned(
                       bottom: 56.h,
                       right: 12.w,
                       child: CommonIconButton(
                         onTap: () {
-                          Util.editProfilePicture(
-                            AppTexts.editProfilePicture,
-                            () async {
-                              List<XFile>? images =
-                                  await Util.pickImage(source: ImageSource.camera);
-                              Get.back();
-                              if (images != null && images.isNotEmpty) {
-                                // partyCon.localAddParty.value.coverPhoto =
-                                await Util().cropImage(images[0], true, false);
-                                //partyCon.update();
-                              }
-                            },
-                            () async {
-                              List<XFile>? images =
-                                  await Util.pickImage(source: ImageSource.gallery);
-                              Get.back();
-                              if (images != null && images.isNotEmpty) {
-                                // partyCon.localAddParty.value.coverPhoto =
-                                await Util().cropImage(images[0], true, false);
-                                // partyCon.update();
-                              }
-                            },
-                            // removeOnTap: partyCon.localAddParty.value.coverPhoto != null
-                            //     ? () {
-                            //   partyCon.localAddParty.value.coverPhoto = null;
-                            //   Get.back();
-                            //   partyCon.update();
-                            // }
-                            //     : null
-                          );
+                          Util.editProfilePicture(AppTexts.editProfilePicture, () async {
+                            List<XFile>? images =
+                                await Util.pickImage(source: ImageSource.camera);
+                            Get.back();
+                            if (images != null && images.isNotEmpty) {
+                              eventController.localAddEvent.value.coverPhoto =
+                                  await Util().cropImage(images[0], true, false);
+                              eventController.update();
+                            }
+                          }, () async {
+                            List<XFile>? images =
+                                await Util.pickImage(source: ImageSource.gallery);
+                            Get.back();
+                            if (images != null && images.isNotEmpty) {
+                              eventController.localAddEvent.value.coverPhoto =
+                                  await Util().cropImage(images[0], true, false);
+                              eventController.update();
+                            }
+                          },
+                              removeOnTap:
+                                  eventController.localAddEvent.value.coverPhoto != null
+                                      ? () {
+                                          eventController.localAddEvent.value.coverPhoto =
+                                              null;
+                                          Get.back();
+                                          eventController.update();
+                                        }
+                                      : null);
                         },
                         svg: AppAssets.camera,
                         boxShape: BoxShape.circle,

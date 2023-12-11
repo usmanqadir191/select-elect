@@ -730,8 +730,8 @@ class AppTexts {
   static const dateTime = "Date & Time";
   static const startDate = "Start Date";
   static const endDate = "End Date";
-  static const startTime = "Start Date";
-  static const endTime = "End Date";
+  static const startTime = "Start Time";
+  static const endTime = "End Time";
   static const uploadCoverPhoto = "Upload Cover Photo";
   static const eventAdded = "Event Added";
   static const yourEventHasBeenAdded = "Your event has been added successfully";
@@ -759,6 +759,7 @@ class AppTexts {
   static const sharePost = "Share Post";
   static const originalPost = "Original Post";
   static const shareAs = "Share as";
+  static const past = "Past";
   static const shareYourOpinion = "Share your opinion";
 
   static const youAreNotConnectedToInternet =

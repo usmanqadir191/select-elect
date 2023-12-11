@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/screens/components/event_widgets/common_event_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
@@ -20,19 +22,24 @@ class MyEvents extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           padding: EdgeInsets.zero,
           itemBuilder: (context, index) {
-            return CommonEventWidget(
-              eventImageHeight: 180.h,
-              margin: EdgeInsets.only(bottom: 12.h),
-              eventImageWidth: double.infinity,
-              imageUrl: "",
-              eventTitle: "Event Title",
-              pageTitle: "DEMOCRATS",
-              location: "Lawrence,Kansas",
-              dateTime: "Starts 23 Oct at 12:00 PM",
-              hostName: "Host Name",
-              buttonWidth: double.infinity,
-              hostImageUrl: "",
-              isPrivate: true,
+            return GestureDetector(
+              onTap: () {
+                Get.toNamed(routeExploreEventDetail);
+              },
+              child: CommonEventWidget(
+                eventImageHeight: 180.h,
+                margin: EdgeInsets.only(bottom: 12.h),
+                eventImageWidth: double.infinity,
+                imageUrl: "",
+                eventTitle: "Event Title",
+                pageTitle: "DEMOCRATS",
+                location: "Lawrence,Kansas",
+                dateTime: "Starts 23 Oct at 12:00 PM",
+                hostName: "Host Name",
+                buttonWidth: double.infinity,
+                hostImageUrl: "",
+                isPrivate: true,
+              ),
             );
           },
         ),

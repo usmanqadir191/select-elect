@@ -4,12 +4,15 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/comments_controller.dart';
+import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_notification_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/repositories/notifications_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -24,6 +27,7 @@ class NotificationController extends GetxController implements GetxService {
   GlobalPaginationModel notificationsPagination = GlobalPaginationModel();
   ScrollController notificationsScrollController = ScrollController();
   List<GlobalNotificationModel>? notifications;
+  GlobalNotificationModel? myNotificationModel;
 
   @override
   onInit() {
@@ -55,12 +59,16 @@ class NotificationController extends GetxController implements GetxService {
     notificationsScrollController.addListener(() {
       if (notificationsScrollController.position.maxScrollExtent ==
           notificationsScrollController.position.pixels) {
-        if (notificationsPagination.currentPage! <
-            notificationsPagination.lastPage!) {
+        if (notificationsPagination.currentPage! < notificationsPagination.lastPage!) {
           getNotificationsListingRequest(updatePage: true);
         }
       }
     });
+  }
+
+  getSingleNotificationDetail(GlobalNotificationModel model) {
+    myNotificationModel = model;
+    update();
   }
 
   ///api functions to interact with server
@@ -72,27 +80,24 @@ class NotificationController extends GetxController implements GetxService {
   getNotificationsListingRequest({bool updatePage = false}) async {
     try {
       if (updatePage == true) {
-        notificationsPagination.currentPage =
-            notificationsPagination.currentPage! + 1;
+        notificationsPagination.currentPage = notificationsPagination.currentPage! + 1;
       }
-      GeneralResponseModel? generalResponseModel =
-          await NotificationsRepository().getNotificationsListingRepo(
+      GeneralResponseModel? generalResponseModel = await NotificationsRepository()
+          .getNotificationsListingRepo(
               params: ApiHelper.getQueryParamsWithCustomPage(
                   notificationsPagination.currentPage!,
                   perPage: 15));
       if (generalResponseModel?.status?.success == true) {
         if (notificationsPagination.currentPage != 1) {
-          notifications?.addAll(List<GlobalNotificationModel>.from(
-              generalResponseModel?.data
-                  .map((e) => GlobalNotificationModel.fromJson(e))).toList());
+          notifications?.addAll(List<GlobalNotificationModel>.from(generalResponseModel
+              ?.data
+              .map((e) => GlobalNotificationModel.fromJson(e))).toList());
         } else {
-          notifications = List<GlobalNotificationModel>.from(
-              generalResponseModel?.data
-                  .map((e) => GlobalNotificationModel.fromJson(e))).toList();
+          notifications = List<GlobalNotificationModel>.from(generalResponseModel?.data
+              .map((e) => GlobalNotificationModel.fromJson(e))).toList();
         }
         if (generalResponseModel?.globalPaginationModel != null) {
-          notificationsPagination =
-              generalResponseModel!.globalPaginationModel!;
+          notificationsPagination = generalResponseModel!.globalPaginationModel!;
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -119,9 +124,8 @@ class NotificationController extends GetxController implements GetxService {
       } else {
         androidDeviceInfo = await getAndroidDeviceInfo();
       }
-      GeneralResponseModel? generalResponseModel =
-          await NotificationsRepository().saveUserDeviceInfoRepo(
-              userId, androidDeviceInfo, iosDeviceInfo, fcmToken);
+      GeneralResponseModel? generalResponseModel = await NotificationsRepository()
+          .saveUserDeviceInfoRepo(userId, androidDeviceInfo, iosDeviceInfo, fcmToken);
       if (generalResponseModel?.status?.success == true) {
         log("user device info saved successfully");
       }
@@ -136,8 +140,7 @@ class NotificationController extends GetxController implements GetxService {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
-          await NotificationsRepository()
-              .markAsReadOneOrAllRepo(notificationId);
+          await NotificationsRepository().markAsReadOneOrAllRepo(notificationId);
       if (generalResponseModel?.status?.success == true) {
         ///TODO of mark all as read success
         updateNotificationsStatusToRead(notificationId);
@@ -172,8 +175,7 @@ class NotificationController extends GetxController implements GetxService {
   updateNotificationsStatusToRead(int? id) {
     notifications ??= [];
     if (id != null) {
-      int index =
-          notifications!.indexWhere((notification) => notification.id == id);
+      int index = notifications!.indexWhere((notification) => notification.id == id);
       if (index != -1) {
         notifications![index].status = NotificationStatuses.read.name;
         update();
@@ -191,8 +193,7 @@ class NotificationController extends GetxController implements GetxService {
   updateNotificationsStatusToUnRead(int? id) {
     notifications ??= [];
     if (id != null) {
-      int index =
-          notifications!.indexWhere((notification) => notification.id == id);
+      int index = notifications!.indexWhere((notification) => notification.id == id);
       if (index != -1) {
         notifications![index].status = NotificationStatuses.unread.name;
         update();
@@ -205,4 +206,40 @@ class NotificationController extends GetxController implements GetxService {
       update();
     }
   }
+
+/*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//--------------------------Notification Routing--------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+
+  routeNotificationBasesOnType() async {
+    if (myNotificationModel != null) {
+      if (myNotificationModel?.resourceName == "PostResource") {
+        if (myNotificationModel!.title!.contains("Commented on your Post")) {
+          Get.put(MediaPreviewController());
+          if (Get.isRegistered<MediaPreviewController>()) {
+            await Get.find<MediaPreviewController>()
+                .getPostDetailsRequest(myNotificationModel!.modelId!);
+            if (Get.find<MediaPreviewController>().globalTimelineModel != null) {
+              routeToCommentScreen(
+                  Get.find<MediaPreviewController>().globalTimelineModel);
+            }
+          }
+        } else {
+          log("nope");
+        }
+      }
+    }
+  }
+
+  ///route to comment screen
+  routeToCommentScreen(GlobalTimelineModel? model) {
+    Get.put(CommentsController());
+    Get.find<CommentsController>().goToCommentsScreen(model!);
+  }
+
+  routeToViewPageEndorsement() {}
 }

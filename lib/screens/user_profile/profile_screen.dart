@@ -97,6 +97,9 @@ class ProfileScreen extends StatelessWidget {
                           },
                           svg: AppAssets.organizationSvg,
                           heading: AppTexts.organizations)),
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
