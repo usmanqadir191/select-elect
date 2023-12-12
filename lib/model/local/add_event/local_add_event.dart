@@ -1,13 +1,14 @@
 import 'dart:io';
 
+import 'package:select_elect/model/global/global_category_model.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 
 class LocalAddEvent {
   String? eventName;
-  String? category;
   GlobalPartyLevelModel? partyAffiliation;
   String? location;
   GlobalPartyLevelModel? politicalLevel;
+  GlobalCategoryModel? category;
   String? description;
   String? startTime;
   String? endTime;

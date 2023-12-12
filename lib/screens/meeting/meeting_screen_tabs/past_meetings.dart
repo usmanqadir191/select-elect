@@ -42,8 +42,12 @@ class PastMeetings extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: () {
-                        meetingController.getMeetingDetails(
-                            meetingController.pastMeetings![index].id!);
+                        if (meetingController.meetingDetails?.id !=
+                            meetingController.pastMeetings![index].id) {
+                          meetingController.meetingDetails = null;
+                          meetingController.getMeetingDetails(
+                              meetingController.pastMeetings![index].id!);
+                        }
                         Get.toNamed(routeMeetingDetail);
                       },
                       child: CommonMeetingTile(

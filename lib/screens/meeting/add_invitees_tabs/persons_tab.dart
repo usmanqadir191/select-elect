@@ -9,6 +9,8 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/common_radio_buttonn.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -37,12 +39,6 @@ class PersonsTabs extends StatelessWidget {
               capitalization: TextCapitalization.none,
               contentPadding:
                   EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-              onSaved: (value) {
-                //authenticationController.updateUserLocaleModel(value, UserDataEnums.email);
-              },
-              validator: (value) {
-                return null;
-              },
               onFieldSubmit: (_) => FocusScope.of(context).nextFocus(),
               onChanged: (value) {},
               filled: true,
@@ -56,31 +52,33 @@ class PersonsTabs extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ///   if(memberController.globalMemberList!=null)
                   GestureDetector(
                     onTap: () {
-                      meetingController.selectAll.toggle();
-                      meetingController.update();
-                      if (meetingController.selectAll.isTrue) {
-                        for (int i = 0;
-                            i <
-                                (memberController.globalMemberList?.length ??
-                                    0);
-                            i++) {
-                          memberController
-                              .globalMemberList?[i].isSelectedForInvites = true;
-                          memberController.update();
+                      if ((memberController.globalMemberList?.isNotEmpty ??
+                              false) ||
+                          (memberController.volunteersList?.isNotEmpty ??
+                              false)) {
+                        meetingController.selectAll.toggle();
+                        meetingController.update();
+                        if (meetingController.selectAll.isTrue) {
+                          meetingController.listOfInvitedMember = [];
+                          memberController.globalMemberList?.every(
+                              (element) => element.isSelectedForInvites = true);
+                          memberController.volunteersList?.every(
+                              (element) => element.isSelectedForInvites = true);
+                          meetingController.listOfInvitedMember!
+                              .addAll(memberController.globalMemberList!);
+                          meetingController.listOfInvitedMember!
+                              .addAll(memberController.volunteersList!);
+                        } else {
+                          meetingController.listOfInvitedMember = [];
+                          memberController.globalMemberList?.every((element) =>
+                              element.isSelectedForInvites = false);
+                          memberController.volunteersList?.every((element) =>
+                              element.isSelectedForInvites = false);
                         }
-                      } else {
-                        for (int i = 0;
-                            i <
-                                (memberController.globalMemberList?.length ??
-                                    0);
-                            i++) {
-                          memberController.globalMemberList?[i]
-                              .isSelectedForInvites = false;
-                          memberController.update();
-                        }
+                        meetingController.update();
+                        memberController.update();
                       }
                     },
                     child: Padding(
@@ -108,8 +106,21 @@ class PersonsTabs extends StatelessWidget {
                     AppTexts.members,
                     style: AppTextStyle.headingH6,
                   ),
-                  if (memberController.globalMemberList != null &&
-                      memberController.globalMemberList!.isNotEmpty)
+                  if (memberController.globalMemberList == null)
+                    const ListViewShimmer(
+                      totalItems: 4,
+                    )
+                  else if (memberController.globalMemberList?.isEmpty ?? true)
+                    Center(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 30.h),
+                        child: NoDataFound(
+                            title: AppTexts.noMemberFoundTitle,
+                            titleSize: 14.sp,
+                            subTitle: AppTexts.youDontHaveAnyMember),
+                      ),
+                    )
+                  else
                     ListView.builder(
                       itemCount: memberController.globalMemberList?.length,
                       shrinkWrap: true,
@@ -133,9 +144,6 @@ class PersonsTabs extends StatelessWidget {
                               meetingController.addSelectedMemberToInviteesList(
                                   memberController.globalMemberList![index]);
                             }
-
-                            // meetingController.selectedItems.add("${memberController.globalMemberList?[index].id}");
-                            // meetingController.update();
                           },
                           child: Container(
                             padding: EdgeInsets.symmetric(vertical: 12.h),
@@ -193,58 +201,103 @@ class PersonsTabs extends StatelessWidget {
                         );
                       },
                     ),
-                  // WidgetSpacer(
-                  //   height: 16.h,
-                  // ),
-                  // Text(
-                  //   AppTexts.volunteers,
-                  //   style: AppTextStyle.headingH6,
-                  // ),
-                  // ListView.builder(
-                  //   itemCount: 2,
-                  //   shrinkWrap: true,
-                  //   padding: EdgeInsets.zero,
-                  //   physics: NeverScrollableScrollPhysics(),
-                  //   itemBuilder: (context, index) {
-                  //     return Container(
-                  //       padding: EdgeInsets.symmetric(vertical: 12.h),
-                  //       child: Row(
-                  //         children: [
-                  //           const CommonRadioButton(selected: false),
-                  //           WidgetSpacer(
-                  //             width: 16.w,
-                  //           ),
-                  //           ClipOval(
-                  //             child: CommonCacheNetworkLetter(
-                  //               imgUrl: addBaseUrlToImagePath(""),
-                  //               width: 40.h,
-                  //               height: 40.h,
-                  //               errorImg:
-                  //                   splitFullNameToFirstAndLastName("Samra Shafie" ?? ""),
-                  //               isPending: false,
-                  //             ),
-                  //           ),
-                  //           WidgetSpacer(
-                  //             width: 16.w,
-                  //           ),
-                  //           Column(
-                  //             children: [
-                  //               Text(
-                  //                 "Cory Skinner",
-                  //                 style: AppTextStyle.bodySmallRegular,
-                  //               ),
-                  //               Text(
-                  //                 "Designation",
-                  //                 style: AppTextStyle.bodySmallRegular
-                  //                     .copyWith(color: AppColors.generalSecondary),
-                  //               ),
-                  //             ],
-                  //           )
-                  //         ],
-                  //       ),
-                  //     );
-                  //   },
-                  // ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  Text(
+                    AppTexts.volunteers,
+                    style: AppTextStyle.headingH6,
+                  ),
+                  if (memberController.volunteersList == null)
+                    const ListViewShimmer(
+                      totalItems: 4,
+                    )
+                  else if (memberController.volunteersList?.isEmpty ?? true)
+                    Center(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 30.h),
+                        child: NoDataFound(
+                            title: AppTexts.noVolunteerFoundTitle,
+                            titleSize: 14.sp,
+                            subTitle: AppTexts.youDoNotHaveAnyVolunteer),
+                      ),
+                    )
+                  else
+                    ListView.builder(
+                      itemCount: memberController.volunteersList?.length ?? 0,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        return GestureDetector(
+                          onTap: () {
+                            if (memberController.volunteersList![index]
+                                    .isSelectedForInvites ==
+                                false) {
+                              memberController.volunteersList![index]
+                                  .isSelectedForInvites = true;
+                              memberController.update();
+                              meetingController.addSelectedMemberToInviteesList(
+                                  memberController.volunteersList![index]);
+                            } else {
+                              memberController.volunteersList![index]
+                                  .isSelectedForInvites = false;
+                              memberController.update();
+                              meetingController.addSelectedMemberToInviteesList(
+                                  memberController.volunteersList![index]);
+                            }
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(vertical: 12.h),
+                            child: Row(
+                              children: [
+                                CommonRadioButton(
+                                    selected: memberController
+                                            .volunteersList![index]
+                                            .isSelectedForInvites ??
+                                        false),
+                                WidgetSpacer(
+                                  width: 16.w,
+                                ),
+                                ClipOval(
+                                  child: CommonCacheNetworkLetter(
+                                    imgUrl: addBaseUrlToImagePath(""),
+                                    width: 40.h,
+                                    height: 40.h,
+                                    errorImg: splitFullNameToFirstAndLastName(
+                                        "${memberController.volunteersList![index].firstName} ${memberController.volunteersList![index].lastName}"),
+                                    isPending: false,
+                                  ),
+                                ),
+                                WidgetSpacer(
+                                  width: 16.w,
+                                ),
+                                Column(
+                                  children: [
+                                    Text(
+                                      "${memberController.volunteersList![index].firstName} ${memberController.volunteersList![index].lastName}",
+                                      style: AppTextStyle.bodySmallRegular,
+                                    ),
+                                    if (memberController.volunteersList![index]
+                                            .address?.isNotEmpty ??
+                                        false)
+                                      Text(
+                                        memberController.volunteersList![index]
+                                                .address ??
+                                            "",
+                                        style: AppTextStyle.bodySmallRegular
+                                            .copyWith(
+                                                color:
+                                                    AppColors.generalSecondary),
+                                      ),
+                                  ],
+                                )
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
                 ],
               ),
             ),

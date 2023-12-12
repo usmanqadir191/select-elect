@@ -43,8 +43,12 @@ class ManageMeeting extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: () {
-                        meetingController.getMeetingDetails(
-                            meetingController.globalMeetingList![index].id!);
+                        if (meetingController.meetingDetails?.id !=
+                            meetingController.globalMeetingList![index].id) {
+                          meetingController.meetingDetails = null;
+                          meetingController.getMeetingDetails(
+                              meetingController.globalMeetingList![index].id!);
+                        }
                         Get.toNamed(routeMeetingDetail);
                       },
                       child: CommonMeetingTile(

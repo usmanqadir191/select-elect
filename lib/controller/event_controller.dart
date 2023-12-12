@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/local/add_event/local_add_event.dart';
+import 'package:select_elect/repositories/event_repository.dart';
+import 'package:select_elect/utils/util.dart';
 
 class EventController extends GetxController {
   ScrollController? meetingProfileScrollController = ScrollController();
@@ -12,6 +16,7 @@ class EventController extends GetxController {
   GlobalKey<FormState> eventDetailFormKey = GlobalKey();
   GlobalKey<FormState> eventScheduleFormKey = GlobalKey();
   Rx<LocalAddEvent> localAddEvent = LocalAddEvent().obs;
+  GlobalPaginationModel eventsListingPagination = GlobalPaginationModel();
 
   String? checkForAddNewEvent() {
     if (currentStep.value == 1 || currentStep.value == 2) {
@@ -39,7 +44,8 @@ class EventController extends GetxController {
     }
   }
 
-  addUpEventDetailToLocalModel(dynamic value, AddEventDetailEnum addEventDetailEnum) {
+  addUpEventDetailToLocalModel(
+      dynamic value, AddEventDetailEnum addEventDetailEnum) {
     switch (addEventDetailEnum) {
       case AddEventDetailEnum.name:
         localAddEvent.value.eventName = value;
@@ -100,5 +106,130 @@ class EventController extends GetxController {
           log("<-----Invalid enum type => $addEventScheduleEnum----->");
         }
     }
+  }
+
+/*
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+  //---------------------------  EVENT REPO/API FUNCTIONS    ---------------------------\\
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+*/
+
+  ///create New Event
+  ///
+  ///Controller function to create new event
+  Future<GeneralResponseModel?> createNewEvent(
+      LocalAddEvent localAddEvent, int userId) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await EventRepository()
+          .createEventRepo(localAddEvent, userId.toString());
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("Exception in create event request => ${e.toString()}");
+    }
+    return null;
+  }
+
+  ///Function to get events listing
+  ///
+  /// Controller function to get events listing of any user or page
+  getEventsListingRequest(
+    String id, {
+    bool updatePage = false,
+  }) async {
+    try {
+      if (updatePage == true) {
+        eventsListingPagination.currentPage =
+            eventsListingPagination.currentPage! + 1;
+      }
+      GeneralResponseModel? generalResponseModel =
+          await EventRepository().getEventsListingRepo(id);
+      if (generalResponseModel?.status?.success == true) {
+        if (updatePage) {
+          ///TODO of events listing parsing if update page is true
+          update();
+        } else {
+          ///TODO of events listing parsing if update page is false
+          update();
+        }
+        if (generalResponseModel?.globalPaginationModel != null) {
+          eventsListingPagination =
+              generalResponseModel!.globalPaginationModel!;
+        }
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get events list => ${e.toString()}");
+    }
+
+    ///TODO of make the events list empty if is null
+    update();
+  }
+
+  ///Get event details
+  ///
+  ///Controller function to get event detail
+  getEventDetails(int eventId) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await EventRepository().getEventDetailRepo(eventId.toString());
+      if (generalResponseModel?.status?.success == true) {
+        ///TODO of event's detail parsing after getting
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get event's detail => ${e.toString()}");
+    }
+
+    ///TODO of setting event's detail empty if detail is gotten
+    update();
+  }
+
+  ///delete meeting Request
+  ///
+  ///Controller function to delete event
+  deleteEventRequest(int eventId) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await EventRepository().deleteEventRepo(eventId.toString());
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+
+        ///TODO of parsing delete event
+        Get.back();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("exception in delete event request => ${e.toString()}");
+    }
+    Util.dismiss();
+    update();
   }
 }

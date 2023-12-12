@@ -808,4 +808,6 @@ class AppTexts {
       "Send meeting minutes to all invitees";
   static const meetingMinutes = "Meeting Minutes";
   static const typeHere = "Type here";
+  static const youDoNotHaveAnyMembers = "You don't have any member";
+  static const youDoNotHaveAnyVolunteer = "You don't have any volunteer";
 }

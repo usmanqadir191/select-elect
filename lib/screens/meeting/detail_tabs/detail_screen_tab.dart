@@ -107,10 +107,13 @@ class DetailScreenTab extends StatelessWidget {
                         height: 16.h,
                       ),
                     if (meetingController.meetingDetails?.meetingMinutes !=
-                        null)
+                            null &&
+                        meetingController
+                            .meetingDetails!.meetingMinutes!.isNotEmpty)
                       CommonInfoNote(
                           title: AppTexts.meetingMinutes,
-                          description: meetingController.meetingMinutes)
+                          description:
+                              meetingController.meetingDetails!.meetingMinutes)
                     else if (Get.find<MeetingController>()
                             .meetingDetails
                             ?.createdBy ==

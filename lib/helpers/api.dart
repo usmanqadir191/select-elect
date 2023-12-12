@@ -203,6 +203,14 @@ class ApiHelper {
   String removeMeetings = "meetings";
   String sendMeetingMinutes = "send-meeting-minutes";
 
+  ///events end point
+  ///
+  String createEvent = "events";
+  String updateEvent = "events/";
+  String deleteEvent = "events/";
+  String getEvents = "events";
+  String showEvent = "events/";
+
   ///function to change update the base url
   ///
   updateBaseUrl(String? url) {
@@ -375,6 +383,14 @@ class ApiHelper {
       showMeeting: Uri.parse("$baseURL/$showMeeting"),
       removeMeetings: Uri.parse("$baseURL/$removeMeetings"),
       sendMeetingMinutes: Uri.parse("$baseURL/$sendMeetingMinutes"),
+
+      ///events URIs
+      ///
+      createEvent: Uri.parse("$baseURL/$createEvent"),
+      getEvents: Uri.parse("$baseURL/$getEvents"),
+      updateEvent: Uri.parse("$baseURL/$updateEvent"),
+      deleteEvent: Uri.parse("$baseURL/$deleteEvent"),
+      showEvent: Uri.parse("$baseURL/$showEvent"),
     };
   }
 

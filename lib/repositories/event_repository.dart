@@ -1,0 +1,83 @@
+import 'dart:developer';
+
+import 'package:select_elect/helpers/api.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/add_event/local_add_event.dart';
+
+class EventRepository extends ApiHelper {
+  ///create event Function
+  ///
+  /// Repo function to create new event
+  Future<GeneralResponseModel?> createEventRepo(
+      LocalAddEvent localAddEvent, String userId) async {
+    try {
+      dynamic resultData = await super.post(
+          "createEvent",
+          super.getApiUrls()[createEvent]!,
+          super.getAuthHeader(), <String, dynamic>{
+        "title": localAddEvent.eventName,
+        "category_id": localAddEvent.category!.id,
+        "party_affiliation_id": localAddEvent.partyAffiliation!.id,
+        "address": localAddEvent.location,
+        "level_id": localAddEvent.politicalLevel!.id,
+        "description": localAddEvent.description,
+        "start_date": localAddEvent.startDate,
+        "end_date": localAddEvent.endDate,
+        "start_time": localAddEvent.startTime,
+        "end_time": localAddEvent.endTime
+      });
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in creating event repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///Get events listing repo
+  ///
+  ///Repo function to get events listing
+  Future<GeneralResponseModel?> getEventsListingRepo(String id) async {
+    try {
+      dynamic resultData = await super.get(
+          "get events list",
+          Uri.parse("${super.getApiUrls()[getEvents]!}?user_id=$id"),
+          super.getAuthHeader());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("get events list repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///Get Event detail repo
+  ///
+  ///Repo function to get event's detail
+  Future<GeneralResponseModel?> getEventDetailRepo(String eventId) async {
+    try {
+      dynamic resultData = await super.get(
+          "get event detail",
+          Uri.parse("${super.getApiUrls()[showEvent]!}$eventId"),
+          super.getAuthHeader());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("get event details repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///Delete event function
+  ///
+  ///Repo function to delete an event
+  Future<GeneralResponseModel?> deleteEventRepo(String eventId) async {
+    try {
+      dynamic resultData = await super.delete(
+          "remove event",
+          Uri.parse("${super.getApiUrls()[deleteEvent]!}/$eventId"),
+          super.getAuthHeader());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("delete event repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+}

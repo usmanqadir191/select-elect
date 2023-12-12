@@ -27,8 +27,8 @@ class PartyDrawer extends StatelessWidget {
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: (context) {
           return [
             PopupMenuItem<int>(
@@ -56,6 +56,7 @@ class PartyDrawer extends StatelessWidget {
                               heading: AppTexts.event,
                               iconSvg: AppAssets.eventSvg,
                               onTap: () {
+                                Get.back();
                                 Get.toNamed(routeEventScreen);
                               }),
                           SizedBox(
@@ -83,7 +84,9 @@ class PartyDrawer extends StatelessWidget {
                                 Get.back();
                                 Get.find<VolunteersDataController>()
                                     .partyOrganizationVolunteersCountOnTap(
-                                  Get.find<PartyController>().partyDetail!.page!,
+                                  Get.find<PartyController>()
+                                      .partyDetail!
+                                      .page!,
                                   isPrivateView: true,
                                   isFromDrawer: true,
                                 );
@@ -95,8 +98,8 @@ class PartyDrawer extends StatelessWidget {
                               heading: AppTexts.members,
                               iconSvg: AppAssets.memberSvg,
                               onTap: () {
-                                Get.toNamed(routeMemberListing)!
-                                    .then((value) => Navigator.of(context).pop());
+                                Navigator.of(context).pop();
+                                Get.toNamed(routeMemberListing);
                               }),
                           SizedBox(
                             width: 30.w,
@@ -105,8 +108,8 @@ class PartyDrawer extends StatelessWidget {
                               heading: AppTexts.meetings,
                               iconSvg: AppAssets.meetingSvg,
                               onTap: () {
-                                Get.toNamed(routeMeetingScreen)!
-                                    .then((value) => Navigator.of(context).pop());
+                                Navigator.of(context).pop();
+                                Get.toNamed(routeMeetingScreen);
                               }),
                         ],
                       ),
@@ -122,7 +125,10 @@ class PartyDrawer extends StatelessWidget {
                           CommonDrawerWidget(
                               heading: AppTexts.editProfile,
                               iconSvg: AppAssets.editProfileSvg,
-                              onTap: () {}),
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                Get.toNamed(routeEditPartyProfile);
+                              }),
                           SizedBox(
                             width: 30.w,
                           ),
