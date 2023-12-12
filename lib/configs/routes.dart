@@ -94,6 +94,7 @@ import 'package:select_elect/screens/meeting/create_meeting.dart';
 import 'package:select_elect/screens/meeting/invitation_sent_successfully.dart';
 import 'package:select_elect/screens/meeting/meeting_detail.dart';
 import 'package:select_elect/screens/meeting/meeting_screen.dart';
+import 'package:select_elect/screens/meeting/send_meeting_minutes.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/orders/order_details.dart';
 import 'package:select_elect/screens/orders/order_listing.dart';
@@ -277,6 +278,7 @@ const routeCreateMeeting = "/routeCreateMeeting";
 const routeAddInvitees = "/routeAddInvitees";
 const routeInvitationSentSuccess = "/routeInvitationSentSuccess";
 const routeMeetingDetail = "/routeMeetingDetail";
+const routeSendMinutesOfMeeting = "/routeSendMinutesOfMeeting";
 
 ///Event
 const routeExploreEvent = "/routeExploreEvent";
@@ -891,6 +893,10 @@ class Routes {
       page: () => const TKDismiss(MeetingDetailScreen()),
     ),
     GetPage(
+      name: routeSendMinutesOfMeeting,
+      page: () => const TKDismiss(SendMeetingMinutes()),
+    ),
+    GetPage(
         name: routeExploreEvent,
         page: () => const TKDismiss(ExploreEvents()),
         binding: BindingsBuilder(() {
@@ -944,7 +950,8 @@ class Routes {
     ),
     GetPage(
       name: routeDrawerVolunteer,
-      page: () => TKDismiss(ProfileStateVolunteer(isFromDrawer: Get.arguments as bool)),
+      page: () =>
+          TKDismiss(ProfileStateVolunteer(isFromDrawer: Get.arguments as bool)),
     ),
   ];
 }

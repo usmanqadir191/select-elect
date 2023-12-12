@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -26,6 +27,10 @@ class MeetingController extends GetxController {
   Rx<LocalMeetingModel> localCreateMeetingModel = LocalMeetingModel().obs;
   List<GlobalMemberModel>? listOfInvitedMember = [];
   List<GlobalMeetingModel>? globalMeetingList;
+  List<GlobalMeetingModel>? upComingMeetings;
+  List<GlobalMeetingModel>? pastMeetings;
+  GlobalMeetingModel? meetingDetails;
+  String? meetingMinutes;
   GlobalPaginationModel meetingPagination = GlobalPaginationModel();
   ScrollController? meetingScrollController = ScrollController();
   TextEditingController meetingDate = TextEditingController();
@@ -268,10 +273,9 @@ class MeetingController extends GetxController {
             "${Get.find<PartyController>().myPartyDetails?.page?.user?.id} ");
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
-
-      // GlobalProductModel? productModel =
-      //     GlobalProductModel.fromJson(generalResponseModel.data);
-
+      globalMeetingList ??= [];
+      globalMeetingList
+          ?.add(GlobalMeetingModel.fromJson(generalResponseModel.data));
       clearCreatingMeetingLocal();
       Util.dismiss();
       Get.toNamed(routeInvitationSentSuccess);
@@ -299,16 +303,59 @@ class MeetingController extends GetxController {
       GeneralResponseModel? generalResponseModel =
           await MeetingRepository().getMeetingListRepo(pageId ?? "");
       if (generalResponseModel?.status?.success == true) {
-        if (meetingPagination.currentPage == 1) {
+        log("current user id => ${Get.find<UserController>().userModel.value.id!}");
+        if (updatePage == false) {
           globalMeetingList = List<GlobalMeetingModel>.from(generalResponseModel
-              ?.data
-              .map((e) => GlobalMeetingModel.fromJson(e))).toList();
+                  ?.data
+                  .map((e) => GlobalMeetingModel.fromJson(e)))
+              .where((element) =>
+                  element.createdBy ==
+                  Get.find<UserController>().userModel.value.id!)
+              .toList();
+          upComingMeetings = List<GlobalMeetingModel>.from(generalResponseModel
+                  ?.data
+                  .map((e) => GlobalMeetingModel.fromJson(e)))
+              .where((element) =>
+                  element.createdBy !=
+                      Get.find<UserController>().userModel.value.id! &&
+                  isExpired(element.date!, null) == false)
+              .toList();
+          pastMeetings = List<GlobalMeetingModel>.from(generalResponseModel
+                  ?.data
+                  .map((e) => GlobalMeetingModel.fromJson(e)))
+              .where((element) =>
+                  element.createdBy !=
+                      Get.find<UserController>().userModel.value.id! &&
+                  isExpired(element.date!, null) == true)
+              .toList();
           update();
         } else {
+          upComingMeetings ??= [];
+          pastMeetings ??= [];
           globalMeetingList ??= [];
           globalMeetingList?.addAll(List<GlobalMeetingModel>.from(
-              generalResponseModel?.data
-                  .map((e) => GlobalMeetingModel.fromJson(e))).toList());
+                  generalResponseModel?.data
+                      .map((e) => GlobalMeetingModel.fromJson(e)))
+              .where((element) =>
+                  element.createdBy ==
+                  Get.find<UserController>().userModel.value.id!)
+              .toList());
+          upComingMeetings?.addAll(List<GlobalMeetingModel>.from(
+                  generalResponseModel?.data
+                      .map((e) => GlobalMeetingModel.fromJson(e)))
+              .where((element) =>
+                  element.createdBy !=
+                      Get.find<UserController>().userModel.value.id! &&
+                  isExpired(element.date, null) == false)
+              .toList());
+          pastMeetings?.addAll(List<GlobalMeetingModel>.from(
+                  generalResponseModel?.data
+                      .map((e) => GlobalMeetingModel.fromJson(e)))
+              .where((element) =>
+                  element.createdBy !=
+                      Get.find<UserController>().userModel.value.id! &&
+                  isExpired(element.date, null) == true)
+              .toList());
           update();
         }
         if (generalResponseModel?.globalPaginationModel != null) {
@@ -324,6 +371,81 @@ class MeetingController extends GetxController {
     } catch (e) {
       log("exception in get meeting list => ${e.toString()}");
     }
+    globalMeetingList ??= [];
+    upComingMeetings ??= [];
+    pastMeetings ??= [];
+    update();
+  }
+
+  ///get meeting details request
+  getMeetingDetails(int meetingId) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await MeetingRepository().getMeetingDetailRepo(meetingId.toString());
+      if (generalResponseModel?.status?.success == true) {
+        meetingDetails =
+            GlobalMeetingModel.fromJson(generalResponseModel!.data);
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get meeting detail => ${e.toString()}");
+    }
+    meetingDetails ??= GlobalMeetingModel();
+    update();
+  }
+
+  ///delete meeting Request
+  deleteMeetingRequest(int meetingId) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await MeetingRepository().removeMeetingListRepo(meetingId.toString());
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        Get.back();
+        globalMeetingList?.removeWhere((element) => element.id == meetingId);
+        upComingMeetings?.removeWhere((element) => element.id == meetingId);
+        pastMeetings?.removeWhere((element) => element.id == meetingId);
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("exception in delete meeting request => ${e.toString()}");
+    }
+    Util.dismiss();
+    update();
+  }
+
+  ///controller function to meeting minutes to all invitees
+  sendMeetingMinutesRequest(int meetingId, String minutesOfMeeting) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel = await MeetingRepository()
+          .sendMeetingMinutesRepo(meetingId.toString(), minutesOfMeeting);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        Get.back();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("exception in send minutes of meeting request => ${e.toString()}");
+    }
+    Util.dismiss();
     update();
   }
 }

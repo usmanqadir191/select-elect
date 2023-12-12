@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:get/get.dart';
+import 'package:select_elect/controller/meeting_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -19,27 +21,42 @@ class MeetingDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: customAppBar(centerTitle: false, title: AppTexts.meetings, actions: [
-        CommonIconButton(
-          onTap: () {
-            //   Get.toNamed(routeCreateMeeting);
-          },
-          svg: AppAssets.addUserSvg,
-          showBorder: false,
-          iconColor: AppColors.generalPrimary,
-          padding: EdgeInsets.symmetric(horizontal: 0.w),
-        ),
-        CommonPopUpMenuButton(
-          items: const [
-            [AppTexts.deleteMeeting, AppAssets.delete],
-          ],
-          onSelected: (value) async {
-            if (value == 0) {
-              await shareIndent("Joseph R.Biden", "text");
-            }
-          },
-        ),
-      ]),
+      appBar: customAppBar(
+          centerTitle: false,
+          title: AppTexts.meetings,
+          actions: Get.find<MeetingController>().meetingDetails?.createdBy ==
+                  Get.find<UserController>().userModel.value.id
+              ? [
+                  CommonIconButton(
+                    onTap: () {
+                      //   Get.toNamed(routeCreateMeeting);
+                    },
+                    svg: AppAssets.addUserSvg,
+                    showBorder: false,
+                    iconColor: AppColors.generalPrimary,
+                    padding: EdgeInsets.symmetric(horizontal: 0.w),
+                  ),
+                  GetBuilder<MeetingController>(builder: (meetingController) {
+                    return CommonPopUpMenuButton(
+                      items: const [
+                        [
+                          AppTexts.deleteMeeting,
+                          AppAssets.delete,
+                        ],
+                      ],
+                      onSelected: (value) async {
+                        if (value == 0 &&
+                            meetingController.meetingDetails?.meetingId !=
+                                null) {
+                          // await shareIndent("Joseph R.Biden", "text");
+                          meetingController.deleteMeetingRequest(
+                              meetingController.meetingDetails!.id!);
+                        }
+                      },
+                    );
+                  }),
+                ]
+              : []),
       body: DefaultTabController(
         length: 2,
         child: Column(

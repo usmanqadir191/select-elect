@@ -1,5 +1,7 @@
 // ignore_for_file: unnecessary_new
 
+import 'package:select_elect/model/global/timeline_models/post_media.dart';
+
 class GlobalMeetingModel {
   int? id;
   int? userId;
@@ -14,6 +16,8 @@ class GlobalMeetingModel {
   int? createdBy;
   int? updatedBy;
   List<MeetingMembers>? meetingMembers;
+  List<MeetingMembers>? volunteers;
+  List<Medias>? attachments;
   String? createdAt;
   String? updatedAt;
 
@@ -32,7 +36,9 @@ class GlobalMeetingModel {
       this.updatedBy,
       this.meetingMembers,
       this.createdAt,
-      this.updatedAt});
+      this.updatedAt,
+      this.volunteers,
+      this.attachments});
 
   GlobalMeetingModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -50,7 +56,23 @@ class GlobalMeetingModel {
     if (json['meeting_members'] != null) {
       meetingMembers = <MeetingMembers>[];
       json['meeting_members'].forEach((v) {
-        meetingMembers!.add(new MeetingMembers.fromJson(v));
+        if (MeetingMembers.fromJson(v).meetingsPivot != null) {
+          meetingMembers!.add(MeetingMembers.fromJson(v));
+        }
+      });
+    }
+    if (json['meeting_members'] != null) {
+      volunteers = <MeetingMembers>[];
+      json['meeting_members'].forEach((v) {
+        if (MeetingMembers.fromJson(v).meetingsPivot == null) {
+          volunteers!.add(MeetingMembers.fromJson(v));
+        }
+      });
+    }
+    if (json['post_media'] != null) {
+      attachments = [];
+      json['post_media'].forEach((v) {
+        attachments?.add(Medias.fromJson(v));
       });
     }
     createdAt = json['created_at'];

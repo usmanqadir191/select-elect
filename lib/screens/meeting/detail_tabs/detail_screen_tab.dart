@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/meeting_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -8,7 +12,11 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
+import 'package:select_elect/screens/components/common_info_note.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/screens/components/selected_media/selected_image.dart';
+import 'package:select_elect/screens/components/shimmer/job_detail_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -17,148 +25,216 @@ class DetailScreenTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      children: [
-        WidgetSpacer(
-          height: 16.h,
-        ),
-        Text(
-          "Meeting Title",
-          style: AppTextStyle.headingsH5,
-        ),
-        Padding(
-          padding: EdgeInsets.symmetric(vertical: 12.h),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  SvgPicture.asset(
-                    AppAssets.urlLinkSvg,
-                    width: 16.h,
-                    height: 16.h,
-                  ),
-                  WidgetSpacer(
-                    width: 16.h,
-                  ),
-                  Text(
-                    "zoom.us",
-                    style: AppTextStyle.bodyNormalRegular,
-                  ),
-                ],
-              ),
-              SvgPicture.asset(
-                AppAssets.arrowForward,
-                width: 16.h,
-                height: 16.h,
-                fit: BoxFit.scaleDown,
-              ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: EdgeInsets.symmetric(vertical: 12.h),
-          child: Row(
-            children: [
-              SvgPicture.asset(
-                AppAssets.clockSvg,
-                width: 16.h,
-                height: 16.h,
-              ),
-              WidgetSpacer(
-                width: 16.h,
-              ),
-              Text(
-                "23 Oct at 12:00 PM – 1:00 AM",
-                style: AppTextStyle.bodyNormalRegular,
-              ),
-            ],
-          ),
-        ),
-        WidgetSpacer(
-          height: 16.h,
-        ),
-        MainButton(
-          title: AppTexts.sendMeetingMinut,
-          isActive: true,
-          onTap: () {},
-        ),
-        Container(
-          margin: EdgeInsets.symmetric(vertical: 8.h),
-          child: MainButtonWithIcon(
-            onTap: () {},
-            title: AppTexts.editMeeting,
-            iconPath: AppAssets.editSvg,
-            isOutlined: true,
-            isActive: true,
-            isBefore: true,
-            iconHeight: 15.94.h,
-            iconWidth: 15.94.w,
-            mainAxisAlignment: MainAxisAlignment.center,
-          ),
-        ),
-        WidgetSpacer(
-          height: 12.h,
-        ),
-        Text(
-          AppTexts.hostedBy,
-          style: AppTextStyle.bodySmallBold
-              .copyWith(color: AppColors.generalSecondary),
-        ),
-        Container(
-          margin: EdgeInsets.symmetric(vertical: 8.h),
-          child: Row(
-            children: [
-              ClipOval(
-                child: CommonCacheNetworkLetter(
-                  imgUrl: addBaseUrlToImagePath(""),
-                  width: 48.h,
-                  height: 48.h,
-                  errorImg: splitFullNameToFirstAndLastName("Samra Shafie"),
-                  isPending: false,
+    return GetBuilder<MeetingController>(builder: (meetingController) {
+      return SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (meetingController.meetingDetails == null)
+              const JobDetailShimmer()
+            else if (meetingController.meetingDetails != null &&
+                meetingController.meetingDetails?.id == null)
+              const NoDataFound(
+                  title: AppTexts.meetingDetailsNotFound,
+                  subTitle: AppTexts.meetingDetailsNotFoundDescription)
+            else
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.sp),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    Text(
+                      meetingController.meetingDetails!.meetingAgenda!,
+                      style: AppTextStyle.headingsH5,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              SvgPicture.asset(
+                                AppAssets.urlLinkSvg,
+                                width: 16.h,
+                                height: 16.h,
+                              ),
+                              WidgetSpacer(
+                                width: 16.h,
+                              ),
+                              Text(
+                                "zoom.us",
+                                style: AppTextStyle.bodyNormalRegular,
+                              ),
+                            ],
+                          ),
+                          SvgPicture.asset(
+                            AppAssets.arrowForward,
+                            width: 16.h,
+                            height: 16.h,
+                            fit: BoxFit.scaleDown,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(
+                            AppAssets.clockSvg,
+                            width: 16.h,
+                            height: 16.h,
+                          ),
+                          WidgetSpacer(
+                            width: 16.h,
+                          ),
+                          Text(
+                            "23 Oct at 12:00 PM – 1:00 AM",
+                            style: AppTextStyle.bodyNormalRegular,
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (Get.find<MeetingController>()
+                            .meetingDetails
+                            ?.createdBy ==
+                        Get.find<UserController>().userModel.value.id)
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                    if (meetingController.meetingDetails?.meetingMinutes !=
+                        null)
+                      CommonInfoNote(
+                          title: AppTexts.meetingMinutes,
+                          description: meetingController.meetingMinutes)
+                    else if (Get.find<MeetingController>()
+                            .meetingDetails
+                            ?.createdBy ==
+                        Get.find<UserController>().userModel.value.id)
+                      MainButton(
+                        title: AppTexts.sendMeetingMinut,
+                        isActive: true,
+                        onTap: () {
+                          Get.toNamed(routeSendMinutesOfMeeting);
+                        },
+                      ),
+                    if (Get.find<MeetingController>()
+                            .meetingDetails
+                            ?.createdBy ==
+                        Get.find<UserController>().userModel.value.id)
+                      Container(
+                        margin: EdgeInsets.symmetric(vertical: 8.h),
+                        child: MainButtonWithIcon(
+                          onTap: () {},
+                          title: AppTexts.editMeeting,
+                          iconPath: AppAssets.editSvg,
+                          isOutlined: true,
+                          isActive: true,
+                          isBefore: true,
+                          iconHeight: 15.94.h,
+                          iconWidth: 15.94.w,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                        ),
+                      ),
+                    WidgetSpacer(
+                      height: 12.h,
+                    ),
+                    Text(
+                      AppTexts.hostedBy,
+                      style: AppTextStyle.bodySmallBold
+                          .copyWith(color: AppColors.generalSecondary),
+                    ),
+                    Container(
+                      margin: EdgeInsets.symmetric(vertical: 8.h),
+                      child: Row(
+                        children: [
+                          ClipOval(
+                            child: CommonCacheNetworkLetter(
+                              imgUrl: addBaseUrlToImagePath(""),
+                              width: 48.h,
+                              height: 48.h,
+                              errorImg: splitFullNameToFirstAndLastName(
+                                  "Samra Shafie"),
+                              isPending: false,
+                            ),
+                          ),
+                          WidgetSpacer(
+                            width: 16.w,
+                          ),
+                          Text(
+                            "Cory Skinner (you)",
+                            style: AppTextStyle.bodySmallMedium,
+                          )
+                        ],
+                      ),
+                    ),
+                    WidgetSpacer(
+                      height: 12.h,
+                    ),
+                    Text(AppTexts.aboutTheMeeting,
+                        style: AppTextStyle.headingsH5),
+                    WidgetSpacer(
+                      height: 8.h,
+                    ),
+                    GeneralExpandableText(
+                      max: (meetingController
+                                      .meetingDetails?.description?.length ??
+                                  0) <
+                              150
+                          ? 1
+                          : 0.260,
+                      text: meetingController.meetingDetails?.description,
+                      isExpanded: false,
+                      mainTextStyle: AppTextStyle.bodyNormalRegular,
+                      onTap: () {
+                        //homeController.updatePoliticianAboutSeeMore(true);
+                      },
+                      lessOnTap: () {
+                        //homeController.updatePoliticianAboutSeeMore(false);
+                      },
+                    ),
+                    WidgetSpacer(
+                      height: 12.h,
+                    ),
+                    Text(AppTexts.attachments, style: AppTextStyle.headingsH5),
+                    WidgetSpacer(
+                      height: 8.h,
+                    ),
+                    GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            mainAxisExtent: 140.h,
+                            crossAxisSpacing: 8.h,
+                            mainAxisSpacing: 8.h),
+                        itemBuilder: (BuildContext context, int index) {
+                          return ImageSelectedWidget(
+                            showDownload: true,
+                            networkImagePath: meetingController
+                                .meetingDetails!.attachments![index].mediaPath,
+                            previewOnTap: () {
+                              ///TODO of meeting media preview
+                            },
+                            onTap: () async {},
+                          );
+                        },
+                        itemCount: meetingController
+                                .meetingDetails?.attachments?.length ??
+                            0),
+                    WidgetSpacer(
+                      height: 30.h,
+                    ),
+                  ],
                 ),
               ),
-              WidgetSpacer(
-                width: 16.w,
-              ),
-              Text(
-                "Cory Skinner (you)",
-                style: AppTextStyle.bodySmallMedium,
-              )
-            ],
-          ),
+          ],
         ),
-        WidgetSpacer(
-          height: 12.h,
-        ),
-        Text(AppTexts.aboutTheMeeting, style: AppTextStyle.headingsH5),
-        WidgetSpacer(
-          height: 8.h,
-        ),
-        GeneralExpandableText(
-          max:
-              "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously"
-                          .length <
-                      150
-                  ? 1
-                  : 0.260,
-          text:
-              "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously ",
-          isExpanded: false,
-          mainTextStyle: AppTextStyle.bodyNormalRegular,
-          onTap: () {
-            //homeController.updatePoliticianAboutSeeMore(true);
-          },
-          lessOnTap: () {
-            //homeController.updatePoliticianAboutSeeMore(false);
-          },
-        ),
-        WidgetSpacer(
-          height: 12.h,
-        ),
-        Text(AppTexts.attachments, style: AppTextStyle.headingsH5),
-      ],
-    );
+      );
+    });
   }
 }

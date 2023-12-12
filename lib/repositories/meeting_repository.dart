@@ -35,17 +35,24 @@ class MeetingRepository extends ApiHelper {
       List<File> files = [];
       for (int i = 0; i < (localMeetingModel.meetingMedia?.length ?? 0); i++) {
         fields.addAll({
-          "media[$i][media_type]": localMeetingModel.meetingMedia![i].mediaType!.name
+          "media[$i][media_type]":
+              localMeetingModel.meetingMedia![i].mediaType!.name
         });
         files.add(localMeetingModel.meetingMedia![i].mediaFile!);
       }
 
-      for (int i = 0; i < (localMeetingModel.invitationList?.length ?? 0); i++) {
-        fields.addAll({"meeting_members[$i]": localMeetingModel.invitationList![i]});
+      for (int i = 0;
+          i < (localMeetingModel.invitationList?.length ?? 0);
+          i++) {
+        fields.addAll(
+            {"meeting_members[$i]": localMeetingModel.invitationList![i]});
       }
 
       var data = await CommonRepository().createPostMultiPartRequest(
-          super.getApiUrls()[addMeeting]!, super.getAuthHeader(), files, fields);
+          super.getApiUrls()[addMeeting]!,
+          super.getAuthHeader(),
+          files,
+          fields);
       return GeneralResponseModel.fromJson(data);
     } catch (e) {
       log("exception in create meeting request => ${e.toString()}");
@@ -67,14 +74,46 @@ class MeetingRepository extends ApiHelper {
     }
   }
 
+  ///Get Meeting detail repo
+  Future<GeneralResponseModel?> getMeetingDetailRepo(String meetingId) async {
+    try {
+      dynamic resultData = await super.get(
+          "get meeting detail",
+          Uri.parse("${super.getApiUrls()[showMeeting]!}$meetingId"),
+          super.getAuthHeader());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("get meeting details repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+
   ///remove Meeting repo
   Future<GeneralResponseModel?> removeMeetingListRepo(String id) async {
     try {
-      dynamic resultData = await super.delete("remove meetings",
-          Uri.parse("${super.getApiUrls()[removeMeetings]!}/$id"), super.getAuthHeader());
+      dynamic resultData = await super.delete(
+          "remove meetings",
+          Uri.parse("${super.getApiUrls()[removeMeetings]!}/$id"),
+          super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete meeting repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///repo function to send meeting minutes to all invitees
+  Future<GeneralResponseModel?> sendMeetingMinutesRepo(
+      String meetingId, String minutesOfMeeting) async {
+    try {
+      dynamic resultData = await super.post("send meeting minutes",
+          super.getApiUrls()[sendMeetingMinutes]!, super.getAuthHeader(), {
+        "meeting_id": int.parse(meetingId),
+        "meeting_minutes": minutesOfMeeting
+      });
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in send meeting minutes repo => ${e.toString()}");
       return null;
     }
   }

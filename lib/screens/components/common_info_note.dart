@@ -12,6 +12,7 @@ class CommonInfoNote extends StatelessWidget {
   final Widget? trailing;
   final Function()? onTap;
   final Color? backgroundColor;
+  final bool? isHavingMargin;
 
   const CommonInfoNote(
       {super.key,
@@ -20,7 +21,8 @@ class CommonInfoNote extends StatelessWidget {
       this.onTap,
       this.description,
       this.imagePath,
-      this.backgroundColor});
+      this.backgroundColor,
+      this.isHavingMargin = false});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,9 @@ class CommonInfoNote extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          margin: EdgeInsets.symmetric(horizontal: 16.h, vertical: 8.h),
+          margin: EdgeInsets.symmetric(
+              horizontal: isHavingMargin! ? 16.h : 0,
+              vertical: isHavingMargin! ? 8.h : 0),
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           decoration: BoxDecoration(
               color: backgroundColor ?? AppColors.primary100,

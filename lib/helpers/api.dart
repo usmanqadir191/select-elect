@@ -199,6 +199,7 @@ class ApiHelper {
   ///Meeting
   String addMeeting = "meetings";
   String getMeetings = "meetings";
+  String showMeeting = "meetings/";
   String removeMeetings = "meetings";
   String sendMeetingMinutes = "send-meeting-minutes";
 
@@ -371,6 +372,7 @@ class ApiHelper {
       ///Meeting
       addMeeting: Uri.parse("$baseURL/$addMeeting"),
       getMeetings: Uri.parse("$baseURL/$getMeetings"),
+      showMeeting: Uri.parse("$baseURL/$showMeeting"),
       removeMeetings: Uri.parse("$baseURL/$removeMeetings"),
       sendMeetingMinutes: Uri.parse("$baseURL/$sendMeetingMinutes"),
     };

@@ -7,6 +7,7 @@ class NoDataFound extends StatelessWidget {
   final String title;
   final String subTitle;
   final double? titleSize;
+
   const NoDataFound({
     Key? key,
     required this.title,
@@ -22,8 +23,8 @@ class NoDataFound extends StatelessWidget {
       children: [
         Text(
           title,
-          style:
-              AppTextStyle.headingsH5.copyWith(fontSize: titleSize ?? 24.sp, height: 1.6),
+          style: AppTextStyle.headingsH5
+              .copyWith(fontSize: titleSize ?? 16.sp, height: 1.6),
           textAlign: TextAlign.center,
         ),
         Text(

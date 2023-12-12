@@ -18,6 +18,7 @@ class ImageSelectedWidget extends StatelessWidget {
   final String? networkImagePath;
   final Function()? onTap;
   final Function()? previewOnTap;
+  final bool? showDownload;
 
   const ImageSelectedWidget(
       {Key? key,
@@ -26,7 +27,8 @@ class ImageSelectedWidget extends StatelessWidget {
       this.image,
       this.onTap,
       this.previewOnTap,
-      this.networkImagePath})
+      this.networkImagePath,
+      this.showDownload = false})
       : super(key: key);
 
   @override
@@ -56,7 +58,8 @@ class ImageSelectedWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(kBorderRadius8),
                     image: DecorationImage(
-                        image: NetworkImage(addBaseUrlToImagePath(networkImagePath)),
+                        image: NetworkImage(
+                            addBaseUrlToImagePath(networkImagePath)),
                         fit: BoxFit.cover),
                   ),
                 ),
@@ -65,9 +68,11 @@ class ImageSelectedWidget extends StatelessWidget {
           return Padding(
             padding: EdgeInsets.all(8.h),
             child: CommonIconButton(
-                svg: AppAssets.delete,
+                svg: showDownload! ? AppAssets.download : AppAssets.delete,
                 boxShape: BoxShape.circle,
-                fillColor: AppColors.statesError100,
+                fillColor: showDownload!
+                    ? AppColors.primary100
+                    : AppColors.statesError100,
                 onTap: onTap ?? () {}),
           );
         }),

@@ -42,7 +42,9 @@ class CommonIconButton extends StatelessWidget {
               EdgeInsets.only(top: 12.h, bottom: 11.h, left: 10.w, right: 10.w),
           decoration: BoxDecoration(
               color: fillColor,
-              border: showBorder! ? Border.all(color: AppColors.generalTertiary) : null,
+              border: showBorder!
+                  ? Border.all(color: AppColors.generalTertiary)
+                  : null,
               shape: boxShape ?? BoxShape.rectangle,
               borderRadius: boxShape == BoxShape.circle
                   ? null
@@ -51,7 +53,7 @@ class CommonIconButton extends StatelessWidget {
             svg,
             height: iconSize ?? 20.h,
             width: iconSize ?? 20.w,
-            fit: BoxFit.scaleDown,
+            fit: BoxFit.contain,
             color: iconColor,
           )),
     );

@@ -35,7 +35,7 @@ class _PollSampleState extends State<PollSample> {
       crossAxisAlignment: CrossAxisAlignment.start,
       key: ValueKey(widget.globalTimelineModel!.id!),
       children: [
-        if (isPollEnded(widget.globalTimelineModel!.expirationDate!,
+        if (isExpired(widget.globalTimelineModel!.expirationDate!,
             widget.globalTimelineModel!.expirationTime!))
           Padding(
             padding: EdgeInsets.symmetric(vertical: 12.h),
@@ -83,7 +83,7 @@ class _PollSampleState extends State<PollSample> {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(7.r),
                   onTap: () {
-                    if (isPollEnded(widget.globalTimelineModel!.expirationDate!,
+                    if (isExpired(widget.globalTimelineModel!.expirationDate!,
                             widget.globalTimelineModel!.expirationTime!) ==
                         false) {
                       widget.onVote!(pollOption);
@@ -141,7 +141,7 @@ class _PollSampleState extends State<PollSample> {
                                     .poleAnswers!
                                     .where((element) => element.isVoted == 1)
                                     .isNotEmpty ||
-                                isPollEnded(
+                                isExpired(
                                     widget.globalTimelineModel!.expirationDate!,
                                     widget
                                         .globalTimelineModel!.expirationTime!))
@@ -165,7 +165,7 @@ class _PollSampleState extends State<PollSample> {
             Text('${widget.globalTimelineModel!.votesCount ?? 0} Votes',
                 style: AppTextStyle.captionRegular.copyWith(
                     fontSize: 12.sp, color: AppColors.generalSecondary)),
-            if (isPollEnded(widget.globalTimelineModel!.expirationDate!,
+            if (isExpired(widget.globalTimelineModel!.expirationDate!,
                     widget.globalTimelineModel!.expirationTime!) ==
                 false)
               Expanded(
