@@ -36,7 +36,7 @@ class AddToCartButton extends StatelessWidget {
                     padding ?? EdgeInsets.symmetric(vertical: 10.h, horizontal: 14.w),
                 child: SvgPicture.asset(
                   AppAssets.minusSvg,
-                  color: AppColors.generalPrimary,
+                  // color: AppColors.generalPrimary,
                   width: 12.w,
                   height: 12.w,
                 ),
@@ -55,8 +55,8 @@ class AddToCartButton extends StatelessWidget {
                 padding:
                     padding ?? EdgeInsets.symmetric(vertical: 10.h, horizontal: 14.w),
                 child: SvgPicture.asset(
-                  AppAssets.add,
-                  color: AppColors.generalPrimary,
+                  AppAssets.addDarkSvg,
+                  //color: AppColors.generalPrimary,
                   width: 12.w,
                   height: 12.w,
                 ),

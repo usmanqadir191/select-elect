@@ -20,9 +20,7 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class BusinessSearch extends StatelessWidget {
-  BusinessSearch({super.key});
-
-  TextEditingController searchText = TextEditingController();
+  const BusinessSearch({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -42,16 +40,18 @@ class BusinessSearch extends StatelessWidget {
               hintText: "Search Business",
               showLabel: false,
               disableBorder: true,
-              controller: searchText,
+              controller: vendorController.businessSearchText,
               prefixSvg: AppAssets.search,
               isDense: true,
               prefixHeight: 10,
               onFieldSubmit: (value) async {
                 await vendorController.getBusinessSearchListingRequest();
               },
-              suffixSvg: searchText.text.isNotEmpty ? AppAssets.cross : null,
+              suffixSvg: vendorController.businessSearchText.text.isNotEmpty
+                  ? AppAssets.cross
+                  : null,
               suffixOnTap: () {
-                searchText.clear();
+                vendorController.businessSearchText.clear();
                 vendorController.businessSearchModel.value.searchKeyWord = null;
                 vendorController.update();
               },
@@ -64,11 +64,11 @@ class BusinessSearch extends StatelessWidget {
                 return null;
               },
               onChanged: (values) {
-                searchText.text = values ?? "";
+                vendorController.businessSearchText.text = values ?? "";
 
                 vendorController.businessSearchModel.value.searchKeyWord = values ?? "";
                 vendorController.update();
-                if (searchText.text.length > 1) {
+                if (vendorController.businessSearchText.text.length > 1) {
                   vendorController.getBusinessSearchListingRequest();
                 }
               },

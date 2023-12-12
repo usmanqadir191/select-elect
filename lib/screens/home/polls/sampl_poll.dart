@@ -47,8 +47,7 @@ class _PollSampleState extends State<PollSample> {
               child: Row(
                 children: [
                   SvgPicture.asset(
-                    AppAssets.info,
-                    color: AppColors.statesError500,
+                    AppAssets.infoRed,
                   ),
                   WidgetSpacer(
                     width: 12.w,
@@ -105,8 +104,7 @@ class _PollSampleState extends State<PollSample> {
                       //  width: 350.w,
                       padding: EdgeInsets.zero,
                       lineHeight: 48.h,
-                      percent: widget
-                              .globalTimelineModel!.pollModel!.poleAnswers!
+                      percent: widget.globalTimelineModel!.pollModel!.poleAnswers!
                               .where((element) => element.isVoted == 1)
                               .isNotEmpty
                           ? pollOption.votes /
@@ -114,12 +112,10 @@ class _PollSampleState extends State<PollSample> {
                           : 0.0,
                       animation: true,
                       backgroundColor: Colors.white,
-                      progressColor: widget
-                                  .globalTimelineModel!.pollModel!.poleAnswers!
+                      progressColor: widget.globalTimelineModel!.pollModel!.poleAnswers!
                                   .where((element) => element.isVoted == 1)
                                   .isNotEmpty &&
-                              widget.globalTimelineModel!.pollModel!
-                                      .poleAnswers!
+                              widget.globalTimelineModel!.pollModel!.poleAnswers!
                                       .where((element) => element.isVoted == 1)
                                       .first
                                       .id
@@ -137,14 +133,11 @@ class _PollSampleState extends State<PollSample> {
                             Container(
                               child: pollOption.title,
                             ),
-                            if (widget.globalTimelineModel!.pollModel!
-                                    .poleAnswers!
+                            if (widget.globalTimelineModel!.pollModel!.poleAnswers!
                                     .where((element) => element.isVoted == 1)
                                     .isNotEmpty ||
-                                isExpired(
-                                    widget.globalTimelineModel!.expirationDate!,
-                                    widget
-                                        .globalTimelineModel!.expirationTime!))
+                                isExpired(widget.globalTimelineModel!.expirationDate!,
+                                    widget.globalTimelineModel!.expirationTime!))
                               Text(
                                 pollOption.votes == 0
                                     ? "0%"
@@ -163,8 +156,8 @@ class _PollSampleState extends State<PollSample> {
         Row(
           children: [
             Text('${widget.globalTimelineModel!.votesCount ?? 0} Votes',
-                style: AppTextStyle.captionRegular.copyWith(
-                    fontSize: 12.sp, color: AppColors.generalSecondary)),
+                style: AppTextStyle.captionRegular
+                    .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary)),
             if (isExpired(widget.globalTimelineModel!.expirationDate!,
                     widget.globalTimelineModel!.expirationTime!) ==
                 false)
@@ -183,8 +176,8 @@ class _PollSampleState extends State<PollSample> {
                     ),
                     Text(
                       "Expires ${DateFormat("MMM d, y").format(DateTime.parse(widget.globalTimelineModel!.expirationDate ?? ""))} at ${DateFormat("h:mm a").format(DateTime.parse("1970-01-01 ${widget.globalTimelineModel!.expirationTime}"))}",
-                      style: AppTextStyle.captionRegular.copyWith(
-                          fontSize: 12.sp, color: AppColors.generalSecondary),
+                      style: AppTextStyle.captionRegular
+                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                     ),
                   ],
                 ),

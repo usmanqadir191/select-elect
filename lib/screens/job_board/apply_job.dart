@@ -10,7 +10,6 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/model/local/job_md/apply_job_model.dart';
 import 'package:select_elect/screens/components/ad_media_placeholder.dart';
 import 'package:select_elect/screens/components/add_more_widget.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
@@ -24,10 +23,7 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class ApplyForJob extends StatelessWidget {
-  ApplyForJob({super.key});
-
-  GlobalKey<FormState> formKey = GlobalKey();
-  ApplyJobModel applyJobModel = ApplyJobModel();
+  const ApplyForJob({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +34,7 @@ class ApplyForJob extends StatelessWidget {
         body: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Form(
-            key: formKey,
+            key: jobController.applyJobFormKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -60,7 +56,7 @@ class ApplyForJob extends StatelessWidget {
                       return simpleValidator(value, null);
                     },
                     onChanged: (value) {
-                      applyJobModel.firstName = value;
+                      jobController.localApplyJob.value.firstName = value;
                     },
                     filled: false),
                 WidgetSpacer(
@@ -73,7 +69,7 @@ class ApplyForJob extends StatelessWidget {
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      applyJobModel.lastName = value;
+                      jobController.localApplyJob.value.lastName = value;
                     },
                     validator: (value) {
                       return simpleValidator(value, null);
@@ -90,13 +86,13 @@ class ApplyForJob extends StatelessWidget {
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      applyJobModel.email = value;
+                      jobController.localApplyJob.value.email = value;
                     },
                     validator: (value) {
                       return emailValidator(value, null);
                     },
                     onChanged: (value) {
-                      applyJobModel.email = value;
+                      jobController.localApplyJob.value.email = value;
                     },
                     filled: false),
                 WidgetSpacer(
@@ -106,8 +102,7 @@ class ApplyForJob extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.phoneNumber,
-                      style: AppTextStyle.bodySmallMedium
-                          .copyWith(fontSize: 14.sp),
+                      style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
                     ),
                     Text(
                       "*",
@@ -125,11 +120,9 @@ class ApplyForJob extends StatelessWidget {
                   decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
                   autofocus: false,
                   textInputAction: TextInputAction.done,
-                  pickerDialogStyle:
-                      PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+                  pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                   inputFormatters: phoneInputFormatters(),
-                  dropdownDecoration:
-                      PhoneFieldWidgets.phoneFieldBoxDecoration(),
+                  dropdownDecoration: PhoneFieldWidgets.phoneFieldBoxDecoration(),
                   validator: (value) {
                     return phoneValidator(value?.completeNumber, null);
                   },
@@ -138,7 +131,7 @@ class ApplyForJob extends StatelessWidget {
                     //     value.number, UserDataEnums.phone);
                   },
                   onSaved: (value) {
-                    applyJobModel.phoneNumber = value?.completeNumber;
+                    jobController.localApplyJob.value.phoneNumber = value?.completeNumber;
                     // authenticationController.updateUserLocaleModel(
                     //     value?.completeNumber, UserDataEnums.phone);
                   },
@@ -152,8 +145,8 @@ class ApplyForJob extends StatelessWidget {
                   isRequired: true,
                   hintText: Text(
                     "e.g. Lawrence",
-                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: stats
                       .map((String item) => DropdownMenuItem<String>(
@@ -166,7 +159,7 @@ class ApplyForJob extends StatelessWidget {
                           ))
                       .toList(),
                   onChanged: (dynamic value) {
-                    applyJobModel.state = value;
+                    jobController.localApplyJob.value.state = value;
                     return null;
                   },
                   validator: (value) {
@@ -182,8 +175,8 @@ class ApplyForJob extends StatelessWidget {
                   isRequired: true,
                   hintText: Text(
                     "e.g. Kansas",
-                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: stats
                       .map((String item) => DropdownMenuItem<String>(
@@ -196,7 +189,7 @@ class ApplyForJob extends StatelessWidget {
                           ))
                       .toList(),
                   onChanged: (dynamic value) {
-                    applyJobModel.city = value;
+                    jobController.localApplyJob.value.city = value;
                     return null;
                   },
                   validator: (value) {
@@ -216,16 +209,14 @@ class ApplyForJob extends StatelessWidget {
                 if (jobController.localApplyJob.value.educationList != null &&
                     jobController.localApplyJob.value.educationList!.isNotEmpty)
                   ListView.builder(
-                      itemCount: (jobController
-                                  .localApplyJob.value.educationList?.length ??
-                              0) +
-                          1,
+                      itemCount:
+                          (jobController.localApplyJob.value.educationList?.length ?? 0) +
+                              1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         if (index ==
-                            jobController
-                                .localApplyJob.value.educationList?.length) {
+                            jobController.localApplyJob.value.educationList?.length) {
                           return AddMoreWidget(
                             title: AppTexts.addEducation,
                             onPressed: () {
@@ -267,8 +258,7 @@ class ApplyForJob extends StatelessWidget {
                     onPressed: () {
                       Util.jobAddEducation();
                     },
-                    padding:
-                        EdgeInsets.symmetric(vertical: 12.h, horizontal: 0.w),
+                    padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 0.w),
                     title: AppTexts.addEducation,
                   ),
                 WidgetSpacer(
@@ -282,19 +272,17 @@ class ApplyForJob extends StatelessWidget {
                   height: 8.h,
                 ),
                 if (jobController.localApplyJob.value.experienceList != null &&
-                    jobController
-                        .localApplyJob.value.experienceList!.isNotEmpty)
+                    jobController.localApplyJob.value.experienceList!.isNotEmpty)
                   ListView.builder(
-                      itemCount: (jobController
-                                  .localApplyJob.value.experienceList?.length ??
-                              0) +
-                          1,
+                      itemCount:
+                          (jobController.localApplyJob.value.experienceList?.length ??
+                                  0) +
+                              1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         if (index ==
-                            jobController
-                                .localApplyJob.value.experienceList?.length) {
+                            jobController.localApplyJob.value.experienceList?.length) {
                           return AddMoreWidget(
                             title: AppTexts.addExperience,
                             onPressed: () {
@@ -336,8 +324,7 @@ class ApplyForJob extends StatelessWidget {
                     onPressed: () {
                       Util.jobAddExperience();
                     },
-                    padding:
-                        EdgeInsets.symmetric(vertical: 12.h, horizontal: 0.w),
+                    padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 0.w),
                     title: AppTexts.addExperience,
                   ),
                 WidgetSpacer(
@@ -347,8 +334,7 @@ class ApplyForJob extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.cvResume,
-                      style: AppTextStyle.bodySmallMedium
-                          .copyWith(fontSize: 14.sp),
+                      style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
                     ),
                     Text(
                       "*",

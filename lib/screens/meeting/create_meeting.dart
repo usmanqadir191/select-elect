@@ -310,10 +310,24 @@ class CreateMeeting extends StatelessWidget {
                         true))
                   AddMediaPlaceholder(
                     onPressed: () async {
-                      List<XFile>? images =
-                          await Util.pickImage(source: ImageSource.gallery);
-                      meetingController
-                          .addedSelectedImagesToCreateMeetingModel(images ?? []);
+                      Util.editProfilePicture(AppTexts.pickImage, () async {
+                        List<XFile>? images =
+                            await Util.pickImage(source: ImageSource.camera);
+                        Get.back();
+                        meetingController
+                            .addedSelectedImagesToCreateMeetingModel(images ?? []);
+                      }, () async {
+                        List<XFile>? images =
+                            await Util.pickImage(source: ImageSource.gallery);
+                        Get.back();
+                        meetingController
+                            .addedSelectedImagesToCreateMeetingModel(images ?? []);
+                      }, closeText: "Close");
+
+                      // List<XFile>? images =
+                      //     await Util.pickImage(source: ImageSource.gallery);
+                      // meetingController
+                      //     .addedSelectedImagesToCreateMeetingModel(images ?? []);
                     },
                     height: 160.h,
                     textStyle: AppTextStyle.bodySmallRegular.copyWith(
@@ -348,10 +362,19 @@ class CreateMeeting extends StatelessWidget {
                                 4) {
                           return AddMediaPlaceholder(
                             onPressed: () async {
-                              List<XFile>? images =
-                                  await Util.pickImage(source: ImageSource.gallery);
-                              meetingController
-                                  .addedSelectedImagesToCreateMeetingModel(images ?? []);
+                              Util.editProfilePicture(AppTexts.pickImage, () async {
+                                List<XFile>? images =
+                                    await Util.pickImage(source: ImageSource.camera);
+                                Get.back();
+                                meetingController.addedSelectedImagesToCreateMeetingModel(
+                                    images ?? []);
+                              }, () async {
+                                List<XFile>? images =
+                                    await Util.pickImage(source: ImageSource.gallery);
+                                Get.back();
+                                meetingController.addedSelectedImagesToCreateMeetingModel(
+                                    images ?? []);
+                              }, closeText: "Close");
                             },
                             height: 160.h,
                             width: 358.w,

@@ -104,8 +104,8 @@ class EditUserProfile extends StatelessWidget {
                     child: CachedNetworkImage(
                       imageUrl: userController.userModel.value.coverImage ?? "",
                       fit: BoxFit.cover,
-                      progressIndicatorBuilder:
-                          (context, url, downloadProgress) => Container(
+                      progressIndicatorBuilder: (context, url, downloadProgress) =>
+                          Container(
                               color: AppColors.generalPlaceHolder,
                               child: const Center(
                                   child: CircularProgressIndicator.adaptive())),
@@ -134,18 +134,14 @@ class EditUserProfile extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (userController.userModel.value.about != null &&
-                            (userController.userModel.value.about?.isNotEmpty ??
-                                false))
+                            (userController.userModel.value.about?.isNotEmpty ?? false))
                           GeneralExpandableText(
                             onTap: () {
                               userController.updateUserAboutSeeMore();
                             },
-                            max:
-                                (userController.userModel.value.about?.length ??
-                                            0) >
-                                        150
-                                    ? 0.4
-                                    : 1,
+                            max: (userController.userModel.value.about?.length ?? 0) > 150
+                                ? 0.4
+                                : 1,
                             lessOnTap: userController.updateUserAboutSeeMore,
                             isExpanded: userController.isSeeMoreAbout.value,
                             text: userController.userModel.value.about ?? "",
@@ -195,8 +191,7 @@ class EditUserProfile extends StatelessWidget {
                 child: Row(
                   children: [
                     SvgPicture.asset(
-                      AppAssets.delete,
-                      color: AppColors.statesError500,
+                      AppAssets.deleteRedSvg,
                     ),
                     WidgetSpacer(
                       width: 8.w,
