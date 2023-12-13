@@ -90,6 +90,7 @@ class CommentWidget extends StatelessWidget {
             padding: EdgeInsets.only(bottom: 8.0.h),
             child: CommentContent(
                 commentModel: comment,
+                isChild: isChild,
                 id: DateTime.now().microsecondsSinceEpoch.toString()),
           );
         });
@@ -214,38 +215,34 @@ class CommentContent extends StatelessWidget {
                       .commentLikesCountOnTap(commentModel!);
                 },
               ),
-              if (isChild == false)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    WidgetSpacer(
-                      width: 20.w,
-                    ),
-                    IconButtonWithCount(
-                      textOnTap: () {
-                        commentsCon.commentsHistoryListing.last
-                            .commentLocaleModel.value.isLongPress = false;
-                        commentsCon.commentsHistoryListing.last
-                            .commentLocaleModel.value.isReply = true;
-                        commentsCon
-                            .commentsHistoryListing
-                            .last
-                            .commentLocaleModel
-                            .value
-                            .parentId = commentModel!.id!;
-                        commentsCon.commentsHistoryListing.last
-                                .commentLocaleModel.value.replyingTo =
-                            "${commentModel?.user?.firstName ?? ""} ${commentModel?.user?.lastName ?? ""}";
-                        commentsCon.update();
-                      },
-                      iconWidth: 20.w,
-                      iconHeight: 17.04.h,
-                      iconPath: AppAssets.comment,
-                      countWithUnit: AppTexts.reply,
-                      color: AppColors.generalSecondary,
-                    ),
-                  ],
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  WidgetSpacer(
+                    width: 20.w,
+                  ),
+                  IconButtonWithCount(
+                    textOnTap: () {
+                      commentsCon.commentsHistoryListing.last.commentLocaleModel
+                          .value.isLongPress = false;
+                      commentsCon.commentsHistoryListing.last.commentLocaleModel
+                          .value.isReply = true;
+                      commentsCon.commentsHistoryListing.last.commentLocaleModel
+                              .value.parentId =
+                          isChild! ? commentModel!.parentId : commentModel!.id!;
+                      commentsCon.commentsHistoryListing.last.commentLocaleModel
+                              .value.replyingTo =
+                          "${commentModel?.user?.firstName ?? ""} ${commentModel?.user?.lastName ?? ""}";
+                      commentsCon.update();
+                    },
+                    iconWidth: 20.w,
+                    iconHeight: 17.04.h,
+                    iconPath: AppAssets.comment,
+                    countWithUnit: AppTexts.reply,
+                    color: AppColors.generalSecondary,
+                  ),
+                ],
+              ),
             ],
           )
         ],

@@ -33,8 +33,8 @@ class GlobalCommentModel {
     deletedAt = json['deleted_at'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    if (json['replies'] != null) {
-      replies = List<GlobalCommentModel>.from(json['replies']!
+    if (json['children'] != null) {
+      replies = List<GlobalCommentModel>.from(json['children']!
           .map((reply) => GlobalCommentModel.fromJson(reply))).toList();
     }
     if (json['user'] != null) {
