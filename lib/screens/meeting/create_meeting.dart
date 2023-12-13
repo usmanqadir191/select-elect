@@ -24,8 +24,7 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class CreateMeeting extends StatelessWidget {
-  CreateMeeting({super.key});
-  GlobalKey<FormState> formKey = GlobalKey();
+  const CreateMeeting({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MeetingController>(builder: (meetingController) {
@@ -58,7 +57,7 @@ class CreateMeeting extends StatelessWidget {
         body: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Form(
-            key: formKey,
+            key: meetingController.createMeetingFormKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

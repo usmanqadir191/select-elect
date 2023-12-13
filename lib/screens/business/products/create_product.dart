@@ -119,7 +119,7 @@ class CreateNewProduct extends StatelessWidget {
                   outerLabelText: AppTexts.productName,
                   isRequired: true,
                   initialText: vendorController.localCreateProduct.value.productName,
-                  hintText: "e.g T-Shirt",
+                  hintText: AppTexts.name,
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     vendorController.addUpProductDetailToLocal(
@@ -145,7 +145,7 @@ class CreateNewProduct extends StatelessWidget {
                 isRequired: true,
                 showLabel: true,
                 filled: false,
-                hintText: "e.g T-Shirt",
+                hintText: AppTexts.egTShirt,
                 contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (String? newValue) {
                   vendorController.categoryController.text = newValue ?? "";
@@ -196,7 +196,7 @@ class CreateNewProduct extends StatelessWidget {
                 isRequired: true,
                 showLabel: true,
                 filled: false,
-                hintText: "e.g Half Sleeves",
+                hintText: AppTexts.egHalfSleeves,
                 contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (String? newValue) {
                   vendorController.subCategoryController.text = newValue ?? "";
@@ -310,7 +310,7 @@ class CreateNewProduct extends StatelessWidget {
                         vendorController
                             .addedSelectedImagesToCreatePostModel(images ?? []);
                       },
-                      closeText: "Close",
+                      closeText: AppTexts.close,
                     );
                   },
                   height: 160.h,
@@ -349,7 +349,6 @@ class CreateNewProduct extends StatelessWidget {
                             Util.editProfilePicture(
                               AppTexts.pickProductsImage,
                               () async {
-                                log("cameraaaa");
                                 List<XFile>? images =
                                     await Util.pickImage(source: ImageSource.camera);
                                 Get.back();
@@ -363,7 +362,7 @@ class CreateNewProduct extends StatelessWidget {
                                 vendorController
                                     .addedSelectedImagesToCreatePostModel(images ?? []);
                               },
-                              closeText: "Close",
+                              closeText: AppTexts.close,
                             );
                           },
                           height: 160.h,

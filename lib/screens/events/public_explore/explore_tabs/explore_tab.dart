@@ -6,6 +6,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/event_widgets/common_event_widget.dart';
+import 'package:select_elect/screens/components/shimmer/event_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class ExploreTab extends StatelessWidget {
@@ -30,8 +31,7 @@ class ExploreTab extends StatelessWidget {
               ),
               Text(
                 AppTexts.seeAll,
-                style: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.secondary500),
+                style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.secondary500),
               ),
             ],
           ),
@@ -39,6 +39,7 @@ class ExploreTab extends StatelessWidget {
         WidgetSpacer(
           height: 16.h,
         ),
+        // EventShimmer(),
         SizedBox(
           height: 414.h,
           child: ListView.builder(

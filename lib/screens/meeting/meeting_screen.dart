@@ -10,20 +10,21 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/meeting/meeting_screen_tabs/manage_meetings.dart';
 import 'package:select_elect/screens/meeting/meeting_screen_tabs/past_meetings.dart';
 import 'package:select_elect/screens/meeting/meeting_screen_tabs/upcoming_meetings.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class MeetingScreen extends StatelessWidget {
-  const MeetingScreen({super.key});
+  final bool? isPrivate;
+  const MeetingScreen({super.key, this.isPrivate});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar:
-          customAppBar(centerTitle: false, title: AppTexts.meetings, actions: [
+      appBar: customAppBar(centerTitle: false, title: AppTexts.meetings, actions: [
         CommonIconButton(
           onTap: () {
             ///TODO fo search from meeting dashboard
@@ -38,15 +39,21 @@ class MeetingScreen extends StatelessWidget {
         ),
         // if (Get.find<PartyController>().partyDetail?.page?.createdBy ==
         //     Get.find<UserController>().userModel.value.id)
-        CommonIconButton(
-          onTap: () {
-            Get.toNamed(routeCreateMeeting);
-          },
-          svg: AppAssets.add,
-          showBorder: false,
-          iconColor: AppColors.generalPrimary,
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-        )
+        if (isPrivate == false)
+          WidgetSpacer(
+            width: 16.w,
+          ),
+
+        if (isPrivate == true)
+          CommonIconButton(
+            onTap: () {
+              Get.toNamed(routeCreateMeeting);
+            },
+            svg: AppAssets.add,
+            showBorder: false,
+            iconColor: AppColors.generalPrimary,
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+          ),
       ]),
       body: DefaultTabController(
         length: 3,

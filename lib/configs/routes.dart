@@ -762,7 +762,7 @@ class Routes {
     ),
     GetPage(
       name: routeCreateJob,
-      page: () => TKDismiss(CreateJob()),
+      page: () => const TKDismiss(CreateJob()),
     ),
     GetPage(
       name: routeApplyJob,
@@ -860,13 +860,15 @@ class Routes {
     ),
     GetPage(
         name: routeMeetingScreen,
-        page: () => const TKDismiss(MeetingScreen()),
+        page: () => TKDismiss(MeetingScreen(
+              isPrivate: Get.arguments as bool,
+            )),
         binding: BindingsBuilder(() {
           Get.put(MeetingController());
         })),
     GetPage(
       name: routeCreateMeeting,
-      page: () => TKDismiss(CreateMeeting()),
+      page: () => const TKDismiss(CreateMeeting()),
     ),
     GetPage(
       name: routeAddInvitees,

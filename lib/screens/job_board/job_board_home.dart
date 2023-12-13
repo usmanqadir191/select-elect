@@ -47,8 +47,7 @@ class JobBoardHome extends StatelessWidget {
           child: Column(
             children: [
               commonTabBar(userJobBoardTabs,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
               Expanded(
                 child: Container(
                   color: AppColors.background,
@@ -61,7 +60,7 @@ class JobBoardHome extends StatelessWidget {
                             ))
                           : jobController.globalMyListOfJob!.isEmpty
                               ? const NoDataFound(
-                                  title: "No jobs founds", subTitle: "")
+                                  title: AppTexts.noJobFound, subTitle: "")
                               : const JobBoardExplore(),
                       const JobBoardApplied(),
                       const MyCV(),

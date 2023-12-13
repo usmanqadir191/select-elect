@@ -75,10 +75,8 @@ class ProductsListing extends StatelessWidget {
                       businessController.globalProductList!.isEmpty)
                     Center(
                       child: NoDataFound(
-                          title: "No product found",
-                          subTitle: fromProfile == true
-                              ? "Tap on plus button to add products"
-                              : ""),
+                          title: AppTexts.noProductFound,
+                          subTitle: fromProfile == true ? AppTexts.tapToAddProducts : ""),
                     ),
                   WidgetSpacer(height: 12.h),
                   if (businessController.globalTopProductList.isNotEmpty ||

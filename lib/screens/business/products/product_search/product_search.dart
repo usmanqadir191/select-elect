@@ -30,7 +30,7 @@ class ProductsSearch extends StatelessWidget {
             },
             titleWidget: CommonTextFieldNewWithLabel(
               outerLabelText: "",
-              hintText: "Search Products",
+              hintText: AppTexts.searchProduct,
               controller: vendorController.productSearchText,
               showLabel: false,
               disableBorder: true,
@@ -137,8 +137,8 @@ class ProductsSearch extends StatelessWidget {
                   : vendorController.globalSearchProductList!.isEmpty
                       ? const Expanded(
                           child: NoDataFound(
-                              title: "No Data Found ",
-                              subTitle: "We cannot find any matches for you search term"),
+                              title: AppTexts.noProductFound,
+                              subTitle: AppTexts.weCannotFindForYouSearchTerm),
                         )
                       : Expanded(
                           child: GridView.builder(
@@ -179,18 +179,6 @@ class ProductsSearch extends StatelessWidget {
                                 );
                               }),
                         ),
-            // else
-            //   vendorController.localProductSearch.value.minPrice != null &&
-            //           vendorController.localProductSearch.value.maxPrice != null &&
-            //           vendorController.localProductSearch.value.productName != null &&
-            //           vendorController.localProductSearch.value.categoryId != null &&
-            //           vendorController.localProductSearch.value.subCategoryId != null
-            //       ? Expanded(
-            //           child: NoDataFound(
-            //               title: "No Product Found",
-            //               subTitle: "We cannot find any matches for you search term"),
-            //         )
-            //       : SizedBox()
           ],
         ),
       );

@@ -47,9 +47,6 @@ class JobPostSuccess extends StatelessWidget {
               width: 118.w,
               child: MainButton(
                   onTap: () {
-                    // partyController.currentStep.value = 1;
-                    // partyController.update();
-                    // Get.back();
                     Get.back();
                     Get.back();
                   },
