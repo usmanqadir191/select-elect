@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:date_format/date_format.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_event/local_add_event.dart';
@@ -9,22 +10,27 @@ class EventRepository extends ApiHelper {
   ///
   /// Repo function to create new event
   Future<GeneralResponseModel?> createEventRepo(
-      LocalAddEvent localAddEvent, String userId) async {
+      LocalAddEvent localAddEvent, int userId) async {
     try {
       dynamic resultData = await super.post(
           "createEvent",
           super.getApiUrls()[createEvent]!,
           super.getAuthHeader(), <String, dynamic>{
         "title": localAddEvent.eventName,
+        "user_id": userId,
         "category_id": localAddEvent.category!.id,
         "party_affiliation_id": localAddEvent.partyAffiliation!.id,
         "address": localAddEvent.location,
         "level_id": localAddEvent.politicalLevel!.id,
         "description": localAddEvent.description,
-        "start_date": localAddEvent.startDate,
-        "end_date": localAddEvent.endDate,
-        "start_time": localAddEvent.startTime,
-        "end_time": localAddEvent.endTime
+        "start_date": formatDate(
+            DateTime.parse(localAddEvent.startDate!), [yyyy, "-", mm, "-", dd]),
+        "end_date": formatDate(
+            DateTime.parse(localAddEvent.endDate!), [yyyy, "-", mm, "-", dd]),
+        "start_time":
+            "${localAddEvent.startTime?.hour}:${localAddEvent.startTime?.minute}:00",
+        "end_time":
+            "${localAddEvent.endTime?.hour}:${localAddEvent.endTime?.minute}:00"
       });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -36,11 +42,14 @@ class EventRepository extends ApiHelper {
   ///Get events listing repo
   ///
   ///Repo function to get events listing
-  Future<GeneralResponseModel?> getEventsListingRepo(String id) async {
+  Future<GeneralResponseModel?> getEventsListingRepo(int? id,
+      {int page = 1, int isPublic = 1}) async {
     try {
       dynamic resultData = await super.get(
           "get events list",
-          Uri.parse("${super.getApiUrls()[getEvents]!}?user_id=$id"),
+          Uri.parse("${super.getApiUrls()[getEvents]!}?user_id=$id").replace(
+              queryParameters: super
+                  .getEventsQueryParams(id, page: page, isPublic: isPublic)),
           super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {

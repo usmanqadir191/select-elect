@@ -1,3 +1,4 @@
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -5,13 +6,14 @@ import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class EventSchedule extends StatelessWidget {
   final bool? showAppBar;
+
   const EventSchedule({super.key, this.showAppBar});
 
   @override
@@ -20,7 +22,8 @@ class EventSchedule extends StatelessWidget {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: showAppBar == true
-            ? customAppBar(showBackButton: true, title: "name", centerTitle: false)
+            ? customAppBar(
+                showBackButton: true, title: "name", centerTitle: false)
             : null,
         body: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -44,23 +47,30 @@ class EventSchedule extends StatelessWidget {
                     Expanded(
                       child: CommonTextFieldNewWithLabel(
                           outerLabelText: AppTexts.startDate,
-                          isRequired: false,
+                          controller: eventController.eventStartDate,
+                          isRequired: true,
                           hintText: "19 Oct, 2023",
-                          // initialText:
-                          //     vendorController.localAddVendor.value.vendorDetailModel?.vendorName,
                           enabled: true,
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                          onSaved: (value) {
-                            eventController.addUpEventScheduleToLocalModel(
-                                value, AddEventScheduleEnum.startDate);
+                          readOnly: true,
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12.w, vertical: 12.h),
+                          onTap: () async {
+                            DateTime? datetime =
+                                await openCalenderToSelectDate(context, null);
+                            if (datetime != null) {
+                              eventController.localAddEvent.value.startDate =
+                                  datetime.toString();
+                              eventController.localAddEvent.value.endDate =
+                                  null;
+                              eventController.eventEndDate.text = "";
+                              eventController.eventStartDate.text = formatDate(
+                                  datetime, [dd, " ", M, ", ", yyyy]);
+                              eventController.update();
+                            }
                           },
                           validator: (value) {
-                            return null;
-                          },
-                          onChanged: (value) {
-                            eventController.addUpEventScheduleToLocalModel(
-                                value, AddEventScheduleEnum.startDate);
+                            return simpleValidator(
+                                eventController.eventStartDate.text, null);
                           },
                           filled: false),
                     ),
@@ -70,23 +80,30 @@ class EventSchedule extends StatelessWidget {
                     Expanded(
                       child: CommonTextFieldNewWithLabel(
                           outerLabelText: AppTexts.endDate,
-                          isRequired: false,
+                          controller: eventController.eventEndDate,
+                          isRequired: true,
                           hintText: "20 Oct, 2023",
-                          // initialText:
-                          //     vendorController.localAddVendor.value.vendorDetailModel?.vendorName,
                           enabled: true,
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                          onSaved: (value) {
-                            eventController.addUpEventScheduleToLocalModel(
-                                value, AddEventScheduleEnum.endDate);
+                          readOnly: true,
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12.w, vertical: 12.h),
+                          onTap: () async {
+                            DateTime? datetime = await openCalenderToSelectDate(
+                                context,
+                                DateTime.parse(eventController
+                                        .localAddEvent.value.startDate ??
+                                    DateTime.now().toString()));
+                            if (datetime != null) {
+                              eventController.localAddEvent.value.endDate =
+                                  datetime.toString();
+                              eventController.eventEndDate.text = formatDate(
+                                  datetime, [dd, " ", M, ", ", yyyy]);
+                              eventController.update();
+                            }
                           },
                           validator: (value) {
-                            return null;
-                          },
-                          onChanged: (value) {
-                            eventController.addUpEventScheduleToLocalModel(
-                                value, AddEventScheduleEnum.endDate);
+                            return simpleValidator(
+                                eventController.eventEndDate.text, null);
                           },
                           filled: false),
                     ),
@@ -100,23 +117,30 @@ class EventSchedule extends StatelessWidget {
                     Expanded(
                       child: CommonTextFieldNewWithLabel(
                           outerLabelText: AppTexts.startTime,
-                          isRequired: false,
+                          controller: eventController.startTime,
+                          isRequired: true,
                           hintText: "12:00 PM",
-                          // initialText:
-                          //     vendorController.localAddVendor.value.vendorDetailModel?.vendorName,
                           enabled: true,
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                          onSaved: (value) {
-                            eventController.addUpEventScheduleToLocalModel(
-                                value, AddEventScheduleEnum.startTime);
+                          readOnly: true,
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12.w, vertical: 12.h),
+                          onTap: () async {
+                            TimeOfDay? startTime = await openTimePicker(
+                                context,
+                                true,
+                                eventController.localAddEvent.value.startTime);
+                            if (startTime != null) {
+                              eventController.startTime.text =
+                                  // ignore: use_build_context_synchronously
+                                  functionToFormatTheTime(
+                                      startTime, context, false);
+                              eventController.localAddEvent.value.startTime =
+                                  startTime;
+                            }
                           },
                           validator: (value) {
-                            return null;
-                          },
-                          onChanged: (value) {
-                            eventController.addUpEventScheduleToLocalModel(
-                                value, AddEventScheduleEnum.startTime);
+                            return simpleValidator(
+                                eventController.startTime.text, null);
                           },
                           filled: false),
                     ),
@@ -126,23 +150,31 @@ class EventSchedule extends StatelessWidget {
                     Expanded(
                       child: CommonTextFieldNewWithLabel(
                           outerLabelText: AppTexts.endTime,
-                          isRequired: false,
+                          controller: eventController.endTime,
+                          isRequired: true,
                           hintText: "20 Oct, 2023",
-                          // initialText:
-                          //     vendorController.localAddVendor.value.vendorDetailModel?.vendorName,
                           enabled: true,
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                          onSaved: (value) {
-                            eventController.addUpEventScheduleToLocalModel(
-                                value, AddEventScheduleEnum.endTime);
+                          readOnly: true,
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12.w, vertical: 12.h),
+                          onTap: () async {
+                            TimeOfDay? endTime = await openTimePicker(
+                                context,
+                                false,
+                                eventController.localAddEvent.value.startTime);
+                            if (endTime != null) {
+                              eventController.endTime.text =
+                                  // ignore: use_build_context_synchronously
+                                  functionToFormatTheTime(
+                                      endTime, context, false);
+                              eventController.localAddEvent.value.endTime =
+                                  endTime;
+                            }
+                            eventController.update();
                           },
                           validator: (value) {
-                            return null;
-                          },
-                          onChanged: (value) {
-                            eventController.addUpEventScheduleToLocalModel(
-                                value, AddEventScheduleEnum.endTime);
+                            return simpleValidator(
+                                eventController.endTime.text, null);
                           },
                           filled: false),
                     ),

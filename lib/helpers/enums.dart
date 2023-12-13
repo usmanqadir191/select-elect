@@ -196,3 +196,5 @@ enum TimelineTypeEnums {
   EventTimeline,
   Search,
 }
+
+enum CategoryType { product, event }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -11,18 +10,28 @@ import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/events/manage_events/my_events.dart';
-
+import 'package:select_elect/screens/events/public_explore/explore_tabs/explore_tab.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class EventScreen extends StatelessWidget {
-  const EventScreen({super.key});
+  final int index;
+
+  const EventScreen({super.key, required this.index});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: customAppBar(centerTitle: false, title: AppTexts.event, actions: [
-        SvgPicture.asset(AppAssets.search),
+        CommonIconButton(
+          onTap: () {
+            ///TODO of events search
+          },
+          svg: AppAssets.search,
+          showBorder: false,
+          iconColor: AppColors.generalPrimary,
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+        ),
         WidgetSpacer(
           width: 16.w,
         ),
@@ -45,11 +54,10 @@ class EventScreen extends StatelessWidget {
             Expanded(
               child: Container(
                 color: AppColors.background,
-                child: TabBarView(
+                child: const TabBarView(
                   children: [
-                    // ExploreTab(),
-                    Container(),
-                    const MyEvents(),
+                    ExploreTab(),
+                    MyEvents(),
                   ],
                 ),
               ),

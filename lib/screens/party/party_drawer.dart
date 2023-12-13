@@ -4,8 +4,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/volunteers_data_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -57,7 +60,33 @@ class PartyDrawer extends StatelessWidget {
                               iconSvg: AppAssets.eventSvg,
                               onTap: () {
                                 Get.back();
-                                Get.toNamed(routeEventScreen);
+                                Get.find<AppConfigController>()
+                                    .getAllCategoryApi();
+                                Get.put(EventController());
+                                Get.find<EventController>().userId =
+                                    Get.find<PartyController>()
+                                        .partyDetail!
+                                        .page!
+                                        .user!
+                                        .id!;
+                                Get.find<EventController>()
+                                    .getEventsListingRequest(
+                                        Get.find<EventController>().userId!,
+                                        updatePage: false,
+                                        isPublic: 0);
+                                Get.find<EventController>().goToEvents(
+                                    Get.find<EventController>().userId!,
+                                    isPage: true,
+                                    isPublic: Get.find<PartyController>()
+                                                .partyDetail
+                                                ?.page
+                                                ?.createdBy !=
+                                            Get.find<UserController>()
+                                                .userModel
+                                                .value
+                                                .id
+                                        ? 1
+                                        : 0);
                               }),
                           SizedBox(
                             width: 30.w,

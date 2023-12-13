@@ -1,5 +1,9 @@
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -17,87 +21,121 @@ class EventDetailTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      children: [
-        const CommonEventDetailTile(svg: AppAssets.checkEmpty, title: "240 going"),
-        CommonEventDetailTile(
-          svg: AppAssets.marker,
-          title: "Lawrence, Kansas",
-          showArrow: true,
-          onTap: () {},
-        ),
-        const CommonEventDetailTile(
-            svg: AppAssets.clockSvg, title: "23 Oct at 12:00 PM – 4 Dec at 12:00 PM"),
-        Text(
-          AppTexts.about,
-          style: AppTextStyle.headingH6,
-        ),
-        WidgetSpacer(
-          height: 8.h,
-        ),
-        GeneralExpandableText(
-          max:
-              "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously"
-                          .length <
-                      150
-                  ? 1
-                  : 0.260,
-          text:
-              "is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously is an American politician who is the 46th and current president of the United States. A member of the Democratic Party, he previously ",
-          isExpanded: false,
-          mainTextStyle: AppTextStyle.bodyNormalRegular,
-          onTap: () {
-            //homeController.updatePoliticianAboutSeeMore(true);
-          },
-          lessOnTap: () {
-            //homeController.updatePoliticianAboutSeeMore(false);
-          },
-        ),
-        WidgetSpacer(
-          height: 16.h,
-        ),
-        Text(
-          AppTexts.hostedBy,
-          style: AppTextStyle.headingH6,
-        ),
-        WidgetSpacer(
-          height: 8.h,
-        ),
-        Container(
-          padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
-          decoration: BoxDecoration(
-              color: AppColors.primary100, borderRadius: BorderRadius.circular(8.r)),
-          child: Column(
-            children: [
-              ClipOval(
-                child: CommonCacheNetworkLetter(
-                  imgUrl: addBaseUrlToImagePath(""),
-                  width: 100.h,
-                  height: 100.h,
-                  errorImg: splitFullNameToFirstAndLastName("Samra Shafie"),
-                  isPending: false,
-                ),
-              ),
-              WidgetSpacer(
-                height: 8.h,
-              ),
-              Text(
-                "Host Name",
-                style: AppTextStyle.headingsH5,
-              ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              MainButton(
-                title: AppTexts.follow,
-                onTap: () {},
-                isActive: true,
-              )
-            ],
+    return GetBuilder<EventController>(builder: (eventController) {
+      List<String> dateSplit =
+          eventController.eventDetails!.startDate!.split("-");
+      List<String> endDateSplit =
+          eventController.eventDetails!.endDate!.split("-");
+      List<String> timeSplit =
+          eventController.eventDetails!.startTime!.split(":");
+      List<String> endTimeSplit =
+          eventController.eventDetails!.endTime!.split(":");
+      DateTime date = DateTime(int.parse(dateSplit[0]), int.parse(dateSplit[1]),
+          int.parse(dateSplit[2]));
+      DateTime endDate = DateTime(int.parse(endDateSplit[0]),
+          int.parse(endDateSplit[1]), int.parse(endDateSplit[2]));
+      DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
+          int.parse(timeSplit[1]), int.parse(timeSplit[2]));
+      DateTime endTime = DateTime(1, 1, 1, int.parse(endTimeSplit[0]),
+          int.parse(endTimeSplit[1]), int.parse(endTimeSplit[2]));
+      return ListView(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        children: [
+          const CommonEventDetailTile(
+              svg: AppAssets.checkEmpty, title: "240 going"),
+          CommonEventDetailTile(
+            svg: AppAssets.marker,
+            title: eventController.eventDetails!.eventVenue!.address!,
+            showArrow: true,
+            onTap: () {},
           ),
-        )
-      ],
-    );
+          CommonEventDetailTile(
+              svg: AppAssets.clockSvg,
+              title: "${functionToFormatTheDate(date.toString(), [
+                    dd,
+                    " ",
+                    M
+                  ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)} – ${functionToFormatTheDate(endDate.toString(), [
+                    dd,
+                    " ",
+                    M
+                  ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(endTime), context, false)}"),
+          Text(
+            AppTexts.about,
+            style: AppTextStyle.headingH6,
+          ),
+          WidgetSpacer(
+            height: 8.h,
+          ),
+          GeneralExpandableText(
+            max: eventController.eventDetails!.description!.length < 150
+                ? 1
+                : 0.260,
+            text: eventController.eventDetails!.description!,
+            isExpanded: false,
+            mainTextStyle: AppTextStyle.bodyNormalRegular,
+            onTap: () {
+              //homeController.updatePoliticianAboutSeeMore(true);
+            },
+            lessOnTap: () {
+              //homeController.updatePoliticianAboutSeeMore(false);
+            },
+          ),
+          WidgetSpacer(
+            height: 16.h,
+          ),
+          Text(
+            AppTexts.hostedBy,
+            style: AppTextStyle.headingH6,
+          ),
+          WidgetSpacer(
+            height: 8.h,
+          ),
+          Container(
+            padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+            decoration: BoxDecoration(
+                color: AppColors.primary100,
+                borderRadius: BorderRadius.circular(8.r)),
+            child: Column(
+              children: [
+                ClipOval(
+                  child: CommonCacheNetworkLetter(
+                    imgUrl: addBaseUrlToImagePath(""),
+                    width: 100.h,
+                    height: 100.h,
+                    errorImg: splitFullNameToFirstAndLastName(
+                        "${eventController.eventDetails?.user?.firstName ?? ""} ${eventController.eventDetails?.user?.lastName ?? ""}"),
+                    isPending: false,
+                    errorImageSize: 30.sp,
+                  ),
+                ),
+                WidgetSpacer(
+                  height: 8.h,
+                ),
+                Text(
+                  "${eventController.eventDetails?.user?.firstName ?? ""} ${eventController.eventDetails?.user?.lastName ?? ""}",
+                  style: AppTextStyle.headingsH5,
+                ),
+                if (eventController.eventDetails?.user?.id !=
+                    Get.find<UserController>().userModel.value.id)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      WidgetSpacer(
+                        height: 16.h,
+                      ),
+                      MainButton(
+                        title: AppTexts.follow,
+                        onTap: () {},
+                        isActive: true,
+                      ),
+                    ],
+                  )
+              ],
+            ),
+          )
+        ],
+      );
+    });
   }
 }

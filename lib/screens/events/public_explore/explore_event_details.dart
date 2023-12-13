@@ -9,7 +9,9 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/event_widgets/common_event_detail_header.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
+import 'package:select_elect/screens/components/shimmer/job_detail_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/events/public_explore/explore_event_details_tab/event_detail_tab.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -25,72 +27,84 @@ class ExploreEventDetails extends StatelessWidget {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(actions: [
-          CommonPopUpMenuButton(
-            items: const [
-              [AppTexts.deleteMeeting, AppAssets.delete],
-            ],
-            onSelected: (value) async {
-              if (value == 0) {
-                // await shareIndent("Joseph R.Biden", "text");
-              }
-            },
-          ),
-          // WidgetSpacer(
-          //   width: 16.w,
-          // )
+          if (eventController.eventDetails != null &&
+              eventController.eventDetails?.id != null)
+            CommonPopUpMenuButton(
+              items: const [
+                [AppTexts.deleteEvent, AppAssets.delete],
+              ],
+              onSelected: (value) async {
+                if (value == 0) {
+                  // await shareIndent("Joseph R.Biden", "text");
+                }
+              },
+            ),
         ]),
-        body: DefaultTabController(
-          length: 2,
-          child: NestedScrollView(
-            controller: eventController.meetingProfileScrollController,
-            floatHeaderSlivers: false,
-            headerSliverBuilder: (context, innerBoxIsScrolled) {
-              return [
-                SliverToBoxAdapter(
-                    child: CommonEventDetailHeader(
-                  eventImage: '',
-                  pageTitle: 'DEMOCRATE',
-                  eventTitle: 'Event Title',
-                  level: 'National level',
-                  tags: 'Fun Raising',
-                  goingOnTap: () {},
-                  onGoingTap: () {},
-                )),
-                SliverToBoxAdapter(
-                  child: WidgetSpacer(
-                    height: 7.h,
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: Container(),
-                ),
-                SliverPersistentHeader(
-                  pinned: true,
-                  floating: false,
-                  delegate: _SliverAppBarDelegate(
-                      maxHeight: 60.h,
-                      minHeight: 60.h,
-                      child: commonTabBar(exploreEventDetail)),
-                ),
-              ];
-            },
-            body: Container(
-              color: AppColors.background,
-              child: Column(
-                children: [
-                  Expanded(
-                    child: TabBarView(
-                      children: [
-                        const EventDetailTab(),
-                        Container(),
-                      ],
+        body: eventController.eventDetails == null
+            ? const JobDetailShimmer()
+            : eventController.eventDetails?.id == null
+                ? const Center(
+                    child: NoDataFound(
+                      title: AppTexts.notFound,
+                      subTitle: AppTexts.eventDetailsNotFoundDescription,
+                    ),
+                  )
+                : DefaultTabController(
+                    length: 2,
+                    child: NestedScrollView(
+                      controller:
+                          eventController.meetingProfileScrollController,
+                      floatHeaderSlivers: false,
+                      headerSliverBuilder: (context, innerBoxIsScrolled) {
+                        return [
+                          SliverToBoxAdapter(
+                              child: CommonEventDetailHeader(
+                            eventImage: '',
+                            pageTitle: eventController
+                                    .eventDetails?.partyDetail?.name ??
+                                "",
+                            eventTitle: eventController.eventDetails!.title!,
+                            level: eventController.eventDetails!.level!.name!,
+                            tags:
+                                eventController.eventDetails!.category!.title!,
+                            goingOnTap: () {},
+                            onGoingTap: () {},
+                          )),
+                          SliverToBoxAdapter(
+                            child: WidgetSpacer(
+                              height: 7.h,
+                            ),
+                          ),
+                          SliverToBoxAdapter(
+                            child: Container(),
+                          ),
+                          SliverPersistentHeader(
+                            pinned: true,
+                            floating: false,
+                            delegate: _SliverAppBarDelegate(
+                                maxHeight: 60.h,
+                                minHeight: 60.h,
+                                child: commonTabBar(exploreEventDetail)),
+                          ),
+                        ];
+                      },
+                      body: Container(
+                        color: AppColors.background,
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: TabBarView(
+                                children: [
+                                  const EventDetailTab(),
+                                  Container(),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
-                ],
-              ),
-            ),
-          ),
-        ),
       );
     });
   }

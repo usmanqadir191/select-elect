@@ -13,7 +13,9 @@ import 'package:select_elect/screens/events/public_explore/explore_tabs/my_event
 import 'package:select_elect/utils/extra_function.dart';
 
 class ExploreEvents extends StatelessWidget {
-  const ExploreEvents({super.key});
+  final int userId;
+
+  const ExploreEvents({super.key, required this.userId});
 
   @override
   Widget build(BuildContext context) {

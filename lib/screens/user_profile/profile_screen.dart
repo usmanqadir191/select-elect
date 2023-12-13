@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -229,7 +231,21 @@ class ProfileScreen extends StatelessWidget {
                             } else if (Get.find<UserController>()
                                 .isLogin
                                 .isTrue) {
-                              Get.toNamed(routeExploreEvent);
+                              Get.find<AppConfigController>()
+                                  .getAllCategoryApi();
+                              Get.put(EventController());
+                              Get.find<EventController>().userId =
+                                  Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .id!;
+                              Get.find<EventController>()
+                                  .getEventsListingRequest(
+                                      Get.find<EventController>().userId!,
+                                      updatePage: false,
+                                      isPublic: 0);
+                              Get.find<EventController>().goToEvents(
+                                  Get.find<EventController>().userId!);
                             }
                           },
                           svg: AppAssets.eventSvg,

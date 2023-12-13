@@ -309,9 +309,6 @@ class AuthenticationRepository extends ApiHelper {
         smsCode: otp,
       ))
           .then((value) {
-        log(value.credential!.accessToken!);
-        log(firebaseAuth.currentUser!.refreshToken.toString());
-        log(firebaseAuth.currentUser!.tenantId.toString());
         Util.dismiss();
         if (value.user != null) {
           firebaseAuth.signOut();

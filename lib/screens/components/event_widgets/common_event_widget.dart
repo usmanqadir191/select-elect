@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -24,7 +25,7 @@ class CommonEventWidget extends StatelessWidget {
   final String? tag;
   final EdgeInsetsGeometry? margin;
   final double? eventImageHeight, eventImageWidth, buttonWidth;
-  final Function()? onGoingTap, onEventEdit;
+  final Function()? onGoingTap, onEventEdit, onTap;
   final bool? isPrivate;
 
   const CommonEventWidget(
@@ -43,182 +44,192 @@ class CommonEventWidget extends StatelessWidget {
       this.eventImageWidth,
       this.buttonWidth,
       this.onEventEdit,
-      this.isPrivate = false});
+      this.isPrivate = false,
+      this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(color: AppColors.generalTertiary, width: 1)),
-      margin: margin ?? EdgeInsets.only(right: 10.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(6), topRight: Radius.circular(6)),
-            child: CustomCachedNetworkImage(
-              imgUrl: addBaseUrlToImagePath(imageUrl),
-              height: eventImageHeight ?? 180.h,
-              width: eventImageWidth ?? 340.w,
-              errorImg: splitFullNameToFirstAndLastName(eventTitle),
-              boxFit: BoxFit.cover,
-              borderRadius: kBorderRadius8,
-              imageBorder: BorderRadius.only(
-                topLeft: Radius.circular(kBorderRadius8),
-                topRight: Radius.circular(kBorderRadius8),
-              ),
-              errorImage: Container(
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8.r),
+            border: Border.all(color: AppColors.generalTertiary, width: 1)),
+        margin: margin ?? EdgeInsets.only(right: 10.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(6), topRight: Radius.circular(6)),
+              child: CustomCachedNetworkImage(
+                imgUrl: addBaseUrlToImagePath(imageUrl),
                 height: eventImageHeight ?? 180.h,
                 width: eventImageWidth ?? 340.w,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(color: AppColors.secondary100),
-                child: Text(
-                  splitFullNameToFirstAndLastName("asamas as"),
-                  textAlign: TextAlign.center,
-                  style: AppTextStyle.bodySmallBold.copyWith(
-                    fontSize: 60.sp,
-                    color: AppColors.secondary500,
+                // errorImg: splitFullNameToFirstAndLastName(eventTitle),
+                boxFit: BoxFit.cover,
+                borderRadius: kBorderRadius8,
+                imageBorder: BorderRadius.only(
+                  topLeft: Radius.circular(kBorderRadius8),
+                  topRight: Radius.circular(kBorderRadius8),
+                ),
+                errorImage: Container(
+                  height: eventImageHeight ?? 180.h,
+                  width: eventImageWidth ?? 340.w,
+                  alignment: Alignment.center,
+                  decoration:
+                      const BoxDecoration(color: AppColors.secondary100),
+                  child: Text(
+                    splitFullNameToFirstAndLastName(eventTitle),
+                    textAlign: TextAlign.center,
+                    style: AppTextStyle.bodySmallBold.copyWith(
+                      fontSize: 60.sp,
+                      color: AppColors.secondary500,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          WidgetSpacer(
-            height: 16.h,
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (tag != null)
-                  Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                    decoration: BoxDecoration(
-                        color: AppColors.secondary100,
-                        borderRadius: BorderRadius.circular(400.r)),
-                    child: Text(
-                      "$tag",
-                      style: AppTextStyle.captionMedium
-                          .copyWith(color: AppColors.secondary500),
-                    ),
-                  ),
-                WidgetSpacer(
-                  height: 8.h,
-                ),
-                Text(
-                  pageTitle,
-                  style: AppTextStyle.captionBold
-                      .copyWith(color: AppColors.primary),
-                ),
-                Text(
-                  eventTitle,
-                  style: AppTextStyle.bodyNormalBold,
-                ),
-                WidgetSpacer(
-                  height: 8.h,
-                ),
-                Row(
-                  children: [
-                    SvgPicture.asset(
-                      AppAssets.marker,
-                      width: 16.w,
-                      height: 16.w,
-                    ),
-                    WidgetSpacer(
-                      width: 16.w,
-                    ),
-                    Text(
-                      location,
-                      style: AppTextStyle.captionRegular,
-                    ),
-                  ],
-                ),
-                WidgetSpacer(
-                  height: 8.h,
-                ),
-                Row(
-                  children: [
-                    SvgPicture.asset(
-                      AppAssets.clockSvg,
-                      width: 16.w,
-                      height: 16.w,
-                    ),
-                    WidgetSpacer(
-                      width: 16.w,
-                    ),
-                    Text(
-                      dateTime,
-                      style: AppTextStyle.captionRegular,
-                    ),
-                  ],
-                ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                Row(
-                  children: [
-                    ClipOval(
-                      child: CommonCacheNetworkLetter(
-                        imgUrl: addBaseUrlToImagePath(hostImageUrl),
-                        width: 24.h,
-                        height: 24.h,
-                        showPadding: false,
-                        errorImg: splitFullNameToFirstAndLastName(hostName),
-                        isPending: false,
-                        errorImageSize: 10.sp,
+            WidgetSpacer(
+              height: 16.h,
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (tag != null)
+                    Container(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                      decoration: BoxDecoration(
+                          color: AppColors.secondary100,
+                          borderRadius: BorderRadius.circular(400.r)),
+                      child: Text(
+                        "$tag",
+                        style: AppTextStyle.captionMedium
+                            .copyWith(color: AppColors.secondary500),
                       ),
                     ),
-                    WidgetSpacer(
-                      width: 16.w,
-                    ),
-                    Text(
-                      hostName,
-                      style: AppTextStyle.bodyNormalMedium,
-                    ),
-                  ],
-                ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                if (isPrivate == false)
-                  SizedBox(
-                    width: buttonWidth ?? 300.w,
-                    child: CommonEventButton(
-                      onTap: onGoingTap,
-                      title: AppTexts.going,
-                      iconPath: AppAssets.checkRadioFilled,
-                      color: AppColors.primary100,
+                  WidgetSpacer(
+                    height: 8.h,
+                  ),
+                  Text(
+                    pageTitle,
+                    style: AppTextStyle.captionBold
+                        .copyWith(color: AppColors.primary),
+                  ),
+                  Text(
+                    eventTitle,
+                    style: AppTextStyle.bodyNormalBold,
+                  ),
+                  WidgetSpacer(
+                    height: 8.h,
+                  ),
+                  Row(
+                    children: [
+                      SvgPicture.asset(
+                        AppAssets.marker,
+                        width: 16.w,
+                        height: 16.w,
+                      ),
+                      WidgetSpacer(
+                        width: 16.w,
+                      ),
+                      SizedBox(
+                        width: Get.width - 100.w,
+                        child: Text(
+                          location,
+                          style: AppTextStyle.captionRegular,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                  WidgetSpacer(
+                    height: 8.h,
+                  ),
+                  Row(
+                    children: [
+                      SvgPicture.asset(
+                        AppAssets.clockSvg,
+                        width: 16.w,
+                        height: 16.w,
+                      ),
+                      WidgetSpacer(
+                        width: 16.w,
+                      ),
+                      Text(
+                        dateTime,
+                        style: AppTextStyle.captionRegular,
+                      ),
+                    ],
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  Row(
+                    children: [
+                      ClipOval(
+                        child: CommonCacheNetworkLetter(
+                          imgUrl: addBaseUrlToImagePath(hostImageUrl),
+                          width: 24.h,
+                          height: 24.h,
+                          showPadding: false,
+                          errorImg: splitFullNameToFirstAndLastName(hostName),
+                          isPending: false,
+                          errorImageSize: 10.sp,
+                        ),
+                      ),
+                      WidgetSpacer(
+                        width: 16.w,
+                      ),
+                      Text(
+                        hostName,
+                        style: AppTextStyle.bodyNormalMedium,
+                      ),
+                    ],
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  if (isPrivate == false)
+                    SizedBox(
+                      width: buttonWidth ?? 300.w,
+                      child: CommonEventButton(
+                        onTap: onGoingTap,
+                        title: AppTexts.going,
+                        iconPath: AppAssets.checkRadioFilled,
+                        color: AppColors.primary100,
+                        isActive: true,
+                        isBefore: true,
+                        iconHeight: 15.94.h,
+                        iconWidth: 15.94.w,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                      ),
+                    )
+                  else
+                    MainButtonWithIcon(
+                      onTap: onEventEdit,
+                      title: AppTexts.editEvent,
+                      iconPath: AppAssets.editSvg,
+                      isOutlined: true,
                       isActive: true,
                       isBefore: true,
                       iconHeight: 15.94.h,
                       iconWidth: 15.94.w,
                       mainAxisAlignment: MainAxisAlignment.center,
                     ),
-                  )
-                else
-                  MainButtonWithIcon(
-                    onTap: onEventEdit,
-                    title: AppTexts.editProfile,
-                    iconPath: AppAssets.editSvg,
-                    isOutlined: true,
-                    isActive: true,
-                    isBefore: true,
-                    iconHeight: 15.94.h,
-                    iconWidth: 15.94.w,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                  ),
-                if (margin != null)
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
-              ],
-            ),
-          )
-        ],
+                  if (margin != null)
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

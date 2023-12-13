@@ -812,4 +812,13 @@ class AppTexts {
   static const pickImage = "Pick Images";
   static const youDoNotHaveAnyMembers = "You don't have any member";
   static const youDoNotHaveAnyVolunteer = "You don't have any volunteer";
+  static const searchAddress = "Search address";
+  static const addressIsRequired = "Address is required";
+  static const noEventsFound = "No events found";
+  static const editEvent = "Edit Event";
+  static const tapOnPlusToCreateEvent =
+      "You don't have any events. Tap on plus button to create your event";
+  static const deleteEvent = "Delete Event";
+  static const eventDetailsNotFoundDescription =
+      "We couldn't find the details of selected event";
 }

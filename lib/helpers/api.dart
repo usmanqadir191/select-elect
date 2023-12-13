@@ -853,6 +853,33 @@ class ApiHelper {
     return params;
   }
 
+  ///events listing query params
+  ///
+  getEventsQueryParams(
+    int? userId, {
+    int? page,
+    int? perPage = 15,
+    int isPublic = 1,
+  }) {
+    Map<String, String> params = {};
+    params.addAll(defaultQueryParams);
+    if (userId != null) {
+      params.addAll({"user_id": userId.toString()});
+    }
+    if (page != null) {
+      params.update("page", (value) => page.toString());
+    }
+    if (isPublic == 1) {
+      params.addAll({"is_public": "1"});
+    } else {
+      params.addAll({"is_private": "1"});
+    }
+    if (perPage != null) {
+      params.update("perPage", (value) => perPage.toString());
+    }
+    return params;
+  }
+
   ///get type request
   ///
   Future<dynamic> get(

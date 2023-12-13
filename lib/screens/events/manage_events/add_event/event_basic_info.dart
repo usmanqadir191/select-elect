@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:google_places_flutter/google_places_flutter.dart';
+import 'package:google_places_flutter/model/prediction.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -8,6 +11,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/global_category_model.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
@@ -17,6 +21,7 @@ import 'package:select_elect/utils/extra_function.dart';
 
 class EventBasicInfo extends StatelessWidget {
   final bool? showAppBar;
+
   const EventBasicInfo({super.key, this.showAppBar});
 
   @override
@@ -25,7 +30,8 @@ class EventBasicInfo extends StatelessWidget {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: showAppBar == true
-            ? customAppBar(showBackButton: true, title: "name", centerTitle: false)
+            ? customAppBar(
+                showBackButton: true, title: "name", centerTitle: false)
             : null,
         body: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -48,8 +54,7 @@ class EventBasicInfo extends StatelessWidget {
                     outerLabelText: AppTexts.eventName,
                     isRequired: true,
                     hintText: "Name",
-                    // initialText:
-                    //     vendorController.localAddVendor.value.vendorDetailModel?.vendorName,
+                    initialText: eventController.localAddEvent.value.eventName,
                     enabled: true,
                     contentPadding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -63,44 +68,67 @@ class EventBasicInfo extends StatelessWidget {
                     onChanged: (value) {
                       eventController.addUpEventDetailToLocalModel(
                           value, AddEventDetailEnum.name);
-                    },
-                    filled: false),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                CommonTextFieldNewWithLabel(
-                    outerLabelText: AppTexts.category,
-                    isRequired: true,
-                    hintText: "Category",
-                    // initialText:
-                    //     vendorController.localAddVendor.value.vendorDetailModel?.vendorName,
-                    enabled: true,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                    onSaved: (value) {
-                      eventController.addUpEventDetailToLocalModel(
-                          value, AddEventDetailEnum.category);
-                    },
-                    validator: (value) {
-                      return simpleValidator(value, null);
-                    },
-                    onChanged: (value) {
-                      eventController.addUpEventDetailToLocalModel(
-                          value, AddEventDetailEnum.category);
                     },
                     filled: false),
                 WidgetSpacer(
                   height: 16.h,
                 ),
                 CommonDropdownFormField(
+                    label: AppTexts.category,
+                    value: eventController.localAddEvent.value.category ??
+                        Get.find<AppConfigController>()
+                            .eventCategoriesList
+                            .first,
+                    isRequired: true,
+                    hintText: Text(
+                      AppTexts.category,
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    ),
+                    items: Get.find<AppConfigController>()
+                        .eventCategoriesList
+                        .map((GlobalCategoryModel item) =>
+                            DropdownMenuItem<GlobalCategoryModel>(
+                              value: item,
+                              child: Text(
+                                item.title ?? "",
+                                style: AppTextStyle.bodyNormalRegular,
+                                // overflow: TextOverflow.ellipsis,
+                              ),
+                            ))
+                        .toList(),
+                    onChanged: (dynamic value) {
+                      eventController.addUpEventDetailToLocalModel(
+                          value, AddEventDetailEnum.category);
+                      return null;
+                    },
+                    validator: (value) {
+                      return simpleValidator(value?.title, null);
+                    },
+                    onSaved: (dynamic value) {
+                      eventController.addUpEventDetailToLocalModel(
+                          value, AddEventDetailEnum.category);
+                      return null;
+                    }),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonDropdownFormField(
                     label: AppTexts.partyAffiliation,
-                    // value:
-                    // partyController.localAddParty.value.partyDetails.partyAffiliation,
+                    value:
+                        eventController.localAddEvent.value.partyAffiliation ??
+                            (Get.find<AppConfigController>()
+                                    .partyAffiliations
+                                    .isNotEmpty
+                                ? Get.find<AppConfigController>()
+                                    .partyAffiliations
+                                    .first
+                                : null),
                     isRequired: false,
                     hintText: Text(
                       AppTexts.partyAffiliation,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                          fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     items: Get.find<AppConfigController>()
                         .partyAffiliations
@@ -127,39 +155,87 @@ class EventBasicInfo extends StatelessWidget {
                 WidgetSpacer(
                   height: 16.h,
                 ),
-                CommonTextFieldNewWithLabel(
-                    outerLabelText: AppTexts.mapLocation,
-                    isRequired: true,
-                    hintText: "Location",
-                    // initialText:
-                    //     vendorController.localAddVendor.value.vendorDetailModel?.vendorName,
-                    enabled: true,
-                    suffixSvg: AppAssets.marker,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                    onSaved: (value) {
-                      eventController.addUpEventDetailToLocalModel(
-                          value, AddEventDetailEnum.location);
+                SizedBox(
+                  height: 50.h,
+                  child: GooglePlaceAutoCompleteTextField(
+                    textEditingController:
+                        eventController.addressSearchController,
+                    googleAPIKey: "AIzaSyCNbXXyMiOPWI58Rxm6Pj8AxnJ_ytYKToU",
+                    textStyle:
+                        AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
+                    inputDecoration: InputDecoration(
+                        isDense: true,
+                        focusedBorder: InputBorder.none,
+                        hintStyle: AppTextStyle.bodyNormalRegular.copyWith(
+                            color: AppColors.generalPlaceHolder,
+                            fontSize: 14.sp),
+                        hintText: AppTexts.searchAddress,
+                        contentPadding: EdgeInsets.symmetric(
+                            horizontal: 6.w, vertical: 4.h),
+                        enabledBorder: InputBorder.none,
+                        border: InputBorder.none,
+                        errorBorder: InputBorder.none,
+                        suffixIcon: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SizedBox(
+                              child: Center(
+                                child: SvgPicture.asset(
+                                  AppAssets.marker,
+                                  height: 18.w,
+                                  width: 18.w,
+                                ),
+                              ),
+                            ),
+                          ],
+                        )),
+                    isCrossBtnShown: false,
+                    debounceTime: 200,
+                    countries: const ["US"],
+                    isLatLngRequired: true,
+                    getPlaceDetailWithLatLng: (Prediction prediction) {},
+                    itemClick: (Prediction prediction) {
+                      eventController.addressSearchController.text =
+                          prediction.description!;
+                      eventController.localAddEvent.value.location =
+                          prediction.description!;
+                      eventController.addressSearchController.selection =
+                          TextSelection.fromPosition(TextPosition(
+                              offset: prediction.description?.length ?? 0));
+                      eventController.update();
                     },
-                    validator: (value) {
-                      return simpleValidator(value, null);
+                    showError: true,
+                    itemBuilder: (context, index, Prediction prediction) {
+                      return Container(
+                        padding: const EdgeInsets.all(10),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.location_on),
+                            SizedBox(
+                              width: 7.w,
+                            ),
+                            Expanded(child: Text(prediction.description ?? ""))
+                          ],
+                        ),
+                      );
                     },
-                    onChanged: (value) {
-                      eventController.addUpEventDetailToLocalModel(
-                          value, AddEventDetailEnum.location);
-                    },
-                    filled: false),
+                    seperatedBuilder: const Divider(),
+                    // want to show close icon
+                  ),
+                ),
                 WidgetSpacer(
                   height: 16.h,
                 ),
                 CommonDropdownFormField(
                   label: AppTexts.politicalLevel,
-                  // value: partyController.localAddParty.value.partyDetails.partyLevel,
+                  value: eventController.localAddEvent.value.politicalLevel ??
+                      Get.find<AppConfigController>().levels.first,
                   isRequired: false,
                   hintText: Text(
                     AppTexts.politicalLevel,
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: Get.find<AppConfigController>()
                       .levels
@@ -194,8 +270,8 @@ class EventBasicInfo extends StatelessWidget {
                     outerLabelText: AppTexts.eventDescription,
                     isRequired: true,
                     hintText: "Description",
-                    // initialText:
-                    //     vendorController.localAddVendor.value.vendorDetailModel?.vendorName,
+                    initialText:
+                        eventController.localAddEvent.value.description,
                     enabled: true,
                     minLines: 6,
                     maxLines: 8,

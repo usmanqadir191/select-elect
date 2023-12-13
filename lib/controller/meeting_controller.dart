@@ -207,11 +207,13 @@ class MeetingController extends GetxController {
       if (isStart) {
         startTime.text = time.format(context);
         addUpMeetingDataToLocalModel(
-            functionToFormatTheTime(time, context), AddMeetingEnums.startTime);
+            functionToFormatTheTime(time, context, null),
+            AddMeetingEnums.startTime);
       } else {
         endTime.text = time.format(context);
         addUpMeetingDataToLocalModel(
-            functionToFormatTheTime(time, context), AddMeetingEnums.endTime);
+            functionToFormatTheTime(time, context, null),
+            AddMeetingEnums.endTime);
       }
 
       update();

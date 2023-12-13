@@ -5,14 +5,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/country_model.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_category_model.dart';
 import 'package:select_elect/model/global/global_city_model.dart';
 import 'package:select_elect/model/global/global_county_model.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
 import 'package:select_elect/repositories/app_config_repository.dart';
+import 'package:select_elect/repositories/vendor_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
 class AppConfigController extends GetxController implements GetxService {
@@ -35,6 +38,7 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalPartyLevelModel> volunteerTypes = [];
   List<GlobalPartyLevelModel> positions = [];
   List<GlobalPartyLevelModel> pageTypes = [];
+  RxList<GlobalCategoryModel> eventCategoriesList = <GlobalCategoryModel>[].obs;
   Map<dynamic, dynamic> jobCategoryType = {};
   Map<dynamic, dynamic> jobSalaryType = {};
   Map<dynamic, dynamic> jobTypes = {};
@@ -454,5 +458,26 @@ class AppConfigController extends GetxController implements GetxService {
       }
     }
     return null;
+  }
+
+  ///Get categories
+  ///
+  ///Function to get categories listing from backend
+  getAllCategoryApi() async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await VendorRepository().getCategoryRepo(CategoryType.event);
+      if (generalResponseModel?.status?.success == true) {
+        eventCategoriesList.value = List<GlobalCategoryModel>.from(
+            generalResponseModel?.data
+                .map((e) => GlobalCategoryModel.fromJson(e))).toList();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+      } else {}
+    } catch (e) {
+      log("exception in get event-categories => ${e.toString()}");
+    }
+    update();
   }
 }

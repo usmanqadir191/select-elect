@@ -10,6 +10,7 @@ class CommonEventDetailTile extends StatelessWidget {
   final String svg, title;
   final bool? showArrow;
   final Function()? onTap;
+
   const CommonEventDetailTile(
       {super.key,
       required this.svg,
@@ -28,28 +29,35 @@ class CommonEventDetailTile extends StatelessWidget {
               ? MainAxisAlignment.spaceBetween
               : MainAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                SvgPicture.asset(
-                  svg,
-                  width: 16.h,
-                  height: 16.h,
-                ),
-                WidgetSpacer(
-                  width: 16.h,
-                ),
-                Text(
-                  title,
-                  style: AppTextStyle.bodyNormalRegular,
-                ),
-              ],
+            Expanded(
+              child: Row(
+                children: [
+                  SvgPicture.asset(
+                    svg,
+                    width: 16.h,
+                    height: 16.h,
+                  ),
+                  WidgetSpacer(
+                    width: 16.h,
+                  ),
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: AppTextStyle.bodyNormalRegular,
+                    ),
+                  ),
+                ],
+              ),
             ),
             if (showArrow == true)
-              SvgPicture.asset(
-                AppAssets.arrowForward,
-                width: 16.h,
-                height: 16.h,
-                fit: BoxFit.scaleDown,
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8.w),
+                child: SvgPicture.asset(
+                  AppAssets.arrowForward,
+                  width: 16.h,
+                  height: 16.h,
+                  fit: BoxFit.scaleDown,
+                ),
               ),
           ],
         ),

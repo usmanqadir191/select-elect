@@ -479,6 +479,59 @@ String postTimeFormat(String date) {
   return "";
 }
 
+///open time calender to select time
+///
+Future<DateTime?> openCalenderToSelectDate(
+    BuildContext context, DateTime? initialDate) async {
+  return await showDatePicker(
+      context: context,
+      initialDate: initialDate ?? DateTime.now(),
+      firstDate: initialDate ?? DateTime.now(),
+      lastDate: DateTime(2300),
+      builder: (context, Widget? child) => Theme(
+            data: calenderThemeData,
+            child: child!,
+          ));
+}
+
+///time picker to pick the time
+///
+///Open TimePicker
+Future<TimeOfDay?> openTimePicker(
+    BuildContext context, bool isStart, TimeOfDay? initialTime) async {
+  return await showTimePicker(
+    context: context,
+    initialTime: initialTime ?? TimeOfDay.now(),
+    initialEntryMode: TimePickerEntryMode.dial,
+    orientation: Orientation.portrait,
+    builder: (BuildContext context, Widget? child) {
+      return Theme(
+        data: Theme.of(context).copyWith(
+            materialTapTargetSize: MaterialTapTargetSize.padded,
+            unselectedWidgetColor: AppColors.white,
+            colorScheme: const ColorScheme.light(
+                primary: AppColors.primary,
+                surface: AppColors.white,
+                onSurface: AppColors.generalPrimary,
+                onPrimary: AppColors.white,
+                secondary: AppColors.generalPrimary,
+                onSecondary: AppColors.generalPrimary,
+                background: AppColors.background,
+                onBackground: AppColors.white)),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              alwaysUse24HourFormat: false,
+            ),
+            child: child!,
+          ),
+        ),
+      );
+    },
+  );
+}
+
 ///launch url
 ///
 functionToLaunchURL(String url) async {
@@ -504,11 +557,11 @@ functionToFormatTheDate(String date, List<String> formats) {
 
 ///function to format the time
 ///
-functionToFormatTheTime(TimeOfDay time, context) {
+functionToFormatTheTime(TimeOfDay time, context, bool? is24h) {
   final MaterialLocalizations localizations = MaterialLocalizations.of(context);
   return localizations.formatTimeOfDay(
     time,
-    alwaysUse24HourFormat: true,
+    alwaysUse24HourFormat: is24h ?? true,
   );
 }
 
