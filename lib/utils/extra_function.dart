@@ -489,11 +489,12 @@ formatMeetingTime(String time) {
   int seconds = int.parse(timeComponents[2]);
 
   //DateTime Conversion
-  DateTime dateTimeObject =
-      DateTime(currentDate.year, currentDate.month, currentDate.day, hours, minutes, seconds);
+  DateTime dateTimeObject = DateTime(currentDate.year, currentDate.month,
+      currentDate.day, hours, minutes, seconds);
 
   // Format
-  String formattedTime = formatDate(dateTimeObject, ['hh', ':', 'ss', ' ', 'am']);
+  String formattedTime =
+      formatDate(dateTimeObject, ['hh', ':', 'ss', ' ', 'am']);
 
   return formattedTime;
 }
