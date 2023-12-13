@@ -69,6 +69,7 @@ class AppTexts {
       "Please open the link from your email app and verify your account";
   static const String verifyEmailAddress = "Verify Email Address";
   static const String state = "State";
+  static const String stateHintText = "e.g. Lawrence";
   static const String yearOfElection = "Year Elected";
   static const String termExpiration = "Expiration of Term";
   static const String incumbents = "Incumbents";
@@ -577,6 +578,7 @@ class AppTexts {
   static const myCv = "My CV";
   static const aboutJob = "About the job";
   static const city = "City";
+  static const cityHintText = "e.g. Lawrence";
   static const orgType = "Org Type";
   static const orgName = "Org Name";
   static const salaryType = "Salary Type";
@@ -821,4 +823,16 @@ class AppTexts {
   static const deleteEvent = "Delete Event";
   static const eventDetailsNotFoundDescription =
       "We couldn't find the details of selected event";
+  static const titleHintText = "Title";
+  static const dateHintText = "e.g 20 Dec 2023";
+  static const noJobFound = "No jobs founds";
+  static const egTShirt = "e.g T-Shirt";
+  static const egHalfSleeves = "e.g Half Sleeves";
+  static const noProductFound = "No product found";
+  static const tapToAddProducts = "Tap on plus button to add products";
+  static const close = "Close";
+  static const searchProduct = "Search Products";
+  static const noDataFound = "No Data Found";
+  static const weCannotFindForYouSearchTerm =
+      "We cannot find any matches for your search term";
 }

@@ -16,8 +16,10 @@ import 'package:select_elect/screens/components/common_drawer_widget.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PartyDrawer extends StatelessWidget {
+  final bool? isPrivate;
   const PartyDrawer({
     super.key,
+    this.isPrivate,
   });
 
   @override
@@ -30,8 +32,7 @@ class PartyDrawer extends StatelessWidget {
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: (context) {
           return [
             PopupMenuItem<int>(
@@ -92,9 +93,7 @@ class PartyDrawer extends StatelessWidget {
                             width: 30.w,
                           ),
                           CommonDrawerWidget(
-                              heading: AppTexts.ads,
-                              iconSvg: AppAssets.adSvg,
-                              onTap: () {}),
+                              heading: AppTexts.ads, iconSvg: AppAssets.adSvg, onTap: () {}),
                         ],
                       ),
                     ),
@@ -113,9 +112,7 @@ class PartyDrawer extends StatelessWidget {
                                 Get.back();
                                 Get.find<VolunteersDataController>()
                                     .partyOrganizationVolunteersCountOnTap(
-                                  Get.find<PartyController>()
-                                      .partyDetail!
-                                      .page!,
+                                  Get.find<PartyController>().partyDetail!.page!,
                                   isPrivateView: true,
                                   isFromDrawer: true,
                                 );
@@ -138,7 +135,7 @@ class PartyDrawer extends StatelessWidget {
                               iconSvg: AppAssets.meetingSvg,
                               onTap: () {
                                 Navigator.of(context).pop();
-                                Get.toNamed(routeMeetingScreen);
+                                Get.toNamed(routeMeetingScreen, arguments: isPrivate);
                               }),
                         ],
                       ),

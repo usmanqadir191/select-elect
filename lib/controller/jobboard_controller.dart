@@ -42,6 +42,7 @@ class JobBoardController extends GetxController {
   List<GlobalCityModel> cityList = [];
   GlobalKey<FormState> applyJobFormKey = GlobalKey();
   TextEditingController jobSearchText = TextEditingController();
+  GlobalKey<FormState> createJobFormKey = GlobalKey();
 
   RxBool isLoading = false.obs;
   PageTypeEnums? pageEnum;
@@ -189,6 +190,7 @@ class JobBoardController extends GetxController {
       } else {
         globalMyListOfJob?.insert(0, jobsModel);
       }
+      localCreateJob.value = CreateJobModel();
       Util.dismiss();
       Navigator.of(Get.context!).pop();
       update();
@@ -384,6 +386,12 @@ class JobBoardController extends GetxController {
     jobSearchText.clear();
     cityList = [];
 
+    update();
+  }
+
+  clearJobCreationData() {
+    cityList = [];
+    localCreateJob.value = CreateJobModel();
     update();
   }
 }

@@ -1,12 +1,14 @@
 // ignore_for_file: unnecessary_new
 
 import 'package:select_elect/model/global/timeline_models/post_media.dart';
+import 'package:select_elect/model/global/user_global.dart';
 
 class GlobalMeetingModel {
   int? id;
   int? userId;
   String? meetingId;
   String? meetingAgenda;
+  UserGlobal? user;
   String? date;
   String? startTime;
   String? endTime;
@@ -45,6 +47,7 @@ class GlobalMeetingModel {
     userId = json['user_id'];
     meetingId = json['meeting_id'];
     meetingAgenda = json['meeting_agenda'];
+    user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
     date = json['date'];
     startTime = json['start_time'];
     endTime = json['end_time'];
@@ -84,6 +87,7 @@ class GlobalMeetingModel {
     data['id'] = id;
     data['user_id'] = userId;
     data['meeting_id'] = meetingId;
+    data['user'] = user;
     data['meeting_agenda'] = meetingAgenda;
     data['date'] = date;
     data['start_time'] = startTime;
@@ -182,9 +186,8 @@ class MeetingMembers {
     isFollowed = json['is_followed'];
     isEndorsed = json['is_endorsed'];
     pageId = json['page_id'];
-    meetingsPivot = json['meetings_pivot'] != null
-        ? new MeetingsPivot.fromJson(json['meetings_pivot'])
-        : null;
+    meetingsPivot =
+        json['meetings_pivot'] != null ? new MeetingsPivot.fromJson(json['meetings_pivot']) : null;
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }

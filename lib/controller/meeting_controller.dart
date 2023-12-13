@@ -37,17 +37,12 @@ class MeetingController extends GetxController {
   TextEditingController startTime = TextEditingController();
   TextEditingController endTime = TextEditingController();
   RxBool selectAll = false.obs;
+  GlobalKey<FormState> createMeetingFormKey = GlobalKey();
 
   @override
   void onInit() {
     getMeetingListApi(
-        pageId: Get.find<PartyController>()
-                .myPartyDetails
-                ?.page
-                ?.user
-                ?.id
-                .toString() ??
-            "");
+        pageId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
     // addListenerToMemberScrolling(
     //     Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ?? "");
     super.onInit();
@@ -101,8 +96,8 @@ class MeetingController extends GetxController {
   ) {
     localCreateMeetingModel.value.meetingMedia ??= [];
     files.map((e) {
-      localCreateMeetingModel.value.meetingMedia!.add(LocalPostMediaModel(
-          mediaType: MediaTypeEnum.image, mediaFile: File(e.path)));
+      localCreateMeetingModel.value.meetingMedia!
+          .add(LocalPostMediaModel(mediaType: MediaTypeEnum.image, mediaFile: File(e.path)));
     }).toList();
     update();
   }
@@ -205,6 +200,7 @@ class MeetingController extends GetxController {
     );
     if (time != null) {
       if (isStart) {
+        log("--->$time");
         startTime.text = time.format(context);
         addUpMeetingDataToLocalModel(
             functionToFormatTheTime(time, context, null),
@@ -270,14 +266,13 @@ class MeetingController extends GetxController {
   Future<GeneralResponseModel?> createNewMeetingApi() async {
     Util.showLoading(AppTexts.pleaseWait);
 
-    GeneralResponseModel? generalResponseModel = await MeetingRepository()
-        .createMeetingRepo(localCreateMeetingModel.value,
-            "${Get.find<PartyController>().myPartyDetails?.page?.user?.id} ");
+    GeneralResponseModel? generalResponseModel = await MeetingRepository().createMeetingRepo(
+        localCreateMeetingModel.value,
+        "${Get.find<PartyController>().myPartyDetails?.page?.user?.id} ");
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
       globalMeetingList ??= [];
-      globalMeetingList
-          ?.add(GlobalMeetingModel.fromJson(generalResponseModel.data));
+      globalMeetingList?.add(GlobalMeetingModel.fromJson(generalResponseModel.data));
       clearCreatingMeetingLocal();
       Util.dismiss();
       Get.toNamed(routeInvitationSentSuccess);
@@ -307,27 +302,21 @@ class MeetingController extends GetxController {
       if (generalResponseModel?.status?.success == true) {
         log("current user id => ${Get.find<UserController>().userModel.value.id!}");
         if (updatePage == false) {
-          globalMeetingList = List<GlobalMeetingModel>.from(generalResponseModel
-                  ?.data
-                  .map((e) => GlobalMeetingModel.fromJson(e)))
-              .where((element) =>
-                  element.createdBy ==
-                  Get.find<UserController>().userModel.value.id!)
+          globalMeetingList = List<GlobalMeetingModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
+              .where(
+                  (element) => element.createdBy == Get.find<UserController>().userModel.value.id!)
               .toList();
-          upComingMeetings = List<GlobalMeetingModel>.from(generalResponseModel
-                  ?.data
-                  .map((e) => GlobalMeetingModel.fromJson(e)))
+          upComingMeetings = List<GlobalMeetingModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
               .where((element) =>
-                  element.createdBy !=
-                      Get.find<UserController>().userModel.value.id! &&
+                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
                   isExpired(element.date!, null) == false)
               .toList();
-          pastMeetings = List<GlobalMeetingModel>.from(generalResponseModel
-                  ?.data
-                  .map((e) => GlobalMeetingModel.fromJson(e)))
+          pastMeetings = List<GlobalMeetingModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
               .where((element) =>
-                  element.createdBy !=
-                      Get.find<UserController>().userModel.value.id! &&
+                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
                   isExpired(element.date!, null) == true)
               .toList();
           update();
@@ -336,26 +325,20 @@ class MeetingController extends GetxController {
           pastMeetings ??= [];
           globalMeetingList ??= [];
           globalMeetingList?.addAll(List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data
-                      .map((e) => GlobalMeetingModel.fromJson(e)))
-              .where((element) =>
-                  element.createdBy ==
-                  Get.find<UserController>().userModel.value.id!)
+                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
+              .where(
+                  (element) => element.createdBy == Get.find<UserController>().userModel.value.id!)
               .toList());
           upComingMeetings?.addAll(List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data
-                      .map((e) => GlobalMeetingModel.fromJson(e)))
+                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
               .where((element) =>
-                  element.createdBy !=
-                      Get.find<UserController>().userModel.value.id! &&
+                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
                   isExpired(element.date, null) == false)
               .toList());
           pastMeetings?.addAll(List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data
-                      .map((e) => GlobalMeetingModel.fromJson(e)))
+                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
               .where((element) =>
-                  element.createdBy !=
-                      Get.find<UserController>().userModel.value.id! &&
+                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
                   isExpired(element.date, null) == true)
               .toList());
           update();
@@ -385,8 +368,7 @@ class MeetingController extends GetxController {
       GeneralResponseModel? generalResponseModel =
           await MeetingRepository().getMeetingDetailRepo(meetingId.toString());
       if (generalResponseModel?.status?.success == true) {
-        meetingDetails =
-            GlobalMeetingModel.fromJson(generalResponseModel!.data);
+        meetingDetails = GlobalMeetingModel.fromJson(generalResponseModel!.data);
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);
@@ -431,8 +413,8 @@ class MeetingController extends GetxController {
   sendMeetingMinutesRequest(int meetingId, String minutesOfMeeting) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      GeneralResponseModel? generalResponseModel = await MeetingRepository()
-          .sendMeetingMinutesRepo(meetingId.toString(), minutesOfMeeting);
+      GeneralResponseModel? generalResponseModel =
+          await MeetingRepository().sendMeetingMinutesRepo(meetingId.toString(), minutesOfMeeting);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         Util.dismiss();

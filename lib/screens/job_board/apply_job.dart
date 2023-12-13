@@ -49,8 +49,7 @@ class ApplyForJob extends StatelessWidget {
                     outerLabelText: AppTexts.firstName,
                     isRequired: true,
                     hintText: "John",
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {},
                     validator: (value) {
                       return simpleValidator(value, null);
@@ -66,8 +65,7 @@ class ApplyForJob extends StatelessWidget {
                     outerLabelText: AppTexts.lastName,
                     isRequired: true,
                     hintText: "Doe",
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       jobController.localApplyJob.value.lastName = value;
                     },
@@ -82,9 +80,8 @@ class ApplyForJob extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.email,
                     isRequired: true,
-                    hintText: "e.g. johndoe@gmail.com",
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    hintText: AppTexts.emailHintText,
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       jobController.localApplyJob.value.email = value;
                     },
@@ -144,7 +141,7 @@ class ApplyForJob extends StatelessWidget {
                   label: AppTexts.state,
                   isRequired: true,
                   hintText: Text(
-                    "e.g. Lawrence",
+                    AppTexts.stateHintText,
                     style: AppTextStyle.bodyNormalRegular
                         .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
@@ -174,7 +171,7 @@ class ApplyForJob extends StatelessWidget {
                   label: AppTexts.city,
                   isRequired: true,
                   hintText: Text(
-                    "e.g. Kansas",
+                    AppTexts.cityHintText,
                     style: AppTextStyle.bodyNormalRegular
                         .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
@@ -209,14 +206,11 @@ class ApplyForJob extends StatelessWidget {
                 if (jobController.localApplyJob.value.educationList != null &&
                     jobController.localApplyJob.value.educationList!.isNotEmpty)
                   ListView.builder(
-                      itemCount:
-                          (jobController.localApplyJob.value.educationList?.length ?? 0) +
-                              1,
+                      itemCount: (jobController.localApplyJob.value.educationList?.length ?? 0) + 1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
-                        if (index ==
-                            jobController.localApplyJob.value.educationList?.length) {
+                        if (index == jobController.localApplyJob.value.educationList?.length) {
                           return AddMoreWidget(
                             title: AppTexts.addEducation,
                             onPressed: () {
@@ -233,13 +227,11 @@ class ApplyForJob extends StatelessWidget {
                                 "${jobController.localApplyJob.value.educationList?[index].startYear} - ${jobController.localApplyJob.value.educationList?[index].endYear}",
                             showActions: true,
                             removeOnTap: () {
-                              Util.deletePoliticianPage(
-                                  AppTexts.recordDeleteWaningHeading,
+                              Util.deletePoliticianPage(AppTexts.recordDeleteWaningHeading,
                                   "${jobController.localApplyJob.value.educationList?[index].degreeName} ${AppTexts.recordDeleteWaningDetail}",
                                   () {
                                 Get.back();
-                                jobController.localApplyJob.value.educationList
-                                    ?.removeAt(index);
+                                jobController.localApplyJob.value.educationList?.removeAt(index);
                               });
                             },
                             editOnTap: () {
@@ -275,14 +267,11 @@ class ApplyForJob extends StatelessWidget {
                     jobController.localApplyJob.value.experienceList!.isNotEmpty)
                   ListView.builder(
                       itemCount:
-                          (jobController.localApplyJob.value.experienceList?.length ??
-                                  0) +
-                              1,
+                          (jobController.localApplyJob.value.experienceList?.length ?? 0) + 1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
-                        if (index ==
-                            jobController.localApplyJob.value.experienceList?.length) {
+                        if (index == jobController.localApplyJob.value.experienceList?.length) {
                           return AddMoreWidget(
                             title: AppTexts.addExperience,
                             onPressed: () {
@@ -299,13 +288,11 @@ class ApplyForJob extends StatelessWidget {
                                 "${jobController.localApplyJob.value.experienceList?[index].startYear} ",
                             showActions: true,
                             removeOnTap: () {
-                              Util.deletePoliticianPage(
-                                  AppTexts.recordDeleteWaningHeading,
+                              Util.deletePoliticianPage(AppTexts.recordDeleteWaningHeading,
                                   "${jobController.localApplyJob.value.experienceList?[index].designation} ${AppTexts.recordDeleteWaningDetail}",
                                   () {
                                 Get.back();
-                                jobController.localApplyJob.value.experienceList
-                                    ?.removeAt(index);
+                                jobController.localApplyJob.value.experienceList?.removeAt(index);
                               });
                             },
                             editOnTap: () {
@@ -355,8 +342,8 @@ class ApplyForJob extends StatelessWidget {
                   width: 358.w,
                   isAddMore: false,
                   iconPath: AppAssets.add,
-                  textStyle: AppTextStyle.bodySmallRegular
-                      .copyWith(color: AppColors.generalSecondary),
+                  textStyle:
+                      AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                   iconColor: AppColors.primary700,
                   title: AppTexts.cvMediaTitle,
                 ),

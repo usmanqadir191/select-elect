@@ -8,6 +8,7 @@ import 'package:select_elect/screens/components/meeting_widget/common_meeting_ti
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class ManageMeeting extends StatelessWidget {
   const ManageMeeting({super.key});
@@ -46,22 +47,25 @@ class ManageMeeting extends StatelessWidget {
                         if (meetingController.meetingDetails?.id !=
                             meetingController.globalMeetingList![index].id) {
                           meetingController.meetingDetails = null;
-                          meetingController.getMeetingDetails(
-                              meetingController.globalMeetingList![index].id!);
+                          meetingController
+                              .getMeetingDetails(meetingController.globalMeetingList![index].id!);
                         }
                         Get.toNamed(routeMeetingDetail);
                       },
                       child: CommonMeetingTile(
-                          isOnline: meetingController
-                                      .globalMeetingList![index].meetingLink ==
-                                  null
+                          isOnline: meetingController.globalMeetingList![index].meetingLink == null
                               ? false
                               : true,
-                          meetingTitle: meetingController
-                                  .globalMeetingList![index].meetingAgenda ??
-                              "",
+                          meetingTitle:
+                              meetingController.globalMeetingList![index].meetingAgenda ?? "",
+                          meetingLink: meetingController.globalMeetingList![index].meetingLink,
                           venue: "Lawrence, Kansas",
-                          dateOrTime: "23 Oct at 12:00 PM – 1:00 AM",
+                          dateOrTime:
+                              "Starts ${functionToFormatTheDate(meetingController.globalMeetingList![index].date ?? "", [
+                                "dd",
+                                " ",
+                                "M",
+                              ])} at ${formatMeetingTime(meetingController.globalMeetingList![index].startTime ?? "00:00:00")}",
                           imageUrl: "",
                           hostName: "Host Name"),
                     );

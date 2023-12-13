@@ -16,7 +16,7 @@ import 'package:select_elect/screens/components/common_info_note.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/selected_media/selected_image.dart';
-import 'package:select_elect/screens/components/shimmer/job_detail_shimmer.dart';
+import 'package:select_elect/screens/components/shimmer/meeting_detail_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -31,7 +31,7 @@ class DetailScreenTab extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (meetingController.meetingDetails == null)
-              const JobDetailShimmer()
+              const MeetingDetailShimmer()
             else if (meetingController.meetingDetails != null &&
                 meetingController.meetingDetails?.id == null)
               const NoDataFound(
@@ -66,7 +66,7 @@ class DetailScreenTab extends StatelessWidget {
                                 width: 16.h,
                               ),
                               Text(
-                                "zoom.us",
+                                meetingController.meetingDetails?.meetingLink ?? "",
                                 style: AppTextStyle.bodyNormalRegular,
                               ),
                             ],
@@ -93,30 +93,27 @@ class DetailScreenTab extends StatelessWidget {
                             width: 16.h,
                           ),
                           Text(
-                            "23 Oct at 12:00 PM – 1:00 AM",
+                            "${functionToFormatTheDate(meetingController.meetingDetails?.date ?? "", [
+                                  "dd",
+                                  " ",
+                                  "M",
+                                ])} at ${formatMeetingTime(meetingController.meetingDetails?.startTime ?? "00:00:00")} – ${formatMeetingTime(meetingController.meetingDetails?.endTime ?? "00:00:00")}",
                             style: AppTextStyle.bodyNormalRegular,
                           ),
                         ],
                       ),
                     ),
-                    if (Get.find<MeetingController>()
-                            .meetingDetails
-                            ?.createdBy ==
+                    if (Get.find<MeetingController>().meetingDetails?.createdBy ==
                         Get.find<UserController>().userModel.value.id)
                       WidgetSpacer(
                         height: 16.h,
                       ),
-                    if (meetingController.meetingDetails?.meetingMinutes !=
-                            null &&
-                        meetingController
-                            .meetingDetails!.meetingMinutes!.isNotEmpty)
+                    if (meetingController.meetingDetails?.meetingMinutes != null &&
+                        meetingController.meetingDetails!.meetingMinutes!.isNotEmpty)
                       CommonInfoNote(
                           title: AppTexts.meetingMinutes,
-                          description:
-                              meetingController.meetingDetails!.meetingMinutes)
-                    else if (Get.find<MeetingController>()
-                            .meetingDetails
-                            ?.createdBy ==
+                          description: meetingController.meetingDetails!.meetingMinutes)
+                    else if (Get.find<MeetingController>().meetingDetails?.createdBy ==
                         Get.find<UserController>().userModel.value.id)
                       MainButton(
                         title: AppTexts.sendMeetingMinut,
@@ -125,9 +122,7 @@ class DetailScreenTab extends StatelessWidget {
                           Get.toNamed(routeSendMinutesOfMeeting);
                         },
                       ),
-                    if (Get.find<MeetingController>()
-                            .meetingDetails
-                            ?.createdBy ==
+                    if (Get.find<MeetingController>().meetingDetails?.createdBy ==
                         Get.find<UserController>().userModel.value.id)
                       Container(
                         margin: EdgeInsets.symmetric(vertical: 8.h),
@@ -148,8 +143,7 @@ class DetailScreenTab extends StatelessWidget {
                     ),
                     Text(
                       AppTexts.hostedBy,
-                      style: AppTextStyle.bodySmallBold
-                          .copyWith(color: AppColors.generalSecondary),
+                      style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.generalSecondary),
                     ),
                     Container(
                       margin: EdgeInsets.symmetric(vertical: 8.h),
@@ -157,11 +151,12 @@ class DetailScreenTab extends StatelessWidget {
                         children: [
                           ClipOval(
                             child: CommonCacheNetworkLetter(
-                              imgUrl: addBaseUrlToImagePath(""),
+                              imgUrl: addBaseUrlToImagePath(
+                                  meetingController.meetingDetails?.user?.profileImage),
                               width: 48.h,
                               height: 48.h,
                               errorImg: splitFullNameToFirstAndLastName(
-                                  "Samra Shafie"),
+                                  "${meetingController.meetingDetails?.user?.firstName} "),
                               isPending: false,
                             ),
                           ),
@@ -169,25 +164,21 @@ class DetailScreenTab extends StatelessWidget {
                             width: 16.w,
                           ),
                           Text(
-                            "Cory Skinner (you)",
+                            "${meetingController.meetingDetails?.user?.firstName} (you)",
                             style: AppTextStyle.bodySmallMedium,
-                          )
+                          ),
                         ],
                       ),
                     ),
                     WidgetSpacer(
                       height: 12.h,
                     ),
-                    Text(AppTexts.aboutTheMeeting,
-                        style: AppTextStyle.headingsH5),
+                    Text(AppTexts.aboutTheMeeting, style: AppTextStyle.headingsH5),
                     WidgetSpacer(
                       height: 8.h,
                     ),
                     GeneralExpandableText(
-                      max: (meetingController
-                                      .meetingDetails?.description?.length ??
-                                  0) <
-                              150
+                      max: (meetingController.meetingDetails?.description?.length ?? 0) < 150
                           ? 1
                           : 0.260,
                       text: meetingController.meetingDetails?.description,
@@ -218,17 +209,15 @@ class DetailScreenTab extends StatelessWidget {
                         itemBuilder: (BuildContext context, int index) {
                           return ImageSelectedWidget(
                             showDownload: true,
-                            networkImagePath: meetingController
-                                .meetingDetails!.attachments![index].mediaPath,
+                            networkImagePath:
+                                meetingController.meetingDetails!.attachments![index].mediaPath,
                             previewOnTap: () {
                               ///TODO of meeting media preview
                             },
                             onTap: () async {},
                           );
                         },
-                        itemCount: meetingController
-                                .meetingDetails?.attachments?.length ??
-                            0),
+                        itemCount: meetingController.meetingDetails?.attachments?.length ?? 0),
                     WidgetSpacer(
                       height: 30.h,
                     ),

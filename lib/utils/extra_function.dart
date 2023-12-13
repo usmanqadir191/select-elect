@@ -479,6 +479,25 @@ String postTimeFormat(String date) {
   return "";
 }
 
+formatMeetingTime(String time) {
+  DateTime currentDate = DateTime.now();
+
+  //first split & convert in Int
+  List<String> timeComponents = time.split(":");
+  int hours = int.parse(timeComponents[0]);
+  int minutes = int.parse(timeComponents[1]);
+  int seconds = int.parse(timeComponents[2]);
+
+  //DateTime Conversion
+  DateTime dateTimeObject =
+      DateTime(currentDate.year, currentDate.month, currentDate.day, hours, minutes, seconds);
+
+  // Format
+  String formattedTime = formatDate(dateTimeObject, ['hh', ':', 'ss', ' ', 'am']);
+
+  return formattedTime;
+}
+
 ///open time calender to select time
 ///
 Future<DateTime?> openCalenderToSelectDate(
