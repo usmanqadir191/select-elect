@@ -26,7 +26,7 @@ class OwnerShipItem extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 svg,
-                color: AppColors.generalPrimary,
+                // color: AppColors.generalPrimary,
                 height: 22.h,
                 width: 22.h,
               ),

@@ -17,8 +17,7 @@ import 'package:select_elect/screens/components/text_field/common_textfield_with
 import 'package:select_elect/utils/util.dart';
 
 class ProductsSearch extends StatelessWidget {
-  ProductsSearch({super.key});
-  TextEditingController searchText = TextEditingController();
+  const ProductsSearch({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
@@ -32,7 +31,7 @@ class ProductsSearch extends StatelessWidget {
             titleWidget: CommonTextFieldNewWithLabel(
               outerLabelText: "",
               hintText: "Search Products",
-              controller: searchText,
+              controller: vendorController.productSearchText,
               showLabel: false,
               disableBorder: true,
               prefixSvg: AppAssets.search,
@@ -41,9 +40,11 @@ class ProductsSearch extends StatelessWidget {
               onFieldSubmit: (value) async {
                 await vendorController.searchFromProducts();
               },
-              suffixSvg: searchText.text.isNotEmpty ? AppAssets.cross : null,
+              suffixSvg: vendorController.productSearchText.text.isNotEmpty
+                  ? AppAssets.cross
+                  : null,
               suffixOnTap: () {
-                searchText.clear();
+                vendorController.productSearchText.clear();
                 vendorController.localProductSearch.value.productName = null;
                 vendorController.update();
               },
@@ -56,10 +57,10 @@ class ProductsSearch extends StatelessWidget {
                 return null;
               },
               onChanged: (values) {
-                searchText.text = values ?? "";
+                vendorController.productSearchText.text = values ?? "";
                 vendorController.localProductSearch.value.productName = values ?? "";
                 vendorController.update();
-                if (searchText.text.length > 2) {
+                if (vendorController.productSearchText.text.length > 2) {
                   vendorController.searchFromProducts();
                 }
               },

@@ -246,8 +246,7 @@ class EditPoliticianProfile extends StatelessWidget {
                   child: Row(
                     children: [
                       SvgPicture.asset(
-                        AppAssets.delete,
-                        color: AppColors.statesError500,
+                        AppAssets.deleteRedSvg,
                       ),
                       WidgetSpacer(
                         width: 8.w,

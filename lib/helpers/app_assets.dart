@@ -21,7 +21,9 @@ class AppAssets {
   static const search = "${assetsIcon}search.svg";
   static const warning = "${assetsIcon}triangle-warning.svg";
   static const info = "${assetsIcon}info.svg";
+  static const infoRed = "${assetsIcon}info_red.svg";
   static const cross = "${assetsIcon}cross.svg";
+  static const crossWhite = "${assetsIcon}cross_white.svg";
   static const eye = "${assetsIcon}eye.svg";
   static const eyeCross = "${assetsIcon}eye_crossed.svg";
   static const marker = "${assetsIcon}marker.svg";
@@ -172,4 +174,7 @@ class AppAssets {
   static const meetingSvg = "${assetsIcon}meetingSvg.svg";
   static const urlLinkSvg = "${assetsIcon}urlLink.svg";
   static const addUserSvg = "${assetsIcon}userAdd.svg";
+
+  static const deleteRedSvg = "${assetsIcon}delete_red.svg";
+  static const addDarkSvg = "${assetsIcon}add_dark.svg";
 }

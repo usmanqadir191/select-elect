@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -12,6 +14,7 @@ import 'package:select_elect/model/local/add_vendor/local_order/local_cart.dart'
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/product_components/common_product_card.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
@@ -24,6 +27,8 @@ class ProductsListing extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<CartController>(builder: (cartController) {
       return GetBuilder<VendorController>(builder: (businessController) {
+        log("log--> ${businessController.globalTopProductList}");
+        log("log--> ${businessController.globalProductList}");
         return Stack(
           children: [
             // if (businessController.timelinePosts == null)
@@ -63,6 +68,18 @@ class ProductsListing extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (businessController.globalTopProductList.isEmpty &&
+                      businessController.globalProductList!.isEmpty)
+                    WidgetSpacer(height: 150.h),
+                  if (businessController.globalTopProductList.isEmpty &&
+                      businessController.globalProductList!.isEmpty)
+                    Center(
+                      child: NoDataFound(
+                          title: "No product found",
+                          subTitle: fromProfile == true
+                              ? "Tap on plus button to add products"
+                              : ""),
+                    ),
                   WidgetSpacer(height: 12.h),
                   if (businessController.globalTopProductList.isNotEmpty ||
                       (businessController.globalProductList != null &&

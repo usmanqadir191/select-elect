@@ -38,10 +38,10 @@ class ManageJobBoard extends StatelessWidget {
               Get.toNamed(routeCreateJob);
             },
             child: SvgPicture.asset(
-              AppAssets.add,
+              AppAssets.addDarkSvg,
               width: 16.w,
               height: 16.w,
-              color: AppColors.generalPrimary,
+              // color: AppColors.generalPrimary,
             ),
           ),
           WidgetSpacer(
