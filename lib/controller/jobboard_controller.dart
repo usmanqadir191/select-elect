@@ -57,14 +57,11 @@ class JobBoardController extends GetxController {
       addListenerToJobsSearchScrolling();
     } else {
       getMyJobListing(
-          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ??
-              "");
+          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
       addListenerToJobsScrolling(
-          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ??
-              "");
+          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
       addListenerToJobsSearchScrolling(
-          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ??
-              "");
+          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
     }
     super.onInit();
   }
@@ -73,8 +70,7 @@ class JobBoardController extends GetxController {
   addListenerToJobsScrolling({String? userId}) {
     log("in listener");
     jobScrollController.addListener(() {
-      if (jobScrollController.position.maxScrollExtent ==
-          jobScrollController.position.pixels) {
+      if (jobScrollController.position.maxScrollExtent == jobScrollController.position.pixels) {
         if (myJobPagination.currentPage! < myJobPagination.lastPage!) {
           getMyJobListing(updatePage: true, userId: userId);
         }
@@ -179,8 +175,7 @@ class JobBoardController extends GetxController {
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
 
-      GlobalJobListingModel? jobsModel =
-          GlobalJobListingModel.fromJson(generalResponseModel.data);
+      GlobalJobListingModel? jobsModel = GlobalJobListingModel.fromJson(generalResponseModel.data);
       jobExpiryAt.clear();
       dateForApi = "";
       cityList = [];
@@ -223,13 +218,12 @@ class JobBoardController extends GetxController {
       ));
       if (generalResponseModel?.status?.success == true) {
         if (myJobPagination.currentPage == 1) {
-          globalMyListOfJob = List<GlobalJobListingModel>.from(generalResponseModel?.data
-              .map((e) => GlobalJobListingModel.fromJson(e))).toList();
+          globalMyListOfJob = List<GlobalJobListingModel>.from(
+              generalResponseModel?.data.map((e) => GlobalJobListingModel.fromJson(e))).toList();
         } else {
           globalMyListOfJob ??= [];
-          globalMyListOfJob?.addAll(List<GlobalJobListingModel>.from(generalResponseModel
-              ?.data
-              .map((e) => GlobalJobListingModel.fromJson(e))).toList());
+          globalMyListOfJob?.addAll(List<GlobalJobListingModel>.from(
+              generalResponseModel?.data.map((e) => GlobalJobListingModel.fromJson(e))).toList());
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           myJobPagination = generalResponseModel!.globalPaginationModel!;
@@ -252,8 +246,7 @@ class JobBoardController extends GetxController {
     try {
       myJobDetail = null;
       update();
-      GeneralResponseModel? generalResponseModel =
-          await jobRepository.getJobDetailRepo(id);
+      GeneralResponseModel? generalResponseModel = await jobRepository.getJobDetailRepo(id);
       if (generalResponseModel?.status?.success == true) {
         myJobDetail = GlobalJobListingModel.fromJson(generalResponseModel?.data ?? {});
 
@@ -331,14 +324,12 @@ class JobBoardController extends GetxController {
         ));
         if (generalResponseModel?.status?.success == true) {
           if (myJobSearchPagination.currentPage == 1) {
-            globalSearchJobList = List<GlobalJobListingModel>.from(generalResponseModel
-                ?.data
-                .map((e) => GlobalJobListingModel.fromJson(e))).toList();
+            globalSearchJobList = List<GlobalJobListingModel>.from(
+                generalResponseModel?.data.map((e) => GlobalJobListingModel.fromJson(e))).toList();
           } else {
             globalMyListOfJob ??= [];
             globalSearchJobList?.addAll(List<GlobalJobListingModel>.from(
-                generalResponseModel?.data
-                    .map((e) => GlobalJobListingModel.fromJson(e))).toList());
+                generalResponseModel?.data.map((e) => GlobalJobListingModel.fromJson(e))).toList());
           }
           if (generalResponseModel?.globalPaginationModel != null) {
             myJobSearchPagination = generalResponseModel!.globalPaginationModel!;

@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -32,7 +33,7 @@ class MeetingController extends GetxController {
   GlobalMeetingModel? meetingDetails;
   String? meetingMinutes;
   GlobalPaginationModel meetingPagination = GlobalPaginationModel();
-  ScrollController? meetingScrollController = ScrollController();
+  ScrollController meetingScrollController = ScrollController();
   TextEditingController meetingDate = TextEditingController();
   TextEditingController startTime = TextEditingController();
   TextEditingController endTime = TextEditingController();
@@ -42,9 +43,9 @@ class MeetingController extends GetxController {
   @override
   void onInit() {
     getMeetingListApi(
-        pageId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
-    // addListenerToMemberScrolling(
-    //     Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ?? "");
+        userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
+    addListenerToManageScrolling(
+        userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
     super.onInit();
   }
 
@@ -203,13 +204,11 @@ class MeetingController extends GetxController {
         log("--->$time");
         startTime.text = time.format(context);
         addUpMeetingDataToLocalModel(
-            functionToFormatTheTime(time, context, null),
-            AddMeetingEnums.startTime);
+            functionToFormatTheTime(time, context, null), AddMeetingEnums.startTime);
       } else {
         endTime.text = time.format(context);
         addUpMeetingDataToLocalModel(
-            functionToFormatTheTime(time, context, null),
-            AddMeetingEnums.endTime);
+            functionToFormatTheTime(time, context, null), AddMeetingEnums.endTime);
       }
 
       update();
@@ -253,6 +252,18 @@ class MeetingController extends GetxController {
     update();
   }
 
+  addListenerToManageScrolling({String? userId}) {
+    log("in listener");
+    meetingScrollController.addListener(() {
+      if (meetingScrollController.position.maxScrollExtent ==
+          meetingScrollController.position.pixels) {
+        if (meetingPagination.currentPage! < meetingPagination.lastPage!) {
+          getMeetingListApi(updatePage: true, userId: userId);
+        }
+      }
+    });
+  }
+
 /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -291,16 +302,19 @@ class MeetingController extends GetxController {
 
   getMeetingListApi({
     bool updatePage = false,
-    String? pageId,
+    String? userId,
   }) async {
     try {
       if (updatePage == true) {
         meetingPagination.currentPage = meetingPagination.currentPage! + 1;
       }
-      GeneralResponseModel? generalResponseModel =
-          await MeetingRepository().getMeetingListRepo(pageId ?? "");
+      GeneralResponseModel? generalResponseModel = await MeetingRepository().getMeetingListRepo(
+          queryParams: ApiHelper.getMeetingQueryParam(
+        userId: userId,
+        page: meetingPagination.currentPage,
+        perPage: 5,
+      ));
       if (generalResponseModel?.status?.success == true) {
-        log("current user id => ${Get.find<UserController>().userModel.value.id!}");
         if (updatePage == false) {
           globalMeetingList = List<GlobalMeetingModel>.from(
                   generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
@@ -321,27 +335,29 @@ class MeetingController extends GetxController {
               .toList();
           update();
         } else {
-          upComingMeetings ??= [];
-          pastMeetings ??= [];
-          globalMeetingList ??= [];
-          globalMeetingList?.addAll(List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
-              .where(
-                  (element) => element.createdBy == Get.find<UserController>().userModel.value.id!)
-              .toList());
-          upComingMeetings?.addAll(List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
-              .where((element) =>
-                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date, null) == false)
-              .toList());
-          pastMeetings?.addAll(List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
-              .where((element) =>
-                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date, null) == true)
-              .toList());
-          update();
+          if (meetingPagination.currentPage != 1) {
+            upComingMeetings ??= [];
+            pastMeetings ??= [];
+            globalMeetingList ??= [];
+            globalMeetingList?.addAll(List<GlobalMeetingModel>.from(
+                    generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
+                .where((element) =>
+                    element.createdBy == Get.find<UserController>().userModel.value.id!)
+                .toList());
+            upComingMeetings?.addAll(List<GlobalMeetingModel>.from(
+                    generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
+                .where((element) =>
+                    element.createdBy != Get.find<UserController>().userModel.value.id! &&
+                    isExpired(element.date, null) == false)
+                .toList());
+            pastMeetings?.addAll(List<GlobalMeetingModel>.from(
+                    generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
+                .where((element) =>
+                    element.createdBy != Get.find<UserController>().userModel.value.id! &&
+                    isExpired(element.date, null) == true)
+                .toList());
+            update();
+          }
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           meetingPagination = generalResponseModel!.globalPaginationModel!;

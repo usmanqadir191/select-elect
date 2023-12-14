@@ -1,7 +1,5 @@
 import 'dart:math' as math;
-
 import 'package:clipboard/clipboard.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -79,8 +77,11 @@ class ViewPartyScreen extends StatelessWidget {
                     Util.showToast("Copied");
                   });
                 } else if (value == 2) {
-                  if (kDebugMode) {
-                    //Get.toNamed(routeEditPoliticianProfile);
+                  if (partyController.isParty.isTrue) {
+                    Get.toNamed(routeEditPartyProfile);
+                  } else {
+                    partyController.updateIsParty(false);
+                    Get.toNamed(routeEditPartyProfile);
                   }
                 }
               },
@@ -326,33 +327,35 @@ class ViewPartyScreen extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Expanded(
-                              child: SafeArea(
-                                child: TabBarView(
-                                  children: [
-                                    SafeArea(
-                                      child: RefreshIndicator(
-                                          onRefresh: () async {
-                                            partyController.refreshThePartyProfile(
-                                              isPrivate: isPrivateView,
-                                            );
-                                          },
-                                          child: const ViewPartyDetailTab()),
-                                    ),
-                                    RefreshIndicator(
+                              child: TabBarView(
+                                children: [
+                                  RefreshIndicator(
                                       onRefresh: () async {
-                                        partyController.getPartyOrgTimelineListing(
-                                            partyController.partyDetail!.page!.user!.id!,
-                                            isPrivate: isPrivateView);
+                                        if (partyController.isParty.isTrue) {
+                                          partyController.refreshThePartyProfile(
+                                            isPrivate: isPrivateView,
+                                          );
+                                        } else {
+                                          partyController.refreshTheOrganizationProfile(
+                                            isPrivate: isPrivateView,
+                                          );
+                                        }
                                       },
-                                      child: Container(
-                                          color: AppColors.generalBG1,
-                                          child: PartyTimeLine(
-                                            fromProfile: isPrivateView! ? true : false,
-                                            isPrivateView: isPrivateView,
-                                          )),
-                                    ),
-                                  ],
-                                ),
+                                      child: const ViewPartyDetailTab()),
+                                  RefreshIndicator(
+                                    onRefresh: () async {
+                                      partyController.getPartyOrgTimelineListing(
+                                          partyController.partyDetail!.page!.user!.id!,
+                                          isPrivate: isPrivateView);
+                                    },
+                                    child: Container(
+                                        color: AppColors.generalBG1,
+                                        child: PartyTimeLine(
+                                          fromProfile: isPrivateView! ? true : false,
+                                          isPrivateView: isPrivateView,
+                                        )),
+                                  ),
+                                ],
                               ),
                             ),
                           ],

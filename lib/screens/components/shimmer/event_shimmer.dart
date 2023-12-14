@@ -75,7 +75,7 @@ class EventShimmer extends StatelessWidget {
                       Row(
                         children: [
                           Container(
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                               shape: BoxShape.circle,
                               color: AppColors.white,
                             ),

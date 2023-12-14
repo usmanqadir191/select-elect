@@ -24,9 +24,7 @@ class MemberController extends GetxController {
   @override
   void onInit() {
     getMemberListApi(
-        pageId:
-            Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ??
-                "");
+        pageId: Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ?? "");
     addListenerToMemberScrolling(
         Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ?? "");
     super.onInit();
@@ -86,12 +84,11 @@ class MemberController extends GetxController {
   Future<GeneralResponseModel?> addNewMemberApi(String pageId) async {
     Util.showLoading(AppTexts.pleaseWait);
 
-    GeneralResponseModel? generalResponseModel = await CommonRepository()
-        .addNewMemberRepo(localCreateMember.value, pageId);
+    GeneralResponseModel? generalResponseModel =
+        await CommonRepository().addNewMemberRepo(localCreateMember.value, pageId);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
-      GlobalMemberModel? model =
-          GlobalMemberModel.fromJson(generalResponseModel.data);
+      GlobalMemberModel? model = GlobalMemberModel.fromJson(generalResponseModel.data);
 
       if (globalMemberList == null) {
         globalMemberList = [];
@@ -120,23 +117,20 @@ class MemberController extends GetxController {
     String? pageId,
   }) async {
     try {
-      if (updatePage == true &&
-          memberPagination.currentPage! < memberPagination.lastPage!) {
+      if (updatePage == true) {
         memberPagination.currentPage = memberPagination.currentPage! + 1;
       }
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().getMemberListRepo(pageId ?? "");
       if (generalResponseModel?.status?.success == true) {
         if (memberPagination.currentPage == 1) {
-          globalMemberList = List<GlobalMemberModel>.from(generalResponseModel
-              ?.data
-              .map((e) => GlobalMemberModel.fromJson(e))).toList();
+          globalMemberList = List<GlobalMemberModel>.from(
+              generalResponseModel?.data.map((e) => GlobalMemberModel.fromJson(e))).toList();
           update();
         } else {
-          globalMemberList = [];
+          globalMemberList ??= [];
           globalMemberList?.addAll(List<GlobalMemberModel>.from(
-              generalResponseModel?.data
-                  .map((e) => GlobalMemberModel.fromJson(e))).toList());
+              generalResponseModel?.data.map((e) => GlobalMemberModel.fromJson(e))).toList());
           update();
         }
         if (generalResponseModel?.globalPaginationModel != null) {
@@ -160,21 +154,19 @@ class MemberController extends GetxController {
     String? pageId,
   }) async {
     try {
-      if (updatePage == true &&
-          memberPagination.currentPage! < memberPagination.lastPage!) {
+      if (updatePage == true && memberPagination.currentPage! < memberPagination.lastPage!) {
         memberPagination.currentPage = memberPagination.currentPage! + 1;
       }
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().getMemberVolunteer(pageId ?? "");
       if (generalResponseModel?.status?.success == true) {
         globalMemberList = [];
-        globalMemberList = List<GlobalMemberModel>.from(generalResponseModel
-                ?.data
-                .map((e) => GlobalMemberModel.fromJson(e)))
+        globalMemberList = List<GlobalMemberModel>.from(
+                generalResponseModel?.data.map((e) => GlobalMemberModel.fromJson(e)))
             .where((element) => element.membersPivot != null)
             .toList();
-        volunteersList = List<GlobalMemberModel>.from(generalResponseModel?.data
-                .map((e) => GlobalMemberModel.fromJson(e)))
+        volunteersList = List<GlobalMemberModel>.from(
+                generalResponseModel?.data.map((e) => GlobalMemberModel.fromJson(e)))
             .where((element) => element.membersPivot == null)
             .toList();
         update();
@@ -204,16 +196,14 @@ class MemberController extends GetxController {
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().removeMemberRepo(userId, pageId);
       if (generalResponseModel?.status?.success == true) {
-        globalMemberList
-            ?.removeWhere((element) => element.id.toString() == userId);
+        globalMemberList?.removeWhere((element) => element.id.toString() == userId);
         Util.showToast("Member removed successfully");
         Util.dismiss();
         Get.back();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
-        Util.showToast(
-            generalResponseModel?.status?.message ?? "Here is an error");
+        Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
         Util.dismiss();
       } else {
         Util.dismiss();

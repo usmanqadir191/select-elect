@@ -58,17 +58,24 @@ class DetailScreenTab extends StatelessWidget {
                           Row(
                             children: [
                               SvgPicture.asset(
-                                AppAssets.urlLinkSvg,
+                                meetingController.meetingDetails?.meetingLink != null
+                                    ? AppAssets.urlLinkSvg
+                                    : AppAssets.marker,
                                 width: 16.h,
                                 height: 16.h,
                               ),
                               WidgetSpacer(
                                 width: 16.h,
                               ),
-                              Text(
-                                meetingController.meetingDetails?.meetingLink ?? "",
-                                style: AppTextStyle.bodyNormalRegular,
-                              ),
+                              meetingController.meetingDetails?.meetingLink != null
+                                  ? Text(
+                                      meetingController.meetingDetails?.meetingLink ?? "",
+                                      style: AppTextStyle.bodyNormalRegular,
+                                    )
+                                  : Text(
+                                      meetingController.meetingDetails?.meetingVenue ?? "",
+                                      style: AppTextStyle.bodyNormalRegular,
+                                    ),
                             ],
                           ),
                           SvgPicture.asset(
