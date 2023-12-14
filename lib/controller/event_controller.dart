@@ -25,8 +25,7 @@ class EventController extends GetxController {
   GlobalKey<FormState> eventScheduleFormKey = GlobalKey();
   Rx<LocalAddEvent> localAddEvent = LocalAddEvent().obs;
   TextEditingController addressSearchController = TextEditingController();
-  GlobalPaginationModel exploreEventsListingPagination =
-      GlobalPaginationModel();
+  GlobalPaginationModel exploreEventsListingPagination = GlobalPaginationModel();
   ScrollController exploreEventsScrollController = ScrollController();
   TextEditingController eventStartDate = TextEditingController();
   TextEditingController eventEndDate = TextEditingController();
@@ -141,8 +140,7 @@ class EventController extends GetxController {
     }
   }
 
-  addUpEventDetailToLocalModel(
-      dynamic value, AddEventDetailEnum addEventDetailEnum) {
+  addUpEventDetailToLocalModel(dynamic value, AddEventDetailEnum addEventDetailEnum) {
     switch (addEventDetailEnum) {
       case AddEventDetailEnum.name:
         localAddEvent.value.eventName = value;
@@ -177,8 +175,7 @@ class EventController extends GetxController {
     }
   }
 
-  addUpEventScheduleToLocalModel(
-      dynamic value, AddEventScheduleEnum addEventScheduleEnum) {
+  addUpEventScheduleToLocalModel(dynamic value, AddEventScheduleEnum addEventScheduleEnum) {
     switch (addEventScheduleEnum) {
       case AddEventScheduleEnum.startDate:
         localAddEvent.value.startDate = value;
@@ -222,8 +219,7 @@ class EventController extends GetxController {
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         eventsDataListing.last.events ??= [];
-        eventsDataListing.last.events!
-            .add(GlobalEventModel.fromJson(generalResponseModel.data));
+        eventsDataListing.last.events!.add(GlobalEventModel.fromJson(generalResponseModel.data));
         Util.dismiss();
         update();
         return generalResponseModel;
@@ -244,8 +240,7 @@ class EventController extends GetxController {
   ///Function to get events listing
   ///
   /// Controller function to get events listing of any user or page
-  getEventsListingRequest(int? id,
-      {bool updatePage = false, int isPublic = 1}) async {
+  getEventsListingRequest(int? id, {bool updatePage = false, int isPublic = 1}) async {
     try {
       if (updatePage == true) {
         exploreEventsListingPagination.currentPage =
@@ -258,29 +253,23 @@ class EventController extends GetxController {
           if (updatePage) {
             exploreEventsListing ??= [];
             exploreEventsListing?.addAll(List<GlobalEventModel>.from(
-                generalResponseModel?.data
-                    .map((e) => GlobalEventModel.fromJson(e))).toList());
+                generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList());
           } else {
             exploreEventsListing = List<GlobalEventModel>.from(
-                generalResponseModel?.data
-                    .map((e) => GlobalEventModel.fromJson(e))).toList();
+                generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList();
           }
-          exploreEventsListingPagination =
-              generalResponseModel!.globalPaginationModel!;
+          exploreEventsListingPagination = generalResponseModel!.globalPaginationModel!;
         } else {
           if (updatePage) {
             eventsDataListing.last.events ??= [];
             eventsDataListing.last.events?.addAll(List<GlobalEventModel>.from(
-                generalResponseModel?.data
-                    .map((e) => GlobalEventModel.fromJson(e))).toList());
+                generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList());
           } else {
             eventsDataListing.last.events = List<GlobalEventModel>.from(
-                generalResponseModel?.data
-                    .map((e) => GlobalEventModel.fromJson(e))).toList();
+                generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList();
           }
           eventsDataListing.last.eventsPagination =
-              generalResponseModel!.globalPaginationModel ??
-                  GlobalPaginationModel();
+              generalResponseModel!.globalPaginationModel ?? GlobalPaginationModel();
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&

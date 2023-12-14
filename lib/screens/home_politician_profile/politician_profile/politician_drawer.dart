@@ -35,8 +35,7 @@ class PoliticianDrawer extends StatelessWidget {
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: (context) {
           return [
             PopupMenuItem<int>(
