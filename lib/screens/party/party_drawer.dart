@@ -61,33 +61,22 @@ class PartyDrawer extends StatelessWidget {
                               iconSvg: AppAssets.eventSvg,
                               onTap: () {
                                 Get.back();
-                                Get.find<AppConfigController>()
-                                    .getAllCategoryApi();
+                                Get.find<AppConfigController>().getAllCategoryApi();
                                 Get.put(EventController());
                                 Get.find<EventController>().userId =
-                                    Get.find<PartyController>()
-                                        .partyDetail!
-                                        .page!
-                                        .user!
-                                        .id!;
-                                Get.find<EventController>()
-                                    .getEventsListingRequest(
-                                        Get.find<EventController>().userId!,
-                                        updatePage: false,
-                                        isPublic: 0);
+                                    Get.find<PartyController>().partyDetail!.page!.user!.id!;
+                                Get.find<EventController>().getEventsListingRequest(
+                                    Get.find<EventController>().userId!,
+                                    updatePage: false,
+                                    isPublic: 0);
                                 Get.find<EventController>().goToEvents(
                                     Get.find<EventController>().userId!,
                                     isPage: true,
-                                    isPublic: Get.find<PartyController>()
-                                                .partyDetail
-                                                ?.page
-                                                ?.createdBy !=
-                                            Get.find<UserController>()
-                                                .userModel
-                                                .value
-                                                .id
-                                        ? 1
-                                        : 0);
+                                    isPublic:
+                                        Get.find<PartyController>().partyDetail?.page?.createdBy !=
+                                                Get.find<UserController>().userModel.value.id
+                                            ? 1
+                                            : 0);
                               }),
                           SizedBox(
                             width: 30.w,
@@ -152,8 +141,16 @@ class PartyDrawer extends StatelessWidget {
                               heading: AppTexts.editProfile,
                               iconSvg: AppAssets.editProfileSvg,
                               onTap: () {
-                                Navigator.of(context).pop();
-                                Get.toNamed(routeEditPartyProfile);
+                                if (Get.find<PartyController>().isParty.isTrue) {
+                                  Get.toNamed(routeEditPartyProfile)!.then((value) {
+                                    Navigator.of(context).pop();
+                                  });
+                                } else {
+                                  Get.find<PartyController>().updateIsParty(false);
+                                  Get.toNamed(routeEditPartyProfile)!.then((value) {
+                                    Navigator.of(context).pop();
+                                  });
+                                }
                               }),
                           SizedBox(
                             width: 30.w,

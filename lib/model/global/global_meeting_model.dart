@@ -20,6 +20,7 @@ class GlobalMeetingModel {
   List<MeetingMembers>? meetingMembers;
   List<MeetingMembers>? volunteers;
   List<Medias>? attachments;
+  String? meetingVenue;
   String? createdAt;
   String? updatedAt;
 
@@ -39,6 +40,7 @@ class GlobalMeetingModel {
       this.meetingMembers,
       this.createdAt,
       this.updatedAt,
+      this.meetingVenue,
       this.volunteers,
       this.attachments});
 
@@ -78,6 +80,7 @@ class GlobalMeetingModel {
         attachments?.add(Medias.fromJson(v));
       });
     }
+    meetingVenue = json['meeting_venue'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }
@@ -102,6 +105,7 @@ class GlobalMeetingModel {
     }
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    data['meeting_venue'] = meetingVenue;
     return data;
   }
 }

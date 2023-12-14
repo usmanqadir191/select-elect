@@ -58,24 +58,24 @@ class MembersListing extends StatelessWidget {
                             itemCount: memberController.globalMemberList?.length,
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
+                            controller: memberController.memberScrollController,
                             itemBuilder: (context, index) {
                               return Container(
                                 padding: EdgeInsets.symmetric(vertical: 8.h),
                                 child: CommonMemberTile(
                                   onPressed: () {
-                                    memberController.updateMyMember(
-                                        memberController.globalMemberList![index]);
+                                    memberController
+                                        .updateMyMember(memberController.globalMemberList![index]);
                                     Get.toNamed(routeMemberDetail);
                                   },
                                   imagePath:
                                       "${memberController.globalMemberList?[index].profileImage}",
                                   title:
                                       "${memberController.globalMemberList?[index].firstName != null && memberController.globalMemberList![index].firstName!.isNotEmpty ? ("${memberController.globalMemberList![index].firstName}${memberController.globalMemberList![index].lastName}") : memberController.globalMemberList?[index].email}",
-                                  subTitle:
-                                      memberController.globalMemberList?[index].address,
+                                  subTitle: memberController.globalMemberList?[index].address,
                                   showArrowForward: true,
-                                  isPending: memberController.globalMemberList?[index]
-                                              .membersPivot?.status ==
+                                  isPending: memberController
+                                              .globalMemberList?[index].membersPivot?.status ==
                                           "pending"
                                       ? true
                                       : false,

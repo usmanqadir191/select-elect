@@ -15,18 +15,13 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class CommonEventWidget extends StatelessWidget {
-  final String imageUrl,
-      eventTitle,
-      pageTitle,
-      location,
-      dateTime,
-      hostName,
-      hostImageUrl;
+  final String imageUrl, eventTitle, pageTitle, location, dateTime, hostName, hostImageUrl;
   final String? tag;
   final EdgeInsetsGeometry? margin;
   final double? eventImageHeight, eventImageWidth, buttonWidth;
   final Function()? onGoingTap, onEventEdit, onTap;
   final bool? isPrivate;
+  final double? minusWidth;
 
   const CommonEventWidget(
       {super.key,
@@ -45,13 +40,15 @@ class CommonEventWidget extends StatelessWidget {
       this.buttonWidth,
       this.onEventEdit,
       this.isPrivate = false,
-      this.onTap});
+      this.onTap,
+      this.minusWidth = 0.0});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        // width: 330.w,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8.r),
             border: Border.all(color: AppColors.generalTertiary, width: 1)),
@@ -65,7 +62,7 @@ class CommonEventWidget extends StatelessWidget {
               child: CustomCachedNetworkImage(
                 imgUrl: addBaseUrlToImagePath(imageUrl),
                 height: eventImageHeight ?? 180.h,
-                width: eventImageWidth ?? 340.w,
+                width: eventImageWidth ?? 333.w,
                 // errorImg: splitFullNameToFirstAndLastName(eventTitle),
                 boxFit: BoxFit.cover,
                 borderRadius: kBorderRadius8,
@@ -75,10 +72,9 @@ class CommonEventWidget extends StatelessWidget {
                 ),
                 errorImage: Container(
                   height: eventImageHeight ?? 180.h,
-                  width: eventImageWidth ?? 340.w,
+                  width: eventImageWidth ?? 333.w,
                   alignment: Alignment.center,
-                  decoration:
-                      const BoxDecoration(color: AppColors.secondary100),
+                  decoration: const BoxDecoration(color: AppColors.secondary100),
                   child: Text(
                     splitFullNameToFirstAndLastName(eventTitle),
                     textAlign: TextAlign.center,
@@ -100,15 +96,13 @@ class CommonEventWidget extends StatelessWidget {
                 children: [
                   if (tag != null)
                     Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                       decoration: BoxDecoration(
                           color: AppColors.secondary100,
                           borderRadius: BorderRadius.circular(400.r)),
                       child: Text(
                         "$tag",
-                        style: AppTextStyle.captionMedium
-                            .copyWith(color: AppColors.secondary500),
+                        style: AppTextStyle.captionMedium.copyWith(color: AppColors.secondary500),
                       ),
                     ),
                   WidgetSpacer(
@@ -116,8 +110,7 @@ class CommonEventWidget extends StatelessWidget {
                   ),
                   Text(
                     pageTitle,
-                    style: AppTextStyle.captionBold
-                        .copyWith(color: AppColors.primary),
+                    style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
                   ),
                   Text(
                     eventTitle,
@@ -137,7 +130,7 @@ class CommonEventWidget extends StatelessWidget {
                         width: 16.w,
                       ),
                       SizedBox(
-                        width: Get.width - 100.w,
+                        width: minusWidth ?? Get.width - 100.w,
                         child: Text(
                           location,
                           style: AppTextStyle.captionRegular,

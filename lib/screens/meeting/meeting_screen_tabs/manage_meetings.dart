@@ -41,6 +41,7 @@ class ManageMeeting extends StatelessWidget {
                 child: ListView.builder(
                   itemCount: meetingController.globalMeetingList?.length ?? 0,
                   physics: const ClampingScrollPhysics(),
+                  controller: meetingController.meetingScrollController,
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: () {
@@ -59,7 +60,7 @@ class ManageMeeting extends StatelessWidget {
                           meetingTitle:
                               meetingController.globalMeetingList![index].meetingAgenda ?? "",
                           meetingLink: meetingController.globalMeetingList![index].meetingLink,
-                          venue: "Lawrence, Kansas",
+                          venue: "",
                           dateOrTime:
                               "Starts ${functionToFormatTheDate(meetingController.globalMeetingList![index].date ?? "", [
                                 "dd",

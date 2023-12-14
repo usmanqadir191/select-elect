@@ -20,14 +20,12 @@ class EndorsementsDataController extends GetxController implements GetxService {
     Get.find<StatesController>().updatePageStatesTotalCount(page);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
-    Get.find<StatesController>().getStatesListing(page.user!.id!,
-        action: StatesEnums.Endorsements.name);
     Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Likers.name);
+        .getStatesListing(page.user!.id!, action: StatesEnums.Endorsements.name);
+    Get.find<StatesController>().getStatesListing(page.id!, action: StatesEnums.Likers.name);
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followings.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
+    Get.find<StatesController>().getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
     Get.toNamed(
@@ -55,6 +53,8 @@ class EndorsementsDataController extends GetxController implements GetxService {
           action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
       Get.find<StatesController>().getStatesListing(page.user!.id!,
           action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
+      Get.find<StatesController>().getStatesListing(page.id!,
+          action: StatesEnums.Volunteers.name, type: PageTypeEnums.User.name);
     } else {
       Get.find<StatesController>().getStatesListing(page.user!.id!,
           action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
@@ -75,10 +75,14 @@ class EndorsementsDataController extends GetxController implements GetxService {
     Get.find<StatesController>().updatePageStatesTotalCount(page);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
+    if (Get.find<PartyController>().isParty.isTrue) {
+      Get.find<StatesController>().getStatesListing(page.user!.id!,
+          action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
+    }
     Get.find<StatesController>().getStatesListing(page.user!.id!,
-        action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(page.id!,
-        action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
+        action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.id!, action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(page.id!,
@@ -101,14 +105,17 @@ class EndorsementsDataController extends GetxController implements GetxService {
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Endorsed.name);
-    Get.find<StatesController>().getStatesListing(page.id!,
-        action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.id!, action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>().getStatesListing(page.user!.id!,
-        action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
+    if (Get.find<PartyController>().isParty.isTrue) {
+      Get.find<StatesController>().getStatesListing(page.user!.id!,
+          action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
+    }
+
     Get.find<StatesController>().getStatesListing(page.id!,
         action: StatesEnums.Volunteers.name, type: PageTypeEnums.Page.name);
     Get.toNamed(

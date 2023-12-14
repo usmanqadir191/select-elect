@@ -16,20 +16,20 @@ class MeetingRepository extends ApiHelper {
         "meeting_agenda": localMeetingModel.meetingAgenda ?? "",
         "date": localMeetingModel.date ?? "",
         "start_time": "${localMeetingModel.startTime}:00",
-        "end_time": "${localMeetingModel.endTime}:00" ?? "",
+        "end_time": "${localMeetingModel.endTime}:00",
         "description": localMeetingModel.description ?? "",
       };
       fields.addAll(
-        {"address": "" ?? ""},
+        {"address": ""},
       );
-      // if (localMeetingModel.venue != null) {
-      //   fields.addAll(
-      //     {"address": localMeetingModel.latitude ?? "52.776"},
-      //   );
-      //   fields.addAll(
-      //     {"longitude": localMeetingModel.longitude ?? "21.5148"},
-      //   );
-      // }
+      if (localMeetingModel.venue != null) {
+        fields.addAll(
+          {"latitude": localMeetingModel.latitude ?? "52.776"},
+        );
+        fields.addAll(
+          {"longitude": localMeetingModel.longitude ?? "21.5148"},
+        );
+      }
       if (localMeetingModel.meetingLink != null) {
         fields.addAll(
           {"meeting_link": localMeetingModel.meetingLink ?? ""},
@@ -56,10 +56,13 @@ class MeetingRepository extends ApiHelper {
   }
 
   ///Get Meeting repo
-  Future<GeneralResponseModel?> getMeetingListRepo(String id) async {
+  Future<GeneralResponseModel?> getMeetingListRepo(
+      {Map<String, dynamic>? queryParams = ApiHelper.jobQueryParams}) async {
     try {
-      dynamic resultData = await super.get("get meetings list",
-          Uri.parse("${super.getApiUrls()[getMeetings]!}?user_id=$id"), super.getAuthHeader());
+      dynamic resultData = await super.get(
+          "get meetings list",
+          super.getApiUrls()[getMeetings]!.replace(queryParameters: queryParams),
+          super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get meeting list repo exception => ${e.toString()}");

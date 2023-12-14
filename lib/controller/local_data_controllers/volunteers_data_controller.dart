@@ -11,8 +11,7 @@ import 'package:select_elect/model/global/user_global.dart';
 class VolunteersDataController extends GetxController implements GetxService {
   ///politician volunteers count On tap
   ///
-  politicianVolunteersCountOnTap(Page page,
-      {isPrivate = false, bool? isFromDrawer = false}) {
+  politicianVolunteersCountOnTap(Page page, {isPrivate = false, bool? isFromDrawer = false}) {
     Get.put(StatesController());
     Get.find<StatesController>().updatePageStatesTotalCount(page);
     if (isFromDrawer == false) {
@@ -21,12 +20,10 @@ class VolunteersDataController extends GetxController implements GetxService {
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
+    Get.find<StatesController>().getStatesListing(page.id!, action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
     Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Likers.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
-    Get.find<StatesController>().getStatesListing(page.user!.id!,
-        action: StatesEnums.Endorsements.name);
+        .getStatesListing(page.user!.id!, action: StatesEnums.Endorsements.name);
     if (isFromDrawer == false) {
       Get.toNamed(
         routePoliticianProfileStats,
@@ -50,14 +47,16 @@ class VolunteersDataController extends GetxController implements GetxService {
     Get.put(StatesController());
     Get.find<StatesController>().updatePageStatesTotalCount(page);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Likers.name);
+    Get.find<StatesController>().getStatesListing(page.id!, action: StatesEnums.Likers.name);
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(page.user!.id!,
-        action: StatesEnums.Endorsements.name);
+    if (Get.find<PartyController>().isParty.isTrue) {
+      Get.find<StatesController>()
+          .getStatesListing(page.user!.id!, action: StatesEnums.Endorsements.name);
+    }
     Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
+        .getStatesListing(page.user!.id!, action: StatesEnums.Endorsed.name);
+    Get.find<StatesController>().getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
 
     if (isFromDrawer == false) {
       Get.toNamed(

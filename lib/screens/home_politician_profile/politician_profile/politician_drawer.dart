@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/local_data_Controllers/volunteers_data_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
@@ -26,8 +27,7 @@ class PoliticianDrawer extends StatelessWidget {
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: (context) {
           return [
             PopupMenuItem<int>(
@@ -81,11 +81,8 @@ class PoliticianDrawer extends StatelessWidget {
                               iconSvg: AppAssets.volunteerSvg,
                               onTap: () {
                                 Get.back();
-                                Get.find<VolunteersDataController>()
-                                    .politicianVolunteersCountOnTap(
-                                  Get.find<PoliticianController>()
-                                      .politicianDetail!
-                                      .page!,
+                                Get.find<VolunteersDataController>().politicianVolunteersCountOnTap(
+                                  Get.find<PoliticianController>().politicianDetail!.page!,
                                   isPrivate: true,
                                   isFromDrawer: true,
                                 );
@@ -97,7 +94,9 @@ class PoliticianDrawer extends StatelessWidget {
                               heading: AppTexts.editProfile,
                               iconSvg: AppAssets.editProfileSvg,
                               onTap: () {
-                                //  Get.toNamed(routeEventScreen);
+                                Get.toNamed(routeEditPoliticianProfile)!.then((value) {
+                                  Navigator.of(context).pop();
+                                });
                               }),
                           WidgetSpacer(
                             width: 30.w,
