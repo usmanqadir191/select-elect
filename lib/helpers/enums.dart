@@ -72,24 +72,9 @@ enum ProductDetailsEnums {
 
 enum AddNewMemberEnum { status, email, address }
 
-enum AddCampaignDetailEnum {
-  campaignName,
-  email,
-  phoneNo,
-  website,
-  bankAccount,
-  address,
-  about
-}
+enum AddCampaignDetailEnum { campaignName, email, phoneNo, website, bankAccount, address, about }
 
-enum AddEventDetailEnum {
-  name,
-  category,
-  partyAffiliation,
-  location,
-  politicalLevel,
-  description
-}
+enum AddEventDetailEnum { name, category, partyAffiliation, location, politicalLevel, description }
 
 enum AddEventScheduleEnum {
   startDate,
@@ -98,16 +83,7 @@ enum AddEventScheduleEnum {
   endTime,
 }
 
-enum AddMeetingEnums {
-  agenda,
-  date,
-  startTime,
-  endTime,
-  type,
-  venue,
-  meetingLink,
-  description
-}
+enum AddMeetingEnums { agenda, date, startTime, endTime, type, venue, meetingLink, description }
 
 enum PageTypeEnums {
   Political_Party,
@@ -119,6 +95,7 @@ enum PageTypeEnums {
   Post,
   Comment,
   jobs,
+  Event
 }
 
 ///Followable type enums

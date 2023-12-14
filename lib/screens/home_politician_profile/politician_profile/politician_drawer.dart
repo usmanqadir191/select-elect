@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/volunteers_data_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -22,12 +26,16 @@ class PoliticianDrawer extends StatelessWidget {
         color: AppColors.white,
         padding: EdgeInsets.zero,
         position: PopupMenuPosition.under,
-        constraints: BoxConstraints.expand(width: Get.width, height: 250),
+        constraints: BoxConstraints.expand(
+            width: Get.width,
+            height: Get.find<PoliticianController>().politicianDetail?.page?.createdBy ==
+                    Get.find<UserController>().userModel.value.id
+                ? 250
+                : 120),
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: (context) {
           return [
             PopupMenuItem<int>(
@@ -45,7 +53,7 @@ class PoliticianDrawer extends StatelessWidget {
                               heading: AppTexts.campaign,
                               iconSvg: AppAssets.campaignSvg,
                               onTap: () {
-                                //  Get.toNamed(routeEventScreen);
+                                ///TODO of campaign board
                               }),
                           WidgetSpacer(
                             width: 30.w,
@@ -54,7 +62,29 @@ class PoliticianDrawer extends StatelessWidget {
                               heading: AppTexts.event,
                               iconSvg: AppAssets.eventSvg,
                               onTap: () {
-                                //  Get.toNamed(routeEventScreen);
+                                Get.back();
+                                Get.find<AppConfigController>().getAllCategoryApi();
+                                Get.put(EventController());
+                                Get.find<EventController>().userId =
+                                    Get.find<PoliticianController>()
+                                        .politicianDetail!
+                                        .page!
+                                        .user!
+                                        .id!;
+                                Get.find<EventController>().getEventsListingRequest(
+                                    Get.find<EventController>().userId!,
+                                    updatePage: false,
+                                    isPublic: 0);
+                                Get.find<EventController>().goToEvents(
+                                    Get.find<EventController>().userId!,
+                                    isPage: true,
+                                    isPublic: Get.find<PoliticianController>()
+                                                .politicianDetail
+                                                ?.page
+                                                ?.createdBy !=
+                                            Get.find<UserController>().userModel.value.id
+                                        ? 1
+                                        : 0);
                               }),
                           WidgetSpacer(
                             width: 30.w,
@@ -63,7 +93,7 @@ class PoliticianDrawer extends StatelessWidget {
                               heading: AppTexts.ads,
                               iconSvg: AppAssets.adSvg,
                               onTap: () {
-                                //  Get.toNamed(routeEventScreen);
+                                ///TODO of ads board routing
                               }),
                         ],
                       ),
@@ -76,33 +106,41 @@ class PoliticianDrawer extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          CommonDrawerWidget(
-                              heading: AppTexts.volunteers,
-                              iconSvg: AppAssets.volunteerSvg,
-                              onTap: () {
-                                Get.back();
-                                Get.find<VolunteersDataController>()
-                                    .politicianVolunteersCountOnTap(
-                                  Get.find<PoliticianController>()
-                                      .politicianDetail!
-                                      .page!,
-                                  isPrivate: true,
-                                  isFromDrawer: true,
-                                );
-                              }),
-                          WidgetSpacer(
-                            width: 30.w,
-                          ),
-                          CommonDrawerWidget(
-                              heading: AppTexts.editProfile,
-                              iconSvg: AppAssets.editProfileSvg,
-                              onTap: () {
-                                //  Get.toNamed(routeEventScreen);
-                              }),
-                          WidgetSpacer(
-                            width: 30.w,
-                          ),
-                          const Expanded(child: SizedBox()),
+                          if (Get.find<PoliticianController>().politicianDetail!.page!.createdBy ==
+                              Get.find<UserController>().userModel.value.id)
+                            CommonDrawerWidget(
+                                heading: AppTexts.volunteers,
+                                iconSvg: AppAssets.volunteerSvg,
+                                onTap: () {
+                                  Get.back();
+                                  Get.find<VolunteersDataController>()
+                                      .politicianVolunteersCountOnTap(
+                                    Get.find<PoliticianController>().politicianDetail!.page!,
+                                    isPrivate: true,
+                                    isFromDrawer: true,
+                                  );
+                                }),
+                          if (Get.find<PoliticianController>().politicianDetail!.page!.createdBy ==
+                              Get.find<UserController>().userModel.value.id)
+                            WidgetSpacer(
+                              width: 30.w,
+                            ),
+                          if (Get.find<PoliticianController>().politicianDetail!.page!.createdBy ==
+                              Get.find<UserController>().userModel.value.id)
+                            CommonDrawerWidget(
+                                heading: AppTexts.editProfile,
+                                iconSvg: AppAssets.editProfileSvg,
+                                onTap: () {
+                                  Get.toNamed(routeEditPoliticianProfile);
+                                }),
+                          if (Get.find<PoliticianController>().politicianDetail!.page!.createdBy ==
+                              Get.find<UserController>().userModel.value.id)
+                            WidgetSpacer(
+                              width: 30.w,
+                            ),
+                          if (Get.find<PoliticianController>().politicianDetail!.page!.createdBy ==
+                              Get.find<UserController>().userModel.value.id)
+                            const Expanded(child: SizedBox()),
                         ],
                       ),
                     ),

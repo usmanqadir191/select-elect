@@ -13,13 +13,16 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/job_detail_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/events/event_timeline.dart';
 import 'package:select_elect/screens/events/public_explore/explore_event_details_tab/event_detail_tab.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 import '../../components/common_tabbar/coomon_tabbar.dart';
 
 class ExploreEventDetails extends StatelessWidget {
-  const ExploreEventDetails({super.key});
+  final int index;
+
+  const ExploreEventDetails({super.key, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -27,8 +30,8 @@ class ExploreEventDetails extends StatelessWidget {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(actions: [
-          if (eventController.eventDetails != null &&
-              eventController.eventDetails?.id != null)
+          if (eventController.eventsDetails.last.eventDetails != null &&
+              eventController.eventsDetails.last.eventDetails?.id != null)
             CommonPopUpMenuButton(
               items: const [
                 [AppTexts.deleteEvent, AppAssets.delete],
@@ -40,9 +43,9 @@ class ExploreEventDetails extends StatelessWidget {
               },
             ),
         ]),
-        body: eventController.eventDetails == null
+        body: eventController.eventsDetails.last.eventDetails == null
             ? const JobDetailShimmer()
-            : eventController.eventDetails?.id == null
+            : eventController.eventsDetails.last.eventDetails?.id == null
                 ? const Center(
                     child: NoDataFound(
                       title: AppTexts.notFound,
@@ -52,8 +55,7 @@ class ExploreEventDetails extends StatelessWidget {
                 : DefaultTabController(
                     length: 2,
                     child: NestedScrollView(
-                      controller:
-                          eventController.meetingProfileScrollController,
+                      controller: eventController.meetingProfileScrollController,
                       floatHeaderSlivers: false,
                       headerSliverBuilder: (context, innerBoxIsScrolled) {
                         return [
@@ -61,12 +63,11 @@ class ExploreEventDetails extends StatelessWidget {
                               child: CommonEventDetailHeader(
                             eventImage: '',
                             pageTitle: eventController
-                                    .eventDetails?.partyDetail?.name ??
+                                    .eventsDetails.last.eventDetails?.partyDetail?.name ??
                                 "",
-                            eventTitle: eventController.eventDetails!.title!,
-                            level: eventController.eventDetails!.level!.name!,
-                            tags:
-                                eventController.eventDetails!.category!.title!,
+                            eventTitle: eventController.eventsDetails.last.eventDetails!.title!,
+                            level: eventController.eventsDetails.last.eventDetails!.level!.name!,
+                            tags: eventController.eventsDetails.last.eventDetails!.category!.title!,
                             goingOnTap: () {},
                             onGoingTap: () {},
                           )),
@@ -91,12 +92,13 @@ class ExploreEventDetails extends StatelessWidget {
                       body: Container(
                         color: AppColors.background,
                         child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             Expanded(
                               child: TabBarView(
                                 children: [
                                   const EventDetailTab(),
-                                  Container(),
+                                  EventTimeLine(index: index),
                                 ],
                               ),
                             ),
@@ -128,8 +130,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

@@ -2,7 +2,6 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
@@ -35,24 +34,20 @@ class MyEventTabs extends StatelessWidget {
             else if (eventsController.eventsDataListing.last.events!.isEmpty)
               const Expanded(
                 child: NoDataFound(
-                    title: AppTexts.noEventsFound,
-                    subTitle: AppTexts.tapOnPlusToCreateEvent),
+                    title: AppTexts.noEventsFound, subTitle: AppTexts.tapOnPlusToCreateEvent),
               )
             else
               Expanded(
                 child: ListView.builder(
-                  itemCount:
-                      eventsController.eventsDataListing.last.events?.length ??
-                          0,
+                  itemCount: eventsController.eventsDataListing.last.events?.length ?? 0,
                   physics: const ClampingScrollPhysics(),
                   padding: EdgeInsets.only(bottom: 40.h),
                   itemBuilder: (context, index) {
-                    GlobalEventModel event =
-                        eventsController.eventsDataListing.last.events![index];
+                    GlobalEventModel event = eventsController.eventsDataListing.last.events![index];
                     List<String> dateSplit = event.startDate!.split("-");
                     List<String> timeSplit = event.startTime!.split(":");
-                    DateTime date = DateTime(int.parse(dateSplit[0]),
-                        int.parse(dateSplit[1]), int.parse(dateSplit[2]));
+                    DateTime date = DateTime(
+                        int.parse(dateSplit[0]), int.parse(dateSplit[1]), int.parse(dateSplit[2]));
                     DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
                         int.parse(timeSplit[1]), int.parse(timeSplit[2]));
                     return CommonEventWidget(
@@ -63,18 +58,15 @@ class MyEventTabs extends StatelessWidget {
                       eventTitle: event.title!,
                       pageTitle: event.partyDetail?.name ?? "",
                       location: event.eventVenue?.address ?? "",
-                      dateTime:
-                          "Starts ${functionToFormatTheDate(date.toString(), [
+                      dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
                             dd,
                             " ",
                             M
                           ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
-                      hostName:
-                          "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
+                      hostName: "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
                       buttonWidth: double.infinity,
                       hostImageUrl: event.user?.profileImage ?? "",
-                      isPrivate: event.user?.id ==
-                          eventsController.eventsDataListing.last.userId,
+                      isPrivate: event.user?.id == eventsController.eventsDataListing.last.userId,
                       onEventEdit: () {
                         ///TODO of event edit
                       },
@@ -82,12 +74,7 @@ class MyEventTabs extends StatelessWidget {
                         ///TODO of going on tap
                       },
                       onTap: () {
-                        if (eventsController.eventDetails?.id == null ||
-                            eventsController.eventDetails?.id != event.id) {
-                          eventsController.eventDetails = null;
-                          eventsController.getEventDetails(event.id!);
-                        }
-                        Get.toNamed(routeExploreEventDetail);
+                        eventsController.goToEventDetail(event.id!);
                       },
                     );
                   },

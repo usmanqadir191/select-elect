@@ -173,7 +173,8 @@ class DetailScreenTab extends StatelessWidget {
                     WidgetSpacer(
                       height: 12.h,
                     ),
-                    Text(AppTexts.aboutTheMeeting, style: AppTextStyle.headingsH5),
+                    Text(AppTexts.aboutTheMeeting,
+                        style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp)),
                     WidgetSpacer(
                       height: 8.h,
                     ),

@@ -3,12 +3,15 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/add_event/local_add_event.dart';
+import 'package:select_elect/model/local/history_models/event_details_screen_model.dart';
 import 'package:select_elect/model/local/history_models/events_data.dart';
 import 'package:select_elect/repositories/event_repository.dart';
 import 'package:select_elect/utils/util.dart';
@@ -18,13 +21,11 @@ class EventController extends GetxController {
   RxInt currentStep = 1.obs;
   int? userId;
   List<GlobalEventModel>? exploreEventsListing;
-  GlobalEventModel? eventDetails;
   GlobalKey<FormState> eventDetailFormKey = GlobalKey();
   GlobalKey<FormState> eventScheduleFormKey = GlobalKey();
   Rx<LocalAddEvent> localAddEvent = LocalAddEvent().obs;
   TextEditingController addressSearchController = TextEditingController();
-  GlobalPaginationModel exploreEventsListingPagination =
-      GlobalPaginationModel();
+  GlobalPaginationModel exploreEventsListingPagination = GlobalPaginationModel();
   ScrollController exploreEventsScrollController = ScrollController();
   TextEditingController eventStartDate = TextEditingController();
   TextEditingController eventEndDate = TextEditingController();
@@ -32,16 +33,20 @@ class EventController extends GetxController {
   TextEditingController endTime = TextEditingController();
 
   List<EventsData> eventsDataListing = [];
+  List<EventDetailsScreenModel> eventsDetails = [];
 
+  ///Function to open events board
+  ///
+  ///function to open the events board of any page or User
   goToEvents(int userId, {int isPublic = 1, bool? isPage = false}) {
     eventsDataListing.add(EventsData(
         userId: userId,
         index: eventsDataListing.length,
+        isPublic: isPublic == 1 ? true : false,
         eventsPagination: GlobalPaginationModel(),
         eventsScrollController: ScrollController()));
     if (isPage == true) {
-      Get.toNamed(routeEventScreen, arguments: eventsDataListing.length)
-          ?.then((value) {
+      Get.toNamed(routeEventScreen, arguments: eventsDataListing.length - 1)?.then((value) {
         eventsDataListing.removeLast();
         if (eventsDataListing.isEmpty) {
           Get.delete<EventController>();
@@ -51,8 +56,7 @@ class EventController extends GetxController {
         update();
       });
     } else {
-      Get.toNamed(routeExploreEvent, arguments: eventsDataListing.length)
-          ?.then((value) {
+      Get.toNamed(routeExploreEvent, arguments: eventsDataListing.length - 1)?.then((value) {
         eventsDataListing.removeLast();
         if (eventsDataListing.isEmpty) {
           Get.delete<EventController>();
@@ -66,6 +70,39 @@ class EventController extends GetxController {
     if (exploreEventsListing == null || exploreEventsListing!.isEmpty) {
       getEventsListingRequest(null, updatePage: false, isPublic: 1);
     }
+  }
+
+  ///Function to open the event details
+  ///
+  goToEventDetail(int eventId, {int isPublic = 1}) {
+    eventsDetails.add(EventDetailsScreenModel(
+        eventId: eventId,
+        index: eventsDataListing.length,
+        timelinePagination: GlobalPaginationModel(),
+        timelineScrollController: ScrollController()));
+    Get.toNamed(routeExploreEventDetail, arguments: eventsDataListing.length - 1)?.then((value) {
+      Future.delayed(const Duration(milliseconds: 150), () {
+        eventsDetails.removeLast();
+      });
+      update();
+    });
+    getEventDetails(eventId, eventsDataListing.length - 1, getRelatedData: true);
+  }
+
+  ///adding scrolling listener to news feed listing
+  ///listing scroll controller
+  ///
+  addListenerToEventsTimeline(int id, int index) {
+    eventsDetails[index].timelineScrollController.addListener(() {
+      if (eventsDetails[index].timelineScrollController.position.maxScrollExtent ==
+          eventsDetails[index].timelineScrollController.position.pixels) {
+        log("listening to timeline scrolling");
+        if (eventsDetails[index].timelinePagination.currentPage! <
+            eventsDetails[index].timelinePagination.lastPage!) {
+          getEventTimeline(id, updatePage: true);
+        }
+      }
+    });
   }
 
   String? checkForAddNewEvent() {
@@ -103,8 +140,7 @@ class EventController extends GetxController {
     }
   }
 
-  addUpEventDetailToLocalModel(
-      dynamic value, AddEventDetailEnum addEventDetailEnum) {
+  addUpEventDetailToLocalModel(dynamic value, AddEventDetailEnum addEventDetailEnum) {
     switch (addEventDetailEnum) {
       case AddEventDetailEnum.name:
         localAddEvent.value.eventName = value;
@@ -139,8 +175,7 @@ class EventController extends GetxController {
     }
   }
 
-  addUpEventScheduleToLocalModel(
-      dynamic value, AddEventScheduleEnum addEventScheduleEnum) {
+  addUpEventScheduleToLocalModel(dynamic value, AddEventScheduleEnum addEventScheduleEnum) {
     switch (addEventScheduleEnum) {
       case AddEventScheduleEnum.startDate:
         localAddEvent.value.startDate = value;
@@ -176,8 +211,7 @@ class EventController extends GetxController {
   ///create New Event
   ///
   ///Controller function to create new event
-  Future<GeneralResponseModel?> createNewEvent(
-      LocalAddEvent localAddEvent, int userId) async {
+  Future<GeneralResponseModel?> createNewEvent(LocalAddEvent localAddEvent, int userId) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
@@ -185,8 +219,7 @@ class EventController extends GetxController {
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         eventsDataListing.last.events ??= [];
-        eventsDataListing.last.events!
-            .add(GlobalEventModel.fromJson(generalResponseModel.data));
+        eventsDataListing.last.events!.add(GlobalEventModel.fromJson(generalResponseModel.data));
         Util.dismiss();
         update();
         return generalResponseModel;
@@ -207,8 +240,7 @@ class EventController extends GetxController {
   ///Function to get events listing
   ///
   /// Controller function to get events listing of any user or page
-  getEventsListingRequest(int? id,
-      {bool updatePage = false, int isPublic = 1}) async {
+  getEventsListingRequest(int? id, {bool updatePage = false, int isPublic = 1}) async {
     try {
       if (updatePage == true) {
         exploreEventsListingPagination.currentPage =
@@ -221,29 +253,23 @@ class EventController extends GetxController {
           if (updatePage) {
             exploreEventsListing ??= [];
             exploreEventsListing?.addAll(List<GlobalEventModel>.from(
-                generalResponseModel?.data
-                    .map((e) => GlobalEventModel.fromJson(e))).toList());
+                generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList());
           } else {
             exploreEventsListing = List<GlobalEventModel>.from(
-                generalResponseModel?.data
-                    .map((e) => GlobalEventModel.fromJson(e))).toList();
+                generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList();
           }
-          exploreEventsListingPagination =
-              generalResponseModel!.globalPaginationModel!;
+          exploreEventsListingPagination = generalResponseModel!.globalPaginationModel!;
         } else {
           if (updatePage) {
             eventsDataListing.last.events ??= [];
             eventsDataListing.last.events?.addAll(List<GlobalEventModel>.from(
-                generalResponseModel?.data
-                    .map((e) => GlobalEventModel.fromJson(e))).toList());
+                generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList());
           } else {
             eventsDataListing.last.events = List<GlobalEventModel>.from(
-                generalResponseModel?.data
-                    .map((e) => GlobalEventModel.fromJson(e))).toList();
+                generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList();
           }
           eventsDataListing.last.eventsPagination =
-              generalResponseModel!.globalPaginationModel ??
-                  GlobalPaginationModel();
+              generalResponseModel!.globalPaginationModel ?? GlobalPaginationModel();
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -263,12 +289,17 @@ class EventController extends GetxController {
   ///Get event details
   ///
   ///Controller function to get event detail
-  getEventDetails(int eventId) async {
+  getEventDetails(int eventId, int index, {bool getRelatedData = false}) async {
     try {
       GeneralResponseModel? generalResponseModel =
           await EventRepository().getEventDetailRepo(eventId.toString());
       if (generalResponseModel?.status?.success == true) {
-        eventDetails = GlobalEventModel.fromJson(generalResponseModel!.data);
+        eventsDetails.last.eventDetails = GlobalEventModel.fromJson(generalResponseModel!.data);
+        if (getRelatedData == true) {
+          addListenerToEventsTimeline(
+              eventsDetails.last.eventDetails!.page!.user!.id!, eventsDataListing.length - 1);
+          getEventTimeline(eventsDetails.last.eventDetails!.page!.user!.id!);
+        }
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);
@@ -278,7 +309,7 @@ class EventController extends GetxController {
     } catch (e) {
       log("exception in get event's detail => ${e.toString()}");
     }
-    eventDetails ??= GlobalEventModel();
+    eventsDetails.last.eventDetails ??= GlobalEventModel();
     update();
   }
 
@@ -308,5 +339,35 @@ class EventController extends GetxController {
     }
     Util.dismiss();
     update();
+  }
+
+  ///Get Timeline listing
+  ///
+  /// Controller function to get events timeline
+  getEventTimeline(int id, {bool? updatePage = false}) async {
+    GeneralResponseModel? generalResponseModel = await CommonApiController()
+        .getTimelineRequestForAllTypeOfPages(id,
+            updatePage: updatePage,
+            pageNumber:
+                updatePage! ? ((eventsDetails.last.timelinePagination.currentPage ?? 0) + 1) : 1,
+            isPublic: 0);
+    if (generalResponseModel != null) {
+      if (generalResponseModel.data != null) {
+        if (updatePage) {
+          eventsDetails.last.eventTimeline ??= [];
+          eventsDetails.last.eventTimeline!.addAll(List<GlobalTimelineModel>.from(
+                  generalResponseModel.data.map((element) => GlobalTimelineModel.fromJson(element)))
+              .toList());
+        } else {
+          eventsDetails.last.eventTimeline = List<GlobalTimelineModel>.from(
+                  generalResponseModel.data.map((element) => GlobalTimelineModel.fromJson(element)))
+              .toList();
+        }
+        eventsDetails.last.timelinePagination =
+            generalResponseModel.globalPaginationModel ?? GlobalPaginationModel();
+      }
+      eventsDetails.last.eventTimeline ??= [];
+      update();
+    }
   }
 }

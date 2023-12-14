@@ -16,11 +16,11 @@ class MeetingRepository extends ApiHelper {
         "meeting_agenda": localMeetingModel.meetingAgenda ?? "",
         "date": localMeetingModel.date ?? "",
         "start_time": "${localMeetingModel.startTime}:00",
-        "end_time": "${localMeetingModel.endTime}:00" ?? "",
+        "end_time": "${localMeetingModel.endTime}:00",
         "description": localMeetingModel.description ?? "",
       };
       fields.addAll(
-        {"address": "" ?? ""},
+        {"address": ""},
       );
       // if (localMeetingModel.venue != null) {
       //   fields.addAll(

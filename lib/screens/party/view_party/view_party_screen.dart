@@ -326,29 +326,33 @@ class ViewPartyScreen extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Expanded(
-                              child: TabBarView(
-                                children: [
-                                  RefreshIndicator(
+                              child: SafeArea(
+                                child: TabBarView(
+                                  children: [
+                                    SafeArea(
+                                      child: RefreshIndicator(
+                                          onRefresh: () async {
+                                            partyController.refreshThePartyProfile(
+                                              isPrivate: isPrivateView,
+                                            );
+                                          },
+                                          child: const ViewPartyDetailTab()),
+                                    ),
+                                    RefreshIndicator(
                                       onRefresh: () async {
-                                        partyController.refreshThePartyProfile(
-                                          isPrivate: isPrivateView,
-                                        );
+                                        partyController.getPartyOrgTimelineListing(
+                                            partyController.partyDetail!.page!.user!.id!,
+                                            isPrivate: isPrivateView);
                                       },
-                                      child: const ViewPartyDetailTab()),
-                                  RefreshIndicator(
-                                    onRefresh: () async {
-                                      partyController.getPartyOrgTimelineListing(
-                                          partyController.partyDetail!.page!.user!.id!,
-                                          isPrivate: isPrivateView);
-                                    },
-                                    child: Container(
-                                        color: AppColors.generalBG1,
-                                        child: PartyTimeLine(
-                                          fromProfile: isPrivateView! ? true : false,
-                                          isPrivateView: isPrivateView,
-                                        )),
-                                  ),
-                                ],
+                                      child: Container(
+                                          color: AppColors.generalBG1,
+                                          child: PartyTimeLine(
+                                            fromProfile: isPrivateView! ? true : false,
+                                            isPrivateView: isPrivateView,
+                                          )),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ],
