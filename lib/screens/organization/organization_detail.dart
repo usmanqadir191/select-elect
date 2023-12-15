@@ -32,9 +32,7 @@ class OrganizationDetailPage extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: showAppBar == true
             ? customAppBar(
-                showBackButton: true,
-                title: partyController.partyDetail?.name,
-                centerTitle: false)
+                showBackButton: true, title: partyController.partyDetail?.name, centerTitle: false)
             : null,
         body: Form(
           key: partyController.partyDetailsFormKey,
@@ -51,7 +49,7 @@ class OrganizationDetailPage extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.organizationDetails,
-                      style: AppTextStyle.headingsH5,
+                      style: AppTextStyle.headingH6,
                     ),
                   ],
                 ),
@@ -59,23 +57,19 @@ class OrganizationDetailPage extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonTextFieldNewWithLabel(
-                    initialText: partyController
-                        .localAddParty.value.partyDetails.partyName,
+                    initialText: partyController.localAddParty.value.partyDetails.partyName,
                     outerLabelText: AppTexts.organizationName,
                     isRequired: true,
                     hintText: AppTexts.name,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      partyController.addUpPartyDetailsToLocal(
-                          value, PartyDetailEnums.name);
+                      partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.name);
                     },
                     validator: (value) {
                       return simpleValidator(value, null);
                     },
                     onChanged: (value) {
-                      partyController.addUpPartyDetailsToLocal(
-                          value, PartyDetailEnums.name);
+                      partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.name);
                     },
                     filled: false),
                 WidgetSpacer(
@@ -86,27 +80,22 @@ class OrganizationDetailPage extends StatelessWidget {
                   isRequired: true,
                   items: Get.find<AppConfigController>()
                       .levels
-                      .map((GlobalPartyLevelModel item) =>
-                          DropdownMenuItem<GlobalPartyLevelModel>(
+                      .map((GlobalPartyLevelModel item) => DropdownMenuItem<GlobalPartyLevelModel>(
                             value: item,
                             child: Text(
                               item.name ?? "",
-                              style: AppTextStyle.bodyNormalRegular
-                                  .copyWith(fontSize: 16.sp),
+                              style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                               // overflow: TextOverflow.ellipsis,
                             ),
                           ))
                       .toList(),
-                  value: partyController
-                      .localAddParty.value.partyDetails.partyLevel,
+                  value: partyController.localAddParty.value.partyDetails.partyLevel,
                   onChanged: (dynamic value) {
-                    partyController.addUpPartyDetailsToLocal(
-                        value, PartyDetailEnums.partyLevel);
+                    partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.partyLevel);
                     return null;
                   },
                   onSaved: (dynamic value) {
-                    partyController.addUpPartyDetailsToLocal(
-                        value, PartyDetailEnums.partyLevel);
+                    partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.partyLevel);
                     return null;
                   },
                 ),
@@ -132,14 +121,12 @@ class OrganizationDetailPage extends StatelessWidget {
                           margin: EdgeInsets.only(top: 8.h),
                           child: CommonRadioTile(
                             isImageRequired: false,
-                            selectedValue: partyController.localAddParty.value
-                                    .partyDetails.partisanship ??
-                                "",
+                            selectedValue:
+                                partyController.localAddParty.value.partyDetails.partisanship ?? "",
                             radioButtonValue: partisanship[index],
                             onPressed: () {
                               partyController.addUpPartyDetailsToLocal(
-                                  partisanship[index],
-                                  PartyDetailEnums.partisanship);
+                                  partisanship[index], PartyDetailEnums.partisanship);
                             },
                           ),
                         ),
@@ -154,18 +141,16 @@ class OrganizationDetailPage extends StatelessWidget {
                 ///party affiliation dropdown
                 CommonDropdownFormField(
                   label: AppTexts.partyAffiliation,
-                  value: partyController
-                      .localAddParty.value.partyDetails.partyAffiliation,
+                  value: partyController.localAddParty.value.partyDetails.partyAffiliation,
                   isRequired: true,
                   hintText: Text(
                     AppTexts.partyAffiliation,
-                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: Get.find<AppConfigController>()
                       .partyAffiliations
-                      .map((GlobalPartyLevelModel item) =>
-                          DropdownMenuItem<GlobalPartyLevelModel>(
+                      .map((GlobalPartyLevelModel item) => DropdownMenuItem<GlobalPartyLevelModel>(
                             value: item,
                             child: Text(
                               item.name ?? "",
@@ -193,24 +178,21 @@ class OrganizationDetailPage extends StatelessWidget {
                   isRequired: true,
                   hintText: Text(
                     "Ideology",
-                    style: AppTextStyle.captionRegular.copyWith(
-                        color: AppColors.generalOnDisabled, fontSize: 10.sp),
+                    style: AppTextStyle.captionRegular
+                        .copyWith(color: AppColors.generalOnDisabled, fontSize: 10.sp),
                   ),
                   items: Get.find<AppConfigController>()
                       .organizationIdeology
-                      .map((GlobalPartyLevelModel item) =>
-                          DropdownMenuItem<GlobalPartyLevelModel>(
+                      .map((GlobalPartyLevelModel item) => DropdownMenuItem<GlobalPartyLevelModel>(
                             value: item,
                             child: Text(
                               item.name ?? "",
-                              style: AppTextStyle.bodyNormalRegular
-                                  .copyWith(fontSize: 16.sp),
+                              style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                               // overflow: TextOverflow.ellipsis,
                             ),
                           ))
                       .toList(),
-                  value:
-                      partyController.localAddParty.value.partyDetails.ideology,
+                  value: partyController.localAddParty.value.partyDetails.ideology,
                   onChanged: (dynamic value) {
                     partyController.addUpPartyDetailsToLocal(
                         value, PartyDetailEnums.organizationIdeology);
@@ -233,19 +215,16 @@ class OrganizationDetailPage extends StatelessWidget {
                   isRequired: true,
                   items: Get.find<AppConfigController>()
                       .organizationTypes
-                      .map((GlobalPartyLevelModel item) =>
-                          DropdownMenuItem<GlobalPartyLevelModel>(
+                      .map((GlobalPartyLevelModel item) => DropdownMenuItem<GlobalPartyLevelModel>(
                             value: item,
                             child: Text(
                               item.name ?? "",
-                              style: AppTextStyle.bodyNormalRegular
-                                  .copyWith(fontSize: 16.sp),
+                              style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                               // overflow: TextOverflow.ellipsis,
                             ),
                           ))
                       .toList(),
-                  value: partyController
-                      .localAddParty.value.partyDetails.organizationType,
+                  value: partyController.localAddParty.value.partyDetails.organizationType,
                   onChanged: (dynamic value) {
                     partyController.addUpPartyDetailsToLocal(
                         value, PartyDetailEnums.typeOfOrganization);
@@ -264,22 +243,19 @@ class OrganizationDetailPage extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonTextFieldNewWithLabel(
-                  initialText: partyController
-                          .localAddParty.value.partyDetails.address ??
+                  initialText: partyController.localAddParty.value.partyDetails.address ??
                       Get.find<UserController>().currentAddress.value,
                   isRequired: true,
                   hintText: "Arizona,USA",
                   outerLabelText: AppTexts.address,
                   onSaved: (value) {
-                    partyController.addUpPartyDetailsToLocal(
-                        value, PartyDetailEnums.address);
+                    partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.address);
                   },
                   validator: (value) {
                     return simpleValidator(value, null);
                   },
                   onChanged: (value) {
-                    partyController.addUpPartyDetailsToLocal(
-                        value, PartyDetailEnums.address);
+                    partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.address);
                   },
                   suffixOnTap: () {
                     Get.find<UserController>().getCurrentPosition();
@@ -295,20 +271,16 @@ class OrganizationDetailPage extends StatelessWidget {
                     hintText: AppTexts.writeHere,
                     minLines: 5,
                     maxLines: 5,
-                    initialText:
-                        partyController.localAddParty.value.partyDetails.about,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    initialText: partyController.localAddParty.value.partyDetails.about,
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      partyController.addUpPartyDetailsToLocal(
-                          value, PartyDetailEnums.about);
+                      partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.about);
                     },
                     validator: (value) {
                       return null;
                     },
                     onChanged: (value) {
-                      partyController.addUpPartyDetailsToLocal(
-                          value, PartyDetailEnums.about);
+                      partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.about);
                     },
                     filled: false),
                 WidgetSpacer(
@@ -320,10 +292,8 @@ class OrganizationDetailPage extends StatelessWidget {
                     hintText: AppTexts.writeHere,
                     minLines: 5,
                     maxLines: 5,
-                    initialText: partyController
-                        .localAddParty.value.partyDetails.missionStatement,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    initialText: partyController.localAddParty.value.partyDetails.missionStatement,
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       partyController.addUpPartyDetailsToLocal(
                           value, PartyDetailEnums.missionStatement);
@@ -349,19 +319,13 @@ class OrganizationDetailPage extends StatelessWidget {
                             onTap: () {
                               if (partyController.validatePartyDetailsForm()) {
                                 if (showAppBar ?? false) {
-                                  if (partyController
-                                      .partyDetailsFormKey.currentState!
+                                  if (partyController.partyDetailsFormKey.currentState!
                                       .validate()) {
-                                    partyController
-                                        .partyDetailsFormKey.currentState!
-                                        .save();
-                                    partyController.localAddParty.value
-                                            .currentPartyId =
+                                    partyController.partyDetailsFormKey.currentState!.save();
+                                    partyController.localAddParty.value.currentPartyId =
                                         partyController.selectedPartyId.value;
-                                    partyController
-                                        .updateOrganizationDetailsRequest(
-                                            partyController
-                                                .localAddParty.value);
+                                    partyController.updateOrganizationDetailsRequest(
+                                        partyController.localAddParty.value);
                                   }
                                 }
                               }

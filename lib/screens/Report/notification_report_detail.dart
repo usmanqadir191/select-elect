@@ -24,7 +24,7 @@ class NotificationReportDetail extends StatelessWidget {
           children: [
             Text(
               AppTexts.yourProfileWasReported,
-              style: AppTextStyle.headingsH5,
+              style: AppTextStyle.headingH6,
             ),
             WidgetSpacer(
               height: 8.h,
@@ -32,8 +32,7 @@ class NotificationReportDetail extends StatelessWidget {
             Text(
               "After gathering reports and analyzing them, we've concluded that you are providing false information. In the light of our Terms & Conditions, we have decided to temporarily deactive your account. You can appeal against this decision within 7 days.\n\n"
               "Thank you for your understanding",
-              style: AppTextStyle.bodyNormalRegular
-                  .copyWith(color: AppColors.generalSecondary),
+              style: AppTextStyle.bodyNormalRegular.copyWith(color: AppColors.generalSecondary),
             ),
             WidgetSpacer(
               height: 24.h,

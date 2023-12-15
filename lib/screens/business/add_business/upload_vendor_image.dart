@@ -89,15 +89,14 @@ class UploadVendorImages extends StatelessWidget {
                                     width: 100.w,
                                     height: 100.w,
                                     decoration: const BoxDecoration(
-                                        color: AppColors.secondary100,
-                                        shape: BoxShape.circle),
+                                        color: AppColors.secondary100, shape: BoxShape.circle),
                                     child: Center(
                                         child: Text(
-                                      vendorCon.localAddVendor.value.vendorDetailModel
-                                              ?.vendorName ??
+                                      vendorCon
+                                              .localAddVendor.value.vendorDetailModel?.vendorName ??
                                           "PP",
-                                      style: AppTextStyle.headingsH4.copyWith(
-                                          color: AppColors.secondary500, fontSize: 32.sp),
+                                      style: AppTextStyle.headingsH4
+                                          .copyWith(color: AppColors.secondary500, fontSize: 32.sp),
                                     )),
                                   ),
                           ),
@@ -107,8 +106,7 @@ class UploadVendorImages extends StatelessWidget {
                             right: 1.w,
                             child: CommonIconButton(
                               onTap: () {
-                                Util.editProfilePicture(AppTexts.editProfilePicture,
-                                    () async {
+                                Util.editProfilePicture(AppTexts.editProfilePicture, () async {
                                   List<XFile>? images =
                                       await Util.pickImage(source: ImageSource.camera);
                                   Get.back();
@@ -127,12 +125,9 @@ class UploadVendorImages extends StatelessWidget {
                                     vendorCon.update();
                                   }
                                 },
-                                    removeOnTap: vendorCon
-                                                .localAddVendor.value.profilePhoto !=
-                                            null
+                                    removeOnTap: vendorCon.localAddVendor.value.profilePhoto != null
                                         ? () {
-                                            vendorCon.localAddVendor.value.profilePhoto =
-                                                null;
+                                            vendorCon.localAddVendor.value.profilePhoto = null;
                                             Get.back();
                                             vendorCon.update();
                                           }
@@ -145,8 +140,7 @@ class UploadVendorImages extends StatelessWidget {
                               isCenterAligned: true,
                               fillColor: AppColors.primary,
                               iconColor: AppColors.white,
-                              padding:
-                                  EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                             ))
                       ],
                     ),
@@ -157,8 +151,7 @@ class UploadVendorImages extends StatelessWidget {
                       child: CommonIconButton(
                         onTap: () {
                           Util.editProfilePicture(AppTexts.editProfilePicture, () async {
-                            List<XFile>? images =
-                                await Util.pickImage(source: ImageSource.camera);
+                            List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
                               vendorCon.localAddVendor.value.coverPhoto =
@@ -166,8 +159,7 @@ class UploadVendorImages extends StatelessWidget {
                               vendorCon.update();
                             }
                           }, () async {
-                            List<XFile>? images =
-                                await Util.pickImage(source: ImageSource.gallery);
+                            List<XFile>? images = await Util.pickImage(source: ImageSource.gallery);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
                               vendorCon.localAddVendor.value.coverPhoto =
@@ -175,8 +167,7 @@ class UploadVendorImages extends StatelessWidget {
                               vendorCon.update();
                             }
                           },
-                              removeOnTap: vendorCon.localAddVendor.value.coverPhoto !=
-                                      null
+                              removeOnTap: vendorCon.localAddVendor.value.coverPhoto != null
                                   ? () {
                                       vendorCon.localAddVendor.value.coverPhoto = null;
                                       Get.back();

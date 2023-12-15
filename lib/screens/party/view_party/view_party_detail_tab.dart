@@ -79,7 +79,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                   children: [
                     Text(
                       partyController.detailList[index][0],
-                      style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
+                      style: AppTextStyle.headingH6.copyWith(height: 1.6),
                     ),
                     Padding(
                       padding: EdgeInsets.only(top: 4.h),
@@ -120,7 +120,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                 children: [
                   Text(
                     AppTexts.contactInfo,
-                    style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp, height: 1.6),
+                    style: AppTextStyle.headingH6.copyWith(height: 1.6),
                   ),
                   if (partyController.partyDetail?.page?.email?.isNotEmpty == true &&
                       (partyController.partyDetail?.page?.email?[0].isNotEmpty ?? false))
@@ -167,7 +167,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Text(
                         AppTexts.manifesto,
-                        style: AppTextStyle.headingH6.copyWith(fontSize: 16.sp, height: 1.6),
+                        style: AppTextStyle.headingH6.copyWith(height: 1.6),
                       ),
                     ),
                   ],

@@ -5,6 +5,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -37,19 +38,14 @@ class ProfileScreen extends StatelessWidget {
                       child: ProfileIconText(
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
-                              Util.showErrorSnackBar(
-                                  AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>()
-                                .isLogin
-                                .isTrue) {
+                              Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                            } else if (Get.find<UserController>().isLogin.isTrue) {
                               if (Get.find<DiscoverSearchController>()
                                       .suggestedPoliticiansListing
                                       ?.isEmpty ??
                                   true) {
-                                Get.find<DiscoverSearchController>()
-                                    .getSuggestedSeeAllListing(
-                                        pageType:
-                                            PageTypeEnums.Politician.name);
+                                Get.find<DiscoverSearchController>().getSuggestedSeeAllListing(
+                                    pageType: PageTypeEnums.Politician.name);
                               }
                               Get.toNamed(routePoliticiansScreen);
                             }
@@ -62,6 +58,10 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
+                            if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ??
+                                true) {
+                              Get.find<HomeController>().getPoliticiansToCompare(updatePage: false);
+                            }
                             Get.toNamed(routeProfileCompare);
                           },
                           svg: AppAssets.compareSvg,
@@ -77,19 +77,14 @@ class ProfileScreen extends StatelessWidget {
                       child: ProfileIconText(
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
-                              Util.showErrorSnackBar(
-                                  AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>()
-                                .isLogin
-                                .isTrue) {
+                              Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                            } else if (Get.find<UserController>().isLogin.isTrue) {
                               if (Get.find<DiscoverSearchController>()
                                       .suggestedOrganizationsListing
                                       ?.isEmpty ??
                                   true) {
-                                Get.find<DiscoverSearchController>()
-                                    .getSuggestedSeeAllListing(
-                                        pageType:
-                                            PageTypeEnums.Organization.name);
+                                Get.find<DiscoverSearchController>().getSuggestedSeeAllListing(
+                                    pageType: PageTypeEnums.Organization.name);
                               }
                               Get.toNamed(
                                 routeOrganizations,
@@ -106,20 +101,15 @@ class ProfileScreen extends StatelessWidget {
                       child: ProfileIconText(
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
-                              Util.showErrorSnackBar(
-                                  AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>()
-                                .isLogin
-                                .isTrue) {
+                              Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                            } else if (Get.find<UserController>().isLogin.isTrue) {
                               if (Get.find<DiscoverSearchController>()
                                       .suggestedPartiesListing
                                       ?.isEmpty ??
                                   true) {
-                                Get.find<DiscoverSearchController>()
-                                    .getSuggestedSeeAllListing(
-                                        pageType: PageTypeEnums
-                                            .Political_Party.name
-                                            .replaceAll("_", " "));
+                                Get.find<DiscoverSearchController>().getSuggestedSeeAllListing(
+                                    pageType:
+                                        PageTypeEnums.Political_Party.name.replaceAll("_", " "));
                               }
                               Get.toNamed(routeParties, arguments: true);
                             }
@@ -137,18 +127,14 @@ class ProfileScreen extends StatelessWidget {
                       child: ProfileIconText(
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
-                              Util.showErrorSnackBar(
-                                  AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>()
-                                .isLogin
-                                .isTrue) {
+                              Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                            } else if (Get.find<UserController>().isLogin.isTrue) {
                               if (Get.find<DiscoverSearchController>()
                                       .suggestedVendorsListing
                                       ?.isEmpty ??
                                   true) {
-                                Get.find<DiscoverSearchController>()
-                                    .getSuggestedSeeAllListing(
-                                        pageType: PageTypeEnums.Business.name);
+                                Get.find<DiscoverSearchController>().getSuggestedSeeAllListing(
+                                    pageType: PageTypeEnums.Business.name);
                               }
                               Get.toNamed(routeBusinessScreen);
                             }
@@ -162,11 +148,8 @@ class ProfileScreen extends StatelessWidget {
                       child: ProfileIconText(
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
-                              Util.showErrorSnackBar(
-                                  AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>()
-                                .isLogin
-                                .isTrue) {
+                              Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                            } else if (Get.find<UserController>().isLogin.isTrue) {
                               Get.toNamed(routeIssuesScreen);
                             }
                           },
@@ -183,11 +166,8 @@ class ProfileScreen extends StatelessWidget {
                       child: ProfileIconText(
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
-                              Util.showErrorSnackBar(
-                                  AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>()
-                                .isLogin
-                                .isTrue) {
+                              Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                            } else if (Get.find<UserController>().isLogin.isTrue) {
                               // Get.find<UserController>()
                               //     .updateIsFromProfileJobBoard(true);
                               Get.toNamed(routeProfileJobBoard);
@@ -202,11 +182,8 @@ class ProfileScreen extends StatelessWidget {
                       child: ProfileIconText(
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
-                              Util.showErrorSnackBar(
-                                  AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>()
-                                .isLogin
-                                .isTrue) {
+                              Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                            } else if (Get.find<UserController>().isLogin.isTrue) {
                               Get.toNamed(
                                 routeOrderListing,
                                 arguments: false,
@@ -226,26 +203,18 @@ class ProfileScreen extends StatelessWidget {
                       child: ProfileIconText(
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
-                              Util.showErrorSnackBar(
-                                  AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>()
-                                .isLogin
-                                .isTrue) {
-                              Get.find<AppConfigController>()
-                                  .getAllCategoryApi();
+                              Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                            } else if (Get.find<UserController>().isLogin.isTrue) {
+                              Get.find<AppConfigController>().getAllCategoryApi();
                               Get.put(EventController());
                               Get.find<EventController>().userId =
-                                  Get.find<UserController>()
-                                      .userModel
-                                      .value
-                                      .id!;
+                                  Get.find<UserController>().userModel.value.id!;
+                              Get.find<EventController>().getEventsListingRequest(
+                                  Get.find<EventController>().userId!,
+                                  updatePage: false,
+                                  isPublic: 0);
                               Get.find<EventController>()
-                                  .getEventsListingRequest(
-                                      Get.find<EventController>().userId!,
-                                      updatePage: false,
-                                      isPublic: 0);
-                              Get.find<EventController>().goToEvents(
-                                  Get.find<EventController>().userId!);
+                                  .goToEvents(Get.find<EventController>().userId!);
                             }
                           },
                           svg: AppAssets.eventSvg,
@@ -255,9 +224,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   Expanded(
                       child: ProfileIconText(
-                          onTap: () {},
-                          svg: AppAssets.settingsSvg,
-                          heading: AppTexts.setting)),
+                          onTap: () {}, svg: AppAssets.settingsSvg, heading: AppTexts.setting)),
                   // WidgetSpacer(
                   //   width: 16.w,
                   // ),
@@ -288,8 +255,7 @@ class ProfileScreen extends StatelessWidget {
                           ? ProfileIconText(
                               onTap: () async {
                                 Util.showLoading(AppTexts.pleaseWait);
-                                Get.find<UserController>()
-                                    .logoutFromServerRequest();
+                                Get.find<UserController>().logoutFromServerRequest();
                                 // await Get.find<UserController>()
                                 //     .updateIsGuest(false);
                                 // await Get.find<UserController>()

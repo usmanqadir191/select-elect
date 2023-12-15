@@ -48,7 +48,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.contactInfo,
-                      style: AppTextStyle.headingsH5,
+                      style: AppTextStyle.headingH6,
                     ),
                   ],
                 ),
@@ -59,11 +59,9 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.officialSite,
                     isRequired: false,
                     hintText: "https://www.exofficialwebsite.com",
-                    initialText:
-                        vendorController.vendorOrBusinessDetail?.page?.websiteLink,
+                    initialText: vendorController.vendorOrBusinessDetail?.page?.websiteLink,
                     capitalization: TextCapitalization.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       vendorController.addUpVendorContactInfoToLocal(
                           value, VendorContactInfoEnums.officialWebsite);
@@ -85,27 +83,26 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                   height: 8.h,
                 ),
                 IntlPhoneField(
-                  initialCountryCode: (vendorController.localAddVendor.value
-                              .vendorContactInfo?.phone?.isNotEmpty ??
-                          false)
-                      ? vendorController.containsUSACountryCode(vendorController
-                              .localAddVendor.value.vendorContactInfo!.phone![0]
-                              .toString())
-                          ? "US"
-                          : null
-                      : null,
+                  initialCountryCode:
+                      (vendorController.localAddVendor.value.vendorContactInfo?.phone?.isNotEmpty ??
+                              false)
+                          ? vendorController.containsUSACountryCode(vendorController
+                                  .localAddVendor.value.vendorContactInfo!.phone![0]
+                                  .toString())
+                              ? "US"
+                              : null
+                          : null,
                   disableLengthCheck: true,
-                  initialValue: (vendorController.localAddVendor.value.vendorContactInfo
-                              ?.phone?.isNotEmpty ??
-                          false)
-                      ? vendorController.localAddVendor.value.vendorContactInfo!.phone![0]
-                      : null,
+                  initialValue:
+                      (vendorController.localAddVendor.value.vendorContactInfo?.phone?.isNotEmpty ??
+                              false)
+                          ? vendorController.localAddVendor.value.vendorContactInfo!.phone![0]
+                          : null,
                   pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                   keyboardType: TextInputType.number,
                   inputFormatters: phoneInputFormatters(),
                   decoration: PhoneFieldWidgets.phoneFieldInputDecoration(
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h)),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h)),
                   validator: (value) {
                     return phoneValidator(value?.completeNumber, null);
                   },
@@ -132,8 +129,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     initialText: showAppBar == true
                         ? vendorController.localAddVendor.value.vendorContactInfo?.address
                         : Get.find<UserController>().currentAddress.value,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     suffixSvg: AppAssets.marker,
                     suffixOnTap: () {
                       Get.find<UserController>().getCurrentPosition();
@@ -157,15 +153,13 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.email,
                     isRequired: true,
                     hintText: "e.g. johndoe@gmail.com",
-                    initialText: (vendorController.localAddVendor.value.vendorContactInfo
-                                ?.emails?.isNotEmpty ??
+                    initialText: (vendorController
+                                .localAddVendor.value.vendorContactInfo?.emails?.isNotEmpty ??
                             false)
-                        ? vendorController
-                            .localAddVendor.value.vendorContactInfo!.emails![0]
+                        ? vendorController.localAddVendor.value.vendorContactInfo!.emails![0]
                         : null,
                     capitalization: TextCapitalization.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       vendorController.addUpVendorContactInfoToLocal(
                           value, VendorContactInfoEnums.email);
@@ -249,12 +243,10 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     outerLabelText: AppTexts.facebookLink,
                     isRequired: false,
                     hintText: "https://www.facebook.com/username",
-                    initialText:
-                        vendorController.vendorOrBusinessDetail?.page?.facebookLink,
+                    initialText: vendorController.vendorOrBusinessDetail?.page?.facebookLink,
                     prefixSvg: AppAssets.fbIconWithoutCircle,
                     capitalization: TextCapitalization.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       vendorController.addUpVendorContactInfoToLocal(
                           value, VendorContactInfoEnums.facebookLink);
@@ -275,11 +267,9 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     isRequired: false,
                     hintText: "https://www.twitter.com/username",
                     prefixSvg: AppAssets.twitterIcon,
-                    initialText:
-                        vendorController.vendorOrBusinessDetail?.page?.twitterLink,
+                    initialText: vendorController.vendorOrBusinessDetail?.page?.twitterLink,
                     capitalization: TextCapitalization.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       vendorController.addUpVendorContactInfoToLocal(
                           value, VendorContactInfoEnums.twitterLink);
@@ -300,11 +290,9 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     isRequired: false,
                     hintText: "https://www.linkedin.com/in/username",
                     prefixSvg: AppAssets.linkedIcon,
-                    initialText:
-                        vendorController.vendorOrBusinessDetail?.page?.linkedInLink,
+                    initialText: vendorController.vendorOrBusinessDetail?.page?.linkedInLink,
                     capitalization: TextCapitalization.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       vendorController.addUpVendorContactInfoToLocal(
                           value, VendorContactInfoEnums.linkedInLink);
@@ -325,11 +313,9 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     isRequired: false,
                     hintText: "https://www.youtube.com/user/username",
                     prefixSvg: AppAssets.youtubeSvG,
-                    initialText:
-                        vendorController.vendorOrBusinessDetail?.page?.youtubeLink,
+                    initialText: vendorController.vendorOrBusinessDetail?.page?.youtubeLink,
                     capitalization: TextCapitalization.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       vendorController.addUpVendorContactInfoToLocal(
                           value, VendorContactInfoEnums.youtubeLink);
@@ -427,14 +413,10 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                             onTap: () {
                               if (vendorController.validateVendorContactInfoForm()) {
                                 if (showAppBar ?? false) {
-                                  if (vendorController
-                                      .vendorContactInfoFormKey.currentState!
+                                  if (vendorController.vendorContactInfoFormKey.currentState!
                                       .validate()) {
-                                    vendorController
-                                        .vendorContactInfoFormKey.currentState!
-                                        .save();
-                                    vendorController
-                                            .localAddVendor.value.selectedVendorId =
+                                    vendorController.vendorContactInfoFormKey.currentState!.save();
+                                    vendorController.localAddVendor.value.selectedVendorId =
                                         vendorController.currentVendorId?.value;
                                     vendorController.updateVendorContactInfoRequest(
                                         vendorController.localAddVendor.value);

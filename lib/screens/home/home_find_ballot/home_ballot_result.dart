@@ -58,15 +58,14 @@ class HomeBallotResult extends StatelessWidget {
                     child: Center(
                       child: MainButton(
                         height: 34.h,
-                        title: 'Compare',
+                        title: AppTexts.compare,
                         isActive: true,
                         onTap: () {
                           homeController.updateShowCompare(true);
                           Util.showErrorSnackBar(AppTexts.selectTwoCandidate);
                         },
                         borderRadius: 8.r,
-                        titleStyle:
-                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                        titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                         textColor: AppColors.white,
                         padding: EdgeInsets.only(left: 8.w, right: 8.w, bottom: 3.h),
                       ),
@@ -135,8 +134,7 @@ class HomeBallotResult extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Text(
-                            homeController.compareList.first.politicianDetail?.page
-                                    ?.displayName ??
+                            homeController.compareList.first.politicianDetail?.page?.displayName ??
                                 "",
                             style: AppTextStyle.bodySmallRegular,
                           ),
@@ -150,8 +148,8 @@ class HomeBallotResult extends StatelessWidget {
                           Text(
                             homeController.compareList.length < 2
                                 ? "@second candidate"
-                                : (homeController.compareList.last.politicianDetail?.page
-                                        ?.displayName ??
+                                : (homeController
+                                        .compareList.last.politicianDetail?.page?.displayName ??
                                     ""),
                             style: AppTextStyle.bodySmallRegular,
                           )

@@ -4,14 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/find_your_ballot/candidate.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/screens/components/shimmer/product_listing_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
@@ -30,9 +32,7 @@ class HomePoliticianProfileCompare extends StatelessWidget {
         key: _scaffoldKey,
         backgroundColor: AppColors.background,
         endDrawer: Drawer(
-            backgroundColor: Colors.white,
-            width: 318.w,
-            child: const PoliticianCompareDrawer()),
+            backgroundColor: Colors.white, width: 318.w, child: const PoliticianCompareDrawer()),
         appBar: customAppBar(
           showBackButton: true,
           onLeadingTap: () {
@@ -71,7 +71,6 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                   GestureDetector(
                     onTap: () {
                       homeController.isCompareSearchOpen.toggle();
-
                       homeController.update();
                       log(homeController.isCompareSearchOpen.toString());
                     },
@@ -97,111 +96,159 @@ class HomePoliticianProfileCompare extends StatelessWidget {
               : null,
         ),
         body: SafeArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              children: [
-                GridView.builder(
-                    itemCount: resultImage.length,
-                    shrinkWrap: true,
-                    physics: const ClampingScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        childAspectRatio: 0.9,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16),
-                    itemBuilder: (context, index) {
-                      return Stack(
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              ///TODO of compare politician
-                            },
-                            child: CommonCandidateImage(
-                              image:
-                                  "https://images.unsplash.com/photo-1575936123452-b67c3203c357?auto=format&fit=crop&q=80&w=2940&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-                              index: index,
-                              name: "Lonna",
-                              errorImage: "Avc",
-                            ),
-                          ),
-                          Positioned(
-                              right: 30.w,
-                              top: 23.h,
-                              child: GestureDetector(
-                                onTap: () {
-                                  ///TODO of compare politician
-                                },
-                                child: SvgPicture.asset(
-                                    homeController.compareList.isNotEmpty
-                                        ? AppAssets.checkedRadio
-                                        : AppAssets.unchecked),
-                              ))
-                        ],
-                      );
-                    }),
-              ],
-            ),
-          ),
-        ),
-        bottomNavigationBar: Container(
-          height: 124.h,
-          decoration: BoxDecoration(color: AppColors.background, boxShadow: [
-            BoxShadow(
-              color: AppColors.primary.withOpacity(0.16),
-              blurRadius: 24,
-              spreadRadius: 0,
-              offset: const Offset(0, -8),
-            )
-          ]),
-          padding: EdgeInsets.symmetric(
-            horizontal: 20.w,
-          ),
           child: Column(
             children: [
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Text(
-                      "Joseph R. Biden",
-                      style: AppTextStyle.bodySmallRegular,
-                    ),
-                    SizedBox(
-                      width: 24.w,
-                      child: Text(
-                        AppTexts.vs,
-                        style: AppTextStyle.bodySmallRegular,
+              if (homeController.comparePoliticiansListing == null)
+                const ProductListingShimmer(length: 6)
+              else if (homeController.comparePoliticiansListing?.isEmpty ?? true)
+                Center(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 30.h),
+                    child: NoDataFound(
+                        title: AppTexts.noMemberFoundTitle,
+                        titleSize: 14.sp,
+                        subTitle: AppTexts.youDontHaveAnyMember),
+                  ),
+                )
+              else
+                Expanded(
+                  child: GridView.builder(
+                      controller: homeController.comparePoliticiansScrollController,
+                      itemCount: homeController.comparePoliticiansListing?.length ?? 0,
+                      physics: const ClampingScrollPhysics(),
+                      padding: EdgeInsets.only(bottom: 40.h, left: 16.w, right: 16.w),
+                      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                        maxCrossAxisExtent: 240.w,
+                        crossAxisSpacing: 16.h,
+                        mainAxisSpacing: 16.h,
+                        childAspectRatio: 1 / 1.2,
                       ),
-                    ),
-                    Text(
-                      "Donald J. Trump",
-                      style: AppTextStyle.bodySmallRegular,
-                    )
-                  ],
+                      itemBuilder: (context, index) {
+                        return Stack(
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                homeController.updateCompareListFromPoliticians(Candidates(
+                                  userId: homeController.comparePoliticiansListing![index].id,
+                                  politicianDetail:
+                                      homeController.comparePoliticiansListing![index],
+                                ));
+                              },
+                              child: CommonCandidateImage(
+                                image: homeController
+                                    .comparePoliticiansListing![index].page?.profileImage,
+                                index: index,
+                                name:
+                                    "${homeController.comparePoliticiansListing![index].prefix ?? ""} ${homeController.comparePoliticiansListing![index].firstName} ${homeController.comparePoliticiansListing![index].middleName ?? ""} ${homeController.comparePoliticiansListing![index].lastName} ${homeController.comparePoliticiansListing![index].suffix ?? ""}",
+                                errorImage: splitFullNameToFirstAndLastName(
+                                    "${homeController.comparePoliticiansListing![index].firstName!} ${homeController.comparePoliticiansListing![index].lastName!}"),
+                              ),
+                            ),
+                            Align(
+                                alignment: Alignment.topRight,
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      homeController.updateCompareListFromPoliticians(Candidates(
+                                        userId: homeController.comparePoliticiansListing![index].id,
+                                        politicianDetail:
+                                            homeController.comparePoliticiansListing![index],
+                                      ));
+                                    },
+                                    child: SvgPicture.asset(homeController.compareList
+                                            .where((politician) =>
+                                                politician.politicianDetail?.id ==
+                                                homeController.comparePoliticiansListing![index].id)
+                                            .toList()
+                                            .isNotEmpty
+                                        ? AppAssets.checkedRadio
+                                        : AppAssets.unchecked),
+                                  ),
+                                ))
+                          ],
+                        );
+                      }),
                 ),
-              ),
-              SizedBox(
-                width: double.infinity,
-                child: MainButton(
-                  title: homeController.compareList.length == 1
-                      ? AppTexts.selectOneMorePerson
-                      : homeController.compareList.length == 2
-                          ? AppTexts.compare
-                          : AppTexts.selectOneMorePerson,
-                  isActive: homeController.compareList.length == 2 ? true : false,
-                  onTap: () {
-                    Get.toNamed(routeHomeBallotCompareResult);
-                  },
-                  textColor: homeController.compareList.length == 2
-                      ? AppColors.white
-                      : AppColors.generalOnDisabled,
-                ),
-              )
             ],
           ),
         ),
+        bottomNavigationBar: homeController.compareList.isNotEmpty
+            ? Container(
+                height: 124.h,
+                decoration: BoxDecoration(color: AppColors.background, boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withOpacity(0.16),
+                    blurRadius: 24,
+                    spreadRadius: 0,
+                    offset: const Offset(0, -8),
+                  )
+                ]),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 20.w,
+                ),
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          Expanded(
+                            flex: 5,
+                            child: Text(
+                              "${homeController.compareList.first.politicianDetail!.prefix ?? ""} ${homeController.compareList.first.politicianDetail!.firstName!} ${homeController.compareList.first.politicianDetail!.middleName ?? ""} ${homeController.compareList.first.politicianDetail!.lastName!}${homeController.compareList.first.politicianDetail!.suffix ?? ""}",
+                              style: AppTextStyle.bodySmallRegular,
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                            child: Text(
+                              AppTexts.vs,
+                              style: AppTextStyle.bodySmallRegular,
+                              textAlign: TextAlign.end,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 5,
+                            child: Text(
+                              homeController.compareList.length > 1
+                                  ? "${homeController.compareList.last.politicianDetail!.prefix ?? ""} ${homeController.compareList.last.politicianDetail!.firstName!} ${homeController.compareList.last.politicianDetail!.middleName ?? ""} ${homeController.compareList.last.politicianDetail!.lastName!}${homeController.compareList.last.politicianDetail!.suffix ?? ""}"
+                                  : "",
+                              style: AppTextStyle.bodySmallRegular,
+                              textAlign: TextAlign.center,
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: MainButton(
+                        title: homeController.compareList.length == 1
+                            ? AppTexts.selectOneMorePerson
+                            : homeController.compareList.length == 2
+                                ? AppTexts.compare
+                                : AppTexts.selectOneMorePerson,
+                        isActive: homeController.compareList.length == 2 ? true : false,
+                        onTap: () {
+                          if (homeController.compareList.length == 2) {
+                            homeController.compareTwoCandidates([
+                              homeController.compareList.first.politicianDetail!.id!,
+                              homeController.compareList.last.politicianDetail!.id!
+                            ]);
+                          }
+                        },
+                        textColor: homeController.compareList.length == 2
+                            ? AppColors.white
+                            : AppColors.generalOnDisabled,
+                      ),
+                    )
+                  ],
+                ),
+              )
+            : const SizedBox(),
       );
     });
   }

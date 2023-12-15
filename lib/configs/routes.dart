@@ -56,6 +56,7 @@ import 'package:select_elect/screens/campaign/view_campaign/view_campaign_screen
 import 'package:select_elect/screens/components/no_internet/no_internet_available.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/discover/search.dart';
+import 'package:select_elect/screens/events/invite_followers_to_event.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/add_new_event.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/event_submit_sccuess.dart';
 import 'package:select_elect/screens/events/manage_events/event_screen.dart';
@@ -283,6 +284,7 @@ const routeExploreEventDetail = "/routeExploreEventDetail";
 const routeEventScreen = "/routeEventScreen";
 const routeAddNewEvent = "/routeAddNewEvent";
 const routeEventAddedSuccess = "/routeEventAddedSuccess";
+const routeInviteFollowers = "/routeInviteFollowers";
 
 ///Campaign
 const routeIntroduceCampaign = "/routeIntroduceCampaign";
@@ -915,6 +917,10 @@ class Routes {
     GetPage(
       name: routeEventAddedSuccess,
       page: () => const TKDismiss(EventAddedSuccess()),
+    ),
+    GetPage(
+      name: routeInviteFollowers,
+      page: () => const TKDismiss(InviteFollowersToEvent()),
     ),
     GetPage(
         name: routeIntroduceCampaign,

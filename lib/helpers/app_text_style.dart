@@ -8,7 +8,7 @@ class AppTextStyle {
     fontWeight: FontWeight.w600,
     fontFamily: kRoboto,
     color: AppColors.generalPrimary,
-    fontSize: 16.sp,
+    fontSize: 20.sp,
     height: 1.4,
   );
 

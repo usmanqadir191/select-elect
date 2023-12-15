@@ -6,12 +6,14 @@ class AppBarActionButton extends StatelessWidget {
   final Function() onTap;
   final String svg;
   final Color? backgroundColor;
+  final double? iconSize;
 
   const AppBarActionButton({
     super.key,
     required this.onTap,
     required this.svg,
     this.backgroundColor,
+    this.iconSize,
   });
 
   @override
@@ -19,14 +21,12 @@ class AppBarActionButton extends StatelessWidget {
     return Material(
       color: backgroundColor,
       shape: const CircleBorder(),
-      // clipBehavior: Clip.hardEdge,
       child: InkWell(
         onTap: onTap,
         child: SvgPicture.asset(
           svg,
-          height: 16.h,
-          width: 16.h,
-          fit: BoxFit.scaleDown,
+          height: iconSize ?? 18.h,
+          width: iconSize ?? 18.h,
         ),
       ),
     );

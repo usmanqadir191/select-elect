@@ -8,7 +8,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class CommonCandidateImage extends StatelessWidget {
-  final String image;
+  final String? image;
   final double? width, height;
   final bool? showName;
   final int? index;
@@ -22,7 +22,7 @@ class CommonCandidateImage extends StatelessWidget {
 
   const CommonCandidateImage(
       {super.key,
-      required this.image,
+      this.image,
       this.height,
       this.width,
       this.border,
@@ -43,9 +43,7 @@ class CommonCandidateImage extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(kBorderRadius8),
         border: border ??
-            Border.all(
-                color: index == 1 ? AppColors.secondary : AppColors.primary700,
-                width: 2.w),
+            Border.all(color: index == 1 ? AppColors.secondary : AppColors.primary700, width: 2.w),
       ),
       child: Stack(
         children: [
@@ -57,7 +55,7 @@ class CommonCandidateImage extends StatelessWidget {
             child: ClipRRect(
                 borderRadius: BorderRadius.circular(kBorderRadius8),
                 child: CachedNetworkImage(
-                  imageUrl: image.contains("http")
+                  imageUrl: image != null && image!.contains("http")
                       ? image
                       : addBaseUrlToImagePath(image),
                   progressIndicatorBuilder: (context, url, downloadProgress) =>

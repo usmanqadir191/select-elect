@@ -99,7 +99,7 @@ class EventRepository extends ApiHelper {
   ///Add members to event
   ///
   ///Repo function to add members to an event
-  Future<GeneralResponseModel?> addMembersToEvent(int eventId, List<String> members) async {
+  Future<GeneralResponseModel?> addMembersToEvent(int eventId, List<int> members) async {
     try {
       dynamic resultData = await super.post(
           "add members to event",

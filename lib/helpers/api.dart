@@ -761,7 +761,8 @@ class ApiHelper {
       String? sortingOrder = "Desc",
       String? sortField = "created_at",
       String? partyAffiliationId,
-      int? isPublic}) {
+      int? isPublic,
+      int? isPrivate}) {
     Map<String, String> params = {};
     params.addAll(defaultQueryParams);
     params.update("page", (value) => pageNumber.toString());
@@ -770,6 +771,9 @@ class ApiHelper {
     params.update("sortField", (value) => sortField.toString());
     if (isPublic != null) {
       params.addAll({"is_public": isPublic.toString()});
+    }
+    if (isPrivate != null) {
+      params.addAll({"is_private": isPrivate.toString()});
     }
     if (partyAffiliationId != null) {
       params.addAll({"party_affiliation_id": partyAffiliationId.toString()});

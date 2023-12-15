@@ -30,7 +30,7 @@ class NotificationAppealTile extends StatelessWidget {
           ),
           Text(
             heading,
-            style: AppTextStyle.headingsH5,
+            style: AppTextStyle.headingH6,
           ),
           WidgetSpacer(
             height: 8.h,

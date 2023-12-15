@@ -31,7 +31,7 @@ class UploadCampaignImages extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(
                   AppTexts.uploadPictures,
-                  style: AppTextStyle.headingsH5,
+                  style: AppTextStyle.headingH6,
                 ),
               ),
               WidgetSpacer(
@@ -70,32 +70,27 @@ class UploadCampaignImages extends StatelessWidget {
                               border: Border.all(color: AppColors.background, width: 1),
                               shape: BoxShape.circle),
                           child: ClipOval(
-                            child:
-                                campaignController.localAddCampaign.value.profilePhoto !=
-                                        null
-                                    ? Image.file(
-                                        campaignController
-                                            .localAddCampaign.value.profilePhoto!,
-                                        height: 100.h,
-                                        width: 100.h,
-                                        fit: BoxFit.cover,
-                                      )
-                                    : Container(
-                                        width: 100.w,
-                                        height: 100.w,
-                                        decoration: const BoxDecoration(
-                                            color: AppColors.secondary100,
-                                            shape: BoxShape.circle),
-                                        child: Center(
-                                            child: Text(
-                                          campaignController.localAddCampaign.value
-                                                  .campaignDetailMD.name ??
-                                              "KC",
-                                          style: AppTextStyle.headingsH4.copyWith(
-                                              color: AppColors.secondary500,
-                                              fontSize: 32.sp),
-                                        )),
-                                      ),
+                            child: campaignController.localAddCampaign.value.profilePhoto != null
+                                ? Image.file(
+                                    campaignController.localAddCampaign.value.profilePhoto!,
+                                    height: 100.h,
+                                    width: 100.h,
+                                    fit: BoxFit.cover,
+                                  )
+                                : Container(
+                                    width: 100.w,
+                                    height: 100.w,
+                                    decoration: const BoxDecoration(
+                                        color: AppColors.secondary100, shape: BoxShape.circle),
+                                    child: Center(
+                                        child: Text(
+                                      campaignController
+                                              .localAddCampaign.value.campaignDetailMD.name ??
+                                          "KC",
+                                      style: AppTextStyle.headingsH4
+                                          .copyWith(color: AppColors.secondary500, fontSize: 32.sp),
+                                    )),
+                                  ),
                           ),
                         ),
                         Positioned(
@@ -103,14 +98,12 @@ class UploadCampaignImages extends StatelessWidget {
                             right: 1.w,
                             child: CommonIconButton(
                               onTap: () {
-                                Util.editProfilePicture(AppTexts.editProfilePicture,
-                                    () async {
+                                Util.editProfilePicture(AppTexts.editProfilePicture, () async {
                                   List<XFile>? images =
                                       await Util.pickImage(source: ImageSource.camera);
                                   Get.back();
                                   if (images != null && images.isNotEmpty) {
-                                    campaignController
-                                            .localAddCampaign.value.profilePhoto =
+                                    campaignController.localAddCampaign.value.profilePhoto =
                                         await Util().cropImage(images[0], false, true);
                                     campaignController.update();
                                   }
@@ -119,8 +112,7 @@ class UploadCampaignImages extends StatelessWidget {
                                       await Util.pickImage(source: ImageSource.gallery);
                                   Get.back();
                                   if (images != null && images.isNotEmpty) {
-                                    campaignController
-                                            .localAddCampaign.value.profilePhoto =
+                                    campaignController.localAddCampaign.value.profilePhoto =
                                         await Util().cropImage(images[0], false, true);
                                     campaignController.update();
                                   }
@@ -129,8 +121,8 @@ class UploadCampaignImages extends StatelessWidget {
                                                 .localAddCampaign.value.profilePhoto !=
                                             null
                                         ? () {
-                                            campaignController.localAddCampaign.value
-                                                .profilePhoto = null;
+                                            campaignController.localAddCampaign.value.profilePhoto =
+                                                null;
                                             Get.back();
                                             campaignController.update();
                                           }
@@ -143,8 +135,7 @@ class UploadCampaignImages extends StatelessWidget {
                               isCenterAligned: true,
                               fillColor: AppColors.primary,
                               iconColor: AppColors.white,
-                              padding:
-                                  EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                             ))
                       ],
                     ),
@@ -155,8 +146,7 @@ class UploadCampaignImages extends StatelessWidget {
                       child: CommonIconButton(
                         onTap: () {
                           Util.editProfilePicture(AppTexts.editProfilePicture, () async {
-                            List<XFile>? images =
-                                await Util.pickImage(source: ImageSource.camera);
+                            List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
                               campaignController.localAddCampaign.value.coverPhoto =
@@ -164,8 +154,7 @@ class UploadCampaignImages extends StatelessWidget {
                               campaignController.update();
                             }
                           }, () async {
-                            List<XFile>? images =
-                                await Util.pickImage(source: ImageSource.gallery);
+                            List<XFile>? images = await Util.pickImage(source: ImageSource.gallery);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
                               campaignController.localAddCampaign.value.coverPhoto =
@@ -173,16 +162,14 @@ class UploadCampaignImages extends StatelessWidget {
                               campaignController.update();
                             }
                           },
-                              removeOnTap:
-                                  campaignController.localAddCampaign.value.coverPhoto !=
-                                          null
-                                      ? () {
-                                          campaignController
-                                              .localAddCampaign.value.coverPhoto = null;
-                                          Get.back();
-                                          campaignController.update();
-                                        }
-                                      : null);
+                              removeOnTap: campaignController.localAddCampaign.value.coverPhoto !=
+                                      null
+                                  ? () {
+                                      campaignController.localAddCampaign.value.coverPhoto = null;
+                                      Get.back();
+                                      campaignController.update();
+                                    }
+                                  : null);
                         },
                         svg: AppAssets.camera,
                         boxShape: BoxShape.circle,

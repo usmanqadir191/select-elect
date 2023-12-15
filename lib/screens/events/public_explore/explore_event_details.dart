@@ -3,10 +3,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/event_widgets/common_event_detail_header.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
@@ -34,11 +36,29 @@ class ExploreEventDetails extends StatelessWidget {
               eventController.eventsDetails.last.eventDetails?.id != null)
             CommonPopUpMenuButton(
               items: const [
-                [AppTexts.deleteEvent, AppAssets.delete],
+                [AppTexts.inviteFollowers, AppAssets.addUserSvg],
+                [AppTexts.share, AppAssets.share1],
+                [AppTexts.copyLink, AppAssets.copy],
+                [AppTexts.editEvent, AppAssets.editPencilWhite],
               ],
               onSelected: (value) async {
                 if (value == 0) {
-                  // await shareIndent("Joseph R.Biden", "text");
+                  eventController.getFollowersListingRequest(
+                      eventController.eventsDataListing.last.userId,
+                      updatePage: false,
+                      type: eventController.eventsDetails.last.eventDetails?.user?.pageId != null
+                          ? PageTypeEnums.Page.name
+                          : PageTypeEnums.User.name);
+                  Get.toNamed(routeInviteFollowers);
+                }
+                if (value == 1) {
+                  ///TODO of share event
+                }
+                if (value == 2) {
+                  //TODO of copy event text
+                }
+                if (value == 3) {
+                  //TODO of edit event
                 }
               },
             ),

@@ -20,6 +20,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
+import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -40,6 +41,7 @@ import 'package:select_elect/model/local/local_poll_option.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/home_repository.dart';
+import 'package:select_elect/repositories/politician_repository.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/home/component/table_row.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -61,6 +63,9 @@ class HomeController extends GetxController
   RxBool showCompare = false.obs;
   RxList<Candidates> compareList = <Candidates>[].obs;
   RxList<GlobalPoliticianModel> compareResult = <GlobalPoliticianModel>[].obs;
+  List<GlobalPoliticianModel>? comparePoliticiansListing;
+  ScrollController comparePoliticiansScrollController = ScrollController();
+  GlobalPaginationModel comparePoliticiansPagination = GlobalPaginationModel();
   RxInt currentPage = 0.obs;
   RxInt postInfoCurrentTab = 0.obs;
   Rx<CreatePostModel> createPostModel = CreatePostModel().obs;
@@ -119,6 +124,7 @@ class HomeController extends GetxController
     tabController = TabController(length: 5, vsync: this);
     getNewsFeedListingRequest();
     addListenerToNewsFeedScrolling();
+    addListenerToComparePoliticiansScrolling();
     scrollController!.addListener(() {
       if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
         isProfileScroll.value = false;
@@ -172,6 +178,26 @@ class HomeController extends GetxController
     update();
   }
 
+  updateCompareListFromPoliticians(Candidates candidate) {
+    if (compareList
+        .where((politician) => politician.politicianDetail?.id == candidate.politicianDetail?.id)
+        .toList()
+        .isNotEmpty) {
+      log("in if");
+      compareList
+          .removeWhere((element) => element.politicianDetail?.id == candidate.politicianDetail?.id);
+      update();
+    } else {
+      if (compareList.length < 2) {
+        compareList.add(candidate);
+      }
+    }
+    if (compareList.isEmpty) {
+      showCompare.value = false;
+    }
+    update();
+  }
+
   updateIsOpen(bool value, int index) {
     resultList[index].isOpen = value;
     update();
@@ -206,6 +232,20 @@ class HomeController extends GetxController
           newsFeedScrollController.position.pixels) {
         if (newsFeedPagination.currentPage! < newsFeedPagination.lastPage!) {
           getNewsFeedListingRequest(updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///adding scrolling listener to compare politicians
+  ///listing scroll controller
+  ///
+  addListenerToComparePoliticiansScrolling() {
+    comparePoliticiansScrollController.addListener(() {
+      if (comparePoliticiansScrollController.position.maxScrollExtent ==
+          comparePoliticiansScrollController.position.pixels) {
+        if (comparePoliticiansPagination.currentPage! < comparePoliticiansPagination.lastPage!) {
+          getPoliticiansToCompare(updatePage: true);
         }
       }
     });
@@ -1325,6 +1365,46 @@ class HomeController extends GetxController
         .add(LocalPollOption(hintText: "Option 1", textEditingController: TextEditingController()));
     pollList
         .add(LocalPollOption(hintText: "Option 2", textEditingController: TextEditingController()));
+    update();
+  }
+
+  ///get politicians listing to compare
+  ///
+  getPoliticiansToCompare({bool updatePage = false}) async {
+    try {
+      if (updatePage == true &&
+          comparePoliticiansPagination.currentPage! < comparePoliticiansPagination.lastPage!) {
+        comparePoliticiansPagination.currentPage = comparePoliticiansPagination.currentPage! + 1;
+      }
+      GeneralResponseModel? generalResponseModel = await PoliticianRepository().getPoliticiansRepo(
+          queryParams: ApiHelper.getQueryParamsWithCustomPage(
+              comparePoliticiansPagination.currentPage!,
+              perPage: 10,
+              isPublic: 1));
+      if (generalResponseModel?.status?.success == true) {
+        log("success-->>");
+        if (updatePage) {
+          comparePoliticiansListing ??= [];
+          comparePoliticiansListing!.addAll(List<GlobalPoliticianModel>.from(
+              generalResponseModel?.data.map((e) => GlobalPoliticianModel.fromJson(e))).toList());
+        } else {
+          comparePoliticiansListing = List<GlobalPoliticianModel>.from(
+              generalResponseModel?.data.map((e) => GlobalPoliticianModel.fromJson(e))).toList();
+        }
+        if (generalResponseModel?.globalPaginationModel != null) {
+          comparePoliticiansPagination = generalResponseModel!.globalPaginationModel!;
+        }
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in get compare politicians listing=> ${e.toString()}");
+    }
+    comparePoliticiansListing ??= [];
     update();
   }
 }

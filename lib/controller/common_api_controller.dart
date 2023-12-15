@@ -92,7 +92,6 @@ class CommonApiController extends GetxController implements GetxService {
     getRelatedIssues(id);
   }
 
-  ///
   ///remove pages profile or banner image or both
   ///
   Future<GeneralResponseModel?> removePagesProfileOrBannerImagesRequest(

@@ -11,8 +11,8 @@ import 'package:select_elect/model/global/global_member_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
-import 'package:select_elect/screens/meeting/add_invitees_tabs/invitees_tab.dart';
-import 'package:select_elect/screens/meeting/add_invitees_tabs/persons_tab.dart';
+import 'package:select_elect/screens/events/invite_followers_tab/followers_tab.dart';
+import 'package:select_elect/screens/events/invite_followers_tab/invited_followers_tab.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class AddInvites extends StatelessWidget {
@@ -69,7 +69,7 @@ class AddInvites extends StatelessWidget {
                   await Get.find<MeetingController>().createNewMeetingApi();
                 }
               },
-              padding: EdgeInsets.only(bottom: 3.h, left: 6.w, right: 6.w),
+              padding: EdgeInsets.only(bottom: 3.h, left: 12.w, right: 12.w),
               textColor: AppColors.white,
               isActive: true,
               title: AppTexts.sendInvite),
@@ -86,8 +86,8 @@ class AddInvites extends StatelessWidget {
                 color: AppColors.background,
                 child: const TabBarView(
                   children: [
-                    PersonsTabs(),
-                    InviteesTab(),
+                    FollowersListingTab(),
+                    InvitedFollowersTab(),
                   ],
                 ),
               ),

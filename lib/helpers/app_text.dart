@@ -790,4 +790,5 @@ class AppTexts {
   static const searchProduct = "Search Products";
   static const noDataFound = "No Data Found";
   static const weCannotFindForYouSearchTerm = "We cannot find any matches for your search term";
+  static const inviteFollowers = "Invite Followers";
 }

@@ -4,15 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/add_event/local_add_event.dart';
 import 'package:select_elect/model/local/history_models/event_details_screen_model.dart';
 import 'package:select_elect/model/local/history_models/events_data.dart';
+import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/event_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -31,9 +34,12 @@ class EventController extends GetxController {
   TextEditingController eventEndDate = TextEditingController();
   TextEditingController startTime = TextEditingController();
   TextEditingController endTime = TextEditingController();
+  RxBool selectAll = false.obs;
 
   List<EventsData> eventsDataListing = [];
   List<EventDetailsScreenModel> eventsDetails = [];
+  List<UserGlobal>? followers;
+  List<UserGlobal> invitedFollowers = [];
 
   ///Function to open events board
   ///
@@ -384,13 +390,12 @@ class EventController extends GetxController {
     } else {
       return false;
     }
-    return false;
   }
 
   ///add members to event
   ///
   ///Controller function to delete event
-  Future<bool?> addMembersToEvent(int eventId, List<String> membersToInvite) async {
+  Future<bool?> addMembersToEvent(int eventId, List<int> membersToInvite) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
@@ -413,5 +418,34 @@ class EventController extends GetxController {
     Util.dismiss();
     update();
     return null;
+  }
+
+  ///get followers listing
+  ///
+  getFollowersListingRequest(int id,
+      {String? action = "Followers", String? type, bool? updatePage = false}) async {
+    int currentPage = 1;
+    if (updatePage!) {
+      update();
+    }
+    try {
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .getStatesListingRepoFunction(ApiHelper().getCustomStatesListingParams(
+              action: action, type: type, id: id, page: currentPage, perPage: 15));
+      if (generalResponseModel?.status?.success == true) {
+        if (updatePage) {
+          followers ??= [];
+          followers?.addAll(List<UserGlobal>.from(
+              generalResponseModel!.data.map((element) => UserGlobal.fromJson(element))).toList());
+        } else {
+          followers = List<UserGlobal>.from(
+              generalResponseModel!.data.map((element) => UserGlobal.fromJson(element))).toList();
+        }
+      }
+    } catch (e) {
+      log("exception in getting followers listing => ${e.toString()}");
+    }
+    followers ??= [];
+    update();
   }
 }
