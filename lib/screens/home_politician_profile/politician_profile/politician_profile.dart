@@ -55,7 +55,7 @@ class PoliticianProfile extends StatelessWidget {
                 : "",
             centerTitle: false,
             actions: [
-              const PoliticianDrawer(),
+              if (isPrivateView == true) const PoliticianDrawer(),
               GestureDetector(
                 onTap: () {
                   homeController.updateCompareListFromPoliticians(Candidates(

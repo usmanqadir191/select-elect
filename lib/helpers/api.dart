@@ -100,6 +100,7 @@ class ApiHelper {
   String deleteProduct = "products";
   String getTopProducts = "get-top-products";
   String getCategories = "categories";
+  String changeProductStatus = "change-product-status";
 
   ///Business- Cart end point
   ///
@@ -360,6 +361,7 @@ class ApiHelper {
       getProductDetail: Uri.parse("$baseURL/$getProductDetail"),
       deleteProduct: Uri.parse("$baseURL/$deleteProduct"),
       getTopProducts: Uri.parse("$baseURL/$getTopProducts"),
+      changeProductStatus: Uri.parse("$baseURL/$changeProductStatus"),
 
       ///Business - Cart
       createOrder: Uri.parse("$baseURL/$createOrder"),
@@ -608,19 +610,19 @@ class ApiHelper {
   };
 
   ///Business - Product Query Param
-  static getProductQueryParam({
-    int? perPage = 5,
-    int? page = 1,
-    String? sortOrder = "Desc",
-    String? sortField = "created_at",
-    String? businessId,
-    String? productKeyword,
-    bool? isPublic,
-    int? maxPrice,
-    int? minPrice,
-    int? subCategoryId,
-    int? categoryId,
-  }) {
+  static getProductQueryParam(
+      {int? perPage = 5,
+      int? page = 1,
+      String? sortOrder = "Desc",
+      String? sortField = "created_at",
+      String? businessId,
+      String? productKeyword,
+      bool? isPublic,
+      int? maxPrice,
+      int? minPrice,
+      int? subCategoryId,
+      int? categoryId,
+      String? inActiveProduct}) {
     Map<String, dynamic> params = {};
     if (businessId != null && businessId.isNotEmpty) {
       params.addAll({"business_id": businessId});
@@ -655,6 +657,9 @@ class ApiHelper {
     }
     if (categoryId != null) {
       params.addAll({"category_id": jsonEncode(categoryId)});
+    }
+    if (inActiveProduct != null && inActiveProduct.isNotEmpty) {
+      params.addAll({"inactive_products": inActiveProduct});
     }
 
     return params;

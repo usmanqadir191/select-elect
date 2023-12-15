@@ -1,6 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -22,6 +26,8 @@ class VolunteerInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<StatesController>(builder: (statesController) {
+      log("-->${statesController.selectedVolunteer?.globalVolunteerModel?.toJson()}");
+      log("-->${statesController.selectedVolunteer?.userGlobal?.toJson()}");
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(title: AppTexts.volunteerInfo, centerTitle: false),
@@ -113,7 +119,21 @@ class VolunteerInfo extends StatelessWidget {
                                         isActive: true,
                                         titleStyle: AppTextStyle.bodySmallBold
                                             .copyWith(color: AppColors.background),
-                                        onTap: () {}),
+                                        onTap: () {
+                                          Get.put(CommonApiController());
+                                          Get.find<CommonApiController>()
+                                              .acceptOrRejectVolunteerRequest(
+                                                  Get.find<PoliticianController>()
+                                                          .myProfileDetails
+                                                          ?.page
+                                                          ?.id
+                                                          .toString() ??
+                                                      "",
+                                                  "active",
+                                                  statesController.selectedVolunteer?.userGlobal?.id
+                                                          ?.toString() ??
+                                                      "");
+                                        }),
                                   ),
                                 ],
                               ),

@@ -37,44 +37,44 @@ class EditPoliticianProfile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                decoration: BoxDecoration(
-                    color: AppColors.primary100,
-                    borderRadius: BorderRadius.circular(8.r)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppTexts.pagePrivacyPublic,
-                          style: AppTextStyle.bodyNormalBold,
-                        ),
-                        Text(
-                          AppTexts.turnOffToMakeYourPagePrivate,
-                          style: AppTextStyle.bodySmallRegular
-                              .copyWith(color: AppColors.generalSecondary),
-                        ),
-                      ],
-                    ),
-                    CupertinoSwitch(
-                      value: politicianController.isProfilePublic.value,
-                      onChanged: (val) {
-                        politicianController.updateProfilePrivacy(
-                            !politicianController.isProfilePublic.value);
-                      },
-                      activeColor: AppColors.primary,
-                      thumbColor: Colors.white,
-                      trackColor: AppColors.background,
-                    ),
-                  ],
-                ),
-              ),
-              WidgetSpacer(
-                height: 18.h,
-              ),
+              // Container(
+              //   padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              //   decoration: BoxDecoration(
+              //       color: AppColors.primary100,
+              //       borderRadius: BorderRadius.circular(8.r)),
+              //   child: Row(
+              //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //     children: [
+              //       Column(
+              //         crossAxisAlignment: CrossAxisAlignment.start,
+              //         children: [
+              //           Text(
+              //             AppTexts.pagePrivacyPublic,
+              //             style: AppTextStyle.bodyNormalBold,
+              //           ),
+              //           Text(
+              //             AppTexts.turnOffToMakeYourPagePrivate,
+              //             style: AppTextStyle.bodySmallRegular
+              //                 .copyWith(color: AppColors.generalSecondary),
+              //           ),
+              //         ],
+              //       ),
+              //       CupertinoSwitch(
+              //         value: politicianController.isProfilePublic.value,
+              //         onChanged: (val) {
+              //           politicianController.updateProfilePrivacy(
+              //               !politicianController.isProfilePublic.value);
+              //         },
+              //         activeColor: AppColors.primary,
+              //         thumbColor: Colors.white,
+              //         trackColor: AppColors.background,
+              //       ),
+              //     ],
+              //   ),
+              // ),
+              // WidgetSpacer(
+              //   height: 18.h,
+              // ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -112,8 +112,7 @@ class EditPoliticianProfile extends StatelessWidget {
                     showBorder: true,
                     name:
                         "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!} (You)",
-                    imageUrl:
-                        Get.find<UserController>().userModel.value.profileImage ?? "",
+                    imageUrl: Get.find<UserController>().userModel.value.profileImage ?? "",
                     onTap: () {
                       Util().deleteAdmin();
                       // if (index == adminName.length - 1) {
@@ -137,8 +136,8 @@ class EditPoliticianProfile extends StatelessWidget {
                 heading: AppTexts.politicianName,
                 items: AppTexts.prefixFirstLastMiddle,
                 onTap: () {
-                  politicianController.dataAssignmentToEditUpdateNames(
-                      politicianController.politicianDetail!);
+                  politicianController
+                      .dataAssignmentToEditUpdateNames(politicianController.politicianDetail!);
                   Get.toNamed(routePoliticianName, arguments: true);
                 },
               ),
@@ -170,8 +169,7 @@ class EditPoliticianProfile extends StatelessWidget {
                       .getPositionsRequest(null, null, null, null, null, withTree: null);
                   politicianController.localPoliticianModel.value.politicalExperiences =
                       politicianController.politicianDetail?.politicalExperiences;
-                  politicianController.localPoliticalExperience.value =
-                      PoliticalExperienceModel();
+                  politicianController.localPoliticalExperience.value = PoliticalExperienceModel();
                   politicianController.positionController.clear();
                   politicianController.update();
                   Get.toNamed(routePoliticianExperience, arguments: true);
@@ -181,8 +179,7 @@ class EditPoliticianProfile extends StatelessWidget {
                 heading: AppTexts.professionalExperience,
                 items: AppTexts.whoDidyYouWorkFor,
                 onTap: () {
-                  politicianController
-                          .localPoliticianModel.value.professionalExperiences =
+                  politicianController.localPoliticianModel.value.professionalExperiences =
                       politicianController.politicianDetail?.professionalExperiences;
                   politicianController.update();
                   Get.toNamed(routePoliticianProfessionalExperience, arguments: true);
@@ -213,13 +210,11 @@ class EditPoliticianProfile extends StatelessWidget {
                   heading: AppTexts.verifyDocument,
                   items: AppTexts.makeYourPageOfficial,
                   onTap: () {
-                    if (politicianController.politicianDetail?.page?.pageDocument !=
-                        null) {
+                    if (politicianController.politicianDetail?.page?.pageDocument != null) {
                       politicianController.dataAssignmentToEditUpdateVerificationDocument(
                           politicianController.politicianDetail!.page!.pageDocument!);
                     } else {
-                      politicianController.localVerificationModel.value =
-                          VerificationModel();
+                      politicianController.localVerificationModel.value = VerificationModel();
                     }
                     Get.toNamed(routeDocumentsVerificationScreen, arguments: true);
                   },
@@ -253,8 +248,7 @@ class EditPoliticianProfile extends StatelessWidget {
                       ),
                       Text(
                         AppTexts.deletePoliticalPage,
-                        style: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.statesError500),
+                        style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
                       )
                     ],
                   ),

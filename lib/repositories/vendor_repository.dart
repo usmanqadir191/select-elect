@@ -13,11 +13,8 @@ import 'package:select_elect/repositories/common_repository.dart';
 class VendorRepository extends ApiHelper {
   ///add vendor/business api function
   ///
-  Future<GeneralResponseModel?> createVendorRepo(
-      AddVendorModel addVendorModel) async {
-    dynamic resultData = await super.post(
-        "create vendor",
-        super.getApiUrls()[createVendor]!,
+  Future<GeneralResponseModel?> createVendorRepo(AddVendorModel addVendorModel) async {
+    dynamic resultData = await super.post("create vendor", super.getApiUrls()[createVendor]!,
         super.getAuthHeader(), <String, dynamic>{
       "name": addVendorModel.vendorDetailModel?.vendorName,
       "is_union_shop": addVendorModel.vendorDetailModel?.isUnionShop.toString(),
@@ -25,10 +22,9 @@ class VendorRepository extends ApiHelper {
       "email": addVendorModel.vendorContactInfo?.emails?.isNotEmpty == true
           ? addVendorModel.vendorContactInfo?.emails![0]
           : null,
-      "phone_number":
-          addVendorModel.vendorContactInfo?.phone?.isNotEmpty == true
-              ? addVendorModel.vendorContactInfo?.phone![0]
-              : null,
+      "phone_number": addVendorModel.vendorContactInfo?.phone?.isNotEmpty == true
+          ? addVendorModel.vendorContactInfo?.phone![0]
+          : null,
       "city_id": addVendorModel.vendorDetailModel?.cityId,
       "state_id": addVendorModel.vendorDetailModel?.stateId,
       "services": addVendorModel.vendorDetailModel?.servicesTag,
@@ -46,13 +42,10 @@ class VendorRepository extends ApiHelper {
   ///add politicians listing api function
   ///
   Future<GeneralResponseModel?> getMyVendorsRepo(
-      {Map<String, dynamic>? queryParams =
-          ApiHelper.defaultQueryParams}) async {
+      {Map<String, dynamic>? queryParams = ApiHelper.defaultQueryParams}) async {
     dynamic resultData = await super.get(
         "get my vendors",
-        super
-            .getApiUrls()[myVendorsListing]!
-            .replace(queryParameters: queryParams),
+        super.getApiUrls()[myVendorsListing]!.replace(queryParameters: queryParams),
         super.getAuthHeader());
     return GeneralResponseModel.fromJson(resultData);
   }
@@ -60,17 +53,14 @@ class VendorRepository extends ApiHelper {
   ///get vendor or business detail api function
   ///
   Future<GeneralResponseModel?> getVendorOrBusinessDetailRepo(int id) async {
-    dynamic resultData = await super.get(
-        "get vendor/business detail",
-        Uri.parse("${super.getApiUrls()[getVendorOrBusinessDetail]!}$id"),
-        super.getAuthHeader());
+    dynamic resultData = await super.get("get vendor/business detail",
+        Uri.parse("${super.getApiUrls()[getVendorOrBusinessDetail]!}$id"), super.getAuthHeader());
     return GeneralResponseModel.fromJson(resultData);
   }
 
   ///add vendor api function
   ///
-  Future<GeneralResponseModel?> updateVendorPersonalInfoRepo(
-      AddVendorModel addVendorModel) async {
+  Future<GeneralResponseModel?> updateVendorPersonalInfoRepo(AddVendorModel addVendorModel) async {
     log("name==> ${addVendorModel.vendorDetailModel?.vendorName}");
     dynamic resultData = await super.put(
         "update vendor personal info",
@@ -81,8 +71,7 @@ class VendorRepository extends ApiHelper {
           "name": addVendorModel.vendorDetailModel?.vendorName,
           "state_id": addVendorModel.vendorDetailModel?.stateId,
           "city_id": addVendorModel.vendorDetailModel?.cityId,
-          "is_union_shop":
-              addVendorModel.vendorDetailModel?.isUnionShop.toString(),
+          "is_union_shop": addVendorModel.vendorDetailModel?.isUnionShop.toString(),
           "about": addVendorModel.vendorDetailModel?.about,
           "address": addVendorModel.vendorContactInfo?.address,
           "services": addVendorModel.vendorDetailModel?.servicesTag,
@@ -104,10 +93,9 @@ class VendorRepository extends ApiHelper {
           "email": addVendorModel.vendorContactInfo?.emails?.isNotEmpty == true
               ? addVendorModel.vendorContactInfo?.emails![0]
               : null,
-          "phone_number":
-              addVendorModel.vendorContactInfo?.phone?.isNotEmpty == true
-                  ? addVendorModel.vendorContactInfo?.phone![0]
-                  : null,
+          "phone_number": addVendorModel.vendorContactInfo?.phone?.isNotEmpty == true
+              ? addVendorModel.vendorContactInfo?.phone![0]
+              : null,
           "website_link": addVendorModel.vendorContactInfo?.officialWebsite,
           "facebook_link": addVendorModel.vendorContactInfo?.fbLink,
           "twitter_link": addVendorModel.vendorContactInfo?.twitterLink,
@@ -150,8 +138,7 @@ class VendorRepository extends ApiHelper {
       if (localAddProduct.subCategoryId != null) {
         fields.addAll({"sub_category_id": localAddProduct.subCategoryId ?? ""});
       } else {
-        fields.addAll(
-            {"sub_category_name": localAddProduct.subCategoryName ?? ""});
+        fields.addAll({"sub_category_name": localAddProduct.subCategoryName ?? ""});
       }
       // if (localAddProduct.subCategoryName != null) {
       //   fields.addAll({"sub_category_name": localAddProduct.subCategoryName ?? ""});
@@ -162,16 +149,12 @@ class VendorRepository extends ApiHelper {
 
       List<File> files = [];
       for (int i = 0; i < (localAddProduct.productMedia?.length ?? 0); i++) {
-        fields.addAll({
-          "media[$i][media_type]":
-              localAddProduct.productMedia![i].mediaType!.name
-        });
+        fields.addAll({"media[$i][media_type]": localAddProduct.productMedia![i].mediaType!.name});
         files.add(localAddProduct.productMedia![i].mediaFile!);
       }
       var data = await CommonRepository().createPostMultiPartRequest(
           localAddProduct.id != null
-              ? Uri.parse(
-                  "${super.getApiUrls()[editProduct]!}${localAddProduct.id}")
+              ? Uri.parse("${super.getApiUrls()[editProduct]!}${localAddProduct.id}")
               : super.getApiUrls()[createProduct]!,
           super.getAuthHeader(),
           files,
@@ -185,13 +168,10 @@ class VendorRepository extends ApiHelper {
 
   ///get product Listing
   Future<GeneralResponseModel?> getProductListingRepo(
-      {Map<String, dynamic>? queryParams =
-          ApiHelper.productDefaultParam}) async {
+      {Map<String, dynamic>? queryParams = ApiHelper.productDefaultParam}) async {
     dynamic resultData = await super.get(
         "get product listing",
-        super
-            .getApiUrls()[getBusinessProduct]!
-            .replace(queryParameters: queryParams),
+        super.getApiUrls()[getBusinessProduct]!.replace(queryParameters: queryParams),
         super.getAuthHeader());
     return GeneralResponseModel.fromJson(resultData);
   }
@@ -199,10 +179,8 @@ class VendorRepository extends ApiHelper {
   ///get product detail
   Future<GeneralResponseModel?> getProductDetailRepo(int id) async {
     try {
-      dynamic resultData = await super.get(
-          "get product detail",
-          Uri.parse("${super.getApiUrls()[getProductDetail]!}/$id"),
-          super.getAuthHeader());
+      dynamic resultData = await super.get("get product detail",
+          Uri.parse("${super.getApiUrls()[getProductDetail]!}/$id"), super.getAuthHeader());
 
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -214,10 +192,8 @@ class VendorRepository extends ApiHelper {
   ///delete product
   Future<GeneralResponseModel?> deleteProductRepo(int id) async {
     try {
-      dynamic resultData = await super.delete(
-          "delete product",
-          Uri.parse("${super.getApiUrls()[deleteProduct]!}/$id"),
-          super.getAuthHeader());
+      dynamic resultData = await super.delete("delete product",
+          Uri.parse("${super.getApiUrls()[deleteProduct]!}/$id"), super.getAuthHeader());
 
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -226,22 +202,36 @@ class VendorRepository extends ApiHelper {
     }
   }
 
+  ///product - hide & show
+  Future<GeneralResponseModel?> productHideShowRepo(String productId, String status) async {
+    try {
+      dynamic resultData = await super.post(
+          "Product hide/show repo",
+          Uri.parse("${super.getApiUrls()[changeProductStatus]!}"),
+          super.getAuthHeader(), <String, dynamic>{
+        "product_id": productId,
+        "status": status,
+      });
+
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("product hide/show exception=> ${e.toString()}");
+      return null;
+    }
+  }
+
   ///get Categories
   Future<GeneralResponseModel?> getCategoryRepo(CategoryType type) async {
     dynamic resultData = await super.get(
         "get product categories",
-        super
-            .getApiUrls()[getCategories]!
-            .replace(queryParameters: {"type": type.name}),
+        super.getApiUrls()[getCategories]!.replace(queryParameters: {"type": type.name}),
         super.getAuthHeader());
     return GeneralResponseModel.fromJson(resultData);
   }
 
   Future<GeneralResponseModel?> getTopProductRepo(int id) async {
-    dynamic resultData = await super.get(
-        "get Top-Product listing",
-        Uri.parse("${super.getApiUrls()[getTopProducts]!}?business_id=$id"),
-        super.getAuthHeader());
+    dynamic resultData = await super.get("get Top-Product listing",
+        Uri.parse("${super.getApiUrls()[getTopProducts]!}?business_id=$id"), super.getAuthHeader());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -254,13 +244,10 @@ class VendorRepository extends ApiHelper {
 */
 
   /// Create Order
-  Future<GeneralResponseModel?> createOrderRepo(
-      LocalCreateOrderModel localOrder) async {
+  Future<GeneralResponseModel?> createOrderRepo(LocalCreateOrderModel localOrder) async {
     log(localOrder.toString());
     dynamic resultData = await super.post(
-        "create vendor",
-        super.getApiUrls()[createOrder]!,
-        super.getAuthHeader(), <String, dynamic>{
+        "create vendor", super.getApiUrls()[createOrder]!, super.getAuthHeader(), <String, dynamic>{
       "note": localOrder.note ?? "",
       "total_amount": int.parse(localOrder.amount ?? "0"),
       "total_items": int.parse(localOrder.totalItems?.toString() ?? "0"),
@@ -271,8 +258,7 @@ class VendorRepository extends ApiHelper {
 
   ///get Order Listing
   Future<GeneralResponseModel?> getOrderListingRepo(
-      {Map<String, dynamic>? queryParams =
-          ApiHelper.productDefaultParam}) async {
+      {Map<String, dynamic>? queryParams = ApiHelper.productDefaultParam}) async {
     dynamic resultData = await super.get(
         "get order listing",
         super.getApiUrls()[orderListing]!.replace(queryParameters: queryParams),
@@ -283,10 +269,8 @@ class VendorRepository extends ApiHelper {
   /// Order Detail
   Future<GeneralResponseModel?> getOrderDetailRepo(int id) async {
     try {
-      dynamic resultData = await super.get(
-          "get Order detail",
-          Uri.parse("${super.getApiUrls()[orderDetails]!}/$id"),
-          super.getAuthHeader());
+      dynamic resultData = await super.get("get Order detail",
+          Uri.parse("${super.getApiUrls()[orderDetails]!}/$id"), super.getAuthHeader());
 
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
