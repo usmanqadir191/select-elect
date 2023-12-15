@@ -50,9 +50,10 @@ class ViewPartyScreen extends StatelessWidget {
           centerTitle: false,
           scrollUnderElevation: 0.0,
           actions: [
-            PartyDrawer(
-              isPrivate: isPrivateView,
-            ),
+            if (isPrivateView == true)
+              PartyDrawer(
+                isPrivate: isPrivateView,
+              ),
             WidgetSpacer(
               width: 4.w,
             ),

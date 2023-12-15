@@ -521,11 +521,11 @@ class CommonApiController extends GetxController implements GetxService {
 
   ///accept or reject volunteer function -
   Future<GeneralResponseModel?> acceptOrRejectVolunteerRequest(
-      LocalVolunteerModel volunteerLocal, String status, String userId) async {
+      String pageId, String status, String userId) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
-          await CommonRepository().acceptOrDeclineVolunteer(volunteerLocal, status, userId);
+          await CommonRepository().acceptOrDeclineVolunteer(pageId, status, userId);
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);

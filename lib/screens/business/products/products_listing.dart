@@ -16,6 +16,7 @@ import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/product_components/common_product_card.dart';
+import 'package:select_elect/screens/components/shimmer/product_listing_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class ProductsListing extends StatelessWidget {
@@ -27,8 +28,6 @@ class ProductsListing extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<CartController>(builder: (cartController) {
       return GetBuilder<VendorController>(builder: (businessController) {
-        log("log--> ${businessController.globalTopProductList}");
-        log("log--> ${businessController.globalProductList}");
         return Stack(
           children: [
             // if (businessController.timelinePosts == null)
@@ -68,41 +67,72 @@ class ProductsListing extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  WidgetSpacer(height: 12.h),
+                  // if (businessController.globalTopProductList.isNotEmpty ||
+                  //     (businessController.globalProductList != null &&
+                  //         businessController.globalProductList!.isNotEmpty))
+                  if (fromProfile == true)
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        children: [
+                          if (businessController.showProduct.value == "all")
+                            JobFilterFilled(
+                                text: AppTexts.all,
+                                isShowIcon: false,
+                                onTap: () {
+                                  // businessController.showProduct.value = 0;
+                                  // businessController.update();
+                                })
+                          else
+                            JobFilter(
+                                text: AppTexts.all,
+                                showIcon: false,
+                                onTap: () {
+                                  businessController.showProduct.value = "all";
+                                  businessController.update();
+                                  businessController.getProductListApi(
+                                    businessId: businessController
+                                        .vendorOrBusinessDetail?.page?.user?.id
+                                        .toString(),
+                                  );
+                                }),
+                          WidgetSpacer(width: 8.h),
+                          if (businessController.showProduct.value == "hidden")
+                            JobFilterFilled(
+                                text: AppTexts.hidden,
+                                isShowIcon: false,
+                                onTap: () {
+                                  // businessController.showProduct.value = 0;
+                                  // businessController.update();
+                                })
+                          else
+                            JobFilter(
+                                text: AppTexts.hidden,
+                                showIcon: false,
+                                onTap: () {
+                                  businessController.showProduct.value = "hidden";
+                                  businessController.update();
+                                  businessController.getProductListApi(
+                                    businessId: businessController
+                                        .vendorOrBusinessDetail?.page?.user?.id
+                                        .toString(),
+                                    inActiveProduct: "1",
+                                  );
+                                }),
+                        ],
+                      ),
+                    ),
+
                   if (businessController.globalTopProductList.isEmpty &&
                       businessController.globalProductList!.isEmpty)
-                    WidgetSpacer(height: 150.h),
+                    WidgetSpacer(height: 100.h),
                   if (businessController.globalTopProductList.isEmpty &&
                       businessController.globalProductList!.isEmpty)
                     Center(
                       child: NoDataFound(
                           title: AppTexts.noProductFound,
                           subTitle: fromProfile == true ? AppTexts.tapToAddProducts : ""),
-                    ),
-                  WidgetSpacer(height: 12.h),
-                  if (businessController.globalTopProductList.isNotEmpty ||
-                      (businessController.globalProductList != null &&
-                          businessController.globalProductList!.isNotEmpty))
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Row(
-                        children: [
-                          JobFilter(
-                              text: AppTexts.all,
-                              showIcon: false,
-                              onTap: () {
-                                // vendorController.businessSearchModel.value.isUnionShop = 1;
-                                // vendorController.update();
-                              }),
-                          WidgetSpacer(width: 8.h),
-                          JobFilter(
-                              text: AppTexts.hidden,
-                              showIcon: false,
-                              onTap: () {
-                                // vendorController.businessSearchModel.value.isUnionShop = 1;
-                                // vendorController.update();
-                              }),
-                        ],
-                      ),
                     ),
                   WidgetSpacer(height: 12.h),
                   if (businessController.globalTopProductList.isNotEmpty)
@@ -113,6 +143,7 @@ class ProductsListing extends StatelessWidget {
                         style: AppTextStyle.headingsH5,
                       ),
                     ),
+
                   if (businessController.globalTopProductList.isNotEmpty)
                     GridView.builder(
                         itemCount: businessController.globalTopProductList.length,
@@ -132,24 +163,18 @@ class ProductsListing extends StatelessWidget {
                           return CommonProductCard(
                             isPrivate: fromProfile,
                             isAddToCart: cartController.checkIfProductExistInCart(
-                                businessController.globalTopProductList[index].id
-                                    .toString()),
-                            name: businessController
-                                    .globalTopProductList[index].productTitle ??
-                                "",
+                                businessController.globalTopProductList[index].id.toString()),
+                            name: businessController.globalTopProductList[index].productTitle ?? "",
                             imageUrl: businessController
                                     .globalTopProductList[index].medias?[0].mediaPath ??
                                 "",
-                            price:
-                                "${businessController.globalTopProductList[index].price}",
+                            price: "${businessController.globalTopProductList[index].price}",
                             errorImage: '',
                             quantity: cartController.giveProductQuantityFromCart(
-                                businessController.globalTopProductList[index].id
-                                    .toString()),
+                                businessController.globalTopProductList[index].id.toString()),
                             onTap: () {
                               /// Go To Product Detail Screen
-                              Get.toNamed(routeProductDetail,
-                                  arguments: fromProfile ?? false);
+                              Get.toNamed(routeProductDetail, arguments: fromProfile ?? false);
                               businessController.getProductDetailRequest(
                                   businessController.globalTopProductList[index].id ?? 1);
                             },
@@ -157,28 +182,24 @@ class ProductsListing extends StatelessWidget {
                               /// Add To Cart Function
                               cartController.addToCart(
                                   CartProduct(
-                                      businessController.globalTopProductList[index].id
-                                          .toString(),
+                                      businessController.globalTopProductList[index].id.toString(),
                                       businessController.globalTopProductList[index],
                                       businessController.globalTopProductList[index].price
                                           .toString()),
                                   1,
-                                  double.parse(businessController
-                                      .globalTopProductList[index].price
+                                  double.parse(businessController.globalTopProductList[index].price
                                       .toString()));
                             },
                             plusOnTap: () {
                               cartController.productIncrement(
-                                businessController.globalTopProductList[index].id
-                                    .toString(),
+                                businessController.globalTopProductList[index].id.toString(),
                               );
 
                               /// Increment To Cart Function
                             },
                             minusOnTap: () {
                               cartController.productDecrement(
-                                  businessController.globalTopProductList[index].id
-                                      .toString(),
+                                  businessController.globalTopProductList[index].id.toString(),
                                   false);
 
                               /// Decrement To Cart Function
@@ -190,6 +211,7 @@ class ProductsListing extends StatelessWidget {
                           );
                         }),
                   WidgetSpacer(height: 6.h),
+
                   if (businessController.globalProductList != null &&
                       businessController.globalProductList!.isNotEmpty)
                     Padding(
@@ -199,82 +221,73 @@ class ProductsListing extends StatelessWidget {
                         style: AppTextStyle.headingsH5,
                       ),
                     ),
-                  if (businessController.globalProductList != null &&
-                      businessController.globalProductList!.isNotEmpty)
-                    GridView.builder(
-                        itemCount: businessController.globalProductList?.length ?? 0,
-                        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                            maxCrossAxisExtent: 220.w,
-                            mainAxisExtent: 288.h,
-                            mainAxisSpacing: 12.h,
-                            crossAxisSpacing: 12.w),
-                        physics: const ScrollPhysics(),
-                        shrinkWrap: true,
-                        controller: businessController.myProductController,
-                        padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
-                        itemBuilder: (context, index) {
-                          return CommonProductCard(
-                            isPrivate: fromProfile,
-                            isAddToCart: cartController.checkIfProductExistInCart(
-                                businessController.globalProductList?[index].id
-                                        .toString() ??
-                                    "0"),
-                            name: businessController
-                                    .globalProductList?[index].productTitle ??
-                                "",
-                            imageUrl: businessController
-                                    .globalProductList?[index].medias?[0].mediaPath ??
-                                "",
-                            price:
-                                "${businessController.globalProductList?[index].price}",
-                            errorImage: '',
-                            quantity: cartController.giveProductQuantityFromCart(
-                                businessController.globalProductList?[index].id
-                                        .toString() ??
-                                    "0"),
-                            onTap: () {
-                              Get.toNamed(routeProductDetail, arguments: fromProfile);
-                              businessController.getProductDetailRequest(
-                                  businessController.globalProductList?[index].id ?? 1);
-                            },
-                            minusOnTap: () {
-                              cartController.productDecrement(
-                                  businessController.globalProductList?[index].id
-                                          .toString() ??
-                                      "0",
-                                  false);
-                            },
-                            plusOnTap: () {
-                              cartController.productIncrement(
-                                businessController.globalProductList?[index].id
-                                        .toString() ??
-                                    "0",
-                              );
-                            },
-                            orderOnTap: () {
-                              /// Add To Cart Function
-                              cartController.addToCart(
-                                  CartProduct(
-                                      businessController.globalProductList?[index].id
-                                              .toString() ??
-                                          "0",
-                                      businessController.globalProductList![index],
-                                      businessController.globalProductList?[index].price
-                                              .toString() ??
-                                          "0"),
-                                  1,
-                                  double.parse(businessController
-                                          .globalProductList?[index].price
-                                          .toString() ??
-                                      ""));
-                            },
-                            editProductOnTap: () {
-                              Get.toNamed(routeCreateProduct, arguments: true);
-                              businessController.dataAssignmentToUpdateProduct(
-                                  businessController.globalProductList![index]);
-                            },
-                          );
-                        }),
+                  if (businessController.globalProductList != null)
+                    if (businessController.globalProductList!.isNotEmpty)
+                      GridView.builder(
+                          itemCount: businessController.globalProductList?.length ?? 0,
+                          gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                              maxCrossAxisExtent: 220.w,
+                              mainAxisExtent: 288.h,
+                              mainAxisSpacing: 12.h,
+                              crossAxisSpacing: 12.w),
+                          physics: const ScrollPhysics(),
+                          shrinkWrap: true,
+                          controller: businessController.myProductController,
+                          padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
+                          itemBuilder: (context, index) {
+                            return CommonProductCard(
+                              isPrivate: fromProfile,
+                              isAddToCart: cartController.checkIfProductExistInCart(
+                                  businessController.globalProductList?[index].id.toString() ??
+                                      "0"),
+                              name: businessController.globalProductList?[index].productTitle ?? "",
+                              imageUrl: businessController
+                                      .globalProductList?[index].medias?[0].mediaPath ??
+                                  "",
+                              price: "${businessController.globalProductList?[index].price}",
+                              errorImage: '',
+                              quantity: cartController.giveProductQuantityFromCart(
+                                  businessController.globalProductList?[index].id.toString() ??
+                                      "0"),
+                              onTap: () {
+                                Get.toNamed(routeProductDetail, arguments: fromProfile);
+                                businessController.getProductDetailRequest(
+                                    businessController.globalProductList?[index].id ?? 1);
+                              },
+                              minusOnTap: () {
+                                cartController.productDecrement(
+                                    businessController.globalProductList?[index].id.toString() ??
+                                        "0",
+                                    false);
+                              },
+                              plusOnTap: () {
+                                cartController.productIncrement(
+                                  businessController.globalProductList?[index].id.toString() ?? "0",
+                                );
+                              },
+                              orderOnTap: () {
+                                /// Add To Cart Function
+                                cartController.addToCart(
+                                    CartProduct(
+                                        businessController.globalProductList?[index].id
+                                                .toString() ??
+                                            "0",
+                                        businessController.globalProductList![index],
+                                        businessController.globalProductList?[index].price
+                                                .toString() ??
+                                            "0"),
+                                    1,
+                                    double.parse(businessController.globalProductList?[index].price
+                                            .toString() ??
+                                        ""));
+                              },
+                              editProductOnTap: () {
+                                Get.toNamed(routeCreateProduct, arguments: true);
+                                businessController.dataAssignmentToUpdateProduct(
+                                    businessController.globalProductList![index]);
+                              },
+                            );
+                          })
                 ],
               )
             ]),

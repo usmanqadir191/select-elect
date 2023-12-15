@@ -105,6 +105,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   List<GlobalCategoryModel> subCategoryList = [];
   Rx<LocalProductSearchModel> localProductSearch = LocalProductSearchModel().obs;
   RxBool isLoading = false.obs;
+  RxString showProduct = "all".obs;
 
   TextEditingController productSearchText = TextEditingController();
   TextEditingController businessSearchText = TextEditingController();
@@ -1377,6 +1378,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   getProductListApi({
     bool updatePage = false,
     String? businessId,
+    String? inActiveProduct,
   }) async {
     try {
       if (updatePage == true) {
@@ -1384,11 +1386,13 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       }
       GeneralResponseModel? generalResponseModel = await VendorRepository().getProductListingRepo(
           queryParams: ApiHelper.getProductQueryParam(
-              businessId: businessId,
-              perPage: 5,
-              page: productPagination.currentPage,
-              sortField: "created_at",
-              sortOrder: "Desc"));
+        businessId: businessId,
+        perPage: 5,
+        page: productPagination.currentPage,
+        sortField: "created_at",
+        sortOrder: "Desc",
+        inActiveProduct: inActiveProduct, //0- hidden and 1 -all
+      ));
       if (generalResponseModel?.status?.success == true) {
         if (productPagination.currentPage == 1) {
           log("getProductListing");
@@ -1507,6 +1511,33 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       Util.dismiss();
 
       log("exception in delete product  => ${e.toString()}");
+    }
+    update();
+  }
+
+  hideShowProductRequest(String productId, String status) async {
+    try {
+      Util.showLoading(AppTexts.loading);
+      GeneralResponseModel? generalResponseModel =
+          await VendorRepository().productHideShowRepo(productId, status);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel?.status?.message ?? "");
+        // globalProductList?.removeWhere((element) => element.id == id);
+        Util.dismiss();
+        Get.back();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
+        Util.dismiss();
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+
+      log("exception in hide/show product  => ${e.toString()}");
     }
     update();
   }

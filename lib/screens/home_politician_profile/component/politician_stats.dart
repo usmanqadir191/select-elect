@@ -23,18 +23,9 @@ class PoliticianStats extends StatelessWidget {
   final String? position;
   final String followers, endorsements, likes, volunteers, endorsedCount;
   final AnnounceCandidacyModel? announceCandidacyModel;
-  final bool? isPrivateView,
-      isPosition,
-      isPolitician,
-      isOfficial,
-      isEndorsed,
-      isVolunteered;
+  final bool? isPrivateView, isPosition, isPolitician, isOfficial, isEndorsed, isVolunteered;
   final int? isFollowed, isLiked;
-  final Function()? followOnTap,
-      endorseOnTap,
-      likeOnTap,
-      becomeVolunteerOnTap,
-      editProfileOnTap;
+  final Function()? followOnTap, endorseOnTap, likeOnTap, becomeVolunteerOnTap, editProfileOnTap;
   final Function()? followerOnTap,
       endorsementOnTap,
       likesOnTap,
@@ -89,8 +80,8 @@ class PoliticianStats extends StatelessWidget {
               if (partyName != null && partyName != "")
                 Text(
                   partyName ?? "",
-                  style: AppTextStyle.captionBold
-                      .copyWith(color: AppColors.primary, fontSize: 12.sp),
+                  style:
+                      AppTextStyle.captionBold.copyWith(color: AppColors.primary, fontSize: 12.sp),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -245,8 +236,8 @@ class PoliticianStats extends StatelessWidget {
                       child: MainButton(
                           title: isFollowed! == 1 ? AppTexts.unfollow : AppTexts.follow,
                           isActive: true,
-                          titleStyle: AppTextStyle.bodySmallBold
-                              .copyWith(color: AppColors.background),
+                          titleStyle:
+                              AppTextStyle.bodySmallBold.copyWith(color: AppColors.background),
                           onTap: followOnTap),
                     ),
                     WidgetSpacer(
@@ -257,8 +248,8 @@ class PoliticianStats extends StatelessWidget {
                           title: isEndorsed! ? AppTexts.endorsed : AppTexts.endorse,
                           isActive: true,
                           isOutlined: true,
-                          titleStyle: AppTextStyle.bodySmallBold
-                              .copyWith(color: AppColors.generalPrimary),
+                          titleStyle:
+                              AppTextStyle.bodySmallBold.copyWith(color: AppColors.generalPrimary),
                           onTap: endorseOnTap),
                     ),
                     WidgetSpacer(
@@ -281,9 +272,7 @@ class PoliticianStats extends StatelessWidget {
             child: SizedBox(
               width: double.infinity,
               child: MainButton(
-                  title: isVolunteered!
-                      ? AppTexts.editVolunteerDetails
-                      : AppTexts.becomeAVolunteer,
+                  title: isVolunteered! ? AppTexts.editVolunteerDetails : AppTexts.becomeAVolunteer,
                   isActive: true,
                   height: 40.h,
                   isOutlined: false,
@@ -320,9 +309,8 @@ class PoliticianStats extends StatelessWidget {
                         onTap: removeCandidacyOnTap ??
                             () {
                               Get.find<AppConfigController>().positionStates = [];
-                              Get.find<PoliticianController>()
-                                  .localAnnounceCandidacy
-                                  .value = AnnounceCandidacyModel();
+                              Get.find<PoliticianController>().localAnnounceCandidacy.value =
+                                  AnnounceCandidacyModel();
                               Get.find<AppConfigController>().getCandidacyRelatedData();
                               Get.find<AppConfigController>().positions = [];
                               Get.find<AppConfigController>().update();
@@ -344,16 +332,10 @@ class PoliticianStats extends StatelessWidget {
                     Expanded(
                         child: MainButton(
                       onTap: () {
-                        // Get.find<AppConfigController>().positionStates = [];
-                        // Get.find<PoliticianController>()
-                        //     .localAnnounceCandidacy
-                        //     .value = AnnounceCandidacyModel();
-                        // Get.find<AppConfigController>().getCandidacyRelatedData();
-                        // Get.find<AppConfigController>().positions = [];
-                        // Get.find<AppConfigController>().update();
-                        Get.toNamed(
-                          routeIntroduceCampaign,
-                        );
+                        ///Todo :- Campaign
+                        // Get.toNamed(
+                        //   routeIntroduceCampaign,
+                        // );
                       },
                       isActive: true,
                       color: AppColors.primary,

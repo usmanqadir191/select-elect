@@ -33,43 +33,43 @@ class EditVendorProfile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                decoration: BoxDecoration(
-                    color: AppColors.primary100,
-                    borderRadius: BorderRadius.circular(8.r)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppTexts.pagePrivacyPublic,
-                          style: AppTextStyle.bodyNormalBold,
-                        ),
-                        Text(
-                          AppTexts.turnOffToMakeYourPagePrivate,
-                          style: AppTextStyle.bodySmallRegular
-                              .copyWith(color: AppColors.generalSecondary),
-                        ),
-                      ],
-                    ),
-                    CupertinoSwitch(
-                      value: true,
-                      onChanged: (val) {
-                        //partyController.updatePartyIsPublic(val);
-                      },
-                      activeColor: AppColors.primary,
-                      thumbColor: Colors.white,
-                      trackColor: AppColors.white,
-                    ),
-                  ],
-                ),
-              ),
-              WidgetSpacer(
-                height: 18.h,
-              ),
+              // Container(
+              //   padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              //   decoration: BoxDecoration(
+              //       color: AppColors.primary100,
+              //       borderRadius: BorderRadius.circular(8.r)),
+              //   child: Row(
+              //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //     children: [
+              //       Column(
+              //         crossAxisAlignment: CrossAxisAlignment.start,
+              //         children: [
+              //           Text(
+              //             AppTexts.pagePrivacyPublic,
+              //             style: AppTextStyle.bodyNormalBold,
+              //           ),
+              //           Text(
+              //             AppTexts.turnOffToMakeYourPagePrivate,
+              //             style: AppTextStyle.bodySmallRegular
+              //                 .copyWith(color: AppColors.generalSecondary),
+              //           ),
+              //         ],
+              //       ),
+              //       CupertinoSwitch(
+              //         value: true,
+              //         onChanged: (val) {
+              //           //partyController.updatePartyIsPublic(val);
+              //         },
+              //         activeColor: AppColors.primary,
+              //         thumbColor: Colors.white,
+              //         trackColor: AppColors.white,
+              //       ),
+              //     ],
+              //   ),
+              // ),
+              // WidgetSpacer(
+              //   height: 18.h,
+              // ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -107,8 +107,7 @@ class EditVendorProfile extends StatelessWidget {
                     showBorder: true,
                     name:
                         "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!} (You)",
-                    imageUrl:
-                        Get.find<UserController>().userModel.value.profileImage ?? "",
+                    imageUrl: Get.find<UserController>().userModel.value.profileImage ?? "",
                     onTap: () {
                       Util().deleteAdmin();
                       // if (index == adminName.length - 1) {
@@ -243,8 +242,7 @@ class EditVendorProfile extends StatelessWidget {
                       ),
                       Text(
                         AppTexts.deleteVendorPage,
-                        style: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.statesError500),
+                        style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
                       )
                     ],
                   ),
