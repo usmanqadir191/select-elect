@@ -44,7 +44,7 @@ class EventDetailTab extends StatelessWidget {
           const CommonEventDetailTile(svg: AppAssets.checkEmpty, title: "240 going"),
           CommonEventDetailTile(
             svg: AppAssets.marker,
-            title: eventController.eventsDetails.last.eventDetails!.eventVenue!.address!,
+            title: eventController.eventsDetails.last.eventDetails?.eventVenue?.address ?? "",
             showArrow: true,
             onTap: () {},
           ),

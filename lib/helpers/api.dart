@@ -210,6 +210,8 @@ class ApiHelper {
   String deleteEvent = "events/";
   String getEvents = "events";
   String showEvent = "events/";
+  String sendGoingRequest = "send-going-request";
+  String addEventMembers = "add-event-members";
 
   ///function to change update the base url
   ///
@@ -384,6 +386,8 @@ class ApiHelper {
       updateEvent: Uri.parse("$baseURL/$updateEvent"),
       deleteEvent: Uri.parse("$baseURL/$deleteEvent"),
       showEvent: Uri.parse("$baseURL/$showEvent"),
+      sendGoingRequest: Uri.parse("$baseURL/$sendGoingRequest"),
+      addEventMembers: Uri.parse("$baseURL/$addEventMembers"),
     };
   }
 

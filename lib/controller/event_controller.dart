@@ -57,12 +57,14 @@ class EventController extends GetxController {
       });
     } else {
       Get.toNamed(routeExploreEvent, arguments: eventsDataListing.length - 1)?.then((value) {
-        eventsDataListing.removeLast();
-        if (eventsDataListing.isEmpty) {
-          Get.delete<EventController>();
-        } else {
-          userId = eventsDataListing.last.userId;
-        }
+        Future.delayed(const Duration(milliseconds: 150), () {
+          eventsDataListing.removeLast();
+          if (eventsDataListing.isEmpty) {
+            Get.delete<EventController>();
+          } else {
+            userId = eventsDataListing.last.userId;
+          }
+        });
         update();
       });
     }
@@ -369,5 +371,47 @@ class EventController extends GetxController {
       eventsDetails.last.eventTimeline ??= [];
       update();
     }
+  }
+
+  ///Send going quest
+  ///
+  /// Controller function to send going request for an event
+  Future<bool?> sendEventGoingRequest(int id, int status) async {
+    GeneralResponseModel? generalResponseModel =
+        await EventRepository().sendGoingRequestRepo(id, status);
+    if (generalResponseModel?.status?.success == true) {
+      return true;
+    } else {
+      return false;
+    }
+    return false;
+  }
+
+  ///add members to event
+  ///
+  ///Controller function to delete event
+  Future<bool?> addMembersToEvent(int eventId, List<String> membersToInvite) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await EventRepository().addMembersToEvent(eventId, membersToInvite);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+        Get.back();
+        return true;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("exception in add members to event => ${e.toString()}");
+    }
+    Util.dismiss();
+    update();
+    return null;
   }
 }

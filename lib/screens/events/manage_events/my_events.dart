@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/screens/components/event_widgets/common_event_widget.dart';
@@ -70,7 +71,7 @@ class MyEvents extends StatelessWidget {
                         hostName: "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
                         buttonWidth: double.infinity,
                         hostImageUrl: event.user?.profileImage ?? "",
-                        isPrivate: event.user?.id == eventsController.eventsDataListing.last.userId,
+                        isPrivate: event.user?.id == Get.find<UserController>().userModel.value.id,
                         onEventEdit: () {
                           ///TODO of event edit
                         },

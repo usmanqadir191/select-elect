@@ -22,6 +22,7 @@ class CommonEventWidget extends StatelessWidget {
   final Function()? onGoingTap, onEventEdit, onTap;
   final bool? isPrivate;
   final double? minusWidth;
+  final int? isGoing;
 
   const CommonEventWidget(
       {super.key,
@@ -41,7 +42,8 @@ class CommonEventWidget extends StatelessWidget {
       this.onEventEdit,
       this.isPrivate = false,
       this.onTap,
-      this.minusWidth = 0.0});
+      this.minusWidth = 0.0,
+      this.isGoing = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -192,7 +194,7 @@ class CommonEventWidget extends StatelessWidget {
                       width: buttonWidth ?? 300.w,
                       child: CommonEventButton(
                         onTap: onGoingTap,
-                        title: AppTexts.going,
+                        title: isGoing == 0 ? AppTexts.notGoing : AppTexts.going,
                         iconPath: AppAssets.checkRadioFilled,
                         color: AppColors.primary100,
                         isActive: true,

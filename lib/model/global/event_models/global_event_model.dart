@@ -25,6 +25,7 @@ class GlobalEventModel {
     this.endDate,
     this.startTime,
     this.endTime,
+    this.status,
     this.page,
     this.createdBy,
     this.updatedBy,
@@ -38,26 +39,19 @@ class GlobalEventModel {
     userId = json['user_id'];
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
     categoryId = json['category_id'];
-    category = json['category'] != null
-        ? GlobalCategoryModel.fromJson(json['category'])
-        : null;
+    category = json['category'] != null ? GlobalCategoryModel.fromJson(json['category']) : null;
     partyAffiliationId = json['party_affiliation_id'];
-    partyDetail = json['party_detail'] != null
-        ? PartyDetail.fromJson(json['party_detail'])
-        : null;
+    partyDetail = json['party_detail'] != null ? PartyDetail.fromJson(json['party_detail']) : null;
     levelId = json['level_id'];
-    level = json['level'] != null
-        ? GlobalPartyLevelModel.fromJson(json['level'])
-        : null;
+    level = json['level'] != null ? GlobalPartyLevelModel.fromJson(json['level']) : null;
     description = json['description'];
     venueId = json['venue_id'];
-    eventVenue = json['event_venue'] != null
-        ? EventVenue.fromJson(json['event_venue'])
-        : null;
+    eventVenue = json['event_venue'] != null ? EventVenue.fromJson(json['event_venue']) : null;
     startDate = json['start_date'];
     endDate = json['end_date'];
     startTime = json['start_time'];
     endTime = json['end_time'];
+    status = json['status'] ?? 0;
     page = json['page'] != null ? Page.fromJson(json['page']) : null;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
@@ -83,6 +77,7 @@ class GlobalEventModel {
   String? startTime;
   String? endTime;
   Page? page;
+  int? status;
   int? createdBy;
   int? updatedBy;
   String? createdAt;

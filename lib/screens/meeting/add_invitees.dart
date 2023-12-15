@@ -29,13 +29,10 @@ class AddInvites extends StatelessWidget {
               onTap: () async {
                 if (Get.find<MemberController>().globalMemberList != null &&
                     Get.find<MemberController>().globalMemberList!.isNotEmpty) {
-                  for (GlobalMemberModel member
-                      in Get.find<MemberController>().globalMemberList!) {
+                  for (GlobalMemberModel member in Get.find<MemberController>().globalMemberList!) {
                     if (member.isSelectedForInvites == true) {
-                      Get.find<MeetingController>()
-                          .localCreateMeetingModel
-                          .value
-                          .invitationList = [];
+                      Get.find<MeetingController>().localCreateMeetingModel.value.invitationList =
+                          [];
                       Get.find<MeetingController>()
                           .localCreateMeetingModel
                           .value
@@ -46,10 +43,23 @@ class AddInvites extends StatelessWidget {
                     }
                   }
                 }
-                if (Get.find<MeetingController>()
-                            .localCreateMeetingModel
-                            .value
-                            .invitationList !=
+                if (Get.find<MemberController>().volunteersList != null &&
+                    Get.find<MemberController>().volunteersList!.isNotEmpty) {
+                  for (GlobalMemberModel member in Get.find<MemberController>().volunteersList!) {
+                    if (member.isSelectedForInvites == true) {
+                      Get.find<MeetingController>().localCreateMeetingModel.value.invitationList ??=
+                          [];
+                      Get.find<MeetingController>()
+                          .localCreateMeetingModel
+                          .value
+                          .invitationList
+                          ?.add(member.id.toString());
+                      Get.find<MeetingController>().update();
+                      log("length--> ${Get.find<MeetingController>().localCreateMeetingModel.value.invitationList}");
+                    }
+                  }
+                }
+                if (Get.find<MeetingController>().localCreateMeetingModel.value.invitationList !=
                         null &&
                     Get.find<MeetingController>()
                         .localCreateMeetingModel

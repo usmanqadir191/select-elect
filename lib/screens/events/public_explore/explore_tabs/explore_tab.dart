@@ -2,8 +2,8 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -64,7 +64,8 @@ class ExploreTab extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
-                      Get.toNamed(routeExploreEventDetail);
+                      // Get.toNamed(routeExploreEventDetail);
+                      ///TODO of going events on tap
                     },
                     child: CommonEventWidget(
                         minusWidth: Get.width - 130.w,
@@ -133,13 +134,20 @@ class ExploreTab extends StatelessWidget {
                           hostName: "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
                           buttonWidth: double.infinity,
                           hostImageUrl: event.user?.profileImage ?? "",
-                          isPrivate: event.user?.id ==
-                              eventsController.exploreEventsListing![index].userId,
+                          isPrivate:
+                              event.user?.id == Get.find<UserController>().userModel.value.id,
                           onEventEdit: () {
                             ///TODO of event edit
                           },
-                          onGoingTap: () {
-                            ///TODO of going on tap
+                          isGoing: event.status,
+                          onGoingTap: () async {
+                            bool? response = await eventsController.sendEventGoingRequest(
+                                event.id!, event.status!);
+                            if (response == true) {
+                              eventsController.exploreEventsListing![index].status =
+                                  event.status == 1 ? 0 : 1;
+                              eventsController.update();
+                            }
                           },
                           onTap: () {
                             eventsController.goToEventDetail(event.id!);
