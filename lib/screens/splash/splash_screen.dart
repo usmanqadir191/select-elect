@@ -28,15 +28,16 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
-    with TickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
   AnimationController? _controller;
   Animation<double>? _animation;
 
   @override
   void initState() {
     super.initState();
+    Get.find<AppConfigController>().getAppSettingRequest();
     Get.find<AppConfigController>().getConfigDataRequest();
+
     Get.find<AppConfigController>().loadYearsJsonFile(context);
     Get.find<AppConfigController>().loadCountriesFromAssets(context);
     _controller = AnimationController(
@@ -90,19 +91,18 @@ class _SplashScreenState extends State<SplashScreen>
                     RichText(
                       text: TextSpan(
                           text: AppTexts.select,
-                          style: AppTextStyle.headingsH4.copyWith(
-                              fontSize: 32.sp, color: AppColors.primary),
+                          style: AppTextStyle.headingsH4
+                              .copyWith(fontSize: 32.sp, color: AppColors.primary),
                           children: [
                             TextSpan(
                                 text: AppTexts.n,
-                                style: AppTextStyle.headingsH4.copyWith(
-                                    fontSize: 32.sp, color: AppColors.accent),
+                                style: AppTextStyle.headingsH4
+                                    .copyWith(fontSize: 32.sp, color: AppColors.accent),
                                 children: const [TextSpan()]),
                             TextSpan(
                                 text: AppTexts.elect,
-                                style: AppTextStyle.headingsH4.copyWith(
-                                    fontSize: 32.sp,
-                                    color: AppColors.secondary500),
+                                style: AppTextStyle.headingsH4
+                                    .copyWith(fontSize: 32.sp, color: AppColors.secondary500),
                                 children: const [TextSpan()]),
                           ]),
                     ),
@@ -126,8 +126,7 @@ class _SplashScreenState extends State<SplashScreen>
   userNavigationAccordingToTheState() {
     WidgetsBinding.instance.addPostFrameCallback(
       (timeStamp) async {
-        PendingDynamicLinkData? data =
-            await FirebaseDynamicLinks.instance.getInitialLink();
+        PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
         final queryParams = data?.link.queryParameters;
         if (queryParams?['email'] == null) {
           Future.delayed(const Duration(milliseconds: 1000), () async {
@@ -146,8 +145,7 @@ class _SplashScreenState extends State<SplashScreen>
               final guestBox = Boxes.getIsGuest();
               bool? isGuest = guestBox.get(AppTexts.hiveIsGuest);
               if (isGuest != null && isGuest == true) {
-                bool navCheck =
-                    await Get.find<SplashController>().guestIsLogin();
+                bool navCheck = await Get.find<SplashController>().guestIsLogin();
                 if (navCheck) {
                   Get.find<AppConfigController>().getCandidacyRelatedData();
                   Get.offAllNamed(routeDashboard);
@@ -163,18 +161,15 @@ class _SplashScreenState extends State<SplashScreen>
         } else {
           log("in else route of splash");
           if (queryParams?['email'] != null) {
-            Get.offAllNamed(routeChangePassword,
-                arguments: queryParams?['email']);
-          } else if (queryParams?['id'] != null &&
-              queryParams?['pageType'] != null) {
+            Get.offAllNamed(routeChangePassword, arguments: queryParams?['email']);
+          } else if (queryParams?['id'] != null && queryParams?['pageType'] != null) {
             if (queryParams?['pageType'] == PageTypeEnums.Politician.name) {
               Get.put(PoliticianController(isPrivateView: RxBool(false)));
               Get.put(HomeController());
               try {
                 log("id ${queryParams?['id']}");
                 await Get.find<PoliticianController>()
-                    .getPoliticianDetailRequest(int.parse(queryParams!['id']!),
-                        isPrivate: false);
+                    .getPoliticianDetailRequest(int.parse(queryParams!['id']!), isPrivate: false);
                 Get.toNamed(routeHomePoliticianProfile, arguments: false)
                     ?.then((value) => Get.toNamed(routeOnBoarding));
               } catch (e) {

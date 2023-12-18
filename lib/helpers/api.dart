@@ -215,6 +215,10 @@ class ApiHelper {
   String sendGoingRequest = "send-going-request";
   String addEventMembers = "add-event-members";
 
+  ///app-setting
+  ///
+  String appSettings = "app-settings";
+
   ///function to change update the base url
   ///
   updateBaseUrl(String? url) {
@@ -392,6 +396,9 @@ class ApiHelper {
       showEvent: Uri.parse("$baseURL/$showEvent"),
       sendGoingRequest: Uri.parse("$baseURL/$sendGoingRequest"),
       addEventMembers: Uri.parse("$baseURL/$addEventMembers"),
+
+      ///setting uri
+      appSettings: Uri.parse("$baseURL/$appSettings"),
     };
   }
 

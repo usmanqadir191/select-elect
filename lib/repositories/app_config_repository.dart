@@ -7,11 +7,10 @@ class AppConfigRepository extends ApiHelper {
   ///API function to get static config data of the
   ///app like states, levels and party affiliations
   ///
-  Future<GeneralResponseModel?> getConfigDataRepo(
-      {Map<String, dynamic>? queryParams}) async {
+  Future<GeneralResponseModel?> getConfigDataRepo({Map<String, dynamic>? queryParams}) async {
     log("here");
-    dynamic resultData = await super
-        .get("app config", super.getApiUrls()[appConfig]!, super.defaultHeader);
+    dynamic resultData =
+        await super.get("app config", super.getApiUrls()[appConfig]!, super.defaultHeader);
     log("result-->${resultData.toString()}");
     return GeneralResponseModel.fromJson(resultData);
   }
@@ -19,10 +18,9 @@ class AppConfigRepository extends ApiHelper {
   ///API function to get candidacy related data, mean and states
   ///and years having states enabled¬
   ///
-  Future<GeneralResponseModel?> getCandidacyRelatedData(
-      {Map<String, dynamic>? queryParams}) async {
-    dynamic resultData = await super.get("candidacy related data",
-        super.getApiUrls()[candidacyRelatedData]!, super.getAuthHeader());
+  Future<GeneralResponseModel?> getCandidacyRelatedData({Map<String, dynamic>? queryParams}) async {
+    dynamic resultData = await super.get(
+        "candidacy related data", super.getApiUrls()[candidacyRelatedData]!, super.getAuthHeader());
     return GeneralResponseModel.fromJson(resultData);
   }
 
@@ -34,12 +32,23 @@ class AppConfigRepository extends ApiHelper {
       dynamic resultData = await super.get(
           "getPositions",
           super.getApiUrls()[getPositions]!.replace(
-              queryParameters: super.getPositionsParams(
-                  levelId, stateId, countyId, cityId, year, withTree)),
+              queryParameters:
+                  super.getPositionsParams(levelId, stateId, countyId, cityId, year, withTree)),
           null);
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in get positions repo => ${e.toString()}");
+    }
+    return null;
+  }
+
+  ///API function get App setting
+  Future<GeneralResponseModel?> getAppSettingRepo() async {
+    try {
+      dynamic resultData = await super.get("getSetting", super.getApiUrls()[appSettings]!, null);
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in get app-setting repo => ${e.toString()}");
     }
     return null;
   }

@@ -268,7 +268,7 @@ class AuthApiController extends GetxController implements GetxService {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.changePasswordFromAccountRepo(
-            Get.find<UserController>().userModel.value.id.toString() ?? "", userModel);
+            Get.find<UserController>().userModel.value.id.toString(), userModel);
     if (generalResponseModel?.status?.success == true) {
       Get.find<AuthenticationController>().userLocaleModel.value = UserLocalModel();
       Util.showToast(generalResponseModel!.status!.message!);

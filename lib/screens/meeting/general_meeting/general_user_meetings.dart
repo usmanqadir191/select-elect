@@ -28,7 +28,7 @@ class GeneralUserMeetings extends StatelessWidget {
               Expanded(
                 child: Container(
                   color: AppColors.background,
-                  child: TabBarView(
+                  child: const TabBarView(
                     children: [
                       UserUpcomingMeeting(),
                       UserPastMeeting(),
