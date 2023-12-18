@@ -130,6 +130,9 @@ import 'package:select_elect/screens/politicians/add_a_politician/volunteer_expe
 import 'package:select_elect/screens/politicians/edit_politician/edit_politician_profile.dart';
 import 'package:select_elect/screens/politicians/politicians_screen.dart';
 import 'package:select_elect/screens/politicians/verification_documents_screen.dart';
+import 'package:select_elect/screens/setting/change_password_screen.dart';
+import 'package:select_elect/screens/setting/privacy_policy.dart';
+import 'package:select_elect/screens/setting/setting_screen.dart';
 import 'package:select_elect/screens/splash/splash_screen.dart';
 import 'package:select_elect/screens/terms_codition/terms_codition.dart';
 import 'package:select_elect/screens/user_profile/components/image_post_preview.dart';
@@ -297,6 +300,11 @@ const routeNoInternet = "/routeNoInternet";
 
 ///Drawer-Volunteer
 const routeDrawerVolunteer = "/routeDrawerVolunteer";
+
+///setting
+const routeSettingScreen = "/routeSettingScreen";
+const routePrivacyPolicy = "/routePrivacyPolicy";
+const routeChangePasswordScreen = "/routeChangePasswordScreen";
 
 class Routes {
   static final routes = [
@@ -953,6 +961,18 @@ class Routes {
     GetPage(
       name: routeDrawerVolunteer,
       page: () => TKDismiss(ProfileStateVolunteer(isFromDrawer: Get.arguments as bool)),
+    ),
+    GetPage(
+      name: routeSettingScreen,
+      page: () => const TKDismiss(SettingScreen()),
+    ),
+    GetPage(
+      name: routePrivacyPolicy,
+      page: () => const TKDismiss(PrivacyPolicyScreen()),
+    ),
+    GetPage(
+      name: routeChangePasswordScreen,
+      page: () => const TKDismiss(ChangePasswordScreen()),
     ),
   ];
 }
