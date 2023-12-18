@@ -32,9 +32,7 @@ class CommentsScreen extends StatelessWidget {
       return AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light.copyWith(
             systemNavigationBarColor: commentsController
-                        .commentsHistoryListing[profileId]
-                        .globalTimelineModel
-                        ?.commentStatus ==
+                        .commentsHistoryListing[profileId].globalTimelineModel?.commentStatus ==
                     1
                 ? AppColors.background
                 : AppColors.generalDisabled,
@@ -52,7 +50,7 @@ class CommentsScreen extends StatelessWidget {
                     svg: AppAssets.menu,
                     onTap: () {},
                     showBorder: false,
-                    iconSize: 35.h,
+                    iconSize: 20.h,
                     splashRadius: 10,
                   ),
                 ),
@@ -65,16 +63,14 @@ class CommentsScreen extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (commentsController
-                          .commentsHistoryListing[profileId].commentsListing ==
-                      null)
+                  if (commentsController.commentsHistoryListing[profileId].commentsListing == null)
                     const Expanded(
                       child: ListViewShimmer(
                         totalItems: 8,
                       ),
                     )
-                  else if (commentsController.commentsHistoryListing[profileId]
-                          .commentsListing?.isEmpty ??
+                  else if (commentsController
+                          .commentsHistoryListing[profileId].commentsListing?.isEmpty ??
                       false)
 
                     ///no politician
@@ -94,32 +90,23 @@ class CommentsScreen extends StatelessWidget {
                     Expanded(
                         child: ListView.builder(
                             controller: commentsController
-                                .commentsHistoryListing[profileId]
-                                .commentsScrollerController,
+                                .commentsHistoryListing[profileId].commentsScrollerController,
                             itemCount: commentsController
-                                    .commentsHistoryListing[profileId]
-                                    .commentsListing
-                                    ?.length ??
+                                    .commentsHistoryListing[profileId].commentsListing?.length ??
                                 0,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 16.w, vertical: 12.h),
+                            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                             itemBuilder: (context, index) {
                               return CommentWidget(
                                 index: index,
                                 comments: commentsController
-                                    .commentsHistoryListing[profileId]
-                                    .commentsListing,
-                                hasChild: (commentsController
-                                            .commentsHistoryListing[profileId]
-                                            .commentsListing?[index]
-                                            .replies
-                                            ?.isNotEmpty ??
+                                    .commentsHistoryListing[profileId].commentsListing,
+                                hasChild: (commentsController.commentsHistoryListing[profileId]
+                                            .commentsListing?[index].replies?.isNotEmpty ??
                                         false)
                                     ? true
                                     : false,
                                 comment: commentsController
-                                    .commentsHistoryListing[profileId]
-                                    .commentsListing?[index],
+                                    .commentsHistoryListing[profileId].commentsListing?[index],
                               );
                             }))
                 ],
@@ -129,8 +116,8 @@ class CommentsScreen extends StatelessWidget {
           bottomNavigationBar: SafeArea(
             child: GetBuilder<CommentsController>(builder: (commentsCon) {
               return Padding(
-                padding: commentsController.commentsHistoryListing[profileId]
-                            .globalTimelineModel?.commentStatus ==
+                padding: commentsController
+                            .commentsHistoryListing[profileId].globalTimelineModel?.commentStatus ==
                         0
                     ? EdgeInsets.zero
                     : EdgeInsets.only(
@@ -142,13 +129,10 @@ class CommentsScreen extends StatelessWidget {
                   children: [
                     Container(
                       width: Get.width,
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 16.h),
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                       decoration: BoxDecoration(
-                          color: commentsController
-                                      .commentsHistoryListing[profileId]
-                                      .globalTimelineModel
-                                      ?.commentStatus ==
+                          color: commentsController.commentsHistoryListing[profileId]
+                                      .globalTimelineModel?.commentStatus ==
                                   0
                               ? AppColors.generalDisabled
                               : AppColors.background,
@@ -159,20 +143,15 @@ class CommentsScreen extends StatelessWidget {
                                 offset: Offset(0, -8),
                                 color: AppColors.generalBGG)
                           ]),
-                      child: commentsController
-                                  .commentsHistoryListing[profileId]
-                                  .globalTimelineModel
-                                  ?.commentStatus ==
+                      child: commentsController.commentsHistoryListing[profileId]
+                                  .globalTimelineModel?.commentStatus ==
                               0
                           ? const Text(AppTexts.commentsTurnedOff)
                           : Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                if (commentsCon
-                                        .commentsHistoryListing[profileId]
-                                        .commentLocaleModel
-                                        .value
-                                        .replyingTo !=
+                                if (commentsCon.commentsHistoryListing[profileId].commentLocaleModel
+                                        .value.replyingTo !=
                                     null)
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
@@ -180,61 +159,41 @@ class CommentsScreen extends StatelessWidget {
                                     children: [
                                       Text(
                                         AppTexts.replyingTo,
-                                        style: AppTextStyle.bodySmallRegular
-                                            .copyWith(fontSize: 14.sp),
+                                        style:
+                                            AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
                                       ),
                                       Text(
                                         " ${commentsCon.commentsHistoryListing[profileId].commentLocaleModel.value.replyingTo ?? ""}",
-                                        style: AppTextStyle.bodySmallBold
-                                            .copyWith(fontSize: 14.sp),
+                                        style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
                                       ),
                                       Container(
                                         height: 2,
                                         width: 2,
-                                        margin: EdgeInsets.symmetric(
-                                            horizontal: 4.w),
+                                        margin: EdgeInsets.symmetric(horizontal: 4.w),
                                         decoration: const BoxDecoration(
                                             shape: BoxShape.circle,
                                             color: AppColors.generalSecondary),
                                       ),
                                       TextButtonWidget(
                                         onTap: () {
-                                          commentsCon
-                                              .commentsHistoryListing[profileId]
-                                              .commentLocaleModel
-                                              .value
-                                              .isLongPress = false;
-                                          commentsCon
-                                              .commentsHistoryListing[profileId]
-                                              .commentLocaleModel
-                                              .value
-                                              .isReply = false;
-                                          commentsCon
-                                              .commentsHistoryListing[profileId]
-                                              .commentLocaleModel
-                                              .value
-                                              .id = null;
-                                          commentsCon
-                                              .commentsHistoryListing[profileId]
-                                              .commentLocaleModel
-                                              .value
-                                              .replyingTo = null;
+                                          commentsCon.commentsHistoryListing[profileId]
+                                              .commentLocaleModel.value.isLongPress = false;
+                                          commentsCon.commentsHistoryListing[profileId]
+                                              .commentLocaleModel.value.isReply = false;
+                                          commentsCon.commentsHistoryListing[profileId]
+                                              .commentLocaleModel.value.id = null;
+                                          commentsCon.commentsHistoryListing[profileId]
+                                              .commentLocaleModel.value.replyingTo = null;
                                           commentsCon.update();
                                         },
                                         label: AppTexts.cancel,
-                                        textStyle: AppTextStyle.bodySmallBold
-                                            .copyWith(
-                                                fontSize: 12.sp,
-                                                color:
-                                                    AppColors.statesError500),
+                                        textStyle: AppTextStyle.bodySmallBold.copyWith(
+                                            fontSize: 12.sp, color: AppColors.statesError500),
                                       )
                                     ],
                                   ),
-                                if (commentsCon
-                                        .commentsHistoryListing[profileId]
-                                        .commentLocaleModel
-                                        .value
-                                        .replyingTo !=
+                                if (commentsCon.commentsHistoryListing[profileId].commentLocaleModel
+                                        .value.replyingTo !=
                                     null)
                                   WidgetSpacer(
                                     height: 8.h,
@@ -244,8 +203,7 @@ class CommentsScreen extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       child: CommonTextFieldNewWithLabel(
-                                        controller: commentsCon
-                                            .commentsHistoryListing[profileId]
+                                        controller: commentsCon.commentsHistoryListing[profileId]
                                             .commentTextController,
                                         outerLabelText: "",
                                         onSaved: (v) {},
@@ -254,30 +212,23 @@ class CommentsScreen extends StatelessWidget {
                                         },
                                         maxLines: 4,
                                         minLines: 1,
-                                        autoFocused: commentsCon
-                                                    .commentsHistoryListing[
-                                                        profileId]
-                                                    .commentLocaleModel
-                                                    .value
-                                                    .isReply ==
+                                        autoFocused: commentsCon.commentsHistoryListing[profileId]
+                                                    .commentLocaleModel.value.isReply ==
                                                 true
                                             ? true
                                             : false,
                                         hintText:
                                             "${AppTexts.commentAs} ${Get.find<UserController>().userModel.value.firstName} ${Get.find<UserController>().userModel.value.lastName}",
-                                        contentPadding: EdgeInsets.symmetric(
-                                            vertical: 8.5.h, horizontal: 16.w),
+                                        contentPadding:
+                                            EdgeInsets.symmetric(vertical: 8.5.h, horizontal: 16.w),
                                         showLabel: false,
                                         suffixSvg: AppAssets.switchAccount,
                                         suffixOnTap: () {
                                           Util.chooseProfileToCommentFrom();
                                         },
                                         onChanged: (value) {
-                                          commentsCon
-                                              .commentsHistoryListing[profileId]
-                                              .commentLocaleModel
-                                              .value
-                                              .text = value;
+                                          commentsCon.commentsHistoryListing[profileId]
+                                              .commentLocaleModel.value.text = value;
                                           commentsCon.update();
                                         },
                                       ),
@@ -287,124 +238,74 @@ class CommentsScreen extends StatelessWidget {
                                     ),
                                     CommonIconButton(
                                       svg: AppAssets.send,
-                                      onTap: commentsController.isLoading ==
-                                              false
+                                      onTap: commentsController.isLoading == false
                                           ? () async {
-                                              commentsCon
-                                                      .commentsHistoryListing[
-                                                          profileId]
-                                                      .commentLocaleModel
-                                                      .value
-                                                      .userId =
-                                                  Get.find<UserController>()
-                                                      .userModel
-                                                      .value
-                                                      .id!;
+                                              commentsCon.commentsHistoryListing[profileId]
+                                                      .commentLocaleModel.value.userId =
+                                                  Get.find<UserController>().userModel.value.id!;
                                               if (commentsController
-                                                      .commentsHistoryListing[
-                                                          profileId]
+                                                      .commentsHistoryListing[profileId]
                                                       .commentLocaleModel
                                                       .value
                                                       .id ==
                                                   null) {
-                                                if (commentsCon
-                                                            .commentsHistoryListing[
-                                                                profileId]
-                                                            .commentLocaleModel
-                                                            .value
-                                                            .parentId !=
+                                                if (commentsCon.commentsHistoryListing[profileId]
+                                                            .commentLocaleModel.value.parentId !=
                                                         null &&
-                                                    commentsCon
-                                                            .commentsHistoryListing[
-                                                                profileId]
-                                                            .commentLocaleModel
-                                                            .value
-                                                            .parentId !=
+                                                    commentsCon.commentsHistoryListing[profileId]
+                                                            .commentLocaleModel.value.parentId !=
                                                         0) {
-                                                  commentsCon.addAReplyToAComment(
-                                                      commentsCon
-                                                          .commentsHistoryListing[
-                                                              profileId]
-                                                          .commentLocaleModel
-                                                          .value);
+                                                  commentsCon.addAReplyToAComment(commentsCon
+                                                      .commentsHistoryListing[profileId]
+                                                      .commentLocaleModel
+                                                      .value);
                                                 } else {
-                                                  commentsController.isLoading =
-                                                      true;
+                                                  commentsController.isLoading = true;
                                                   commentsController.update();
-                                                  GeneralResponseModel?
-                                                      generaLResponse =
-                                                      await Get.find<
-                                                              HomeController>()
+                                                  GeneralResponseModel? generaLResponse =
+                                                      await Get.find<HomeController>()
                                                           .addCommentOnTap(commentsCon
-                                                              .commentsHistoryListing[
-                                                                  profileId]
+                                                              .commentsHistoryListing[profileId]
                                                               .commentLocaleModel
                                                               .value);
-                                                  commentsController.isLoading =
-                                                      false;
+                                                  commentsController.isLoading = false;
                                                   commentsController.update();
                                                   if (generaLResponse != null) {
-                                                    commentsCon
-                                                        .commentsHistoryListing[
-                                                            profileId]
+                                                    commentsCon.commentsHistoryListing[profileId]
                                                         .commentTextController
                                                         .clear();
-                                                    commentsCon
-                                                        .commentsHistoryListing[
-                                                            profileId]
+                                                    commentsCon.commentsHistoryListing[profileId]
                                                         .commentsListing ??= [];
-                                                    commentsCon
-                                                        .commentsHistoryListing[
-                                                            profileId]
+                                                    commentsCon.commentsHistoryListing[profileId]
                                                         .commentsListing
                                                         ?.insert(
                                                             0,
-                                                            GlobalCommentModel
-                                                                .fromJson(
-                                                                    generaLResponse
-                                                                        .data));
-                                                    commentsCon
-                                                        .commentEffectOnTimelines(
-                                                            profileId);
+                                                            GlobalCommentModel.fromJson(
+                                                                generaLResponse.data));
+                                                    commentsCon.commentEffectOnTimelines(profileId);
                                                     commentsCon.update();
                                                   }
                                                 }
                                               } else {
-                                                await commentsController
-                                                    .updateCommentRequest(
-                                                        commentsCon
-                                                            .commentsHistoryListing[
-                                                                profileId]
-                                                            .commentLocaleModel
-                                                            .value);
+                                                await commentsController.updateCommentRequest(
+                                                    commentsCon.commentsHistoryListing[profileId]
+                                                        .commentLocaleModel.value);
                                               }
                                             }
                                           : () {},
                                       showBorder: false,
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 12.w, vertical: 12.h),
-                                      fillColor: (commentsCon
-                                                      .commentsHistoryListing[
-                                                          profileId]
-                                                      .commentLocaleModel
-                                                      .value
-                                                      .text
-                                                      ?.isNotEmpty ??
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                                      fillColor: (commentsCon.commentsHistoryListing[profileId]
+                                                      .commentLocaleModel.value.text?.isNotEmpty ??
                                                   false) &&
-                                              commentsController.isLoading ==
-                                                  false
+                                              commentsController.isLoading == false
                                           ? AppColors.primary
                                           : AppColors.generalDisabled,
-                                      iconColor: (commentsCon
-                                                      .commentsHistoryListing[
-                                                          profileId]
-                                                      .commentLocaleModel
-                                                      .value
-                                                      .text
-                                                      ?.isNotEmpty ??
+                                      iconColor: (commentsCon.commentsHistoryListing[profileId]
+                                                      .commentLocaleModel.value.text?.isNotEmpty ??
                                                   false) &&
-                                              commentsController.isLoading ==
-                                                  false
+                                              commentsController.isLoading == false
                                           ? AppColors.white
                                           : AppColors.generalOnDisabled,
                                     )

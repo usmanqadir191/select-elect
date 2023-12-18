@@ -1403,12 +1403,12 @@ class Util {
                 Util.showToast("Copied");
               });
             }),
-            if (!isPublic!)
-              Column(
-                children: [
-                  WidgetSpacer(
-                    height: 4.h,
-                  ),
+            Column(
+              children: [
+                WidgetSpacer(
+                  height: 4.h,
+                ),
+                if (!isPublic!)
                   listTileItemWidget(AppAssets.editSvg, AppTexts.editComment, onTap: () {
                     try {
                       CommentsController commentsController = Get.find<CommentsController>();
@@ -1429,23 +1429,31 @@ class Util {
                       log("exception in comment reply from bottom sheet");
                     }
                   }),
+                if (!isPublic)
                   WidgetSpacer(
                     height: 4.h,
                   ),
+                if (commentModel.userId == Get.find<UserController>().userModel.value.id ||
+                    Get.find<CommentsController>()
+                            .commentsHistoryListing
+                            .last
+                            .globalTimelineModel
+                            ?.userId ==
+                        Get.find<UserController>().userModel.value.id)
                   listTileItemWidget(AppAssets.delete, AppTexts.deleteComment, onTap: () {
                     CommentsController commentsController = Get.find<CommentsController>();
                     Navigator.pop(context);
                     commentsController.deleteComment(commentModel.id!,
                         parentId: commentModel.parentId);
                   }),
-                  WidgetSpacer(
-                    height: 4.h,
-                  ),
-                  listTileItemWidget(AppAssets.eyeCross, AppTexts.hideComment, onTap: () {
-                    ///TODO of report comment
-                  }),
-                ],
-              ),
+                WidgetSpacer(
+                  height: 4.h,
+                ),
+                listTileItemWidget(AppAssets.eyeCross, AppTexts.hideComment, onTap: () {
+                  ///TODO of report comment
+                }),
+              ],
+            ),
             WidgetSpacer(
               height: 4.h,
             ),
