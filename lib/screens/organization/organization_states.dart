@@ -6,7 +6,6 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class OrganizationStats extends StatelessWidget {
@@ -20,11 +19,7 @@ class OrganizationStats extends StatelessWidget {
       isEndorsed,
       isVolunteered;
   final String? state, county;
-  final Function()? followOnTap,
-      endorseOnTap,
-      likeOnTap,
-      becomeVolunteerOnTap,
-      editProfileOnTap;
+  final Function()? followOnTap, endorseOnTap, likeOnTap, becomeVolunteerOnTap;
   final Function()? followerOnTap, likesOnTap, volunteerOnTap, endorsedOnTap;
 
   const OrganizationStats({
@@ -40,7 +35,6 @@ class OrganizationStats extends StatelessWidget {
     required this.likeOnTap,
     required this.becomeVolunteerOnTap,
     this.isPrivateView = true,
-    required this.editProfileOnTap,
     this.showRunningNote = true,
     this.isPosition = true,
     this.followerOnTap,
@@ -78,8 +72,7 @@ class OrganizationStats extends StatelessWidget {
               ),
               Text(
                 position,
-                style: AppTextStyle.bodyNormalMedium
-                    .copyWith(color: AppColors.generalPrimary),
+                style: AppTextStyle.bodyNormalMedium.copyWith(color: AppColors.generalPrimary),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -88,8 +81,7 @@ class OrganizationStats extends StatelessWidget {
                   textAlign: TextAlign.center,
                   text: TextSpan(
                     text: state ?? "",
-                    style: AppTextStyle.captionRegular
-                        .copyWith(color: AppColors.generalSecondary),
+                    style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
                     children: <TextSpan>[
                       TextSpan(
                           text: ' · ',
@@ -124,8 +116,7 @@ class OrganizationStats extends StatelessWidget {
               ///endorsements count and on tap
               Expanded(
                 child: GestureDetector(
-                    onTap: endorsedOnTap,
-                    child: commonStateCount(AppTexts.endorsed, endorsements)),
+                    onTap: endorsedOnTap, child: commonStateCount(AppTexts.endorsed, endorsements)),
               ),
 
               ///endorsed count and on tap
@@ -158,11 +149,10 @@ class OrganizationStats extends StatelessWidget {
                   children: [
                     Expanded(
                       child: MainButton(
-                          title:
-                              isFollowed! ? AppTexts.unfollow : AppTexts.follow,
+                          title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
                           isActive: true,
-                          titleStyle: AppTextStyle.bodySmallBold
-                              .copyWith(color: AppColors.background),
+                          titleStyle:
+                              AppTextStyle.bodySmallBold.copyWith(color: AppColors.background),
                           onTap: followOnTap),
                     ),
                     WidgetSpacer(
@@ -196,33 +186,30 @@ class OrganizationStats extends StatelessWidget {
             child: SizedBox(
               width: double.infinity,
               child: MainButton(
-                  title: isVolunteered!
-                      ? AppTexts.editVolunteerDetails
-                      : AppTexts.becomeAVolunteer,
+                  title: isVolunteered! ? AppTexts.editVolunteerDetails : AppTexts.becomeAVolunteer,
                   isActive: true,
                   height: 40.h,
                   isOutlined: false,
                   color: AppColors.secondary500,
-                  titleStyle: AppTextStyle.bodySmallBold
-                      .copyWith(color: AppColors.white),
+                  titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                   onTap: becomeVolunteerOnTap),
             ),
-          )
-        else
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-            child: MainButtonWithIcon(
-              onTap: editProfileOnTap,
-              title: AppTexts.editProfile,
-              iconPath: AppAssets.editSvg,
-              isOutlined: true,
-              isActive: true,
-              isBefore: true,
-              iconHeight: 15.94.h,
-              iconWidth: 15.94.w,
-              mainAxisAlignment: MainAxisAlignment.center,
-            ),
           ),
+        // else
+        //   Padding(
+        //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        //     child: MainButtonWithIcon(
+        //       onTap: editProfileOnTap,
+        //       title: AppTexts.editProfile,
+        //       iconPath: AppAssets.editSvg,
+        //       isOutlined: true,
+        //       isActive: true,
+        //       isBefore: true,
+        //       iconHeight: 15.94.h,
+        //       iconWidth: 15.94.w,
+        //       mainAxisAlignment: MainAxisAlignment.center,
+        //     ),
+        //   ),
       ],
     );
   }
@@ -238,8 +225,7 @@ class OrganizationStats extends StatelessWidget {
         ),
         Text(
           title,
-          style: AppTextStyle.captionRegular
-              .copyWith(color: AppColors.generalSecondary),
+          style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
         ),
       ],
     );

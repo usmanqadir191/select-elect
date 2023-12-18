@@ -90,11 +90,22 @@ class PoliticianDrawer extends StatelessWidget {
                             width: 30.w,
                           ),
                           CommonDrawerWidget(
-                              heading: AppTexts.ads,
-                              iconSvg: AppAssets.adSvg,
+                              heading: AppTexts.volunteers,
+                              iconSvg: AppAssets.volunteerSvg,
                               onTap: () {
-                                ///TODO of ads board routing
+                                Get.back();
+                                Get.find<VolunteersDataController>().politicianVolunteersCountOnTap(
+                                  Get.find<PoliticianController>().politicianDetail!.page!,
+                                  isPrivate: true,
+                                  isFromDrawer: true,
+                                );
                               }),
+                          // CommonDrawerWidget(
+                          //     heading: AppTexts.ads,
+                          //     iconSvg: AppAssets.adSvg,
+                          //     onTap: () {
+                          //       ///TODO of ads board routing
+                          //     }),
                         ],
                       ),
                     ),
@@ -106,41 +117,31 @@ class PoliticianDrawer extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          if (Get.find<PoliticianController>().politicianDetail!.page!.createdBy ==
-                              Get.find<UserController>().userModel.value.id)
-                            CommonDrawerWidget(
-                                heading: AppTexts.volunteers,
-                                iconSvg: AppAssets.volunteerSvg,
-                                onTap: () {
-                                  Get.back();
-                                  Get.find<VolunteersDataController>()
-                                      .politicianVolunteersCountOnTap(
-                                    Get.find<PoliticianController>().politicianDetail!.page!,
-                                    isPrivate: true,
-                                    isFromDrawer: true,
-                                  );
-                                }),
-                          if (Get.find<PoliticianController>().politicianDetail!.page!.createdBy ==
-                              Get.find<UserController>().userModel.value.id)
-                            WidgetSpacer(
-                              width: 30.w,
-                            ),
-                          if (Get.find<PoliticianController>().politicianDetail!.page!.createdBy ==
-                              Get.find<UserController>().userModel.value.id)
-                            CommonDrawerWidget(
-                                heading: AppTexts.editProfile,
-                                iconSvg: AppAssets.editProfileSvg,
-                                onTap: () {
-                                  Get.toNamed(routeEditPoliticianProfile);
-                                }),
-                          if (Get.find<PoliticianController>().politicianDetail!.page!.createdBy ==
-                              Get.find<UserController>().userModel.value.id)
-                            WidgetSpacer(
-                              width: 30.w,
-                            ),
-                          if (Get.find<PoliticianController>().politicianDetail!.page!.createdBy ==
-                              Get.find<UserController>().userModel.value.id)
-                            const Expanded(child: SizedBox()),
+                          // CommonDrawerWidget(
+                          //     heading: AppTexts.volunteers,
+                          //     iconSvg: AppAssets.volunteerSvg,
+                          //     onTap: () {
+                          //       Get.back();
+                          //       Get.find<VolunteersDataController>().politicianVolunteersCountOnTap(
+                          //         Get.find<PoliticianController>().politicianDetail!.page!,
+                          //         isPrivate: true,
+                          //         isFromDrawer: true,
+                          //       );
+                          //     }),
+                          CommonDrawerWidget(
+                              heading: AppTexts.editProfile,
+                              iconSvg: AppAssets.editProfileSvg,
+                              onTap: () {
+                                Get.toNamed(routeEditPoliticianProfile);
+                              }),
+                          WidgetSpacer(
+                            width: 30.w,
+                          ),
+                          const Expanded(child: SizedBox()),
+                          WidgetSpacer(
+                            width: 30.w,
+                          ),
+                          const Expanded(child: SizedBox()),
                         ],
                       ),
                     ),

@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:clipboard/clipboard.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -3403,6 +3404,203 @@ class Util {
           );
         });
       }),
+    );
+  }
+
+  void logoutDialog() {
+    Get.dialog(
+      AlertDialog(
+        alignment: Alignment.center,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(8.r),
+          ),
+        ),
+        content: StatefulBuilder(builder: (context, StateSetter setState) {
+          return Container(
+            width: 335.w,
+            color: AppColors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  AppTexts.logout,
+                  style: AppTextStyle.headingsH5.copyWith(fontSize: 22.sp),
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                Text(
+                  AppTexts.areYouSureYouWantToLogout,
+                  style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
+                ),
+              ],
+            ),
+          );
+        }),
+        actions: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButtonWidget(
+                label: AppTexts.logout,
+                onTap: () {
+                  Util.showLoading(AppTexts.pleaseWait);
+                  Get.find<UserController>().logoutFromServerRequest();
+                },
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
+              ),
+              WidgetSpacer(
+                width: 10.w,
+              ),
+              TextButtonWidget(
+                label: AppTexts.close,
+                onTap: () {
+                  Get.back();
+                },
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+              ),
+            ],
+          ),
+          WidgetSpacer(
+            height: 10.h,
+          ),
+        ],
+      ),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      barrierDismissible: true,
+    );
+  }
+
+  void deactivateMyAccountDialog() {
+    Get.dialog(
+      AlertDialog(
+        alignment: Alignment.center,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(8.r),
+          ),
+        ),
+        content: StatefulBuilder(builder: (context, StateSetter setState) {
+          return Container(
+            width: 335.w,
+            color: AppColors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  AppTexts.deactivateMyAccount,
+                  style: AppTextStyle.headingsH5.copyWith(fontSize: 22.sp),
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                Text(
+                  AppTexts.deactivateAccountAlertMessage,
+                  style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
+                ),
+              ],
+            ),
+          );
+        }),
+        actions: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButtonWidget(
+                label: AppTexts.deactivate,
+                onTap: () {},
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
+              ),
+              WidgetSpacer(
+                width: 10.w,
+              ),
+              TextButtonWidget(
+                label: AppTexts.close,
+                onTap: () {
+                  Get.back();
+                },
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+              ),
+            ],
+          ),
+          WidgetSpacer(
+            height: 10.h,
+          ),
+        ],
+      ),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      barrierDismissible: true,
+    );
+  }
+
+  void contactUsDialog() {
+    Get.dialog(
+      AlertDialog(
+        alignment: Alignment.center,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(8.r),
+          ),
+        ),
+        insetPadding: EdgeInsets.symmetric(horizontal: 35.w),
+        content: StatefulBuilder(builder: (context, StateSetter setState) {
+          return Container(
+            width: 350.w,
+            color: AppColors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  AppTexts.contactUs,
+                  style: AppTextStyle.headingsH5.copyWith(fontSize: 22.sp),
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                RichText(
+                  text: TextSpan(
+                    text: AppTexts.ifYouHaveAnyQueriesPleaseEmail,
+                    style: AppTextStyle.bodySmallRegular,
+                    children: <TextSpan>[
+                      TextSpan(
+                        text: supportEmail,
+                        style: AppTextStyle.bodySmallMedium.copyWith(color: AppColors.miscBlue),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () async {
+                            await sendEmail(supportEmail, "subject", "body");
+                          },
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          );
+        }),
+        actions: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButtonWidget(
+                label: AppTexts.okay,
+                onTap: () {
+                  Get.back();
+                },
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
+              ),
+            ],
+          ),
+          WidgetSpacer(
+            height: 10.h,
+          ),
+        ],
+      ),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      barrierDismissible: true,
     );
   }
 }

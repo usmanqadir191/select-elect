@@ -25,6 +25,7 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class MeetingController extends GetxController {
+  MeetingController(this.isPrivate);
   Rx<LocalMeetingModel> localCreateMeetingModel = LocalMeetingModel().obs;
   List<GlobalMemberModel>? listOfInvitedMember = [];
   List<GlobalMeetingModel>? globalMeetingList;
@@ -39,6 +40,7 @@ class MeetingController extends GetxController {
   TextEditingController endTime = TextEditingController();
   RxBool selectAll = false.obs;
   GlobalKey<FormState> createMeetingFormKey = GlobalKey();
+  RxBool isPrivate = false.obs;
 
   @override
   void onInit() {

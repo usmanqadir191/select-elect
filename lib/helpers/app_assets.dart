@@ -177,4 +177,10 @@ class AppAssets {
 
   static const deleteRedSvg = "${assetsIcon}delete_red.svg";
   static const addDarkSvg = "${assetsIcon}add_dark.svg";
+  static const unlockSvg = "${assetsIcon}unlock.svg";
+  static const logoutIconSvg = "${assetsIcon}logoutIcon.svg";
+  static const powerSvg = "${assetsIcon}power.svg";
+  static const privacySvg = "${assetsIcon}privacy.svg";
+  static const termConditionSvg = "${assetsIcon}termCondition.svg";
+  static const emailDarkSvg = "${assetsIcon}email_primary.svg";
 }

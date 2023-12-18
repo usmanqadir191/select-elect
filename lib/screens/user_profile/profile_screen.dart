@@ -168,22 +168,6 @@ class ProfileScreen extends StatelessWidget {
                             if (Get.find<UserController>().isGuest.isTrue) {
                               Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
                             } else if (Get.find<UserController>().isLogin.isTrue) {
-                              // Get.find<UserController>()
-                              //     .updateIsFromProfileJobBoard(true);
-                              Get.toNamed(routeProfileJobBoard);
-                            }
-                          },
-                          svg: AppAssets.jobBoardSvg,
-                          heading: AppTexts.jobBoard)),
-                  WidgetSpacer(
-                    width: 16.w,
-                  ),
-                  Expanded(
-                      child: ProfileIconText(
-                          onTap: () {
-                            if (Get.find<UserController>().isGuest.isTrue) {
-                              Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>().isLogin.isTrue) {
                               Get.toNamed(
                                 routeOrderListing,
                                 arguments: false,
@@ -192,13 +176,23 @@ class ProfileScreen extends StatelessWidget {
                           },
                           svg: AppAssets.orderSvg,
                           heading: AppTexts.orders)),
-                ],
-              ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              Row(
-                children: [
+
+                  // Expanded(
+                  //     child: ProfileIconText(
+                  //         onTap: () {
+                  //           if (Get.find<UserController>().isGuest.isTrue) {
+                  //             Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                  //           } else if (Get.find<UserController>().isLogin.isTrue) {
+                  //             // Get.find<UserController>()
+                  //             //     .updateIsFromProfileJobBoard(true);
+                  //             Get.toNamed(routeProfileJobBoard);
+                  //           }
+                  //         },
+                  //         svg: AppAssets.jobBoardSvg,
+                  //         heading: AppTexts.jobBoard)),
+                  WidgetSpacer(
+                    width: 16.w,
+                  ),
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
@@ -219,30 +213,21 @@ class ProfileScreen extends StatelessWidget {
                           },
                           svg: AppAssets.eventSvg,
                           heading: AppTexts.event)),
-                  WidgetSpacer(
-                    width: 16.w,
-                  ),
-                  Expanded(
-                      child: ProfileIconText(
-                          onTap: () {}, svg: AppAssets.settingsSvg, heading: AppTexts.setting)),
-                  // WidgetSpacer(
-                  //   width: 16.w,
-                  // ),
+
                   // Expanded(
-                  //     child: Get.find<UserController>().isGuest.isFalse
-                  //         ? ProfileIconText(
-                  //             onTap: () async {
-                  //               Util.showLoading(AppTexts.pleaseWait);
-                  //               Get.find<UserController>().logoutFromServerRequest();
-                  //               // await Get.find<UserController>()
-                  //               //     .updateIsGuest(false);
-                  //               // await Get.find<UserController>()
-                  //               //     .logoutLocally();
-                  //               // Get.offAllNamed(routeSplash);
-                  //             },
-                  //             svg: AppAssets.logoutSvg,
-                  //             heading: AppTexts.logout)
-                  //         : const SizedBox()),
+                  //     child: ProfileIconText(
+                  //         onTap: () {
+                  //           if (Get.find<UserController>().isGuest.isTrue) {
+                  //             Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                  //           } else if (Get.find<UserController>().isLogin.isTrue) {
+                  //             Get.toNamed(
+                  //               routeOrderListing,
+                  //               arguments: false,
+                  //             );
+                  //           }
+                  //         },
+                  //         svg: AppAssets.orderSvg,
+                  //         heading: AppTexts.orders)),
                 ],
               ),
               WidgetSpacer(
@@ -251,26 +236,71 @@ class ProfileScreen extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                      child: Get.find<UserController>().isGuest.isFalse
-                          ? ProfileIconText(
-                              onTap: () async {
-                                Util.showLoading(AppTexts.pleaseWait);
-                                Get.find<UserController>().logoutFromServerRequest();
-                                // await Get.find<UserController>()
-                                //     .updateIsGuest(false);
-                                // await Get.find<UserController>()
-                                //     .logoutLocally();
-                                // Get.offAllNamed(routeSplash);
-                              },
-                              svg: AppAssets.logoutSvg,
-                              heading: AppTexts.logout)
-                          : const SizedBox()),
+                      child: ProfileIconText(
+                          onTap: () {
+                            Get.toNamed(routeGeneralMeeting);
+                          },
+                          svg: AppAssets.meetingSvg,
+                          heading: AppTexts.meetings)),
+                  // Expanded(
+                  //     child: ProfileIconText(
+                  //         onTap: () {
+                  //           if (Get.find<UserController>().isGuest.isTrue) {
+                  //             Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                  //           } else if (Get.find<UserController>().isLogin.isTrue) {
+                  //             Get.find<AppConfigController>().getAllCategoryApi();
+                  //             Get.put(EventController());
+                  //             Get.find<EventController>().userId =
+                  //                 Get.find<UserController>().userModel.value.id!;
+                  //             Get.find<EventController>().getEventsListingRequest(
+                  //                 Get.find<EventController>().userId!,
+                  //                 updatePage: false,
+                  //                 isPublic: 0);
+                  //             Get.find<EventController>()
+                  //                 .goToEvents(Get.find<EventController>().userId!);
+                  //           }
+                  //         },
+                  //         svg: AppAssets.eventSvg,
+                  //         heading: AppTexts.event)),
                   WidgetSpacer(
                     width: 16.w,
                   ),
-                  const Expanded(child: SizedBox())
+                  // Expanded(child: SizedBox())
+                  Expanded(
+                      child: ProfileIconText(
+                          onTap: () {
+                            Get.toNamed(routeSettingScreen);
+                          },
+                          svg: AppAssets.settingsSvg,
+                          heading: AppTexts.setting)),
                 ],
               ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              // Row(
+              //   children: [
+              //     Expanded(
+              //         child: Get.find<UserController>().isGuest.isFalse
+              //             ? ProfileIconText(
+              //                 onTap: () async {
+              //                   Util.showLoading(AppTexts.pleaseWait);
+              //                   Get.find<UserController>().logoutFromServerRequest();
+              //                   // await Get.find<UserController>()
+              //                   //     .updateIsGuest(false);
+              //                   // await Get.find<UserController>()
+              //                   //     .logoutLocally();
+              //                   // Get.offAllNamed(routeSplash);
+              //                 },
+              //                 svg: AppAssets.logoutSvg,
+              //                 heading: AppTexts.logout)
+              //             : const SizedBox()),
+              //     WidgetSpacer(
+              //       width: 16.w,
+              //     ),
+              //     const Expanded(child: SizedBox())
+              //   ],
+              // ),
               WidgetSpacer(
                 height: 28.h,
               ),

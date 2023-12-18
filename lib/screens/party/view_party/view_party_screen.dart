@@ -236,9 +236,9 @@ class ViewPartyScreen extends StatelessWidget {
                                       partyController
                                           .goToVolunteerRoute(PageTypeEnums.Political_Party);
                                     },
-                                    editProfileOnTap: () {
-                                      Get.toNamed(routeEditPartyProfile);
-                                    },
+                                    // editProfileOnTap: () {
+                                    //   Get.toNamed(routeEditPartyProfile);
+                                    // },
                                   )
                                 : OrganizationStats(
                                     politicianName: partyController.partyDetail?.name ?? "",
@@ -308,10 +308,11 @@ class ViewPartyScreen extends StatelessWidget {
                                       partyController
                                           .goToVolunteerRoute(PageTypeEnums.Organization);
                                     },
-                                    editProfileOnTap: () {
-                                      partyController.updateIsParty(false);
-                                      Get.toNamed(routeEditPartyProfile);
-                                    }),
+                                    // editProfileOnTap: () {
+                                    //   partyController.updateIsParty(false);
+                                    //   Get.toNamed(routeEditPartyProfile);
+                                    // }
+                                  ),
                           ),
                           SliverPersistentHeader(
                             pinned: true,

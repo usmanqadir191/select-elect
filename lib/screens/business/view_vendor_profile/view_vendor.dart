@@ -173,9 +173,9 @@ class ViewVendorScreen extends StatelessWidget {
                                 vendorController.vendorOrBusinessDetail?.page?.isLiked == true
                                     ? vendorController.unlikeButtonOnTap
                                     : vendorController.likeButtonOnTap,
-                            editProfileOnTap: () {
-                              Get.toNamed(routeEditVendorProfile);
-                            },
+                            // editProfileOnTap: () {
+                            //   Get.toNamed(routeEditVendorProfile);
+                            // },
                             followerOnTap: () {
                               Get.find<FollowUnFollowDataController>().businessFollowersCountOnTap(
                                   vendorController.vendorOrBusinessDetail!.page!,
