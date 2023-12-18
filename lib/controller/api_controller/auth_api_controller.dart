@@ -12,13 +12,11 @@ import 'package:select_elect/repositories/auth_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
 class AuthApiController extends GetxController implements GetxService {
-  AuthenticationRepository authenticationRepository =
-      AuthenticationRepository();
+  AuthenticationRepository authenticationRepository = AuthenticationRepository();
 
   ///sign up with email function
   ///
-  Future<GeneralResponseModel?> signUpWithEmail(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> signUpWithEmail(UserLocalModel userModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.signUpWithEmailRepo(userModel);
@@ -42,8 +40,7 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///sign up with phone function
   ///
-  Future<GeneralResponseModel?> signUpWithPhone(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> signUpWithPhone(UserLocalModel userModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.signUpWithPhoneRepo(userModel);
@@ -69,8 +66,8 @@ class AuthApiController extends GetxController implements GetxService {
   ///
   Future<GeneralResponseModel?> loginWithEmail(UserLocalModel userModel) async {
     Util.showLoading(AppTexts.verifying);
-    GeneralResponseModel? generalResponseModel = await authenticationRepository
-        .loginWithEmailRepo(userModel.email!, userModel.password!);
+    GeneralResponseModel? generalResponseModel =
+        await authenticationRepository.loginWithEmailRepo(userModel.email!, userModel.password!);
     if (generalResponseModel?.status?.success == true) {
       Get.find<AuthenticationController>().resetUserLocalModel();
       await Get.find<UserController>().loginAsUserLocally(
@@ -122,8 +119,7 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///sign up with google
   ///
-  Future<GeneralResponseModel?> signUpWithGoogle(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> signUpWithGoogle(UserLocalModel userModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.signUpWithGoogleRepo(userModel);
@@ -149,8 +145,7 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///change password request
   ///
-  Future<GeneralResponseModel?> isPhoneSignedUp(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> isPhoneSignedUp(UserLocalModel userModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.isPhoneRegisteredRepo(userModel);
@@ -172,8 +167,7 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///login with google
   ///
-  Future<GeneralResponseModel?> loginWithGoogle(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> loginWithGoogle(UserLocalModel userModel) async {
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.loginWithGoogleRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
@@ -201,11 +195,10 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///forgot password request
   ///
-  Future<GeneralResponseModel?> forgotPasswordRequest(
-      UserLocalModel userModel, Uri link) async {
+  Future<GeneralResponseModel?> forgotPasswordRequest(UserLocalModel userModel, Uri link) async {
     Util.showLoading(AppTexts.pleaseWait);
-    GeneralResponseModel? generalResponseModel = await authenticationRepository
-        .forgotPasswordRepo(userModel.email!, link);
+    GeneralResponseModel? generalResponseModel =
+        await authenticationRepository.forgotPasswordRepo(userModel.email!, link);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(
           "${generalResponseModel!.status!.message!}, Please open the link on mobile device");
@@ -225,8 +218,7 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///change password request
   ///
-  Future<GeneralResponseModel?> changePasswordRequest(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> changePasswordRequest(UserLocalModel userModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.changePasswordRepo(userModel);
@@ -249,8 +241,7 @@ class AuthApiController extends GetxController implements GetxService {
 
   ///reset password request
   ///
-  Future<GeneralResponseModel?> resetPasswordRequest(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> resetPasswordRequest(UserLocalModel userModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.resetPasswordRepo(userModel);
@@ -259,6 +250,31 @@ class AuthApiController extends GetxController implements GetxService {
       Util.dismiss();
       Get.find<AuthenticationController>().resetUserLocalModel();
       Get.offAllNamed(routeSplash);
+    } else if (generalResponseModel?.status?.success == false &&
+        (generalResponseModel?.error?.isEmpty ?? true) &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
+  }
+
+  ///change password from Account request
+  ///
+  Future<GeneralResponseModel?> changePasswordFromAccountRequest(UserLocalModel userModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel =
+        await authenticationRepository.changePasswordFromAccountRepo(
+            Get.find<UserController>().userModel.value.id.toString() ?? "", userModel);
+    if (generalResponseModel?.status?.success == true) {
+      Get.find<AuthenticationController>().userLocaleModel.value = UserLocalModel();
+      Util.showToast(generalResponseModel!.status!.message!);
+      Util.dismiss();
+      Get.find<AuthenticationController>().update();
+      Get.back();
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {

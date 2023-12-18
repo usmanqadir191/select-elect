@@ -16,6 +16,7 @@ class AuthenticationController extends GetxController implements GetxService {
   Rx<UserLocalModel> userLocaleModel = UserLocalModel().obs;
 
   AuthenticationRepository authenticationRepository = AuthenticationRepository();
+
   int baseUrlShiftingCounter = 0;
   RxBool isEmailSelected = true.obs;
   RxBool isSocialSignup = false.obs;
@@ -62,6 +63,8 @@ class AuthenticationController extends GetxController implements GetxService {
       userLocaleModel.value.confirmPassword = value;
     } else if (typeEnum == UserDataEnums.phone) {
       userLocaleModel.value.phone = value;
+    } else if (typeEnum == UserDataEnums.currentPassword) {
+      userLocaleModel.value.currentPassword = value;
     }
     update();
   }
@@ -158,6 +161,14 @@ class AuthenticationController extends GetxController implements GetxService {
     }
   }
 
+  checkCurrentPasswordEyeIconVisibility() {
+    if (userLocaleModel.value.currentPassword?.isNotEmpty ?? false) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   ///function to toggle
   ///confirm password visibility icon state
   checkConfirmPasswordEyeIconVisibility() {
@@ -230,8 +241,7 @@ class AuthenticationController extends GetxController implements GetxService {
   }
 
   ///send otp to phone
-  sendOTPToPhone(String phoneNumber,
-      {bool? isLogin = false, bool? isResend = false}) async {
+  sendOTPToPhone(String phoneNumber, {bool? isLogin = false, bool? isResend = false}) async {
     phoneReceivedId = await authenticationRepository.sendOTPToPhone(phoneNumber,
         isLogin: isLogin, isResend: isResend);
     update();

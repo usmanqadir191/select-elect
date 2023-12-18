@@ -59,7 +59,7 @@ class AppTexts {
   static const String emptyField = "This field cannot be empty";
   static const String invalidEmail = "This email is invalid";
   static const String emailContainWhiteSpaces = "Email should not contain white space";
-  static const String passwordLength = "Password must be at least 6 characters";
+  static const String passwordLength = "Password must be at least 8 characters";
   static const String completeProfile = "Complete Profile";
   static const String addYourDetails = "Add your details";
   static const String goToProfile = "Go to Profile";
@@ -143,6 +143,7 @@ class AppTexts {
   static const String egPresident = "e.g. President";
   static const String eg2024 = "e.g. 2024";
   static const String notMatched = "Password and confirm password doesn't match";
+  static const String notMatchedPassword = "New password and confirm password doesn't match";
   static const String replyingTo = "Replying to";
   static const String cancel = "Cancel";
   static const String reportComment = "Report comment";
@@ -399,6 +400,7 @@ class AppTexts {
       "3. Profile and cover photo\n"
       "4. Verify documents(Optional)";
   static const String geographicLevel = "Geographical Level";
+  static const String level = "Level";
   static const String organizationPosition = "Organization Position";
   static const String typeOfOrganization = "Type of Organization";
   static const String address = "Address";
@@ -709,6 +711,7 @@ class AppTexts {
   static const youAreInvitedToBecomeAMember =
       "You are invited to become a member for the following party: ";
   static const myEvents = "My Events";
+  static const manageEvent = "Manage Event";
   static const eventsYourAreGoingTo = "Events you are going to";
   static const exploreEvents = "Explore Events";
   static const going = "Going";
@@ -791,4 +794,15 @@ class AppTexts {
   static const noDataFound = "No Data Found";
   static const weCannotFindForYouSearchTerm = "We cannot find any matches for your search term";
   static const inviteFollowers = "Invite Followers";
+  static const privacyPolicy = "Privacy Policy";
+  static const deactivateMyAccount = "Deactivate my Account";
+  static const contactUs = "Contact us";
+  static const areYouSureYouWantToLogout = "Are you sure you want to logout?";
+  static const deactivateAccountAlertMessage =
+      "Others will not be able to search and open your profile once your account is deactivated. You can activate it again at anytime by logging with the same credentials";
+  static const deactivate = "Deactivate";
+  static const okay = "Okay";
+  static const ifYouHaveAnyQueriesPleaseEmail = "If you have any queries, please email us at ";
+  static const updatePassword = "Update Password";
+  static const currentPassword = "Current Password";
 }

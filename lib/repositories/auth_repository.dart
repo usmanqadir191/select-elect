@@ -22,12 +22,9 @@ class AuthenticationRepository extends ApiHelper {
 
   ///signup with email function
   ///
-  Future<GeneralResponseModel?> signUpWithEmailRepo(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> signUpWithEmailRepo(UserLocalModel userModel) async {
     dynamic resultData = await super.post(
-        "register",
-        super.getApiUrls()[signUpWithEmail]!,
-        super.defaultHeader, <String, dynamic>{
+        "register", super.getApiUrls()[signUpWithEmail]!, super.defaultHeader, <String, dynamic>{
       "first_name": userModel.firstName,
       "last_name": userModel.lastName,
       "email": userModel.email,
@@ -38,8 +35,7 @@ class AuthenticationRepository extends ApiHelper {
 
   ///signup with phone number function
   ///
-  Future<GeneralResponseModel?> signUpWithPhoneRepo(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> signUpWithPhoneRepo(UserLocalModel userModel) async {
     dynamic resultData = await super.post(
       "register",
       super.getApiUrls()[signUpWithPhone]!,
@@ -55,13 +51,10 @@ class AuthenticationRepository extends ApiHelper {
 
   ///signup with phone number function
   ///
-  Future<GeneralResponseModel?> loginWithPhoneNumberRepo(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> loginWithPhoneNumberRepo(UserLocalModel userModel) async {
     try {
       dynamic resultData = await super.post(
-          "login",
-          super.getApiUrls()[loginWithPhone]!,
-          super.defaultHeader, <String, dynamic>{
+          "login", super.getApiUrls()[loginWithPhone]!, super.defaultHeader, <String, dynamic>{
         "phone_number": userModel.phone,
       });
       return GeneralResponseModel.fromJson(resultData);
@@ -72,13 +65,10 @@ class AuthenticationRepository extends ApiHelper {
 
   ///Register with email function
   ///
-  Future<GeneralResponseModel?> signUpWithGoogleRepo(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> signUpWithGoogleRepo(UserLocalModel userModel) async {
     try {
       dynamic resultData = await super.post(
-          "register",
-          super.getApiUrls()[signUpWithGoogle]!,
-          super.defaultHeader, <String, dynamic>{
+          "register", super.getApiUrls()[signUpWithGoogle]!, super.defaultHeader, <String, dynamic>{
         "signup_by": userModel.signUpBy,
         "first_name": userModel.firstName,
         "last_name": userModel.lastName,
@@ -95,13 +85,10 @@ class AuthenticationRepository extends ApiHelper {
 
   ///Login with email function
   ///
-  Future<GeneralResponseModel?> loginWithEmailRepo(
-      String email, password) async {
+  Future<GeneralResponseModel?> loginWithEmailRepo(String email, password) async {
     try {
       dynamic resultData = await super.post(
-          "login",
-          super.getApiUrls()[loginWithEmail]!,
-          super.defaultHeader, <String, dynamic>{
+          "login", super.getApiUrls()[loginWithEmail]!, super.defaultHeader, <String, dynamic>{
         "email": email,
         "password": password,
       });
@@ -113,14 +100,10 @@ class AuthenticationRepository extends ApiHelper {
 
   ///function to send change password request
   ///
-  Future<GeneralResponseModel?> isPhoneRegisteredRepo(
-      UserLocalModel userLocalModel) async {
+  Future<GeneralResponseModel?> isPhoneRegisteredRepo(UserLocalModel userLocalModel) async {
     try {
-      dynamic resultData = await super.post(
-          "isPhoneSingedUp",
-          super.getApiUrls()[isPhoneSignedUp]!,
-          super.defaultHeader,
-          <String, dynamic>{"phone_number": userLocalModel.phone});
+      dynamic resultData = await super.post("isPhoneSingedUp", super.getApiUrls()[isPhoneSignedUp]!,
+          super.defaultHeader, <String, dynamic>{"phone_number": userLocalModel.phone});
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       return null;
@@ -129,13 +112,10 @@ class AuthenticationRepository extends ApiHelper {
 
   ///Login with google function
   ///
-  Future<GeneralResponseModel?> loginWithGoogleRepo(
-      UserLocalModel userModel) async {
+  Future<GeneralResponseModel?> loginWithGoogleRepo(UserLocalModel userModel) async {
     try {
       dynamic resultData = await super.post(
-          "login",
-          super.getApiUrls()[loginWithGoogle]!,
-          super.defaultHeader, <String, dynamic>{
+          "login", super.getApiUrls()[loginWithGoogle]!, super.defaultHeader, <String, dynamic>{
         "login_by": "google",
         "email": userModel.email,
         "accessToken": userModel.accessToken,
@@ -149,13 +129,10 @@ class AuthenticationRepository extends ApiHelper {
 
   ///Login with apple function
   ///
-  Future<dynamic> loginWithAppleRepo(
-      String phone, String name, String email, password) async {
+  Future<dynamic> loginWithAppleRepo(String phone, String name, String email, password) async {
     try {
       dynamic resultData = await super.post(
-          "login",
-          super.getApiUrls()[signUpWithEmail]!,
-          super.defaultHeader, <String, dynamic>{
+          "login", super.getApiUrls()[signUpWithEmail]!, super.defaultHeader, <String, dynamic>{
         "email": name,
         "password": password,
       });
@@ -167,14 +144,10 @@ class AuthenticationRepository extends ApiHelper {
 
   ///function to send forgot password request
   ///
-  Future<GeneralResponseModel?> forgotPasswordRepo(
-      String email, Uri link) async {
+  Future<GeneralResponseModel?> forgotPasswordRepo(String email, Uri link) async {
     try {
-      dynamic resultData = await super.post(
-          "forgot",
-          super.getApiUrls()[forgotPassword]!,
-          super.defaultHeader,
-          <String, dynamic>{"email": email, "app_link": link.toString()});
+      dynamic resultData = await super.post("forgot", super.getApiUrls()[forgotPassword]!,
+          super.defaultHeader, <String, dynamic>{"email": email, "app_link": link.toString()});
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log(e.toString());
@@ -184,13 +157,10 @@ class AuthenticationRepository extends ApiHelper {
 
   ///function to send change password request
   ///
-  Future<GeneralResponseModel?> changePasswordRepo(
-      UserLocalModel userLocalModel) async {
+  Future<GeneralResponseModel?> changePasswordRepo(UserLocalModel userLocalModel) async {
     try {
       dynamic resultData = await super.post(
-          "change",
-          super.getApiUrls()[changePassword]!,
-          super.defaultHeader, <String, dynamic>{
+          "change", super.getApiUrls()[changePassword]!, super.defaultHeader, <String, dynamic>{
         "email": userLocalModel.email,
         "current_password": userLocalModel.currentPassword,
         "new_password": userLocalModel.password
@@ -204,16 +174,28 @@ class AuthenticationRepository extends ApiHelper {
 
   ///function to send reset password request
   ///
-  Future<GeneralResponseModel?> resetPasswordRepo(
-      UserLocalModel userLocalModel) async {
+  Future<GeneralResponseModel?> resetPasswordRepo(UserLocalModel userLocalModel) async {
     try {
-      dynamic resultData = await super.post(
-          "reset password",
-          super.getApiUrls()[resetPassword]!,
+      dynamic resultData = await super.post("reset password", super.getApiUrls()[resetPassword]!,
           super.defaultHeader, <String, dynamic>{
         "email": userLocalModel.email,
         "password": userLocalModel.password,
         "confirm_password": userLocalModel.confirmPassword
+      });
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Future<GeneralResponseModel?> changePasswordFromAccountRepo(
+      String userId, UserLocalModel userLocalModel) async {
+    try {
+      dynamic resultData = await super.post("reset password", super.getApiUrls()[changePassword]!,
+          super.defaultHeader, <String, dynamic>{
+        "user_id": userId,
+        "current_password": userLocalModel.password,
+        "new_password": userLocalModel.confirmPassword
       });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -231,13 +213,11 @@ class AuthenticationRepository extends ApiHelper {
         ],
       );
 
-      final oauthCredential = OAuthProvider("apple.com").credential(
-          idToken: credential.identityToken,
-          accessToken: credential.authorizationCode);
+      final oauthCredential = OAuthProvider("apple.com")
+          .credential(idToken: credential.identityToken, accessToken: credential.authorizationCode);
       // Sign in the user with Firebase. If the nonce we generated earlier does
       // not match the nonce in `appleCredential.identityToken`, sign in will fail.
-      final user =
-          await FirebaseAuth.instance.signInWithCredential(oauthCredential);
+      final user = await FirebaseAuth.instance.signInWithCredential(oauthCredential);
       if (kDebugMode) {
         print(credential);
       }
@@ -299,8 +279,7 @@ class AuthenticationRepository extends ApiHelper {
 
   ///function to verify phone otp
   ///with firebase
-  Future<bool?> verifyPhoneOTP(String receivedId, String otp,
-      {bool? isLogin}) async {
+  Future<bool?> verifyPhoneOTP(String receivedId, String otp, {bool? isLogin}) async {
     Util.showLoading(AppTexts.verifying);
     try {
       bool? result = await firebaseAuth
@@ -348,9 +327,8 @@ class AuthenticationRepository extends ApiHelper {
           log("in authenticity");
           log("access token => ${googleKey.accessToken}");
           log("id token => ${googleKey.idToken}");
-          List<String>? names = splitFullNameToFirstAndLastName(
-              result.displayName ?? "",
-              isSplitOnly: true);
+          List<String>? names =
+              splitFullNameToFirstAndLastName(result.displayName ?? "", isSplitOnly: true);
           return UserLocalModel(
             signUpBy: "google",
             email: result.email,

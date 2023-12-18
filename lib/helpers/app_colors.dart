@@ -27,4 +27,5 @@ class AppColors {
   static const Color statesSuccess500 = Color(0xff1FC497);
   static const Color statesSuccess100 = Color(0xffECFAF6);
   static const Color partyRepublican = Color(0xffC70C0C);
+  static const Color miscBlue = Color(0xff4285F4);
 }
