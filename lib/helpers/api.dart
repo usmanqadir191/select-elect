@@ -79,6 +79,7 @@ class ApiHelper {
   String getPartyDetail = "parties/";
   String updateParty = "parties/";
   String getAssociatedPolitician = "get-associated-politicians";
+  String uploadManifesto = "upload-manifesto";
 
   ///app config end point
   ///
@@ -277,6 +278,7 @@ class ApiHelper {
       getMyParties: Uri.parse("$baseURL/$getMyParties"),
       getPartyDetail: Uri.parse("$baseURL/$getPartyDetail"),
       getAssociatedPolitician: Uri.parse("$baseURL/$getAssociatedPolitician"),
+      uploadManifesto: Uri.parse("$baseURL/$uploadManifesto"),
 
       ///Vendors(businesses) related URIs
       createVendor: Uri.parse("$baseURL/$createVendor"),

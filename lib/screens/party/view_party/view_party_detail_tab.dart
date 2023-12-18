@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_cached_pdfview/flutter_cached_pdfview.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -17,6 +19,7 @@ import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/education_accordion.dart';
 import 'package:select_elect/screens/home_politician_profile/component/social_media_accordion.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class ViewPartyDetailTab extends StatelessWidget {
   final List<List<String>>? detailList;
@@ -154,7 +157,9 @@ class ViewPartyDetailTab extends StatelessWidget {
                 ],
               ),
             ),
-          if (partyController.isParty.isTrue && partyController.partyDetail?.manifesto != null)
+          if (partyController.isParty.isTrue &&
+              partyController.partyDetail?.manifesto != null &&
+              partyController.partyDetail?.manifesto != "")
             Column(
               children: [
                 CommonDividerLightColor(
@@ -173,29 +178,37 @@ class ViewPartyDetailTab extends StatelessWidget {
                   ],
                 ),
                 Container(
+                    height: 164.h,
                     margin: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
                     decoration: BoxDecoration(
                         border: Border.all(
                           color: AppColors.generalTertiary,
                         ),
-                        borderRadius: BorderRadius.circular(8.r)),
+                        borderRadius: BorderRadius.circular(kBorderRadius8)),
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
-                          child: Image.asset(
-                            "assets/images/pdf.png",
-                            height: 160.h,
-                          ),
-                        ),
                         Container(
                           decoration: BoxDecoration(
                             color: Colors.black.withOpacity(0.2),
-                            borderRadius: BorderRadius.circular(8.r),
+                            borderRadius: BorderRadius.circular(kBorderRadius8),
                           ),
                           width: double.infinity,
                           height: 164.h,
+                        ),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(kBorderRadius8),
+                          child: const PDF(
+                                  enableSwipe: false,
+                                  fitEachPage: false,
+                                  pageFling: false,
+                                  pageSnap: false)
+                              .fromUrl(
+                            addBaseUrlToImagePath(partyController.partyDetail!.manifesto!),
+                            placeholder: (progress) =>
+                                Center(child: Text('${AppTexts.loading} $progress %')),
+                            errorWidget: (error) => Center(child: Text(error.toString())),
+                          ),
                         ),
                         CommonIconButton(
                           svg: AppAssets.download,

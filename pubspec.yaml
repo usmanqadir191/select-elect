@@ -74,6 +74,7 @@ dependencies:
   percent_indicator: ^4.2.3
   flutter_hooks: ^0.18.4
   flutter_html:
+  flutter_cached_pdfview: ^0.4.2
 
   #device info package
   device_info_plus: ^9.0.3

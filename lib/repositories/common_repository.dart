@@ -341,7 +341,7 @@ class CommonRepository extends ApiHelper {
     }
   }
 
-  ///add comment multi part request
+  ///general multi part request
   Future<dynamic> multiPartRequestRepoFunction(http.MultipartRequest multiPartRequest) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
     if (internetAvailable) {

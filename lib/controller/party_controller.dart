@@ -1,9 +1,14 @@
 import 'dart:developer';
+import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path/path.dart' as p;
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
@@ -610,6 +615,24 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     });
   }
 
+  ///pick party's manifesto
+  ///
+  ///Controller function to pick party's manifesto
+  pickManifestoFile() async {
+    localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      allowMultiple: false,
+      allowCompression: true,
+      type: FileType.custom,
+      allowedExtensions: ['pdf'],
+    );
+    if (result != null) {
+      File file = File(result.files.single.path!);
+      localAddParty.value.manifesto = file;
+      update();
+    }
+  }
+
   ///function to route the user to endorsement screen
   ///with necessary data
   goToEndorsementRoute(PageTypeEnums pageTypeEnums) {
@@ -916,7 +939,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     }
   }
 
-  /*
+/*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 //----------------------------PARTY/ORGANIZATION STATES ON TAPS---------------------------\\
@@ -953,7 +976,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     }
   }
 
-  /*
+/*
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 //--------------------------DATA ASSIGNMENTS TO EDIT/UPDATE --------------------------\\
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -1077,7 +1100,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     update();
   }
 
-  /*
+/*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
 //----------------------------PARTIES REPO/API FUNCTIONS---------------------------\\
@@ -1745,5 +1768,49 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
       log("exception in get following organizations => ${e.toString()}");
     }
     followingOrganizations ??= [];
+  }
+
+  ///upload/update manifesto request
+  ///
+  /// Controller function to upload/update party's manifesto
+  Future<GeneralResponseModel?> uploadUpdateManifestoRequest(
+      int partyId, File? manifestoFile) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      final fields = <String, String>{
+        "party_id": partyId.toString(),
+      };
+      http.MultipartRequest request =
+          http.MultipartRequest("POST", ApiHelper().getApiUrls()[ApiHelper().uploadManifesto]!);
+      if (manifestoFile != null) {
+        String temp = p.extension(manifestoFile.path).replaceAll(".", "");
+        http.MultipartFile multipartFile = await http.MultipartFile.fromPath(
+          'manifesto',
+          manifestoFile.path,
+          contentType: MediaType(
+            'file',
+            temp,
+          ),
+        );
+        request.files.add(multipartFile);
+      }
+      request.fields.addAll(fields);
+      request.headers.addAll(ApiHelper().getAuthHeader());
+      dynamic response = await CommonRepository().multiPartRequestRepoFunction(request);
+      GeneralResponseModel? formattedResponse = GeneralResponseModel.fromJson(response);
+      if (formattedResponse.status?.success == true) {
+        Util.showToast(formattedResponse.status?.message ?? "Manifesto uploaded successfully");
+        localAddParty.value.manifesto = null;
+      } else {
+        Util.showToast(formattedResponse.status?.message ?? "Ann error occurred, please try again");
+      }
+      Util.dismiss();
+      update();
+      return formattedResponse;
+    } catch (e) {
+      Util.dismiss();
+      log("exception in upload manifesto request => ${e.toString()}");
+      return null;
+    }
   }
 }

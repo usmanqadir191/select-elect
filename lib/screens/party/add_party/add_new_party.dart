@@ -41,8 +41,7 @@ class AddNewParty extends StatelessWidget {
                   }
                   partyController.updateStep(1);
                 } else {
-                  partyController
-                      .updateStep(partyController.currentStep.value - 1);
+                  partyController.updateStep(partyController.currentStep.value - 1);
                 }
               },
               showBackButton: true,
@@ -50,34 +49,24 @@ class AddNewParty extends StatelessWidget {
               actions: [
                 Center(
                   child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                     child: MainButton(
                         onTap: () async {
-                          if (partyController
-                                      .checkForAddPoliticianButtonState() ==
-                                  AppTexts.next ||
-                              partyController
-                                      .checkForAddPoliticianButtonState() ==
-                                  AppTexts.skip) {
+                          if (partyController.checkForAddPoliticianButtonState() == AppTexts.next ||
+                              partyController.checkForAddPoliticianButtonState() == AppTexts.skip) {
                             if (partyController.currentStep.value == 1) {
                               if (isParty ?? false) {
-                                if (partyController
-                                    .validatePartyDetailsForm()) {
-                                  partyController.updateStep(
-                                      partyController.currentStep.value + 1);
+                                if (partyController.validatePartyDetailsForm()) {
+                                  partyController.updateStep(partyController.currentStep.value + 1);
                                 }
                               } else {
-                                if (partyController
-                                    .validatePartyDetailsForm()) {
-                                  partyController.updateStep(
-                                      partyController.currentStep.value + 1);
+                                if (partyController.validatePartyDetailsForm()) {
+                                  partyController.updateStep(partyController.currentStep.value + 1);
                                 }
                               }
                             } else if (partyController.currentStep.value == 2) {
                               if (isParty ?? false) {
-                                if (partyController
-                                    .validatePartyContactInfoForm()) {
+                                if (partyController.validatePartyContactInfoForm()) {
                                   if (kDebugMode) {
                                     print(
                                         " emails of party => ${partyController.localAddParty.value.partyContactInfo?.emails}");
@@ -85,12 +74,11 @@ class AddNewParty extends StatelessWidget {
                                         "phones of party => ${partyController.localAddParty.value.partyContactInfo?.phone}");
                                   }
 
-                                  partyController.createPartyRequest(
-                                      partyController.localAddParty.value);
+                                  partyController
+                                      .createPartyRequest(partyController.localAddParty.value);
                                 }
                               } else {
-                                if (partyController
-                                    .validatePartyContactInfoForm()) {
+                                if (partyController.validatePartyContactInfoForm()) {
                                   if (kDebugMode) {
                                     print(
                                         " emails of party => ${partyController.localAddParty.value.partyContactInfo?.emails}");
@@ -104,89 +92,71 @@ class AddNewParty extends StatelessWidget {
                                 }
                               }
                             } else if (partyController.currentStep.value == 4) {
-                              if (partyController
-                                          .localAddParty.value.profilePhoto !=
-                                      null ||
-                                  partyController
-                                          .localAddParty.value.coverPhoto !=
-                                      null) {
+                              if (partyController.localAddParty.value.profilePhoto != null ||
+                                  partyController.localAddParty.value.coverPhoto != null) {
                                 if (isParty ?? false) {
                                   GeneralResponseModel? generalResponseModel =
-                                      await partyController
-                                          .uploadProfileAndBannerImagesRequest(
-                                              partyController
-                                                  .localAddParty.value,
-                                              type: PageTypeEnums
-                                                  .Political_Party.name
-                                                  .replaceAll("_", " "));
-                                  if (generalResponseModel?.status?.success ==
-                                      true) {
-                                    partyController.updateStep(
-                                        partyController.currentStep.value + 1);
+                                      await partyController.uploadProfileAndBannerImagesRequest(
+                                          partyController.localAddParty.value,
+                                          type: PageTypeEnums.Political_Party.name
+                                              .replaceAll("_", " "));
+                                  if (generalResponseModel?.status?.success == true) {
+                                    partyController
+                                        .updateStep(partyController.currentStep.value + 1);
                                   }
                                 } else {
                                   ///TODO of documents upload for organization
                                 }
                               } else {
-                                partyController.updateStep(
-                                    partyController.currentStep.value + 1);
+                                partyController.updateStep(partyController.currentStep.value + 1);
                               }
                             } else if (partyController.currentStep.value == 3) {
                               if (isParty ?? false) {
-                                partyController.updateStep(
-                                    partyController.currentStep.value + 1);
-                              } else {
-                                if (partyController
-                                            .localAddParty.value.profilePhoto !=
-                                        null ||
+                                if (partyController.localAddParty.value.manifesto != null) {
+                                  GeneralResponseModel? response =
+                                      await partyController.uploadUpdateManifestoRequest(
+                                          partyController.selectedPartyId.value,
+                                          partyController.localAddParty.value.manifesto!);
+                                  if (response?.status?.success == true) {
                                     partyController
-                                            .localAddParty.value.coverPhoto !=
-                                        null) {
+                                        .updateStep(partyController.currentStep.value + 1);
+                                  }
+                                }
+                              } else {
+                                if (partyController.localAddParty.value.profilePhoto != null ||
+                                    partyController.localAddParty.value.coverPhoto != null) {
                                   GeneralResponseModel? generalResponseModel =
-                                      await partyController
-                                          .uploadProfileAndBannerImagesRequest(
-                                              partyController
-                                                  .localAddParty.value,
-                                              type: PageTypeEnums
-                                                  .Organization.name);
-                                  if (generalResponseModel?.status?.success ==
-                                      true) {
-                                    partyController.updateStep(
-                                        partyController.currentStep.value + 1);
+                                      await partyController.uploadProfileAndBannerImagesRequest(
+                                          partyController.localAddParty.value,
+                                          type: PageTypeEnums.Organization.name);
+                                  if (generalResponseModel?.status?.success == true) {
+                                    partyController
+                                        .updateStep(partyController.currentStep.value + 1);
                                   }
                                 } else {
-                                  partyController.updateStep(
-                                      partyController.currentStep.value + 1);
+                                  partyController.updateStep(partyController.currentStep.value + 1);
                                 }
                               }
                             } else {
-                              partyController.updateStep(
-                                  partyController.currentStep.value + 1);
+                              partyController.updateStep(partyController.currentStep.value + 1);
                             }
                           } else {
-                            if (partyController.localVerificationModel.value
-                                    .documentValue !=
+                            if (partyController.localVerificationModel.value.documentValue !=
                                 null) {
-                              partyController.localVerificationModel.value
-                                  .pageId = partyController.currentPageId.value;
-                              partyController
-                                  .addUpdateVerificationDocumentsRequest(
-                                      partyController
-                                          .localVerificationModel.value);
+                              partyController.localVerificationModel.value.pageId =
+                                  partyController.currentPageId.value;
+                              partyController.addUpdateVerificationDocumentsRequest(
+                                  partyController.localVerificationModel.value);
                             } else {
                               Get.toNamed(routeAddPartySubmit);
                             }
                           }
                         },
-                        padding: EdgeInsets.symmetric(
-                            vertical: 6.h, horizontal: 12.w),
+                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                         textColor: AppColors.white,
                         isActive: true,
-                        titleStyle: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.white),
-                        title: partyController
-                                .checkForAddPoliticianButtonState() ??
-                            AppTexts.next),
+                        titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                        title: partyController.checkForAddPoliticianButtonState() ?? AppTexts.next),
                   ),
                 )
               ]),
