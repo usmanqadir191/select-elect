@@ -55,8 +55,7 @@ class SearchScreen extends StatelessWidget {
                   searchController.discoverSearchModel = null;
                   searchController.update();
                   searchController.getDiscoverMainData(
-                      searchText: value,
-                      isGeneralSearch: searchController.isGeneralSearch.value);
+                      searchText: value, isGeneralSearch: searchController.isGeneralSearch.value);
                 } else {}
               },
               filled: true),
@@ -70,7 +69,7 @@ class SearchScreen extends StatelessWidget {
           // bottom:
         ),
         body: DefaultTabController(
-          length: 8,
+          length: 9,
           child: searchController.searchController.text != ""
               ? Column(
                   children: [
@@ -78,8 +77,7 @@ class SearchScreen extends StatelessWidget {
                       height: 70.h,
                       child: commonTabBar(searchTabs,
                           isScrollable: true,
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h)),
+                          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h)),
                     ),
                     Expanded(
                       child: Container(
@@ -100,8 +98,7 @@ class SearchScreen extends StatelessWidget {
                               isGeneral: searchController.isGeneralSearch.value,
                             ),
                             SearchCandidate(
-                              pageType:
-                                  PageTypeEnums.Political_Party.name.replaceAll("_", " "),
+                              pageType: PageTypeEnums.Political_Party.name.replaceAll("_", " "),
                               isGeneral: searchController.isGeneralSearch.value,
                             ),
                             SearchCandidate(
@@ -110,6 +107,7 @@ class SearchScreen extends StatelessWidget {
                             ),
                             Container(),
                             const JobSearch(),
+                            Container(),
                           ],
                         ),
                       ),

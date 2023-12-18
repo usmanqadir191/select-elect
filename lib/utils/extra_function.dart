@@ -778,7 +778,10 @@ const List<Tab> searchTabs = [
   ),
   Tab(
     child: Text(AppTexts.jobs),
-  )
+  ),
+  Tab(
+    child: Text(AppTexts.event),
+  ),
 ];
 
 const List<Tab> discoverTabs = [

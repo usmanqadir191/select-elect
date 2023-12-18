@@ -28,7 +28,7 @@ class PartyDrawer extends StatelessWidget {
         color: AppColors.white,
         padding: EdgeInsets.zero,
         position: PopupMenuPosition.under,
-        constraints: BoxConstraints.expand(width: Get.width, height: 360),
+        constraints: BoxConstraints.expand(width: Get.width, height: 260),
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
@@ -82,19 +82,6 @@ class PartyDrawer extends StatelessWidget {
                             width: 30.w,
                           ),
                           CommonDrawerWidget(
-                              heading: AppTexts.ads, iconSvg: AppAssets.adSvg, onTap: () {}),
-                        ],
-                      ),
-                    ),
-                    WidgetSpacer(
-                      height: 32.h,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          CommonDrawerWidget(
                               heading: AppTexts.volunteers,
                               iconSvg: AppAssets.volunteerSvg,
                               onTap: () {
@@ -106,9 +93,34 @@ class PartyDrawer extends StatelessWidget {
                                   isFromDrawer: true,
                                 );
                               }),
-                          SizedBox(
-                            width: 30.w,
-                          ),
+                          // CommonDrawerWidget(
+                          //     heading: AppTexts.ads, iconSvg: AppAssets.adSvg, onTap: () {}),
+                        ],
+                      ),
+                    ),
+                    WidgetSpacer(
+                      height: 32.h,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          // CommonDrawerWidget(
+                          //     heading: AppTexts.volunteers,
+                          //     iconSvg: AppAssets.volunteerSvg,
+                          //     onTap: () {
+                          //       Get.back();
+                          //       Get.find<VolunteersDataController>()
+                          //           .partyOrganizationVolunteersCountOnTap(
+                          //         Get.find<PartyController>().partyDetail!.page!,
+                          //         isPrivateView: true,
+                          //         isFromDrawer: true,
+                          //       );
+                          //     }),
+                          // SizedBox(
+                          //   width: 30.w,
+                          // ),
                           CommonDrawerWidget(
                               heading: AppTexts.members,
                               iconSvg: AppAssets.memberSvg,
@@ -126,17 +138,9 @@ class PartyDrawer extends StatelessWidget {
                                 Navigator.of(context).pop();
                                 Get.toNamed(routeMeetingScreen, arguments: isPrivate);
                               }),
-                        ],
-                      ),
-                    ),
-                    WidgetSpacer(
-                      height: 32.h,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
+                          SizedBox(
+                            width: 30.w,
+                          ),
                           CommonDrawerWidget(
                               heading: AppTexts.editProfile,
                               iconSvg: AppAssets.editProfileSvg,
@@ -152,17 +156,43 @@ class PartyDrawer extends StatelessWidget {
                                   });
                                 }
                               }),
-                          SizedBox(
-                            width: 30.w,
-                          ),
-                          const Expanded(child: SizedBox()),
-                          SizedBox(
-                            width: 30.w,
-                          ),
-                          const Expanded(child: SizedBox())
                         ],
                       ),
                     ),
+                    // WidgetSpacer(
+                    //   height: 32.h,
+                    // ),
+                    // Padding(
+                    //   padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    //   child: Row(
+                    //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //     children: [
+                    //       CommonDrawerWidget(
+                    //           heading: AppTexts.editProfile,
+                    //           iconSvg: AppAssets.editProfileSvg,
+                    //           onTap: () {
+                    //             if (Get.find<PartyController>().isParty.isTrue) {
+                    //               Get.toNamed(routeEditPartyProfile)!.then((value) {
+                    //                 Navigator.of(context).pop();
+                    //               });
+                    //             } else {
+                    //               Get.find<PartyController>().updateIsParty(false);
+                    //               Get.toNamed(routeEditPartyProfile)!.then((value) {
+                    //                 Navigator.of(context).pop();
+                    //               });
+                    //             }
+                    //           }),
+                    //       SizedBox(
+                    //         width: 30.w,
+                    //       ),
+                    //       const Expanded(child: SizedBox()),
+                    //       SizedBox(
+                    //         width: 30.w,
+                    //       ),
+                    //       const Expanded(child: SizedBox())
+                    //     ],
+                    //   ),
+                    // ),
                   ],
                 )),
           ];
