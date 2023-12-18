@@ -139,13 +139,13 @@ class ExploreTab extends StatelessWidget {
                           onEventEdit: () {
                             ///TODO of event edit
                           },
-                          isGoing: event.status,
+                          isGoing: event.isGoing == true ? 1 : 0,
                           onGoingTap: () async {
                             bool? response = await eventsController.sendEventGoingRequest(
-                                event.id!, event.status!);
+                                event.id!, event.isGoing == true ? 0 : 1);
                             if (response == true) {
-                              eventsController.exploreEventsListing![index].status =
-                                  event.status == 1 ? 0 : 1;
+                              eventsController.exploreEventsListing![index].isGoing =
+                                  event.isGoing == true ? false : true;
                               eventsController.update();
                             }
                           },

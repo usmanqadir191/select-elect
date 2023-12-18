@@ -548,10 +548,13 @@ class CommonApiController extends GetxController implements GetxService {
   ///common function to get timeline listing of any page
   ///
   Future<GeneralResponseModel?> getTimelineRequestForAllTypeOfPages(int id,
-      {bool? updatePage = false, pageNumber, bool? isGeneral = false, int? isPublic = 0}) async {
+      {bool? updatePage = false,
+      pageNumber = 1,
+      bool? isGeneral = false,
+      int? isPublic = 0}) async {
     try {
-      GeneralResponseModel? generalResponseModel = await UserRepository().getMyTimeLineListing(id,
-          page: updatePage! ? pageNumber : pageNumber, isGeneral: isGeneral, isPublic: isPublic);
+      GeneralResponseModel? generalResponseModel = await UserRepository()
+          .getMyTimeLineListing(id, page: pageNumber, isGeneral: isGeneral, isPublic: isPublic);
       if (generalResponseModel?.status?.success == true) {
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&

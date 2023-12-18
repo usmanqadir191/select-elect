@@ -25,7 +25,7 @@ class GlobalEventModel {
     this.endDate,
     this.startTime,
     this.endTime,
-    this.status,
+    this.isGoing,
     this.page,
     this.createdBy,
     this.updatedBy,
@@ -51,7 +51,7 @@ class GlobalEventModel {
     endDate = json['end_date'];
     startTime = json['start_time'];
     endTime = json['end_time'];
-    status = json['status'] ?? 0;
+    isGoing = json['is_going'] ?? false;
     page = json['page'] != null ? Page.fromJson(json['page']) : null;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
@@ -77,7 +77,7 @@ class GlobalEventModel {
   String? startTime;
   String? endTime;
   Page? page;
-  int? status;
+  bool? isGoing;
   int? createdBy;
   int? updatedBy;
   String? createdAt;
@@ -112,6 +112,7 @@ class GlobalEventModel {
     map['end_date'] = endDate;
     map['start_time'] = startTime;
     map['end_time'] = endTime;
+    map['is_going'] = isGoing;
     if (page != null) {
       map['page'] = page?.toJson();
     }
