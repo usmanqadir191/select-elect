@@ -1,5 +1,5 @@
 // ignore_for_file: constant_identifier_names
-enum UserDataEnums { fName, lName, email, phone, password, confirmPassword }
+enum UserDataEnums { fName, lName, email, phone, password, confirmPassword, currentPassword }
 
 enum PoliticianNameEnums { prefix, firstName, middleName, lastName, suffix }
 

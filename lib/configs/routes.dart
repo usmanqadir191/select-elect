@@ -92,6 +92,7 @@ import 'package:select_elect/screens/job_board/manage_job/manage_jobboard.dart';
 import 'package:select_elect/screens/map/google_map.dart';
 import 'package:select_elect/screens/meeting/add_invitees.dart';
 import 'package:select_elect/screens/meeting/create_meeting.dart';
+import 'package:select_elect/screens/meeting/general_meeting/general_user_meetings.dart';
 import 'package:select_elect/screens/meeting/invitation_sent_successfully.dart';
 import 'package:select_elect/screens/meeting/meeting_detail.dart';
 import 'package:select_elect/screens/meeting/meeting_screen.dart';
@@ -280,6 +281,7 @@ const routeAddInvitees = "/routeAddInvitees";
 const routeInvitationSentSuccess = "/routeInvitationSentSuccess";
 const routeMeetingDetail = "/routeMeetingDetail";
 const routeSendMinutesOfMeeting = "/routeSendMinutesOfMeeting";
+const routeGeneralMeeting = "/routeGeneralMeeting";
 
 ///Event
 const routeExploreEvent = "/routeExploreEvent";
@@ -874,7 +876,7 @@ class Routes {
               isPrivate: Get.arguments as bool,
             )),
         binding: BindingsBuilder(() {
-          Get.put(MeetingController());
+          Get.put(MeetingController(true.obs));
         })),
     GetPage(
       name: routeCreateMeeting,
@@ -963,6 +965,12 @@ class Routes {
       page: () => TKDismiss(ProfileStateVolunteer(isFromDrawer: Get.arguments as bool)),
     ),
     GetPage(
+        name: routeGeneralMeeting,
+        page: () => const TKDismiss(GeneralUserMeetings()),
+        binding: BindingsBuilder(() {
+          Get.put(MeetingController(false.obs));
+        })),
+    GetPage(
       name: routeSettingScreen,
       page: () => const TKDismiss(SettingScreen()),
     ),
@@ -971,9 +979,11 @@ class Routes {
       page: () => const TKDismiss(PrivacyPolicyScreen()),
     ),
     GetPage(
-      name: routeChangePasswordScreen,
-      page: () => const TKDismiss(ChangePasswordScreen()),
-    ),
+        name: routeChangePasswordScreen,
+        page: () => TKDismiss(ChangePasswordScreen()),
+        binding: BindingsBuilder(() {
+          Get.put(AuthenticationController());
+        })),
   ];
 }
 

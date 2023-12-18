@@ -10,18 +10,16 @@ class AddVendorModel {
   PartyContactInfoModel? vendorContactInfo;
   File? manifesto;
   VerificationModel? verificationModel;
-  bool? is18YearsOld;
-  bool? isAmericanCitizen;
+
   File? coverPhoto;
   File? profilePhoto;
 
-  AddVendorModel(
-      {this.vendorDetailModel,
-      this.vendorContactInfo,
-      this.manifesto,
-      this.profilePhoto,
-      this.coverPhoto,
-      this.verificationModel,
-      this.is18YearsOld = false,
-      this.isAmericanCitizen = false});
+  AddVendorModel({
+    this.vendorDetailModel,
+    this.vendorContactInfo,
+    this.manifesto,
+    this.profilePhoto,
+    this.coverPhoto,
+    this.verificationModel,
+  });
 }

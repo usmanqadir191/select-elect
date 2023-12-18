@@ -296,9 +296,9 @@ class PoliticianProfile extends StatelessWidget {
                                               .politicianDetail!.page!.volunteerModel!)
                                       : politicianController.goToVolunteerRoute();
                                 },
-                                editProfileOnTap: () {
-                                  Get.toNamed(routeEditPoliticianProfile);
-                                },
+                                // editProfileOnTap: () {
+                                //   //Get.toNamed(routeEditPoliticianProfile);
+                                // },
                                 removeCandidacyOnTap:
                                     politicianController.politicianDetail?.candidacyDetails != null
                                         ? () {

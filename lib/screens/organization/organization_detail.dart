@@ -76,8 +76,8 @@ class OrganizationDetailPage extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonDropdownFormField(
-                  label: AppTexts.geographicLevel,
-                  isRequired: true,
+                  label: AppTexts.level,
+                  isRequired: false,
                   items: Get.find<AppConfigController>()
                       .levels
                       .map((GlobalPartyLevelModel item) => DropdownMenuItem<GlobalPartyLevelModel>(
@@ -142,7 +142,7 @@ class OrganizationDetailPage extends StatelessWidget {
                 CommonDropdownFormField(
                   label: AppTexts.partyAffiliation,
                   value: partyController.localAddParty.value.partyDetails.partyAffiliation,
-                  isRequired: true,
+                  isRequired: false,
                   hintText: Text(
                     AppTexts.partyAffiliation,
                     style: AppTextStyle.bodyNormalRegular
@@ -175,7 +175,7 @@ class OrganizationDetailPage extends StatelessWidget {
                 ),
                 CommonDropdownFormField(
                   label: AppTexts.organizationIdeology,
-                  isRequired: true,
+                  isRequired: false,
                   hintText: Text(
                     "Ideology",
                     style: AppTextStyle.captionRegular
@@ -199,7 +199,8 @@ class OrganizationDetailPage extends StatelessWidget {
                     return null;
                   },
                   validator: (dynamic value) {
-                    return simpleValidator(value?.name, null);
+                    //  return simpleValidator(value?.name, null);
+                    return null;
                   },
                   onSaved: (dynamic value) {
                     partyController.addUpPartyDetailsToLocal(
@@ -212,7 +213,7 @@ class OrganizationDetailPage extends StatelessWidget {
                 ),
                 CommonDropdownFormField(
                   label: AppTexts.typeOfOrganization,
-                  isRequired: true,
+                  isRequired: false,
                   items: Get.find<AppConfigController>()
                       .organizationTypes
                       .map((GlobalPartyLevelModel item) => DropdownMenuItem<GlobalPartyLevelModel>(
@@ -236,23 +237,22 @@ class OrganizationDetailPage extends StatelessWidget {
                     return null;
                   },
                   validator: (value) {
-                    return simpleValidator(value?.name, null);
+                    return null;
                   },
                 ),
                 WidgetSpacer(
                   height: 16.h,
                 ),
                 CommonTextFieldNewWithLabel(
-                  initialText: partyController.localAddParty.value.partyDetails.address ??
-                      Get.find<UserController>().currentAddress.value,
-                  isRequired: true,
+                  initialText: partyController.localAddParty.value.partyDetails.address,
+                  isRequired: false,
                   hintText: "Arizona,USA",
                   outerLabelText: AppTexts.address,
                   onSaved: (value) {
                     partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.address);
                   },
                   validator: (value) {
-                    return simpleValidator(value, null);
+                    return null;
                   },
                   onChanged: (value) {
                     partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.address);

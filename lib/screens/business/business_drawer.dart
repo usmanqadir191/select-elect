@@ -25,8 +25,7 @@ class BusinessDrawer extends StatelessWidget {
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: (context) {
           return [
             PopupMenuItem<int>(
@@ -78,20 +77,45 @@ class BusinessDrawer extends StatelessWidget {
                           SizedBox(
                             width: 30.w,
                           ),
+                          // CommonDrawerWidget(
+                          //     heading: AppTexts.ads, iconSvg: AppAssets.adSvg, onTap: () {}),
+
                           CommonDrawerWidget(
-                              heading: AppTexts.ads,
-                              iconSvg: AppAssets.adSvg,
-                              onTap: () {}),
+                              heading: AppTexts.event, iconSvg: AppAssets.eventSvg, onTap: () {}),
                           SizedBox(
                             width: 30.w,
                           ),
                           CommonDrawerWidget(
-                              heading: AppTexts.event,
-                              iconSvg: AppAssets.eventSvg,
-                              onTap: () {}),
+                              heading: AppTexts.editProfile,
+                              iconSvg: AppAssets.editProfileSvg,
+                              onTap: () {
+                                Get.toNamed(routeEditVendorProfile);
+                              }),
                         ],
                       ),
                     ),
+                    // Padding(
+                    //   padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    //   child: Row(
+                    //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //     children: [
+                    //       CommonDrawerWidget(
+                    //           heading: AppTexts.editProfile,
+                    //           iconSvg: AppAssets.editProfileSvg,
+                    //           onTap: () {
+                    //             Get.toNamed(routeEditPoliticianProfile);
+                    //           }),
+                    //       WidgetSpacer(
+                    //         width: 30.w,
+                    //       ),
+                    //       const Expanded(child: SizedBox()),
+                    //       WidgetSpacer(
+                    //         width: 30.w,
+                    //       ),
+                    //       const Expanded(child: SizedBox()),
+                    //     ],
+                    //   ),
+                    // ),
                   ],
                 )),
           ];

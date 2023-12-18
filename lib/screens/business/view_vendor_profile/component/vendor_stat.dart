@@ -6,7 +6,6 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class VendorStats extends StatelessWidget {
@@ -14,7 +13,7 @@ class VendorStats extends StatelessWidget {
   final String followers, likes;
   final String? stateCity;
   final bool? isPrivateView, isFollowed, isLiked;
-  final Function() followOnTap, likeOnTap, editProfileOnTap;
+  final Function() followOnTap, likeOnTap;
   final Function()? followerOnTap, likesOnTap;
 
   const VendorStats({
@@ -29,7 +28,6 @@ class VendorStats extends StatelessWidget {
     this.stateCity,
     this.followerOnTap,
     this.likesOnTap,
-    required this.editProfileOnTap,
     this.isFollowed = false,
     this.isLiked = false,
   });
@@ -51,16 +49,14 @@ class VendorStats extends StatelessWidget {
               if (position.isNotEmpty)
                 Text(
                   position,
-                  style: AppTextStyle.bodyNormalMedium
-                      .copyWith(color: AppColors.generalPrimary),
+                  style: AppTextStyle.bodyNormalMedium.copyWith(color: AppColors.generalPrimary),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               if (stateCity != null && stateCity!.isNotEmpty)
                 Text(
                   stateCity ?? "",
-                  style: AppTextStyle.captionRegular
-                      .copyWith(color: AppColors.generalSecondary),
+                  style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -107,8 +103,8 @@ class VendorStats extends StatelessWidget {
                       child: MainButton(
                           title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
                           isActive: true,
-                          titleStyle: AppTextStyle.bodySmallBold
-                              .copyWith(color: AppColors.background),
+                          titleStyle:
+                              AppTextStyle.bodySmallBold.copyWith(color: AppColors.background),
                           onTap: followOnTap),
                     ),
                     WidgetSpacer(
@@ -118,28 +114,27 @@ class VendorStats extends StatelessWidget {
                       width: 8.w,
                     ),
                     CommonIconButton(
-                        svg: isLiked! ? AppAssets.likedSvg : AppAssets.linkSvg,
-                        onTap: likeOnTap),
+                        svg: isLiked! ? AppAssets.likedSvg : AppAssets.linkSvg, onTap: likeOnTap),
                   ],
                 ),
               ],
             ),
           ),
-        if (isPrivateView == true)
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-            child: MainButtonWithIcon(
-              onTap: editProfileOnTap,
-              title: AppTexts.editProfile,
-              iconPath: AppAssets.editSvg,
-              isOutlined: true,
-              isActive: true,
-              isBefore: true,
-              iconHeight: 15.94.h,
-              iconWidth: 15.94.w,
-              mainAxisAlignment: MainAxisAlignment.center,
-            ),
-          ),
+        // if (isPrivateView == true)
+        //   Padding(
+        //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        //     child: MainButtonWithIcon(
+        //       onTap: editProfileOnTap,
+        //       title: AppTexts.editProfile,
+        //       iconPath: AppAssets.editSvg,
+        //       isOutlined: true,
+        //       isActive: true,
+        //       isBefore: true,
+        //       iconHeight: 15.94.h,
+        //       iconWidth: 15.94.w,
+        //       mainAxisAlignment: MainAxisAlignment.center,
+        //     ),
+        //   ),
       ],
     );
   }

@@ -13,7 +13,6 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/local/add_politician/announce_candidacy_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/common_info_note.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
@@ -25,7 +24,7 @@ class PoliticianStats extends StatelessWidget {
   final AnnounceCandidacyModel? announceCandidacyModel;
   final bool? isPrivateView, isPosition, isPolitician, isOfficial, isEndorsed, isVolunteered;
   final int? isFollowed, isLiked;
-  final Function()? followOnTap, endorseOnTap, likeOnTap, becomeVolunteerOnTap, editProfileOnTap;
+  final Function()? followOnTap, endorseOnTap, likeOnTap, becomeVolunteerOnTap;
   final Function()? followerOnTap,
       endorsementOnTap,
       likesOnTap,
@@ -50,7 +49,6 @@ class PoliticianStats extends StatelessWidget {
     required this.likeOnTap,
     required this.becomeVolunteerOnTap,
     this.isPrivateView = true,
-    required this.editProfileOnTap,
     this.isPosition = true,
     this.isPolitician = true,
     this.followerOnTap,
@@ -280,22 +278,22 @@ class PoliticianStats extends StatelessWidget {
                   titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                   onTap: becomeVolunteerOnTap),
             ),
-          )
-        else
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-            child: MainButtonWithIcon(
-              onTap: editProfileOnTap,
-              title: AppTexts.editProfile,
-              iconPath: AppAssets.editSvg,
-              isOutlined: true,
-              isActive: true,
-              isBefore: true,
-              iconHeight: 15.94.h,
-              iconWidth: 15.94.w,
-              mainAxisAlignment: MainAxisAlignment.center,
-            ),
           ),
+        // else
+        //   Padding(
+        //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        //     child: MainButtonWithIcon(
+        //       onTap: editProfileOnTap,
+        //       title: AppTexts.editProfile,
+        //       iconPath: AppAssets.editSvg,
+        //       isOutlined: true,
+        //       isActive: true,
+        //       isBefore: true,
+        //       iconHeight: 15.94.h,
+        //       iconWidth: 15.94.w,
+        //       mainAxisAlignment: MainAxisAlignment.center,
+        //     ),
+        //   ),
         if ((isPrivateView ?? false) && isPolitician == true && isOfficial == false)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),

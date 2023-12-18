@@ -72,10 +72,10 @@ class HomeScreen extends StatelessWidget {
             WidgetSpacer(
               width: 16.w,
             ),
-            AppBarActionButton(onTap: () {}, svg: AppAssets.chatIcon),
-            WidgetSpacer(
-              width: 16.w,
-            )
+            // AppBarActionButton(onTap: () {}, svg: AppAssets.chatIcon),
+            // WidgetSpacer(
+            //   width: 16.w,
+            // )
           ],
           // bottom:
         ),

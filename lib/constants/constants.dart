@@ -11,6 +11,8 @@ const imagesBaseUrlTestingStaging = "http://dev.selectnelect.com/storage/";
 FollowUnFollowDataController followUnFollowDataController =
     Get.find<FollowUnFollowDataController>();
 
+const supportEmail = "support@sne.com";
+
 const kManRope = "manrope";
 const kRoboto = "roboto";
 const assetsImage = "assets/images/";
