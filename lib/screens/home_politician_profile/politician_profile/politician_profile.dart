@@ -38,8 +38,10 @@ import 'package:select_elect/utils/util.dart';
 class PoliticianProfile extends StatelessWidget {
   final bool? isPrivateView;
   final bool? fromProfile;
+  final bool fromCompare;
 
-  const PoliticianProfile({super.key, this.isPrivateView = false, this.fromProfile});
+  const PoliticianProfile(
+      {super.key, this.isPrivateView = false, this.fromProfile, required this.fromCompare});
 
   @override
   Widget build(BuildContext context) {
@@ -56,26 +58,28 @@ class PoliticianProfile extends StatelessWidget {
             centerTitle: false,
             actions: [
               if (isPrivateView == true) const PoliticianDrawer(),
-              GestureDetector(
-                onTap: () {
-                  homeController.updateCompareListFromPoliticians(Candidates(
-                      userId: politicianController.politicianDetail?.id,
-                      politicianDetail: politicianController.politicianDetail));
-                  if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ?? true) {
-                    Get.find<HomeController>().getPoliticiansToCompare(updatePage: false);
-                  }
-                  Get.toNamed(routeProfileCompare);
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.w),
-                  child: SvgPicture.asset(
-                    AppAssets.compare,
+              if (fromCompare == false)
+                GestureDetector(
+                  onTap: () {
+                    homeController.updateCompareListFromPoliticians(Candidates(
+                        userId: politicianController.politicianDetail?.id,
+                        politicianDetail: politicianController.politicianDetail));
+                    if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ?? true) {
+                      Get.find<HomeController>().getPoliticiansToCompare(updatePage: false);
+                    }
+                    Get.toNamed(routeProfileCompare);
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.w),
+                    child: SvgPicture.asset(
+                      AppAssets.compare,
+                    ),
                   ),
                 ),
-              ),
-              WidgetSpacer(
-                width: 12.w,
-              ),
+              if (fromCompare == false)
+                WidgetSpacer(
+                  width: 12.w,
+                ),
               SvgPicture.asset(
                 AppAssets.search,
               ),

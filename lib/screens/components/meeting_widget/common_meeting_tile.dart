@@ -12,6 +12,7 @@ class CommonMeetingTile extends StatelessWidget {
   final String meetingTitle, dateOrTime, imageUrl, hostName;
   final bool? isOnline;
   final String? meetingLink, venue;
+
   const CommonMeetingTile({
     super.key,
     required this.meetingTitle,

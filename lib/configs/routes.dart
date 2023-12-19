@@ -354,13 +354,12 @@ class Routes {
         name: routeHomePoliticianProfile,
         page: () => TKDismiss(
               PoliticianProfile(
-                isPrivateView: Get.arguments as bool,
-              ),
+                  isPrivateView: Get.arguments[0] as bool, fromCompare: Get.arguments[1] as bool),
             ),
         binding: BindingsBuilder(() {
           Get.lazyPut<PoliticianController>(
             () => PoliticianController(
-              isPrivateView: RxBool(Get.arguments as bool),
+              isPrivateView: RxBool(Get.arguments[0]),
             ),
           );
           Get.lazyPut<StatesController>(() => StatesController());

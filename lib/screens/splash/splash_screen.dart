@@ -170,7 +170,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                 log("id ${queryParams?['id']}");
                 await Get.find<PoliticianController>()
                     .getPoliticianDetailRequest(int.parse(queryParams!['id']!), isPrivate: false);
-                Get.toNamed(routeHomePoliticianProfile, arguments: false)
+                Get.toNamed(routeHomePoliticianProfile, arguments: [false, false])
                     ?.then((value) => Get.toNamed(routeOnBoarding));
               } catch (e) {
                 log("Exception in profile routing");

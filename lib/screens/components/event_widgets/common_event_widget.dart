@@ -45,7 +45,7 @@ class CommonEventWidget extends StatelessWidget {
       this.onEventEdit,
       this.isPrivate = false,
       this.onTap,
-      this.minusWidth = 0.0,
+      this.minusWidth,
       this.isGoing = 0});
 
   @override
@@ -135,7 +135,8 @@ class CommonEventWidget extends StatelessWidget {
                       WidgetSpacer(
                         width: 16.w,
                       ),
-                      Expanded(
+                      SizedBox(
+                        width: minusWidth ?? Get.width - 100.w,
                         child: Text(
                           location,
                           style: AppTextStyle.captionRegular,

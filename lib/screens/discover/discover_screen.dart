@@ -1,3 +1,4 @@
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -23,7 +24,6 @@ import 'package:select_elect/screens/components/event_widgets/common_event_widge
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
-import 'package:date_format/date_format.dart';
 
 class DiscoverScreen extends StatelessWidget {
   const DiscoverScreen({super.key});
@@ -927,7 +927,7 @@ class DiscoverScreen extends StatelessWidget {
                         ),
                         SizedBox(
                           height: 414.h,
-                          width: double.infinity,
+                          width: Get.width,
                           child: ListView.builder(
                             itemCount:
                                 discoverSearchController.discoverMainModel?.suggestedEvent!.length,

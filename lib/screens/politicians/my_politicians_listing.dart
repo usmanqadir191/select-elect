@@ -4,9 +4,9 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -54,14 +54,13 @@ class MyPoliticiansListing extends StatelessWidget {
                             return PoliticiansListingItem(
                               onPressed: () {
                                 politicianController.politicianDetail = null;
-                                politicianController
-                                    .clearLocaleExperiencesFormsAndListing();
+                                politicianController.clearLocaleExperiencesFormsAndListing();
                                 politicianController.getPoliticianDetailRequest(
                                     politicianController.globalPoliticians![index].id!,
                                     isPrivate: true);
 
                                 ///TODO of go to politician profile's private view
-                                Get.toNamed(routeHomePoliticianProfile, arguments: true);
+                                Get.toNamed(routeHomePoliticianProfile, arguments: [true, false]);
                               },
                               imagePath: politicianController
                                       .globalPoliticians?[index].page?.profileImage ??
@@ -70,24 +69,20 @@ class MyPoliticiansListing extends StatelessWidget {
                                   "${politicianController.globalPoliticians![index].firstName} ${politicianController.globalPoliticians![index].lastName}",
                               isImage: true,
                               errorImage: getFirstLetterOfNames(
-                                  politicianController
-                                          .globalPoliticians![index].firstName ??
-                                      "",
-                                  politicianController
-                                          .globalPoliticians![index].lastName ??
-                                      ""),
-                              subTitle: politicianController
-                                  .globalPoliticians?[index].page?.address,
-                              isPending: politicianController
-                                          .globalPoliticians?[index].page?.status ==
-                                      "non_verified"
-                                  ? true
-                                  : false,
-                              isVerified: politicianController
-                                          .globalPoliticians?[index].page?.isOfficial ==
-                                      1
-                                  ? true
-                                  : false,
+                                  politicianController.globalPoliticians![index].firstName ?? "",
+                                  politicianController.globalPoliticians![index].lastName ?? ""),
+                              subTitle:
+                                  politicianController.globalPoliticians?[index].page?.address,
+                              isPending:
+                                  politicianController.globalPoliticians?[index].page?.status ==
+                                          "non_verified"
+                                      ? true
+                                      : false,
+                              isVerified:
+                                  politicianController.globalPoliticians?[index].page?.isOfficial ==
+                                          1
+                                      ? true
+                                      : false,
                             );
                           }),
             ),

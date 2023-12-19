@@ -54,7 +54,7 @@ class MyEventTabs extends StatelessWidget {
                       eventImageHeight: 180.h,
                       margin: EdgeInsets.only(bottom: 12.h),
                       eventImageWidth: double.infinity,
-                      imageUrl: "",
+                      imageUrl: event.page?.bannerImage ?? "",
                       eventTitle: event.title!,
                       pageTitle: event.partyDetail?.name ?? "",
                       location: event.eventVenue?.address ?? "",

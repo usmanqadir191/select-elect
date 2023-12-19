@@ -52,9 +52,11 @@ class MeetingController extends GetxController {
           userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
       addListenerToManageScrolling(
           userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
+    } else {
+      getUserInvitedMeetingsListing();
     }
-    getUserInvitedMeetingsListing();
     addListenerToInvitedMeetingsScrollController();
+
     super.onInit();
   }
 
@@ -332,7 +334,7 @@ class MeetingController extends GetxController {
           queryParams: ApiHelper.getMeetingQueryParam(
         userId: userId,
         page: meetingPagination.currentPage,
-        perPage: 5,
+        perPage: 15,
       ));
       if (generalResponseModel?.status?.success == true) {
         if (updatePage == false) {
@@ -343,15 +345,11 @@ class MeetingController extends GetxController {
               .toList();
           upComingMeetings = List<GlobalMeetingModel>.from(
                   generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
-              .where((element) =>
-                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date, element.endTime) == false)
+              .where((element) => isExpired(element.date, element.endTime) == false)
               .toList();
           pastMeetings = List<GlobalMeetingModel>.from(
                   generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
-              .where((element) =>
-                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date, element.endTime) == true)
+              .where((element) => isExpired(element.date, element.endTime) == true)
               .toList();
           update();
         } else {
@@ -419,13 +417,13 @@ class MeetingController extends GetxController {
                   generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
               .where((element) =>
                   element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date!, null) == false)
+                  isExpired(element.date!, element.endTime) == false)
               .toList();
           pastMeetings = List<GlobalMeetingModel>.from(
                   generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
               .where((element) =>
                   element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date!, null) == true)
+                  isExpired(element.date!, element.endTime) == true)
               .toList();
           update();
         } else {
@@ -435,13 +433,13 @@ class MeetingController extends GetxController {
                   generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
               .where((element) =>
                   element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date, null) == false)
+                  isExpired(element.date, element.endTime) == false)
               .toList());
           pastMeetings?.addAll(List<GlobalMeetingModel>.from(
                   generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
               .where((element) =>
                   element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date, null) == true)
+                  isExpired(element.date, element.endTime) == true)
               .toList());
           update();
         }

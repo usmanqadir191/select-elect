@@ -8,9 +8,9 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 ///politicians listing
@@ -48,38 +48,30 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                 "You are not following to any politicians yet, Please go to discover section and follow the politicians you like",
                           ))
                       : ListView.builder(
-                          controller:
-                              politicianController.followingPoliticiansScrollController,
-                          itemCount:
-                              politicianController.followingPoliticians?.length ?? 0,
+                          controller: politicianController.followingPoliticiansScrollController,
+                          itemCount: politicianController.followingPoliticians?.length ?? 0,
                           padding: EdgeInsets.symmetric(horizontal: 12.w),
                           itemBuilder: (context, index) {
                             return Container(
                               margin: EdgeInsets.only(bottom: 12.h),
                               child: CommonDiscoverCard(
                                   isPolitician: true,
-                                  partyName: politicianController.followingPoliticians?[index].page?.partyAffiliationId != null &&
-                                          politicianController
-                                                  .followingPoliticians?[index]
-                                                  .page
+                                  partyName: politicianController.followingPoliticians?[index].page
+                                                  ?.partyAffiliationId !=
+                                              null &&
+                                          politicianController.followingPoliticians?[index].page
                                                   ?.partyAffiliationId
                                                   ?.toString() !=
                                               "0"
-                                      ? Get.find<AppConfigController>()
-                                          .getPartyNameFromId(politicianController
-                                              .followingPoliticians?[index]
-                                              .page
+                                      ? Get.find<AppConfigController>().getPartyNameFromId(
+                                          politicianController.followingPoliticians?[index].page
                                               ?.partyAffiliationId)
                                       : null,
-                                  name: politicianController.followingPoliticians?[index]
-                                          .page?.displayName ??
+                                  name: politicianController.followingPoliticians?[index].page?.displayName ??
                                       "",
                                   isFollowed: 1,
                                   followers: politicianController
-                                          .followingPoliticians?[index]
-                                          .page
-                                          ?.user
-                                          ?.followersCount
+                                          .followingPoliticians?[index].page?.user?.followersCount
                                           .toString() ??
                                       "0",
                                   imageUrl: politicianController.followingPoliticians?[index].profileImage ?? "",
@@ -87,24 +79,22 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                   about: politicianController.followingPoliticians?[index].page?.about,
                                   onTap: () {
                                     politicianController.politicianDetail = null;
-                                    politicianController
-                                        .clearLocaleExperiencesFormsAndListing();
+                                    politicianController.clearLocaleExperiencesFormsAndListing();
                                     politicianController.getPoliticianDetailRequest(
-                                        politicianController.followingPoliticians![index]
-                                            .page!.pageableId!,
+                                        politicianController
+                                            .followingPoliticians![index].page!.pageableId!,
                                         isPrivate: false);
                                     Get.toNamed(routeHomePoliticianProfile,
-                                        arguments: false);
+                                        arguments: [false, false]);
                                   },
                                   followOnTap: () {
                                     UserGlobal user =
                                         politicianController.followingPoliticians![index];
-                                    user.page = politicianController
-                                        .followingPoliticians![index].page!;
+                                    user.page =
+                                        politicianController.followingPoliticians![index].page!;
                                     followUnFollowDataController.followUnFollowOnTap(
                                         user, FollowablePlaces.politicianDetail,
-                                        pageType: PageTypeEnums.Politician,
-                                        isGeneralSearch: false);
+                                        pageType: PageTypeEnums.Politician, isGeneralSearch: false);
                                   }),
                             );
                           }),

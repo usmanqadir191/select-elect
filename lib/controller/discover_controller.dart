@@ -91,7 +91,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
     Get.find<PoliticianController>().currentPoliticianId.value = id;
     Get.find<PoliticianController>().currentPageId.value = pageId;
     Get.find<PoliticianController>().getPoliticianDetailRequest(id, isPrivate: false);
-    Get.toNamed(routeHomePoliticianProfile, arguments: !isPublicView)?.then((value) {
+    Get.toNamed(routeHomePoliticianProfile, arguments: [!isPublicView, false])?.then((value) {
       if (removeController!) {
         Get.delete<PoliticianController>();
       } else {

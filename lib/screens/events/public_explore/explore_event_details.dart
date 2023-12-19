@@ -81,7 +81,9 @@ class ExploreEventDetails extends StatelessWidget {
                         return [
                           SliverToBoxAdapter(
                               child: CommonEventDetailHeader(
-                            eventImage: '',
+                            eventImage: eventController
+                                    .eventsDetails.last.eventDetails?.page?.bannerImage ??
+                                "",
                             pageTitle: eventController
                                     .eventsDetails.last.eventDetails?.partyDetail?.name ??
                                 "",

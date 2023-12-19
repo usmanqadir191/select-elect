@@ -528,10 +528,11 @@ class EventController extends GetxController {
     Util.showLoading(AppTexts.pleaseWait);
     int? userId;
     if (eventsDetails.isNotEmpty) {
-      userId = eventsDetails.last.eventDetails!.page!.id!;
+      userId = eventsDetails.last.eventDetails!.id;
     } else {
-      if (eventsDataListing.isNotEmpty && (eventsDataListing.last.events?.isNotEmpty ?? false)) {}
-      userId = eventsDataListing.last.events?.last.page!.id!;
+      if (eventsDataListing.isNotEmpty && (eventsDataListing.last.events?.isNotEmpty ?? false)) {
+        userId = eventsDataListing.last.events?.last.id;
+      }
     }
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
@@ -546,14 +547,16 @@ class EventController extends GetxController {
                 .toString()
                 .replaceAll(ApiHelper().imagesBaseUrl, "");
           }
-          eventsDataListing.last.events?.every((element) {
-            if (element.id == eventsDetails.last.eventId) {
-              element.page?.bannerImage = generalResponseModel.data["banner_image_full_url"]
-                  .toString()
-                  .replaceAll(ApiHelper().imagesBaseUrl, "");
-            }
-            return true;
-          });
+          if (eventsDataListing.isNotEmpty) {
+            eventsDataListing.last.events?.every((element) {
+              if (element.id == userId) {
+                element.page?.bannerImage = generalResponseModel.data["banner_image_full_url"]
+                    .toString()
+                    .replaceAll(ApiHelper().imagesBaseUrl, "");
+              }
+              return true;
+            });
+          }
         }
         Util.dismiss();
         update();

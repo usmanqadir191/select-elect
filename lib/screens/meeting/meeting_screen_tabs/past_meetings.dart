@@ -55,7 +55,7 @@ class PastMeetings extends StatelessWidget {
                               ? true
                               : false,
                           meetingTitle: "${meetingController.pastMeetings?[index].meetingAgenda}",
-                          venue: meetingController.pastMeetings?[index].meetingVenue?.address,
+                          venue: meetingController.pastMeetings?[index].meetingVenue?.address ?? "",
                           meetingLink: meetingController.pastMeetings?[index].meetingLink,
                           dateOrTime:
                               "${functionToFormatTheDate(meetingController.pastMeetings?[index].createdAt ?? "", [

@@ -84,10 +84,13 @@ class HomeBallotCompareResult extends StatelessWidget {
                             );
                             Get.toNamed(
                               routeHomePoliticianProfile,
-                              arguments: homeController.compareResult.first.id! !=
-                                      Get.find<UserController>().userModel.value.id
-                                  ? false
-                                  : true,
+                              arguments: [
+                                homeController.compareResult.first.id! !=
+                                        Get.find<UserController>().userModel.value.id
+                                    ? false
+                                    : true,
+                                true
+                              ],
                             );
                           },
                           child: Column(
@@ -153,11 +156,13 @@ class HomeBallotCompareResult extends StatelessWidget {
                                         Get.find<UserController>().userModel.value.id
                                     ? false
                                     : true);
-                            Get.toNamed(routeHomePoliticianProfile,
-                                arguments: homeController.compareResult.last.id! !=
-                                        Get.find<UserController>().userModel.value.id
-                                    ? false
-                                    : true);
+                            Get.toNamed(routeHomePoliticianProfile, arguments: [
+                              homeController.compareResult.last.id! !=
+                                      Get.find<UserController>().userModel.value.id
+                                  ? false
+                                  : true,
+                              true
+                            ]);
                           },
                           child: Column(
                             children: [
