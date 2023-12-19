@@ -37,12 +37,13 @@ class EventRepository extends ApiHelper {
   ///
   ///Repo function to get events listing
   Future<GeneralResponseModel?> getEventsListingRepo(int? id,
-      {int page = 1, int isPublic = 1}) async {
+      {int page = 1, int isPublic = 1, int isGoing = 0}) async {
     try {
       dynamic resultData = await super.get(
           "get events list",
           Uri.parse("${super.getApiUrls()[getEvents]!}?user_id=$id").replace(
-              queryParameters: super.getEventsQueryParams(id, page: page, isPublic: isPublic)),
+              queryParameters:
+                  super.getEventsQueryParams(id, page: page, isPublic: isPublic, isGoing: isGoing)),
           super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {

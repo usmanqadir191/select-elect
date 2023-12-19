@@ -6,8 +6,8 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
-import 'package:select_elect/screens/meeting/general_meeting/past_meeting.dart';
-import 'package:select_elect/screens/meeting/general_meeting/upcoming_meeting.dart';
+import 'package:select_elect/screens/meeting/meeting_screen_tabs/past_meetings.dart';
+import 'package:select_elect/screens/meeting/meeting_screen_tabs/upcoming_meetings.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class GeneralUserMeetings extends StatelessWidget {
@@ -30,8 +30,8 @@ class GeneralUserMeetings extends StatelessWidget {
                   color: AppColors.background,
                   child: const TabBarView(
                     children: [
-                      UserUpcomingMeeting(),
-                      UserPastMeeting(),
+                      UpcomingMeeting(),
+                      PastMeetings(),
                     ],
                   ),
                 ),

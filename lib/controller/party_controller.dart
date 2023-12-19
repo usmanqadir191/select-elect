@@ -578,11 +578,6 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
               uploadProfileAndBannerImagesRequest(localAddParty.value,
                   fromProfile: true, type: type);
             }
-
-            // localAddParty.value.coverPhoto = File(value[0].path);
-
-            // uploadProfileAndBannerImagesRequest(localAddParty.value,
-            //     fromProfile: true, type: type);
           }
           Get.back();
         },
@@ -596,10 +591,6 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
               localAddParty.value.coverPhoto!.path.isNotEmpty) {
             uploadProfileAndBannerImagesRequest(localAddParty.value, fromProfile: true, type: type);
           }
-
-          //
-          // uploadProfileAndBannerImagesRequest(localAddParty.value,
-          //     fromProfile: true, type: type);
         }
         Get.back();
         return null;

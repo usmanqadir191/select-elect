@@ -160,7 +160,7 @@ class MemberController extends GetxController {
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().getMemberVolunteer(pageId ?? "");
       if (generalResponseModel?.status?.success == true) {
-        globalMemberList = [];
+        globalMemberList ??= [];
         globalMemberList = List<GlobalMemberModel>.from(
                 generalResponseModel?.data.map((e) => GlobalMemberModel.fromJson(e)))
             .where((element) => element.membersPivot != null)

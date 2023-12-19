@@ -1016,10 +1016,10 @@ const List<Tab> manageJobDetailTabs = [
 ];
 const List<Tab> meetingTabs = [
   Tab(
-    child: Text(AppTexts.upcoming),
+    child: Text(AppTexts.manage),
   ),
   Tab(
-    child: Text(AppTexts.manage),
+    child: Text(AppTexts.upcoming),
   ),
   Tab(
     child: Text(AppTexts.past),

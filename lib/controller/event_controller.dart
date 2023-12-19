@@ -2,8 +2,10 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -24,12 +26,14 @@ class EventController extends GetxController {
   RxInt currentStep = 1.obs;
   int? userId;
   List<GlobalEventModel>? exploreEventsListing;
+  List<GlobalEventModel>? goingEventsListing;
   GlobalKey<FormState> eventDetailFormKey = GlobalKey();
   GlobalKey<FormState> eventScheduleFormKey = GlobalKey();
   Rx<LocalAddEvent> localAddEvent = LocalAddEvent().obs;
   TextEditingController addressSearchController = TextEditingController();
   GlobalPaginationModel exploreEventsListingPagination = GlobalPaginationModel();
-  ScrollController exploreEventsScrollController = ScrollController();
+  GlobalPaginationModel goingEventsListingPagination = GlobalPaginationModel();
+  ScrollController goingEventsScrollController = ScrollController();
   TextEditingController eventStartDate = TextEditingController();
   TextEditingController eventEndDate = TextEditingController();
   TextEditingController startTime = TextEditingController();
@@ -53,13 +57,15 @@ class EventController extends GetxController {
         eventsScrollController: ScrollController()));
     if (isPage == true) {
       Get.toNamed(routeEventScreen, arguments: eventsDataListing.length - 1)?.then((value) {
-        eventsDataListing.removeLast();
-        if (eventsDataListing.isEmpty) {
-          Get.delete<EventController>();
-        } else {
-          userId = eventsDataListing.last.userId;
-        }
-        update();
+        Future.delayed(const Duration(milliseconds: 150), () {
+          eventsDataListing.removeLast();
+          if (eventsDataListing.isEmpty) {
+            Get.delete<EventController>();
+          } else {
+            userId = eventsDataListing.last.userId;
+          }
+          update();
+        });
       });
     } else {
       Get.toNamed(routeExploreEvent, arguments: eventsDataListing.length - 1)?.then((value) {
@@ -75,8 +81,13 @@ class EventController extends GetxController {
       });
     }
     getEventsListingRequest(userId, updatePage: false, isPublic: 0);
-    if (exploreEventsListing == null || exploreEventsListing!.isEmpty) {
-      getEventsListingRequest(null, updatePage: false, isPublic: 1);
+    if (userId == Get.find<UserController>().userModel.value.id) {
+      if (exploreEventsListing == null || exploreEventsListing!.isEmpty) {
+        getEventsListingRequest(null, updatePage: false, isPublic: 1);
+      }
+      if (goingEventsListing == null || goingEventsListing!.isEmpty) {
+        getEventsListingRequest(null, updatePage: false, isPublic: 1, isGoing: 1);
+      }
     }
   }
 
@@ -89,7 +100,7 @@ class EventController extends GetxController {
         timelinePagination: GlobalPaginationModel(),
         timelineScrollController: ScrollController()));
     Get.toNamed(routeExploreEventDetail, arguments: eventsDataListing.length - 1)?.then((value) {
-      Future.delayed(const Duration(milliseconds: 150), () {
+      Future.delayed(const Duration(milliseconds: 400), () {
         eventsDetails.removeLast();
       });
       update();
@@ -210,6 +221,45 @@ class EventController extends GetxController {
     }
   }
 
+  ///function to pick events cover picker
+  ///
+  ///change cover picture on tap
+  ///
+  pickCoverPicture() {
+    localAddEvent.value = LocalAddEvent();
+    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false).then((value) async {
+        if (value != null) {
+          localAddEvent.value.coverPhoto = await Util().cropImage(value[0], true, false);
+          if (localAddEvent.value.coverPhoto != null &&
+              localAddEvent.value.coverPhoto!.path.isNotEmpty) {
+            uploadProfileAndBannerImagesRequest(localAddEvent.value, fromProfile: true);
+          }
+
+          //localPoliticianModel.value.coverPhoto = File(value[0].path);
+        }
+        Get.back();
+      });
+    }, () async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false).then((value) async {
+        if (value != null) {
+          localAddEvent.value.coverPhoto = await Util().cropImage(value[0], true, false);
+          if (localAddEvent.value.coverPhoto != null &&
+              localAddEvent.value.coverPhoto!.path.isNotEmpty) {
+            uploadProfileAndBannerImagesRequest(localAddEvent.value, fromProfile: true);
+          }
+        }
+        Get.back();
+        return null;
+      });
+    }, removeOnTap: () {
+      Get.back();
+      Get.put(CommonApiController());
+      Get.find<CommonApiController>().removePagesProfileOrBannerImagesRequest(
+          eventsDetails.last.eventId, 0, 1, PageTypeEnums.Event);
+    });
+  }
+
 /*
   \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
   //---------------------------  EVENT REPO/API FUNCTIONS    ---------------------------\\
@@ -248,25 +298,45 @@ class EventController extends GetxController {
   ///Function to get events listing
   ///
   /// Controller function to get events listing of any user or page
-  getEventsListingRequest(int? id, {bool updatePage = false, int isPublic = 1}) async {
+  getEventsListingRequest(int? id,
+      {bool updatePage = false, int isPublic = 1, int isGoing = 0}) async {
     try {
+      int page = 1;
       if (updatePage == true) {
-        exploreEventsListingPagination.currentPage =
-            exploreEventsListingPagination.currentPage! + 1;
+        if (isGoing == 0) {
+          page = exploreEventsListingPagination.currentPage! + 1;
+        } else {
+          page = goingEventsListingPagination.currentPage! + 1;
+        }
       }
-      GeneralResponseModel? generalResponseModel =
-          await EventRepository().getEventsListingRepo(id, isPublic: isPublic);
+      GeneralResponseModel? generalResponseModel = await EventRepository()
+          .getEventsListingRepo(id, isPublic: isPublic, isGoing: isGoing, page: page);
       if (generalResponseModel?.status?.success == true) {
         if (isPublic == 1) {
           if (updatePage) {
-            exploreEventsListing ??= [];
-            exploreEventsListing?.addAll(List<GlobalEventModel>.from(
-                generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList());
+            if (isGoing == 0) {
+              exploreEventsListing ??= [];
+              exploreEventsListing?.addAll(List<GlobalEventModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList());
+            } else {
+              goingEventsListing ??= [];
+              goingEventsListing?.addAll(List<GlobalEventModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList());
+            }
           } else {
-            exploreEventsListing = List<GlobalEventModel>.from(
-                generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList();
+            if (isGoing == 0) {
+              exploreEventsListing = List<GlobalEventModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList();
+            } else {
+              goingEventsListing = List<GlobalEventModel>.from(
+                  generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList();
+            }
           }
-          exploreEventsListingPagination = generalResponseModel!.globalPaginationModel!;
+          if (isGoing == 0) {
+            exploreEventsListingPagination = generalResponseModel!.globalPaginationModel!;
+          } else {
+            goingEventsListingPagination = generalResponseModel!.globalPaginationModel!;
+          }
         } else {
           if (updatePage) {
             eventsDataListing.last.events ??= [];
@@ -291,6 +361,7 @@ class EventController extends GetxController {
     }
     eventsDataListing.last.events ??= [];
     exploreEventsListing ??= [];
+    goingEventsListing ??= [];
     update();
   }
 
@@ -447,5 +518,59 @@ class EventController extends GetxController {
     }
     followers ??= [];
     update();
+  }
+
+  ///upload event's cover pick
+  ///
+
+  Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(LocalAddEvent localAddEvent,
+      {String type = "Event", bool? fromProfile = false}) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    int? userId;
+    if (eventsDetails.isNotEmpty) {
+      userId = eventsDetails.last.eventDetails!.page!.id!;
+    } else {
+      if (eventsDataListing.isNotEmpty && (eventsDataListing.last.events?.isNotEmpty ?? false)) {}
+      userId = eventsDataListing.last.events?.last.page!.id!;
+    }
+    try {
+      GeneralResponseModel? generalResponseModel = await CommonRepository()
+          .uploadProfileOrBannerImagesRepo(
+              userId!.toString(), null, localAddEvent.coverPhoto, type);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        if (generalResponseModel.data["banner_image_full_url"]?.toString().isNotEmpty ?? false) {
+          if (eventsDetails.isNotEmpty) {
+            eventsDetails.last.eventDetails?.page?.bannerImage = generalResponseModel
+                .data["banner_image_full_url"]
+                .toString()
+                .replaceAll(ApiHelper().imagesBaseUrl, "");
+          }
+          eventsDataListing.last.events?.every((element) {
+            if (element.id == eventsDetails.last.eventId) {
+              element.page?.bannerImage = generalResponseModel.data["banner_image_full_url"]
+                  .toString()
+                  .replaceAll(ApiHelper().imagesBaseUrl, "");
+            }
+            return true;
+          });
+        }
+        Util.dismiss();
+        update();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log(e.toString());
+      Util.dismiss();
+      return null;
+    }
   }
 }

@@ -1,5 +1,6 @@
 // ignore_for_file: unnecessary_new
 
+import 'package:select_elect/model/global/event_models/event_venue.dart';
 import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
@@ -20,7 +21,7 @@ class GlobalMeetingModel {
   List<MeetingMembers>? meetingMembers;
   List<MeetingMembers>? volunteers;
   List<Medias>? attachments;
-  String? meetingVenue;
+  EventVenue? meetingVenue;
   String? createdAt;
   String? updatedAt;
 
@@ -80,7 +81,8 @@ class GlobalMeetingModel {
         attachments?.add(Medias.fromJson(v));
       });
     }
-    meetingVenue = json['meeting_venue'];
+    meetingVenue =
+        json['meeting_venue'] != null ? EventVenue.fromJson(json['meeting_venue']) : null;
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }
@@ -105,7 +107,7 @@ class GlobalMeetingModel {
     }
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
-    data['meeting_venue'] = meetingVenue;
+    data['meeting_venue'] = meetingVenue?.toJson();
     return data;
   }
 }

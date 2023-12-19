@@ -50,12 +50,10 @@ class AddNewEvent extends StatelessWidget {
                     if (eventController.currentStep.value == 1) {
                       Get.back();
                     } else {
-                      eventController
-                          .updateStep(eventController.currentStep.value - 1);
+                      eventController.updateStep(eventController.currentStep.value - 1);
                     }
                   } else {
-                    eventController
-                        .updateStep(eventController.currentStep.value - 1);
+                    eventController.updateStep(eventController.currentStep.value - 1);
                   }
                 },
                 showBackButton: true,
@@ -63,65 +61,53 @@ class AddNewEvent extends StatelessWidget {
                 actions: [
                   Center(
                     child: Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                       child: MainButton(
                           onTap: () async {
-                            if (eventController.checkForAddNewEvent() ==
-                                AppTexts.next) {
+                            if (eventController.checkForAddNewEvent() == AppTexts.next) {
                               if (eventController.currentStep.value == 1 ||
                                   eventController.currentStep.value == 2) {
                                 if (eventController.currentStep.value == 1) {
-                                  if (eventController
-                                      .addressSearchController.text.isEmpty) {
-                                    Util.showErrorSnackBar(
-                                        AppTexts.addressIsRequired);
+                                  if (eventController.addressSearchController.text.isEmpty) {
+                                    Util.showErrorSnackBar(AppTexts.addressIsRequired);
                                   } else {
-                                    if (eventController
-                                        .validateEventDetailsForm()) {
-                                      eventController.updateStep(
-                                          eventController.currentStep.value +
-                                              1);
+                                    if (eventController.validateEventDetailsForm()) {
+                                      eventController
+                                          .updateStep(eventController.currentStep.value + 1);
                                     }
                                   }
-                                } else if (eventController.currentStep.value ==
-                                    2) {
-                                  if (eventController
-                                      .validateEventScheduleForm()) {
+                                } else if (eventController.currentStep.value == 2) {
+                                  if (eventController.validateEventScheduleForm()) {
                                     GeneralResponseModel? response =
                                         await eventController.createNewEvent(
                                             eventController.localAddEvent.value,
                                             eventController.userId!);
                                     if (response?.status?.success == true) {
-                                      eventController.updateStep(
-                                          eventController.currentStep.value +
-                                              1);
+                                      eventController
+                                          .updateStep(eventController.currentStep.value + 1);
                                     }
                                   }
                                 } else {
                                   log("here");
-                                  eventController.updateStep(
-                                      eventController.currentStep.value + 1);
+                                  eventController.updateStep(eventController.currentStep.value + 1);
                                 }
-                              } else if (eventController.currentStep.value ==
-                                  3) {
-                                log("here1");
-                                eventController.updateStep(
-                                    eventController.currentStep.value + 1);
                               }
                             } else {
                               log("submit");
-                              Get.toNamed(routeEventAddedSuccess);
+                              GeneralResponseModel? response =
+                                  await eventController.uploadProfileAndBannerImagesRequest(
+                                      eventController.localAddEvent.value);
+                              if (response?.status?.success == true) {
+                                eventController.currentStep.value = 1;
+                                Get.toNamed(routeEventAddedSuccess);
+                              }
                             }
                           },
-                          padding: EdgeInsets.symmetric(
-                              vertical: 6.h, horizontal: 12.w),
+                          padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                           textColor: AppColors.white,
                           isActive: true,
-                          titleStyle: AppTextStyle.bodySmallBold
-                              .copyWith(color: AppColors.white),
-                          title: eventController.checkForAddNewEvent() ??
-                              AppTexts.next),
+                          titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                          title: eventController.checkForAddNewEvent() ?? AppTexts.next),
                     ),
                   )
                 ]),
@@ -131,9 +117,7 @@ class AddNewEvent extends StatelessWidget {
                   SizedBox(
                     height: 10.h,
                   ),
-                  CustomStepper(
-                      totalSteps: 3,
-                      currentStep: eventController.currentStep.value),
+                  CustomStepper(totalSteps: 3, currentStep: eventController.currentStep.value),
                   if (eventController.currentStep.value == 1)
                     const Expanded(
                         child: EventBasicInfo(

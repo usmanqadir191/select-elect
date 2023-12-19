@@ -883,9 +883,11 @@ class Routes {
       page: () => const TKDismiss(CreateMeeting()),
     ),
     GetPage(
-      name: routeAddInvitees,
-      page: () => const TKDismiss(AddInvites()),
-    ),
+        name: routeAddInvitees,
+        page: () => const TKDismiss(AddInvites()),
+        binding: BindingsBuilder(() {
+          Get.put(MemberController());
+        })),
     GetPage(
       name: routeInvitationSentSuccess,
       page: () => const TKDismiss(InvitationSentSuccessfully()),

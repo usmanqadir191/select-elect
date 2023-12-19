@@ -12,12 +12,12 @@ import 'package:select_elect/model/global/timeline_models/global_timeline_model.
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
-class PollSample extends StatefulWidget {
+class PollChildWidget extends StatefulWidget {
   final List<PollOption> pollOptions;
   final GlobalTimelineModel? globalTimelineModel;
   final Function(PollOption)? onVote;
 
-  const PollSample({
+  const PollChildWidget({
     super.key,
     this.globalTimelineModel,
     required this.pollOptions,
@@ -25,10 +25,10 @@ class PollSample extends StatefulWidget {
   });
 
   @override
-  State<PollSample> createState() => _PollSampleState();
+  State<PollChildWidget> createState() => _PollChildWidgetState();
 }
 
-class _PollSampleState extends State<PollSample> {
+class _PollChildWidgetState extends State<PollChildWidget> {
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -54,8 +54,7 @@ class _PollSampleState extends State<PollSample> {
                   ),
                   Text(
                     AppTexts.thisPollHasEnded,
-                    style: AppTextStyle.bodySmallRegular
-                        .copyWith(color: AppColors.generalPrimary),
+                    style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalPrimary),
                   ),
                 ],
               ),
@@ -104,11 +103,13 @@ class _PollSampleState extends State<PollSample> {
                       //  width: 350.w,
                       padding: EdgeInsets.zero,
                       lineHeight: 48.h,
-                      percent: widget.globalTimelineModel!.pollModel!.poleAnswers!
-                              .where((element) => element.isVoted == 1)
-                              .isNotEmpty
-                          ? pollOption.votes /
-                              (widget.globalTimelineModel?.votesCount ?? 0)
+                      percent: (widget.globalTimelineModel!.pollModel!.poleAnswers!
+                                      .where((element) => element.isVoted == 1)
+                                      .isNotEmpty ||
+                                  isExpired(widget.globalTimelineModel!.expirationDate!,
+                                      widget.globalTimelineModel!.expirationTime!)) &&
+                              ((widget.globalTimelineModel?.votesCount ?? 0) > 0)
+                          ? pollOption.votes / (widget.globalTimelineModel?.votesCount ?? 0)
                           : 0.0,
                       animation: true,
                       backgroundColor: Colors.white,
@@ -122,7 +123,11 @@ class _PollSampleState extends State<PollSample> {
                                       .toString() ==
                                   pollOption.id
                           ? AppColors.primary100
-                          : AppColors.generalBG1,
+                          : isExpired(widget.globalTimelineModel!.expirationDate!,
+                                      widget.globalTimelineModel!.expirationTime!) &&
+                                  pollOption.votes > 0
+                              ? AppColors.generalBG1
+                              : AppColors.generalBG1,
                       barRadius: Radius.circular(7.r),
                       center: Container(
                         width: double.infinity,

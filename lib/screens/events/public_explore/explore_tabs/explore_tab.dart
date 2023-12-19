@@ -25,61 +25,117 @@ class ExploreTab extends StatelessWidget {
           // padding: EdgeInsets.symmetric(horizontal: 16.w),
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            GestureDetector(
-              onTap: () {
-                ///:-Todo See All
-              },
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      AppTexts.eventsYourAreGoingTo,
-                      style: AppTextStyle.headingH6,
-                    ),
-                    Text(
-                      AppTexts.seeAll,
-                      style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.secondary500),
-                    ),
-                  ],
+            if (eventsController.goingEventsListing == null ||
+                eventsController.goingEventsListing!.isNotEmpty)
+              WidgetSpacer(
+                height: 16.h,
+              ),
+            if (eventsController.goingEventsListing == null ||
+                eventsController.goingEventsListing!.isNotEmpty)
+              GestureDetector(
+                onTap: () {
+                  ///:-Todo See All
+                },
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        AppTexts.eventsYourAreGoingTo,
+                        style: AppTextStyle.headingH6,
+                      ),
+                      Text(
+                        AppTexts.seeAll,
+                        style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.secondary500),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            SizedBox(
-              height: 414.h,
-              width: Get.width,
-              child: ListView.builder(
-                itemCount: 5,
-                shrinkWrap: false,
-                scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.only(left: 16.w, right: 16.w),
-                physics: const BouncingScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    onTap: () {
-                      // Get.toNamed(routeExploreEventDetail);
-                      ///TODO of going events on tap
-                    },
-                    child: CommonEventWidget(
-                        minusWidth: Get.width - 130.w,
-                        imageUrl: "",
-                        eventTitle: "Event Title",
-                        pageTitle: "DEMOCRATS",
-                        location: "Lawrence,Kansas",
-                        dateTime: "Starts 23 Oct at 12:00 PM",
-                        hostName: "Host Name",
-                        hostImageUrl: ""),
-                  );
-                },
+            if (eventsController.goingEventsListing == null ||
+                eventsController.goingEventsListing!.isNotEmpty)
+              WidgetSpacer(
+                height: 16.h,
               ),
-            ),
+            if (eventsController.goingEventsListing == null ||
+                eventsController.goingEventsListing!.isNotEmpty)
+              SizedBox(
+                height: eventsController.goingEventsListing == null ||
+                        eventsController.goingEventsListing!.isEmpty
+                    ? 100.h
+                    : 414.h,
+                width: Get.width,
+                child: eventsController.goingEventsListing == null
+                    ? const ListViewShimmer(
+                        totalItems: 4,
+                      )
+                    : eventsController.goingEventsListing!.isEmpty
+                        ? const Center(
+                            child: NoDataFound(
+                                title: AppTexts.noEventsFound,
+                                subTitle: AppTexts.noMeetingsDescription),
+                          )
+                        : ListView.builder(
+                            itemCount: eventsController.goingEventsListing?.length ?? 0,
+                            shrinkWrap: false,
+                            scrollDirection: Axis.horizontal,
+                            padding: EdgeInsets.only(left: 16.w, right: 16.w),
+                            physics: const BouncingScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              GlobalEventModel event =
+                                  eventsController.exploreEventsListing![index];
+                              List<String> dateSplit = event.startDate!.split("-");
+                              List<String> timeSplit = event.startTime!.split(":");
+                              DateTime date = DateTime(int.parse(dateSplit[0]),
+                                  int.parse(dateSplit[1]), int.parse(dateSplit[2]));
+                              DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
+                                  int.parse(timeSplit[1]), int.parse(timeSplit[2]));
+                              return GestureDetector(
+                                onTap: () {
+                                  // Get.toNamed(routeExploreEventDetail);
+                                  ///TODO of going events on tap
+                                },
+                                child: CommonEventWidget(
+                                  eventImageHeight: 180.h,
+                                  margin: EdgeInsets.only(bottom: 12.h),
+                                  eventImageWidth: double.infinity,
+                                  imageUrl: "",
+                                  eventTitle: event.title!,
+                                  pageTitle: event.partyDetail?.name ?? "",
+                                  location: event.eventVenue?.address ?? "",
+                                  dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
+                                        dd,
+                                        " ",
+                                        M
+                                      ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
+                                  hostName:
+                                      "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
+                                  buttonWidth: double.infinity,
+                                  hostImageUrl: event.user?.profileImage ?? "",
+                                  isPrivate: event.user?.id ==
+                                      Get.find<UserController>().userModel.value.id,
+                                  onEventEdit: () {
+                                    ///TODO of event edit
+                                  },
+                                  isGoing: event.isGoing == true ? 1 : 0,
+                                  onGoingTap: () async {
+                                    bool? response = await eventsController.sendEventGoingRequest(
+                                        event.id!, event.isGoing == true ? 0 : 1);
+                                    if (response == true) {
+                                      eventsController.exploreEventsListing![index].isGoing =
+                                          event.isGoing == true ? false : true;
+                                      eventsController.update();
+                                    }
+                                  },
+                                  onTap: () {
+                                    eventsController.goToEventDetail(event.id!);
+                                  },
+                                ),
+                              );
+                            },
+                          ),
+              ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(

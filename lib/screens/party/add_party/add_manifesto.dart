@@ -109,12 +109,12 @@ class AddPartyManifesto extends StatelessWidget {
                               partyController.localAddParty.value.manifesto == null
                                   ? partyController.partyDetail!.manifesto
                                       .toString()
-                                      .split("\/")
+                                      .split("/")
                                       .toList()
                                       .last
                                   : partyController.localAddParty.value.manifesto!.path
                                       .toString()
-                                      .split("\/")
+                                      .split("/")
                                       .toList()
                                       .last,
                               style: AppTextStyle.bodySmallRegular,

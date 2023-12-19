@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/common_event_button.dart';
+import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
@@ -131,8 +132,7 @@ class CommonEventWidget extends StatelessWidget {
                       WidgetSpacer(
                         width: 16.w,
                       ),
-                      SizedBox(
-                        width: minusWidth ?? Get.width - 100.w,
+                      Expanded(
                         child: Text(
                           location,
                           style: AppTextStyle.captionRegular,
@@ -190,11 +190,17 @@ class CommonEventWidget extends StatelessWidget {
                     height: 16.h,
                   ),
                   if (isPrivate == false)
-                    SizedBox(
-                      width: buttonWidth ?? 300.w,
-                      child: CommonEventButton(
+                    if (isGoing == 0)
+                      MainButton(
+                        width: Get.width,
                         onTap: onGoingTap,
-                        title: isGoing == 0 ? AppTexts.notGoing : AppTexts.going,
+                        title: AppTexts.going,
+                        isActive: true,
+                      )
+                    else
+                      CommonEventButton(
+                        onTap: onGoingTap,
+                        title: AppTexts.going,
                         iconPath: AppAssets.checkRadioFilled,
                         color: AppColors.primary100,
                         isActive: true,
@@ -202,8 +208,7 @@ class CommonEventWidget extends StatelessWidget {
                         iconHeight: 15.94.h,
                         iconWidth: 15.94.w,
                         mainAxisAlignment: MainAxisAlignment.center,
-                      ),
-                    )
+                      )
                   else
                     MainButtonWithIcon(
                       onTap: onEventEdit,

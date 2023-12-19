@@ -71,7 +71,8 @@ class MyEvents extends StatelessWidget {
                         hostName: "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
                         buttonWidth: double.infinity,
                         hostImageUrl: event.user?.profileImage ?? "",
-                        isPrivate: event.user?.id == Get.find<UserController>().userModel.value.id,
+                        isPrivate:
+                            event.page?.createdBy == Get.find<UserController>().userModel.value.id,
                         onEventEdit: () {
                           ///TODO of event edit
                         },

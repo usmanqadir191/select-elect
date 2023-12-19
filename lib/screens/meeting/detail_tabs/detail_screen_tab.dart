@@ -73,7 +73,7 @@ class DetailScreenTab extends StatelessWidget {
                                       style: AppTextStyle.bodyNormalRegular,
                                     )
                                   : Text(
-                                      meetingController.meetingDetails?.meetingVenue ?? "",
+                                      meetingController.meetingDetails?.meetingVenue?.address ?? "",
                                       style: AppTextStyle.bodyNormalRegular,
                                     ),
                             ],

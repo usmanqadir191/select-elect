@@ -45,23 +45,18 @@ class PastMeetings extends StatelessWidget {
                         if (meetingController.meetingDetails?.id !=
                             meetingController.pastMeetings![index].id) {
                           meetingController.meetingDetails = null;
-                          meetingController.getMeetingDetails(
-                              meetingController.pastMeetings![index].id!);
+                          meetingController
+                              .getMeetingDetails(meetingController.pastMeetings![index].id!);
                         }
                         Get.toNamed(routeMeetingDetail);
                       },
                       child: CommonMeetingTile(
-                          isOnline: meetingController
-                                      .pastMeetings?[index].meetingLink !=
-                                  null
+                          isOnline: meetingController.pastMeetings?[index].meetingLink != null
                               ? true
                               : false,
-                          meetingTitle:
-                              "${meetingController.pastMeetings?[index].meetingAgenda}",
-                          venue: meetingController
-                              .pastMeetings?[index].meetingLink,
-                          meetingLink: meetingController
-                              .pastMeetings?[index].meetingLink,
+                          meetingTitle: "${meetingController.pastMeetings?[index].meetingAgenda}",
+                          venue: meetingController.pastMeetings?[index].meetingVenue?.address,
+                          meetingLink: meetingController.pastMeetings?[index].meetingLink,
                           dateOrTime:
                               "${functionToFormatTheDate(meetingController.pastMeetings?[index].createdAt ?? "", [
                                 "dd",

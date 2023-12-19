@@ -15,6 +15,7 @@ import '../../../../helpers/app_assets.dart';
 
 class EventCoverPhoto extends StatelessWidget {
   final bool? showAppBar;
+
   const EventCoverPhoto({super.key, this.showAppBar});
 
   @override
@@ -68,8 +69,7 @@ class EventCoverPhoto extends StatelessWidget {
                       child: CommonIconButton(
                         onTap: () {
                           Util.editProfilePicture(AppTexts.editProfilePicture, () async {
-                            List<XFile>? images =
-                                await Util.pickImage(source: ImageSource.camera);
+                            List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
                               eventController.localAddEvent.value.coverPhoto =
@@ -77,8 +77,7 @@ class EventCoverPhoto extends StatelessWidget {
                               eventController.update();
                             }
                           }, () async {
-                            List<XFile>? images =
-                                await Util.pickImage(source: ImageSource.gallery);
+                            List<XFile>? images = await Util.pickImage(source: ImageSource.gallery);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
                               eventController.localAddEvent.value.coverPhoto =
@@ -86,15 +85,13 @@ class EventCoverPhoto extends StatelessWidget {
                               eventController.update();
                             }
                           },
-                              removeOnTap:
-                                  eventController.localAddEvent.value.coverPhoto != null
-                                      ? () {
-                                          eventController.localAddEvent.value.coverPhoto =
-                                              null;
-                                          Get.back();
-                                          eventController.update();
-                                        }
-                                      : null);
+                              removeOnTap: eventController.localAddEvent.value.coverPhoto != null
+                                  ? () {
+                                      eventController.localAddEvent.value.coverPhoto = null;
+                                      Get.back();
+                                      eventController.update();
+                                    }
+                                  : null);
                         },
                         svg: AppAssets.camera,
                         boxShape: BoxShape.circle,

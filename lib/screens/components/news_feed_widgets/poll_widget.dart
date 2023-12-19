@@ -12,7 +12,7 @@ class PollWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PollSample(
+    return PollChildWidget(
       globalTimelineModel: globalTimelineModel,
       pollOptions: List<PollOption>.from(
         globalTimelineModel.pollModel!.poleAnswers!.map(

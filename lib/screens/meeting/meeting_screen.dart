@@ -18,6 +18,7 @@ import 'package:select_elect/utils/extra_function.dart';
 
 class MeetingScreen extends StatelessWidget {
   final bool? isPrivate;
+
   const MeetingScreen({super.key, this.isPrivate});
 
   @override
@@ -66,8 +67,8 @@ class MeetingScreen extends StatelessWidget {
                 color: AppColors.background,
                 child: const TabBarView(
                   children: [
-                    UpcomingMeeting(),
                     ManageMeeting(),
+                    UpcomingMeeting(),
                     PastMeetings(),
                   ],
                 ),

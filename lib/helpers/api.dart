@@ -883,6 +883,7 @@ class ApiHelper {
     int? page,
     int? perPage = 15,
     int isPublic = 1,
+    int isGoing = 0,
   }) {
     Map<String, String> params = {};
     params.addAll(defaultQueryParams);
@@ -899,6 +900,9 @@ class ApiHelper {
     }
     if (perPage != null) {
       params.update("perPage", (value) => perPage.toString());
+    }
+    if (isGoing == 1) {
+      params.addAll({"is_going": isGoing.toString()});
     }
     return params;
   }

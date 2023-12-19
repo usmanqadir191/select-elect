@@ -20,7 +20,7 @@ class MeetingRepository extends ApiHelper {
         "description": localMeetingModel.description ?? "",
       };
       fields.addAll(
-        {"address": ""},
+        {"address": localMeetingModel.venue ?? ""},
       );
       if (localMeetingModel.venue != null) {
         fields.addAll(
