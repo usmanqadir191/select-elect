@@ -972,72 +972,27 @@ class DiscoverScreen extends StatelessWidget {
                                           " ",
                                           M
                                         ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
-                                    isGoing: 1,
+                                    isGoing: event.isGoing == true ? 1 : 0,
                                     hostName: "Host Name",
                                     hostImageUrl: "",
                                     isPrivate: false,
                                     onGoingTap: () async {
-                                      bool? response = await Get.find<EventController>()
-                                          .sendEventGoingRequest(
-                                              event.id!, event.isGoing == true ? 0 : 1);
-                                      if (response == true) {
-                                        discoverSearchController
-                                            .discoverMainModel
-                                            ?.suggestedEvent![index]
-                                            .eventModel!
-                                            .isGoing = event.isGoing == true ? false : true;
-                                        Get.find<EventController>().update();
+                                      Get.put(EventController());
+                                      if (Get.isRegistered<EventController>()) {
+                                        bool? response = await Get.find<EventController>()
+                                            .sendEventGoingRequest(
+                                                event.id!, event.isGoing == true ? 0 : 1);
+                                        if (response == true) {
+                                          discoverSearchController
+                                              .discoverMainModel
+                                              ?.suggestedEvent![index]
+                                              .eventModel!
+                                              .isGoing = event.isGoing == true ? false : true;
+                                          Get.find<EventController>().update();
+                                        }
                                       }
                                     }),
                               );
-                              // return Container(
-                              //   margin: EdgeInsets.only(left: 16.w),
-                              //   child: CommonDiscoverCard(
-                              //     isPolitician: false,
-                              //     partyName: discoverSearchController.discoverMainModel
-                              //             ?.suggestedVendors?[index].details?.name ??
-                              //         "",
-                              //     name: discoverSearchController.discoverMainModel
-                              //             ?.suggestedVendors?[index].details?.name ??
-                              //         "",
-                              //     followers: discoverSearchController.discoverMainModel
-                              //             ?.suggestedVendors?[index].page?.user?.followersCount
-                              //             ?.toString() ??
-                              //         "0",
-                              //     isFollowed: discoverSearchController.discoverMainModel
-                              //                 ?.suggestedVendors?[index].page?.user?.isFollowed ==
-                              //             true
-                              //         ? 1
-                              //         : 0,
-                              //     followOnTap: () {
-                              //       UserGlobal user = discoverSearchController
-                              //           .discoverMainModel!.suggestedVendors![index].page!.user!;
-                              //       user.page = discoverSearchController
-                              //           .discoverMainModel!.suggestedVendors![index].page!;
-                              //       followUnFollowDataController.followUnFollowOnTap(
-                              //           user, FollowablePlaces.discoverMain,
-                              //           pageType: PageTypeEnums.Business, isGeneralSearch: false);
-                              //     },
-                              //     imageUrl: discoverSearchController.discoverMainModel
-                              //             ?.suggestedVendors![index].page?.profileImage ??
-                              //         "",
-                              //     errorImage: splitFullNameToFirstAndLastName(
-                              //       discoverSearchController.discoverMainModel
-                              //               ?.suggestedVendors?[index].details?.name ??
-                              //           "",
-                              //     ),
-                              //     about: discoverSearchController.discoverMainModel
-                              //             ?.suggestedVendors![index].page!.about ??
-                              //         "",
-                              //     onTap: () {
-                              //       discoverSearchController.goToVendorDetailsScreen(
-                              //           discoverSearchController.discoverMainModel!
-                              //               .suggestedVendors![index].details!.id!,
-                              //           discoverSearchController
-                              //               .discoverMainModel!.suggestedVendors![index].page!.id!);
-                              //     },
-                              //   ),
-                              // );
                             },
                           ),
                         ),

@@ -244,11 +244,13 @@ class VendorRepository extends ApiHelper {
 */
 
   /// Create Order
-  Future<GeneralResponseModel?> createOrderRepo(LocalCreateOrderModel localOrder) async {
+  Future<GeneralResponseModel?> createOrderRepo(
+      LocalCreateOrderModel localOrder, String userId) async {
     log(localOrder.toString());
     dynamic resultData = await super.post(
         "create vendor", super.getApiUrls()[createOrder]!, super.getAuthHeader(), <String, dynamic>{
       "note": localOrder.note ?? "",
+      "user_id": userId,
       "total_amount": int.parse(localOrder.amount ?? "0"),
       "total_items": int.parse(localOrder.totalItems?.toString() ?? "0"),
       "order_items": localOrder.orderItem
@@ -262,6 +264,15 @@ class VendorRepository extends ApiHelper {
     dynamic resultData = await super.get(
         "get order listing",
         super.getApiUrls()[orderListing]!.replace(queryParameters: queryParams),
+        super.getAuthHeader());
+    return GeneralResponseModel.fromJson(resultData);
+  }
+
+  Future<GeneralResponseModel?> getOrderListingBusinessRepo(
+      {Map<String, dynamic>? queryParams = ApiHelper.productDefaultParam}) async {
+    dynamic resultData = await super.get(
+        "get order listing Business",
+        super.getApiUrls()[orderListingBusiness]!.replace(queryParameters: queryParams),
         super.getAuthHeader());
     return GeneralResponseModel.fromJson(resultData);
   }

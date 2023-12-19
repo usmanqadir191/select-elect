@@ -57,7 +57,9 @@ class BusinessDrawer extends StatelessWidget {
                               heading: AppTexts.orders,
                               iconSvg: AppAssets.orderSvg,
                               onTap: () {
-                                Get.toNamed(routeOrderListing, arguments: true);
+                                Get.toNamed(routeOrderListing, arguments: true)!.then((value) {
+                                  Navigator.of(context).pop();
+                                });
                               }),
                         ],
                       ),
@@ -89,7 +91,9 @@ class BusinessDrawer extends StatelessWidget {
                               heading: AppTexts.editProfile,
                               iconSvg: AppAssets.editProfileSvg,
                               onTap: () {
-                                Get.toNamed(routeEditVendorProfile);
+                                Get.toNamed(routeEditVendorProfile)!.then((value) {
+                                  Navigator.of(context).pop();
+                                });
                               }),
                         ],
                       ),

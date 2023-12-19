@@ -50,11 +50,10 @@ class CommonEventWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    log("-->$location");
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        // width: 330.w,
+        width: minusWidth != null ? Get.width - 65.w : Get.width - 32.w,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8.r),
             border: Border.all(color: AppColors.generalTertiary, width: 1)),
@@ -197,6 +196,7 @@ class CommonEventWidget extends StatelessWidget {
                     if (isGoing == 0)
                       MainButton(
                         width: Get.width,
+                        padding: EdgeInsets.symmetric(vertical: 6.h),
                         onTap: onGoingTap,
                         title: AppTexts.going,
                         isActive: true,
