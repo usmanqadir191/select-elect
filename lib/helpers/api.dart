@@ -108,6 +108,7 @@ class ApiHelper {
   String createOrder = "orders";
   String orderDetails = "orders";
   String orderListing = "orders";
+  String orderListingBusiness = "get-business-orders";
 
   ///organization related end points
   ///
@@ -373,6 +374,7 @@ class ApiHelper {
       createOrder: Uri.parse("$baseURL/$createOrder"),
       orderDetails: Uri.parse("$baseURL/$orderDetails"),
       orderListing: Uri.parse("$baseURL/$orderListing"),
+      orderListingBusiness: Uri.parse("$baseURL/$orderListingBusiness"),
 
       /// Member
       addMember: Uri.parse("$baseURL/$addMember"),

@@ -103,13 +103,16 @@ class DiscoverEventMore extends StatelessWidget {
                               },
                               isGoing: event.isGoing == true ? 1 : 0,
                               onGoingTap: () async {
-                                bool? response = await Get.find<EventController>()
-                                    .sendEventGoingRequest(
-                                        event.id!, event.isGoing == true ? 0 : 1);
-                                if (response == true) {
-                                  discoverSearchController.suggestedEventsListing?[index]
-                                      .eventModel!.isGoing = event.isGoing == true ? false : true;
-                                  Get.find<EventController>().update();
+                                Get.put(EventController());
+                                if (Get.isRegistered<EventController>()) {
+                                  bool? response = await Get.find<EventController>()
+                                      .sendEventGoingRequest(
+                                          event.id!, event.isGoing == true ? 0 : 1);
+                                  if (response == true) {
+                                    discoverSearchController.suggestedEventsListing?[index]
+                                        .eventModel!.isGoing = event.isGoing == true ? false : true;
+                                    Get.find<EventController>().update();
+                                  }
                                 }
                               },
                               onTap: () {
