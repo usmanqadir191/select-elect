@@ -1,6 +1,8 @@
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/discover/discover_event_model.dart';
 import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
+import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/model/global/global_job_list_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
@@ -14,6 +16,7 @@ class DiscoverMainModel {
   List<UserGlobal>? suggestedUsers;
   List<GlobalTimelineModel>? searchedPosts;
   List<GlobalJobListingModel>? jobsSearch;
+  List<DiscoverEventModel>? suggestedEvent;
 
   ///default constructor
   DiscoverMainModel({
@@ -38,25 +41,29 @@ class DiscoverMainModel {
     }
     if (json[PageTypeEnums.Organization.name] != null) {
       suggestedOrganizations = List<DiscoverPartyModel>.from(
-          json[PageTypeEnums.Organization.name]
-              .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+              json[PageTypeEnums.Organization.name].map((e) => DiscoverPartyModel.fromJson(e)))
+          .toList();
     }
     if (json[PageTypeEnums.Business.name] != null) {
-      suggestedVendors = List<DiscoverPartyModel>.from(json[PageTypeEnums.Business.name]
-          .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+      suggestedVendors = List<DiscoverPartyModel>.from(
+          json[PageTypeEnums.Business.name].map((e) => DiscoverPartyModel.fromJson(e))).toList();
+    }
+    if (json[PageTypeEnums.Event.name] != null) {
+      suggestedEvent = List<DiscoverEventModel>.from(
+          json[PageTypeEnums.Event.name].map((e) => DiscoverEventModel.fromJson(e))).toList();
     }
     if (json[PageTypeEnums.User.name] != null) {
-      suggestedUsers = List<UserGlobal>.from(
-          json[PageTypeEnums.User.name].map((e) => UserGlobal.fromJson(e))).toList();
+      suggestedUsers =
+          List<UserGlobal>.from(json[PageTypeEnums.User.name].map((e) => UserGlobal.fromJson(e)))
+              .toList();
     }
     if (json["${PageTypeEnums.Post.name}s"] != null) {
-      searchedPosts = List<GlobalTimelineModel>.from(json["${PageTypeEnums.Post.name}s"]
-          .map((e) => GlobalTimelineModel.fromJson(e))).toList();
+      searchedPosts = List<GlobalTimelineModel>.from(
+          json["${PageTypeEnums.Post.name}s"].map((e) => GlobalTimelineModel.fromJson(e))).toList();
     }
     if (json[PageTypeEnums.jobs.name] != null) {
       jobsSearch = List<GlobalJobListingModel>.from(
-              json[PageTypeEnums.jobs.name].map((e) => GlobalJobListingModel.fromJson(e)))
-          .toList();
+          json[PageTypeEnums.jobs.name].map((e) => GlobalJobListingModel.fromJson(e))).toList();
     }
   }
 }

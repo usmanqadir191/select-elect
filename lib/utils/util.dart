@@ -3424,9 +3424,10 @@ class Util {
             Radius.circular(8.r),
           ),
         ),
+        insetPadding: EdgeInsets.symmetric(horizontal: 35.w),
         content: StatefulBuilder(builder: (context, StateSetter setState) {
           return Container(
-            width: 335.w,
+            width: 350.w,
             color: AppColors.white,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -3490,9 +3491,10 @@ class Util {
             Radius.circular(8.r),
           ),
         ),
+        insetPadding: EdgeInsets.symmetric(horizontal: 35.w),
         content: StatefulBuilder(builder: (context, StateSetter setState) {
           return Container(
-            width: 335.w,
+            width: 350.w,
             color: AppColors.white,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

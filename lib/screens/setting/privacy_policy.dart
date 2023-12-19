@@ -16,6 +16,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<AppConfigController>(builder: (appConfigController) {
       return Scaffold(
+        backgroundColor: AppColors.background,
         appBar: customAppBar(),
         body: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 20.w),

@@ -14,6 +14,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/search_text_field.dart';
 import 'package:select_elect/screens/discover/search_tabs/jobs_search.dart';
 import 'package:select_elect/screens/discover/search_tabs/search_candidate.dart';
+import 'package:select_elect/screens/discover/search_tabs/search_event.dart';
 import 'package:select_elect/screens/discover/search_tabs/search_people.dart';
 import 'package:select_elect/screens/discover/search_tabs/search_post.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -54,8 +55,10 @@ class SearchScreen extends StatelessWidget {
                 if (value != null && value.isNotEmpty) {
                   searchController.discoverSearchModel = null;
                   searchController.update();
-                  searchController.getDiscoverMainData(
-                      searchText: value, isGeneralSearch: searchController.isGeneralSearch.value);
+                  Future.delayed(const Duration(milliseconds: 500), () {
+                    searchController.getDiscoverMainData(
+                        searchText: value, isGeneralSearch: searchController.isGeneralSearch.value);
+                  });
                 } else {}
               },
               filled: true),
@@ -107,7 +110,9 @@ class SearchScreen extends StatelessWidget {
                             ),
                             Container(),
                             const JobSearch(),
-                            Container(),
+                            SearchEvent(
+                              isGeneral: searchController.isGeneralSearch.value,
+                            ),
                           ],
                         ),
                       ),
