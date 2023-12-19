@@ -11,6 +11,7 @@ import 'package:select_elect/controller/local_data_controllers/post_synchronizat
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -526,6 +527,10 @@ class CommonApiController extends GetxController implements GetxService {
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().acceptOrDeclineVolunteer(pageId, status, userId);
       if (generalResponseModel?.status?.success == true) {
+        Get.find<StatesController>().selectedVolunteer?.globalVolunteerModel?.status =
+            generalResponseModel?.data['status'];
+        Get.find<StatesController>().update();
+
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
         update();

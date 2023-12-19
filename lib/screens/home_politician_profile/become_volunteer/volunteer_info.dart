@@ -26,8 +26,6 @@ class VolunteerInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<StatesController>(builder: (statesController) {
-      log("-->${statesController.selectedVolunteer?.globalVolunteerModel?.toJson()}");
-      log("-->${statesController.selectedVolunteer?.userGlobal?.toJson()}");
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(title: AppTexts.volunteerInfo, centerTitle: false),
@@ -102,7 +100,20 @@ class VolunteerInfo extends StatelessWidget {
                                 isOutlined: true,
                                 titleStyle: AppTextStyle.bodySmallBold
                                     .copyWith(color: AppColors.generalPrimary),
-                                onTap: () {}),
+                                onTap: () {
+                                  Get.put(CommonApiController());
+                                  Get.find<CommonApiController>().acceptOrRejectVolunteerRequest(
+                                      Get.find<PoliticianController>()
+                                              .myProfileDetails
+                                              ?.page
+                                              ?.id
+                                              .toString() ??
+                                          "",
+                                      "inactive",
+                                      statesController.selectedVolunteer?.userGlobal?.id
+                                              ?.toString() ??
+                                          "");
+                                }),
                           ),
                           if (statesController.selectedVolunteer?.globalVolunteerModel?.status !=
                               "active")

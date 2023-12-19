@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
@@ -10,6 +11,7 @@ import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
+import 'package:select_elect/model/global/discover/discover_event_model.dart';
 import 'package:select_elect/model/global/discover/discover_main_model.dart';
 import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
@@ -17,6 +19,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/model/local/history_models/event_details_screen_model.dart';
 import 'package:select_elect/repositories/discover_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -46,15 +49,16 @@ class DiscoverSearchController extends GetxController implements GetxService {
       suggestedVendorsListing;
   List<UserGlobal>? suggestedUsersListing;
   List<String> searchQueries = [];
+  List<DiscoverEventModel>? suggestedEventsListing;
 
   ///pagination models
   ///
-  GlobalPaginationModel suggestedPoliticiansPagination =
-          GlobalPaginationModel(),
+  GlobalPaginationModel suggestedPoliticiansPagination = GlobalPaginationModel(),
       suggestedPartiesPagination = GlobalPaginationModel(),
       suggestedOrganizationsPagination = GlobalPaginationModel(),
       suggestedVendorsPagination = GlobalPaginationModel(),
       suggestedIssuesPagination = GlobalPaginationModel(),
+      suggestedEventPagination = GlobalPaginationModel(),
       suggestedUsersPagination = GlobalPaginationModel();
 
   @override
@@ -86,10 +90,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
     Get.find<PoliticianController>().update();
     Get.find<PoliticianController>().currentPoliticianId.value = id;
     Get.find<PoliticianController>().currentPageId.value = pageId;
-    Get.find<PoliticianController>()
-        .getPoliticianDetailRequest(id, isPrivate: false);
-    Get.toNamed(routeHomePoliticianProfile, arguments: !isPublicView)
-        ?.then((value) {
+    Get.find<PoliticianController>().getPoliticianDetailRequest(id, isPrivate: false);
+    Get.toNamed(routeHomePoliticianProfile, arguments: !isPublicView)?.then((value) {
       if (removeController!) {
         Get.delete<PoliticianController>();
       } else {
@@ -129,13 +131,10 @@ class DiscoverSearchController extends GetxController implements GetxService {
         Get.delete<PartyController>();
       } else {
         partyController.partyDetail = partyController.myPartyDetails;
-        partyController.currentPageId.value =
-            partyController.myPartyDetails!.page!.id!;
-        partyController.selectedPartyId.value =
-            partyController.myPartyDetails!.id!;
+        partyController.currentPageId.value = partyController.myPartyDetails!.page!.id!;
+        partyController.selectedPartyId.value = partyController.myPartyDetails!.id!;
         partyController.timelineListing = partyController.myTimelineListing;
-        partyController.timelinePagination =
-            partyController.myTimelinePagination;
+        partyController.timelinePagination = partyController.myTimelinePagination;
         partyController.update();
       }
     });
@@ -165,8 +164,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
     Get.find<PartyController>().update();
     Get.find<PartyController>().selectedPartyId.value = id;
     Get.find<PartyController>().currentPageId.value = pageId;
-    Get.find<PartyController>()
-        .getOrganizationDetailRequest(id, isPrivate: isPrivate);
+    Get.find<PartyController>().getOrganizationDetailRequest(id, isPrivate: isPrivate);
     Get.toNamed(routeViewPartyScreen, arguments: isPrivate);
   }
 
@@ -178,11 +176,30 @@ class DiscoverSearchController extends GetxController implements GetxService {
     Get.find<VendorController>().update();
     Get.find<VendorController>().currentVendorId?.value = id;
     Get.find<VendorController>().currentPageId?.value = pageId;
-    Get.find<VendorController>()
-        .getVendorOrBusinessDetailRequest(id, isPrivate: isPrivate);
+    Get.find<VendorController>().getVendorOrBusinessDetailRequest(id, isPrivate: isPrivate);
     Get.find<VendorController>().update();
     Get.toNamed(routeViewVendor, arguments: isPrivate!)
         ?.then((value) => Get.delete<VendorController>());
+  }
+
+  goToEventDetailScreen(int eventId) {
+    Get.put(EventController());
+
+    Get.find<EventController>().eventsDetails.add(EventDetailsScreenModel(
+        eventId: eventId,
+        index: discoverMainModel!.suggestedEvent!.length,
+        timelinePagination: GlobalPaginationModel(),
+        timelineScrollController: ScrollController()));
+    Get.toNamed(routeExploreEventDetail, arguments: discoverMainModel!.suggestedEvent!.length - 1)
+        ?.then((value) {
+      Future.delayed(const Duration(milliseconds: 150), () {
+        Get.find<EventController>().eventsDetails.removeLast();
+      });
+      update();
+    });
+    Get.find<EventController>().getEventDetails(
+        eventId, discoverMainModel!.suggestedEvent!.length - 1,
+        getRelatedData: true);
   }
 
   ///post caption read more on tap to read the complete caption of post
@@ -247,8 +264,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
           suggestedPoliticiansScrollController.position.pixels) {
         if ((suggestedPoliticiansPagination.currentPage ?? 0) <
             (suggestedPoliticiansPagination.lastPage ?? 0)) {
-          getSuggestedSeeAllListing(
-              updatePage: true, pageType: PageTypeEnums.Politician.name);
+          getSuggestedSeeAllListing(updatePage: true, pageType: PageTypeEnums.Politician.name);
         }
       }
     });
@@ -265,8 +281,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
               (suggestedPartiesPagination.lastPage ?? 0)) {
             getSuggestedSeeAllListing(
                 updatePage: true,
-                pageType:
-                    PageTypeEnums.Political_Party.name.replaceAll("_", " "));
+                pageType: PageTypeEnums.Political_Party.name.replaceAll("_", " "));
           }
         }
       }
@@ -282,8 +297,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
             suggestedOrganizationsScrollController.position.maxScrollExtent) {
           if ((suggestedOrganizationsPagination.currentPage ?? 0) <
               (suggestedOrganizationsPagination.lastPage ?? 0)) {
-            getSuggestedSeeAllListing(
-                updatePage: true, pageType: PageTypeEnums.Organization.name);
+            getSuggestedSeeAllListing(updatePage: true, pageType: PageTypeEnums.Organization.name);
           }
         }
       }
@@ -300,8 +314,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
             suggestedVendorsScrollController.position.maxScrollExtent) {
           if ((suggestedVendorsPagination.currentPage ?? 0) <
               (suggestedVendorsPagination.lastPage ?? 0)) {
-            getSuggestedSeeAllListing(
-                updatePage: true, pageType: PageTypeEnums.Business.name);
+            getSuggestedSeeAllListing(updatePage: true, pageType: PageTypeEnums.Business.name);
           }
         }
       }
@@ -318,8 +331,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
             suggestedUsersScrollController.position.maxScrollExtent) {
           if ((suggestedUsersPagination.currentPage ?? 0) <
               (suggestedUsersPagination.lastPage ?? 0)) {
-            getSuggestedSeeAllListing(
-                updatePage: true, pageType: PageTypeEnums.User.name);
+            getSuggestedSeeAllListing(updatePage: true, pageType: PageTypeEnums.User.name);
           }
         }
       }
@@ -328,21 +340,17 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   ///API request to get suggested
   ///politicians listing
-  getDiscoverMainData(
-      {String? searchText, bool? isGeneralSearch = false}) async {
+  getDiscoverMainData({String? searchText, bool? isGeneralSearch = false}) async {
     try {
-      GeneralResponseModel? generalResponseModel = await DiscoverRepository()
-          .getDiscoverData(ApiHelper.getDiscoverQueryParams(
+      GeneralResponseModel? generalResponseModel = await DiscoverRepository().getDiscoverData(
+          ApiHelper.getDiscoverQueryParams(
               searchKeyword: searchText, isGeneralSearch: isGeneralSearch));
-      if (generalResponseModel?.status?.success == true &&
-          generalResponseModel?.data != null) {
+      if (generalResponseModel?.status?.success == true && generalResponseModel?.data != null) {
         if (searchText?.isNotEmpty ?? false) {
-          discoverSearchModel =
-              DiscoverMainModel.fromJson(generalResponseModel?.data);
+          discoverSearchModel = DiscoverMainModel.fromJson(generalResponseModel?.data);
           updateShowSearchSuggestion(true);
         } else {
-          discoverMainModel =
-              DiscoverMainModel.fromJson(generalResponseModel?.data);
+          discoverMainModel = DiscoverMainModel.fromJson(generalResponseModel?.data);
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -371,8 +379,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   ///API request to get suggested
   ///listing of pages according the types listing
-  getSuggestedSeeAllListing(
-      {bool updatePage = false, String? pageType = "Politician"}) async {
+  getSuggestedSeeAllListing({bool updatePage = false, String? pageType = "Politician"}) async {
     GeneralResponseModel? generalResponseModel;
     if (updatePage == true) {
       if (pageType == PageTypeEnums.Politician.name) {
@@ -381,8 +388,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 pageType: pageType,
                 page: suggestedPoliticiansPagination.currentPage! + 1,
                 perPage: 10));
-      } else if (pageType ==
-          PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+      } else if (pageType == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
         log(suggestedPartiesPagination.currentPage.toString());
         generalResponseModel = await DiscoverRepository().getDiscoverData(
             ApiHelper.getDiscoverQueryParams(
@@ -404,15 +410,17 @@ class DiscoverSearchController extends GetxController implements GetxService {
       } else if (pageType == PageTypeEnums.User.name) {
         generalResponseModel = await DiscoverRepository().getDiscoverData(
           ApiHelper.getDiscoverQueryParams(
-              pageType: pageType,
-              page: suggestedUsersPagination.currentPage! + 1,
-              perPage: 10),
+              pageType: pageType, page: suggestedUsersPagination.currentPage! + 1, perPage: 10),
+        );
+      } else if (pageType == PageTypeEnums.Event.name) {
+        generalResponseModel = await DiscoverRepository().getDiscoverData(
+          ApiHelper.getDiscoverQueryParams(
+              pageType: pageType, page: suggestedEventPagination.currentPage! + 1, perPage: 10),
         );
       }
     } else {
       generalResponseModel = await DiscoverRepository().getDiscoverData(
-          ApiHelper.getDiscoverQueryParams(
-              pageType: pageType, perPage: 10, page: 1));
+          ApiHelper.getDiscoverQueryParams(pageType: pageType, perPage: 10, page: 1));
     }
     try {
       if (generalResponseModel?.status?.success == true) {
@@ -420,73 +428,70 @@ class DiscoverSearchController extends GetxController implements GetxService {
           if (updatePage) {
             suggestedPoliticiansListing ??= [];
             suggestedPoliticiansListing!.addAll(List<DiscoverPolitician>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPolitician.fromJson(e))).toList());
+                generalResponseModel?.data.map((e) => DiscoverPolitician.fromJson(e))).toList());
           } else {
             suggestedPoliticiansListing = List<DiscoverPolitician>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPolitician.fromJson(e))).toList();
+                generalResponseModel?.data.map((e) => DiscoverPolitician.fromJson(e))).toList();
           }
           suggestedPoliticiansPagination =
-              generalResponseModel?.globalPaginationModel ??
-                  GlobalPaginationModel();
-        } else if (pageType ==
-            PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
+        } else if (pageType == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
           if (updatePage) {
             suggestedPartiesListing ??= [];
             suggestedPartiesListing!.addAll(List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList());
+                generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e))).toList());
           } else {
             suggestedPartiesListing = List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+                generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e))).toList();
           }
           suggestedPartiesPagination =
-              generalResponseModel?.globalPaginationModel ??
-                  GlobalPaginationModel();
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
         } else if (pageType == PageTypeEnums.Organization.name) {
           if (updatePage) {
             suggestedOrganizationsListing ??= [];
             suggestedOrganizationsListing!.addAll(List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList());
+                generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e))).toList());
           } else {
             suggestedOrganizationsListing = List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+                generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e))).toList();
           }
           suggestedOrganizationsPagination =
-              generalResponseModel?.globalPaginationModel ??
-                  GlobalPaginationModel();
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
         } else if (pageType == PageTypeEnums.Business.name) {
           if (updatePage) {
             suggestedVendorsListing ??= [];
             suggestedVendorsListing!.addAll(List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList());
+                generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e))).toList());
           } else {
             suggestedVendorsListing = List<DiscoverPartyModel>.from(
-                generalResponseModel?.data
-                    .map((e) => DiscoverPartyModel.fromJson(e))).toList();
+                generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e))).toList();
           }
           suggestedVendorsPagination =
-              generalResponseModel?.globalPaginationModel ??
-                  GlobalPaginationModel();
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
         } else if (pageType == PageTypeEnums.User.name) {
           if (updatePage) {
             suggestedUsersListing ??= [];
-            suggestedUsersListing!.addAll(List<UserGlobal>.from(
-                generalResponseModel?.data
-                    .map((e) => UserGlobal.fromJson(e))).toList());
+            suggestedUsersListing!.addAll(
+                List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+                    .toList());
           } else {
-            suggestedUsersListing = List<UserGlobal>.from(generalResponseModel
-                ?.data
-                .map((e) => UserGlobal.fromJson(e))).toList();
+            suggestedUsersListing =
+                List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+                    .toList();
           }
           suggestedUsersPagination =
-              generalResponseModel?.globalPaginationModel ??
-                  GlobalPaginationModel();
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
+        } else if (pageType == PageTypeEnums.Event.name) {
+          if (updatePage) {
+            suggestedEventsListing ??= [];
+            suggestedEventsListing!.addAll(List<DiscoverEventModel>.from(
+                generalResponseModel?.data.map((e) => DiscoverEventModel.fromJson(e))).toList());
+          } else {
+            suggestedEventsListing = List<DiscoverEventModel>.from(
+                generalResponseModel?.data.map((e) => DiscoverEventModel.fromJson(e))).toList();
+          }
+          suggestedEventPagination =
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -500,8 +505,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
     }
     if (pageType == PageTypeEnums.Politician.name) {
       suggestedPoliticiansListing ??= [];
-    } else if (pageType ==
-        PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+    } else if (pageType == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
       suggestedPartiesListing ??= [];
     } else if (pageType == PageTypeEnums.Organization.name) {
       suggestedOrganizationsListing ??= [];
@@ -509,6 +513,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
       suggestedVendorsListing ??= [];
     } else if (pageType == PageTypeEnums.User.name) {
       suggestedUsersListing ??= [];
+    } else if (pageType == PageTypeEnums.Event.name) {
+      suggestedEventsListing ??= [];
     }
     update();
   }

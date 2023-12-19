@@ -165,17 +165,10 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            if (Get.find<UserController>().isGuest.isTrue) {
-                              Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
-                            } else if (Get.find<UserController>().isLogin.isTrue) {
-                              Get.toNamed(
-                                routeOrderListing,
-                                arguments: false,
-                              );
-                            }
+                            Get.toNamed(routeGeneralMeeting);
                           },
-                          svg: AppAssets.orderSvg,
-                          heading: AppTexts.orders)),
+                          svg: AppAssets.meetingSvg,
+                          heading: AppTexts.meetings)),
 
                   // Expanded(
                   //     child: ProfileIconText(
@@ -238,10 +231,17 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
-                            Get.toNamed(routeGeneralMeeting);
+                            if (Get.find<UserController>().isGuest.isTrue) {
+                              Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
+                            } else if (Get.find<UserController>().isLogin.isTrue) {
+                              Get.toNamed(
+                                routeOrderListing,
+                                arguments: false,
+                              );
+                            }
                           },
-                          svg: AppAssets.meetingSvg,
-                          heading: AppTexts.meetings)),
+                          svg: AppAssets.orderSvg,
+                          heading: AppTexts.orders)),
                   // Expanded(
                   //     child: ProfileIconText(
                   //         onTap: () {
@@ -265,7 +265,6 @@ class ProfileScreen extends StatelessWidget {
                   WidgetSpacer(
                     width: 16.w,
                   ),
-                  // Expanded(child: SizedBox())
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {

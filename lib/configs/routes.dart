@@ -54,6 +54,7 @@ import 'package:select_elect/screens/campaign/add_campaign/campaign_created_succ
 import 'package:select_elect/screens/campaign/add_campaign/introduce_campaign.dart';
 import 'package:select_elect/screens/campaign/view_campaign/view_campaign_screen.dart';
 import 'package:select_elect/screens/components/no_internet/no_internet_available.dart';
+import 'package:select_elect/screens/discover/discover_event_more.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/discover/search.dart';
 import 'package:select_elect/screens/events/invite_followers_to_event.dart';
@@ -175,6 +176,7 @@ const routeDiscoverMore = '/routeDiscoverMore';
 const routeSearch = '/routeSearch';
 const routeVolunteerInfo = '/routeVolunteerInfo';
 const routeSharePost = '/routeSharePost';
+const routeDiscoverEventMore = "/routeDiscoverEventMore";
 
 ///politician routes
 const routePoliticiansScreen = '/routePoliticiansScreen';
@@ -984,6 +986,10 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.put(AuthenticationController());
         })),
+    GetPage(
+      name: routeDiscoverEventMore,
+      page: () => const TKDismiss(DiscoverEventMore()),
+    ),
   ];
 }
 
