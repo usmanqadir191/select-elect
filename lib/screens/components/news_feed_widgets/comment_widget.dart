@@ -1,6 +1,7 @@
 import 'package:comment_tree/comment_tree.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/comments_controller.dart';
@@ -109,7 +110,9 @@ class CommentContent extends StatelessWidget {
               commentsCon.commentsHistoryListing.last.commentLocaleModel.value.isLongPress = true;
               commentsCon.commentsHistoryListing.last.commentLocaleModel.value.isReply = false;
               commentsCon.update();
-              if (commentModel?.createdBy == Get.find<UserController>().userModel.value.id) {
+              if (commentModel?.createdBy == Get.find<UserController>().userModel.value.id ||
+                  commentsCon.commentsHistoryListing.last.globalTimelineModel?.userId ==
+                      Get.find<UserController>().userModel.value.id) {
                 Util.selectedCommentOptionBottomSheet(context, commentModel!, isPublic: false);
               } else {
                 Util.selectedCommentOptionBottomSheet(context, commentModel!, isPublic: true);
@@ -158,10 +161,32 @@ class CommentContent extends StatelessWidget {
                   WidgetSpacer(
                     height: 2.h,
                   ),
-                  Text(
-                    commentModel?.commentText ?? "",
-                    style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                  )
+                  if (commentModel?.status == 0)
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          AppAssets.eyeCross,
+                          color: AppColors.generalSecondary,
+                          height: 18.33.h,
+                          width: 20.01.w,
+                        ),
+                        WidgetSpacer(
+                          width: 4.w,
+                        ),
+                        Text(
+                          AppTexts.commentIsHidden,
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 16.sp, color: AppColors.generalSecondary),
+                        ),
+                      ],
+                    )
+                  else
+                    Text(
+                      commentModel?.commentText ?? "",
+                      style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                    )
                 ],
               ),
             ),

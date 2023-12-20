@@ -320,7 +320,6 @@ class EventController extends GetxController {
               exploreEventsListing?.addAll(List<GlobalEventModel>.from(
                   generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList());
             } else {
-              goingEventsListing ??= [];
               goingEventsListing?.addAll(List<GlobalEventModel>.from(
                   generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList());
             }
@@ -360,9 +359,17 @@ class EventController extends GetxController {
     } catch (e) {
       log("exception in get events list => ${e.toString()}");
     }
-    eventsDataListing.last.events ??= [];
-    exploreEventsListing ??= [];
-    goingEventsListing ??= [];
+
+    if (isPublic == 1) {
+      if (isGoing == 1) {
+        goingEventsListing ??= [];
+      } else {
+        exploreEventsListing ??= [];
+      }
+    } else {
+      eventsDataListing.last.events ??= [];
+    }
+
     update();
   }
 
@@ -455,11 +462,19 @@ class EventController extends GetxController {
   ///
   /// Controller function to send going request for an event
   Future<bool?> sendEventGoingRequest(int id, int status) async {
-    GeneralResponseModel? generalResponseModel =
-        await EventRepository().sendGoingRequestRepo(id, status);
-    if (generalResponseModel?.status?.success == true) {
-      return true;
-    } else {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await EventRepository().sendGoingRequestRepo(id, status);
+      Util.dismiss();
+      if (generalResponseModel?.status?.success == true) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in send going request for an event");
       return false;
     }
   }

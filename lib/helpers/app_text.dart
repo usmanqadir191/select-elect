@@ -597,6 +597,7 @@ class AppTexts {
   static const verified = "Verified";
   static const editComment = "Edit Comment";
   static const hideComment = "Hide Comment";
+  static const showComment = "Show Comment";
   static const deleteComment = "Delete Comment";
   static const jobs = "Jobs";
   static const poster = "Poster";
@@ -809,4 +810,5 @@ class AppTexts {
   static const title = "Title";
   static const reportHint = "e.g. app is not working properly";
   static const reportProblemImageGuide = "Upload an image. Max file size is 5MB ";
+  static const commentIsHidden = "This comment has been hidden";
 }

@@ -1378,9 +1378,9 @@ class HomeController extends GetxController
       }
       GeneralResponseModel? generalResponseModel = await PoliticianRepository().getPoliticiansRepo(
           queryParams: ApiHelper.getQueryParamsWithCustomPage(
-              comparePoliticiansPagination.currentPage!,
-              perPage: 10,
-              isPublic: 1));
+        comparePoliticiansPagination.currentPage!,
+        perPage: 10,
+      ));
       if (generalResponseModel?.status?.success == true) {
         log("success-->>");
         if (updatePage) {

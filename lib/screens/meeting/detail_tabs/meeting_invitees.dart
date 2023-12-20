@@ -36,9 +36,7 @@ class MeetingDetailInvitees extends StatelessWidget {
                   const ListViewShimmer(
                     totalItems: 4,
                   )
-                else if (meetingController
-                        .meetingDetails?.meetingMembers?.isEmpty ??
-                    true)
+                else if (meetingController.meetingDetails?.meetingMembers?.isEmpty ?? true)
                   Center(
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 30.h),
@@ -49,9 +47,7 @@ class MeetingDetailInvitees extends StatelessWidget {
                   )
                 else
                   ListView.builder(
-                    itemCount: meetingController
-                            .meetingDetails?.meetingMembers?.length ??
-                        0,
+                    itemCount: meetingController.meetingDetails?.meetingMembers?.length ?? 0,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     padding: EdgeInsets.zero,
@@ -81,14 +77,11 @@ class MeetingDetailInvitees extends StatelessWidget {
                                   style: AppTextStyle.bodySmallRegular,
                                 ),
                                 Text(
-                                  meetingController
-                                          .meetingDetails!
-                                          .meetingMembers![index]
-                                          .meetingsPivot
-                                          ?.status ??
+                                  meetingController.meetingDetails!.meetingMembers![index]
+                                          .meetingsPivot?.status ??
                                       "",
-                                  style: AppTextStyle.bodySmallRegular.copyWith(
-                                      color: AppColors.generalSecondary),
+                                  style: AppTextStyle.bodySmallRegular
+                                      .copyWith(color: AppColors.generalSecondary),
                                 ),
                               ],
                             )
@@ -98,72 +91,8 @@ class MeetingDetailInvitees extends StatelessWidget {
                     },
                   ),
                 WidgetSpacer(
-                  height: 8.h,
+                  height: 40.h,
                 ),
-                Text(
-                  AppTexts.volunteers,
-                  style: AppTextStyle.headingH6,
-                ),
-                if (meetingController.meetingDetails?.volunteers == null)
-                  const ListViewShimmer(
-                    totalItems: 4,
-                  )
-                else if (meetingController
-                        .meetingDetails?.volunteers?.isEmpty ??
-                    true)
-                  Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 30.h),
-                      child: NoDataFound(
-                          title: AppTexts.noVolunteerFoundTitle,
-                          titleSize: 14.sp,
-                          subTitle: AppTexts.noVolunteerFoundDescription),
-                    ),
-                  )
-                else
-                  ListView.builder(
-                    itemCount:
-                        meetingController.meetingDetails?.volunteers?.length ??
-                            0,
-                    shrinkWrap: true,
-                    padding: EdgeInsets.zero,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      return Container(
-                        padding: EdgeInsets.symmetric(vertical: 12.h),
-                        child: Row(
-                          children: [
-                            ClipOval(
-                              child: CommonCacheNetworkLetter(
-                                imgUrl: addBaseUrlToImagePath(""),
-                                width: 40.h,
-                                height: 40.h,
-                                errorImg: splitFullNameToFirstAndLastName(
-                                    "${meetingController.meetingDetails!.volunteers![index].firstName ?? ""} ${meetingController.meetingDetails?.volunteers![index].lastName ?? ""}"),
-                                isPending: false,
-                              ),
-                            ),
-                            WidgetSpacer(
-                              width: 16.w,
-                            ),
-                            Column(
-                              children: [
-                                Text(
-                                  "${meetingController.meetingDetails!.volunteers![index].firstName ?? ""} ${meetingController.meetingDetails?.volunteers![index].lastName ?? ""}",
-                                  style: AppTextStyle.bodySmallRegular,
-                                ),
-                                Text(
-                                  "Designation",
-                                  style: AppTextStyle.bodySmallRegular.copyWith(
-                                      color: AppColors.generalSecondary),
-                                ),
-                              ],
-                            )
-                          ],
-                        ),
-                      );
-                    },
-                  ),
               ],
             ),
           ),

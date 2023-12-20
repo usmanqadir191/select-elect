@@ -121,6 +121,8 @@ class AddNewParty extends StatelessWidget {
                                     partyController
                                         .updateStep(partyController.currentStep.value + 1);
                                   }
+                                } else {
+                                  partyController.updateStep(partyController.currentStep.value + 1);
                                 }
                               } else {
                                 if (partyController.localAddParty.value.profilePhoto != null ||

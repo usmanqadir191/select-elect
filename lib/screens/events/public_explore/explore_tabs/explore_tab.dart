@@ -64,7 +64,7 @@ class ExploreTab extends StatelessWidget {
                 height: eventsController.goingEventsListing == null ||
                         eventsController.goingEventsListing!.isEmpty
                     ? 100.h
-                    : 414.h,
+                    : 425.h,
                 width: Get.width,
                 child: eventsController.goingEventsListing == null
                     ? const ListViewShimmer(
@@ -83,54 +83,59 @@ class ExploreTab extends StatelessWidget {
                             padding: EdgeInsets.only(left: 16.w, right: 16.w),
                             physics: const BouncingScrollPhysics(),
                             itemBuilder: (context, index) {
-                              GlobalEventModel event =
-                                  eventsController.exploreEventsListing![index];
+                              GlobalEventModel event = eventsController.goingEventsListing![index];
                               List<String> dateSplit = event.startDate!.split("-");
                               List<String> timeSplit = event.startTime!.split(":");
                               DateTime date = DateTime(int.parse(dateSplit[0]),
                                   int.parse(dateSplit[1]), int.parse(dateSplit[2]));
                               DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
                                   int.parse(timeSplit[1]), int.parse(timeSplit[2]));
-                              return GestureDetector(
-                                onTap: () {
-                                  // Get.toNamed(routeExploreEventDetail);
-                                  ///TODO of going events on tap
-                                },
-                                child: CommonEventWidget(
-                                  eventImageHeight: 180.h,
-                                  margin: EdgeInsets.only(bottom: 12.h),
-                                  eventImageWidth: double.infinity,
-                                  imageUrl: event.page?.bannerImage ?? "",
-                                  eventTitle: event.title!,
-                                  pageTitle: event.partyDetail?.name ?? "",
-                                  location: event.eventVenue?.address ?? "",
-                                  dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
-                                        dd,
-                                        " ",
-                                        M
-                                      ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
-                                  hostName:
-                                      "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
-                                  buttonWidth: double.infinity,
-                                  hostImageUrl: event.user?.profileImage ?? "",
-                                  isPrivate: event.user?.id ==
-                                      Get.find<UserController>().userModel.value.id,
-                                  onEventEdit: () {
-                                    ///TODO of event edit
-                                  },
-                                  isGoing: event.isGoing == true ? 1 : 0,
-                                  onGoingTap: () async {
-                                    bool? response = await eventsController.sendEventGoingRequest(
-                                        event.id!, event.isGoing == true ? 0 : 1);
-                                    if (response == true) {
-                                      eventsController.exploreEventsListing![index].isGoing =
-                                          event.isGoing == true ? false : true;
-                                      eventsController.update();
-                                    }
-                                  },
+                              return Padding(
+                                padding: Directionality.of(context) == TextDirection.ltr
+                                    ? EdgeInsets.only(right: 16.w)
+                                    : EdgeInsets.only(left: 16.w),
+                                child: GestureDetector(
                                   onTap: () {
-                                    eventsController.goToEventDetail(event.id!);
+                                    // Get.toNamed(routeExploreEventDetail);
+                                    ///TODO of going events on tap
                                   },
+                                  child: CommonEventWidget(
+                                    minusWidth: Get.width - 140.w,
+                                    eventImageHeight: 180.h,
+                                    margin: EdgeInsets.only(bottom: 12.h),
+                                    eventImageWidth: double.infinity,
+                                    imageUrl: event.page?.bannerImage ?? "",
+                                    eventTitle: event.title!,
+                                    pageTitle: event.partyDetail?.name ?? "",
+                                    location: event.eventVenue?.address ?? "",
+                                    dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
+                                          dd,
+                                          " ",
+                                          M
+                                        ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
+                                    hostName:
+                                        "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
+                                    buttonWidth: double.infinity,
+                                    hostImageUrl: event.user?.profileImage ?? "",
+                                    isPrivate: event.user?.id ==
+                                        Get.find<UserController>().userModel.value.id,
+                                    onEventEdit: () {
+                                      ///TODO of event edit
+                                    },
+                                    isGoing: event.isGoing == true ? 1 : 0,
+                                    onGoingTap: () async {
+                                      bool? response = await eventsController.sendEventGoingRequest(
+                                          event.id!, event.isGoing == true ? 0 : 1);
+                                      if (response == true) {
+                                        eventsController.exploreEventsListing![index].isGoing =
+                                            event.isGoing == true ? false : true;
+                                        eventsController.update();
+                                      }
+                                    },
+                                    onTap: () {
+                                      eventsController.goToEventDetail(event.id!);
+                                    },
+                                  ),
                                 ),
                               );
                             },
@@ -141,9 +146,6 @@ class ExploreTab extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
                   Text(
                     AppTexts.exploreEvents,
                     style: AppTextStyle.headingH6,
