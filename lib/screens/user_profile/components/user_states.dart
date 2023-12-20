@@ -8,7 +8,6 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
-import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class UserStates extends StatelessWidget {
@@ -231,46 +230,6 @@ class UserStates extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                     ),
                   ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: GetBuilder<ProfileViewController>(builder: (profileViewCon) {
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            if (profileViewCon.userProfileDetailsList[index].userGlobal?.about !=
-                                    null &&
-                                (profileViewCon.userProfileDetailsList[index].userGlobal?.about
-                                        ?.isNotEmpty ??
-                                    false))
-                              GeneralExpandableText(
-                                onTap: () {
-                                  profileViewCon.updateUserAboutSeeMore(index);
-                                },
-                                max: (profileViewCon.userProfileDetailsList[index].userGlobal?.about
-                                                ?.length ??
-                                            0) >
-                                        150
-                                    ? 0.4
-                                    : 1,
-                                lessOnTap: () {
-                                  profileViewCon.updateUserAboutSeeMore(index);
-                                },
-                                isExpanded:
-                                    profileViewCon.userProfileDetailsList[index].isSeeMoreAbout,
-                                text:
-                                    profileViewCon.userProfileDetailsList.last.userGlobal?.about ??
-                                        "",
-                                lineHeight: 1.5,
-                              ),
-                          ],
-                        ),
-                      ],
-                    );
-                  }),
-                ),
               ],
             )
         ],

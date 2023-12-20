@@ -686,6 +686,9 @@ const List<Tab> businessProfileTab = [
 
 const List<Tab> userProfileTabs = [
   Tab(
+    child: Text(AppTexts.details),
+  ),
+  Tab(
     child: Text(AppTexts.timeline),
   ),
   Tab(

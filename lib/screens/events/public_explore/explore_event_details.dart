@@ -108,8 +108,12 @@ class ExploreEventDetails extends StatelessWidget {
                             eventTitle: eventController.eventsDetails.last.eventDetails!.title!,
                             level: eventController.eventsDetails.last.eventDetails!.level!.name!,
                             tags: eventController.eventsDetails.last.eventDetails!.category!.title!,
-                            goingOnTap: () {},
-                            onGoingTap: () {},
+                            goingOnTap: () {
+                              ///Todo :-- Going Tap
+                            },
+                            onGoingTap: () {
+                              ///Todo :-- ON Going Tap
+                            },
                             isPrivate: eventController.eventsDetails.last.eventDetails!.user!.id ==
                                 Get.find<UserController>().userModel.value.id,
                           )),

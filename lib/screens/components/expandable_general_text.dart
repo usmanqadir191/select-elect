@@ -6,7 +6,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 
 class GeneralExpandableText extends StatelessWidget {
   final String? text;
-  final double max;
+  final double? max;
   final bool? isExpanded;
   final Color? expandableTextColor;
   final Color? actionTextColor;
@@ -19,7 +19,7 @@ class GeneralExpandableText extends StatelessWidget {
   const GeneralExpandableText(
       {super.key,
       this.text,
-      required this.max,
+      this.max,
       this.expandTextName,
       this.collapseTextName,
       this.isExpanded,

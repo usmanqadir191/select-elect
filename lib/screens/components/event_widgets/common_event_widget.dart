@@ -209,6 +209,7 @@ class CommonEventWidget extends StatelessWidget {
                         isBefore: true,
                         iconHeight: 15.94.h,
                         iconWidth: 15.94.w,
+                        padding: EdgeInsets.symmetric(vertical: 6.h),
                         mainAxisAlignment: MainAxisAlignment.center,
                       )
                   else
@@ -225,7 +226,7 @@ class CommonEventWidget extends StatelessWidget {
                     ),
                   if (margin != null)
                     WidgetSpacer(
-                      height: 16.h,
+                      height: 8.h,
                     ),
                 ],
               ),

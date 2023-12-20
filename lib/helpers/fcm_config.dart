@@ -8,11 +8,12 @@ import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/utils/util.dart';
 
 final _firebaseMessaging = FirebaseMessaging.instance;
-final FlutterLocalNotificationsPlugin foregroundFcmPlugin =
-    FlutterLocalNotificationsPlugin();
+final FlutterLocalNotificationsPlugin foregroundFcmPlugin = FlutterLocalNotificationsPlugin();
 //LOCAL NOTIFICATION
 const AndroidNotificationChannel androidFcmChannel = AndroidNotificationChannel(
   'high_importance_channel', // id
@@ -37,8 +38,7 @@ const InitializationSettings foregroundFcmSettings = InitializationSettings(
 // TODO this houses the methods on fcm;
 Future<void> initAndroidForegroundFcm() async {
   await foregroundFcmPlugin
-      .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>()
+      .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
       ?.createNotificationChannel(androidFcmChannel);
 }
 
@@ -121,10 +121,8 @@ Future<void> handleInitialFcmMessage(
 // HANDLING SHOW NOTIFICATIONS
 Future<void> onBgNotification(RemoteMessage message) async {
   final msg = "Handling a background notification ${message.data}";
-  final msg2 =
-      "Handling a background notification title ${message.notification?.title}";
-  final msg4 =
-      "Handling a background notification body ${message.notification?.body}";
+  final msg2 = "Handling a background notification title ${message.notification?.title}";
+  final msg4 = "Handling a background notification body ${message.notification?.body}";
   final msg3 = "Handling a background notification $message";
 
   log("data = $msg");
@@ -186,8 +184,8 @@ void onFgNotification(BuildContext context) {
         title = message.notification!.title;
         body = message.notification!.body;
       }
-      log("noti-->$title");
-      log("body-->$body");
+
+      Get.find<NotificationController>().getNotificationsListingRequest();
       if (Platform.isAndroid) {
         if (notification != null) {
           Util.showNotificationOnAndroid(
