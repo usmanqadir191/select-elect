@@ -13,6 +13,7 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class ExploreTab extends StatelessWidget {
   const ExploreTab({super.key});
@@ -120,12 +121,16 @@ class ExploreTab extends StatelessWidget {
                                   },
                                   isGoing: event.isGoing == true ? 1 : 0,
                                   onGoingTap: () async {
+                                    Util.showLoading(AppTexts.pleaseWait);
                                     bool? response = await eventsController.sendEventGoingRequest(
                                         event.id!, event.isGoing == true ? 0 : 1);
                                     if (response == true) {
+                                      Util.dismiss();
                                       eventsController.exploreEventsListing![index].isGoing =
                                           event.isGoing == true ? false : true;
                                       eventsController.update();
+                                    } else {
+                                      Util.dismiss();
                                     }
                                   },
                                   onTap: () {
@@ -197,12 +202,16 @@ class ExploreTab extends StatelessWidget {
                           },
                           isGoing: event.isGoing == true ? 1 : 0,
                           onGoingTap: () async {
+                            Util.showLoading(AppTexts.pleaseWait);
                             bool? response = await eventsController.sendEventGoingRequest(
                                 event.id!, event.isGoing == true ? 0 : 1);
                             if (response == true) {
+                              Util.dismiss();
                               eventsController.exploreEventsListing![index].isGoing =
                                   event.isGoing == true ? false : true;
                               eventsController.update();
+                            } else {
+                              Util.dismiss();
                             }
                           },
                           onTap: () {

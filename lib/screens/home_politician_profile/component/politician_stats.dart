@@ -196,6 +196,9 @@ class PoliticianStats extends StatelessWidget {
               ///likes and volunteers count, and listing
               ///display on tap in private view
               ///
+              WidgetSpacer(
+                height: 8.h,
+              ),
               if (isPrivateView!)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,

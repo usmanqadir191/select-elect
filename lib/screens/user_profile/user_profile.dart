@@ -26,6 +26,7 @@ import 'package:select_elect/screens/components/common_info_note.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/user_profile/components/user_detail_tab.dart';
 import 'package:select_elect/screens/user_profile/components/user_profile_image.dart';
 import 'package:select_elect/screens/user_profile/components/user_states.dart';
 import 'package:select_elect/screens/user_profile/components/user_timeline.dart';
@@ -43,16 +44,14 @@ class UserProfile extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<ProfileViewController>(builder: (profileViewCon) {
       return DefaultTabController(
-        length: 2,
+        length: 3,
         child: Scaffold(
             backgroundColor: AppColors.background,
             appBar: customAppBar(
               showBackButton: true,
-              title:
-                  profileViewCon.userProfileDetailsList[index].isPublicView ==
-                          true
-                      ? ""
-                      : AppTexts.myProfile,
+              title: profileViewCon.userProfileDetailsList[index].isPublicView == true
+                  ? ""
+                  : AppTexts.myProfile,
               centerTitle: false,
               scrollUnderElevation: 0.0,
               actions: [
@@ -65,9 +64,7 @@ class UserProfile extends StatelessWidget {
                   width: 4.w,
                 ),
                 CommonPopUpMenuButton(
-                  items: profileViewCon
-                              .userProfileDetailsList[index].isPublicView ==
-                          true
+                  items: profileViewCon.userProfileDetailsList[index].isPublicView == true
                       ? [
                           [AppTexts.share, AppAssets.share1],
                           [AppTexts.copyText, AppAssets.copy],
@@ -80,27 +77,21 @@ class UserProfile extends StatelessWidget {
                   onSelected: (int value) async {
                     if (value == 0) {
                       Uri? profileUrl = await generateDynamicLinkForPageProfile(
-                          profileViewCon
-                              .userProfileDetailsList[index].userGlobal!.id!,
+                          profileViewCon.userProfileDetailsList[index].userGlobal!.id!,
                           PageTypeEnums.User);
                       await shareIndent(
-                          profileViewCon.userProfileDetailsList[index]
-                                  .userGlobal!.firstName! +
-                              profileViewCon.userProfileDetailsList[index]
-                                  .userGlobal!.lastName!,
+                          profileViewCon.userProfileDetailsList[index].userGlobal!.firstName! +
+                              profileViewCon.userProfileDetailsList[index].userGlobal!.lastName!,
                           "${profileUrl?.toString()}");
                     } else if (value == 1) {
                       Uri? profileUrl = await generateDynamicLinkForPageProfile(
-                          profileViewCon
-                              .userProfileDetailsList[index].userGlobal!.id!,
+                          profileViewCon.userProfileDetailsList[index].userGlobal!.id!,
                           PageTypeEnums.Politician);
-                      FlutterClipboard.copy("${profileUrl?.toString()}")
-                          .then((value) {
+                      FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                         Util.showToast("Copied");
                       });
                     } else if (value == 2) {
-                      Get.toNamed(routeReport,
-                          arguments: {"reportFrom": "Politician"});
+                      Get.toNamed(routeReport, arguments: {"reportFrom": "Politician"});
                     }
                   },
                 ),
@@ -110,32 +101,23 @@ class UserProfile extends StatelessWidget {
               ],
             ),
             body: NestedScrollView(
-              controller: profileViewCon
-                  .userProfileDetailsList[index].profileScrollController,
+              controller: profileViewCon.userProfileDetailsList[index].profileScrollController,
               floatHeaderSlivers: false,
               headerSliverBuilder: (context, innerBoxIsScrolled) {
                 return [
                   SliverToBoxAdapter(
                     child: UserProfileImage(
-                      coverImage: profileViewCon.userProfileDetailsList[index]
-                              .userGlobal?.coverImage ??
-                          "",
-                      profile: profileViewCon.userProfileDetailsList[index]
-                              .userGlobal?.profileImage ??
-                          "",
-                      isPublicView: profileViewCon
-                          .userProfileDetailsList[index].isPublicView,
-                      profilePicOnTap:
-                          Get.find<UserController>().pickProfilePicture,
-                      coverPicOnTap:
-                          Get.find<UserController>().pickCoverPicture,
+                      coverImage:
+                          profileViewCon.userProfileDetailsList[index].userGlobal?.coverImage ?? "",
+                      profile:
+                          profileViewCon.userProfileDetailsList[index].userGlobal?.profileImage ??
+                              "",
+                      isPublicView: profileViewCon.userProfileDetailsList[index].isPublicView,
+                      profilePicOnTap: Get.find<UserController>().pickProfilePicture,
+                      coverPicOnTap: Get.find<UserController>().pickCoverPicture,
                       errorImage: getFirstLetterOfNames(
-                          profileViewCon.userProfileDetailsList[index]
-                                  .userGlobal?.firstName ??
-                              " ",
-                          profileViewCon.userProfileDetailsList[index]
-                                  .userGlobal?.lastName ??
-                              " "),
+                          profileViewCon.userProfileDetailsList[index].userGlobal?.firstName ?? " ",
+                          profileViewCon.userProfileDetailsList[index].userGlobal?.lastName ?? " "),
                       size: 30.sp,
                     ),
                   ),
@@ -149,75 +131,65 @@ class UserProfile extends StatelessWidget {
                       index: index,
                       politicianName:
                           "${profileViewCon.userProfileDetailsList[index].userGlobal?.firstName ?? ""} ${profileViewCon.userProfileDetailsList[index].userGlobal?.lastName ?? ""}",
-                      position: (profileViewCon.userProfileDetailsList[index]
-                                      .userGlobal?.partyAffiliationId !=
+                      position: (profileViewCon.userProfileDetailsList[index].userGlobal
+                                      ?.partyAffiliationId !=
                                   null &&
-                              profileViewCon.userProfileDetailsList[index]
-                                      .userGlobal?.partyAffiliationId !=
+                              profileViewCon.userProfileDetailsList[index].userGlobal
+                                      ?.partyAffiliationId !=
                                   0)
-                          ? Get.find<AppConfigController>().getPartyNameFromId(
-                              profileViewCon.userProfileDetailsList[index]
-                                  .userGlobal!.partyAffiliationId!)
+                          ? Get.find<AppConfigController>().getPartyNameFromId(profileViewCon
+                              .userProfileDetailsList[index].userGlobal!.partyAffiliationId!)
                           : "",
-                      following: profileViewCon.userProfileDetailsList[index]
-                              .userGlobal?.followingsCount
+                      following: profileViewCon
+                              .userProfileDetailsList[index].userGlobal?.followingsCount
                               ?.toString() ??
                           "0",
-                      followers: profileViewCon.userProfileDetailsList[index]
-                              .userGlobal?.followersCount
+                      followers: profileViewCon
+                              .userProfileDetailsList[index].userGlobal?.followersCount
                               ?.toString() ??
                           "0",
-                      isFollowed: profileViewCon.userProfileDetailsList[index]
-                                  .userGlobal?.isFollowed ==
-                              true
-                          ? 1
-                          : 0,
-                      endorsed: profileViewCon.userProfileDetailsList[index]
-                              .userGlobal?.endorsedCount
+                      isFollowed:
+                          profileViewCon.userProfileDetailsList[index].userGlobal?.isFollowed ==
+                                  true
+                              ? 1
+                              : 0,
+                      endorsed: profileViewCon
+                              .userProfileDetailsList[index].userGlobal?.endorsedCount
                               ?.toString() ??
                           "0",
-                      volunteered: profileViewCon.userProfileDetailsList[index]
-                              .userGlobal?.volunteeredCount
+                      volunteered: profileViewCon
+                              .userProfileDetailsList[index].userGlobal?.volunteeredCount
                               ?.toString() ??
                           "0",
                       editProfileOnTap: () {
                         Get.toNamed(routeEditUserProfile, arguments: index);
                       },
                       followOnTap: () {
-                        UserGlobal user = profileViewCon
-                            .userProfileDetailsList[index].userGlobal!;
+                        UserGlobal user = profileViewCon.userProfileDetailsList[index].userGlobal!;
                         followUnFollowDataController.followUnFollowOnTap(
                             user, FollowablePlaces.userDetails,
-                            pageType: PageTypeEnums.User,
-                            isGeneralSearch: false);
+                            pageType: PageTypeEnums.User, isGeneralSearch: false);
                       },
                       followingOnTap: () {
-                        Get.find<FollowUnFollowDataController>()
-                            .userFollowingsCountOnTap(profileViewCon
-                                .userProfileDetailsList[index].userGlobal!);
+                        Get.find<FollowUnFollowDataController>().userFollowingsCountOnTap(
+                            profileViewCon.userProfileDetailsList[index].userGlobal!);
                       },
                       followersOnTap: () {
-                        Get.find<FollowUnFollowDataController>()
-                            .userFollowersCountOnTap(profileViewCon
-                                .userProfileDetailsList[index].userGlobal!);
+                        Get.find<FollowUnFollowDataController>().userFollowersCountOnTap(
+                            profileViewCon.userProfileDetailsList[index].userGlobal!);
                       },
                       endorsedOnTap: () {
-                        Get.find<EndorsementsDataController>()
-                            .userEndorsedCountOnTap(profileViewCon
-                                .userProfileDetailsList[index].userGlobal!);
+                        Get.find<EndorsementsDataController>().userEndorsedCountOnTap(
+                            profileViewCon.userProfileDetailsList[index].userGlobal!);
                       },
                       volunteeredOnTap: () {
-                        Get.find<VolunteersDataController>()
-                            .userVolunteeredCountOnTap(profileViewCon
-                                .userProfileDetailsList[index].userGlobal!);
+                        Get.find<VolunteersDataController>().userVolunteeredCountOnTap(
+                            profileViewCon.userProfileDetailsList[index].userGlobal!);
                       },
-                      isPublicView: profileViewCon
-                          .userProfileDetailsList[index].isPublicView,
+                      isPublicView: profileViewCon.userProfileDetailsList[index].isPublicView,
                     ),
                   ),
-                  if (profileViewCon
-                          .userProfileDetailsList[index].isProfileLocked ==
-                      false)
+                  if (profileViewCon.userProfileDetailsList[index].isProfileLocked == false)
                     SliverPersistentHeader(
                       pinned: true,
                       floating: false,
@@ -229,11 +201,8 @@ class UserProfile extends StatelessWidget {
                     ),
                 ];
               },
-              body: GetBuilder<MediaPreviewController>(
-                  builder: (mediaPreviewCon) {
-                if (profileViewCon
-                        .userProfileDetailsList[index].isProfileLocked ==
-                    false) {
+              body: GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
+                if (profileViewCon.userProfileDetailsList[index].isProfileLocked == false) {
                   return Container(
                     color: AppColors.background,
                     child: Column(
@@ -242,10 +211,10 @@ class UserProfile extends StatelessWidget {
                           child: TabBarView(
                             // controller: _tabController,
                             children: [
+                              UserDetailTab(index: index),
                               UserTimeLine(
-                                isPrivateView: !(profileViewCon
-                                    .userProfileDetailsList[index]
-                                    .isPublicView),
+                                isPrivateView:
+                                    !(profileViewCon.userProfileDetailsList[index].isPublicView),
                                 profileIndex: index,
                               ),
                               UserMedia(
@@ -267,15 +236,12 @@ class UserProfile extends StatelessWidget {
                 }
               }),
             ),
-            floatingActionButton: profileViewCon
-                        .userProfileDetailsList[index].isPublicView ==
-                    false
+            floatingActionButton: profileViewCon.userProfileDetailsList[index].isPublicView == false
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Container(
-                        decoration:
-                            BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                        decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
                           CustomBoxShadow.boxShadow(
                               color: AppColors.primary700.withOpacity(
                                 0.32,
@@ -287,8 +253,7 @@ class UserProfile extends StatelessWidget {
                         child: CommonIconButton(
                           onTap: () {
                             Util().createPostOrPoll(
-                                profileViewCon.userProfileDetailsList[index]
-                                    .userGlobal!.id!,
+                                profileViewCon.userProfileDetailsList[index].userGlobal!.id!,
                                 PageTypeEnums.User,
                                 TimelineTypeEnums.UserTimeline);
                           },
@@ -327,8 +292,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 
