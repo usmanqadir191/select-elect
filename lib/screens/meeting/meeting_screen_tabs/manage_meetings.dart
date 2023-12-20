@@ -60,9 +60,13 @@ class ManageMeeting extends StatelessWidget {
                           meetingTitle:
                               meetingController.globalMeetingList![index].meetingAgenda ?? "",
                           meetingLink: meetingController.globalMeetingList![index].meetingLink,
+                          venue:
                               meetingController.globalMeetingList![index].meetingVenue?.address ??
                                   "",
                           dateOrTime:
+                              "Starts ${functionToFormatTheDate(meetingController.globalMeetingList![index].date ?? "", [
+                                "dd",
+                                " ",
                                 "M",
                               ])} at ${formatMeetingTime(meetingController.globalMeetingList![index].startTime ?? "00:00:00")}",
                           imageUrl: "",

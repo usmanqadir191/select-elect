@@ -1,6 +1,5 @@
 // ignore_for_file: use_build_context_synchronously
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:date_format/date_format.dart';
 import 'package:device_info_plus/device_info_plus.dart';

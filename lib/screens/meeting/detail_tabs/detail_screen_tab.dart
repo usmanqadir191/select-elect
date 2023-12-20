@@ -21,7 +21,6 @@ import 'package:select_elect/screens/components/selected_media/selected_image.da
 import 'package:select_elect/screens/components/shimmer/meeting_detail_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class DetailScreenTab extends StatelessWidget {
   const DetailScreenTab({super.key});

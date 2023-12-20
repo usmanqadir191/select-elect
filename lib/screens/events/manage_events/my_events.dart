@@ -10,7 +10,6 @@ import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/screens/components/event_widgets/common_event_widget.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/event_shimmer.dart';
-import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
