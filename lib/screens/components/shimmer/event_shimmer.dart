@@ -118,3 +118,18 @@ class EventShimmer extends StatelessWidget {
     );
   }
 }
+
+class EventListingShimmer extends StatelessWidget {
+  const EventListingShimmer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: 3,
+      shrinkWrap: true,
+      itemBuilder: (context, index) {
+        return EventShimmer();
+      },
+    );
+  }
+}

@@ -194,8 +194,8 @@ class AuthenticationRepository extends ApiHelper {
       dynamic resultData = await super.post("reset password", super.getApiUrls()[changePassword]!,
           super.defaultHeader, <String, dynamic>{
         "user_id": userId,
-        "current_password": userLocalModel.password,
-        "new_password": userLocalModel.confirmPassword
+        "current_password": userLocalModel.currentPassword,
+        "new_password": userLocalModel.password
       });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
