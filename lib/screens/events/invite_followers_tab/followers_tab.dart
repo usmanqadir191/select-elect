@@ -146,7 +146,7 @@ class FollowersListingTab extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "${eventController.followers?[index].firstName != null && eventController.followers![index].firstName!.isNotEmpty ? ("${eventController.followers![index].firstName}${eventController.followers![index].lastName}") : eventController.followers?[index].email}",
+                                    "${eventController.followers?[index].firstName != null && eventController.followers![index].firstName!.isNotEmpty ? ("${eventController.followers![index].firstName} ${eventController.followers![index].lastName}") : eventController.followers?[index].email}",
                                     style: AppTextStyle.bodySmallRegular,
                                   ),
                                   if (eventController.followers?[index].address != null)

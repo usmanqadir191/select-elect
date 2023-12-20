@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -52,9 +53,14 @@ class CommonMeetingTile extends StatelessWidget {
               WidgetSpacer(
                 width: 16.h,
               ),
-              Text(
-                isOnline == true ? meetingLink ?? "" : venue ?? "",
-                style: AppTextStyle.captionRegular,
+              SizedBox(
+                width: Get.width - 100.w,
+                child: Text(
+                  isOnline == true ? meetingLink ?? "" : venue ?? "",
+                  style: AppTextStyle.captionRegular,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
               ),
             ],
           ),

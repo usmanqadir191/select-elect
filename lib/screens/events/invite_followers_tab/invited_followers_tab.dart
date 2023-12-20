@@ -98,7 +98,7 @@ class InvitedFollowersTab extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "${eventController.invitedFollowers[index].firstName != null && eventController.invitedFollowers[index].firstName!.isNotEmpty ? ("${eventController.invitedFollowers[index].firstName}${eventController.invitedFollowers[index].lastName}") : eventController.invitedFollowers[index].email}",
+                                    "${eventController.invitedFollowers[index].firstName != null && eventController.invitedFollowers[index].firstName!.isNotEmpty ? ("${eventController.invitedFollowers[index].firstName} ${eventController.invitedFollowers[index].lastName}") : eventController.invitedFollowers[index].email}",
                                     style: AppTextStyle.bodySmallRegular,
                                   ),
                                   if (eventController.invitedFollowers[index].address != null)

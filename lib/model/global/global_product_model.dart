@@ -38,17 +38,16 @@ class GlobalProductModel {
     userId = json['user_id'];
     productTitle = json['product_title'];
     slug = json['slug'];
-    isTopProduct =
-        json['is_top_product'] != null && json['is_top_product'].runtimeType == String
-            ? int.parse(json['is_top_product'])
-            : json['is_top_product'] ?? 0;
+    isTopProduct = json['is_top_product'] != null && json['is_top_product'].runtimeType == String
+        ? int.parse(json['is_top_product'])
+        : json['is_top_product'] ?? 0;
 
     price = json['price'] != null && json['price'].runtimeType == String
         ? double.parse(json['price'])
         : json['price'];
 
     salePrice = json['sale_price'];
-    status = json['status'];
+    status = json['status'] ?? 1;
     if (json['medias'] != null) {
       medias = <Medias>[];
       json['medias'].forEach((v) {

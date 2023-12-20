@@ -15,11 +15,14 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/helpers/fcm_notifications.dart';
 import 'package:select_elect/helpers/get_di.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/model/local/local_post_media.dart';
+import 'package:select_elect/model/local/local_report_problem_model.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/user_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -43,6 +46,10 @@ class UserController extends GetxController
   TextEditingController dobController = TextEditingController();
   RxString currentAddress = "".obs;
   Position? currentPosition;
+
+  ///report a problem
+  Rx<LocalReportProblemModel> localReportProblem = LocalReportProblemModel().obs;
+  GlobalKey<FormState> reportProblemKey = GlobalKey();
 
   // RxBool isFromProfileJobBoard = false.obs;
 
@@ -74,13 +81,11 @@ class UserController extends GetxController
   listenToUserProfileScrollingState() {
     scrollController = ScrollController();
     scrollController!.addListener(() {
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.forward) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
         isProfileScroll.value = false;
         update();
       }
-      if (scrollController!.position.userScrollDirection ==
-          ScrollDirection.reverse) {
+      if (scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
         isProfileScroll.value = true;
         update();
       }
@@ -134,8 +139,7 @@ class UserController extends GetxController
     await tokenBox.put(AppTexts.hiveToken, tempToken);
   }
 
-  Future<void> saveInfoInHive(UserGlobal userModel,
-      {bool? isUpdate = false}) async {
+  Future<void> saveInfoInHive(UserGlobal userModel, {bool? isUpdate = false}) async {
     final userModelBox = Boxes.getUserModel();
     final isLoginBox = Boxes.getIsLogin();
     final isGuestBox = Boxes.getIsGuest();
@@ -213,21 +217,11 @@ class UserController extends GetxController
   Future<void> openCalender(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: DateTime(
-            DateTime.now().year - 18,
-            DateTime.now().month,
-            DateTime.now().day,
-            DateTime.now().minute,
-            DateTime.now().second,
-            DateTime.now().millisecond),
+        initialDate: DateTime(DateTime.now().year - 18, DateTime.now().month, DateTime.now().day,
+            DateTime.now().minute, DateTime.now().second, DateTime.now().millisecond),
         firstDate: DateTime(1930),
-        lastDate: DateTime(
-            DateTime.now().year - 18,
-            DateTime.now().month,
-            DateTime.now().day,
-            DateTime.now().minute,
-            DateTime.now().second,
-            DateTime.now().millisecond),
+        lastDate: DateTime(DateTime.now().year - 18, DateTime.now().month, DateTime.now().day,
+            DateTime.now().minute, DateTime.now().second, DateTime.now().millisecond),
         builder: (context, Widget? child) => Theme(
               data: calenderThemeData,
               child: child!,
@@ -255,8 +249,7 @@ class UserController extends GetxController
   ///
   pickCoverPicture() {
     Util.editProfilePicture(AppTexts.editCoverPicture, () async {
-      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
-          .then((value) async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false).then((value) async {
         if (value != null) {
           coverImage = await Util().cropImage(value[0], true, false);
           if (coverImage != null && coverImage!.path.isNotEmpty) {
@@ -268,8 +261,7 @@ class UserController extends GetxController
         Get.back();
       });
     }, () async {
-      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
-          .then((value) async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false).then((value) async {
         if (value != null) {
           coverImage = await Util().cropImage(value[0], true, false);
           if (coverImage != null && coverImage!.path.isNotEmpty) {
@@ -292,8 +284,7 @@ class UserController extends GetxController
   ///
   pickProfilePicture() {
     Util.editProfilePicture(AppTexts.editCoverPicture, () async {
-      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
-          .then((value) async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false).then((value) async {
         if (value != null) {
           profileImage = await Util().cropImage(value[0], false, true);
           if (profileImage != null && profileImage!.path.isNotEmpty) {
@@ -303,8 +294,7 @@ class UserController extends GetxController
         Get.back();
       });
     }, () async {
-      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
-          .then((value) async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false).then((value) async {
         if (value != null) {
           profileImage = await Util().cropImage(value[0], false, true);
           if (profileImage != null && profileImage!.path.isNotEmpty) {
@@ -360,12 +350,11 @@ class UserController extends GetxController
       File? profileImage, File? bannerImage) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      GeneralResponseModel? generalResponseModel = await UserRepository()
-          .uploadProfileOrBannerImagesRepo(profileImage, bannerImage);
+      GeneralResponseModel? generalResponseModel =
+          await UserRepository().uploadProfileOrBannerImagesRepo(profileImage, bannerImage);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        addUpImagesToUserProfile(
-            generalResponseModel.data['profile_image_full_url'],
+        addUpImagesToUserProfile(generalResponseModel.data['profile_image_full_url'],
             generalResponseModel.data['banner_image_full_url']);
         Util.dismiss();
         update();
@@ -393,22 +382,15 @@ class UserController extends GetxController
       update();
       saveInfoInHive(userModel.value, isUpdate: true);
       Get.put(ProfileViewController());
-      Get.find<ProfileViewController>()
-          .userProfileDetailsList
-          .last
-          .userGlobal
-          ?.profileImage = profile;
+      Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal?.profileImage =
+          profile;
       Get.find<ProfileViewController>().update();
     }
     if (cover != null) {
       userModel.value.coverImage = cover;
       saveInfoInHive(userModel.value, isUpdate: true);
       Get.put(ProfileViewController());
-      Get.find<ProfileViewController>()
-          .userProfileDetailsList
-          .last
-          .userGlobal
-          ?.coverImage = cover;
+      Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal?.coverImage = cover;
       Get.find<ProfileViewController>().update();
     }
     update();
@@ -420,18 +402,10 @@ class UserController extends GetxController
     if (profile == 1) {
       userModel.value.profileImage = null;
       if (Get.isRegistered<ProfileViewController>()) {
-        ProfileViewController profileViewController =
-            Get.find<ProfileViewController>();
-        if (Get.find<ProfileViewController>()
-                .userProfileDetailsList
-                .last
-                .isPublicView ==
-            false) {
-          Get.find<ProfileViewController>()
-              .userProfileDetailsList
-              .last
-              .userGlobal
-              ?.profileImage = null;
+        ProfileViewController profileViewController = Get.find<ProfileViewController>();
+        if (Get.find<ProfileViewController>().userProfileDetailsList.last.isPublicView == false) {
+          Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal?.profileImage =
+              null;
           profileViewController.update();
         }
       }
@@ -439,18 +413,10 @@ class UserController extends GetxController
     if (cover == 1) {
       userModel.value.coverImage = null;
       if (Get.isRegistered<ProfileViewController>()) {
-        ProfileViewController profileViewController =
-            Get.find<ProfileViewController>();
-        if (Get.find<ProfileViewController>()
-                .userProfileDetailsList
-                .last
-                .isPublicView ==
-            false) {
-          Get.find<ProfileViewController>()
-              .userProfileDetailsList
-              .last
-              .userGlobal
-              ?.coverImage = null;
+        ProfileViewController profileViewController = Get.find<ProfileViewController>();
+        if (Get.find<ProfileViewController>().userProfileDetailsList.last.isPublicView == false) {
+          Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal?.coverImage =
+              null;
           profileViewController.update();
         }
       }
@@ -461,12 +427,11 @@ class UserController extends GetxController
 
   ///remove user's profile or banner image or both
   ///
-  Future<GeneralResponseModel?> removeProfileBannerImageRequest(
-      int profile, int banner) async {
+  Future<GeneralResponseModel?> removeProfileBannerImageRequest(int profile, int banner) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      GeneralResponseModel? generalResponseModel = await UserRepository()
-          .removeProfileOrBannerImagesRepo(profile, banner);
+      GeneralResponseModel? generalResponseModel =
+          await UserRepository().removeProfileOrBannerImagesRepo(profile, banner);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         removeUserImagesFromUserObjects(profile, banner);
@@ -493,13 +458,11 @@ class UserController extends GetxController
   Future<GeneralResponseModel?> getUserDetailsRequest(int id,
       {bool? isPrivate = false, bool? getUserTimeline = true}) async {
     try {
-      GeneralResponseModel? generalResponseModel =
-          await UserRepository().getProfileDetailRepo(id);
+      GeneralResponseModel? generalResponseModel = await UserRepository().getProfileDetailRepo(id);
       if (generalResponseModel?.status?.success == true) {
         // Util.showToast(generalResponseModel!.status!.message!);
         if (isPrivate!) {
-          saveInfoInHive(UserGlobal.fromJson(generalResponseModel?.data),
-              isUpdate: true);
+          saveInfoInHive(UserGlobal.fromJson(generalResponseModel?.data), isUpdate: true);
         }
         Util.dismiss();
         update();
@@ -522,16 +485,14 @@ class UserController extends GetxController
 
   ///API function to update user/voter profile
   ///
-  Future<GeneralResponseModel?> updateUserVoterProfile(
-      UserLocalModel localModel) async {
+  Future<GeneralResponseModel?> updateUserVoterProfile(UserLocalModel localModel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
           await UserRepository().updateUserProfileRepo(localModel);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),
-            isUpdate: true);
+        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data), isUpdate: true);
         userModel.value = UserGlobal.fromJson(generalResponseModel.data);
         Util.dismiss();
         update();
@@ -566,17 +527,13 @@ class UserController extends GetxController
     fcmToken = await FCMNotifications().getFCMDeviceToken();
 
     try {
-      GeneralResponseModel? generalResponseModel = await UserRepository()
-          .addDeviceToUserList(
-              androidDeviceInfo != null
-                  ? androidDeviceInfo.id
-                  : iosDeviceInfo!.name,
-              fcmToken!,
-              Platform.isAndroid ? "Android" : "IOS");
+      GeneralResponseModel? generalResponseModel = await UserRepository().addDeviceToUserList(
+          androidDeviceInfo != null ? androidDeviceInfo.id : iosDeviceInfo!.name,
+          fcmToken!,
+          Platform.isAndroid ? "Android" : "IOS");
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data),
-            isUpdate: true);
+        saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data), isUpdate: true);
         userModel.value = UserGlobal.fromJson(generalResponseModel.data);
         Util.dismiss();
         update();
@@ -608,10 +565,8 @@ class UserController extends GetxController
       iosDeviceInfo = await getIOSDeviceInfo();
     }
     try {
-      GeneralResponseModel? generalResponseModel = await UserRepository()
-          .logoutFromServerRepo(androidDeviceInfo != null
-              ? androidDeviceInfo.id
-              : iosDeviceInfo!.name);
+      GeneralResponseModel? generalResponseModel = await UserRepository().logoutFromServerRepo(
+          androidDeviceInfo != null ? androidDeviceInfo.id : iosDeviceInfo!.name);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast("Logged out successfully");
         Util.dismiss();
@@ -635,14 +590,41 @@ class UserController extends GetxController
     }
   }
 
+  ///Api Deactivate My Account
+  Future<GeneralResponseModel?> deactivateMyAccountRequest() async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await UserRepository().deactivateAccountRepo(userModel.value.id!);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        await logoutFromServerRequest();
+
+        Util.dismiss();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+      return null;
+    } catch (e) {
+      log("Exception in update user's profile $e");
+      Util.dismiss();
+      return null;
+    }
+  }
+
   Future<bool> _handleLocationPermission() async {
     bool serviceEnabled;
     LocationPermission permission;
 
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      Util.showErrorSnackBar(
-          "Location services are disabled. Please enable the services");
+      Util.showErrorSnackBar("Location services are disabled. Please enable the services");
       return false;
     }
     permission = await Geolocator.checkPermission();
@@ -676,8 +658,7 @@ class UserController extends GetxController
   }
 
   Future<void> _getAddressFromLatLng(Position position) async {
-    await placemarkFromCoordinates(
-            currentPosition!.latitude, currentPosition!.longitude)
+    await placemarkFromCoordinates(currentPosition!.latitude, currentPosition!.longitude)
         .then((List<Placemark> placemarks) {
       Placemark place = placemarks[0];
 
@@ -694,4 +675,38 @@ class UserController extends GetxController
 //   isFromProfileJobBoard.value = value;
 //   update();
 // }
+
+/*
+
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+//-------------------------REPORT A PROBLEM API AND DATA ASSIGNMENT-------------------------\\
+\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+
+*/
+  addUpReportProblemDataToLocalModel(dynamic value, ReportProblemEnum reportEnums) {
+    switch (reportEnums) {
+      case ReportProblemEnum.title:
+        localReportProblem.value.title = value;
+        update();
+        break;
+      case ReportProblemEnum.description:
+        localReportProblem.value.description = value;
+        update();
+        break;
+      default:
+        {
+          log("<-----in default section----->");
+          log("<-----Invalid enum type => $reportEnums----->");
+        }
+    }
+  }
+
+  addedSelectedImagesToReportProblemModel(
+    XFile file,
+  ) {
+    localReportProblem.value.problemMedia ??= LocalPostMediaModel();
+    localReportProblem.value.problemMedia =
+        LocalPostMediaModel(mediaType: MediaTypeEnum.image, mediaFile: File(file.path));
+    update();
+  }
 }

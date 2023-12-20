@@ -1,5 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:date_format/date_format.dart';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -547,6 +548,32 @@ functionToLaunchURL(String url) async {
     await launchUrl(uri);
   } else {
     throw 'Could not launch $validUrl';
+  }
+}
+
+///open map
+void openMap(String address) async {
+  String query = Uri.encodeComponent(address);
+  String googleUrl = "google.navigation:q=$query";
+  Uri googleUri = Uri.parse(googleUrl);
+
+  if (await canLaunchUrl(googleUri)) {
+    await launchUrl(googleUri);
+  }
+}
+
+launchMapIOS(BuildContext context, {String? address}) async {
+  var url = '';
+  var urlAppleMaps = '';
+
+  String query = Uri.encodeComponent(address!);
+
+  urlAppleMaps = 'https://maps.apple.com/?q=$query';
+
+  if (await canLaunch(urlAppleMaps)) {
+    await launch(urlAppleMaps);
+  } else {
+    throw 'Could not launch $url';
   }
 }
 

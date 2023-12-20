@@ -6,6 +6,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/common_event_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
+import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -14,8 +15,8 @@ import '../../../helpers/app_assets.dart';
 
 class CommonEventDetailHeader extends StatelessWidget {
   final String eventImage, pageTitle, eventTitle, level, tags;
-  final bool? isGoing;
-  final Function()? goingOnTap, onGoingTap;
+  final bool? isGoing, isPrivate;
+  final Function()? goingOnTap, onGoingTap, onEventEdit;
   const CommonEventDetailHeader(
       {super.key,
       required this.eventImage,
@@ -25,7 +26,9 @@ class CommonEventDetailHeader extends StatelessWidget {
       required this.tags,
       this.isGoing = false,
       this.goingOnTap,
-      this.onGoingTap});
+      this.onGoingTap,
+      this.isPrivate,
+      this.onEventEdit});
 
   @override
   Widget build(BuildContext context) {
@@ -64,8 +67,7 @@ class CommonEventDetailHeader extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             decoration: BoxDecoration(
-                color: AppColors.secondary100,
-                borderRadius: BorderRadius.circular(400.r)),
+                color: AppColors.secondary100, borderRadius: BorderRadius.circular(400.r)),
             child: Text(
               tags,
               style: AppTextStyle.captionMedium.copyWith(color: AppColors.secondary500),
@@ -89,7 +91,19 @@ class CommonEventDetailHeader extends StatelessWidget {
         WidgetSpacer(
           height: 16.h,
         ),
-        if (isGoing == false)
+        if (isPrivate == true)
+          MainButtonWithIcon(
+            onTap: onEventEdit,
+            title: AppTexts.editEvent,
+            iconPath: AppAssets.editSvg,
+            isOutlined: true,
+            isActive: true,
+            isBefore: true,
+            iconHeight: 15.94.h,
+            iconWidth: 15.94.w,
+            mainAxisAlignment: MainAxisAlignment.center,
+          )
+        else if (isGoing == false)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: MainButton(

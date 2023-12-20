@@ -30,10 +30,8 @@ class UserRepository extends ApiHelper {
       dynamic resultData = await super.post(
           "removeUserImages",
           super.getApiUrls()[deleteUserImages]!,
-          super.getAuthHeader(), <String, dynamic>{
-        "is_profile": profileImage,
-        "is_banner": bannerImage
-      });
+          super.getAuthHeader(),
+          <String, dynamic>{"is_profile": profileImage, "is_banner": bannerImage});
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in remove user profile or banner image => ${e.toString()}");
@@ -43,13 +41,10 @@ class UserRepository extends ApiHelper {
 
   ///repository function to update the
   ///user profile
-  Future<GeneralResponseModel?>? updateUserProfileRepo(
-      UserLocalModel userLocalModel) async {
+  Future<GeneralResponseModel?>? updateUserProfileRepo(UserLocalModel userLocalModel) async {
     try {
-      dynamic resultData = await super.post(
-          "updateUserProfile",
-          super.getApiUrls()[updateUserProfile]!,
-          super.getAuthHeader(), <String, dynamic>{
+      dynamic resultData = await super.post("updateUserProfile",
+          super.getApiUrls()[updateUserProfile]!, super.getAuthHeader(), <String, dynamic>{
         "user_id": userLocalModel.userId,
         "first_name": userLocalModel.firstName,
         "last_name": userLocalModel.lastName,
@@ -72,10 +67,8 @@ class UserRepository extends ApiHelper {
   Future<GeneralResponseModel?>? addDeviceToUserList(
       String deviceId, String deviceToken, String deviceType) async {
     try {
-      dynamic resultData = await super.post(
-          "addDeviceToUserList",
-          super.getApiUrls()[addUserDevice]!,
-          super.getAuthHeader(), <String, String>{
+      dynamic resultData = await super.post("addDeviceToUserList",
+          super.getApiUrls()[addUserDevice]!, super.getAuthHeader(), <String, String>{
         "udid": deviceId.toString(),
         "device_token": deviceToken.toString(),
         "type": deviceType.toString()
@@ -90,10 +83,8 @@ class UserRepository extends ApiHelper {
   ///function to get user's profile details
   Future<GeneralResponseModel?>? getProfileDetailRepo(int id) async {
     try {
-      dynamic resultData = await super.get(
-          "getUserProfileDetails",
-          Uri.parse("${super.getApiUrls()[userDetails]!}$id"),
-          super.getAuthHeader());
+      dynamic resultData = await super.get("getUserProfileDetails",
+          Uri.parse("${super.getApiUrls()[userDetails]!}$id"), super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in get profile details of user/voter => ${e.toString()}");
@@ -105,10 +96,7 @@ class UserRepository extends ApiHelper {
   ///API function to get my timeline listing
   ///
   Future<GeneralResponseModel?> getMyTimeLineListing(int id,
-      {int? page = 1,
-      int? perPage = 15,
-      bool? isGeneral = false,
-      int? isPublic = 0}) async {
+      {int? page = 1, int? perPage = 15, bool? isGeneral = false, int? isPublic = 0}) async {
     try {
       log("im here => $id");
       dynamic resultData = await super.get(
@@ -131,8 +119,7 @@ class UserRepository extends ApiHelper {
   ///
   ///API function to get my timeline listing
   ///
-  Future<GeneralResponseModel?> getUserMediaRepo(int id,
-      {int? page = 1, int? perPage = 30}) async {
+  Future<GeneralResponseModel?> getUserMediaRepo(int id, {int? page = 1, int? perPage = 30}) async {
     try {
       dynamic resultData = await super.get(
           "mediaListing",
@@ -154,13 +141,27 @@ class UserRepository extends ApiHelper {
   ///function to remove profile, banner image or both
   Future<GeneralResponseModel?>? logoutFromServerRepo(String deviceId) async {
     try {
-      dynamic resultData = await super.post("logout",
-          super.getApiUrls()[logout]!, super.getAuthHeader(), <String, String>{
+      dynamic resultData = await super
+          .post("logout", super.getApiUrls()[logout]!, super.getAuthHeader(), <String, String>{
         "udid": deviceId.toString(),
       });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in logout repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///deactivate account
+  Future<GeneralResponseModel?>? deactivateAccountRepo(int id) async {
+    try {
+      dynamic resultData = await super.get(
+          "deactivateMyAccountRepo",
+          Uri.parse("${super.getApiUrls()[deactivateAccount]!}?is_deactivated=$id"),
+          super.getAuthHeader());
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in deactivate my account => ${e.toString()}");
       return null;
     }
   }
