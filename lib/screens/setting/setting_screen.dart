@@ -60,6 +60,12 @@ class SettingScreen extends StatelessWidget {
                   Util().contactUsDialog();
                 }),
             CommonSettingListTile(
+                title: AppTexts.reportAProblem,
+                iconUrl: AppAssets.bugSvg,
+                onTap: () {
+                  Get.toNamed(routeReportAProblem);
+                }),
+            CommonSettingListTile(
                 title: AppTexts.logout,
                 iconUrl: AppAssets.logoutIconSvg,
                 onTap: () {

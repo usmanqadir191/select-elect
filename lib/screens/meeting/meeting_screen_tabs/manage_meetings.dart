@@ -60,7 +60,7 @@ class ManageMeeting extends StatelessWidget {
                           meetingTitle:
                               meetingController.globalMeetingList![index].meetingAgenda ?? "",
                           meetingLink: meetingController.globalMeetingList![index].meetingLink,
-                          venue: "",
+                          venue: "Street 123, Holly wood west ten dowing street , california",
                           dateOrTime:
                               "Starts ${functionToFormatTheDate(meetingController.globalMeetingList![index].date ?? "", [
                                 "dd",

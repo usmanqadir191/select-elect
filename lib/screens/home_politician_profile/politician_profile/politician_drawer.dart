@@ -27,11 +27,9 @@ class PoliticianDrawer extends StatelessWidget {
         padding: EdgeInsets.zero,
         position: PopupMenuPosition.under,
         constraints: BoxConstraints.expand(
-            width: Get.width,
-            height: Get.find<PoliticianController>().politicianDetail?.page?.createdBy ==
-                    Get.find<UserController>().userModel.value.id
-                ? 250
-                : 120),
+          width: Get.width,
+          height: 250.h,
+        ),
         offset: Offset.zero,
         elevation: 10,
         icon: SvgPicture.asset(AppAssets.gridSvg),

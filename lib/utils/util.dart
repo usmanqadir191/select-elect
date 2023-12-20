@@ -3521,7 +3521,9 @@ class Util {
             children: [
               TextButtonWidget(
                 label: AppTexts.deactivate,
-                onTap: () {},
+                onTap: () {
+                  Get.find<UserController>().deactivateMyAccountRequest();
+                },
                 textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
               ),
               WidgetSpacer(

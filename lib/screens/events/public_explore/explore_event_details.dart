@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -35,32 +36,49 @@ class ExploreEventDetails extends StatelessWidget {
           if (eventController.eventsDetails.last.eventDetails != null &&
               eventController.eventsDetails.last.eventDetails?.id != null)
             CommonPopUpMenuButton(
-              items: const [
-                [AppTexts.inviteFollowers, AppAssets.addUserSvg],
-                [AppTexts.share, AppAssets.share1],
-                [AppTexts.copyLink, AppAssets.copy],
-                [AppTexts.editEvent, AppAssets.editPencilWhite],
-              ],
-              onSelected: (value) async {
-                if (value == 0) {
-                  eventController.getFollowersListingRequest(
-                      eventController.eventsDataListing.last.userId,
-                      updatePage: false,
-                      type: eventController.eventsDetails.last.eventDetails?.user?.pageId != null
-                          ? PageTypeEnums.Page.name
-                          : PageTypeEnums.User.name);
-                  Get.toNamed(routeInviteFollowers);
-                }
-                if (value == 1) {
-                  ///TODO of share event
-                }
-                if (value == 2) {
-                  //TODO of copy event text
-                }
-                if (value == 3) {
-                  //TODO of edit event
-                }
-              },
+              items: eventController.eventsDetails.last.eventDetails!.user!.id ==
+                      Get.find<UserController>().userModel.value.id
+                  ? [
+                      [AppTexts.inviteFollowers, AppAssets.addUserSvg],
+                      [AppTexts.share, AppAssets.share1],
+                      [AppTexts.copyLink, AppAssets.copy],
+                      [AppTexts.editEvent, AppAssets.editPencilWhite],
+                    ]
+                  : [
+                      [AppTexts.share, AppAssets.share1],
+                      [AppTexts.copyLink, AppAssets.copy],
+                    ],
+              onSelected: eventController.eventsDetails.last.eventDetails!.user!.id ==
+                      Get.find<UserController>().userModel.value.id
+                  ? (value) async {
+                      if (value == 0) {
+                        eventController.getFollowersListingRequest(
+                            eventController.eventsDataListing.last.userId,
+                            updatePage: false,
+                            type: eventController.eventsDetails.last.eventDetails?.user?.pageId !=
+                                    null
+                                ? PageTypeEnums.Page.name
+                                : PageTypeEnums.User.name);
+                        Get.toNamed(routeInviteFollowers);
+                      }
+                      if (value == 1) {
+                        ///TODO of share event
+                      }
+                      if (value == 2) {
+                        //TODO of copy event text
+                      }
+                      if (value == 3) {
+                        //TODO of edit event
+                      }
+                    }
+                  : (value) async {
+                      if (value == 0) {
+                        ///TODO of share event
+                      }
+                      if (value == 1) {
+                        ///TODO of copy event
+                      }
+                    },
             ),
         ]),
         body: eventController.eventsDetails.last.eventDetails == null
@@ -90,6 +108,8 @@ class ExploreEventDetails extends StatelessWidget {
                             tags: eventController.eventsDetails.last.eventDetails!.category!.title!,
                             goingOnTap: () {},
                             onGoingTap: () {},
+                            isPrivate: eventController.eventsDetails.last.eventDetails!.user!.id ==
+                                Get.find<UserController>().userModel.value.id,
                           )),
                           SliverToBoxAdapter(
                             child: WidgetSpacer(

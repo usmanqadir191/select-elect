@@ -41,11 +41,7 @@ class CreateMeeting extends StatelessWidget {
                 child: MainButton(
                     onTap: () async {
                       Get.put(MemberController()).getMemberVolunteerListApi(
-                          pageId: Get.find<PartyController>()
-                              .myPartyDetails
-                              ?.page
-                              ?.id
-                              ?.toString());
+                          pageId: Get.find<PartyController>().myPartyDetails?.page?.id?.toString());
                       Get.toNamed(routeAddInvitees);
                     },
                     padding: EdgeInsets.only(bottom: 3.h, left: 6.w, right: 6.w),
@@ -72,18 +68,15 @@ class CreateMeeting extends StatelessWidget {
                     isRequired: true,
                     hintText: "Agenda",
                     enabled: true,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      meetingController.addUpMeetingDataToLocalModel(
-                          value, AddMeetingEnums.agenda);
+                      meetingController.addUpMeetingDataToLocalModel(value, AddMeetingEnums.agenda);
                     },
                     validator: (value) {
                       return simpleValidator(value, null);
                     },
                     onChanged: (value) {
-                      meetingController.addUpMeetingDataToLocalModel(
-                          value, AddMeetingEnums.agenda);
+                      meetingController.addUpMeetingDataToLocalModel(value, AddMeetingEnums.agenda);
                       meetingController.update();
                     },
                     filled: false),
@@ -99,15 +92,13 @@ class CreateMeeting extends StatelessWidget {
                       meetingController.openCalender(context);
                     },
                     suffixSvg: AppAssets.calender,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {},
                     validator: (value) {
                       return simpleValidator(value, null);
                     },
                     onChanged: (value) {
-                      meetingController.addUpMeetingDataToLocalModel(
-                          value, AddMeetingEnums.date);
+                      meetingController.addUpMeetingDataToLocalModel(value, AddMeetingEnums.date);
                       meetingController.update();
                     },
                     filled: false),
@@ -120,8 +111,7 @@ class CreateMeeting extends StatelessWidget {
                     ),
                     Text(
                       "*",
-                      style: AppTextStyle.bodySmallMedium
-                          .copyWith(color: AppColors.secondary500),
+                      style: AppTextStyle.bodySmallMedium.copyWith(color: AppColors.secondary500),
                     ),
                   ],
                 ),
@@ -141,8 +131,7 @@ class CreateMeeting extends StatelessWidget {
                             meetingController.openTimePicker(context, true);
                           },
                           suffixSvg: AppAssets.clockSvg,
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                           onSaved: (value) {},
                           validator: (value) {
                             return simpleValidator(value, null);
@@ -168,8 +157,7 @@ class CreateMeeting extends StatelessWidget {
                           },
                           enabled: true,
                           suffixSvg: AppAssets.clockSvg,
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                           onSaved: (value) {},
                           validator: (value) {
                             return simpleValidator(value, null);
@@ -186,14 +174,12 @@ class CreateMeeting extends StatelessWidget {
                 WidgetSpacer(
                   height: 16.h,
                 ),
-                PhoneFieldWidgets.phoneFieldLabel(
-                    labelText: AppTexts.type, isRequired: true),
+                PhoneFieldWidgets.phoneFieldLabel(labelText: AppTexts.type, isRequired: true),
                 WidgetSpacer(
                   height: 8.h,
                 ),
                 CommonRadioTile(
-                    selectedValue:
-                        meetingController.localCreateMeetingModel.value.type ?? "",
+                    selectedValue: meetingController.localCreateMeetingModel.value.type ?? "",
                     radioButtonValue: AppTexts.physical,
                     isImageRequired: false,
                     onPressed: () {
@@ -214,8 +200,7 @@ class CreateMeeting extends StatelessWidget {
                       suffixSvg: AppAssets.marker,
                       suffixHeight: 20.h,
                       suffixWidth: 20.h,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         meetingController.addUpMeetingDataToLocalModel(
                             value, AddMeetingEnums.venue);
@@ -233,8 +218,7 @@ class CreateMeeting extends StatelessWidget {
                   height: 8.h,
                 ),
                 CommonRadioTile(
-                    selectedValue:
-                        meetingController.localCreateMeetingModel.value.type ?? "",
+                    selectedValue: meetingController.localCreateMeetingModel.value.type ?? "",
                     radioButtonValue: AppTexts.online,
                     isImageRequired: false,
                     onPressed: () {
@@ -252,8 +236,7 @@ class CreateMeeting extends StatelessWidget {
                       isRequired: false,
                       hintText: "Meeting Link",
                       enabled: true,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         meetingController.addUpMeetingDataToLocalModel(
                             value, AddMeetingEnums.meetingLink);
@@ -277,8 +260,7 @@ class CreateMeeting extends StatelessWidget {
                     enabled: true,
                     maxLines: 6,
                     minLines: 5,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       meetingController.addUpMeetingDataToLocalModel(
                           value, AddMeetingEnums.description);
@@ -301,26 +283,20 @@ class CreateMeeting extends StatelessWidget {
                 WidgetSpacer(
                   height: 8.h,
                 ),
-                if ((meetingController
-                            .localCreateMeetingModel.value.meetingMedia?.isEmpty ??
+                if ((meetingController.localCreateMeetingModel.value.meetingMedia?.isEmpty ??
                         true) &&
-                    (meetingController
-                            .localCreateMeetingModel.value.previousMedia?.isEmpty ??
+                    (meetingController.localCreateMeetingModel.value.previousMedia?.isEmpty ??
                         true))
                   AddMediaPlaceholder(
                     onPressed: () async {
                       Util.editProfilePicture(AppTexts.pickImage, () async {
-                        List<XFile>? images =
-                            await Util.pickImage(source: ImageSource.camera);
+                        List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
                         Get.back();
-                        meetingController
-                            .addedSelectedImagesToCreateMeetingModel(images ?? []);
+                        meetingController.addedSelectedImagesToCreateMeetingModel(images ?? []);
                       }, () async {
-                        List<XFile>? images =
-                            await Util.pickImage(source: ImageSource.gallery);
+                        List<XFile>? images = await Util.pickImage(source: ImageSource.gallery);
                         Get.back();
-                        meetingController
-                            .addedSelectedImagesToCreateMeetingModel(images ?? []);
+                        meetingController.addedSelectedImagesToCreateMeetingModel(images ?? []);
                       }, closeText: "Close");
 
                       // List<XFile>? images =
@@ -346,17 +322,17 @@ class CreateMeeting extends StatelessWidget {
                           mainAxisSpacing: 8.h),
                       itemBuilder: (BuildContext context, int index) {
                         if ((index ==
-                                (meetingController.localCreateMeetingModel.value
-                                            .meetingMedia?.length ??
+                                (meetingController
+                                            .localCreateMeetingModel.value.meetingMedia?.length ??
                                         0) +
-                                    (meetingController.localCreateMeetingModel.value
-                                            .previousMedia?.length ??
+                                    (meetingController
+                                            .localCreateMeetingModel.value.previousMedia?.length ??
                                         0)) &&
-                            ((meetingController.localCreateMeetingModel.value.meetingMedia
-                                            ?.length ??
+                            ((meetingController
+                                            .localCreateMeetingModel.value.meetingMedia?.length ??
                                         0) +
-                                    (meetingController.localCreateMeetingModel.value
-                                            .previousMedia?.length ??
+                                    (meetingController
+                                            .localCreateMeetingModel.value.previousMedia?.length ??
                                         0)) <
                                 4) {
                           return AddMediaPlaceholder(
@@ -365,14 +341,14 @@ class CreateMeeting extends StatelessWidget {
                                 List<XFile>? images =
                                     await Util.pickImage(source: ImageSource.camera);
                                 Get.back();
-                                meetingController.addedSelectedImagesToCreateMeetingModel(
-                                    images ?? []);
+                                meetingController
+                                    .addedSelectedImagesToCreateMeetingModel(images ?? []);
                               }, () async {
                                 List<XFile>? images =
                                     await Util.pickImage(source: ImageSource.gallery);
                                 Get.back();
-                                meetingController.addedSelectedImagesToCreateMeetingModel(
-                                    images ?? []);
+                                meetingController
+                                    .addedSelectedImagesToCreateMeetingModel(images ?? []);
                               }, closeText: "Close");
                             },
                             height: 160.h,
@@ -383,15 +359,13 @@ class CreateMeeting extends StatelessWidget {
                         } else {
                           return ImageSelectedWidget(
                             networkImagePath: meetingController
-                                    .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
-                                        index)
+                                    .functionToDisplayMediaFromPreviousListOrCurrentMediaList(index)
                                 ? (meetingController.localCreateMeetingModel.value
                                         .previousMedia?[index].mediaPath ??
                                     "")
                                 : null,
                             image: meetingController
-                                    .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
-                                        index)
+                                    .functionToDisplayMediaFromPreviousListOrCurrentMediaList(index)
                                 ? meetingController
                                     .localCreateMeetingModel
                                     .value
@@ -403,9 +377,8 @@ class CreateMeeting extends StatelessWidget {
                                 : null,
                             previewOnTap: () {
                               Get.put(MediaPreviewController());
-                              Get.find<MediaPreviewController>().updateFile(
-                                  meetingController.localCreateMeetingModel.value
-                                      .meetingMedia![index]);
+                              Get.find<MediaPreviewController>().updateFile(meetingController
+                                  .localCreateMeetingModel.value.meetingMedia![index]);
                               Get.find<MediaPreviewController>().update();
                               Get.toNamed(routeImagePreview)
                                   ?.then((value) => Get.delete<MediaPreviewController>());
@@ -423,10 +396,8 @@ class CreateMeeting extends StatelessWidget {
                               //   vendorController.localCreateProduct.value.previousMedia!
                               //       .removeAt(index);
                               // } else {
-                              meetingController
-                                  .localCreateMeetingModel.value.meetingMedia!
-                                  .remove(meetingController
-                                          .localCreateMeetingModel.value.meetingMedia![
+                              meetingController.localCreateMeetingModel.value.meetingMedia!.remove(
+                                  meetingController.localCreateMeetingModel.value.meetingMedia![
                                       index -
                                           (meetingController.localCreateMeetingModel.value
                                                   .previousMedia?.length ??
@@ -438,6 +409,9 @@ class CreateMeeting extends StatelessWidget {
                         }
                       },
                       itemCount: meetingController.returnItemCountForMeetingMedia()),
+                WidgetSpacer(
+                  height: 48.h,
+                ),
               ],
             ),
           ),

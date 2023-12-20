@@ -278,6 +278,7 @@ class EventController extends GetxController {
         Util.showToast(generalResponseModel!.status!.message!);
         eventsDataListing.last.events ??= [];
         eventsDataListing.last.events!.add(GlobalEventModel.fromJson(generalResponseModel.data));
+        clearAddNewLocalData();
         Util.dismiss();
         update();
         return generalResponseModel;
@@ -533,6 +534,7 @@ class EventController extends GetxController {
       if (eventsDataListing.isNotEmpty && (eventsDataListing.last.events?.isNotEmpty ?? false)) {}
       userId = eventsDataListing.last.events?.last.page!.id!;
     }
+    log("image-->${localAddEvent.coverPhoto!.path}");
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
           .uploadProfileOrBannerImagesRepo(
@@ -572,5 +574,14 @@ class EventController extends GetxController {
       Util.dismiss();
       return null;
     }
+  }
+
+  clearAddNewLocalData() {
+    eventStartDate.clear();
+    eventEndDate.clear();
+    startTime.clear();
+    endTime.clear();
+    localAddEvent.value = LocalAddEvent();
+    update();
   }
 }

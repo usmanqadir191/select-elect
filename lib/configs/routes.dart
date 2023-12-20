@@ -134,6 +134,7 @@ import 'package:select_elect/screens/politicians/politicians_screen.dart';
 import 'package:select_elect/screens/politicians/verification_documents_screen.dart';
 import 'package:select_elect/screens/setting/change_password_screen.dart';
 import 'package:select_elect/screens/setting/privacy_policy.dart';
+import 'package:select_elect/screens/setting/report_problem.dart';
 import 'package:select_elect/screens/setting/setting_screen.dart';
 import 'package:select_elect/screens/splash/splash_screen.dart';
 import 'package:select_elect/screens/terms_codition/terms_codition.dart';
@@ -309,6 +310,7 @@ const routeDrawerVolunteer = "/routeDrawerVolunteer";
 const routeSettingScreen = "/routeSettingScreen";
 const routePrivacyPolicy = "/routePrivacyPolicy";
 const routeChangePasswordScreen = "/routeChangePasswordScreen";
+const routeReportAProblem = "/routeReportAProblem";
 
 class Routes {
   static final routes = [
@@ -991,6 +993,10 @@ class Routes {
     GetPage(
       name: routeDiscoverEventMore,
       page: () => const TKDismiss(DiscoverEventMore()),
+    ),
+    GetPage(
+      name: routeReportAProblem,
+      page: () => const TKDismiss(ReportAProblem()),
     ),
   ];
 }
