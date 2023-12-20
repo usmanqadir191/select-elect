@@ -138,10 +138,12 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                                 image: homeController
                                     .comparePoliticiansListing![index].page?.profileImage,
                                 index: index,
-                                name:
-                                    "${homeController.comparePoliticiansListing![index].prefix ?? ""} ${homeController.comparePoliticiansListing![index].firstName} ${homeController.comparePoliticiansListing![index].middleName ?? ""} ${homeController.comparePoliticiansListing![index].lastName} ${homeController.comparePoliticiansListing![index].suffix ?? ""}",
-                                errorImage: splitFullNameToFirstAndLastName(
-                                    "${homeController.comparePoliticiansListing![index].firstName!} ${homeController.comparePoliticiansListing![index].lastName!}"),
+                                name: homeController
+                                        .comparePoliticiansListing![index].page?.displayName ??
+                                    "",
+                                errorImage: splitFullNameToFirstAndLastName(homeController
+                                        .comparePoliticiansListing![index].page?.displayName ??
+                                    ""),
                               ),
                             ),
                             Align(
@@ -197,7 +199,7 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                           Expanded(
                             flex: 5,
                             child: Text(
-                              "${homeController.compareList.first.politicianDetail!.prefix ?? ""} ${homeController.compareList.first.politicianDetail!.firstName!} ${homeController.compareList.first.politicianDetail!.middleName ?? ""} ${homeController.compareList.first.politicianDetail!.lastName!}${homeController.compareList.first.politicianDetail!.suffix ?? ""}",
+                              "${homeController.compareList.first.politicianDetail!.page?.displayName ?? ""}",
                               style: AppTextStyle.bodySmallRegular,
                               textAlign: TextAlign.center,
                             ),

@@ -315,18 +315,6 @@ class HomeBallotCompareResult extends StatelessWidget {
                                     style: AppTextStyle.bodySmallBold,
                                   ),
                                 ]),
-                                // TableRow(children: [
-                                //   TableRowTile(
-                                //     value: "145k",
-                                //     heading: AppTexts.follower,
-                                //     style: AppTextStyle.bodySmallBold,
-                                //   ),
-                                //   TableRowTile(
-                                //     value: "145k",
-                                //     heading: AppTexts.follower,
-                                //     style: AppTextStyle.bodySmallBold,
-                                //   ),
-                                // ]),
                                 TableRow(children: [
                                   TableRowTile(
                                     value:
@@ -493,9 +481,9 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.facebookSvg,
-                                                  height: 10.h,
-                                                  width: 10.h,
-                                                  fit: BoxFit.scaleDown,
+                                                  height: 12.h,
+                                                  width: 12.h,
+                                                  fit: BoxFit.contain,
                                                 )),
                                               ),
                                             ),
@@ -513,9 +501,9 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.twitterSvg,
-                                                  height: 10.h,
-                                                  width: 10.h,
-                                                  fit: BoxFit.scaleDown,
+                                                  height: 12.h,
+                                                  width: 12.h,
+                                                  fit: BoxFit.contain,
                                                 )),
                                               ),
                                             ),
@@ -533,9 +521,9 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.youtubeSvG,
-                                                  height: 10.h,
-                                                  width: 10.h,
-                                                  fit: BoxFit.scaleDown,
+                                                  height: 12.h,
+                                                  width: 12.h,
+                                                  fit: BoxFit.contain,
                                                 )),
                                               ),
                                             ),
@@ -552,9 +540,9 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.linkedIcon,
-                                                  height: 10.h,
-                                                  width: 10.h,
-                                                  fit: BoxFit.scaleDown,
+                                                  height: 12.h,
+                                                  width: 12.h,
+                                                  fit: BoxFit.contain,
                                                 )),
                                               ),
                                             ),
@@ -599,8 +587,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.facebookSvg,
-                                                  height: 14.w,
-                                                  width: 14.w,
+                                                  height: 12.w,
+                                                  width: 12.w,
                                                 )),
                                               ),
                                             ),
@@ -617,8 +605,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.twitterSvg,
-                                                  height: 14.w,
-                                                  width: 14.w,
+                                                  height: 12.w,
+                                                  width: 12.w,
                                                 )),
                                               ),
                                             ),
@@ -635,8 +623,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.youtubeSvG,
-                                                  height: 14.h,
-                                                  width: 14.h,
+                                                  height: 12.h,
+                                                  width: 12.h,
                                                 )),
                                               ),
                                             ),
@@ -654,8 +642,8 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.linkedIcon,
-                                                  height: 14.h,
-                                                  width: 14.h,
+                                                  height: 12.h,
+                                                  width: 12.h,
                                                 )),
                                               ),
                                             ),

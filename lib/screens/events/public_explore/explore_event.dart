@@ -24,7 +24,7 @@ class ExploreEvents extends StatelessWidget {
       appBar: customAppBar(centerTitle: false, title: AppTexts.event, actions: [
         CommonIconButton(
           onTap: () {
-            //TODO of events search
+            Get.toNamed(routeSearch);
           },
           svg: AppAssets.search,
           showBorder: false,

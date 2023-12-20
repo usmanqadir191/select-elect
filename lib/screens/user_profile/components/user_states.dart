@@ -15,10 +15,7 @@ class UserStates extends StatelessWidget {
   final int index;
   final String politicianName, position;
   final String following, followers, endorsed, volunteered;
-  final Function() followingOnTap,
-      endorsedOnTap,
-      volunteeredOnTap,
-      editProfileOnTap;
+  final Function() followingOnTap, endorsedOnTap, volunteeredOnTap, editProfileOnTap;
   final Function()? followOnTap, followersOnTap;
   final bool? isPublicView;
   final int? isFollowed;
@@ -84,13 +81,13 @@ class UserStates extends StatelessWidget {
                     children: [
                       Text(
                         followers,
-                        style: AppTextStyle.bodyNormalBold.copyWith(
-                            fontSize: 16.sp, color: AppColors.generalPrimary),
+                        style: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
                       ),
                       Text(
                         AppTexts.followers,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 13.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 13.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   ),
@@ -98,13 +95,13 @@ class UserStates extends StatelessWidget {
                     children: [
                       Text(
                         endorsed,
-                        style: AppTextStyle.bodyNormalBold.copyWith(
-                            fontSize: 16.sp, color: AppColors.generalPrimary),
+                        style: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
                       ),
                       Text(
                         AppTexts.endorsing,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 13.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 13.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   ),
@@ -112,13 +109,13 @@ class UserStates extends StatelessWidget {
                     children: [
                       Text(
                         volunteered,
-                        style: AppTextStyle.bodyNormalBold.copyWith(
-                            fontSize: 16.sp, color: AppColors.generalPrimary),
+                        style: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
                       ),
                       Text(
                         AppTexts.volunteering,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 13.sp, color: AppColors.generalSecondary),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 13.sp, color: AppColors.generalSecondary),
                       ),
                     ],
                   ),
@@ -137,14 +134,13 @@ class UserStates extends StatelessWidget {
                       children: [
                         Text(
                           followers,
-                          style: AppTextStyle.bodyNormalBold.copyWith(
-                              fontSize: 16.sp, color: AppColors.generalPrimary),
+                          style: AppTextStyle.bodyNormalBold
+                              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
                         ),
                         Text(
                           AppTexts.followers,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 13.sp,
-                              color: AppColors.generalSecondary),
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 13.sp, color: AppColors.generalSecondary),
                         ),
                       ],
                     ),
@@ -155,14 +151,13 @@ class UserStates extends StatelessWidget {
                       children: [
                         Text(
                           following,
-                          style: AppTextStyle.bodyNormalBold.copyWith(
-                              fontSize: 16.sp, color: AppColors.generalPrimary),
+                          style: AppTextStyle.bodyNormalBold
+                              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
                         ),
                         Text(
                           AppTexts.following,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 13.sp,
-                              color: AppColors.generalSecondary),
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 13.sp, color: AppColors.generalSecondary),
                         ),
                       ],
                     ),
@@ -173,14 +168,13 @@ class UserStates extends StatelessWidget {
                       children: [
                         Text(
                           endorsed,
-                          style: AppTextStyle.bodyNormalBold.copyWith(
-                              fontSize: 16.sp, color: AppColors.generalPrimary),
+                          style: AppTextStyle.bodyNormalBold
+                              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
                         ),
                         Text(
                           AppTexts.endorsed,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 13.sp,
-                              color: AppColors.generalSecondary),
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 13.sp, color: AppColors.generalSecondary),
                         ),
                       ],
                     ),
@@ -191,14 +185,13 @@ class UserStates extends StatelessWidget {
                       children: [
                         Text(
                           volunteered,
-                          style: AppTextStyle.bodyNormalBold.copyWith(
-                              fontSize: 16.sp, color: AppColors.generalPrimary),
+                          style: AppTextStyle.bodyNormalBold
+                              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
                         ),
                         Text(
                           AppTexts.volunteered,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 13.sp,
-                              color: AppColors.generalSecondary),
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 13.sp, color: AppColors.generalSecondary),
                         ),
                       ],
                     ),
@@ -206,21 +199,17 @@ class UserStates extends StatelessWidget {
                 ],
               ),
             ),
-          if (profileViewCon.userProfileDetailsList[index].isProfileLocked !=
-              true)
+          if (profileViewCon.userProfileDetailsList[index].isProfileLocked != true)
             Column(
               children: [
                 if (isPublicView!)
                   SizedBox(
                     width: double.infinity,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 16.h),
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                       child: MainButton(
                         onTap: followOnTap,
-                        title: isFollowed == 1
-                            ? AppTexts.unfollow
-                            : AppTexts.follow,
+                        title: isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
                         textColor: AppColors.white,
                         isOutlined: false,
                         isActive: true,
@@ -229,8 +218,7 @@ class UserStates extends StatelessWidget {
                   )
                 else
                   Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                     child: MainButtonWithIcon(
                       onTap: editProfileOnTap,
                       title: AppTexts.editProfile,
@@ -245,37 +233,40 @@ class UserStates extends StatelessWidget {
                   ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: GetBuilder<ProfileViewController>(
-                      builder: (profileViewCon) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  child: GetBuilder<ProfileViewController>(builder: (profileViewCon) {
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        if (profileViewCon.userProfileDetailsList[index]
-                                    .userGlobal?.about !=
-                                null &&
-                            (profileViewCon.userProfileDetailsList[index]
-                                    .userGlobal?.about?.isNotEmpty ??
-                                false))
-                          GeneralExpandableText(
-                            onTap: () {
-                              profileViewCon.updateUserAboutSeeMore(index);
-                            },
-                            max: (profileViewCon.userProfileDetailsList[index]
-                                            .userGlobal?.about?.length ??
-                                        0) >
-                                    150
-                                ? 0.4
-                                : 1,
-                            lessOnTap: () {
-                              profileViewCon.updateUserAboutSeeMore(index);
-                            },
-                            isExpanded: profileViewCon
-                                .userProfileDetailsList[index].isSeeMoreAbout,
-                            text: profileViewCon.userProfileDetailsList.last
-                                    .userGlobal?.about ??
-                                "",
-                            lineHeight: 1.5,
-                          ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (profileViewCon.userProfileDetailsList[index].userGlobal?.about !=
+                                    null &&
+                                (profileViewCon.userProfileDetailsList[index].userGlobal?.about
+                                        ?.isNotEmpty ??
+                                    false))
+                              GeneralExpandableText(
+                                onTap: () {
+                                  profileViewCon.updateUserAboutSeeMore(index);
+                                },
+                                max: (profileViewCon.userProfileDetailsList[index].userGlobal?.about
+                                                ?.length ??
+                                            0) >
+                                        150
+                                    ? 0.4
+                                    : 1,
+                                lessOnTap: () {
+                                  profileViewCon.updateUserAboutSeeMore(index);
+                                },
+                                isExpanded:
+                                    profileViewCon.userProfileDetailsList[index].isSeeMoreAbout,
+                                text:
+                                    profileViewCon.userProfileDetailsList.last.userGlobal?.about ??
+                                        "",
+                                lineHeight: 1.5,
+                              ),
+                          ],
+                        ),
                       ],
                     );
                   }),

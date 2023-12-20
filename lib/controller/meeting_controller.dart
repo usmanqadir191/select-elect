@@ -366,13 +366,13 @@ class MeetingController extends GetxController {
                     generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
                 .where((element) =>
                     element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                    isExpired(element.date, null) == false)
+                    isExpired(element.date, element.endTime) == false)
                 .toList());
             pastMeetings?.addAll(List<GlobalMeetingModel>.from(
                     generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
                 .where((element) =>
                     element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                    isExpired(element.date, null) == true)
+                    isExpired(element.date, element.endTime) == true)
                 .toList());
             update();
           }
