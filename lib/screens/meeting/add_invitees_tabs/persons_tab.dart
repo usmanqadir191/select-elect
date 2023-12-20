@@ -37,8 +37,7 @@ class PersonsTabs extends StatelessWidget {
                 left: 6.w,
               ),
               capitalization: TextCapitalization.none,
-              contentPadding:
-                  EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               onFieldSubmit: (_) => FocusScope.of(context).nextFocus(),
               onChanged: (value) {},
               filled: true,
@@ -54,28 +53,26 @@ class PersonsTabs extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      if ((memberController.globalMemberList?.isNotEmpty ??
-                              false) ||
-                          (memberController.volunteersList?.isNotEmpty ??
-                              false)) {
+                      if ((memberController.globalMemberList?.isNotEmpty ?? false) ||
+                          (memberController.volunteersList?.isNotEmpty ?? false)) {
                         meetingController.selectAll.toggle();
                         meetingController.update();
                         if (meetingController.selectAll.isTrue) {
                           meetingController.listOfInvitedMember = [];
-                          memberController.globalMemberList?.every(
-                              (element) => element.isSelectedForInvites = true);
-                          memberController.volunteersList?.every(
-                              (element) => element.isSelectedForInvites = true);
+                          memberController.globalMemberList
+                              ?.every((element) => element.isSelectedForInvites = true);
+                          memberController.volunteersList
+                              ?.every((element) => element.isSelectedForInvites = true);
                           meetingController.listOfInvitedMember!
                               .addAll(memberController.globalMemberList!);
                           meetingController.listOfInvitedMember!
                               .addAll(memberController.volunteersList!);
                         } else {
                           meetingController.listOfInvitedMember = [];
-                          memberController.globalMemberList?.every((element) =>
-                              element.isSelectedForInvites = false);
-                          memberController.volunteersList?.every((element) =>
-                              element.isSelectedForInvites = false);
+                          memberController.globalMemberList
+                              ?.every((element) => element.isSelectedForInvites = false);
+                          memberController.volunteersList
+                              ?.every((element) => element.isSelectedForInvites = false);
                         }
                         meetingController.update();
                         memberController.update();
@@ -85,15 +82,13 @@ class PersonsTabs extends StatelessWidget {
                       padding: EdgeInsets.only(top: 8.h, bottom: 4.h),
                       child: Row(
                         children: [
-                          CommonRadioButton(
-                              selected: meetingController.selectAll.value),
+                          CommonRadioButton(selected: meetingController.selectAll.value),
                           WidgetSpacer(
                             width: 8.w,
                           ),
                           Text(
                             AppTexts.selectAll,
-                            style: AppTextStyle.bodyNormalRegular
-                                .copyWith(fontSize: 16),
+                            style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
                           ),
                         ],
                       ),
@@ -129,17 +124,15 @@ class PersonsTabs extends StatelessWidget {
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           onTap: () {
-                            if (memberController.globalMemberList![index]
-                                    .isSelectedForInvites ==
+                            if (memberController.globalMemberList![index].isSelectedForInvites ==
                                 false) {
-                              memberController.globalMemberList![index]
-                                  .isSelectedForInvites = true;
+                              memberController.globalMemberList![index].isSelectedForInvites = true;
                               memberController.update();
                               meetingController.addSelectedMemberToInviteesList(
                                   memberController.globalMemberList![index]);
                             } else {
-                              memberController.globalMemberList![index]
-                                  .isSelectedForInvites = false;
+                              memberController.globalMemberList![index].isSelectedForInvites =
+                                  false;
                               memberController.update();
                               meetingController.addSelectedMemberToInviteesList(
                                   memberController.globalMemberList![index]);
@@ -151,8 +144,7 @@ class PersonsTabs extends StatelessWidget {
                               children: [
                                 CommonRadioButton(
                                     selected: memberController
-                                                .globalMemberList![index]
-                                                .isSelectedForInvites ==
+                                                .globalMemberList![index].isSelectedForInvites ==
                                             true
                                         ? true
                                         : false),
@@ -177,21 +169,14 @@ class PersonsTabs extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "${memberController.globalMemberList?[index].firstName != null && memberController.globalMemberList![index].firstName!.isNotEmpty ? ("${memberController.globalMemberList![index].firstName}${memberController.globalMemberList![index].lastName}") : memberController.globalMemberList?[index].email}",
+                                      "${memberController.globalMemberList?[index].firstName != null && memberController.globalMemberList![index].firstName!.isNotEmpty ? ("${memberController.globalMemberList![index].firstName} ${memberController.globalMemberList![index].lastName}") : memberController.globalMemberList?[index].email}",
                                       style: AppTextStyle.bodySmallRegular,
                                     ),
-                                    if (memberController
-                                            .globalMemberList?[index].address !=
-                                        null)
+                                    if (memberController.globalMemberList?[index].address != null)
                                       Text(
-                                        memberController
-                                                .globalMemberList?[index]
-                                                .address ??
-                                            "",
+                                        memberController.globalMemberList?[index].address ?? "",
                                         style: AppTextStyle.bodySmallRegular
-                                            .copyWith(
-                                                color:
-                                                    AppColors.generalSecondary),
+                                            .copyWith(color: AppColors.generalSecondary),
                                       ),
                                   ],
                                 )
@@ -231,17 +216,14 @@ class PersonsTabs extends StatelessWidget {
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           onTap: () {
-                            if (memberController.volunteersList![index]
-                                    .isSelectedForInvites ==
+                            if (memberController.volunteersList![index].isSelectedForInvites ==
                                 false) {
-                              memberController.volunteersList![index]
-                                  .isSelectedForInvites = true;
+                              memberController.volunteersList![index].isSelectedForInvites = true;
                               memberController.update();
                               meetingController.addSelectedMemberToInviteesList(
                                   memberController.volunteersList![index]);
                             } else {
-                              memberController.volunteersList![index]
-                                  .isSelectedForInvites = false;
+                              memberController.volunteersList![index].isSelectedForInvites = false;
                               memberController.update();
                               meetingController.addSelectedMemberToInviteesList(
                                   memberController.volunteersList![index]);
@@ -253,8 +235,7 @@ class PersonsTabs extends StatelessWidget {
                               children: [
                                 CommonRadioButton(
                                     selected: memberController
-                                            .volunteersList![index]
-                                            .isSelectedForInvites ??
+                                            .volunteersList![index].isSelectedForInvites ??
                                         false),
                                 WidgetSpacer(
                                   width: 16.w,
@@ -278,17 +259,13 @@ class PersonsTabs extends StatelessWidget {
                                       "${memberController.volunteersList![index].firstName} ${memberController.volunteersList![index].lastName}",
                                       style: AppTextStyle.bodySmallRegular,
                                     ),
-                                    if (memberController.volunteersList![index]
-                                            .address?.isNotEmpty ??
+                                    if (memberController
+                                            .volunteersList![index].address?.isNotEmpty ??
                                         false)
                                       Text(
-                                        memberController.volunteersList![index]
-                                                .address ??
-                                            "",
+                                        memberController.volunteersList![index].address ?? "",
                                         style: AppTextStyle.bodySmallRegular
-                                            .copyWith(
-                                                color:
-                                                    AppColors.generalSecondary),
+                                            .copyWith(color: AppColors.generalSecondary),
                                       ),
                                   ],
                                 )

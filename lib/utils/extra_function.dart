@@ -550,6 +550,32 @@ functionToLaunchURL(String url) async {
   }
 }
 
+///open map
+void openMap(String address) async {
+  String query = Uri.encodeComponent(address);
+  String googleUrl = "google.navigation:q=$query";
+  Uri googleUri = Uri.parse(googleUrl);
+
+  if (await canLaunchUrl(googleUri)) {
+    await launchUrl(googleUri);
+  }
+}
+
+launchMapIOS(BuildContext context, {String? address}) async {
+  var url = '';
+  var urlAppleMaps = '';
+
+  String query = Uri.encodeComponent(address!);
+
+  urlAppleMaps = 'https://maps.apple.com/?q=$query';
+
+  if (await canLaunch(urlAppleMaps)) {
+    await launch(urlAppleMaps);
+  } else {
+    throw 'Could not launch $url';
+  }
+}
+
 ///function to format the date
 ///
 functionToFormatTheDate(String date, List<String> formats) {

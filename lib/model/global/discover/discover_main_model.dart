@@ -2,7 +2,6 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/discover/discover_event_model.dart';
 import 'package:select_elect/model/global/discover/discover_party_model.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
-import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/model/global/global_job_list_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';

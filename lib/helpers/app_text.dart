@@ -805,4 +805,8 @@ class AppTexts {
   static const ifYouHaveAnyQueriesPleaseEmail = "If you have any queries, please email us at ";
   static const updatePassword = "Update Password";
   static const currentPassword = "Current Password";
+  static const reportAProblem = "Report a problem";
+  static const title = "Title";
+  static const reportHint = "e.g. app is not working properly";
+  static const reportProblemImageGuide = "Upload an image. Max file size is 5MB ";
 }

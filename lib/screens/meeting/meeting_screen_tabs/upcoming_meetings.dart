@@ -48,22 +48,20 @@ class UpcomingMeeting extends StatelessWidget {
                         if (meetingController.meetingDetails?.id !=
                             meetingController.upComingMeetings![index].id) {
                           meetingController.meetingDetails = null;
-                          meetingController.getMeetingDetails(
-                              meetingController.upComingMeetings![index].id!);
+                          meetingController
+                              .getMeetingDetails(meetingController.upComingMeetings![index].id!);
                         }
                         Get.toNamed(routeMeetingDetail);
                       },
                       child: CommonMeetingTile(
-                          isOnline: meetingController
-                                      .upComingMeetings?[index].meetingLink !=
-                                  null
+                          isOnline: meetingController.upComingMeetings?[index].meetingLink != null
                               ? true
                               : false,
                           meetingTitle:
                               "${meetingController.upComingMeetings?[index].meetingAgenda}",
-                          venue: "",
-                          meetingLink: meetingController
-                              .upComingMeetings?[index].meetingLink,
+                          venue: meetingController.upComingMeetings?[index].meetingVenue?.address ??
+                              "",
+                          meetingLink: meetingController.upComingMeetings?[index].meetingLink,
                           dateOrTime:
                               "${functionToFormatTheDate(meetingController.upComingMeetings?[index].createdAt ?? "", [
                                 "dd",

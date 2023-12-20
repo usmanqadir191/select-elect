@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -50,41 +52,58 @@ class DetailScreenTab extends StatelessWidget {
                       meetingController.meetingDetails!.meetingAgenda!,
                       style: AppTextStyle.headingsH5,
                     ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              SvgPicture.asset(
+                    GestureDetector(
+                      onTap: () async {
+                        if (meetingController.meetingDetails?.meetingLink != null) {
+                          await functionToLaunchURL(
+                              meetingController.meetingDetails?.meetingLink ?? "");
+                        } else {
+                          if (Platform.isIOS) {
+                            launchMapIOS(context,
+                                address:
+                                    "${meetingController.meetingDetails?.meetingVenue?.address}");
+                          } else {
+                            openMap("${meetingController.meetingDetails?.meetingVenue?.address}");
+                          }
+                        }
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 12.h),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                SvgPicture.asset(
+                                  meetingController.meetingDetails?.meetingLink != null
+                                      ? AppAssets.urlLinkSvg
+                                      : AppAssets.marker,
+                                  width: 16.h,
+                                  height: 16.h,
+                                ),
+                                WidgetSpacer(
+                                  width: 16.h,
+                                ),
                                 meetingController.meetingDetails?.meetingLink != null
-                                    ? AppAssets.urlLinkSvg
-                                    : AppAssets.marker,
-                                width: 16.h,
-                                height: 16.h,
-                              ),
-                              WidgetSpacer(
-                                width: 16.h,
-                              ),
-                              meetingController.meetingDetails?.meetingLink != null
-                                  ? Text(
-                                      meetingController.meetingDetails?.meetingLink ?? "",
-                                      style: AppTextStyle.bodyNormalRegular,
-                                    )
-                                  : Text(
-                                      meetingController.meetingDetails?.meetingVenue?.address ?? "",
-                                      style: AppTextStyle.bodyNormalRegular,
-                                    ),
-                            ],
-                          ),
-                          SvgPicture.asset(
-                            AppAssets.arrowForward,
-                            width: 16.h,
-                            height: 16.h,
-                            fit: BoxFit.scaleDown,
-                          ),
-                        ],
+                                    ? Text(
+                                        meetingController.meetingDetails?.meetingLink ?? "",
+                                        style: AppTextStyle.bodyNormalRegular,
+                                      )
+                                    : Text(
+                                        meetingController.meetingDetails?.meetingVenue?.address ??
+                                            "",
+                                        style: AppTextStyle.bodyNormalRegular,
+                                      ),
+                              ],
+                            ),
+                            SvgPicture.asset(
+                              AppAssets.arrowForward,
+                              width: 16.h,
+                              height: 16.h,
+                              fit: BoxFit.scaleDown,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     Padding(

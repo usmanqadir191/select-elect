@@ -31,23 +31,20 @@ class MemberDetail extends StatelessWidget {
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
                 decoration: BoxDecoration(
-                    color: AppColors.primary100,
-                    borderRadius: BorderRadius.circular(8.r)),
+                    color: AppColors.primary100, borderRadius: BorderRadius.circular(8.r)),
                 child: Column(
                   children: [
                     ClipOval(
                       child: CustomCachedWithPendingAndErrorImg(
-                        imgUrl: addBaseUrlToImagePath(
-                            "${memberController.myMember?.profileImage}"),
+                        imgUrl: addBaseUrlToImagePath("${memberController.myMember?.profileImage}"),
                         width: 100.h,
                         height: 100.h,
                         errorImage: SvgPicture.asset(AppAssets.dummyUser),
                         right: 12.w,
                         bottom: 15.h,
-                        showPadding:
-                            memberController.myMember?.membersPivot?.status == "pending"
-                                ? true
-                                : false,
+                        showPadding: memberController.myMember?.membersPivot?.status == "pending"
+                            ? true
+                            : false,
                       ),
                     ),
                     if (memberController.myMember?.firstName != null)
@@ -56,7 +53,7 @@ class MemberDetail extends StatelessWidget {
                       ),
                     if (memberController.myMember?.firstName != null)
                       Text(
-                        "${memberController.myMember?.firstName}${memberController.myMember?.lastName}",
+                        "${memberController.myMember?.firstName} ${memberController.myMember?.lastName}",
                         style: AppTextStyle.headingsH5,
                       ),
                     Text(
@@ -80,12 +77,7 @@ class MemberDetail extends StatelessWidget {
                       textColor: AppColors.generalPrimary,
                       onTap: () async {
                         await memberController.deleteMemberRequest(
-                            Get.find<PartyController>()
-                                    .myPartyDetails
-                                    ?.page
-                                    ?.id
-                                    ?.toString() ??
-                                "",
+                            Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ?? "",
                             "${memberController.myMember?.id}");
                       },
                     ),

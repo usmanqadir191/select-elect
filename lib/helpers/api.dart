@@ -42,6 +42,7 @@ class ApiHelper {
   String addUserDevice = "user/device";
   String userDetails = "user/";
   String logout = "auth/logout";
+  String deactivateAccount = "deactivate-account";
 
   ///politician related end points
   ///
@@ -401,6 +402,9 @@ class ApiHelper {
 
       ///setting uri
       appSettings: Uri.parse("$baseURL/$appSettings"),
+
+      ///deactivate account
+      deactivateAccount: Uri.parse("$baseURL/$deactivateAccount"),
     };
   }
 

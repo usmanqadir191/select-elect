@@ -51,7 +51,7 @@ class CommonEventWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: minusWidth != null ? Get.width - 65.w : Get.width - 32.w,
+        width: minusWidth != null ? Get.width - 63.w : Get.width - 32.w,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8.r),
             border: Border.all(color: AppColors.generalTertiary, width: 1)),
