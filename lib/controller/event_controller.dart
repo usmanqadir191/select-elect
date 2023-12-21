@@ -585,6 +585,7 @@ class EventController extends GetxController {
     startTime.clear();
     endTime.clear();
     localAddEvent.value = LocalAddEvent();
+    addressSearchController.clear();
     update();
   }
 }

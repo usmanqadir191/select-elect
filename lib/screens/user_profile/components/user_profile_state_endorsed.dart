@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -44,9 +46,7 @@ class UserProfileStateEndorsed extends StatelessWidget {
                         totalItems: 10,
                       ),
                     )
-                  else if (statesController
-                          .statisticsData.last.endorsedList?.isEmpty ??
-                      true)
+                  else if (statesController.statisticsData.last.endorsedList?.isEmpty ?? true)
                     const Expanded(
                       child: Center(
                         child: NoDataFound(
@@ -55,25 +55,17 @@ class UserProfileStateEndorsed extends StatelessWidget {
                         ),
                       ),
                     )
-                  else if (statesController
-                          .statisticsData.last.endorsedList?.isNotEmpty ??
-                      false)
+                  else if (statesController.statisticsData.last.endorsedList?.isNotEmpty ?? false)
                     Expanded(
                       child: ListView.builder(
                         controller: statesController.endorsedScrollController,
                         itemCount: statesController.isLoadingMoreData.isTrue
-                            ? (statesController.statisticsData.last.endorsedList
-                                        ?.length ??
-                                    0) +
-                                1
-                            : (statesController
-                                    .statisticsData.last.endorsedList?.length ??
-                                0),
+                            ? (statesController.statisticsData.last.endorsedList?.length ?? 0) + 1
+                            : (statesController.statisticsData.last.endorsedList?.length ?? 0),
                         physics: const BouncingScrollPhysics(),
                         itemBuilder: (context, index) {
-                          if (index ==
-                              statesController
-                                  .statisticsData.last.endorsedList?.length) {
+                          log("dataa->${statesController.statisticsData.last.endorsedList?[index].endorsedTo?[0].pivot?.toJson()}");
+                          if (index == statesController.statisticsData.last.endorsedList?.length) {
                             return Padding(
                               padding: EdgeInsets.only(bottom: 40.h),
                               child: Row(
@@ -95,48 +87,30 @@ class UserProfileStateEndorsed extends StatelessWidget {
                             return Container(
                                 margin: EdgeInsets.symmetric(vertical: 8.h),
                                 child: EndorsementTile(
-                                  imagePath: statesController
-                                          .statisticsData
-                                          .last
-                                          .endorsedList?[index]
-                                          .page
-                                          ?.profileImage ??
+                                  imagePath: statesController.statisticsData.last
+                                          .endorsedList?[index].page?.profileImage ??
                                       "",
-                                  title: statesController.statisticsData.last
-                                          .endorsedList?[index].firstName ??
+                                  title: statesController
+                                          .statisticsData.last.endorsedList?[index].firstName ??
                                       "@User",
-                                  comment: "",
-                                  date: statesController.statisticsData.last
-                                      .endorsedList?[index].updatedAt,
+                                  comment: statesController.statisticsData.last.endorsedList?[index]
+                                          .endorsedTo?[0].pivot?.endorsementComment ??
+                                      "",
+                                  date: statesController
+                                      .statisticsData.last.endorsedList?[index].updatedAt,
                                   onTap: () {
-                                    if (statesController
-                                            .statisticsData
-                                            .last
-                                            .endorsedList?[index]
-                                            .page
-                                            ?.pageableType ==
+                                    if (statesController.statisticsData.last.endorsedList?[index]
+                                            .page?.pageableType ==
                                         PageTypeEnums.Politician.name) {
                                       Get.find<DiscoverSearchController>()
                                           .goToPoliticiansDetailsScreen(
-                                              statesController
-                                                  .statisticsData
-                                                  .last
-                                                  .endorsedList![index]
-                                                  .page!
-                                                  .pageableId!,
-                                              statesController
-                                                  .statisticsData
-                                                  .last
-                                                  .endorsedList![index]
-                                                  .pageId!);
-                                    } else if (statesController
-                                            .statisticsData
-                                            .last
-                                            .endorsedList?[index]
-                                            .page
-                                            ?.pageableType ==
-                                        PageTypeEnums.Political_Party.name
-                                            .replaceAll("_", " ")) {
+                                              statesController.statisticsData.last
+                                                  .endorsedList![index].page!.pageableId!,
+                                              statesController.statisticsData.last
+                                                  .endorsedList![index].pageId!);
+                                    } else if (statesController.statisticsData.last
+                                            .endorsedList?[index].page?.pageableType ==
+                                        PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
                                     } else {}
                                   },
                                 ));

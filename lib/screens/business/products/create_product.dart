@@ -53,6 +53,7 @@ class CreateNewProduct extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 child: MainButton(
                     onTap: () async {
+                      FocusScope.of(context).unfocus();
                       await vendorController.createNewProductApi();
                     },
                     padding: EdgeInsets.only(bottom: 3.h, left: 6.w, right: 6.w),
@@ -87,23 +88,19 @@ class CreateNewProduct extends StatelessWidget {
                   Container(
                     height: 40.h,
                     decoration: BoxDecoration(
-                        color:
-                            vendorController.localCreateProduct.value.isTopProduct == "1"
-                                ? AppColors.primary
-                                : AppColors.white,
+                        color: vendorController.localCreateProduct.value.isTopProduct == "1"
+                            ? AppColors.primary
+                            : AppColors.white,
                         border: Border.all(
-                            color:
-                                vendorController.localCreateProduct.value.isTopProduct ==
-                                        "1"
-                                    ? AppColors.primary
-                                    : AppColors.generalTertiary,
+                            color: vendorController.localCreateProduct.value.isTopProduct == "1"
+                                ? AppColors.primary
+                                : AppColors.generalTertiary,
                             width: 1),
                         borderRadius: BorderRadius.circular(100.r)),
                     child: CustomSwitch(
-                        value:
-                            vendorController.localCreateProduct.value.isTopProduct == "1"
-                                ? true
-                                : false,
+                        value: vendorController.localCreateProduct.value.isTopProduct == "1"
+                            ? true
+                            : false,
                         onChanged: (value) {
                           vendorController.localCreateProduct.value.isTopProduct =
                               value == true ? "1" : "0";
@@ -122,15 +119,13 @@ class CreateNewProduct extends StatelessWidget {
                   hintText: AppTexts.name,
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
-                    vendorController.addUpProductDetailToLocal(
-                        value, ProductDetailsEnums.name);
+                    vendorController.addUpProductDetailToLocal(value, ProductDetailsEnums.name);
                   },
                   validator: (value) {
                     return simpleValidator(value, null);
                   },
                   onChanged: (value) {
-                    vendorController.addUpProductDetailToLocal(
-                        value, ProductDetailsEnums.name);
+                    vendorController.addUpProductDetailToLocal(value, ProductDetailsEnums.name);
                     vendorController.update();
                   },
                   filled: false),
@@ -162,8 +157,7 @@ class CreateNewProduct extends StatelessWidget {
                 onItemSubmitted: (value) {
                   vendorController.categoryController.text = value.title ?? "";
                   try {
-                    vendorController.globalSubCategoryList.value =
-                        value.subCategories ?? [];
+                    vendorController.globalSubCategoryList.value = value.subCategories ?? [];
                   } catch (e) {
                     log("exception => ${e.toString()}");
                   }
@@ -242,15 +236,13 @@ class CreateNewProduct extends StatelessWidget {
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   inputType: TextInputType.number,
                   onSaved: (value) {
-                    vendorController.addUpProductDetailToLocal(
-                        value, ProductDetailsEnums.price);
+                    vendorController.addUpProductDetailToLocal(value, ProductDetailsEnums.price);
                   },
                   validator: (value) {
                     return simpleValidator(value, null);
                   },
                   onChanged: (value) {
-                    vendorController.addUpProductDetailToLocal(
-                        value, ProductDetailsEnums.price);
+                    vendorController.addUpProductDetailToLocal(value, ProductDetailsEnums.price);
                   },
                   filled: false),
               WidgetSpacer(
@@ -288,27 +280,21 @@ class CreateNewProduct extends StatelessWidget {
               WidgetSpacer(
                 height: 8.h,
               ),
-              if ((vendorController.localCreateProduct.value.productMedia?.isEmpty ??
-                      true) &&
-                  (vendorController.localCreateProduct.value.previousMedia?.isEmpty ??
-                      true))
+              if ((vendorController.localCreateProduct.value.productMedia?.isEmpty ?? true) &&
+                  (vendorController.localCreateProduct.value.previousMedia?.isEmpty ?? true))
                 AddMediaPlaceholder(
                   onPressed: () async {
                     Util.editProfilePicture(
                       AppTexts.pickProductsImage,
                       () async {
-                        List<XFile>? images =
-                            await Util.pickImage(source: ImageSource.camera);
+                        List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
                         Get.back();
-                        vendorController
-                            .addedSelectedImagesToCreatePostModel(images ?? []);
+                        vendorController.addedSelectedImagesToCreatePostModel(images ?? []);
                       },
                       () async {
-                        List<XFile>? images =
-                            await Util.pickImage(source: ImageSource.gallery);
+                        List<XFile>? images = await Util.pickImage(source: ImageSource.gallery);
                         Get.back();
-                        vendorController
-                            .addedSelectedImagesToCreatePostModel(images ?? []);
+                        vendorController.addedSelectedImagesToCreatePostModel(images ?? []);
                       },
                       closeText: AppTexts.close,
                     );
@@ -331,17 +317,14 @@ class CreateNewProduct extends StatelessWidget {
                         mainAxisSpacing: 8.h),
                     itemBuilder: (BuildContext context, int index) {
                       if ((index ==
-                              (vendorController.localCreateProduct.value.productMedia
-                                          ?.length ??
+                              (vendorController.localCreateProduct.value.productMedia?.length ??
                                       0) +
-                                  (vendorController.localCreateProduct.value.previousMedia
-                                          ?.length ??
+                                  (vendorController
+                                          .localCreateProduct.value.previousMedia?.length ??
                                       0)) &&
-                          ((vendorController.localCreateProduct.value.productMedia
-                                          ?.length ??
-                                      0) +
-                                  (vendorController.localCreateProduct.value.previousMedia
-                                          ?.length ??
+                          ((vendorController.localCreateProduct.value.productMedia?.length ?? 0) +
+                                  (vendorController
+                                          .localCreateProduct.value.previousMedia?.length ??
                                       0)) <
                               4) {
                         return AddMediaPlaceholder(
@@ -352,15 +335,13 @@ class CreateNewProduct extends StatelessWidget {
                                 List<XFile>? images =
                                     await Util.pickImage(source: ImageSource.camera);
                                 Get.back();
-                                vendorController
-                                    .addedSelectedImagesToCreatePostModel(images ?? []);
+                                vendorController.addedSelectedImagesToCreatePostModel(images ?? []);
                               },
                               () async {
                                 List<XFile>? images =
                                     await Util.pickImage(source: ImageSource.gallery);
                                 Get.back();
-                                vendorController
-                                    .addedSelectedImagesToCreatePostModel(images ?? []);
+                                vendorController.addedSelectedImagesToCreatePostModel(images ?? []);
                               },
                               closeText: AppTexts.close,
                             );
@@ -373,52 +354,46 @@ class CreateNewProduct extends StatelessWidget {
                       } else {
                         return ImageSelectedWidget(
                           networkImagePath: vendorController
-                                  .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
-                                      index)
-                              ? vendorController.localCreateProduct.value
-                                  .previousMedia![index].mediaPath!
+                                  .functionToDisplayMediaFromPreviousListOrCurrentMediaList(index)
+                              ? vendorController
+                                  .localCreateProduct.value.previousMedia![index].mediaPath!
                               : null,
                           image: vendorController
-                                  .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
-                                      index)
+                                  .functionToDisplayMediaFromPreviousListOrCurrentMediaList(index)
                               ? null
                               : vendorController
                                   .localCreateProduct
                                   .value
                                   .productMedia![index -
-                                      (vendorController.localCreateProduct.value
-                                              .previousMedia?.length ??
+                                      (vendorController
+                                              .localCreateProduct.value.previousMedia?.length ??
                                           0)]
                                   .mediaFile!,
                           previewOnTap: () {
                             Get.put(MediaPreviewController());
-                            Get.find<MediaPreviewController>().updateFile(vendorController
-                                .localCreateProduct.value.productMedia![index]);
+                            Get.find<MediaPreviewController>().updateFile(
+                                vendorController.localCreateProduct.value.productMedia![index]);
                             Get.find<MediaPreviewController>().update();
                             Get.toNamed(routeImagePreview)
                                 ?.then((value) => Get.delete<MediaPreviewController>());
                           },
                           onTap: () async {
-                            if ((vendorController
-                                        .localCreateProduct.value.previousMedia?.length ??
+                            if ((vendorController.localCreateProduct.value.previousMedia?.length ??
                                     0) >
                                 index) {
-                              vendorController.localCreateProduct.value.deletedMedia ??=
-                                  [];
+                              vendorController.localCreateProduct.value.deletedMedia ??= [];
                               vendorController.localCreateProduct.value.deletedMedia?.add(
-                                  vendorController.localCreateProduct.value
-                                      .previousMedia![index].id!);
+                                  vendorController
+                                      .localCreateProduct.value.previousMedia![index].id!);
                               vendorController.update();
                               vendorController.localCreateProduct.value.previousMedia!
                                   .removeAt(index);
                             } else {
-                              vendorController.localCreateProduct.value.productMedia!
-                                  .remove(vendorController
-                                          .localCreateProduct.value.productMedia![
-                                      index -
-                                          (vendorController.localCreateProduct.value
-                                                  .previousMedia?.length ??
-                                              0)]);
+                              vendorController.localCreateProduct.value.productMedia!.remove(
+                                  vendorController.localCreateProduct.value.productMedia![index -
+                                      (vendorController
+                                              .localCreateProduct.value.previousMedia?.length ??
+                                          0)]);
                               vendorController.update();
                             }
                           },

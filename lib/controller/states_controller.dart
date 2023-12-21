@@ -102,8 +102,8 @@ class StatesController extends GetxController {
 
   ///data assignment of user whom we are volunteering
   ///
-  localEndorsementSetter(int id, String partyName, String displayName,
-      String profileImage, PoliticalExperienceModel? politicalExperienceModel,
+  localEndorsementSetter(int id, String partyName, String displayName, String profileImage,
+      PoliticalExperienceModel? politicalExperienceModel,
       {PageTypeEnums? pageTypeEnums = PageTypeEnums.Politician}) {
     try {
       localEndorsementModel?.endorseAbleModel = VolunteerAbleModel();
@@ -111,8 +111,7 @@ class StatesController extends GetxController {
       localEndorsementModel?.endorseAbleModel?.partyName = partyName;
       localEndorsementModel?.endorseAbleModel?.displayName = displayName;
       localEndorsementModel?.endorseAbleModel?.profileImage = profileImage;
-      localEndorsementModel?.endorseAbleModel?.currentOrLastPosition =
-          politicalExperienceModel;
+      localEndorsementModel?.endorseAbleModel?.currentOrLastPosition = politicalExperienceModel;
       localEndorsementModel?.pageTypeEnums = pageTypeEnums;
     } catch (e) {
       log("exception in go to endorse => ${e.toString()}");
@@ -140,8 +139,7 @@ class StatesController extends GetxController {
     localVolunteerModel?.volunteerAbleModel?.profileImage = profileImage;
     localVolunteerModel?.isUpdate = isUpdate;
     localVolunteerModel?.pageTypeEnums = pageTypeEnums;
-    localVolunteerModel?.volunteerAbleModel?.currentOrLastPosition =
-        politicalExperienceModel;
+    localVolunteerModel?.volunteerAbleModel?.currentOrLastPosition = politicalExperienceModel;
     if (globalVolunteerModel != null) {
       localVolunteerModel?.volunteerType = [];
       for (VolunteerWorkTypes workType in globalVolunteerModel.volunteerWorkTypes ?? []) {
@@ -164,9 +162,7 @@ class StatesController extends GetxController {
         if ((statisticsData.last.followersPagination?.currentPage ?? 0) <
             (statisticsData.last.followersPagination?.lastPage ?? 0)) {
           getStatesListing(statisticsData.last.userId!,
-              action: StatesEnums.Followers.name,
-              type: PageTypeEnums.User.name,
-              updatePage: true);
+              action: StatesEnums.Followers.name, type: PageTypeEnums.User.name, updatePage: true);
         }
       }
     });
@@ -181,9 +177,7 @@ class StatesController extends GetxController {
         if ((statisticsData.last.followingsPagination?.currentPage ?? 0) <
             (statisticsData.last.followingsPagination?.lastPage ?? 0)) {
           getStatesListing(statisticsData.last.userId!,
-              action: StatesEnums.Followings.name,
-              type: PageTypeEnums.User.name,
-              updatePage: true);
+              action: StatesEnums.Followings.name, type: PageTypeEnums.User.name, updatePage: true);
         }
       }
     });
@@ -198,9 +192,7 @@ class StatesController extends GetxController {
         if ((statisticsData.last.endorsedPagination?.currentPage ?? 0) <
             (statisticsData.last.endorsedPagination?.lastPage ?? 0)) {
           getStatesListing(statisticsData.last.userId!,
-              action: StatesEnums.Endorsed.name,
-              type: PageTypeEnums.User.name,
-              updatePage: true);
+              action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name, updatePage: true);
         }
       }
     });
@@ -215,9 +207,7 @@ class StatesController extends GetxController {
         if ((statisticsData.last.likingsPagination?.currentPage ?? 0) <
             (statisticsData.last.likingsPagination?.lastPage ?? 0)) {
           getStatesListing(statisticsData.last.pageId!,
-              action: StatesEnums.Likings.name,
-              type: PageTypeEnums.Page.name,
-              updatePage: true);
+              action: StatesEnums.Likings.name, type: PageTypeEnums.Page.name, updatePage: true);
         }
       }
     });
@@ -232,9 +222,7 @@ class StatesController extends GetxController {
         if ((statisticsData.last.volunteersPagination?.currentPage ?? 0) <
             (statisticsData.last.volunteersPagination?.lastPage ?? 0)) {
           getStatesListing(statisticsData.last.pageId!,
-              action: StatesEnums.Volunteers.name,
-              type: PageTypeEnums.Page.name,
-              updatePage: true);
+              action: StatesEnums.Volunteers.name, type: PageTypeEnums.Page.name, updatePage: true);
         }
       }
     });
@@ -266,9 +254,7 @@ class StatesController extends GetxController {
         if ((statisticsData.last.likersPagination?.currentPage ?? 0) <
             (statisticsData.last.likersPagination?.lastPage ?? 0)) {
           getStatesListing(statisticsData.last.pageId!,
-              action: StatesEnums.Likers.name,
-              type: PageTypeEnums.Page.name,
-              updatePage: true);
+              action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name, updatePage: true);
         }
       }
     });
@@ -295,16 +281,16 @@ class StatesController extends GetxController {
   ///
   followUnFollowEffectForFollowers(int followableId, {bool? isFollow = false}) {
     if (isFollow!) {
-      int? index = statisticsData.last.followers
-          ?.indexWhere((element) => element.id == followableId);
+      int? index =
+          statisticsData.last.followers?.indexWhere((element) => element.id == followableId);
       if (index != null && index != -1) {
         statisticsData.last.followers?[index].isFollowed = true;
         update();
       }
     } else {
       log("in else");
-      int? index = statisticsData.last.followers
-          ?.indexWhere((element) => element.id == followableId);
+      int? index =
+          statisticsData.last.followers?.indexWhere((element) => element.id == followableId);
       if (index != null && index != -1) {
         statisticsData.last.followers?[index].isFollowed = false;
         update();
@@ -325,15 +311,16 @@ class StatesController extends GetxController {
 
   ///updating followers data
   ///
-  addDataToFollowers(GeneralResponseModel? generalResponseModel,
-      {bool? updatePage = false}) {
+  addDataToFollowers(GeneralResponseModel? generalResponseModel, {bool? updatePage = false}) {
     if (updatePage!) {
       statisticsData.last.followers ??= [];
-      statisticsData.last.followers!.addAll(List<UserGlobal>.from(
-          generalResponseModel?.data.map((e) => UserGlobal.fromJson(e))).toList());
+      statisticsData.last.followers!.addAll(
+          List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+              .toList());
     } else {
-      statisticsData.last.followers = List<UserGlobal>.from(
-          generalResponseModel?.data.map((e) => UserGlobal.fromJson(e))).toList();
+      statisticsData.last.followers =
+          List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+              .toList();
     }
     statisticsData.last.followersPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
@@ -342,15 +329,16 @@ class StatesController extends GetxController {
 
   ///updating followers data
   ///
-  addDataToFollowings(GeneralResponseModel? generalResponseModel,
-      {bool? updatePage = false}) {
+  addDataToFollowings(GeneralResponseModel? generalResponseModel, {bool? updatePage = false}) {
     if (updatePage!) {
       statisticsData.last.followings ??= [];
-      statisticsData.last.followings!.addAll(List<UserGlobal>.from(
-          generalResponseModel?.data.map((e) => UserGlobal.fromJson(e))).toList());
+      statisticsData.last.followings!.addAll(
+          List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+              .toList());
     } else {
-      statisticsData.last.followings = List<UserGlobal>.from(
-          generalResponseModel?.data.map((e) => UserGlobal.fromJson(e))).toList();
+      statisticsData.last.followings =
+          List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+              .toList();
     }
     statisticsData.last.followingsPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
@@ -359,8 +347,7 @@ class StatesController extends GetxController {
 
   ///updating followers data
   ///
-  addDataToLikers(GeneralResponseModel? generalResponseModel,
-      {bool? updatePage = false}) {
+  addDataToLikers(GeneralResponseModel? generalResponseModel, {bool? updatePage = false}) {
     if (updatePage!) {
       statisticsData.last.likers ??= [];
       statisticsData.last.likers!.addAll(
@@ -368,8 +355,7 @@ class StatesController extends GetxController {
               .toList());
     } else {
       statisticsData.last.likers =
-          List<Follower>.from(generalResponseModel?.data.map((e) => Follower.fromJson(e)))
-              .toList();
+          List<Follower>.from(generalResponseModel?.data.map((e) => Follower.fromJson(e))).toList();
     }
     statisticsData.last.likersPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
@@ -378,8 +364,7 @@ class StatesController extends GetxController {
 
   ///updating followers data
   ///
-  addDataToLikings(GeneralResponseModel? generalResponseModel,
-      {bool? updatePage = false}) {
+  addDataToLikings(GeneralResponseModel? generalResponseModel, {bool? updatePage = false}) {
     if (updatePage!) {
       statisticsData.last.likings ??= [];
       statisticsData.last.likings!.addAll(
@@ -387,8 +372,7 @@ class StatesController extends GetxController {
               .toList());
     } else {
       statisticsData.last.likings =
-          List<Follower>.from(generalResponseModel?.data.map((e) => Follower.fromJson(e)))
-              .toList();
+          List<Follower>.from(generalResponseModel?.data.map((e) => Follower.fromJson(e))).toList();
     }
     statisticsData.last.likingsPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
@@ -397,8 +381,7 @@ class StatesController extends GetxController {
 
   ///updating endorsements data
   ///
-  addDataToEndorsements(GeneralResponseModel? generalResponseModel,
-      {bool? updatePage = false}) {
+  addDataToEndorsements(GeneralResponseModel? generalResponseModel, {bool? updatePage = false}) {
     log("endorsement---->>>>");
     log("dataa---->> ${generalResponseModel?.data}");
     if (updatePage!) {
@@ -416,20 +399,19 @@ class StatesController extends GetxController {
 
   ///updating endorsements data
   ///
-  addDataToEndorsedListing(GeneralResponseModel? generalResponseModel,
-      {bool? updatePage = false}) {
+  addDataToEndorsedListing(GeneralResponseModel? generalResponseModel, {bool? updatePage = false}) {
     log("endorse--> ${generalResponseModel?.data}");
     log("statistic--> ${statisticsData[0]}");
     if (updatePage!) {
       statisticsData.last.endorsedList ??= [];
 
-      statisticsData.last.endorsedList!.addAll(List<UserGlobal>.from(
-          generalResponseModel?.data.map((e) => UserGlobal.fromJson(e))).toList());
+      statisticsData.last.endorsedList!.addAll(List<EndorsementModel>.from(
+          generalResponseModel?.data.map((e) => EndorsementModel.fromJson(e))).toList());
     } else {
-      statisticsData.last.endorsedList = List<UserGlobal>.from(
-          generalResponseModel?.data.map((e) => UserGlobal.fromJson(e))).toList();
+      statisticsData.last.endorsedList = List<EndorsementModel>.from(
+          generalResponseModel?.data.map((e) => EndorsementModel.fromJson(e))).toList();
     }
-    log("--------------->3");
+    log("--------------->3 ${statisticsData.last.endorsedList?[0].toJson()}");
     statisticsData.last.endorsedPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
     statisticsData.last.endorsedListing ??= [];
@@ -461,13 +443,13 @@ class StatesController extends GetxController {
       {bool? updatePage = false}) {
     if (updatePage!) {
       statisticsData.last.volunteeredListing ??= [];
-      statisticsData.last.volunteeredListing!.addAll(
-          List<volunteered.GlobalVolunteeredModel>.from(generalResponseModel?.data
-              .map((e) => volunteered.GlobalVolunteeredModel.fromJson(e))).toList());
+      statisticsData.last.volunteeredListing!.addAll(List<volunteered.GlobalVolunteeredModel>.from(
+              generalResponseModel?.data.map((e) => volunteered.GlobalVolunteeredModel.fromJson(e)))
+          .toList());
     } else {
-      statisticsData.last.volunteeredListing =
-          List<volunteered.GlobalVolunteeredModel>.from(generalResponseModel?.data
-              .map((e) => volunteered.GlobalVolunteeredModel.fromJson(e))).toList();
+      statisticsData.last.volunteeredListing = List<volunteered.GlobalVolunteeredModel>.from(
+              generalResponseModel?.data.map((e) => volunteered.GlobalVolunteeredModel.fromJson(e)))
+          .toList();
     }
     statisticsData.last.volunteeredPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
@@ -558,8 +540,8 @@ class StatesController extends GetxController {
   becomeAVolunteerRequest(LocalVolunteerModel localVolunteerModel) async {
     Util.showLoading(AppTexts.processing);
     try {
-      GeneralResponseModel? generalResponseModel = await Get.find<CommonApiController>()
-          .becomeVolunteerRequest(localVolunteerModel);
+      GeneralResponseModel? generalResponseModel =
+          await Get.find<CommonApiController>().becomeVolunteerRequest(localVolunteerModel);
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         if (Get.isRegistered<PoliticianController>() &&
@@ -569,9 +551,8 @@ class StatesController extends GetxController {
               isPrivate: false);
         } else if (Get.isRegistered<PartyController>() &&
             localVolunteerModel.pageTypeEnums == PageTypeEnums.Political_Party) {
-          Get.find<PartyController>().getPartyDetailRequest(
-              localVolunteerModel.volunteerAbleModel!.id!,
-              isPrivate: false);
+          Get.find<PartyController>()
+              .getPartyDetailRequest(localVolunteerModel.volunteerAbleModel!.id!, isPrivate: false);
         } else if (Get.isRegistered<PartyController>() &&
             localVolunteerModel.pageTypeEnums == PageTypeEnums.Organization) {
           Get.find<PartyController>().getOrganizationDetailRequest(

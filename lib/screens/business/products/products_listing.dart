@@ -93,6 +93,7 @@ class ProductsListing extends StatelessWidget {
                                         .vendorOrBusinessDetail?.page?.user?.id
                                         .toString(),
                                   );
+                                  businessController.getTopProductListApi();
                                 }),
                           WidgetSpacer(width: 8.h),
                           if (businessController.showProduct.value == "hidden")
@@ -114,6 +115,9 @@ class ProductsListing extends StatelessWidget {
                                     businessId: businessController
                                         .vendorOrBusinessDetail?.page?.user?.id
                                         .toString(),
+                                    inActiveProduct: "1",
+                                  );
+                                  businessController.getTopProductListApi(
                                     inActiveProduct: "1",
                                   );
                                 }),
