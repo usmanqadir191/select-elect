@@ -11,6 +11,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
@@ -18,6 +19,8 @@ import 'package:select_elect/model/global/timeline_models/global_comment_model.d
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/history_models/comments_history_model.dart';
+import 'package:select_elect/repositories/common_repository.dart';
+import 'package:select_elect/utils/util.dart';
 
 class CommentsController extends GetxController {
   List<CommentsHistoryModel> commentsHistoryListing = [];
@@ -100,14 +103,16 @@ class CommentsController extends GetxController {
               updatePage!
                   ? (commentsHistoryListing.last.commentsPagination?.currentPage ?? 0) + 1
                   : null);
-      if (generalResponseModel?.status?.success == true) {
+      if (generalResponseModel?.status?.success == true && generalResponseModel?.data != null) {
         if (updatePage) {
           commentsHistoryListing.last.commentsListing ??= [];
           commentsHistoryListing.last.commentsListing!.addAll(List<GlobalCommentModel>.from(
-              generalResponseModel?.data.map((e) => GlobalCommentModel.fromJson(e))).toList());
+                  generalResponseModel?.data.map((dynamic e) => GlobalCommentModel.fromJson(e)))
+              .toList());
         } else {
           commentsHistoryListing.last.commentsListing = List<GlobalCommentModel>.from(
-              generalResponseModel?.data.map((e) => GlobalCommentModel.fromJson(e))).toList();
+                  generalResponseModel?.data.map((dynamic e) => GlobalCommentModel.fromJson(e)))
+              .toList();
         }
         commentsHistoryListing.last.commentsPagination =
             generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
@@ -240,7 +245,7 @@ class CommentsController extends GetxController {
     }
   }
 
-  ///add reply to a comment
+  ///delete comment request
   ///
   deleteComment(int id, {int? parentId}) async {
     GeneralResponseModel? generalResponse =
@@ -265,6 +270,54 @@ class CommentsController extends GetxController {
       }
       update();
     }
+  }
+
+  ///Hide/Show comment request
+  ///
+  hideShowCommentRequest(int commentId, int status, {int? parentId}) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().hideShowCommentRepo(commentId, status);
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        if (parentId == null) {
+          log("in if");
+          commentsHistoryListing.last.commentsListing?.every((element) {
+            if (element.id == commentId) {
+              element.status = status;
+            }
+            return true;
+          });
+        } else {
+          commentsHistoryListing.last.commentsListing?.every((element) {
+            if (element.id == parentId) {
+              element.replies?.every((commentReply) {
+                if (commentReply.id == commentId) {
+                  commentReply.status = status;
+                }
+                return true;
+              });
+            }
+            return true;
+          });
+        }
+        update();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in hide/show a comment request => ${e.toString()}");
+      Util.dismiss();
+    }
+    return null;
   }
 
   ///reset local comment model
@@ -299,6 +352,7 @@ class CommentsController extends GetxController {
     commentEffectOnPartyOrgaTimeline(postId, isDeleted: true);
     commentEffectOnPoliticianTimeline(postId, isDeleted: true);
     commentEffectOnNewsFeedTimeline(postId, isDeleted: true);
+    commentEffectOnBusinessTimeline(postId, isDeleted: true);
     deleteCommentEffectOnEventTimeline(postId, isDeleted: true);
   }
 

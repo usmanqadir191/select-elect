@@ -27,12 +27,11 @@ class AddInvites extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
           child: MainButton(
               onTap: () async {
+                Get.find<MeetingController>().localCreateMeetingModel.value.invitationList = [];
                 if (Get.find<MemberController>().globalMemberList != null &&
                     Get.find<MemberController>().globalMemberList!.isNotEmpty) {
                   for (GlobalMemberModel member in Get.find<MemberController>().globalMemberList!) {
                     if (member.isSelectedForInvites == true) {
-                      Get.find<MeetingController>().localCreateMeetingModel.value.invitationList =
-                          [];
                       Get.find<MeetingController>()
                           .localCreateMeetingModel
                           .value
@@ -45,10 +44,9 @@ class AddInvites extends StatelessWidget {
                 }
                 if (Get.find<MemberController>().volunteersList != null &&
                     Get.find<MemberController>().volunteersList!.isNotEmpty) {
+                  Get.find<MeetingController>().localCreateMeetingModel.value.invitationList ??= [];
                   for (GlobalMemberModel member in Get.find<MemberController>().volunteersList!) {
                     if (member.isSelectedForInvites == true) {
-                      Get.find<MeetingController>().localCreateMeetingModel.value.invitationList ??=
-                          [];
                       Get.find<MeetingController>()
                           .localCreateMeetingModel
                           .value

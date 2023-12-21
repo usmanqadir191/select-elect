@@ -398,6 +398,22 @@ class CommonRepository extends ApiHelper {
     }
   }
 
+  ///Hide/show comment
+  ///
+  hideShowCommentRepo(int commentId, int statusId) async {
+    try {
+      dynamic resultData = await super.post(
+          "hide/show comment",
+          super.getApiUrls()[hideShowComment]!,
+          super.getAuthHeader(),
+          {"id": commentId, "status": statusId});
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in hide/show a comment repo => ${e.toString()}");
+      return null;
+    }
+  }
+
   ///Repo function to update the comment
   ///
 
@@ -433,9 +449,7 @@ class CommonRepository extends ApiHelper {
               .replace(queryParameters: super.getCommentsQueryParams(page)),
           super.getAuthHeader(),
           <String, dynamic>{"post_id": postId});
-      return GeneralResponseModel(
-          status: Status(success: true, code: "200", message: "Comments got successfully"),
-          data: resultData);
+      return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in getting comments listing repo => ${e.toString()}");
       return null;

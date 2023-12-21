@@ -41,13 +41,14 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
       pageId: fields[21] as int?,
       page: fields[22] as Page?,
       isEndorsed: fields[24] as bool?,
+      isDeactivated: fields[25] as int?,
     );
   }
 
   @override
   void write(BinaryWriter writer, UserGlobal obj) {
     writer
-      ..writeByte(24)
+      ..writeByte(25)
       ..writeByte(1)
       ..write(obj.id)
       ..writeByte(2)
@@ -95,7 +96,9 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
       ..writeByte(23)
       ..write(obj.endorsementCount)
       ..writeByte(24)
-      ..write(obj.isEndorsed);
+      ..write(obj.isEndorsed)
+      ..writeByte(25)
+      ..write(obj.isDeactivated);
   }
 
   @override
@@ -104,7 +107,5 @@ class UserGlobalAdapter extends TypeAdapter<UserGlobal> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is UserGlobalAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
+      other is UserGlobalAdapter && runtimeType == other.runtimeType && typeId == other.typeId;
 }

@@ -1409,7 +1409,8 @@ class Util {
                 WidgetSpacer(
                   height: 4.h,
                 ),
-                if (!isPublic!)
+                if (!isPublic! &&
+                    commentModel.userId == Get.find<UserController>().userModel.value.id)
                   listTileItemWidget(AppAssets.editSvg, AppTexts.editComment, onTap: () {
                     try {
                       CommentsController commentsController = Get.find<CommentsController>();
@@ -1450,9 +1451,19 @@ class Util {
                 WidgetSpacer(
                   height: 4.h,
                 ),
-                listTileItemWidget(AppAssets.eyeCross, AppTexts.hideComment, onTap: () {
-                  ///TODO of report comment
-                }),
+                if (Get.find<CommentsController>()
+                        .commentsHistoryListing
+                        .last
+                        .globalTimelineModel
+                        ?.userId ==
+                    Get.find<UserController>().userModel.value.id)
+                  listTileItemWidget(commentModel.status == 1 ? AppAssets.eyeCross : AppAssets.eye,
+                      commentModel.status == 1 ? AppTexts.hideComment : AppTexts.showComment,
+                      onTap: () {
+                    Get.back();
+                    Get.find<CommentsController>()
+                        .hideShowCommentRequest(commentModel.id!, commentModel.status == 1 ? 0 : 1);
+                  }),
               ],
             ),
             WidgetSpacer(

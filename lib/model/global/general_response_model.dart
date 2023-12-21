@@ -17,13 +17,10 @@ class GeneralResponseModel {
             ? Status(success: false, message: json['message'])
             : null;
     links = json['links'] != null ? Links.fromJson(json['links']) : null;
-    globalPaginationModel = json['meta'] != null
-        ? GlobalPaginationModel.fromJson(json['meta'])
-        : null;
+    globalPaginationModel =
+        json['meta'] != null ? GlobalPaginationModel.fromJson(json['meta']) : null;
     data = json['data'];
-    if (json.containsKey("error") &&
-        json['error'] != null &&
-        json['error'].runtimeType == List) {
+    if (json.containsKey("error") && json['error'] != null && json['error'].runtimeType == List) {
       error = [];
       json['error'].forEach((v) {
         error?.add(v.fromJson(v));
@@ -49,8 +46,7 @@ class GeneralResponseModel {
         error: error ?? this.error,
         data: data ?? this.data,
         links: links ?? this.links,
-        globalPaginationModel:
-            globalPaginationModel ?? this.globalPaginationModel,
+        globalPaginationModel: globalPaginationModel ?? this.globalPaginationModel,
       );
 
   Map<String, dynamic> toJson() {

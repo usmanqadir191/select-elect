@@ -326,23 +326,25 @@ class PoliticianStats extends StatelessWidget {
                             ? AppTexts.removeCandidacy
                             : AppTexts.announceCandidacy),
                   ),
-                  WidgetSpacer(
-                    width: 8.w,
-                  ),
-                  if (removeCandidacyOnTap != null)
-                    Expanded(
-                        child: MainButton(
-                      onTap: () {
-                        ///Todo :- Campaign
-                        // Get.toNamed(
-                        //   routeIntroduceCampaign,
-                        // );
-                      },
-                      isActive: true,
-                      color: AppColors.primary,
-                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
-                      title: AppTexts.createCampaign,
-                    ))
+
+                  ///Todo :- Removing campaign button from mid-dec release
+                  // WidgetSpacer(
+                  //   width: 8.w,
+                  // ),
+                  // if (removeCandidacyOnTap != null)
+                  //   Expanded(
+                  //       child: MainButton(
+                  //     onTap: () {
+                  //       ///Todo :- Campaign
+                  //       // Get.toNamed(
+                  //       //   routeIntroduceCampaign,
+                  //       // );
+                  //     },
+                  //     isActive: true,
+                  //     color: AppColors.primary,
+                  //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
+                  //     title: AppTexts.createCampaign,
+                  //   ))
                 ],
               ),
             ),

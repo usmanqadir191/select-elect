@@ -187,6 +187,7 @@ class ApiHelper {
   String updateComment = "comments/";
   String deleteComment = "comments/";
   String getComments = "get-post-comments";
+  String hideShowComment = "hide-show-comment";
 
   ///Job
   String postJob = "jobs";
@@ -352,6 +353,7 @@ class ApiHelper {
       getComments: Uri.parse("$baseURL/$getComments"),
       deleteComment: Uri.parse("$baseURL/$deleteComment"),
       getPostCommentsLikes: Uri.parse("$baseURL/$getPostCommentsLikes"),
+      hideShowComment: Uri.parse("$baseURL/$hideShowComment"),
       deleteMedia: Uri.parse("$baseURL/$deleteMedia"),
       changeCommentStatus: Uri.parse("$baseURL/$changeCommentStatus"),
       voteOnPoll: Uri.parse("$baseURL/$voteOnPoll"),
@@ -809,9 +811,6 @@ class ApiHelper {
     params.update("perPage", (value) => perPage.toString());
     params.update("sortField", (value) => sortField.toString());
     params.update("sortField", (value) => sortField.toString());
-    if (isPublic != null) {
-      params.addAll({"is_public": isPublic.toString()});
-    }
     if (isPrivate != null) {
       params.addAll({"is_private": isPrivate.toString()});
     }

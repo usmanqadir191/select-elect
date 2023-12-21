@@ -29,7 +29,8 @@ class UserGlobal {
       this.updatedAt,
       this.pageId,
       this.page,
-      this.isEndorsed});
+      this.isEndorsed,
+      this.isDeactivated});
 
   UserGlobal.fromJson(dynamic json) {
     id = json['id'];
@@ -39,16 +40,14 @@ class UserGlobal {
     phoneNumber = json['phone_number'];
     dob = json['dob'];
     gender = json['gender'];
-    partyAffiliationId =
-        int.parse(json['party_affiliation_id']?.toString() ?? "0");
+    partyAffiliationId = int.parse(json['party_affiliation_id']?.toString() ?? "0");
     address = json['address'];
     about = json['about'];
     profileImage = json['profile_image'];
     coverImage = json['banner_image'];
     followersCount = json['followers_count'] ?? 0;
     followingsCount = json['followings_count'] ?? 0;
-    volunteeredCount =
-        json['volunteered_count'] ?? json['volunteers_count'] ?? 0;
+    volunteeredCount = json['volunteered_count'] ?? json['volunteers_count'] ?? 0;
     endorsedCount = json['endorsed_count'] ?? 0;
     endorsementCount = json['endorsements_count'] ?? 0;
     isEndorsed = json['is_endorsed'] ?? false;
@@ -66,6 +65,7 @@ class UserGlobal {
     if (json['page'] != null) {
       page = Page.fromJson(json['page']);
     }
+    isDeactivated = json['is_deactivated'] ?? 0;
   }
 
   @HiveField(1)
@@ -116,6 +116,8 @@ class UserGlobal {
   int? endorsementCount;
   @HiveField(24)
   bool? isEndorsed;
+  @HiveField(25)
+  int? isDeactivated;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -142,6 +144,7 @@ class UserGlobal {
     map['updated_at'] = updatedAt;
     map['page_id'] = pageId;
     map['page'] = page?.toJson();
+    map['is_deactivated'] = isDeactivated;
     return map;
   }
 }

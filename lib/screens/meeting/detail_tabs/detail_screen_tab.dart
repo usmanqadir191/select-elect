@@ -72,29 +72,36 @@ class DetailScreenTab extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Row(
-                              children: [
-                                SvgPicture.asset(
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  SvgPicture.asset(
+                                    meetingController.meetingDetails?.meetingLink != null
+                                        ? AppAssets.urlLinkSvg
+                                        : AppAssets.marker,
+                                    width: 16.h,
+                                    height: 16.h,
+                                  ),
+                                  WidgetSpacer(
+                                    width: 16.h,
+                                  ),
                                   meetingController.meetingDetails?.meetingLink != null
-                                      ? AppAssets.urlLinkSvg
-                                      : AppAssets.marker,
-                                  width: 16.h,
-                                  height: 16.h,
-                                ),
-                                WidgetSpacer(
-                                  width: 16.h,
-                                ),
-                                meetingController.meetingDetails?.meetingLink != null
-                                    ? Text(
-                                        meetingController.meetingDetails?.meetingLink ?? "",
-                                        style: AppTextStyle.bodyNormalRegular,
-                                      )
-                                    : Text(
-                                        meetingController.meetingDetails?.meetingVenue?.address ??
-                                            "",
-                                        style: AppTextStyle.bodyNormalRegular,
-                                      ),
-                              ],
+                                      ? Expanded(
+                                          child: Text(
+                                            meetingController.meetingDetails?.meetingLink ?? "",
+                                            style: AppTextStyle.bodyNormalRegular,
+                                          ),
+                                        )
+                                      : Expanded(
+                                          child: Text(
+                                            meetingController
+                                                    .meetingDetails?.meetingVenue?.address ??
+                                                "",
+                                            style: AppTextStyle.bodyNormalRegular,
+                                          ),
+                                        ),
+                                ],
+                              ),
                             ),
                             SvgPicture.asset(
                               AppAssets.arrowForward,
@@ -139,8 +146,10 @@ class DetailScreenTab extends StatelessWidget {
                       CommonInfoNote(
                           title: AppTexts.meetingMinutes,
                           description: meetingController.meetingDetails!.meetingMinutes)
-                    else if (Get.find<MeetingController>().meetingDetails?.createdBy ==
-                        Get.find<UserController>().userModel.value.id)
+                    else if (meetingController.meetingDetails?.createdBy ==
+                            Get.find<UserController>().userModel.value.id &&
+                        isExpired(meetingController.meetingDetails!.date!,
+                            meetingController.meetingDetails!.endTime))
                       MainButton(
                         title: AppTexts.sendMeetingMinut,
                         isActive: true,
