@@ -80,8 +80,13 @@ class PoliticianProfile extends StatelessWidget {
                 WidgetSpacer(
                   width: 12.w,
                 ),
-              SvgPicture.asset(
-                AppAssets.search,
+              GestureDetector(
+                onTap: () {
+                  Get.toNamed(routeSearch);
+                },
+                child: SvgPicture.asset(
+                  AppAssets.search,
+                ),
               ),
               WidgetSpacer(
                 width: 4.w,
