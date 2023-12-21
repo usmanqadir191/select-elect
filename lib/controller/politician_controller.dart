@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
@@ -29,6 +30,7 @@ import 'package:select_elect/model/local/add_politician/professional_exp_model.d
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model.dart';
 import 'package:select_elect/model/local/admin_model.dart';
+import 'package:select_elect/model/local/history_models/politician_history_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/politician_repository.dart';
@@ -88,10 +90,14 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
 
   GlobalPaginationModel? timelinePagination = GlobalPaginationModel();
   GlobalPaginationModel? myTimelinePagination = GlobalPaginationModel();
+  ScrollController myTimelineScrollController = ScrollController();
   List<GlobalTimelineModel>? myTimelineListing;
   List<GlobalTimelineModel>? timelineListing;
 
   RxInt currentPoliticianId = 0.obs;
+
+  ///politician hierarchy list
+  List<PoliticianHistoryModel> politicianDetailList = [];
 
   @override
   void onInit() {
@@ -105,15 +111,35 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     super.onInit();
   }
 
-  ///update profile privacy function
-  ///
-  updateProfilePrivacy(bool value) {
-    isProfilePublic.value = value;
+  ///Adding Data to politician hierarchy list
+  addDataToPoliticianDetailList(GlobalPoliticianModel politicianDetail, isPublicView) {
+    politicianDetailList.add(PoliticianHistoryModel(
+        politicianDetailModel: politicianDetail,
+        profileScrollController: ScrollController(),
+        timelineScrollController: ScrollController(),
+        isSeeMoreAbout: false,
+        isPublicView: isPublicView,
+        isProfileScroll: false,
+        index: politicianDetailList.length));
+    log("list length: ${politicianDetailList.length}");
+
+    addListenerToMyPoliticianTimelineScrolling(
+        politicianDetailList.length - 1, isPublicView == false ? true : false);
+    listenToMyPoliticianProfileScrollingState(politicianDetailList.length - 1);
+    getPoliticiansTimelineListing(
+        politicianDetailList[politicianDetailList.length - 1].politicianDetailModel.page!.user!.id!,
+        isPrivate: isPublicView == false ? true : false);
     update();
   }
 
-  ///adding listeners to listings
-  ///
+  goToMyPoliticianDetailScreen() {}
+
+  ///update profile privacy function
+  ///not used anywhere
+  // updateProfilePrivacy(bool value) {
+  //   isProfilePublic.value = value;
+  //   update();
+  // }
 
   ///adding scrolling listener to my py politicians
   ///listing scroll controller
@@ -142,6 +168,38 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
           getFollowingPoliticiansListing(Get.find<UserController>().userModel.value.id!,
               updatePage: true);
         }
+      }
+    });
+  }
+
+  ///add Scrolling Listener to my politician Timeline
+
+  addListenerToMyPoliticianTimelineScrolling(int index, bool isPrivate) {
+    politicianDetailList[index].timelineScrollController.addListener(() {
+      if (politicianDetailList[index].timelineScrollController.position.maxScrollExtent ==
+          politicianDetailList[index].timelineScrollController.position.pixels) {
+        if (politicianDetailList[index].timelinePagination!.currentPage! <
+            politicianDetailList[index].timelinePagination!.lastPage!) {
+          getPoliticiansTimelineListing(
+              politicianDetailList[index].politicianDetailModel.page!.user!.id!,
+              isPrivate: isPrivate);
+        }
+      }
+    });
+  }
+
+  /// my politician profile Scrolling
+  listenToMyPoliticianProfileScrollingState(int index) {
+    politicianDetailList[index].profileScrollController.addListener(() {
+      if (politicianDetailList[index].profileScrollController.position.userScrollDirection ==
+          ScrollDirection.forward) {
+        politicianDetailList[index].isProfileScroll = false;
+        update();
+      }
+      if (politicianDetailList[index].profileScrollController.position.userScrollDirection ==
+          ScrollDirection.reverse) {
+        politicianDetailList[index].isProfileScroll = true;
+        update();
       }
     });
   }
