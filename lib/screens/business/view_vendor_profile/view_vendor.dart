@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/like_unlike_data_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
@@ -69,7 +70,11 @@ class ViewVendorScreen extends StatelessWidget {
                       [AppTexts.copyLink, AppAssets.copyLinkWhite],
                       [AppTexts.editProfile, AppAssets.editPencilWhite]
                     ]
-                  : null,
+                  : [
+                      [AppTexts.share, AppAssets.share1],
+                      [AppTexts.copyLink, AppAssets.copyLinkWhite],
+                      [AppTexts.report, AppAssets.reportWhiteSvg]
+                    ],
               onSelected: (value) async {
                 if (value == 0) {
                   await shareIndent(vendorController.vendorOrBusinessDetail?.name ?? " ", "text");
@@ -78,10 +83,18 @@ class ViewVendorScreen extends StatelessWidget {
                       .then((value) {
                     Util.showToast("Copied");
                   });
-                } else if (value == 2) {
+                } else if (value == 2 && isPrivateView!) {
                   if (kDebugMode) {
                     //Get.toNamed(routeEditPoliticianProfile);
                   }
+                } else {
+                  Get.back();
+                  Get.find<CommonApiController>().localReportModel?.reportableId =
+                      vendorController.vendorOrBusinessDetail!.page!.user!.id!;
+                  Get.find<CommonApiController>().localReportModel?.reportableType =
+                      ReportTypeEnums.User.name;
+                  Get.toNamed(routeReport);
+                  Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.vendor});
                 }
               },
             ),

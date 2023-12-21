@@ -22,9 +22,13 @@ class CommonPopUpMenuButton extends StatelessWidget {
     return PopupMenuButton(
         color: AppColors.white,
         padding: EdgeInsets.zero,
-        icon: SvgPicture.asset(AppAssets.menu),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
+        splashRadius: 1,
+        icon: SvgPicture.asset(
+          AppAssets.menu,
+          height: 20.h,
+          width: 16.w,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kBorderRadius8)),
         itemBuilder: items != null
             ? (context) => List.generate(
                 items!.length,

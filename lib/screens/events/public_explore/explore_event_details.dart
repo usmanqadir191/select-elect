@@ -36,50 +36,39 @@ class ExploreEventDetails extends StatelessWidget {
           if (eventController.eventsDetails.last.eventDetails != null &&
               eventController.eventsDetails.last.eventDetails?.id != null)
             CommonPopUpMenuButton(
-              items: eventController.eventsDetails.last.eventDetails!.user!.id ==
-                      Get.find<UserController>().userModel.value.id
-                  ? [
-                      [AppTexts.inviteFollowers, AppAssets.addUserSvg],
-                      [AppTexts.share, AppAssets.share1],
-                      [AppTexts.copyLink, AppAssets.copy],
-                      [AppTexts.editEvent, AppAssets.editPencilWhite],
-                    ]
-                  : [
-                      [AppTexts.share, AppAssets.share1],
-                      [AppTexts.copyLink, AppAssets.copy],
-                    ],
-              onSelected: eventController.eventsDetails.last.eventDetails!.user!.id ==
-                      Get.find<UserController>().userModel.value.id
-                  ? (value) async {
-                      if (value == 0) {
-                        eventController.getFollowersListingRequest(
-                            eventController.eventsDataListing.last.userId,
-                            updatePage: false,
-                            type: eventController.eventsDetails.last.eventDetails?.user?.pageId !=
-                                    null
-                                ? PageTypeEnums.Page.name
-                                : PageTypeEnums.User.name);
-                        Get.toNamed(routeInviteFollowers);
-                      }
-                      if (value == 1) {
-                        ///TODO of share event
-                      }
-                      if (value == 2) {
-                        //TODO of copy event text
-                      }
-                      if (value == 3) {
-                        //TODO of edit event
-                      }
-                    }
-                  : (value) async {
-                      if (value == 0) {
-                        ///TODO of share event
-                      }
-                      if (value == 1) {
-                        ///TODO of copy event
-                      }
-                    },
-            ),
+                items: eventController.eventsDetails.last.eventDetails!.user!.id ==
+                        Get.find<UserController>().userModel.value.id
+                    ? [
+                        [AppTexts.inviteFollowers, AppAssets.addUserSvg],
+                        [AppTexts.share, AppAssets.share1],
+                        [AppTexts.copyLink, AppAssets.copy],
+                        [AppTexts.editEvent, AppAssets.editPencilWhite],
+                      ]
+                    : [
+                        [AppTexts.share, AppAssets.share1],
+                        [AppTexts.copyLink, AppAssets.copy],
+                        [AppTexts.report, AppAssets.reportWhiteSvg],
+                      ],
+                onSelected: (value) async {
+                  if (value == 0) {
+                    eventController.getFollowersListingRequest(
+                        eventController.eventsDataListing.last.userId,
+                        updatePage: false,
+                        type: eventController.eventsDetails.last.eventDetails?.user?.pageId != null
+                            ? PageTypeEnums.Page.name
+                            : PageTypeEnums.User.name);
+                    Get.toNamed(routeInviteFollowers);
+                  }
+                  if (value == 1) {
+                    ///TODO of share event
+                  }
+                  if (value == 2) {
+                    //TODO of copy event text
+                  }
+                  if (value == 3) {
+                    //TODO of edit event
+                  }
+                }),
         ]),
         body: eventController.eventsDetails.last.eventDetails == null
             ? const JobDetailShimmer()
@@ -93,7 +82,7 @@ class ExploreEventDetails extends StatelessWidget {
                 : DefaultTabController(
                     length: 2,
                     child: NestedScrollView(
-                      controller: eventController.meetingProfileScrollController,
+                      controller: eventController.eventProfileScrollController,
                       floatHeaderSlivers: false,
                       headerSliverBuilder: (context, innerBoxIsScrolled) {
                         return [

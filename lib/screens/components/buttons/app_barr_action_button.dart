@@ -18,17 +18,15 @@ class AppBarActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: backgroundColor,
-      shape: const CircleBorder(),
-      child: InkWell(
-        onTap: onTap,
-        child: SvgPicture.asset(
+    return IconButton(
+        splashColor: Colors.transparent,
+        splashRadius: 4.w,
+        padding: EdgeInsets.zero,
+        icon: SvgPicture.asset(
           svg,
           height: iconSize ?? 18.h,
           width: iconSize ?? 18.h,
         ),
-      ),
-    );
+        onPressed: onTap);
   }
 }

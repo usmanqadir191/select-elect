@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/endorsements_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/like_unlike_data_controller.dart';
@@ -70,7 +71,11 @@ class ViewPartyScreen extends StatelessWidget {
                       [AppTexts.copyLink, AppAssets.copyLinkWhite],
                       [AppTexts.editProfile, AppAssets.editPencilWhite]
                     ]
-                  : null,
+                  : [
+                      [AppTexts.share, AppAssets.share1],
+                      [AppTexts.copyLink, AppAssets.copyLinkWhite],
+                      [AppTexts.report, AppAssets.reportWhiteSvg]
+                    ],
               onSelected: (value) async {
                 if (value == 0) {
                   await shareIndent(partyController.partyDetail?.name ?? "", "text");
@@ -78,13 +83,24 @@ class ViewPartyScreen extends StatelessWidget {
                   FlutterClipboard.copy(partyController.partyDetail?.name ?? "").then((value) {
                     Util.showToast("Copied");
                   });
-                } else if (value == 2) {
+                } else if (value == 2 && isPrivateView!) {
                   if (partyController.isParty.isTrue) {
                     Get.toNamed(routeEditPartyProfile);
                   } else {
                     partyController.updateIsParty(false);
                     Get.toNamed(routeEditPartyProfile);
                   }
+                } else {
+                  Get.back();
+                  Get.find<CommonApiController>().localReportModel?.reportableId =
+                      partyController.partyDetail!.page!.user!.id!;
+                  Get.find<CommonApiController>().localReportModel?.reportableType =
+                      ReportTypeEnums.User.name;
+                  Get.toNamed(routeReport);
+                  Get.toNamed(routeReport, arguments: {
+                    "reportFrom":
+                        partyController.isParty.isTrue ? AppTexts.party : AppTexts.organization
+                  });
                 }
               },
             ),

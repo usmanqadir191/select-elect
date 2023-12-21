@@ -7,6 +7,8 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/endorsements_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/volunteers_data_controller.dart';
@@ -57,12 +59,10 @@ class UserProfile extends StatelessWidget {
               actions: [
                 AppBarActionButton(
                     onTap: () {
-                      ///TODO of search from user profile
+                      Get.find<DiscoverSearchController>().isGeneralSearch.value = true;
+                      Get.toNamed(routeSearch);
                     },
                     svg: AppAssets.search),
-                WidgetSpacer(
-                  width: 4.w,
-                ),
                 CommonPopUpMenuButton(
                   items: profileViewCon.userProfileDetailsList[index].isPublicView == true
                       ? [
@@ -72,7 +72,8 @@ class UserProfile extends StatelessWidget {
                         ]
                       : [
                           [AppTexts.share, AppAssets.share1],
-                          [AppTexts.copyText, AppAssets.copy]
+                          [AppTexts.copyText, AppAssets.copy],
+                          [AppTexts.editProfile, AppAssets.editPencilWhite]
                         ],
                   onSelected: (int value) async {
                     if (value == 0) {
@@ -86,12 +87,21 @@ class UserProfile extends StatelessWidget {
                     } else if (value == 1) {
                       Uri? profileUrl = await generateDynamicLinkForPageProfile(
                           profileViewCon.userProfileDetailsList[index].userGlobal!.id!,
-                          PageTypeEnums.Politician);
+                          PageTypeEnums.User);
                       FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                         Util.showToast("Copied");
                       });
-                    } else if (value == 2) {
-                      Get.toNamed(routeReport, arguments: {"reportFrom": "Politician"});
+                    } else if (value == 2 &&
+                        profileViewCon.userProfileDetailsList[index].isPublicView == true) {
+                      Get.back();
+                      Get.find<CommonApiController>().localReportModel?.reportableId =
+                          profileViewCon.userProfileDetailsList[index].userGlobal!.id!;
+                      Get.find<CommonApiController>().localReportModel?.reportableType =
+                          ReportTypeEnums.Post.name;
+                      Get.toNamed(routeReport);
+                      Get.toNamed(routeReport, arguments: {"reportFrom": "User"});
+                    } else {
+                      Get.toNamed(routeEditUserProfile, arguments: index);
                     }
                   },
                 ),
@@ -209,7 +219,6 @@ class UserProfile extends StatelessWidget {
                       children: [
                         Expanded(
                           child: TabBarView(
-                            // controller: _tabController,
                             children: [
                               UserDetailTab(index: index),
                               UserTimeLine(

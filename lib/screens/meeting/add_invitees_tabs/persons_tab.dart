@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -69,10 +71,19 @@ class PersonsTabs extends StatelessWidget {
                               .addAll(memberController.volunteersList!);
                         } else {
                           meetingController.listOfInvitedMember = [];
-                          memberController.globalMemberList
-                              ?.every((element) => element.isSelectedForInvites = false);
-                          memberController.volunteersList
-                              ?.every((element) => element.isSelectedForInvites = false);
+                          try {
+                            memberController.globalMemberList?.every((element) {
+                              element.isSelectedForInvites = false;
+                              return true;
+                            });
+                            memberController.volunteersList?.every((element) {
+                              element.isSelectedForInvites = false;
+                              return true;
+                            });
+                            memberController.update();
+                          } catch (e) {
+                            log("Exception ${e.toString()}");
+                          }
                         }
                         meetingController.update();
                         memberController.update();

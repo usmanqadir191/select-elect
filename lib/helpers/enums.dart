@@ -177,3 +177,5 @@ enum TimelineTypeEnums {
 enum CategoryType { product, event }
 
 enum ReportProblemEnum { title, description }
+
+enum ReportTypeEnums { Comment, Post, User }

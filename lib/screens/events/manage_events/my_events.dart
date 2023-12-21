@@ -14,7 +14,9 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class MyEvents extends StatelessWidget {
-  const MyEvents({super.key});
+  final int index;
+
+  const MyEvents({super.key, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -37,52 +39,61 @@ class MyEvents extends StatelessWidget {
               )
             else
               Expanded(
-                child: ListView.builder(
-                  itemCount: eventsController.eventsDataListing.last.events!.length,
-                  physics: const ClampingScrollPhysics(),
-                  padding: EdgeInsets.only(bottom: 40.h),
-                  itemBuilder: (context, index) {
-                    GlobalEventModel event = eventsController.eventsDataListing.last.events![index];
-                    List<String> dateSplit = event.startDate!.split("-");
-                    List<String> timeSplit = event.startTime!.split(":");
-                    DateTime date = DateTime(
-                        int.parse(dateSplit[0]), int.parse(dateSplit[1]), int.parse(dateSplit[2]));
-                    DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
-                        int.parse(timeSplit[1]), int.parse(timeSplit[2]));
-                    return GestureDetector(
-                      onTap: () {
-                        Get.toNamed(routeExploreEventDetail);
-                      },
-                      child: CommonEventWidget(
-                        eventImageHeight: 180.h,
-                        margin: EdgeInsets.only(bottom: 12.h),
-                        eventImageWidth: double.infinity,
-                        imageUrl: event.page?.bannerImage ?? "",
-                        eventTitle: event.title!,
-                        pageTitle: event.partyDetail?.name ?? "",
-                        location: event.eventVenue?.address ?? "",
-                        dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
-                              dd,
-                              " ",
-                              M
-                            ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
-                        hostName: "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
-                        buttonWidth: double.infinity,
-                        hostImageUrl: event.user?.profileImage ?? "",
-                        isPrivate:
-                            event.page?.createdBy == Get.find<UserController>().userModel.value.id,
-                        onEventEdit: () {
-                          ///TODO of event edit
-                        },
-                        onGoingTap: () {
-                          ///TODO of going on tap
-                        },
-                        onTap: () {
-                          eventsController.goToEventDetail(event.id!);
-                        },
-                      ),
-                    );
+                child: RefreshIndicator(
+                  onRefresh: () async {
+                    await eventsController.getEventsListingRequest(
+                        eventsController.eventsDataListing[index].userId,
+                        isPublic: 0);
                   },
+                  child: ListView.builder(
+                    controller: eventsController.eventsDataListing[index].eventsScrollController,
+                    itemCount: eventsController.eventsDataListing.last.events!.length,
+                    physics: const ClampingScrollPhysics(),
+                    padding: EdgeInsets.only(bottom: 40.h),
+                    itemBuilder: (context, index) {
+                      GlobalEventModel event =
+                          eventsController.eventsDataListing.last.events![index];
+                      List<String> dateSplit = event.startDate!.split("-");
+                      List<String> timeSplit = event.startTime!.split(":");
+                      DateTime date = DateTime(int.parse(dateSplit[0]), int.parse(dateSplit[1]),
+                          int.parse(dateSplit[2]));
+                      DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
+                          int.parse(timeSplit[1]), int.parse(timeSplit[2]));
+                      return GestureDetector(
+                        onTap: () {
+                          Get.toNamed(routeExploreEventDetail);
+                        },
+                        child: CommonEventWidget(
+                          eventImageHeight: 180.h,
+                          margin: EdgeInsets.only(bottom: 12.h),
+                          eventImageWidth: double.infinity,
+                          imageUrl: event.page?.bannerImage ?? "",
+                          eventTitle: event.title!,
+                          pageTitle: event.partyDetail?.name ?? "",
+                          location: event.eventVenue?.address ?? "",
+                          dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
+                                dd,
+                                " ",
+                                M
+                              ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
+                          hostName: "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
+                          buttonWidth: double.infinity,
+                          hostImageUrl: event.user?.profileImage ?? "",
+                          isPrivate: event.page?.createdBy ==
+                              Get.find<UserController>().userModel.value.id,
+                          onEventEdit: () {
+                            ///TODO of event edit
+                          },
+                          onGoingTap: () {
+                            ///TODO of going on tap
+                          },
+                          onTap: () {
+                            eventsController.goToEventDetail(event.id!);
+                          },
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ),
           ],

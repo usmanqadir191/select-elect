@@ -811,4 +811,5 @@ class AppTexts {
   static const reportHint = "e.g. app is not working properly";
   static const reportProblemImageGuide = "Upload an image. Max file size is 5MB ";
   static const commentIsHidden = "This comment has been hidden";
+  static const votes = "Votes";
 }

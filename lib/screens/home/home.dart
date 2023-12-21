@@ -21,7 +21,9 @@ class HomeScreen extends StatelessWidget {
   HomeScreen({
     super.key,
   });
+
   final GlobalKey<ScaffoldState> _key = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
@@ -37,7 +39,6 @@ class HomeScreen extends StatelessWidget {
           title: AppTexts.home,
           titleSpacing: 0.w,
           centerTitle: false,
-          leadingWidth: 46.w,
           leadingWidget: GestureDetector(
             onTap: () {
               _key.currentState?.openDrawer();
@@ -46,16 +47,16 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 WidgetSpacer(
-                  width: 16.w,
+                  width: 3.w,
                 ),
-                SvgPicture.asset(
-                  AppAssets.menuBurgerSvg,
-                  width: 16.w,
-                  height: 16.w,
-                  fit: BoxFit.scaleDown,
-                ),
-                WidgetSpacer(
-                  width: 12.w,
+                IconButton(
+                  onPressed: null,
+                  icon: SvgPicture.asset(
+                    AppAssets.menuBurgerSvg,
+                    width: 16.w,
+                    height: 20.w,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ],
             ),
@@ -70,7 +71,7 @@ class HomeScreen extends StatelessWidget {
                 },
                 svg: AppAssets.search),
             WidgetSpacer(
-              width: 16.w,
+              width: 3.w,
             ),
             // AppBarActionButton(onTap: () {}, svg: AppAssets.chatIcon),
             // WidgetSpacer(

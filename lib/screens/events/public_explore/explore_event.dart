@@ -13,9 +13,9 @@ import 'package:select_elect/screens/events/public_explore/explore_tabs/my_event
 import 'package:select_elect/utils/extra_function.dart';
 
 class ExploreEvents extends StatelessWidget {
-  final int userId;
+  final int index;
 
-  const ExploreEvents({super.key, required this.userId});
+  const ExploreEvents({super.key, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -50,10 +50,12 @@ class ExploreEvents extends StatelessWidget {
             Expanded(
               child: Container(
                 color: AppColors.background,
-                child: const TabBarView(
+                child: TabBarView(
                   children: [
-                    ExploreTab(),
-                    MyEventTabs(),
+                    const ExploreTab(),
+                    MyEventTabs(
+                      index: index,
+                    ),
                   ],
                 ),
               ),

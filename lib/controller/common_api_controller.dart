@@ -19,6 +19,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/issue_description.dart';
+import 'package:select_elect/model/local/local_report_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/model/local/volunteer_model.dart';
 import 'package:select_elect/repositories/common_repository.dart';
@@ -35,6 +36,7 @@ class CommonApiController extends GetxController implements GetxService {
   RxBool isClose = false.obs;
   List<PositionOnIssueLocal> positionOnIssues = [];
   List<PositionOnIssueLocal> relatedIssues = [];
+  LocalReportModel? localReportModel;
   late PageTypeEnums pageType;
   int? pageId;
   int? oldIndex = 0;
@@ -882,6 +884,30 @@ class CommonApiController extends GetxController implements GetxService {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().repoFunctionToVoteOnPoll(userId, pollQuestionId, pollAnswerId);
+      if (generalResponseModel?.status?.success == true) {
+        Util.dismiss();
+        return generalResponseModel;
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("Exception in on/off comments request => ${e.toString()}");
+      Util.dismiss();
+    }
+    Util.dismiss();
+    return null;
+  }
+
+  ///api function to report the content or any profile
+  ///
+  Future<GeneralResponseModel?> reportRequest(LocalReportModel reportModel) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().reportTheContentRepo(reportModel);
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         return generalResponseModel;

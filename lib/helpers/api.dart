@@ -218,6 +218,10 @@ class ApiHelper {
   String sendGoingRequest = "send-going-request";
   String addEventMembers = "add-event-members";
 
+  ///Report the content
+  ///
+  String reportTheContent = "reports";
+
   ///app-setting
   ///
   String appSettings = "app-settings";
@@ -407,6 +411,10 @@ class ApiHelper {
 
       ///deactivate account
       deactivateAccount: Uri.parse("$baseURL/$deactivateAccount"),
+
+      ///report the content
+      ///
+      reportTheContent: Uri.parse("$baseURL/$reportTheContent"),
     };
   }
 

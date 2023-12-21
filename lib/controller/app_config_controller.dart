@@ -14,6 +14,7 @@ import 'package:select_elect/model/global/global_category_model.dart';
 import 'package:select_elect/model/global/global_city_model.dart';
 import 'package:select_elect/model/global/global_county_model.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
+import 'package:select_elect/model/global/global_report_type_model.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
 import 'package:select_elect/repositories/app_config_repository.dart';
 import 'package:select_elect/repositories/vendor_repository.dart';
@@ -39,6 +40,7 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalPartyLevelModel> volunteerTypes = [];
   List<GlobalPartyLevelModel> positions = [];
   List<GlobalPartyLevelModel> pageTypes = [];
+  List<GlobalReportTypeModel> reportTypes = [];
   RxList<GlobalCategoryModel> eventCategoriesList = <GlobalCategoryModel>[].obs;
   Map<dynamic, dynamic> jobCategoryType = {};
   Map<dynamic, dynamic> jobSalaryType = {};
@@ -340,6 +342,11 @@ class AppConfigController extends GetxController implements GetxService {
         jobCategoryType = generalResponseModel.data['job_category_types'];
         jobSalaryType = generalResponseModel.data['job_salary_types'];
         jobTypes = generalResponseModel.data['job_types'];
+        reportTypes = List<GlobalReportTypeModel>.from(generalResponseModel.data['report_issues']
+            .map((e) => GlobalReportTypeModel.fromJson(e))).toList();
+        reportTypes.add(
+          GlobalReportTypeModel(title: AppTexts.other),
+        );
         update();
       } else if (generalResponseModel?.status?.success == false &&
           (generalResponseModel?.error?.isEmpty ?? true) &&

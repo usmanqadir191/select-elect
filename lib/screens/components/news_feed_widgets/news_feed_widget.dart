@@ -70,58 +70,94 @@ class NewsFeedWidget extends StatelessWidget {
     return Container(
       color: postBgColor ?? AppColors.background,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        padding: EdgeInsets.symmetric(vertical: 12.h),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            if (showPostUserData == true)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.h),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      GestureDetector(
-                        onTap: fromProfile == false
-                            ? goToProfileDetailsFromPosts
-                            : null,
-                        child: UserAvatar(
-                          radius: 20.h,
-                          imagePath: returnImageForPost(
-                              globalTimelineModel?.user,
-                              globalTimelineModel?.page),
-                          errorText:
-                              splitFullNameToFirstAndLastName(title ?? ""),
-                        ),
-                      ),
-                      WidgetSpacer(
-                        width: 8.w,
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              GestureDetector(
-                                onTap: fromProfile == false
-                                    ? goToProfileDetailsFromPosts
-                                    : null,
-                                child: Text(title ?? "@user",
-                                    style: AppTextStyle.bodySmallBold),
+                  if (showPostUserData == true)
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            GestureDetector(
+                              onTap: fromProfile == false ? goToProfileDetailsFromPosts : null,
+                              child: UserAvatar(
+                                radius: 20.h,
+                                imagePath: returnImageForPost(
+                                    globalTimelineModel?.user, globalTimelineModel?.page),
+                                errorText: splitFullNameToFirstAndLastName(title ?? ""),
                               ),
-                              if (fromProfile != true &&
-                                  isShowFollowOnTimeLine(
-                                      globalTimelineModel?.user,
-                                      globalTimelineModel?.page))
+                            ),
+                            WidgetSpacer(
+                              width: 8.w,
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
                                 Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
+                                    GestureDetector(
+                                      onTap:
+                                          fromProfile == false ? goToProfileDetailsFromPosts : null,
+                                      child:
+                                          Text(title ?? "@user", style: AppTextStyle.bodySmallBold),
+                                    ),
+                                    if (fromProfile != true &&
+                                        isShowFollowOnTimeLine(
+                                            globalTimelineModel?.user, globalTimelineModel?.page))
+                                      Row(
+                                        children: [
+                                          WidgetSpacer(
+                                            width: 5.w,
+                                          ),
+                                          Container(
+                                            height: 3,
+                                            width: 3,
+                                            decoration: const BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: AppColors.generalSecondary),
+                                          ),
+                                          WidgetSpacer(
+                                            width: 5.w,
+                                          ),
+                                          Material(
+                                            color: Colors.transparent,
+                                            child: InkWell(
+                                              onTap: followOnTap,
+                                              child: Text(
+                                                AppTexts.follow,
+                                                style: AppTextStyle.bodySmallBold.copyWith(
+                                                    color: AppColors.secondary500, fontSize: 14.sp),
+                                              ),
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                  ],
+                                ),
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      postTimeFormat(globalTimelineModel?.updatedAt ??
+                                          DateTime.now().toUtc().toString()),
+                                      style: AppTextStyle.captionRegular.copyWith(
+                                          fontSize: 12.sp, color: AppColors.generalSecondary),
+                                    ),
                                     WidgetSpacer(
-                                      width: 5.w,
+                                      width: 4.w,
                                     ),
                                     Container(
                                       height: 3,
@@ -131,212 +167,163 @@ class NewsFeedWidget extends StatelessWidget {
                                           color: AppColors.generalSecondary),
                                     ),
                                     WidgetSpacer(
-                                      width: 5.w,
+                                      width: 4.w,
                                     ),
-                                    Material(
-                                      color: Colors.transparent,
-                                      child: InkWell(
-                                        onTap: followOnTap,
-                                        child: Text(
-                                          AppTexts.follow,
-                                          style: AppTextStyle.bodySmallBold
-                                              .copyWith(
-                                                  color: AppColors.secondary500,
-                                                  fontSize: 14.sp),
-                                        ),
-                                      ),
+                                    SvgDisplayComponent(
+                                      iconPath: globalTimelineModel?.status ==
+                                              PostPrivacyEnum.private.name
+                                          ? AppAssets.lock
+                                          : globalTimelineModel?.status ==
+                                                  PostPrivacyEnum.followers.name
+                                              ? AppAssets.personSvg
+                                              : AppAssets.global,
+                                      height: 12.h,
+                                      width: 12.w,
+                                      color: AppColors.generalSecondary,
                                     )
                                   ],
-                                ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Text(
-                                postTimeFormat(globalTimelineModel?.updatedAt ??
-                                    DateTime.now().toUtc().toString()),
-                                style: AppTextStyle.captionRegular.copyWith(
-                                    fontSize: 12.sp,
-                                    color: AppColors.generalSecondary),
-                              ),
-                              WidgetSpacer(
-                                width: 4.w,
-                              ),
-                              Container(
-                                height: 3,
-                                width: 3,
-                                decoration: const BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: AppColors.generalSecondary),
-                              ),
-                              WidgetSpacer(
-                                width: 4.w,
-                              ),
-                              SvgDisplayComponent(
-                                iconPath: globalTimelineModel?.status ==
-                                        PostPrivacyEnum.private.name
-                                    ? AppAssets.lock
-                                    : globalTimelineModel?.status ==
-                                            PostPrivacyEnum.followers.name
-                                        ? AppAssets.personSvg
-                                        : AppAssets.global,
-                                height: 12.h,
-                                width: 12.w,
-                                color: AppColors.generalSecondary,
-                              )
-                            ],
-                          )
-                        ],
-                      ),
-                    ],
-                  ),
-                  CommonIconButton(
-                    onTap: () {
-                      Util.feedPostActionButtonSheet(
-                          context, globalTimelineModel!, timelineTypeEnum,
-                          fromProfile: fromProfile,
-                          isPoll: globalTimelineModel?.pollModel != null
-                              ? true
-                              : false);
-                    },
-                    svg: AppAssets.menu,
-                    showBorder: false,
-                    splashRadius: 0.1,
-                  )
-                ],
-              ),
-            if (globalTimelineModel?.pollModel != null)
-              Column(
-                children: [
-                  WidgetSpacer(
-                    height: 6.h,
-                  ),
-                  PollWidget(
-                    globalTimelineModel: globalTimelineModel!,
-                    onVote: onVote!,
-                  ),
-                ],
-              )
-            else
-              Column(
-                children: [
-                  if (globalTimelineModel?.description?.isNotEmpty ?? false)
-                    WidgetSpacer(
-                      height: 12.h,
+                                )
+                              ],
+                            ),
+                          ],
+                        ),
+                        CommonIconButton(
+                          onTap: () {
+                            Util.feedPostActionButtonSheet(
+                                context, globalTimelineModel!, timelineTypeEnum,
+                                fromProfile: fromProfile,
+                                isPoll: globalTimelineModel?.pollModel != null ? true : false);
+                          },
+                          svg: AppAssets.menu,
+                          showBorder: false,
+                          splashRadius: 0.1,
+                        )
+                      ],
                     ),
-                  PostCaptionWidget(
-                    isIssue: isIssue,
-                    issueText:
-                        globalTimelineModel?.description ?? issueTxt ?? "",
-                    readLessOnTap: captionReadLessOnTap,
-                    isExpanded: globalTimelineModel?.isExpanded,
-                    readMoreOnTap: captionReadMoreOnTap,
-                  ),
-                  if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
-                    WidgetSpacer(
-                      height: 12.h,
-                    ),
-                  if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
-                    PostMediaWidget(
-                      postMedia: globalTimelineModel!.postMedia!,
-                      globalTimelineModel: globalTimelineModel,
-                      mediaOnTap: () {
-                        Get.put(MediaPreviewController());
-                        Get.find<MediaPreviewController>()
-                            .updateGlobalTimelineModel(globalTimelineModel!);
-                        Get.find<MediaPreviewController>().update();
-                        Get.toNamed(routeImagePostPreview);
-                      },
-                      onPageChanged: (int page) {
-                        if (pageTypeEnums == null) {
-                          Get.find<HomeController>()
-                              .onPageViewChange(page, globalTimelineModel);
-                        } else if (pageTypeEnums == PageTypeEnums.Politician) {
-                          Get.find<PoliticianController>()
-                              .onPageViewChange(page, globalTimelineModel);
-                        } else if (pageTypeEnums ==
-                                PageTypeEnums.Political_Party ||
-                            pageTypeEnums == PageTypeEnums.Organization) {
-                          Get.find<PartyController>()
-                              .onPageViewChange(page, globalTimelineModel);
-
-                          ///TODO of party and organization timeline media page view
-                        } else if (pageTypeEnums == PageTypeEnums.Business) {
-                          // Get.find<VendorController>()
-                          //     .onPageViewChange(page, globalTimelineModel);
-                          ///TODO of vendor timeline media page view
-                        } else {
-                          Get.find<ProfileViewController>().onPageViewChange(
-                              page, globalTimelineModel, index);
-                        }
-                      },
-                    ),
-                ],
-              ),
-            if (showPostStates == true)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  IconButtonWithCount(
-                    iconWidth: 25.w,
-                    iconHeight: 22.h,
-                    iconPadding: EdgeInsets.only(
-                        left: 7.w, top: 7.h, right: 7.w, bottom: 5.h),
-                    textPadding: EdgeInsets.only(
-                        left: 7.w, top: 7.h, right: 25.w, bottom: 5.h),
-                    iconPath: isLiked! ? AppAssets.likedSvg : AppAssets.like,
-                    countWithUnit:
-                        globalTimelineModel?.likesCount?.toString() ?? "0",
-                    color: AppColors.generalSecondary,
-                    textOnTap: () {
-                      Get.put(PostStatisticsController());
-                      Get.find<PostStatisticsController>()
-                          .postLikesCountOnTap(globalTimelineModel!);
-                    },
-                    iconOnTap: likeOnTap,
-                  ),
-                  if (globalTimelineModel?.pollModel == null)
-                    GestureDetector(
-                      onTap: () {
-                        Get.put(CommentsController());
-                        Get.find<CommentsController>()
-                            .goToCommentsScreen(globalTimelineModel!);
-                      },
-                      child: IconButtonWithCount(
-                        iconWidth: 22.w,
-                        iconHeight: 20.h,
-                        iconPath: AppAssets.comment,
-                        iconPadding: EdgeInsets.only(
-                            left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
-                        textPadding: EdgeInsets.only(
-                            left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
-                        countWithUnit:
-                            globalTimelineModel?.commentsCount?.toString() ??
-                                "0",
-                        color: AppColors.generalSecondary,
-                      ),
+                  if (globalTimelineModel?.pollModel != null)
+                    Column(
+                      children: [
+                        WidgetSpacer(
+                          height: 6.h,
+                        ),
+                        PollWidget(
+                          globalTimelineModel: globalTimelineModel!,
+                          onVote: onVote!,
+                        ),
+                      ],
                     )
                   else
-                    const SizedBox(),
-                  IconButtonWithCount(
-                    textOnTap: () {
-                      Get.toNamed(routeSharePost);
-                    },
-                    iconWidth: 40.w,
-                    iconHeight: 38.h,
-                    iconPath: AppAssets.share,
-                    iconPadding: EdgeInsets.only(
-                        left: 7.w, top: 7.h, right: 3.w, bottom: 5.h),
-                    textPadding: EdgeInsets.only(
-                        left: 5.w, top: 7.h, right: 15.w, bottom: 5.h),
-                    countWithUnit:
-                        globalTimelineModel?.sharesCount?.toString() ?? "0",
-                    color: AppColors.generalSecondary,
-                  ),
+                    Column(
+                      children: [
+                        if (globalTimelineModel?.description?.isNotEmpty ?? false)
+                          WidgetSpacer(
+                            height: 12.h,
+                          ),
+                        PostCaptionWidget(
+                          isIssue: isIssue,
+                          issueText: globalTimelineModel?.description ?? issueTxt ?? "",
+                          readLessOnTap: captionReadLessOnTap,
+                          isExpanded: globalTimelineModel?.isExpanded,
+                          readMoreOnTap: captionReadMoreOnTap,
+                        ),
+                        if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
+                          WidgetSpacer(
+                            height: 12.h,
+                          ),
+                        if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
+                          PostMediaWidget(
+                            postMedia: globalTimelineModel!.postMedia!,
+                            globalTimelineModel: globalTimelineModel,
+                            mediaOnTap: () {
+                              Get.put(MediaPreviewController());
+                              Get.find<MediaPreviewController>()
+                                  .updateGlobalTimelineModel(globalTimelineModel!);
+                              Get.find<MediaPreviewController>().update();
+                              Get.toNamed(routeImagePostPreview);
+                            },
+                            onPageChanged: (int page) {
+                              if (pageTypeEnums == null) {
+                                Get.find<HomeController>()
+                                    .onPageViewChange(page, globalTimelineModel);
+                              } else if (pageTypeEnums == PageTypeEnums.Politician) {
+                                Get.find<PoliticianController>()
+                                    .onPageViewChange(page, globalTimelineModel);
+                              } else if (pageTypeEnums == PageTypeEnums.Political_Party ||
+                                  pageTypeEnums == PageTypeEnums.Organization) {
+                                Get.find<PartyController>()
+                                    .onPageViewChange(page, globalTimelineModel);
+
+                                ///TODO of party and organization timeline media page view
+                              } else if (pageTypeEnums == PageTypeEnums.Business) {
+                                // Get.find<VendorController>()
+                                //     .onPageViewChange(page, globalTimelineModel);
+                                ///TODO of vendor timeline media page view
+                              } else {
+                                Get.find<ProfileViewController>()
+                                    .onPageViewChange(page, globalTimelineModel, index);
+                              }
+                            },
+                          ),
+                      ],
+                    ),
                 ],
+              ),
+            ),
+            if (showPostStates == true)
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 4.5.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    IconButtonWithCount(
+                      iconWidth: 25.w,
+                      iconHeight: 22.h,
+                      iconPath: isLiked! ? AppAssets.likedSvg : AppAssets.like,
+                      countWithUnit: globalTimelineModel?.likesCount?.toString() ?? "0",
+                      color: AppColors.generalSecondary,
+                      textOnTap: () {
+                        Get.put(PostStatisticsController());
+                        Get.find<PostStatisticsController>()
+                            .postLikesCountOnTap(globalTimelineModel!);
+                      },
+                      iconOnTap: likeOnTap,
+                    ),
+                    WidgetSpacer(
+                      width: 20.w,
+                    ),
+                    if (globalTimelineModel?.pollModel == null)
+                      GestureDetector(
+                        onTap: () {
+                          Get.put(CommentsController());
+                          Get.find<CommentsController>().goToCommentsScreen(globalTimelineModel!);
+                        },
+                        child: IconButtonWithCount(
+                          iconWidth: 22.w,
+                          iconHeight: 20.h,
+                          iconPath: AppAssets.comment,
+                          countWithUnit: globalTimelineModel?.commentsCount?.toString() ?? "0",
+                          color: AppColors.generalSecondary,
+                        ),
+                      )
+                    else
+                      const SizedBox(),
+                    if (globalTimelineModel?.pollModel == null)
+                      WidgetSpacer(
+                        width: 20.w,
+                      ),
+                    IconButtonWithCount(
+                      textOnTap: () {
+                        Get.toNamed(routeSharePost);
+                      },
+                      iconWidth: 40.w,
+                      iconHeight: 38.h,
+                      iconPath: AppAssets.share,
+                      countWithUnit: globalTimelineModel?.sharesCount?.toString() ?? "0",
+                      color: AppColors.generalSecondary,
+                    ),
+                  ],
+                ),
               )
           ],
         ),
@@ -349,52 +336,47 @@ class NewsFeedWidget extends StatelessWidget {
   goToProfileDetailsFromPosts() {
     if (globalTimelineModel?.user?.pageId == null) {
       Get.put(ProfileViewController());
-      Get.find<ProfileViewController>().goToUserDetailsScreen(
-          globalTimelineModel!.user!,
-          isPublicView: globalTimelineModel!.user!.id !=
-                  Get.find<UserController>().userModel.value.id!
-              ? true
-              : false,
+      Get.find<ProfileViewController>().goToUserDetailsScreen(globalTimelineModel!.user!,
+          isPublicView:
+              globalTimelineModel!.user!.id != Get.find<UserController>().userModel.value.id!
+                  ? true
+                  : false,
           removeController: true);
-    } else if (globalTimelineModel?.page?.pageableType ==
-        PageTypeEnums.Politician.name) {
+    } else if (globalTimelineModel?.page?.pageableType == PageTypeEnums.Politician.name) {
       Get.find<DiscoverSearchController>().goToPoliticiansDetailsScreen(
-          globalTimelineModel!.page!.pageableId!,
-          globalTimelineModel!.page!.id!,
-          isPublicView: globalTimelineModel!.page!.createdBy !=
-                  Get.find<UserController>().userModel.value.id!
-              ? true
-              : false,
+          globalTimelineModel!.page!.pageableId!, globalTimelineModel!.page!.id!,
+          isPublicView:
+              globalTimelineModel!.page!.createdBy != Get.find<UserController>().userModel.value.id!
+                  ? true
+                  : false,
           removeController: true);
     } else if (globalTimelineModel?.page?.pageableType ==
         PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
       Get.find<DiscoverSearchController>().goToPartyDetailsScreen(
         globalTimelineModel!.page!.pageableId!,
         globalTimelineModel!.page!.id!,
-        isPrivate: globalTimelineModel!.page!.createdBy !=
-                Get.find<UserController>().userModel.value.id!
-            ? false
-            : true,
+        isPrivate:
+            globalTimelineModel!.page!.createdBy != Get.find<UserController>().userModel.value.id!
+                ? false
+                : true,
       );
-    } else if (globalTimelineModel?.page?.pageableType ==
-        PageTypeEnums.Organization.name) {
+    } else if (globalTimelineModel?.page?.pageableType == PageTypeEnums.Organization.name) {
       Get.find<DiscoverSearchController>().goToOrganizationDetailsScreen(
         globalTimelineModel!.page!.pageableId!,
         globalTimelineModel!.page!.id!,
-        isPrivate: globalTimelineModel!.page!.createdBy !=
-                Get.find<UserController>().userModel.value.id!
-            ? false
-            : true,
+        isPrivate:
+            globalTimelineModel!.page!.createdBy != Get.find<UserController>().userModel.value.id!
+                ? false
+                : true,
       );
-    } else if (globalTimelineModel?.page?.pageableType ==
-        PageTypeEnums.Business.name) {
+    } else if (globalTimelineModel?.page?.pageableType == PageTypeEnums.Business.name) {
       Get.find<DiscoverSearchController>().goToVendorDetailsScreen(
         globalTimelineModel!.page!.pageableId!,
         globalTimelineModel!.page!.id!,
-        isPrivate: globalTimelineModel!.page!.createdBy !=
-                Get.find<UserController>().userModel.value.id!
-            ? false
-            : true,
+        isPrivate:
+            globalTimelineModel!.page!.createdBy != Get.find<UserController>().userModel.value.id!
+                ? false
+                : true,
       );
     }
   }

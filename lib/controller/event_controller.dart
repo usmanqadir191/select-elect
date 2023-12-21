@@ -22,7 +22,7 @@ import 'package:select_elect/repositories/event_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
 class EventController extends GetxController {
-  ScrollController? meetingProfileScrollController = ScrollController();
+  ScrollController? eventProfileScrollController = ScrollController();
   RxInt currentStep = 1.obs;
   int? userId;
   List<GlobalEventModel>? exploreEventsListing;
@@ -34,6 +34,7 @@ class EventController extends GetxController {
   GlobalPaginationModel exploreEventsListingPagination = GlobalPaginationModel();
   GlobalPaginationModel goingEventsListingPagination = GlobalPaginationModel();
   ScrollController goingEventsScrollController = ScrollController();
+  ScrollController exploreEventsScrollController = ScrollController();
   TextEditingController eventStartDate = TextEditingController();
   TextEditingController eventEndDate = TextEditingController();
   TextEditingController startTime = TextEditingController();
@@ -44,6 +45,12 @@ class EventController extends GetxController {
   List<EventDetailsScreenModel> eventsDetails = [];
   List<UserGlobal>? followers;
   List<UserGlobal> invitedFollowers = [];
+
+  /*
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+  //----- Functions to go to events board of any user or profile or events details -----\\
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+*/
 
   ///Function to open events board
   ///
@@ -89,6 +96,9 @@ class EventController extends GetxController {
         getEventsListingRequest(null, updatePage: false, isPublic: 1, isGoing: 1);
       }
     }
+    addListenerToGoingEventsListing();
+    addListenerToGoingEventsListing();
+    addListenerToExploreEvents();
   }
 
   ///Function to open the event details
@@ -107,8 +117,15 @@ class EventController extends GetxController {
     });
     getEventDetails(eventId, eventsDataListing.length - 1, getRelatedData: true);
   }
+  //       <------    End of events routing functions    ------->          \\
 
-  ///adding scrolling listener to news feed listing
+  /*
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+  //--------------------------- Listeners for events listing ---------------------------\\
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+*/
+
+  ///adding scrolling listener to event's timeline
   ///listing scroll controller
   ///
   addListenerToEventsTimeline(int id, int index) {
@@ -123,6 +140,57 @@ class EventController extends GetxController {
       }
     });
   }
+
+  ///adding scrolling listener to going events listing
+  ///listing scroll controller
+  ///
+  addListenerToGoingEventsListing() {
+    goingEventsScrollController.addListener(() {
+      if (goingEventsScrollController.position.maxScrollExtent ==
+          goingEventsScrollController.position.pixels) {
+        log("listening to timeline scrolling");
+        if (goingEventsListingPagination.currentPage! < goingEventsListingPagination.lastPage!) {
+          getEventsListingRequest(null, updatePage: true, isGoing: 1, isPublic: 1);
+        }
+      }
+    });
+  }
+
+  addListenerToExploreEvents() {
+    exploreEventsScrollController.addListener(() {
+      if (exploreEventsScrollController.position.maxScrollExtent ==
+          exploreEventsScrollController.position.pixels) {
+        log("listening to explore events scrolling");
+        if (exploreEventsListingPagination.currentPage! <
+            exploreEventsListingPagination.lastPage!) {
+          getEventsListingRequest(null, isPublic: 1, updatePage: true);
+        }
+      }
+    });
+  }
+
+  ///adding scrolling listener to my events listing for user and pages
+  ///listing scroll controller
+  ///
+  addListenerToMyEventsListing(int index) {
+    eventsDataListing[index].eventsScrollController.addListener(() {
+      if (eventsDataListing[index].eventsScrollController.position.maxScrollExtent ==
+          eventsDataListing[index].eventsScrollController.position.pixels) {
+        if (eventsDataListing[index].eventsPagination.currentPage! <
+            eventsDataListing[index].eventsPagination.lastPage!) {
+          getEventsListingRequest(eventsDataListing[index].userId, updatePage: true);
+        }
+      }
+    });
+  }
+
+  //         <-----    End of events scrolling listeners    ------->          \\
+
+  /*
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+  //----------------- Functions to maintain data for event creation --------------------\\
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+*/
 
   String? checkForAddNewEvent() {
     if (currentStep.value == 1 || currentStep.value == 2) {
@@ -259,6 +327,8 @@ class EventController extends GetxController {
           eventsDetails.last.eventId, 0, 1, PageTypeEnums.Event);
     });
   }
+
+  //    <----- End of events event's creation data maintain functions ------->    \\
 
 /*
   \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//

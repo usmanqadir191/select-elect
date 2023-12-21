@@ -41,12 +41,14 @@ class EventScreen extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.w),
         )
       ]),
-      body: const DefaultTabController(
+      body: DefaultTabController(
         length: 2,
         child: Column(
           children: [
             Expanded(
-              child: MyEvents(),
+              child: MyEvents(
+                index: index,
+              ),
             ),
           ],
         ),

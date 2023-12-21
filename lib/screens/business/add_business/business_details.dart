@@ -61,6 +61,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                   onLeadingTap: () {
                     if (widget.showAppBar == true) {
                       vendorController.localAddVendor.value = AddVendorModel();
+                      Get.back();
                     }
                   })
               : null,

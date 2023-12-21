@@ -1303,7 +1303,13 @@ class Util {
               ),
             if (fromProfile == false &&
                 (post.userId != Get.find<UserController>().userModel.value.id))
-              listTileItemWidget(AppAssets.warning, AppTexts.reportPost),
+              listTileItemWidget(AppAssets.warning, AppTexts.reportPost, onTap: () {
+                Get.back();
+                Get.find<CommonApiController>().localReportModel?.reportableId = post.id;
+                Get.find<CommonApiController>().localReportModel?.reportableType =
+                    ReportTypeEnums.Post.name;
+                Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.post});
+              }),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 32.h,
             )
@@ -1470,7 +1476,11 @@ class Util {
               height: 4.h,
             ),
             listTileItemWidget(AppAssets.warning, AppTexts.reportComment, onTap: () {
-              ///TODO of report comment
+              Get.back();
+              Get.find<CommonApiController>().localReportModel?.reportableId = commentModel.id;
+              Get.find<CommonApiController>().localReportModel?.reportableType =
+                  ReportTypeEnums.Comment.name;
+              Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.comment});
             }),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,

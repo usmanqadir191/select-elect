@@ -1,3 +1,4 @@
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -55,11 +56,15 @@ class SearchScreen extends StatelessWidget {
                 if (value != null && value.isNotEmpty) {
                   searchController.discoverSearchModel = null;
                   searchController.update();
-                  Future.delayed(const Duration(milliseconds: 500), () {
-                    searchController.getDiscoverMainData(
-                        searchText: value, isGeneralSearch: searchController.isGeneralSearch.value);
-                  });
-                } else {}
+                  EasyDebounce.debounce(
+                      'my-debounce', // <-- An ID for this particular debouncer
+                      const Duration(seconds: 1), // <-- The debounce duration
+                      () => searchController.getDiscoverMainData(
+                          searchText: value,
+                          isGeneralSearch:
+                              searchController.isGeneralSearch.value) // <-- The target method
+                      );
+                }
               },
               filled: true),
           elevation: 0,
@@ -161,6 +166,7 @@ class SearchScreen extends StatelessWidget {
                             onTap: () {
                               searchController.searchController.text =
                                   searchController.searchQueries[index];
+                              searchController.discoverSearchModel = null;
                               searchController.update();
                               searchController.getDiscoverMainData(
                                   searchText: searchController.searchQueries[index]);

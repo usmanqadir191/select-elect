@@ -57,6 +57,7 @@ import 'package:select_elect/screens/components/no_internet/no_internet_availabl
 import 'package:select_elect/screens/discover/discover_event_more.dart';
 import 'package:select_elect/screens/discover/discover_more.dart';
 import 'package:select_elect/screens/discover/search.dart';
+import 'package:select_elect/screens/events/going_events_listing.dart';
 import 'package:select_elect/screens/events/invite_followers_to_event.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/add_new_event.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/event_submit_sccuess.dart';
@@ -293,6 +294,7 @@ const routeEventScreen = "/routeEventScreen";
 const routeAddNewEvent = "/routeAddNewEvent";
 const routeEventAddedSuccess = "/routeEventAddedSuccess";
 const routeInviteFollowers = "/routeInviteFollowers";
+const routeGoingEventsListing = "/routeGoingEventsListing";
 
 ///Campaign
 const routeIntroduceCampaign = "/routeIntroduceCampaign";
@@ -906,7 +908,7 @@ class Routes {
     GetPage(
         name: routeExploreEvent,
         page: () => TKDismiss(ExploreEvents(
-              userId: Get.arguments as int,
+              index: Get.arguments as int,
             )),
         binding: BindingsBuilder(() {
           Get.put(EventController());
@@ -928,6 +930,10 @@ class Routes {
     GetPage(
       name: routeAddNewEvent,
       page: () => const TKDismiss(AddNewEvent()),
+    ),
+    GetPage(
+      name: routeGoingEventsListing,
+      page: () => const TKDismiss(GoingEventsListing()),
     ),
     GetPage(
       name: routeEventAddedSuccess,

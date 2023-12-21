@@ -338,8 +338,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
     });
   }
 
-  ///API request to get suggested
-  ///politicians listing
+  ///API request to get discover & search data
   getDiscoverMainData({String? searchText, bool? isGeneralSearch = false}) async {
     try {
       GeneralResponseModel? generalResponseModel = await DiscoverRepository().getDiscoverData(

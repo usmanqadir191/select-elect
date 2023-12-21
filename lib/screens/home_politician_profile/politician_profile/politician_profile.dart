@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/endorsements_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
@@ -91,9 +92,13 @@ class PoliticianProfile extends StatelessWidget {
                     ? [
                         [AppTexts.share, AppAssets.share1],
                         [AppTexts.copyLink, AppAssets.copyLinkWhite],
-                        [AppTexts.report, AppAssets.reportWhiteSvg]
+                        [AppTexts.edit, AppAssets.editSvg]
                       ]
-                    : null,
+                    : [
+                        [AppTexts.share, AppAssets.share1],
+                        [AppTexts.copyLink, AppAssets.copyLinkWhite],
+                        [AppTexts.report, AppAssets.reportWhiteSvg]
+                      ],
                 onSelected: (value) async {
                   if (value == 0) {
                     Uri? profileUrl = await generateDynamicLinkForPageProfile(
@@ -106,8 +111,16 @@ class PoliticianProfile extends StatelessWidget {
                     FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                       Util.showToast("Copied");
                     });
-                  } else if (value == 2) {
+                  } else if (value == 2 && isPrivateView!) {
                     Get.toNamed(routeReport, arguments: {"reportFrom": "Politician"});
+                  } else {
+                    Get.back();
+                    Get.find<CommonApiController>().localReportModel?.reportableId =
+                        politicianController.politicianDetail!.page!.user!.id!;
+                    Get.find<CommonApiController>().localReportModel?.reportableType =
+                        ReportTypeEnums.User.name;
+                    Get.toNamed(routeReport);
+                    Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.politician});
                   }
                 },
               ),

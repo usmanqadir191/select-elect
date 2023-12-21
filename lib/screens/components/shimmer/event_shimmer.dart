@@ -128,7 +128,7 @@ class EventListingShimmer extends StatelessWidget {
       itemCount: 3,
       shrinkWrap: true,
       itemBuilder: (context, index) {
-        return EventShimmer();
+        return const EventShimmer();
       },
     );
   }

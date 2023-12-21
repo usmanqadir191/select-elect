@@ -78,11 +78,8 @@ class DiscoverMore extends StatelessWidget {
                               child: RefreshIndicator(
                                 color: AppColors.primary,
                                 onRefresh: () async {
-                                  Future.delayed(const Duration(milliseconds: 100), () {
-                                    discoverSearchController.getSuggestedSeeAllListing(
-                                        updatePage: false, pageType: PageTypeEnums.Politician.name);
-                                  });
-                                  return;
+                                  await discoverSearchController.getSuggestedSeeAllListing(
+                                      updatePage: false, pageType: PageTypeEnums.Politician.name);
                                 },
                                 child: ListView.builder(
                                   controller:
@@ -180,13 +177,10 @@ class DiscoverMore extends StatelessWidget {
                                     child: RefreshIndicator(
                                       color: AppColors.primary,
                                       onRefresh: () async {
-                                        Future.delayed(const Duration(milliseconds: 100), () {
-                                          discoverSearchController.getSuggestedSeeAllListing(
-                                              updatePage: false,
-                                              pageType: PageTypeEnums.Political_Party.name
-                                                  .replaceAll("_", " "));
-                                        });
-                                        return;
+                                        await discoverSearchController.getSuggestedSeeAllListing(
+                                            updatePage: false,
+                                            pageType: PageTypeEnums.Political_Party.name
+                                                .replaceAll("_", " "));
                                       },
                                       child: ListView.builder(
                                         controller: discoverSearchController
@@ -267,12 +261,10 @@ class DiscoverMore extends StatelessWidget {
                                         child: RefreshIndicator(
                                           color: AppColors.primary,
                                           onRefresh: () async {
-                                            Future.delayed(const Duration(milliseconds: 100), () {
-                                              discoverSearchController.getSuggestedSeeAllListing(
-                                                  updatePage: false,
-                                                  pageType: PageTypeEnums.Organization.name);
-                                            });
-                                            return;
+                                            await discoverSearchController
+                                                .getSuggestedSeeAllListing(
+                                                    updatePage: false,
+                                                    pageType: PageTypeEnums.Organization.name);
                                           },
                                           child: ListView.builder(
                                             controller: discoverSearchController
@@ -361,14 +353,10 @@ class DiscoverMore extends StatelessWidget {
                                             child: RefreshIndicator(
                                               color: AppColors.primary,
                                               onRefresh: () async {
-                                                Future.delayed(const Duration(milliseconds: 100),
-                                                    () {
-                                                  discoverSearchController
-                                                      .getSuggestedSeeAllListing(
-                                                          updatePage: false,
-                                                          pageType: PageTypeEnums.Business.name);
-                                                });
-                                                return;
+                                                await discoverSearchController
+                                                    .getSuggestedSeeAllListing(
+                                                        updatePage: false,
+                                                        pageType: PageTypeEnums.Business.name);
                                               },
                                               child: ListView.builder(
                                                 controller: discoverSearchController
@@ -457,12 +445,10 @@ class DiscoverMore extends StatelessWidget {
                                           child: RefreshIndicator(
                                             color: AppColors.primary,
                                             onRefresh: () async {
-                                              Future.delayed(const Duration(milliseconds: 100), () {
-                                                discoverSearchController.getSuggestedSeeAllListing(
-                                                    updatePage: false,
-                                                    pageType: PageTypeEnums.User.name);
-                                              });
-                                              return;
+                                              await discoverSearchController
+                                                  .getSuggestedSeeAllListing(
+                                                      updatePage: false,
+                                                      pageType: PageTypeEnums.User.name);
                                             },
                                             child: ListView.builder(
                                               controller: discoverSearchController

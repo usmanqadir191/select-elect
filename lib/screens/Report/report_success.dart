@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -53,7 +54,8 @@ class ReportSuccess extends StatelessWidget {
               isActive: true,
               textColor: AppColors.white,
               onTap: () {
-                //Get.toNamed(routeReportSuccess);
+                Get.back();
+                Get.back();
               },
             ),
           ),

@@ -59,8 +59,7 @@ class NotificationScreen extends StatelessWidget {
                 if (value == 0) {
                   Get.find<NotificationController>().markAsReadNotificationsRequest(null);
                 } else if (value == 1) {
-                  Get.find<NotificationController>()
-                      .markAsUnreadNotificationsRequest(null);
+                  Get.find<NotificationController>().markAsUnreadNotificationsRequest(null);
                 }
               },
             ),
@@ -102,21 +101,18 @@ class NotificationScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(40.r),
                       ),
                       onTap: () {
-                        notificationCon
-                            .updateSelectedNotificationFilter(AppTexts.unReadAll);
+                        notificationCon.updateSelectedNotificationFilter(AppTexts.unReadAll);
                       },
                       child: Container(
                         margin: EdgeInsets.only(right: 8.h),
                         child: CommonFilterChip(
                           text: AppTexts.unReadAll,
-                          bgColor:
-                              notificationCon.selectedNotificationFilter.value.isEmpty
-                                  ? AppColors.white
-                                  : AppColors.primary,
-                          textColor:
-                              notificationCon.selectedNotificationFilter.value.isEmpty
-                                  ? AppColors.generalPrimary
-                                  : AppColors.white,
+                          bgColor: notificationCon.selectedNotificationFilter.value.isEmpty
+                              ? AppColors.white
+                              : AppColors.primary,
+                          textColor: notificationCon.selectedNotificationFilter.value.isEmpty
+                              ? AppColors.generalPrimary
+                              : AppColors.white,
                         ),
                       ),
                     ),
@@ -190,11 +186,7 @@ class NotificationScreen extends StatelessWidget {
                 child: RefreshIndicator(
                   color: AppColors.primary,
                   onRefresh: () async {
-                    Future.delayed(const Duration(seconds: 1), () {
-                      notificationCon.getNotificationsListingRequest(updatePage: false);
-                    });
-
-                    return;
+                    await notificationCon.getNotificationsListingRequest(updatePage: false);
                   },
                   child: ListView.builder(
                     shrinkWrap: true,
@@ -206,8 +198,7 @@ class NotificationScreen extends StatelessWidget {
                       return GestureDetector(
                         onTap: () {
                           notificationCon.getSingleNotificationDetail(
-                              notificationCon.notifications?[index] ??
-                                  GlobalNotificationModel());
+                              notificationCon.notifications?[index] ?? GlobalNotificationModel());
                           notificationCon.routeNotificationBasesOnType();
                           //   Get.toNamed(routeAccountAccessBlock);
                         },

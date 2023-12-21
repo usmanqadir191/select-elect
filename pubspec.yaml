@@ -75,6 +75,7 @@ dependencies:
   flutter_hooks: ^0.18.4
   flutter_html:
   flutter_cached_pdfview: ^0.4.2
+  easy_debounce: ^2.0.3
 
   #device info package
   device_info_plus: ^9.0.3

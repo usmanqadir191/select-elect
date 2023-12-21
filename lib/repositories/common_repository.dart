@@ -10,6 +10,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/local_member_model.dart';
+import 'package:select_elect/model/local/local_report_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/model/local/volunteer_model.dart';
 
@@ -500,6 +501,30 @@ class CommonRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in vote on a poll repo => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///repo function to report a content or profile
+  ///
+  Future<GeneralResponseModel?>? reportTheContentRepo(LocalReportModel reportModel) async {
+    try {
+      Map<String, dynamic> body = {
+        "reportable_id": reportModel.reportableId!,
+        "reportable_type": reportModel.reportableType,
+      };
+      if (reportModel.globalReportTypeModel?.id != null) {
+        body.addAll({"issue_id": reportModel.globalReportTypeModel?.id});
+      } else {
+        body.addAll({
+          "reason": reportModel.reason,
+        });
+      }
+      dynamic resultData = await super
+          .post("report", super.getApiUrls()[reportTheContent]!, super.getAuthHeader(), body);
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in report the content or profile => ${e.toString()}");
       return null;
     }
   }

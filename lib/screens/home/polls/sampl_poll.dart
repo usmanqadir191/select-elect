@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/screens/components/custom_radio_button/custom_radio_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -94,7 +95,18 @@ class _PollChildWidgetState extends State<PollChildWidget> {
                       bottom: 8,
                     ),
                     decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.generalTertiary),
+                      border: Border.all(
+                          color: widget.globalTimelineModel!.pollModel!.poleAnswers!
+                                      .where((element) => element.isVoted == 1)
+                                      .isNotEmpty &&
+                                  widget.globalTimelineModel!.pollModel!.poleAnswers!
+                                          .where((element) => element.isVoted == 1)
+                                          .first
+                                          .id
+                                          .toString() ==
+                                      pollOption.id
+                              ? AppColors.primary
+                              : AppColors.generalTertiary),
                       borderRadius: BorderRadius.all(
                         Radius.circular(7.r),
                       ),
@@ -134,9 +146,38 @@ class _PollChildWidgetState extends State<PollChildWidget> {
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Container(
-                              child: pollOption.title,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                if (isExpired(widget.globalTimelineModel!.expirationDate!,
+                                        widget.globalTimelineModel!.expirationTime!) ==
+                                    false)
+                                  CustomRadioButton(
+                                    isActive: widget.globalTimelineModel!.pollModel!.poleAnswers!
+                                            .where((element) => element.isVoted == 1)
+                                            .isNotEmpty &&
+                                        widget.globalTimelineModel!.pollModel!.poleAnswers!
+                                                .where((element) => element.isVoted == 1)
+                                                .first
+                                                .id
+                                                .toString() ==
+                                            pollOption.id,
+                                    isWhite: true,
+                                  ),
+                                if (isExpired(widget.globalTimelineModel!.expirationDate!,
+                                        widget.globalTimelineModel!.expirationTime!) ==
+                                    false)
+                                  WidgetSpacer(
+                                    width: 12.w,
+                                  ),
+                                Padding(
+                                  padding: EdgeInsets.only(bottom: 3.h),
+                                  child: pollOption.title!,
+                                ),
+                              ],
                             ),
                             if (widget.globalTimelineModel!.pollModel!.poleAnswers!
                                     .where((element) => element.isVoted == 1)
@@ -160,7 +201,7 @@ class _PollChildWidgetState extends State<PollChildWidget> {
           }),
         Row(
           children: [
-            Text('${widget.globalTimelineModel!.votesCount ?? 0} Votes',
+            Text('${widget.globalTimelineModel!.votesCount ?? 0} ${AppTexts.votes}',
                 style: AppTextStyle.captionRegular
                     .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary)),
             if (isExpired(widget.globalTimelineModel!.expirationDate!,

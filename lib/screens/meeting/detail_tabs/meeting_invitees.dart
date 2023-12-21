@@ -21,17 +21,13 @@ class MeetingDetailInvitees extends StatelessWidget {
         shrinkWrap: true,
         children: [
           WidgetSpacer(
-            height: 16.h,
+            height: 8.h,
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  AppTexts.members,
-                  style: AppTextStyle.headingH6,
-                ),
                 if (meetingController.meetingDetails?.meetingMembers == null)
                   const ListViewShimmer(
                     totalItems: 4,
@@ -53,7 +49,7 @@ class MeetingDetailInvitees extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     itemBuilder: (context, index) {
                       return Container(
-                        padding: EdgeInsets.symmetric(vertical: 12.h),
+                        padding: EdgeInsets.symmetric(vertical: 8.h),
                         child: Row(
                           children: [
                             ClipOval(
