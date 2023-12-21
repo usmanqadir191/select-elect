@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/screens/components/ad_media_placeholder.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
@@ -44,7 +45,7 @@ class ReportAProblem extends StatelessWidget {
                 ),
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.title,
-                    isRequired: false,
+                    isRequired: true,
                     autoFocused: true,
                     hintText: AppTexts.reportHint,
                     textInputAction: TextInputAction.next,
@@ -121,11 +122,13 @@ class ReportAProblem extends StatelessWidget {
                     height: 240.h,
                     width: 358.w,
                     networkImagePath: null,
-                    image: userController.localReportProblem.value.problemMedia?.mediaFile,
+                    image: userController.localReportProblem.value.problemMedia,
                     previewOnTap: () {
                       Get.put(MediaPreviewController());
-                      Get.find<MediaPreviewController>()
-                          .updateFile(userController.localReportProblem.value.problemMedia!);
+                      Get.find<MediaPreviewController>().updateFile(LocalPostMediaModel(
+                        mediaFile: userController.localReportProblem.value.problemMedia,
+                        mediaType: MediaTypeEnum.image,
+                      ));
                       Get.find<MediaPreviewController>().update();
                       Get.toNamed(routeImagePreview)
                           ?.then((value) => Get.delete<MediaPreviewController>());
@@ -143,11 +146,10 @@ class ReportAProblem extends StatelessWidget {
                   child: MainButton(
                     onTap: () {
                       FocusScope.of(context).unfocus();
-                      // if (formKey!.currentState!.validate()) {
-                      //   formKey!.currentState?.save();
-                      //   Get.find<AuthApiController>()
-                      //       .changePasswordFromAccountRequest(authController.userLocaleModel.value);
-                      // }
+                      if (userController.reportProblemKey.currentState!.validate()) {
+                        userController.reportProblemKey.currentState?.save();
+                        userController.reportAppProblemRequest();
+                      }
                     },
                     isActive: true,
                     title: AppTexts.submit,

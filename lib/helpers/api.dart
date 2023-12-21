@@ -43,6 +43,7 @@ class ApiHelper {
   String userDetails = "user/";
   String logout = "auth/logout";
   String deactivateAccount = "deactivate-account";
+  String reportApplicationProblem = "app-reports";
 
   ///politician related end points
   ///
@@ -407,6 +408,9 @@ class ApiHelper {
 
       ///deactivate account
       deactivateAccount: Uri.parse("$baseURL/$deactivateAccount"),
+
+      ///report a app- problem
+      reportApplicationProblem: Uri.parse("$baseURL/$reportApplicationProblem"),
     };
   }
 
@@ -674,6 +678,22 @@ class ApiHelper {
     }
     if (categoryId != null) {
       params.addAll({"category_id": jsonEncode(categoryId)});
+    }
+    if (inActiveProduct != null && inActiveProduct.isNotEmpty) {
+      params.addAll({"inactive_products": inActiveProduct});
+    }
+
+    return params;
+  }
+
+  static getTopProductParam({String? businessId, bool? isPublic, String? inActiveProduct}) {
+    Map<String, dynamic> params = {};
+    if (businessId != null && businessId.isNotEmpty) {
+      params.addAll({"business_id": businessId});
+    }
+
+    if (isPublic == true) {
+      params.addAll({"is_public": "1"});
     }
     if (inActiveProduct != null && inActiveProduct.isNotEmpty) {
       params.addAll({"inactive_products": inActiveProduct});

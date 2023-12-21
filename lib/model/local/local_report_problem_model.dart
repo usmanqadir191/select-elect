@@ -1,7 +1,7 @@
-import 'package:select_elect/model/local/local_post_media.dart';
+import 'dart:io';
 
 class LocalReportProblemModel {
   String? title, description;
-  LocalPostMediaModel? problemMedia;
+  File? problemMedia;
   LocalReportProblemModel({this.title, this.description, this.problemMedia});
 }

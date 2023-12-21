@@ -28,6 +28,7 @@ class ExploreEvents extends StatelessWidget {
           },
           svg: AppAssets.search,
           showBorder: false,
+          iconSize: 16.h,
           iconColor: AppColors.generalPrimary,
           padding: EdgeInsets.symmetric(horizontal: 4.w),
         ),
@@ -37,6 +38,7 @@ class ExploreEvents extends StatelessWidget {
           },
           svg: AppAssets.add,
           showBorder: false,
+          iconSize: 16.h,
           iconColor: AppColors.generalPrimary,
           padding: EdgeInsets.symmetric(horizontal: 16.w),
         )

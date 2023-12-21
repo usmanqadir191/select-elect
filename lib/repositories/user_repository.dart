@@ -1,9 +1,14 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/local_report_problem_model.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
+import 'package:select_elect/repositories/common_repository.dart';
+import 'package:path/path.dart' as p;
 
 class UserRepository extends ApiHelper {
   ///function to upload banner or profile images for user/voter
@@ -162,6 +167,39 @@ class UserRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in deactivate my account => ${e.toString()}");
+      return null;
+    }
+  }
+
+  ///Report a app problem
+  Future<GeneralResponseModel?> reportAppProblemRepo(
+      LocalReportProblemModel localReportProblemModel) async {
+    try {
+      final fields = <String, String>{
+        "title": localReportProblemModel.title ?? "",
+        "description": localReportProblemModel.description ?? "",
+      };
+
+      http.MultipartRequest request = http.MultipartRequest(
+          "POST", ApiHelper().getApiUrls()[ApiHelper().reportApplicationProblem]!);
+      if (localReportProblemModel.problemMedia != null) {
+        String temp = p.extension(localReportProblemModel.problemMedia!.path).replaceAll(".", "");
+        http.MultipartFile multipartFile = await http.MultipartFile.fromPath(
+          'report_image',
+          localReportProblemModel.problemMedia?.path ?? "",
+          contentType: MediaType(
+            'image',
+            temp,
+          ),
+        );
+        request.files.add(multipartFile);
+      }
+      request.fields.addAll(fields);
+      request.headers.addAll(ApiHelper().getAuthHeader());
+      dynamic response = await CommonRepository().multiPartRequestRepoFunction(request);
+      return GeneralResponseModel.fromJson(response);
+    } catch (e) {
+      log("exception in report a app problem => ${e.toString()}");
       return null;
     }
   }

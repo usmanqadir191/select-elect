@@ -1422,10 +1422,13 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   }
 
   /// get Top-products
-  getTopProductListApi() async {
+  getTopProductListApi({String? inActiveProduct}) async {
     try {
-      GeneralResponseModel? generalResponseModel =
-          await VendorRepository().getTopProductRepo(vendorOrBusinessDetail?.page?.user?.id ?? 0);
+      GeneralResponseModel? generalResponseModel = await VendorRepository().getTopProductRepo(
+          queryParams: ApiHelper.getTopProductParam(
+        businessId: vendorOrBusinessDetail?.page?.user?.id.toString() ?? "0",
+        inActiveProduct: inActiveProduct,
+      ));
       if (generalResponseModel?.status?.success == true) {
         globalTopProductList.value = List<GlobalProductModel>.from(
             generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e))).toList();

@@ -50,8 +50,7 @@ class CreateJob extends StatelessWidget {
                     outerLabelText: AppTexts.jobTitle,
                     isRequired: true,
                     hintText: AppTexts.titleHintText,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       jobController.localCreateJob.value.jobTitle = value;
                     },
@@ -77,8 +76,7 @@ class CreateJob extends StatelessWidget {
                   ),
                   items: Get.find<AppConfigController>().jobCategoryType.keys.map((key) {
                     return DropdownMenuItem<String>(
-                      value:
-                          Get.find<AppConfigController>().jobCategoryType[key].toString(),
+                      value: Get.find<AppConfigController>().jobCategoryType[key].toString(),
                       child: Text(
                         // Get.find<AppConfigController>().jobCategoryType[key]!,
                         key.replaceAll("_", " ").toString().capitalize ?? "",
@@ -142,8 +140,7 @@ class CreateJob extends StatelessWidget {
                   isRequired: true,
                   items: Get.find<AppConfigController>().jobSalaryType.keys.map((key) {
                     return DropdownMenuItem<String>(
-                      value:
-                          Get.find<AppConfigController>().jobSalaryType[key].toString(),
+                      value: Get.find<AppConfigController>().jobSalaryType[key].toString(),
                       child: Text(
                         key.replaceAll("_", " ").toString().capitalize ?? "",
                         maxLines: 1,
@@ -169,8 +166,7 @@ class CreateJob extends StatelessWidget {
                     ),
                     Text(
                       "*",
-                      style: AppTextStyle.bodySmallMedium
-                          .copyWith(color: AppColors.statesError500),
+                      style: AppTextStyle.bodySmallMedium.copyWith(color: AppColors.statesError500),
                     ),
                   ],
                 ),
@@ -186,8 +182,7 @@ class CreateJob extends StatelessWidget {
                           hintText: AppTexts.min,
                           showLabel: false,
                           inputType: TextInputType.number,
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                           onSaved: (value) {
                             jobController.localCreateJob.value.minSalary = value;
                           },
@@ -207,8 +202,7 @@ class CreateJob extends StatelessWidget {
                           hintText: AppTexts.max,
                           showLabel: false,
                           inputType: TextInputType.number,
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                           onSaved: (value) {
                             jobController.localCreateJob.value.maxSalary = value;
                           },
@@ -232,11 +226,9 @@ class CreateJob extends StatelessWidget {
                       jobController.openCalender(context);
                     },
                     hintText: AppTexts.dateHintText,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      jobController.localCreateJob.value.expiresAt =
-                          jobController.dateForApi;
+                      jobController.localCreateJob.value.expiresAt = jobController.dateForApi;
                     },
                     suffixSvg: AppAssets.calender,
                     suffixOnTap: () {
@@ -343,8 +335,7 @@ class CreateJob extends StatelessWidget {
                     outerLabelText: AppTexts.email,
                     isRequired: true,
                     hintText: AppTexts.emailHintText,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       jobController.localCreateJob.value.email = value;
                     },
@@ -362,8 +353,7 @@ class CreateJob extends StatelessWidget {
                     hintText: AppTexts.writeHere,
                     maxLines: 4,
                     minLines: 4,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       jobController.localCreateJob.value.jobDescription = value;
                     },
@@ -382,10 +372,10 @@ class CreateJob extends StatelessWidget {
                     isActive: true,
                     textColor: AppColors.white,
                     onTap: () async {
+                      FocusScope.of(context).unfocus();
                       if (jobController.createJobFormKey.currentState!.validate()) {
                         jobController.createJobFormKey.currentState!.save();
-                        await jobController
-                            .createJobRequest(jobController.localCreateJob.value);
+                        await jobController.createJobRequest(jobController.localCreateJob.value);
                       }
                       // Get.toNamed(routePostSuccess);
                     },
