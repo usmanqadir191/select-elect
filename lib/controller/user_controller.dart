@@ -21,7 +21,6 @@ import 'package:select_elect/helpers/get_di.dart';
 import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
-import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/model/local/local_report_problem_model.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/user_repository.dart';
@@ -618,6 +617,28 @@ class UserController extends GetxController
     }
   }
 
+  Future<GeneralResponseModel?> reportAppProblemRequest() async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GeneralResponseModel? generalResponseModel =
+        await UserRepository().reportAppProblemRepo(localReportProblem.value);
+    if (generalResponseModel?.status?.success == true) {
+      Util.showToast(generalResponseModel!.status!.message!);
+
+      localReportProblem.value = LocalReportProblemModel();
+      Util.dismiss();
+      Get.toNamed(routeReportAProblemSuccess);
+      update();
+    } else if (generalResponseModel?.status?.success == false &&
+        generalResponseModel?.status?.message != null) {
+      Util.dismiss();
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
+  }
+
   Future<bool> _handleLocationPermission() async {
     bool serviceEnabled;
     LocationPermission permission;
@@ -704,9 +725,8 @@ class UserController extends GetxController
   addedSelectedImagesToReportProblemModel(
     XFile file,
   ) {
-    localReportProblem.value.problemMedia ??= LocalPostMediaModel();
-    localReportProblem.value.problemMedia =
-        LocalPostMediaModel(mediaType: MediaTypeEnum.image, mediaFile: File(file.path));
+    localReportProblem.value.problemMedia;
+    localReportProblem.value.problemMedia = File(file.path);
     update();
   }
 }

@@ -22,7 +22,7 @@ class ProfileStatisticsModel {
   List<EndorsementModel>? endorsements;
   // List<Endorsement>? endorsementList;
   List<EndorsedModel>? endorsedListing;
-  List<UserGlobal>? endorsedList;
+  List<EndorsementModel>? endorsedList;
   List<GlobalVolunteers>? volunteersListing;
   List<volunteered.GlobalVolunteeredModel>? volunteeredListing;
   int? userId;
