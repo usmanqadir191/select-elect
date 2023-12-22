@@ -132,7 +132,31 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     update();
   }
 
-  goToMyPoliticianDetailScreen() {}
+  goToMyPoliticianDetailScreen(GlobalPoliticianModel model, {isPublicView = true}) async {
+    Util.showLoading(AppTexts.gettingProfileDetails);
+    await getPoliticianDetailRequest(model.id!, isPrivate: isPublicView == false ? true : false);
+
+    Util.dismiss();
+    addDataToPoliticianDetailList(model, isPublicView == false ? true : false);
+    Get.toNamed(routeHomePoliticianProfile, arguments: [
+      isPublicView == false ? true : false,
+      false,
+      politicianDetailList.length - 1
+    ])!
+        .then((value) {
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (Get.isRegistered<PoliticianController>()) {
+          politicianDetailList.last.profileScrollController.dispose();
+          politicianDetailList.last.timelineScrollController.dispose();
+          politicianDetailList.removeLast();
+          update();
+          if (politicianDetailList.isEmpty) {
+            Get.delete<PoliticianController>();
+          }
+        }
+      });
+    });
+  }
 
   ///update profile privacy function
   ///not used anywhere

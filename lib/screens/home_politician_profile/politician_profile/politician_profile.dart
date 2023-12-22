@@ -39,9 +39,14 @@ class PoliticianProfile extends StatelessWidget {
   final bool? isPrivateView;
   final bool? fromProfile;
   final bool fromCompare;
+  final int index;
 
   const PoliticianProfile(
-      {super.key, this.isPrivateView = false, this.fromProfile, required this.fromCompare});
+      {super.key,
+      this.isPrivateView = false,
+      this.fromProfile,
+      required this.fromCompare,
+      required this.index});
 
   @override
   Widget build(BuildContext context) {
