@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -52,10 +53,8 @@ class ProfileStateFollowers extends StatelessWidget {
                 ),
               )
             else if (isFollowers!
-                ? statesController.statisticsData.last.followers?.isEmpty ??
-                    true
-                : statesController.statisticsData.last.followings?.isEmpty ??
-                    true)
+                ? statesController.statisticsData.last.followers?.isEmpty ?? true
+                : statesController.statisticsData.last.followings?.isEmpty ?? true)
               const Expanded(
                 child: Center(
                   child: NoDataFound(
@@ -66,42 +65,27 @@ class ProfileStateFollowers extends StatelessWidget {
                 ),
               ),
             if (isFollowers!
-                ? statesController.statisticsData.last.followers?.isNotEmpty ??
-                    false
-                : statesController.statisticsData.last.followings?.isNotEmpty ??
-                    false)
+                ? statesController.statisticsData.last.followers?.isNotEmpty ?? false
+                : statesController.statisticsData.last.followings?.isNotEmpty ?? false)
               Expanded(
                 child: ListView.builder(
                   controller: isFollowers!
                       ? statesController.followersScrollController
                       : statesController.followingsScrollController,
-                  itemCount:
-                      statesController.isLoadingMoreData.isFalse
-                          ? (isFollowers!
-                              ? statesController
-                                      .statisticsData.last.followers?.length ??
-                                  0
-                              : statesController
-                                      .statisticsData.last.followings?.length ??
-                                  0)
-                          : (isFollowers!
-                                  ? statesController.statisticsData.last
-                                          .followers?.length ??
-                                      0
-                                  : statesController.statisticsData.last
-                                          .followings?.length ??
-                                      0) +
-                              1,
+                  itemCount: statesController.isLoadingMoreData.isFalse
+                      ? (isFollowers!
+                          ? statesController.statisticsData.last.followers?.length ?? 0
+                          : statesController.statisticsData.last.followings?.length ?? 0)
+                      : (isFollowers!
+                              ? statesController.statisticsData.last.followers?.length ?? 0
+                              : statesController.statisticsData.last.followings?.length ?? 0) +
+                          1,
                   physics: const BouncingScrollPhysics(),
                   itemBuilder: (context, index) {
                     if ((isFollowers! &&
-                            index ==
-                                statesController
-                                    .statisticsData.last.followers?.length) ||
+                            index == statesController.statisticsData.last.followers?.length) ||
                         (isFollowers == false &&
-                            index ==
-                                statesController
-                                    .statisticsData.last.followings?.length)) {
+                            index == statesController.statisticsData.last.followings?.length)) {
                       return Padding(
                         padding: EdgeInsets.only(bottom: 40.h),
                         child: Row(
@@ -124,145 +108,103 @@ class ProfileStateFollowers extends StatelessWidget {
                         margin: EdgeInsets.only(bottom: 12.h),
                         child: UsersListItemWidget(
                           imagePath: isFollowers!
-                              ? (statesController.statisticsData.last
-                                      .followers?[index].profileImage ??
+                              ? (statesController
+                                      .statisticsData.last.followers?[index].profileImage ??
                                   "")
-                              : statesController.statisticsData.last
-                                      .followings?[index].profileImage ??
+                              : statesController
+                                      .statisticsData.last.followings?[index].profileImage ??
                                   "",
                           title: isFollowers!
                               ? "${statesController.statisticsData.last.followers?[index].firstName ?? ""} ${statesController.statisticsData.last.followers?[index].lastName ?? ""}"
-                              : statesController.statisticsData.last
-                                          .followings?[index].pageId ==
+                              : statesController.statisticsData.last.followings?[index].pageId ==
                                       null
                                   ? "${statesController.statisticsData.last.followings?[index].firstName ?? ""} ${statesController.statisticsData.last.followings?[index].lastName ?? ""}"
-                                  : statesController
-                                          .statisticsData
-                                          .last
-                                          .followings?[index]
-                                          .page
+                                  : statesController.statisticsData.last.followings?[index].page
                                           ?.displayName ??
                                       "",
                           subTitle: isFollowers!
-                              ? (statesController.statisticsData.last
-                                      .followers?[index].address ??
+                              ? (statesController.statisticsData.last.followers?[index].address ??
                                   "")
-                              : statesController.statisticsData.last
-                                              .followings?[index].pageId !=
+                              : statesController.statisticsData.last.followings?[index].pageId !=
                                           null &&
-                                      statesController
-                                              .statisticsData
-                                              .last
-                                              .followings?[index]
-                                              .page
+                                      statesController.statisticsData.last.followings?[index].page
                                               ?.pageableType ==
                                           PageTypeEnums.Business.name
                                   ? AppTexts.business
-                                  : (statesController
-                                          .statisticsData
-                                          .last
-                                          .followings?[index]
-                                          .page
+                                  : (statesController.statisticsData.last.followings?[index].page
                                           ?.pageableType ??
                                       ""),
                           isFollowed: isFollowers!
-                              ? (statesController.statisticsData.last
-                                      .followers![index].isFollowed ??
+                              ? (statesController
+                                      .statisticsData.last.followers![index].isFollowed ??
                                   false)
                               : true,
                           onPressed: () {
                             if (isFollowers!) {
                               Get.put(ProfileViewController());
-                              Get.find<ProfileViewController>()
-                                  .goToUserDetailsScreen(
-                                statesController
-                                    .statisticsData.last.followers![index],
+                              Get.find<ProfileViewController>().goToUserDetailsScreen(
+                                statesController.statisticsData.last.followers![index],
                                 isPublicView: true,
                               );
                             } else {
-                              if (statesController.statisticsData.last
-                                      .followings![index].pageId !=
+                              if (statesController.statisticsData.last.followings![index].pageId !=
                                   null) {
-                                if (statesController
-                                        .statisticsData
-                                        .last
-                                        .followings![index]
-                                        .page
+                                if (statesController.statisticsData.last.followings![index].page
                                         ?.pageableType ==
                                     PageTypeEnums.Politician.name) {
-                                  Get.find<DiscoverSearchController>()
-                                      .goToPoliticiansDetailsScreen(
-                                          statesController
-                                              .statisticsData
-                                              .last
-                                              .followings![index]
-                                              .page!
-                                              .pageableId!,
-                                          statesController.statisticsData.last
-                                              .followings![index].page!.id!,
-                                          removeController: true);
-                                } else if (statesController
-                                        .statisticsData
-                                        .last
-                                        .followings![index]
-                                        .page
-                                        ?.pageableType ==
-                                    PageTypeEnums.Political_Party.name
-                                        .replaceAll("_", " ")) {
-                                  Get.find<DiscoverSearchController>()
-                                      .goToPartyDetailsScreen(
-                                          statesController
-                                              .statisticsData
-                                              .last
-                                              .followings![index]
-                                              .page!
-                                              .pageableId!,
-                                          statesController.statisticsData.last
-                                              .followings![index].page!.id!,
-                                          isPrivate: false);
-                                } else if (statesController
-                                        .statisticsData
-                                        .last
-                                        .followings![index]
-                                        .page
-                                        ?.pageableType ==
+                                  Get.put(PoliticianController(isPrivateView: false.obs));
+
+                                  ///Todo :-- Page id is not available- navigation is not working
+                                  if (Get.isRegistered<PoliticianController>()) {
+                                    Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
+                                        true,
+                                        statesController
+                                            .statisticsData.last.followings![index].id!);
+                                  }
+                                  // Get.find<DiscoverSearchController>()
+                                  //     .goToPoliticiansDetailsScreen(
+                                  //         statesController
+                                  //             .statisticsData
+                                  //             .last
+                                  //             .followings![index]
+                                  //             .page!
+                                  //             .pageableId!,
+                                  //         statesController.statisticsData.last
+                                  //             .followings![index].page!.id!,
+                                  //         removeController: true);
+                                } else if (statesController.statisticsData.last.followings![index]
+                                        .page?.pageableType ==
+                                    PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+                                  Get.find<DiscoverSearchController>().goToPartyDetailsScreen(
+                                      statesController
+                                          .statisticsData.last.followings![index].page!.pageableId!,
+                                      statesController
+                                          .statisticsData.last.followings![index].page!.id!,
+                                      isPrivate: false);
+                                } else if (statesController.statisticsData.last.followings![index]
+                                        .page?.pageableType ==
                                     PageTypeEnums.Organization.name) {
                                   Get.find<DiscoverSearchController>()
                                       .goToOrganizationDetailsScreen(
+                                          statesController.statisticsData.last.followings![index]
+                                              .page!.pageableId!,
                                           statesController
-                                              .statisticsData
-                                              .last
-                                              .followings![index]
-                                              .page!
-                                              .pageableId!,
-                                          statesController.statisticsData.last
-                                              .followings![index].page!.id!,
+                                              .statisticsData.last.followings![index].page!.id!,
                                           isPrivate: false);
-                                } else if (statesController
-                                        .statisticsData
-                                        .last
-                                        .followings![index]
-                                        .page
-                                        ?.pageableType ==
+                                } else if (statesController.statisticsData.last.followings![index]
+                                        .page?.pageableType ==
                                     PageTypeEnums.Business.name) {
-                                  Get.find<DiscoverSearchController>()
-                                      .goToVendorDetailsScreen(
-                                          statesController
-                                              .statisticsData
-                                              .last
-                                              .followings![index]
-                                              .page!
-                                              .pageableId!,
-                                          statesController.statisticsData.last
-                                              .followings![index].page!.id!,
-                                          isPrivate: false);
+                                  Get.find<DiscoverSearchController>().goToVendorDetailsScreen(
+                                      statesController
+                                          .statisticsData.last.followings![index].page!.pageableId!,
+                                      statesController
+                                          .statisticsData.last.followings![index].page!.id!,
+                                      isPrivate: false);
                                 }
                               } else {
                                 Get.put(ProfileViewController());
-                                Get.find<ProfileViewController>()
-                                    .goToUserDetailsScreen(
-                                  statesController
-                                      .statisticsData.last.followings![index],
+                                Get.find<ProfileViewController>().goToUserDetailsScreen(
+                                  statesController.statisticsData.last.followings![index],
                                   isPublicView: true,
                                 );
                               }
@@ -270,26 +212,23 @@ class ProfileStateFollowers extends StatelessWidget {
                           },
                           onFollowTap: () {
                             if (isFollowers!) {
-                              UserGlobal user = statesController
-                                  .statisticsData.last.followers![index];
+                              UserGlobal user =
+                                  statesController.statisticsData.last.followers![index];
                               followUnFollowDataController.followUnFollowOnTap(
                                   user, FollowablePlaces.userFollowersListing,
-                                  pageType: PageTypeEnums.Politician,
-                                  isGeneralSearch: false);
+                                  pageType: PageTypeEnums.Politician, isGeneralSearch: false);
                             }
                           },
                           unfollowOnTap: () {
                             if (isFollowers!) {
-                              UserGlobal user = statesController
-                                  .statisticsData.last.followers![index];
+                              UserGlobal user =
+                                  statesController.statisticsData.last.followers![index];
                               followUnFollowDataController.followUnFollowOnTap(
                                   user, FollowablePlaces.userFollowersListing,
-                                  pageType: PageTypeEnums.Politician,
-                                  isGeneralSearch: false);
+                                  pageType: PageTypeEnums.Politician, isGeneralSearch: false);
                             } else {
                               followUnFollowDataController.followUnFollowOnTap(
-                                  statesController
-                                      .statisticsData.last.followings![index],
+                                  statesController.statisticsData.last.followings![index],
                                   FollowablePlaces.userFollowersListing,
                                   pageType: PageTypeEnums.Politician,
                                   isGeneralSearch: false);

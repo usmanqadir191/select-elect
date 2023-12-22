@@ -111,38 +111,35 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     super.onInit();
   }
 
-  ///Adding Data to politician hierarchy list
-  addDataToPoliticianDetailList(GlobalPoliticianModel politicianDetail, isPublicView) {
-    politicianDetailList.add(PoliticianHistoryModel(
-        politicianDetailModel: politicianDetail,
-        profileScrollController: ScrollController(),
-        timelineScrollController: ScrollController(),
-        isSeeMoreAbout: false,
-        isPublicView: isPublicView,
-        isProfileScroll: false,
-        index: politicianDetailList.length));
-    log("list length: ${politicianDetailList.length}");
+  goToMyPoliticianDetailScreen(
+    bool isPublicView,
+    int politicianId,
+  ) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    await getPoliticianDetailRequest(politicianId, isPrivate: isPublicView == false ? true : false);
+    Util.dismiss();
+    if (politicianDetail != null) {
+      politicianDetailList.add(PoliticianHistoryModel(
+          politicianDetailModel: politicianDetail!,
+          profileScrollController: ScrollController(),
+          timelineScrollController: ScrollController(),
+          isSeeMoreAbout: false,
+          currentPositionModel: currentPositionStatus.value,
+          isPublicView: isPublicView,
+          isProfileScroll: false,
+          userId: politicianDetail!.page!.user!.id!,
+          pageId: politicianDetail!.page!.id,
+          politicianId: politicianId,
+          index: politicianDetailList.length));
+      getPoliticiansTimelineListing(politicianDetail!.page!.user!.id!,
+          isPrivate: isPublicView == false ? true : false);
+    }
 
     addListenerToMyPoliticianTimelineScrolling(
         politicianDetailList.length - 1, isPublicView == false ? true : false);
     listenToMyPoliticianProfileScrollingState(politicianDetailList.length - 1);
-    getPoliticiansTimelineListing(
-        politicianDetailList[politicianDetailList.length - 1].politicianDetailModel.page!.user!.id!,
-        isPrivate: isPublicView == false ? true : false);
-    update();
-  }
 
-  goToMyPoliticianDetailScreen(GlobalPoliticianModel model, {isPublicView = true}) async {
-    Util.showLoading(AppTexts.gettingProfileDetails);
-    await getPoliticianDetailRequest(model.id!, isPrivate: isPublicView == false ? true : false);
-
-    Util.dismiss();
-    addDataToPoliticianDetailList(model, isPublicView == false ? true : false);
-    Get.toNamed(routeHomePoliticianProfile, arguments: [
-      isPublicView == false ? true : false,
-      false,
-      politicianDetailList.length - 1
-    ])!
+    Get.toNamed(routeHomePoliticianProfile, arguments: politicianDetailList.length - 1)!
         .then((value) {
       Future.delayed(const Duration(milliseconds: 500), () {
         if (Get.isRegistered<PoliticianController>()) {
@@ -1149,6 +1146,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   ///get timeline listing
   ///
   getPoliticiansTimelineListing(int id, {bool? updatePage = false, isPrivate = false}) async {
+    log("--->getTimeline");
     GeneralResponseModel? generalResponseModel = await CommonApiController()
         .getTimelineRequestForAllTypeOfPages(id,
             updatePage: updatePage,
@@ -1157,31 +1155,18 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     if (generalResponseModel != null) {
       if (generalResponseModel.data != null) {
         if (updatePage) {
-          timelineListing ??= [];
-          timelineListing!.addAll(List<GlobalTimelineModel>.from(
+          politicianDetailList.last.timelineListing ??= [];
+          politicianDetailList.last.timelineListing!.addAll(List<GlobalTimelineModel>.from(
                   generalResponseModel.data.map((element) => GlobalTimelineModel.fromJson(element)))
               .toList());
-          if (isPrivate!) {
-            myTimelineListing ??= [];
-            myTimelineListing!.addAll(List<GlobalTimelineModel>.from(generalResponseModel.data
-                .map((element) => GlobalTimelineModel.fromJson(element))).toList());
-          }
         } else {
-          timelineListing = List<GlobalTimelineModel>.from(
+          politicianDetailList.last.timelineListing = List<GlobalTimelineModel>.from(
                   generalResponseModel.data.map((element) => GlobalTimelineModel.fromJson(element)))
               .toList();
-          if (isPrivate!) {
-            myTimelineListing = List<GlobalTimelineModel>.from(generalResponseModel.data
-                .map((element) => GlobalTimelineModel.fromJson(element))).toList();
-          }
         }
-        if (isPrivate!) {
-          myTimelinePagination = generalResponseModel.globalPaginationModel;
-        }
-        timelinePagination = generalResponseModel.globalPaginationModel;
+        politicianDetailList.last.timelinePagination = generalResponseModel.globalPaginationModel;
       }
-      timelineListing ??= [];
-      myTimelineListing ??= [];
+      politicianDetailList.last.timelineListing ??= [];
       update();
     }
   }

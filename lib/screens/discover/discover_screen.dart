@@ -7,6 +7,7 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -425,14 +426,21 @@ class DiscoverScreen extends StatelessWidget {
                                       pageType: PageTypeEnums.Politician, isGeneralSearch: false);
                                 },
                                 onTap: () {
-                                  discoverSearchController
-                                      .addListenerToSuggestedPoliticiansScrollController();
+                                  Get.put(PoliticianController(isPrivateView: false.obs));
+                                  Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
+                                    true,
+                                    discoverSearchController.discoverMainModel!
+                                        .suggestedPoliticians![index].politicianDetails!.id!,
+                                  );
 
-                                  discoverSearchController.goToPoliticiansDetailsScreen(
-                                      discoverSearchController.discoverMainModel!
-                                          .suggestedPoliticians![index].politicianDetails!.id!,
-                                      discoverSearchController.discoverMainModel!
-                                          .suggestedPoliticians![index].page!.id!);
+                                  // discoverSearchController
+                                  //     .addListenerToSuggestedPoliticiansScrollController();
+                                  //
+                                  // discoverSearchController.goToPoliticiansDetailsScreen(
+                                  //     discoverSearchController.discoverMainModel!
+                                  //         .suggestedPoliticians![index].politicianDetails!.id!,
+                                  //     discoverSearchController.discoverMainModel!
+                                  //         .suggestedPoliticians![index].page!.id!);
                                 },
                               );
                             },

@@ -6,6 +6,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -144,16 +145,28 @@ class DiscoverMore extends StatelessWidget {
                                               isGeneralSearch: false);
                                         },
                                         onTap: () {
-                                          discoverSearchController
-                                              .addListenerToSuggestedPoliticiansScrollController();
-                                          discoverSearchController.goToPoliticiansDetailsScreen(
-                                              discoverSearchController
-                                                  .suggestedPoliticiansListing![index]
-                                                  .politicianDetails!
-                                                  .id!,
-                                              discoverSearchController
-                                                  .suggestedPoliticiansListing![index].page!.id!,
-                                              removeController: hideAppBar == true ? false : true);
+                                          Get.put(PoliticianController(isPrivateView: false.obs));
+
+                                          ///Todo :-- Page id is not available- navigation is not working
+                                          if (Get.isRegistered<PoliticianController>()) {
+                                            Get.find<PoliticianController>()
+                                                .goToMyPoliticianDetailScreen(
+                                                    true,
+                                                    discoverSearchController
+                                                        .suggestedPoliticiansListing![index]
+                                                        .politicianDetails!
+                                                        .id!);
+                                          }
+                                          // discoverSearchController
+                                          //     .addListenerToSuggestedPoliticiansScrollController();
+                                          // discoverSearchController.goToPoliticiansDetailsScreen(
+                                          //     discoverSearchController
+                                          //         .suggestedPoliticiansListing![index]
+                                          //         .politicianDetails!
+                                          //         .id!,
+                                          //     discoverSearchController
+                                          //         .suggestedPoliticiansListing![index].page!.id!,
+                                          //     removeController: hideAppBar == true ? false : true);
                                         },
                                       ),
                                     );

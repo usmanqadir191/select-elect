@@ -91,23 +91,23 @@ class DiscoverSearchController extends GetxController implements GetxService {
     Get.find<PoliticianController>().currentPoliticianId.value = id;
     Get.find<PoliticianController>().currentPageId.value = pageId;
     Get.find<PoliticianController>().getPoliticianDetailRequest(id, isPrivate: false);
-    Get.toNamed(routeHomePoliticianProfile, arguments: [!isPublicView, false])?.then((value) {
-      if (removeController!) {
-        Get.delete<PoliticianController>();
-      } else {
-        Get.find<PoliticianController>().politicianDetail =
-            Get.find<PoliticianController>().myProfileDetails;
-        Get.find<PoliticianController>().timelineListing =
-            Get.find<PoliticianController>().myTimelineListing;
-        Get.find<PoliticianController>().timelinePagination =
-            Get.find<PoliticianController>().myTimelinePagination;
-        Get.find<PoliticianController>().currentPoliticianId.value =
-            Get.find<PoliticianController>().myProfileDetails!.id!;
-        Get.find<PoliticianController>().currentPageId.value =
-            Get.find<PoliticianController>().myProfileDetails!.page!.id!;
-        Get.find<PoliticianController>().update();
-      }
-    });
+    // Get.toNamed(routeHomePoliticianProfile, arguments: [!isPublicView, false])?.then((value) {
+    //   if (removeController!) {
+    //     Get.delete<PoliticianController>();
+    //   } else {
+    //     Get.find<PoliticianController>().politicianDetail =
+    //         Get.find<PoliticianController>().myProfileDetails;
+    //     Get.find<PoliticianController>().timelineListing =
+    //         Get.find<PoliticianController>().myTimelineListing;
+    //     Get.find<PoliticianController>().timelinePagination =
+    //         Get.find<PoliticianController>().myTimelinePagination;
+    //     Get.find<PoliticianController>().currentPoliticianId.value =
+    //         Get.find<PoliticianController>().myProfileDetails!.id!;
+    //     Get.find<PoliticianController>().currentPageId.value =
+    //         Get.find<PoliticianController>().myProfileDetails!.page!.id!;
+    //     Get.find<PoliticianController>().update();
+    //   }
+    // });
   }
 
   ///function  to move to party or organization details screen

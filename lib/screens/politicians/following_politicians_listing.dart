@@ -78,14 +78,18 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                   errorImage: splitFullNameToFirstAndLastName(politicianController.followingPoliticians![index].page!.displayName!),
                                   about: politicianController.followingPoliticians?[index].page?.about,
                                   onTap: () {
-                                    politicianController.politicianDetail = null;
-                                    politicianController.clearLocaleExperiencesFormsAndListing();
-                                    politicianController.getPoliticianDetailRequest(
+                                    politicianController.goToMyPoliticianDetailScreen(
+                                        true,
                                         politicianController
-                                            .followingPoliticians![index].page!.pageableId!,
-                                        isPrivate: false);
-                                    Get.toNamed(routeHomePoliticianProfile,
-                                        arguments: [false, false]);
+                                            .followingPoliticians![index].page!.pageableId!);
+
+                                    // politicianController.politicianDetail = null;
+                                    // politicianController.clearLocaleExperiencesFormsAndListing();
+                                    // politicianController.getPoliticianDetailRequest(
+                                    //     politicianController
+                                    //         .followingPoliticians![index].page!.pageableId!,
+                                    //     isPrivate: false);
+                                    // Get.toNamed(routeHomePoliticianProfile, arguments: index);
                                   },
                                   followOnTap: () {
                                     UserGlobal user =
