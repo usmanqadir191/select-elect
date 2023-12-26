@@ -16,9 +16,9 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/helpers/fcm_config.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/discover/discover_screen.dart';
-import 'package:select_elect/screens/home/home.dart';
+import 'package:select_elect/screens/home/home_find_ballot/home_find_ballot.dart';
 import 'package:select_elect/screens/home/home_newsfeed/create_post_screen.dart';
-import 'package:select_elect/screens/notification/notification_screen.dart';
+import 'package:select_elect/screens/home/home_newsfeed/home_news_feed.dart';
 import 'package:select_elect/screens/user_profile/profile_screen.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -31,15 +31,15 @@ class BottomNavBar extends StatefulWidget {
 
 class BottomNavBarState extends State<BottomNavBar> {
   final List<Widget> buildScreens = [
-    HomeScreen(),
-    const NotificationScreen(),
+    const HomeNewsFeed(),
+    const HomeFindBallot(),
     const CreatePostScreen(),
     const DiscoverScreen(),
     const ProfileScreen(),
   ];
   List<String> listOfIconsFilled = [
     AppAssets.homeFilled,
-    AppAssets.bellFilled,
+    AppAssets.ballotFilled,
     AppAssets.addFilled,
     AppAssets.exploreFilled,
     AppAssets.profileFilled,
@@ -47,7 +47,7 @@ class BottomNavBarState extends State<BottomNavBar> {
 
   List<String> listOfIconsBorder = [
     AppAssets.homeBorder,
-    AppAssets.bellBorder,
+    AppAssets.ballotBorder,
     AppAssets.addBorder,
     AppAssets.exploreBorder,
     AppAssets.profileBorder,
@@ -64,12 +64,9 @@ class BottomNavBarState extends State<BottomNavBar> {
 
   checkNotification() async {
     log("checkNotification");
-    if (Get.find<DashboardController>()
-        .foregroundNotificationListenerCalled
-        .isFalse) {
+    if (Get.find<DashboardController>().foregroundNotificationListenerCalled.isFalse) {
       onFgNotification(context);
-      Get.find<DashboardController>()
-          .updateForegroundNotificationListenerCalled(true);
+      Get.find<DashboardController>().updateForegroundNotificationListenerCalled(true);
       await handleInitialFcmMessage(context);
     }
   }
@@ -95,11 +92,9 @@ class BottomNavBarState extends State<BottomNavBar> {
             children: buildScreens,
           ),
           bottomNavigationBar: Container(
-            height: ((GetPlatform.isIOS ? 62.h : 58.h) +
-                MediaQuery.of(context).padding.bottom),
+            height: ((GetPlatform.isIOS ? 62.h : 58.h) + MediaQuery.of(context).padding.bottom),
             width: Get.width,
-            padding:
-                EdgeInsets.only(bottom: Platform.isIOS ? 30.h : 0.h, top: 3.h),
+            padding: EdgeInsets.only(bottom: Platform.isIOS ? 30.h : 0.h, top: 3.h),
             decoration: BoxDecoration(color: AppColors.background, boxShadow: [
               BoxShadow(
                 color: AppColors.primary700.withOpacity(0.16),
@@ -163,7 +158,7 @@ class BottomNavBarState extends State<BottomNavBar> {
                           height: 6.h,
                         ),
                         Text(
-                          AppTexts.notification,
+                          AppTexts.ballot,
                           style: AppTextStyle.captionRegular.copyWith(
                             fontSize: 10.sp,
                             color: 1 == dashboardController.currentIndex.value
@@ -180,10 +175,8 @@ class BottomNavBarState extends State<BottomNavBar> {
                   child: InkWell(
                     onTap: () {
                       dashboardController.updateCurrentIndex(0);
-                      Util().createPostOrPoll(
-                          Get.find<UserController>().userModel.value.id!,
-                          PageTypeEnums.User,
-                          TimelineTypeEnums.UserTimeline);
+                      Util().createPostOrPoll(Get.find<UserController>().userModel.value.id!,
+                          PageTypeEnums.User, TimelineTypeEnums.UserTimeline);
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -216,9 +209,7 @@ class BottomNavBarState extends State<BottomNavBar> {
                   child: InkWell(
                     onTap: () {
                       if (Get.isRegistered<DiscoverSearchController>()) {
-                        Get.find<DiscoverSearchController>()
-                            .isGeneralSearch
-                            .value = false;
+                        Get.find<DiscoverSearchController>().isGeneralSearch.value = false;
                       }
                       dashboardController.updateCurrentIndex(3);
                     },

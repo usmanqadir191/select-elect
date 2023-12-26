@@ -24,6 +24,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/find_your_ballot/candidate.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
@@ -57,39 +58,26 @@ class PoliticianProfile extends StatelessWidget {
             actions: [
               if (politicianController.politicianDetailList[index].isPublicView == false)
                 const PoliticianDrawer(),
-
-              GestureDetector(
-                onTap: () {
-                  homeController.updateCompareListFromPoliticians(Candidates(
-                      userId: politicianController.politicianDetail?.id,
-                      politicianDetail: politicianController.politicianDetail));
-                  if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ?? true) {
-                    Get.find<HomeController>().getPoliticiansToCompare(updatePage: false);
-                  }
-                  Get.toNamed(routeProfileCompare);
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.w),
-                  child: SvgPicture.asset(
-                    AppAssets.compare,
-                  ),
-                ),
-              ),
-              // if (fromCompare == false)
-              WidgetSpacer(
-                width: 12.w,
-              ),
-              GestureDetector(
-                onTap: () {
-                  Get.toNamed(routeSearch);
-                },
-                child: SvgPicture.asset(
-                  AppAssets.search,
-                ),
-              ),
-              WidgetSpacer(
-                width: 4.w,
-              ),
+              CommonIconButton(
+                  padding: EdgeInsets.only(top: 12.h, bottom: 11.h, left: 6.w, right: 6.w),
+                  svg: AppAssets.compare,
+                  showBorder: false,
+                  onTap: () {
+                    homeController.updateCompareListFromPoliticians(Candidates(
+                        userId: politicianController.politicianDetail?.id,
+                        politicianDetail: politicianController.politicianDetail));
+                    if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ?? true) {
+                      Get.find<HomeController>().getPoliticiansToCompare(updatePage: false);
+                    }
+                    Get.toNamed(routeProfileCompare);
+                  }),
+              CommonIconButton(
+                  padding: EdgeInsets.only(top: 12.h, bottom: 11.h, left: 6.w, right: 6.w),
+                  svg: AppAssets.search,
+                  showBorder: false,
+                  onTap: () {
+                    Get.toNamed(routeSearch);
+                  }),
               CommonPopUpMenuButton(
                 items: politicianController.politicianDetailList[index].isPublicView == false
                     ? [

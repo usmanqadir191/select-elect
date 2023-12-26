@@ -43,6 +43,9 @@ class MyApp extends StatelessWidget {
             final easyLoading = EasyLoading.init();
             return GetMaterialApp(
               debugShowCheckedModeBanner: false,
+              theme: ThemeData(
+                useMaterial3: false,
+              ),
               builder: (context, child) {
                 ScreenUtil.init(
                   context,
@@ -52,7 +55,7 @@ class MyApp extends StatelessWidget {
                 child = easyLoading(context, child);
                 Util.setEasyLoading();
                 return MediaQuery(
-                  data: MediaQuery.of(context).copyWith(textScaleFactor: 1.sp),
+                  data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.sp)),
                   child: child,
                 );
               },
