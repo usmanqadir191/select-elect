@@ -11,7 +11,6 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/screens/components/ad/ads.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -50,8 +49,7 @@ class HomeFindBallot extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.location,
-                      style: AppTextStyle.bodySmallMedium
-                          .copyWith(fontSize: 14.sp),
+                      style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
                     ),
                     WidgetSpacer(
                       height: 8.h,
@@ -59,21 +57,17 @@ class HomeFindBallot extends StatelessWidget {
                     SizedBox(
                       height: 50.h,
                       child: GooglePlaceAutoCompleteTextField(
-                        textEditingController:
-                            homeController.addressSearchController,
+                        textEditingController: homeController.addressSearchController,
                         googleAPIKey: "AIzaSyCNbXXyMiOPWI58Rxm6Pj8AxnJ_ytYKToU",
-                        textStyle: AppTextStyle.bodyNormalRegular
-                            .copyWith(height: 1.6),
+                        textStyle: AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
 
                         inputDecoration: InputDecoration(
                             isDense: true,
                             focusedBorder: InputBorder.none,
-                            hintStyle: AppTextStyle.bodyNormalRegular.copyWith(
-                                color: AppColors.generalPlaceHolder,
-                                fontSize: 14.sp),
+                            hintStyle: AppTextStyle.bodyNormalRegular
+                                .copyWith(color: AppColors.generalPlaceHolder, fontSize: 14.sp),
                             hintText: "Kansas, USA",
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 6.w, vertical: 4.h),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 4.h),
                             enabledBorder: InputBorder.none,
                             border: InputBorder.none,
                             errorBorder: InputBorder.none,
@@ -110,11 +104,10 @@ class HomeFindBallot extends StatelessWidget {
                         },
                         // ack is called when isLatLngRequired is true
                         itemClick: (Prediction prediction) {
-                          homeController.addressSearchController.text =
-                              prediction.description!;
+                          homeController.addressSearchController.text = prediction.description!;
                           homeController.addressSearchController.selection =
-                              TextSelection.fromPosition(TextPosition(
-                                  offset: prediction.description?.length ?? 0));
+                              TextSelection.fromPosition(
+                                  TextPosition(offset: prediction.description?.length ?? 0));
                         },
                         // if we want to make custom list item builder
                         itemBuilder: (context, index, Prediction prediction) {
@@ -126,8 +119,7 @@ class HomeFindBallot extends StatelessWidget {
                                 SizedBox(
                                   width: 7.w,
                                 ),
-                                Expanded(
-                                    child: Text(prediction.description ?? ""))
+                                Expanded(child: Text(prediction.description ?? ""))
                               ],
                             ),
                           );
@@ -140,23 +132,20 @@ class HomeFindBallot extends StatelessWidget {
                     WidgetSpacer(
                       height: 16.h,
                     ),
-                    GetBuilder<AppConfigController>(
-                        builder: (appConfigController) {
+                    GetBuilder<AppConfigController>(builder: (appConfigController) {
                       return CommonDropdownFormField(
                         label: AppTexts.electionYear,
                         hintText: Text(
                           AppTexts.yearY,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(
-                              fontSize: 14.sp,
-                              color: AppColors.generalPlaceHolder),
+                          style: AppTextStyle.bodyNormalRegular
+                              .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                         ),
                         items: (appConfigController.positionsYears)
                             .map((String item) => DropdownMenuItem<String>(
                                   value: item,
                                   child: Text(
                                     item,
-                                    style: AppTextStyle.bodyNormalRegular
-                                        .copyWith(fontSize: 16.sp),
+                                    style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                                     // overflow: TextOverflow.ellipsis,
                                   ),
                                 ))
@@ -194,24 +183,20 @@ class HomeFindBallot extends StatelessWidget {
                       child: MainButton(
                         title: AppTexts.search,
                         isActive: true,
-                        titleStyle: AppTextStyle.bodyNormalBold.copyWith(
-                            fontSize: 16.sp, color: AppColors.background),
+                        titleStyle: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.background),
                         onTap: () {
                           if (homeController.formKey.currentState!.validate()) {
                             homeController.formKey.currentState!.save();
                             homeController.findYourBallotListing = [];
                             homeController.update();
-                            if (homeController
-                                    .addressSearchController.text.isNotEmpty &&
-                                (homeController
-                                        .findYourBallotYear?.isNotEmpty ??
-                                    false)) {
+                            if (homeController.addressSearchController.text.isNotEmpty &&
+                                (homeController.findYourBallotYear?.isNotEmpty ?? false)) {
                               homeController.getFindYourBallotRequest(
                                   homeController.addressSearchController.text,
                                   homeController.findYourBallotYear!);
                             } else {
-                              Util.showErrorSnackBar(
-                                  "Add an address to proceed");
+                              Util.showErrorSnackBar("Add an address to proceed");
                             }
                           }
                         },
@@ -220,10 +205,10 @@ class HomeFindBallot extends StatelessWidget {
                     WidgetSpacer(
                       height: 30.h,
                     ),
-                    const CommonAds(),
-                    WidgetSpacer(
-                      height: 48.h,
-                    ),
+                    // const CommonAds(),
+                    // WidgetSpacer(
+                    //   height: 48.h,
+                    // ),
                   ],
                 ),
               ),

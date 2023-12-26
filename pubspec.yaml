@@ -34,7 +34,7 @@ dependencies:
   flutter_svg: ^2.0.7
   flutter_screenutil: ^5.8.4
   flutter_easyloading: ^3.0.5
-  cached_network_image: ^3.2.3
+  cached_network_image: ^3.3.0
   pinput: ^2.2.31
   intl_phone_field: ^3.2.0
   dropdown_button2: ^1.9.2
@@ -76,6 +76,7 @@ dependencies:
   flutter_html:
   flutter_cached_pdfview: ^0.4.2
   easy_debounce: ^2.0.3
+  change_app_package_name: ^1.1.0
 
   #device info package
   device_info_plus: ^9.0.3
@@ -87,7 +88,7 @@ dependencies:
 
 
   #firebase packages
-  firebase_core: ^2.15.0
+  firebase_core: ^2.24.2
   firebase_auth: ^4.7.1
   firebase_dynamic_links: ^5.3.4
   firebase_messaging: ^14.6.7

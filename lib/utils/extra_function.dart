@@ -176,10 +176,10 @@ Future<Uri?> generateDynamicLink(String email) async {
     final dynamicLinkParams = DynamicLinkParameters(
       link: Uri.parse("https://selectelectstagging.page.link/resetPassword?email=$email"),
       uriPrefix: "https://selectelectstagging.page.link",
-      androidParameters: const AndroidParameters(packageName: "com.selectnelect.greelogix"),
+      androidParameters: const AndroidParameters(packageName: "com.app.selectnelect"),
       iosParameters: const IOSParameters(
           appStoreId: "6451142362",
-          bundleId: "com.greelogix.selectelectstagging",
+          bundleId: "com.app.selectnelect",
           customScheme: "https://selectelectstagging.page.link/resetPassword",
           minimumVersion: "1"),
     );
@@ -262,10 +262,10 @@ Future<Uri?> generateDynamicLinkForPageProfile(int id, PageTypeEnums pageType) a
       link: Uri.parse(
           "https://selectelectstagging.page.link/shareProfile?id=$id&pageType=${pageType.name.replaceAll("_", " ")}"),
       uriPrefix: "https://selectelectstagging.page.link",
-      androidParameters: const AndroidParameters(packageName: "com.selectnelect.greelogix"),
+      androidParameters: const AndroidParameters(packageName: "com.app.selectnelect"),
       iosParameters: const IOSParameters(
           appStoreId: "6451142362",
-          bundleId: "com.greelogix.selectelectstagging",
+          bundleId: "com.app.selectnelect",
           customScheme: "https://selectelectstagging.page.link/shareProfile",
           minimumVersion: "1"),
     );

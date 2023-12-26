@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="default_notification_channel" translatable="false">com.selectnelect.greelogix</string>
+    <string name="default_notification_channel" translatable="false">com.app.selectnelect</string>
 
     <!--    <string name="app_name">SelectnElect</string>-->
 <!--    <string name="title_activity_main">MyApp</string>-->
