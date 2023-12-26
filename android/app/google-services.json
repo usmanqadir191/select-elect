@@ -7,12 +7,56 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:403202331111:android:e886381069c893fd56ad42",
+        "android_client_info": {
+          "package_name": "com.app.selectnelect"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "403202331111-vc172iejr0gcvhdeak1qr9surenuauh3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhGqAE2pkz5N4Be943rlCwNZ9eTMh9Oz4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "403202331111-s638svefni1na3i0ds2t1012dfoj10it.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "403202331111-7621alpis3n12grcv59g1946rvfeag55.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.selectnelect.greelogix"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:403202331111:android:20b716e989c3ab5f56ad42",
         "android_client_info": {
           "package_name": "com.selectnelect.greelogix"
         }
       },
       "oauth_client": [
+        {
+          "client_id": "403202331111-9vto77u33sbqplmc722e7tgelm2edlbm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.selectnelect.greelogix",
+            "certificate_hash": "cbd9ee9b1b4ff12c6652f56adae7046db8cbaab3"
+          }
+        },
         {
           "client_id": "403202331111-edkc8soqk2rboiluu5kf3ab6rs360946.apps.googleusercontent.com",
           "client_type": 1,
@@ -37,6 +81,13 @@
             {
               "client_id": "403202331111-s638svefni1na3i0ds2t1012dfoj10it.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "403202331111-7621alpis3n12grcv59g1946rvfeag55.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.selectnelect.greelogix"
+              }
             }
           ]
         }
