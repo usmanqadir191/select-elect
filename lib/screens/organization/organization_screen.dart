@@ -43,21 +43,14 @@ class OrganizationsScreen extends StatelessWidget {
           child: Column(
             children: [
               commonTabBar(politiciansTab,
-                  // controller: partyController.tabController,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
               Expanded(
                 child: Container(
                   color: AppColors.background,
                   child: const TabBarView(
-                    // controller: partyController.tabController,
                     children: [
-                      FollowingOrganizationsListing(),
                       OrganizationsListing(),
-                      // DiscoverMore(
-                      //   type: PageTypeEnums.Organization.name,
-                      //   hideAppBar: true,
-                      // )
+                      FollowingOrganizationsListing(),
                     ],
                   ),
                 ),

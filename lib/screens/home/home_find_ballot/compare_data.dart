@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -352,8 +351,8 @@ class CompareData extends StatelessWidget {
                                             ),
                                             if (homeController.showCompare.isTrue)
                                               Positioned(
-                                                  right: 30.w,
-                                                  top: 23.h,
+                                                  right: 12.w,
+                                                  top: 12.h,
                                                   child: GestureDetector(
                                                     onTap: () {
                                                       homeController.updateCompareList(

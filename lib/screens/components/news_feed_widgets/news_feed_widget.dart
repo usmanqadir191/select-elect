@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -344,16 +342,20 @@ class NewsFeedWidget extends StatelessWidget {
                   ? true
                   : false,
           removeController: true);
-    } else if (globalTimelineModel?.page?.pageableType == PageTypeEnums.Politician.name) {
-      ///todo----
-      Get.find<DiscoverSearchController>().goToPoliticiansDetailsScreen(
-          globalTimelineModel!.page!.pageableId!, globalTimelineModel!.page!.id!,
-          isPublicView:
-              globalTimelineModel!.page!.createdBy != Get.find<UserController>().userModel.value.id!
-                  ? true
-                  : false,
-          removeController: true);
-    } else if (globalTimelineModel?.page?.pageableType ==
+    } else if (globalTimelineModel?.user?.page?.pageableType == PageTypeEnums.Politician.name) {
+      Get.put(PoliticianController(
+          isPrivateView: globalTimelineModel?.user?.page?.createdBy !=
+                  Get.find<UserController>().userModel.value.id
+              ? true.obs
+              : false.obs));
+
+      Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
+          globalTimelineModel?.user?.page?.createdBy !=
+                  Get.find<UserController>().userModel.value.id
+              ? true
+              : false,
+          globalTimelineModel!.user!.page!.pageableId ?? 0);
+    } else if (globalTimelineModel?.user?.page?.pageableType ==
         PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
       Get.find<DiscoverSearchController>().goToPartyDetailsScreen(
         globalTimelineModel!.page!.pageableId!,
@@ -363,7 +365,7 @@ class NewsFeedWidget extends StatelessWidget {
                 ? false
                 : true,
       );
-    } else if (globalTimelineModel?.page?.pageableType == PageTypeEnums.Organization.name) {
+    } else if (globalTimelineModel?.user?.page?.pageableType == PageTypeEnums.Organization.name) {
       Get.find<DiscoverSearchController>().goToOrganizationDetailsScreen(
         globalTimelineModel!.page!.pageableId!,
         globalTimelineModel!.page!.id!,
@@ -372,7 +374,7 @@ class NewsFeedWidget extends StatelessWidget {
                 ? false
                 : true,
       );
-    } else if (globalTimelineModel?.page?.pageableType == PageTypeEnums.Business.name) {
+    } else if (globalTimelineModel?.user?.page?.pageableType == PageTypeEnums.Business.name) {
       Get.find<DiscoverSearchController>().goToVendorDetailsScreen(
         globalTimelineModel!.page!.pageableId!,
         globalTimelineModel!.page!.id!,

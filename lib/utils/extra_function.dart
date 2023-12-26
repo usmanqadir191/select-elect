@@ -758,14 +758,11 @@ const List<Tab> postInfoTabs = [
 
 const List<Tab> politiciansTab = [
   Tab(
-    child: Text(AppTexts.following),
-  ),
-  Tab(
     child: Text(AppTexts.manage),
   ),
-  // Tab(
-  //   child: Text(AppTexts.discover),
-  // )
+  Tab(
+    child: Text(AppTexts.following),
+  ),
 ];
 
 const List<Tab> myInfoTabs = [

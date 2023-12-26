@@ -802,7 +802,6 @@ class CommonApiController extends GetxController implements GetxService {
           await CommonRepository().getCommentListingRepo(id, page);
       if (generalResponseModel?.status?.success == true) {
         log("comments");
-        print(generalResponseModel?.data ?? "");
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

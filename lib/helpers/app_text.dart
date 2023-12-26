@@ -438,6 +438,7 @@ class AppTexts {
       "1. Business details\n"
       "2. Profile and cover photo\n";
   static const String notification = "Notifications";
+  static const String ballot = "Ballot";
   static const String unReadAll = "Unread only";
   static const String sort = "Sort";
   static const String sortNotificationBy = "Sort notifications by";
