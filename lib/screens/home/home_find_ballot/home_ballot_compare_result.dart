@@ -66,32 +66,21 @@ class HomeBallotCompareResult extends StatelessWidget {
                         child: GestureDetector(
                           onTap: () {
                             Get.put(PoliticianController(
-                                isPrivateView: homeController.compareResult.first.id! !=
-                                        Get.find<UserController>().userModel.value.id
-                                    ? false.obs
-                                    : true.obs));
-                            Get.find<PoliticianController>().currentPoliticianId.value =
-                                homeController.compareResult.first.id!;
-                            Get.find<PoliticianController>().currentPageId.value =
-                                homeController.compareResult.first.page!.id!;
-                            Get.find<PoliticianController>().politicianDetail = null;
-                            Get.find<PoliticianController>().getPoliticianDetailRequest(
-                              homeController.compareResult.first.id!,
-                              isPrivate: homeController.compareResult.first.id! !=
+                              isPrivateView: homeController.compareResult.first.page!.createdBy! !=
                                       Get.find<UserController>().userModel.value.id
-                                  ? false
-                                  : true,
-                            );
-                            Get.toNamed(
-                              routeHomePoliticianProfile,
-                              arguments: [
-                                homeController.compareResult.first.id! !=
+                                  ? true.obs
+                                  : false.obs,
+                            ));
+
+                            if (Get.isRegistered<PoliticianController>()) {
+                              Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
+                                homeController.compareResult.first.page!.createdBy! !=
                                         Get.find<UserController>().userModel.value.id
-                                    ? false
-                                    : true,
-                                true
-                              ],
-                            );
+                                    ? true
+                                    : false,
+                                homeController.compareResult.first.id!,
+                              );
+                            }
                           },
                           child: Column(
                             children: [
@@ -150,19 +139,14 @@ class HomeBallotCompareResult extends StatelessWidget {
                             Get.find<PoliticianController>().currentPageId.value =
                                 homeController.compareResult.last.page!.id!;
                             Get.find<PoliticianController>().politicianDetail = null;
-                            Get.find<PoliticianController>().getPoliticianDetailRequest(
-                                homeController.compareResult.last.id!,
-                                isPrivate: homeController.compareResult.first.id! !=
-                                        Get.find<UserController>().userModel.value.id
-                                    ? false
-                                    : true);
-                            Get.toNamed(routeHomePoliticianProfile, arguments: [
-                              homeController.compareResult.last.id! !=
+
+                            Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
+                              homeController.compareResult.last.page!.createdBy! !=
                                       Get.find<UserController>().userModel.value.id
-                                  ? false
-                                  : true,
-                              true
-                            ]);
+                                  ? true
+                                  : false,
+                              homeController.compareResult.last.id!,
+                            );
                           },
                           child: Column(
                             children: [

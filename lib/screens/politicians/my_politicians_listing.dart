@@ -53,14 +53,19 @@ class MyPoliticiansListing extends StatelessWidget {
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
                               onPressed: () {
-                                politicianController.politicianDetail = null;
-                                politicianController.clearLocaleExperiencesFormsAndListing();
-                                politicianController.getPoliticianDetailRequest(
-                                    politicianController.globalPoliticians![index].id!,
-                                    isPrivate: true);
+                                politicianController.goToMyPoliticianDetailScreen(
+                                  false,
+                                  politicianController.globalPoliticians![index].id!,
+                                );
 
-                                ///TODO of go to politician profile's private view
-                                Get.toNamed(routeHomePoliticianProfile, arguments: [true, false]);
+                                // politicianController.politicianDetail = null;
+                                // politicianController.clearLocaleExperiencesFormsAndListing();
+                                // politicianController.getPoliticianDetailRequest(
+                                //     politicianController.globalPoliticians![index].id!,
+                                //     isPrivate: true);
+                                //
+                                // ///TODO of go to politician profile's private view
+                                // Get.toNamed(routeHomePoliticianProfile, arguments: [true, false]);
                               },
                               imagePath: politicianController
                                       .globalPoliticians?[index].page?.profileImage ??

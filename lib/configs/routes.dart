@@ -360,7 +360,8 @@ class Routes {
         name: routeHomePoliticianProfile,
         page: () => TKDismiss(
               PoliticianProfile(
-                  isPrivateView: Get.arguments[0] as bool, fromCompare: Get.arguments[1] as bool),
+                index: Get.arguments as int,
+              ),
             ),
         binding: BindingsBuilder(() {
           Get.lazyPut<PoliticianController>(

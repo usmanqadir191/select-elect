@@ -39,9 +39,15 @@ class PoliticianDetails extends StatelessWidget {
               style: AppTextStyle.headingH6.copyWith(fontSize: 20.w, height: 1.6),
             ),
             GeneralExpandableText(
-              max: politicianController.politicianDetail?.page?.about.length < 190 ? 1 : 0.260,
-              text: politicianController.politicianDetail?.page?.about ?? "No data found",
-              isExpanded: homeController.isSeeMore.value,
+              max: politicianController
+                          .politicianDetailList.last.politicianDetailModel.page?.about.length <
+                      190
+                  ? 1
+                  : 0.260,
+              text: politicianController
+                      .politicianDetailList.last.politicianDetailModel.page?.about ??
+                  "No data found",
+              isExpanded: politicianController.politicianDetailList.last.isSeeMoreAbout,
               onTap: () {
                 homeController.updatePoliticianAboutSeeMore(true);
               },
@@ -59,51 +65,73 @@ class PoliticianDetails extends StatelessWidget {
                   AppTexts.officialInfo,
                   style: AppTextStyle.headingH6.copyWith(height: 1.6),
                 ),
-                if ((politicianController.politicianDetail?.page?.email?.isNotEmpty ?? false) &&
-                    politicianController.politicianDetail!.page!.email![0].isNotEmpty)
+                if ((politicianController.politicianDetailList.last.politicianDetailModel.page
+                            ?.email?.isNotEmpty ??
+                        false) &&
+                    politicianController
+                        .politicianDetailList.last.politicianDetailModel.page!.email![0].isNotEmpty)
                   CommonInfoTile(
                     svg: AppAssets.envelope,
-                    data: politicianController.politicianDetail!.page!.email![0],
+                    data: politicianController
+                        .politicianDetailList.last.politicianDetailModel.page!.email![0],
                     showAngleRight: false,
                   ),
-                if (politicianController.politicianDetail?.page?.phoneNumber?.isNotEmpty == true &&
-                    (politicianController.politicianDetail?.page?.phoneNumber?[0].isNotEmpty ??
+                if (politicianController.politicianDetailList.last.politicianDetailModel.page
+                            ?.phoneNumber?.isNotEmpty ==
+                        true &&
+                    (politicianController.politicianDetailList.last.politicianDetailModel.page
+                            ?.phoneNumber?[0].isNotEmpty ??
                         false))
                   CommonInfoTile(
                     svg: AppAssets.phoneSvg,
-                    data: politicianController.politicianDetail!.page!.phoneNumber![0],
+                    data: politicianController
+                        .politicianDetailList.last.politicianDetailModel.page!.phoneNumber![0],
                     showAngleRight: false,
                   ),
-                if (politicianController.politicianDetail?.page?.address != null)
+                if (politicianController
+                        .politicianDetailList.last.politicianDetailModel.page?.address !=
+                    null)
                   CommonInfoTile(
                     svg: AppAssets.marker,
-                    data: politicianController.politicianDetail!.page!.address!,
+                    data: politicianController
+                        .politicianDetailList.last.politicianDetailModel.page!.address!,
                     showAngleRight: false,
                   ),
-                if (politicianController.politicianDetail?.gender != null)
+                if (politicianController.politicianDetailList.last.politicianDetailModel.gender !=
+                    null)
                   CommonInfoTile(
                     svg: AppAssets.personSvg,
-                    data: politicianController.politicianDetail!.gender!,
+                    data: politicianController
+                        .politicianDetailList.last.politicianDetailModel.gender!,
                     showAngleRight: false,
                   ),
-                if (politicianController.politicianDetail?.page?.websiteLink != null)
+                if (politicianController
+                        .politicianDetailList.last.politicianDetailModel.page?.websiteLink !=
+                    null)
                   CommonInfoTile(
                     svg: AppAssets.globe,
-                    data: politicianController.politicianDetail!.page!.websiteLink!,
+                    data: politicianController
+                        .politicianDetailList.last.politicianDetailModel.page!.websiteLink!,
                     showAngleRight: false,
                   ),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
                   child: SocialMediaAccordion(
-                    facebookLink: politicianController.politicianDetail?.page?.facebookLink,
-                    linkedInLink: politicianController.politicianDetail?.page?.linkedInLink,
-                    twitterLink: politicianController.politicianDetail?.page?.twitterLink,
-                    youtubeLink: politicianController.politicianDetail?.page?.youtubeLink,
+                    facebookLink: politicianController
+                        .politicianDetailList.last.politicianDetailModel.page?.facebookLink,
+                    linkedInLink: politicianController
+                        .politicianDetailList.last.politicianDetailModel.page?.linkedInLink,
+                    twitterLink: politicianController
+                        .politicianDetailList.last.politicianDetailModel.page?.twitterLink,
+                    youtubeLink: politicianController
+                        .politicianDetailList.last.politicianDetailModel.page?.youtubeLink,
                   ),
                 )
               ],
             ),
-            if (politicianController.politicianDetail?.page?.positionOnIssues?.isNotEmpty ?? false)
+            if (politicianController.politicianDetailList.last.politicianDetailModel.page
+                    ?.positionOnIssues?.isNotEmpty ??
+                false)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -124,44 +152,65 @@ class PoliticianDetails extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: AppColors.generalTertiary)),
                     child: ListView.builder(
-                      itemCount:
-                          politicianController.politicianDetail?.page?.positionOnIssues?.length ??
-                              0,
+                      itemCount: politicianController.politicianDetailList.last
+                              .politicianDetailModel.page?.positionOnIssues?.length ??
+                          0,
                       shrinkWrap: true,
                       physics: const ClampingScrollPhysics(),
                       itemBuilder: (context, index) {
                         return CommonExpandable(
                           isBgRequired: false,
                           onExpand: () {
-                            politicianController
-                                    .politicianDetail?.page?.positionOnIssues![index].isOpened =
+                            politicianController.politicianDetailList.last.politicianDetailModel
+                                    .page?.positionOnIssues![index].isOpened =
                                 !(politicianController
-                                    .politicianDetail!.page!.positionOnIssues![index].isOpened!);
+                                    .politicianDetailList
+                                    .last
+                                    .politicianDetailModel
+                                    .page!
+                                    .positionOnIssues![index]
+                                    .isOpened!);
                             homeController.update();
                           },
                           padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
-                          heading: politicianController
-                                  .politicianDetail?.page?.positionOnIssues?[index].title ??
+                          heading: politicianController.politicianDetailList.last
+                                  .politicianDetailModel.page?.positionOnIssues?[index].title ??
                               "",
                           svgImg: politicianController
-                                      .politicianDetail?.page?.positionOnIssues![index].isOpened ==
+                                      .politicianDetailList
+                                      .last
+                                      .politicianDetailModel
+                                      .page
+                                      ?.positionOnIssues![index]
+                                      .isOpened ==
                                   true
                               ? AppAssets.angleUp
                               : AppAssets.angleDown,
                           expandData: politicianController
-                                      .politicianDetail?.page?.positionOnIssues![index].isOpened ==
+                                      .politicianDetailList
+                                      .last
+                                      .politicianDetailModel
+                                      .page
+                                      ?.positionOnIssues![index]
+                                      .isOpened ==
                                   true
                               ? Container(
                                   margin: EdgeInsets.only(bottom: 16.h),
                                   child: EducationAccordion(
-                                    text: politicianController.politicianDetail?.page
-                                            ?.positionOnIssues![index].description?.description ??
+                                    text: politicianController
+                                            .politicianDetailList
+                                            .last
+                                            .politicianDetailModel
+                                            .page
+                                            ?.positionOnIssues![index]
+                                            .description
+                                            ?.description ??
                                         AppTexts.noInformationAvailable,
                                   ))
                               : const SizedBox(),
                           showBorder: index ==
-                                  politicianController
-                                          .politicianDetail!.page!.positionOnIssues!.length -
+                                  politicianController.politicianDetailList.last
+                                          .politicianDetailModel.page!.positionOnIssues!.length -
                                       1
                               ? false
                               : true,
@@ -171,7 +220,9 @@ class PoliticianDetails extends StatelessWidget {
                   )
                 ],
               ),
-            if (politicianController.politicianDetail?.politicalExperiences?.isNotEmpty ?? false)
+            if (politicianController.politicianDetailList.last.politicianDetailModel
+                    .politicalExperiences?.isNotEmpty ??
+                false)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -191,23 +242,32 @@ class PoliticianDetails extends StatelessWidget {
                     height: 4.h,
                   ),
                   ListView.builder(
-                    itemCount:
-                        politicianController.politicianDetail?.politicalExperiences?.length ?? 0,
+                    itemCount: politicianController.politicianDetailList.last.politicianDetailModel
+                            .politicalExperiences?.length ??
+                        0,
                     shrinkWrap: true,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return PoliticalExperienceAccordion(
-                        politicalExperienceModel:
-                            politicianController.politicianDetail?.politicalExperiences?[index],
+                        politicalExperienceModel: politicianController.politicianDetailList.last
+                            .politicianDetailModel.politicalExperiences?[index],
                         badge: (int.parse(politicianController
-                                        .politicianDetail!.politicalExperiences![index].endYear!) >
+                                        .politicianDetailList
+                                        .last
+                                        .politicianDetailModel
+                                        .politicalExperiences![index]
+                                        .endYear!) >
                                     DateTime.now().year &&
-                                (politicianController.politicianDetail!.politicalExperiences![index]
+                                (politicianController
+                                        .politicianDetailList
+                                        .last
+                                        .politicianDetailModel
+                                        .politicalExperiences![index]
                                         .wasElected ==
                                     true))
                             ? const PositionRunningBadge()
-                            : politicianController.politicianDetail!.politicalExperiences![index]
-                                        .wasElected ==
+                            : politicianController.politicianDetailList.last.politicianDetailModel
+                                        .politicalExperiences![index].wasElected ==
                                     true
                                 ? const PositionElectedBadge()
                                 : null,
@@ -216,7 +276,9 @@ class PoliticianDetails extends StatelessWidget {
                   ),
                 ],
               ),
-            if (politicianController.politicianDetail?.professionalExperiences?.isNotEmpty ?? false)
+            if (politicianController.politicianDetailList.last.politicianDetailModel
+                    .professionalExperiences?.isNotEmpty ??
+                false)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -235,20 +297,23 @@ class PoliticianDetails extends StatelessWidget {
                     height: 4.h,
                   ),
                   ListView.builder(
-                    itemCount:
-                        politicianController.politicianDetail?.professionalExperiences?.length ?? 0,
+                    itemCount: politicianController.politicianDetailList.last.politicianDetailModel
+                            .professionalExperiences?.length ??
+                        0,
                     shrinkWrap: true,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return ProfessionalExperienceAccordion(
-                        professionalExperience:
-                            politicianController.politicianDetail!.professionalExperiences![index],
+                        professionalExperience: politicianController.politicianDetailList.last
+                            .politicianDetailModel.professionalExperiences![index],
                       );
                     },
                   ),
                 ],
               ),
-            if (politicianController.politicianDetail?.volunteerWorks?.isNotEmpty ?? false)
+            if (politicianController
+                    .politicianDetailList.last.politicianDetailModel.volunteerWorks?.isNotEmpty ??
+                false)
               Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -267,19 +332,23 @@ class PoliticianDetails extends StatelessWidget {
                     height: 4.h,
                   ),
                   ListView.builder(
-                    itemCount: politicianController.politicianDetail?.volunteerWorks?.length ?? 0,
+                    itemCount: politicianController.politicianDetailList.last.politicianDetailModel
+                            .volunteerWorks?.length ??
+                        0,
                     shrinkWrap: true,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return VolunteerExperienceAccordion(
-                        volunteerWorkExpModel:
-                            politicianController.politicianDetail?.volunteerWorks?[index],
+                        volunteerWorkExpModel: politicianController
+                            .politicianDetailList.last.politicianDetailModel.volunteerWorks?[index],
                       );
                     },
                   ),
                 ],
               ),
-            if (politicianController.politicianDetail?.educations?.isNotEmpty ?? false)
+            if (politicianController
+                    .politicianDetailList.last.politicianDetailModel.educations?.isNotEmpty ??
+                false)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -299,12 +368,15 @@ class PoliticianDetails extends StatelessWidget {
                     height: 4.h,
                   ),
                   ListView.builder(
-                    itemCount: politicianController.politicianDetail?.educations?.length ?? 0,
+                    itemCount: politicianController
+                            .politicianDetailList.last.politicianDetailModel.educations?.length ??
+                        0,
                     shrinkWrap: true,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return EducationAchievement(
-                        educationModel: politicianController.politicianDetail!.educations![index],
+                        educationModel: politicianController
+                            .politicianDetailList.last.politicianDetailModel.educations![index],
                       );
                     },
                   ),
