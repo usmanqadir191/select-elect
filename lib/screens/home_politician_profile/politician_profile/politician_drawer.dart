@@ -28,7 +28,7 @@ class PoliticianDrawer extends StatelessWidget {
         position: PopupMenuPosition.under,
         constraints: BoxConstraints.expand(
           width: Get.width,
-          height: 250.h,
+          height: 130.h,
         ),
         offset: Offset.zero,
         elevation: 10,
@@ -47,15 +47,15 @@ class PoliticianDrawer extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          CommonDrawerWidget(
-                              heading: AppTexts.campaign,
-                              iconSvg: AppAssets.campaignSvg,
-                              onTap: () {
-                                ///TODO of campaign board
-                              }),
-                          WidgetSpacer(
-                            width: 30.w,
-                          ),
+                          // CommonDrawerWidget(
+                          //     heading: AppTexts.campaign,
+                          //     iconSvg: AppAssets.campaignSvg,
+                          //     onTap: () {
+                          //       ///TODO of campaign board
+                          //     }),
+                          // WidgetSpacer(
+                          //   width: 30.w,
+                          // ),
                           CommonDrawerWidget(
                               heading: AppTexts.event,
                               iconSvg: AppAssets.eventSvg,
@@ -98,6 +98,15 @@ class PoliticianDrawer extends StatelessWidget {
                                   isFromDrawer: true,
                                 );
                               }),
+                          WidgetSpacer(
+                            width: 30.w,
+                          ),
+                          CommonDrawerWidget(
+                              heading: AppTexts.editProfile,
+                              iconSvg: AppAssets.editProfileSvg,
+                              onTap: () {
+                                Get.toNamed(routeEditPoliticianProfile);
+                              }),
                           // CommonDrawerWidget(
                           //     heading: AppTexts.ads,
                           //     iconSvg: AppAssets.adSvg,
@@ -107,42 +116,42 @@ class PoliticianDrawer extends StatelessWidget {
                         ],
                       ),
                     ),
-                    WidgetSpacer(
-                      height: 32.h,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          // CommonDrawerWidget(
-                          //     heading: AppTexts.volunteers,
-                          //     iconSvg: AppAssets.volunteerSvg,
-                          //     onTap: () {
-                          //       Get.back();
-                          //       Get.find<VolunteersDataController>().politicianVolunteersCountOnTap(
-                          //         Get.find<PoliticianController>().politicianDetail!.page!,
-                          //         isPrivate: true,
-                          //         isFromDrawer: true,
-                          //       );
-                          //     }),
-                          CommonDrawerWidget(
-                              heading: AppTexts.editProfile,
-                              iconSvg: AppAssets.editProfileSvg,
-                              onTap: () {
-                                Get.toNamed(routeEditPoliticianProfile);
-                              }),
-                          WidgetSpacer(
-                            width: 30.w,
-                          ),
-                          const Expanded(child: SizedBox()),
-                          WidgetSpacer(
-                            width: 30.w,
-                          ),
-                          const Expanded(child: SizedBox()),
-                        ],
-                      ),
-                    ),
+                    // WidgetSpacer(
+                    //   height: 32.h,
+                    // ),
+                    // Padding(
+                    //   padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    //   child: Row(
+                    //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //     children: [
+                    //       // CommonDrawerWidget(
+                    //       //     heading: AppTexts.volunteers,
+                    //       //     iconSvg: AppAssets.volunteerSvg,
+                    //       //     onTap: () {
+                    //       //       Get.back();
+                    //       //       Get.find<VolunteersDataController>().politicianVolunteersCountOnTap(
+                    //       //         Get.find<PoliticianController>().politicianDetail!.page!,
+                    //       //         isPrivate: true,
+                    //       //         isFromDrawer: true,
+                    //       //       );
+                    //       //     }),
+                    //       CommonDrawerWidget(
+                    //           heading: AppTexts.editProfile,
+                    //           iconSvg: AppAssets.editProfileSvg,
+                    //           onTap: () {
+                    //             Get.toNamed(routeEditPoliticianProfile);
+                    //           }),
+                    //       WidgetSpacer(
+                    //         width: 30.w,
+                    //       ),
+                    //       const Expanded(child: SizedBox()),
+                    //       WidgetSpacer(
+                    //         width: 30.w,
+                    //       ),
+                    //       const Expanded(child: SizedBox()),
+                    //     ],
+                    //   ),
+                    // ),
                   ],
                 )),
           ];

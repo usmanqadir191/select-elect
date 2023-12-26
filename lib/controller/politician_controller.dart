@@ -130,6 +130,7 @@ class PoliticianController extends GetxController
     await getPoliticianDetailRequest(politicianId,
         isPrivate: isPublicView == false ? true : false);
     Util.dismiss();
+    log("id-->$politicianId");
     if (politicianDetail != null) {
       politicianDetailList.add(PoliticianHistoryModel(
           politicianDetailModel: politicianDetail!,

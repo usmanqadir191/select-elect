@@ -54,20 +54,14 @@ class BusinessScreen extends StatelessWidget {
             child: Column(
               children: [
                 commonTabBar(politiciansTab,
-                    // controller: partyController.tabController,
                     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
                 Expanded(
                   child: Container(
                     color: AppColors.background,
                     child: const TabBarView(
-                      // controller: partyController.tabController,
                       children: [
-                        FollowingVendorsListing(),
                         BusinessListing(),
-                        // DiscoverMore(
-                        //   type: PageTypeEnums.Vendor.name,
-                        //   hideAppBar: true,
-                        // ),
+                        FollowingVendorsListing(),
                       ],
                     ),
                   ),

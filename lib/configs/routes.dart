@@ -99,6 +99,7 @@ import 'package:select_elect/screens/meeting/invitation_sent_successfully.dart';
 import 'package:select_elect/screens/meeting/meeting_detail.dart';
 import 'package:select_elect/screens/meeting/meeting_screen.dart';
 import 'package:select_elect/screens/meeting/send_meeting_minutes.dart';
+import 'package:select_elect/screens/notification/notification_screen.dart';
 import 'package:select_elect/screens/on_boarding/on_boarding.dart';
 import 'package:select_elect/screens/orders/order_details.dart';
 import 'package:select_elect/screens/orders/order_listing.dart';
@@ -315,6 +316,9 @@ const routePrivacyPolicy = "/routePrivacyPolicy";
 const routeChangePasswordScreen = "/routeChangePasswordScreen";
 const routeReportAProblem = "/routeReportAProblem";
 const routeReportAProblemSuccess = "/routeReportAProblemSuccess";
+
+///notification
+const routeNotificationScreen = "/routeNotificationScreen";
 
 class Routes {
   static final routes = [
@@ -1009,6 +1013,10 @@ class Routes {
     GetPage(
       name: routeReportAProblemSuccess,
       page: () => const TKDismiss(ProblemSubmittedSuccess()),
+    ),
+    GetPage(
+      name: routeNotificationScreen,
+      page: () => const TKDismiss(NotificationScreen()),
     ),
   ];
 }

@@ -68,10 +68,13 @@ class AppAssets {
   static const exploreBorder = "${assetsIcon}explore_border.svg";
   static const bellFilled = "${assetsIcon}bell_filled.svg";
   static const bellBorder = "${assetsIcon}bell_border.svg";
+  static const bellDarker = "${assetsIcon}bell_dark.svg";
   static const addBorder = "${assetsIcon}add_border.svg";
   static const addFilled = "${assetsIcon}add_filled.svg";
   static const profileFilled = "${assetsIcon}profile_filled.svg";
   static const profileBorder = "${assetsIcon}profile_border.svg";
+  static const ballotBorder = "${assetsIcon}ballot_border.svg";
+  static const ballotFilled = "${assetsIcon}ballot_filled.svg";
 
   ///images
   static const candidate = "${assetsImage}candidate.jpg";

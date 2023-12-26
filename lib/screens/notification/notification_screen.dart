@@ -32,10 +32,10 @@ class NotificationScreen extends StatelessWidget {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
-          showBackButton: false,
+          showBackButton: true,
           title: AppTexts.notification,
           centerTitle: false,
-          titleSpacing: 16.w,
+          titleSpacing: 0.w,
           scrollUnderElevation: 0.0,
           actions: [
             WidgetSpacer(

@@ -184,7 +184,7 @@ class PoliticianTimeLine extends StatelessWidget {
                         onTap: () {
                           Util().createPostOrPoll(
                               politicianController
-                                  .politicianDetailList.last.politicianDetailModel!.page!.user!.id!,
+                                  .politicianDetailList.last.politicianDetailModel.page!.user!.id!,
                               PageTypeEnums.Politician,
                               TimelineTypeEnums.PoliticianTimeline);
                         },
