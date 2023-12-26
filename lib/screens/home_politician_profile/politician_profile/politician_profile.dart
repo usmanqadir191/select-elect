@@ -114,7 +114,8 @@ class PoliticianProfile extends StatelessWidget {
                     FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                       Util.showToast("Copied");
                     });
-                  } else if (value == 2 && isPrivateView!) {
+                  } else if (value == 2 &&
+                      !politicianController.politicianDetailList[index].isPublicView) {
                     Get.toNamed(routeReport, arguments: {"reportFrom": "Politician"});
                   } else {
                     Get.back();
