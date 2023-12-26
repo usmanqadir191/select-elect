@@ -208,51 +208,57 @@ class DetailScreenTab extends StatelessWidget {
                     WidgetSpacer(
                       height: 12.h,
                     ),
-                    Text(AppTexts.aboutTheMeeting, style: AppTextStyle.headingH6),
-                    WidgetSpacer(
-                      height: 8.h,
-                    ),
-                    GeneralExpandableText(
-                      max: (meetingController.meetingDetails?.description?.length ?? 0) < 150
-                          ? 1
-                          : 0.260,
-                      text: meetingController.meetingDetails?.description,
-                      isExpanded: false,
-                      mainTextStyle: AppTextStyle.bodyNormalRegular,
-                      onTap: () {
-                        //homeController.updatePoliticianAboutSeeMore(true);
-                      },
-                      lessOnTap: () {
-                        //homeController.updatePoliticianAboutSeeMore(false);
-                      },
-                    ),
+                    if (meetingController.meetingDetails?.description != null)
+                      Text(AppTexts.aboutTheMeeting, style: AppTextStyle.headingH6),
+                    if (meetingController.meetingDetails?.description != null)
+                      WidgetSpacer(
+                        height: 8.h,
+                      ),
+                    if (meetingController.meetingDetails?.description != null)
+                      GeneralExpandableText(
+                        max: (meetingController.meetingDetails?.description?.length ?? 0) < 150
+                            ? 1
+                            : 0.260,
+                        text: meetingController.meetingDetails?.description,
+                        isExpanded: false,
+                        mainTextStyle: AppTextStyle.bodyNormalRegular,
+                        onTap: () {
+                          //homeController.updatePoliticianAboutSeeMore(true);
+                        },
+                        lessOnTap: () {
+                          //homeController.updatePoliticianAboutSeeMore(false);
+                        },
+                      ),
                     WidgetSpacer(
                       height: 12.h,
                     ),
-                    Text(AppTexts.attachments, style: AppTextStyle.headingH6),
-                    WidgetSpacer(
-                      height: 8.h,
-                    ),
-                    GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            mainAxisExtent: 140.h,
-                            crossAxisSpacing: 8.h,
-                            mainAxisSpacing: 8.h),
-                        itemBuilder: (BuildContext context, int index) {
-                          return ImageSelectedWidget(
-                            showDownload: true,
-                            networkImagePath:
-                                meetingController.meetingDetails!.attachments![index].mediaPath,
-                            previewOnTap: () {
-                              ///TODO of meeting media preview
-                            },
-                            onTap: () async {},
-                          );
-                        },
-                        itemCount: meetingController.meetingDetails?.attachments?.length ?? 0),
+                    if (meetingController.meetingDetails!.attachments != null)
+                      Text(AppTexts.attachments, style: AppTextStyle.headingH6),
+                    if (meetingController.meetingDetails!.attachments != null)
+                      WidgetSpacer(
+                        height: 8.h,
+                      ),
+                    if (meetingController.meetingDetails!.attachments != null)
+                      GridView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisExtent: 140.h,
+                              crossAxisSpacing: 8.h,
+                              mainAxisSpacing: 8.h),
+                          itemBuilder: (BuildContext context, int index) {
+                            return ImageSelectedWidget(
+                              showDownload: true,
+                              networkImagePath:
+                                  meetingController.meetingDetails!.attachments![index].mediaPath,
+                              previewOnTap: () {
+                                ///TODO of meeting media preview
+                              },
+                              onTap: () async {},
+                            );
+                          },
+                          itemCount: meetingController.meetingDetails?.attachments?.length ?? 0),
                     WidgetSpacer(
                       height: 30.h,
                     ),

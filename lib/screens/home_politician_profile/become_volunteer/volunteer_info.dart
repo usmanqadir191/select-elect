@@ -212,16 +212,17 @@ class VolunteerInfo extends StatelessWidget {
                         ? true
                         : false),
               ),
-              if (statesController.selectedVolunteer!.globalVolunteerModel != null)
-                CommonVolunteerInfo(
-                    onTap: () {},
-                    heading: AppTexts.volunteerType,
-                    value: formatVolunteerTypesToSingleString(isUser!
-                        ? statesController
-                            .selectedVolunteered!.globalVolunteerModel!.volunteerWorkTypes!
-                        : statesController
-                            .selectedVolunteer!.globalVolunteerModel!.volunteerWorkTypes!),
-                    isShowArrow: false),
+              if (statesController.selectedVolunteer != null)
+                if (statesController.selectedVolunteer!.globalVolunteerModel != null)
+                  CommonVolunteerInfo(
+                      onTap: () {},
+                      heading: AppTexts.volunteerType,
+                      value: formatVolunteerTypesToSingleString(isUser!
+                          ? statesController
+                              .selectedVolunteered!.globalVolunteerModel!.volunteerWorkTypes!
+                          : statesController
+                              .selectedVolunteer!.globalVolunteerModel!.volunteerWorkTypes!),
+                      isShowArrow: false),
               CommonVolunteerInfo(
                   heading: AppTexts.message,
                   value: isUser!

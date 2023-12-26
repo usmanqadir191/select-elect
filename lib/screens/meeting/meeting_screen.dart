@@ -26,24 +26,20 @@ class MeetingScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: customAppBar(centerTitle: false, title: AppTexts.meetings, actions: [
-        CommonIconButton(
-          onTap: () {
-            ///TODO fo search from meeting dashboard
-          },
-          svg: AppAssets.search,
-          showBorder: false,
-          iconColor: AppColors.generalPrimary,
-          padding: (Get.find<PartyController>().partyDetail?.page?.createdBy !=
-                  Get.find<UserController>().userModel.value.id)
-              ? EdgeInsets.symmetric(horizontal: 4.w)
-              : EdgeInsets.symmetric(horizontal: 16.w),
-        ),
+        // CommonIconButton(
+        //   onTap: () {
+        //     ///TODO fo search from meeting dashboard
+        //   },
+        //   svg: AppAssets.search,
+        //   showBorder: false,
+        //   iconColor: AppColors.generalPrimary,
+        //   padding: (Get.find<PartyController>().partyDetail?.page?.createdBy !=
+        //           Get.find<UserController>().userModel.value.id)
+        //       ? EdgeInsets.symmetric(horizontal: 4.w)
+        //       : EdgeInsets.symmetric(horizontal: 16.w),
+        // ),
         // if (Get.find<PartyController>().partyDetail?.page?.createdBy ==
         //     Get.find<UserController>().userModel.value.id)
-        if (isPrivate == false)
-          WidgetSpacer(
-            width: 16.w,
-          ),
 
         if (isPrivate == true)
           CommonIconButton(
