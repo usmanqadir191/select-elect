@@ -29,10 +29,12 @@ class BusinessFollowUnfollowReflectionFunctions {
       businessUnfollowEffectFromDiscoverSeeAll(user, response);
       unfollowEffectOnBusinessProfileDetails(user, response);
       businessUnfollowEffectOnDiscover(user, response);
-      unfollowEffectOnNewsFeed(user, response);
       unfollowEffectOnFollowedBusiness(user);
       UserFollowUnfollowReflectionFunctions
-          .followUnFollowEffectOnUSerFollowingsList(user, response,
+          .followUnFollowEffectOnUserFollowingsList(user, response,
+              isUnfollow: true);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUserFollowingsCount(user, response,
               isUnfollow: true);
     } else {
       if (followablePlace == FollowablePlaces.generalSearch ||
@@ -44,12 +46,11 @@ class BusinessFollowUnfollowReflectionFunctions {
       followEffectOnBusinessProfileDetails(user, response);
       businessFollowEffectOnDiscoverMain(user);
       businessFollowEffectOnDiscoverSeeAll(user);
-      followEffectOnNewsFeed(user.id!, response);
       followEffectOnFollowedBusiness(user, response);
-      followUnFollowEffectOnUSerFollowingsList(user, response,
-          isUnfollow: false);
       UserFollowUnfollowReflectionFunctions
-          .followUnFollowEffectOnUSerFollowingsList(user, response);
+          .followUnFollowEffectOnUserFollowingsList(user, response);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUserFollowingsCount(user, response);
     }
   }
 
@@ -132,20 +133,6 @@ class BusinessFollowUnfollowReflectionFunctions {
       }
       discoverSearchController.update();
     }
-  }
-
-  ///check for unfollow effect in news feed if user
-  ///unfollow an business which exits in user's newsfeed
-  static unfollowEffectOnNewsFeed(UserGlobal user, UserGlobal response) {
-    log("un follow on news feed");
-    HomeController homeController = Get.find<HomeController>();
-    homeController.newsFeedListing?.every((element) {
-      if (element.user?.id == user.id) {
-        element.user = response;
-      }
-      homeController.update();
-      return true;
-    });
   }
 
   ///check for unfollow effect on followed businesses if user
@@ -301,20 +288,6 @@ class BusinessFollowUnfollowReflectionFunctions {
       }
       Get.find<StatesController>().update();
     }
-  }
-
-  ///check for follow effect in news feed if user
-  ///follow a business which exits in user's newsfeed
-  static followEffectOnNewsFeed(int followId, UserGlobal response) {
-    log("follow on news feed");
-    HomeController homeController = Get.find<HomeController>();
-    homeController.newsFeedListing?.every((element) {
-      if (element.user?.id == followId) {
-        element.user = response;
-      }
-      homeController.update();
-      return true;
-    });
   }
 
   ///follow effect on business details

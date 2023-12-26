@@ -1,3 +1,4 @@
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/states_models/_endorsement.dart';
 import 'package:select_elect/model/global/states_models/endorsed_model.dart';
@@ -20,6 +21,7 @@ class ProfileStatisticsModel {
   List<Follower>? likings;
   List<Follower>? likers;
   List<EndorsementModel>? endorsements;
+
   // List<Endorsement>? endorsementList;
   List<EndorsedModel>? endorsedListing;
   List<EndorsementModel>? endorsedList;
@@ -27,6 +29,7 @@ class ProfileStatisticsModel {
   List<volunteered.GlobalVolunteeredModel>? volunteeredListing;
   int? userId;
   int? pageId;
+  PageTypeEnums pageType;
   GlobalPaginationModel? followersPagination = GlobalPaginationModel();
   GlobalPaginationModel? likersPagination = GlobalPaginationModel();
   GlobalPaginationModel? likingsPagination = GlobalPaginationModel();
@@ -53,6 +56,7 @@ class ProfileStatisticsModel {
     this.endorsedList,
     this.volunteersListing,
     this.volunteeredListing,
+    required this.pageType,
     this.followersPagination,
     this.likersPagination,
     this.likingsPagination,

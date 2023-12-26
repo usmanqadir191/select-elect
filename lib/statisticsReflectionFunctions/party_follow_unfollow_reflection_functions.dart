@@ -23,7 +23,10 @@ class PartyFollowUnfollowReflectionFunctions {
       partyUnfollowEffectOnDiscover(user, response);
       unfollowEffectOnNewsFeed(user, response);
       UserFollowUnfollowReflectionFunctions
-          .followUnFollowEffectOnUSerFollowingsList(user, response,
+          .followUnFollowEffectOnUserFollowingsList(user, response,
+              isUnfollow: true);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUserFollowingsCount(user, response,
               isUnfollow: true);
       unfollowEffectOnFollowedParties(user);
       unfollowEffectOnPartyProfileDetails(user, response);
@@ -37,8 +40,9 @@ class PartyFollowUnfollowReflectionFunctions {
       partyFollowEffectOnDiscoverSeeAll(user);
       partyFollowEffectOnDiscoverMain(user);
       UserFollowUnfollowReflectionFunctions
-          .followUnFollowEffectOnUSerFollowingsList(user, response);
-      followEffectOnNewsFeed(user.id!, response);
+          .followUnFollowEffectOnUserFollowingsList(user, response);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUserFollowingsCount(user, response);
       followEffectOnFollowedParties(user);
       followEffectOnPartyProfileDetails(user, response);
     }
@@ -215,20 +219,6 @@ class PartyFollowUnfollowReflectionFunctions {
       }
     }
     discoverSearchController.update();
-  }
-
-  ///check for follow effect in news feed if user
-  ///follow a party which exits in user's newsfeed
-  static followEffectOnNewsFeed(int followId, UserGlobal response) {
-    log("follow effect on news feed");
-    HomeController homeController = Get.find<HomeController>();
-    homeController.newsFeedListing?.every((element) {
-      if (element.user?.id == followId) {
-        element.user = response;
-      }
-      homeController.update();
-      return true;
-    });
   }
 
   ///check for follow effect on followed parties if user

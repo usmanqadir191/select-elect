@@ -3,8 +3,11 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
@@ -22,15 +25,23 @@ class FollowUnFollowDataController extends GetxController
     implements GetxService {
   followUnFollowOnTap(UserGlobal user, FollowablePlaces followablePlace,
       {PageTypeEnums? pageType = PageTypeEnums.Politician,
-      bool? isGeneralSearch = false}) async {
+        bool? isGeneralSearch = false}) async {
     if (user.isFollowed == true) {
-      await unFollowOnTap(user, Get.find<UserController>().userModel.value.id!,
+      await unFollowOnTap(user, Get
+          .find<UserController>()
+          .userModel
+          .value
+          .id!,
           followablePlace, pageType!,
           isGeneralSearch: isGeneralSearch);
     } else {
       await followOnTap(
         user,
-        Get.find<UserController>().userModel.value.id!,
+        Get
+            .find<UserController>()
+            .userModel
+            .value
+            .id!,
         followablePlace,
         pageType!,
         isGeneralSearch: isGeneralSearch,
@@ -45,13 +56,18 @@ class FollowUnFollowDataController extends GetxController
       PageTypeEnums type,
       {bool? isGeneralSearch = false}) async {
     GeneralResponseModel? generalResponseModel =
-        await Get.find<CommonApiController>()
-            .followRequest(user.id!, followerId);
-
+    await Get.find<CommonApiController>()
+        .followRequest(user.id!, followerId);
     try {
       if (generalResponseModel?.status?.success == true) {
+        log("New followed status on follow => ${UserGlobal
+            .fromJson(generalResponseModel!.data)
+            .isFollowed}");
+        log("New followers count on follow => ${UserGlobal
+            .fromJson(generalResponseModel.data)
+            .followersCount}");
         followEffect(followablePlace, user, type,
-            UserGlobal.fromJson(generalResponseModel!.data));
+            UserGlobal.fromJson(generalResponseModel.data));
       }
     } catch (e) {
       log("exception in follow => ${e.toString()}");
@@ -62,10 +78,11 @@ class FollowUnFollowDataController extends GetxController
   ///
   followEffect(FollowablePlaces followablePlace, UserGlobal user,
       PageTypeEnums pageType, UserGlobal response) {
+    followUnfollowEffectOnNewsFeed(user.id!, response, isUnfollow: false);
     if (pageType == PageTypeEnums.Politician) {
       PoliticianFollowUnfollowReflectionFunctions
           .followUnfollowEffectOnPoliticians(followablePlace, user, response,
-              isUnfollow: false);
+          isUnfollow: false);
       update();
     } else if (pageType == PageTypeEnums.Political_Party) {
       PartyFollowUnfollowReflectionFunctions.followUnfollowEffectOnParties(
@@ -75,7 +92,7 @@ class FollowUnFollowDataController extends GetxController
     } else if (pageType == PageTypeEnums.Organization) {
       OrganizationFollowUnfollowReflectionFunctions
           .followUnfollowEffectOnOrganizations(followablePlace, user, response,
-              isUnfollow: false);
+          isUnfollow: false);
       update();
     } else if (pageType == PageTypeEnums.Business) {
       BusinessFollowUnfollowReflectionFunctions.followUnfollowEffectOnBusiness(
@@ -92,17 +109,17 @@ class FollowUnFollowDataController extends GetxController
       try {
         PoliticianFollowUnfollowReflectionFunctions
             .followUnfollowEffectOnPoliticians(followablePlace, user, response,
-                isUnfollow: false);
+            isUnfollow: false);
         PartyFollowUnfollowReflectionFunctions.followUnfollowEffectOnParties(
             followablePlace, user, response,
             isUnfollow: false);
         OrganizationFollowUnfollowReflectionFunctions
             .followUnfollowEffectOnOrganizations(
-                followablePlace, user, response,
-                isUnfollow: false);
+            followablePlace, user, response,
+            isUnfollow: false);
         BusinessFollowUnfollowReflectionFunctions
             .followUnfollowEffectOnBusiness(followablePlace, user, response,
-                isUnfollow: false);
+            isUnfollow: false);
         UserFollowUnfollowReflectionFunctions.followUnfollowEffectOnUsers(
             followablePlace, user, response,
             isUnfollow: false);
@@ -122,14 +139,20 @@ class FollowUnFollowDataController extends GetxController
       FollowablePlaces followablePlace, PageTypeEnums type,
       {bool? isGeneralSearch = false}) async {
     GeneralResponseModel? generalResponseModel =
-        await Get.find<CommonApiController>()
-            .unfollowRequest(user.id!, unFollowerId);
+    await Get.find<CommonApiController>()
+        .unfollowRequest(user.id!, unFollowerId);
     try {
       if (generalResponseModel?.status?.success == true) {
+        log("New followed status on unfollow => ${UserGlobal
+            .fromJson(generalResponseModel!.data)
+            .isFollowed}");
+        log("New followers count on unfollow => ${UserGlobal
+            .fromJson(generalResponseModel.data)
+            .followersCount}");
         unFollowEffect(
           followablePlace,
           user,
-          UserGlobal.fromJson(generalResponseModel!.data),
+          UserGlobal.fromJson(generalResponseModel.data),
           type,
         );
         update();
@@ -143,10 +166,11 @@ class FollowUnFollowDataController extends GetxController
   ///
   unFollowEffect(FollowablePlaces followablePlace, UserGlobal user,
       UserGlobal response, PageTypeEnums pageType) {
+    followUnfollowEffectOnNewsFeed(user.id!, response, isUnfollow: true);
     if (pageType == PageTypeEnums.Politician) {
       PoliticianFollowUnfollowReflectionFunctions
           .followUnfollowEffectOnPoliticians(followablePlace, user, response,
-              isUnfollow: true);
+          isUnfollow: true);
       update();
     } else if (pageType == PageTypeEnums.Political_Party) {
       PartyFollowUnfollowReflectionFunctions.followUnfollowEffectOnParties(
@@ -156,7 +180,7 @@ class FollowUnFollowDataController extends GetxController
     } else if (pageType == PageTypeEnums.Organization) {
       OrganizationFollowUnfollowReflectionFunctions
           .followUnfollowEffectOnOrganizations(followablePlace, user, response,
-              isUnfollow: true);
+          isUnfollow: true);
       update();
     } else if (pageType == PageTypeEnums.Business) {
       BusinessFollowUnfollowReflectionFunctions.followUnfollowEffectOnBusiness(
@@ -174,11 +198,23 @@ class FollowUnFollowDataController extends GetxController
   ///politicians followers count On tap
   ///
   politicianFollowersCountOnTap(Page page, {bool? isPrivate = false}) {
-    Get.find<HomeController>().tabController.animateTo(0);
+    Get
+        .find<HomeController>()
+        .tabController
+        .animateTo(0);
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page);
-    Get.find<StatesController>().statisticsData.last.pageId = page.id!;
-    Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
+    Get.find<StatesController>()
+        .updatePageStatesTotalCount(page, PageTypeEnums.Politician);
+    Get
+        .find<StatesController>()
+        .statisticsData
+        .last
+        .pageId = page.id!;
+    Get
+        .find<StatesController>()
+        .statisticsData
+        .last
+        .userId = page.user!.id!;
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(page.id!,
@@ -192,8 +228,14 @@ class FollowUnFollowDataController extends GetxController
       arguments: [isPrivate, page.displayName ?? ""],
     )?.then((value) {
       if (Get.isRegistered<StatesController>()) {
-        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
-          Get.find<StatesController>().statisticsData.removeLast();
+        if (Get
+            .find<StatesController>()
+            .statisticsData
+            .isNotEmpty) {
+          Get
+              .find<StatesController>()
+              .statisticsData
+              .removeLast();
         }
       }
     });
@@ -202,16 +244,31 @@ class FollowUnFollowDataController extends GetxController
   ///party of organization's followers count On tap
   ///
   partyOrganizationFollowersCountOnTap(Page page, {isPrivate = false}) {
-    Get.find<PartyController>().tabController?.animateTo(0);
+    Get
+        .find<PartyController>()
+        .tabController
+        ?.animateTo(0);
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page);
-    Get.find<StatesController>().statisticsData.last.pageId = page.id!;
-    Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
+    Get.find<StatesController>()
+        .updatePageStatesTotalCount(page, PageTypeEnums.Political_Party);
+    Get
+        .find<StatesController>()
+        .statisticsData
+        .last
+        .pageId = page.id!;
+    Get
+        .find<StatesController>()
+        .statisticsData
+        .last
+        .userId = page.user!.id!;
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(page.id!,
         action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
-    if (Get.find<PartyController>().isParty.isTrue) {
+    if (Get
+        .find<PartyController>()
+        .isParty
+        .isTrue) {
       Get.find<StatesController>().getStatesListing(page.user!.id!,
           action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
     }
@@ -225,8 +282,14 @@ class FollowUnFollowDataController extends GetxController
       arguments: true,
     )?.then((value) {
       if (Get.isRegistered<StatesController>()) {
-        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
-          Get.find<StatesController>().statisticsData.removeLast();
+        if (Get
+            .find<StatesController>()
+            .statisticsData
+            .isNotEmpty) {
+          Get
+              .find<StatesController>()
+              .statisticsData
+              .removeLast();
         }
       }
     });
@@ -236,11 +299,23 @@ class FollowUnFollowDataController extends GetxController
   ///business(vendor) followers count On tap
   ///
   businessFollowersCountOnTap(Page page, {bool? isPrivate = false}) {
-    Get.find<VendorController>().tabController?.animateTo(0);
+    Get
+        .find<VendorController>()
+        .tabController
+        ?.animateTo(0);
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page);
-    Get.find<StatesController>().statisticsData.last.pageId = page.id!;
-    Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
+    Get.find<StatesController>()
+        .updatePageStatesTotalCount(page, PageTypeEnums.Business);
+    Get
+        .find<StatesController>()
+        .statisticsData
+        .last
+        .pageId = page.id!;
+    Get
+        .find<StatesController>()
+        .statisticsData
+        .last
+        .userId = page.user!.id!;
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(page.id!,
@@ -250,8 +325,14 @@ class FollowUnFollowDataController extends GetxController
       arguments: isPrivate,
     )?.then((value) {
       if (Get.isRegistered<StatesController>()) {
-        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
-          Get.find<StatesController>().statisticsData.removeLast();
+        if (Get
+            .find<StatesController>()
+            .statisticsData
+            .isNotEmpty) {
+          Get
+              .find<StatesController>()
+              .statisticsData
+              .removeLast();
         }
       }
     });
@@ -260,10 +341,18 @@ class FollowUnFollowDataController extends GetxController
   ///user followings count on tap
   ///
   userFollowingsCountOnTap(UserGlobal userGlobal) {
-    Get.find<UserController>().timelineInfoTabController.animateTo(1);
+    Get
+        .find<UserController>()
+        .timelineInfoTabController
+        .animateTo(1);
     Get.put(StatesController());
-    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal);
-    Get.find<StatesController>().statisticsData.last.userId = userGlobal.id!;
+    Get.find<StatesController>()
+        .updateUserStatesTotalCount(userGlobal, PageTypeEnums.User);
+    Get
+        .find<StatesController>()
+        .statisticsData
+        .last
+        .userId = userGlobal.id!;
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
         action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
@@ -276,8 +365,14 @@ class FollowUnFollowDataController extends GetxController
       routeMyInfo,
     )?.then((value) {
       if (Get.isRegistered<StatesController>()) {
-        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
-          Get.find<StatesController>().statisticsData.removeLast();
+        if (Get
+            .find<StatesController>()
+            .statisticsData
+            .isNotEmpty) {
+          Get
+              .find<StatesController>()
+              .statisticsData
+              .removeLast();
         }
       }
     });
@@ -286,10 +381,18 @@ class FollowUnFollowDataController extends GetxController
   ///user's followers count On tap
   ///
   userFollowersCountOnTap(UserGlobal userGlobal) {
-    Get.find<UserController>().timelineInfoTabController.animateTo(0);
+    Get
+        .find<UserController>()
+        .timelineInfoTabController
+        .animateTo(0);
     Get.put(StatesController());
-    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal);
-    Get.find<StatesController>().statisticsData.last.userId = userGlobal.id!;
+    Get.find<StatesController>()
+        .updateUserStatesTotalCount(userGlobal, PageTypeEnums.User);
+    Get
+        .find<StatesController>()
+        .statisticsData
+        .last
+        .userId = userGlobal.id!;
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
@@ -302,10 +405,77 @@ class FollowUnFollowDataController extends GetxController
       routeMyInfo,
     )?.then((value) {
       if (Get.isRegistered<StatesController>()) {
-        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
-          Get.find<StatesController>().statisticsData.removeLast();
+        if (Get
+            .find<StatesController>()
+            .statisticsData
+            .isNotEmpty) {
+          Get
+              .find<StatesController>()
+              .statisticsData
+              .removeLast();
         }
       }
     });
+  }
+
+  ///follow/unfollow effect on news feed listing
+  static followUnfollowEffectOnNewsFeed(int followId, UserGlobal response,
+      {bool isUnfollow = false}) {
+    log("follow effect on news feed");
+    HomeController homeController = Get.find<HomeController>();
+    homeController.newsFeedListing?.every((element) {
+      if (element.user?.id == followId) {
+        element.user?.followersCount = response.followersCount;
+        element.user?.isFollowed = response.isFollowed;
+      }
+      return true;
+    });
+    homeController.update();
+  }
+
+  ///
+  ///routing to details screen from followings listing
+  ///
+  goToDetailsScreens(bool? fromFollowers, UserGlobal following) {
+    if (fromFollowers!) {
+      Get.put(ProfileViewController());
+      Get.find<ProfileViewController>().goToUserDetailsScreen(
+        following,
+        isPublicView: true,
+      );
+    } else {
+      if (following.pageId != null && following.page?.pageableId != null) {
+        if (following.page?.pageableType == PageTypeEnums.Politician.name) {
+          Get.put(PoliticianController(isPrivateView: false.obs));
+
+          ///Todo :-- Page id is not available- navigation is not working
+          if (Get.isRegistered<PoliticianController>()) {
+            Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
+                true, following.page!.pageableId!);
+          }
+        } else if (following.page?.pageableType ==
+            PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+          Get.find<DiscoverSearchController>().goToPartyDetailsScreen(
+              following.page!.pageableId!, following.page!.id!,
+              isPrivate: false);
+        } else if (following.page?.pageableType ==
+            PageTypeEnums.Organization.name) {
+          Get.find<DiscoverSearchController>().goToOrganizationDetailsScreen(
+              following.page!.pageableId!, following.page!.id!,
+              isPrivate: false);
+        } else if (following.page?.pageableType ==
+            PageTypeEnums.Business.name) {
+          Get.find<DiscoverSearchController>().goToVendorDetailsScreen(
+              following.page!.pageableId!, following.page!.id!,
+              isPrivate: false);
+        }
+      } else {
+        Get.put(ProfileViewController());
+        Get.find<ProfileViewController>().goToUserDetailsScreen(
+          following,
+          isPublicView: true,
+        );
+      }
+    }
   }
 }

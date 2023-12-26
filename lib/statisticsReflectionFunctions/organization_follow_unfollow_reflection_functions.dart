@@ -25,8 +25,9 @@ class OrganizationFollowUnfollowReflectionFunctions {
       unfollowEffectOnNewsFeed(user, response);
       unfollowEffectOnOrganizationProfileDetails(user, response);
       UserFollowUnfollowReflectionFunctions
-          .followUnFollowEffectOnUSerFollowingsList(user, response,
-              isUnfollow: true);
+          .followUnFollowEffectOnUserFollowingsList(user, response);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUserFollowingsCount(user, response);
       unfollowEffectOnFollowedOrganizations(user);
     } else {
       if (followablePlace == FollowablePlaces.generalSearch ||
@@ -38,8 +39,9 @@ class OrganizationFollowUnfollowReflectionFunctions {
       organizationFollowEffectOnDiscoverMain(user);
       organizationFollowEffectOnDiscoverSeeAll(user);
       UserFollowUnfollowReflectionFunctions
-          .followUnFollowEffectOnUSerFollowingsList(user, response,
-              isUnfollow: false);
+          .followUnFollowEffectOnUserFollowingsList(user, response);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUserFollowingsCount(user, response);
       followEffectOnNewsFeed(user.id!, response);
       followEffectOnOrganizationProfileDetails(user, response);
     }

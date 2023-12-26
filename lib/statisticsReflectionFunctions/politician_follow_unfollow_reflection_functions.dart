@@ -28,10 +28,12 @@ class PoliticianFollowUnfollowReflectionFunctions {
       }
       politicianUnfollowEffectOnDiscoverMain(user, response);
       politicianUnfollowEffectFromDiscoverSeeAll(user, response);
-      unfollowEffectOnNewsFeed(user, response);
       unfollowEffectOnPoliticianProfileDetails(user, response);
       UserFollowUnfollowReflectionFunctions
-          .followUnFollowEffectOnUSerFollowingsList(user, response,
+          .followUnFollowEffectOnUserFollowingsList(user, response,
+              isUnfollow: true);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUserFollowingsCount(user, response,
               isUnfollow: true);
       unfollowEffectOnFollowedPoliticians(user, response);
     } else {
@@ -44,8 +46,9 @@ class PoliticianFollowUnfollowReflectionFunctions {
       politicianFollowEffectOnDiscoverMain(user, response);
       politicianFollowEffectOnDiscoverSeeAll(user, response);
       UserFollowUnfollowReflectionFunctions
-          .followUnFollowEffectOnUSerFollowingsList(user, response);
-      followEffectOnNewsFeed(user.id!, response);
+          .followUnFollowEffectOnUserFollowingsList(user, response);
+      UserFollowUnfollowReflectionFunctions
+          .followUnFollowEffectOnUserFollowingsCount(user, response);
       followEffectOnPoliticianProfileDetails(user, response);
     }
   }
@@ -341,19 +344,19 @@ class PoliticianFollowUnfollowReflectionFunctions {
   ///
   static followEffectOnPoliticianProfileDetails(
       UserGlobal user, UserGlobal response) {
-    log(" in follow effect politician");
     if (Get.isRegistered<PoliticianController>()) {
       PoliticianController politicianController =
           Get.find<PoliticianController>();
-      if (politicianController.politicianDetail?.page?.user?.id == user.id) {
-        politicianController.politicianDetail?.page?.user?.isFollowed = true;
-        politicianController.politicianDetail?.page?.user?.followersCount =
-            (politicianController
-                        .politicianDetail?.page?.user?.followersCount ??
-                    0) +
-                1;
-        politicianController.update();
-      }
+      politicianController.politicianDetailList.every((element) {
+        if (element.userId == user.id) {
+          element.politicianDetailModel.page?.user?.isFollowed =
+              response.isFollowed;
+          element.politicianDetailModel.page?.user?.followersCount =
+              response.followersCount;
+        }
+        return true;
+      });
+      politicianController.update();
     }
   }
 }

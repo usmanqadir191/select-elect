@@ -47,13 +47,17 @@ class HomeNewsFeed extends StatelessWidget {
                   Container(
                     color: AppColors.background,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 12.h),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           UserAvatar(
                             radius: 20.h,
-                            imagePath: Get.find<UserController>().userModel.value.profileImage,
+                            imagePath: Get.find<UserController>()
+                                .userModel
+                                .value
+                                .profileImage,
                             errorText: splitFullNameToFirstAndLastName(
                                 "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!}"),
                           ),
@@ -64,7 +68,10 @@ class HomeNewsFeed extends StatelessWidget {
                             child: GestureDetector(
                               onTap: () {
                                 Util().createPostOrPoll(
-                                    Get.find<UserController>().userModel.value.id!,
+                                    Get.find<UserController>()
+                                        .userModel
+                                        .value
+                                        .id!,
                                     PageTypeEnums.User,
                                     TimelineTypeEnums.UserTimeline);
                               },
@@ -114,11 +121,13 @@ class HomeNewsFeed extends StatelessWidget {
                       child: RefreshIndicator(
                         color: AppColors.primary,
                         onRefresh: () async {
-                          await homeController.getNewsFeedListingRequest(updatePage: false);
+                          await homeController.getNewsFeedListingRequest(
+                              updatePage: false);
                         },
                         child: ListView.builder(
                             controller: homeController.newsFeedScrollController,
-                            itemCount: homeController.newsFeedListing?.length ?? 0,
+                            itemCount:
+                                homeController.newsFeedListing?.length ?? 0,
                             physics: const ClampingScrollPhysics(),
                             padding: EdgeInsets.symmetric(vertical: 4.h),
                             itemBuilder: (context, index) {
@@ -128,11 +137,15 @@ class HomeNewsFeed extends StatelessWidget {
                                   index: index,
                                   fromProfile: false,
                                   timelineTypeEnum: TimelineTypeEnums.Newsfeed,
-                                  globalTimelineModel: homeController.newsFeedListing![index],
+                                  globalTimelineModel:
+                                      homeController.newsFeedListing![index],
                                   title: returnNameForPost(
-                                      homeController.newsFeedListing?[index].user,
-                                      homeController.newsFeedListing?[index].page),
-                                  isLiked: homeController.newsFeedListing?[index].isLiked,
+                                      homeController
+                                          .newsFeedListing?[index].user,
+                                      homeController
+                                          .newsFeedListing?[index].page),
+                                  isLiked: homeController
+                                      .newsFeedListing?[index].isLiked,
                                   captionReadLessOnTap: () {
                                     homeController.readLessPostCaption(
                                         homeController.newsFeedListing?[index]);
@@ -142,66 +155,94 @@ class HomeNewsFeed extends StatelessWidget {
                                         homeController.newsFeedListing?[index]);
                                   },
                                   likeOnTap: () {
-                                    if (homeController.newsFeedListing?[index].isLiked == true) {
-                                      homeController
-                                          .unlikeAPost(homeController.newsFeedListing![index].id!);
+                                    if (homeController
+                                            .newsFeedListing?[index].isLiked ==
+                                        true) {
+                                      homeController.unlikeAPost(homeController
+                                          .newsFeedListing![index].id!);
                                     } else {
-                                      homeController
-                                          .likeAPost(homeController.newsFeedListing![index].id!);
+                                      homeController.likeAPost(homeController
+                                          .newsFeedListing![index].id!);
                                     }
                                   },
                                   followOnTap: () async {
                                     GeneralResponseModel? response =
-                                        await Get.find<FollowUnFollowDataController>()
+                                        await Get.find<
+                                                FollowUnFollowDataController>()
                                             .followUnFollowOnTap(
-                                                homeController.newsFeedListing![index].user!,
-                                                FollowablePlaces.newsFeedListing,
+                                                homeController
+                                                    .newsFeedListing![index]
+                                                    .user!,
+                                                FollowablePlaces
+                                                    .newsFeedListing,
                                                 pageType: PageTypeEnums.Post);
                                     if (response?.status?.success == true) {
-                                      homeController.newsFeedListing![index].user?.isFollowed =
-                                          true;
+                                      homeController.newsFeedListing![index]
+                                          .user?.isFollowed = true;
                                       homeController.update();
                                     }
                                   },
                                   onVote: (PollOption pollOption) async {
-                                    int id = Get.find<HomeController>().findVotedAnswerId(
-                                        homeController
-                                            .newsFeedListing![index].pollModel!.poleAnswers!);
+                                    int id = Get.find<HomeController>()
+                                        .findVotedAnswerId(homeController
+                                            .newsFeedListing![index]
+                                            .pollModel!
+                                            .poleAnswers!);
                                     GeneralResponseModel? response =
-                                        await Get.find<CommonApiController>().voteOnPoll(
-                                            Get.find<UserController>().userModel.value.id!,
-                                            homeController.newsFeedListing![index].pollModel!.id!,
-                                            int.parse(pollOption.id.toString()));
+                                        await Get.find<CommonApiController>()
+                                            .voteOnPoll(
+                                                Get.find<UserController>()
+                                                    .userModel
+                                                    .value
+                                                    .id!,
+                                                homeController
+                                                    .newsFeedListing![index]
+                                                    .pollModel!
+                                                    .id!,
+                                                int.parse(
+                                                    pollOption.id.toString()));
                                     if (id == 0) {
                                       if (response?.status?.success == true) {
-                                        log("iin if");
                                         PoleAnswers poleAnswer = homeController
-                                            .newsFeedListing![index].pollModel!.poleAnswers!
-                                            .where(
-                                                (element) => element.id.toString() == pollOption.id)
+                                            .newsFeedListing![index]
+                                            .pollModel!
+                                            .poleAnswers!
+                                            .where((element) =>
+                                                element.id.toString() ==
+                                                pollOption.id)
                                             .toList()
                                             .first;
-                                        poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                                        poleAnswer.votesCount =
+                                            poleAnswer.votesCount! + 1;
                                         poleAnswer.isVoted = 1;
-                                        homeController.newsFeedListing![index].votesCount =
-                                            homeController.newsFeedListing![index].votesCount! + 1;
+                                        homeController.newsFeedListing![index]
+                                            .votesCount = homeController
+                                                .newsFeedListing![index]
+                                                .votesCount! +
+                                            1;
                                       }
                                     } else {
-                                      log("in else");
                                       PoleAnswers votedAnswer = homeController
-                                          .newsFeedListing![index].pollModel!.poleAnswers!
+                                          .newsFeedListing![index]
+                                          .pollModel!
+                                          .poleAnswers!
                                           .where((element) => element.id == id)
                                           .toList()
                                           .first;
-                                      votedAnswer.votesCount = votedAnswer.votesCount! - 1;
+                                      votedAnswer.votesCount =
+                                          votedAnswer.votesCount! - 1;
                                       votedAnswer.isVoted = 0;
                                       PoleAnswers poleAnswer = homeController
-                                          .newsFeedListing![index].pollModel!.poleAnswers!
-                                          .where(
-                                              (element) => element.id.toString() == pollOption.id)
+                                          .newsFeedListing![index]
+                                          .pollModel!
+                                          .poleAnswers!
+                                          .where((element) =>
+                                              element.id.toString() ==
+                                              pollOption.id)
                                           .toList()
                                           .first;
-                                      poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                                      poleAnswer.votesCount =
+                                          poleAnswer.votesCount! + 1;
                                       poleAnswer.isVoted = 1;
                                     }
                                     homeController.update();

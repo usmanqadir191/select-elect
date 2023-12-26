@@ -96,7 +96,7 @@ class SearchPeople extends StatelessWidget {
                                       .suggestedUsers![index];
                                   followUnFollowDataController
                                       .followUnFollowOnTap(
-                                          user, FollowablePlaces.discoverSearch,
+                                          user, FollowablePlaces.generalSearch,
                                           pageType: PageTypeEnums.User,
                                           isGeneralSearch: isGeneral);
                                 }

@@ -126,7 +126,6 @@ class SearchPost extends StatelessWidget {
                                           int.parse(pollOption.id.toString()));
                               if (id == 0) {
                                 if (response?.status?.success == true) {
-                                  log("iin if");
                                   PoleAnswers poleAnswer =
                                       discoverSearchController
                                           .discoverSearchModel!
@@ -151,7 +150,6 @@ class SearchPost extends StatelessWidget {
                                       1;
                                 }
                               } else {
-                                log("in else");
                                 PoleAnswers votedAnswer =
                                     discoverSearchController
                                         .discoverSearchModel!

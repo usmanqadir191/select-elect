@@ -51,7 +51,8 @@ class AppConfigController extends GetxController implements GetxService {
 
   ///load years data from assets
   loadYearsJsonFile(BuildContext context) async {
-    String data = await DefaultAssetBundle.of(context).loadString("assets/years_list/years.json");
+    String data = await DefaultAssetBundle.of(context)
+        .loadString("assets/years_list/years.json");
     final jsonResult = jsonDecode(data);
     years = List<String>.from(jsonResult['years'].map((e) => e)).toList();
     getEndYearList(int.parse(years.first));
@@ -59,10 +60,12 @@ class AppConfigController extends GetxController implements GetxService {
 
   ///load years data from assets
   loadCountriesFromAssets(BuildContext context) async {
-    String data =
-        await DefaultAssetBundle.of(context).loadString("assets/countries_list/countries.json");
+    String data = await DefaultAssetBundle.of(context)
+        .loadString("assets/countries_list/countries.json");
     final jsonResult = jsonDecode(data);
-    countries = List<CountryModel>.from(jsonResult.map((e) => CountryModel.fromJson(e))).toList();
+    countries =
+        List<CountryModel>.from(jsonResult.map((e) => CountryModel.fromJson(e)))
+            .toList();
   }
 
   ///function to update selected state
@@ -187,7 +190,8 @@ class AppConfigController extends GetxController implements GetxService {
 
   ///function to get county object from state and county id
   ///
-  GlobalCountyModel? getCountyObjectFromStateAndCountyId(int stateId, int countyId) {
+  GlobalCountyModel? getCountyObjectFromStateAndCountyId(
+      int stateId, int countyId) {
     for (GlobalStateModel stateModel in states) {
       if (stateModel.id == stateId) {
         for (GlobalCountyModel countyModel in stateModel.stateCounties ?? []) {
@@ -225,9 +229,7 @@ class AppConfigController extends GetxController implements GetxService {
   ///
   getPartyNameFromId(int id) {
     for (GlobalPartyLevelModel party in partyAffiliations) {
-      log("${party.id}id");
       if (party.id == id) {
-        log("in if");
         return party.name.toString();
       }
     }
@@ -298,14 +300,20 @@ class AppConfigController extends GetxController implements GetxService {
       GeneralResponseModel? generalResponseModel;
       dynamic configData = await getAppConfigs();
       final configTimeBox = Boxes.getConfigTime();
-      final DateTime? lastHitTime = await configTimeBox.get(AppTexts.configGetTime);
+      final DateTime? lastHitTime =
+          await configTimeBox.get(AppTexts.configGetTime);
       if (configData != null &&
           configData != [] &&
           getFromServer == false &&
           (lastHitTime != null &&
-              (DateTime.now().toUtc().toLocal().difference(lastHitTime.toLocal()).inHours <= 12))) {
-        generalResponseModel =
-            GeneralResponseModel(status: Status(success: true), data: configData);
+              (DateTime.now()
+                      .toUtc()
+                      .toLocal()
+                      .difference(lastHitTime.toLocal())
+                      .inHours <=
+                  12))) {
+        generalResponseModel = GeneralResponseModel(
+            status: Status(success: true), data: configData);
       } else {
         generalResponseModel = await AppConfigRepository().getConfigDataRepo();
         final appConfigTimeBox = Boxes.getConfigTime();
@@ -314,35 +322,39 @@ class AppConfigController extends GetxController implements GetxService {
       if (generalResponseModel?.status?.success == true) {
         final appConfigBox = Boxes.getConfig();
         appConfigBox.put(AppTexts.appConfig, generalResponseModel?.data);
-        levels = List<GlobalPartyLevelModel>.from(
-                generalResponseModel!.data['levels'].map((e) => GlobalPartyLevelModel.fromJson(e)))
-            .toList();
-        organizationIdeology = List<GlobalPartyLevelModel>.from(generalResponseModel
-            .data['organizationIdeology']
+        levels = List<GlobalPartyLevelModel>.from(generalResponseModel!
+            .data['levels']
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+        organizationIdeology = List<GlobalPartyLevelModel>.from(
+            generalResponseModel.data['organizationIdeology']
+                .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
 
-        dbYears =
-            List<String>.from(generalResponseModel.data['years'].map((e) => e.toString())).toList();
-        organizationTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
-            .data['organizationTypes']
+        dbYears = List<String>.from(
+                generalResponseModel.data['years'].map((e) => e.toString()))
+            .toList();
+        organizationTypes = List<GlobalPartyLevelModel>.from(
+            generalResponseModel.data['organizationTypes']
+                .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+        partyAffiliations = List<GlobalPartyLevelModel>.from(
+            generalResponseModel.data['party_affiliations']
+                .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+        electionTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
+            .data['election_types']
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
-        partyAffiliations = List<GlobalPartyLevelModel>.from(generalResponseModel
-            .data['party_affiliations']
-            .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
-        electionTypes = List<GlobalPartyLevelModel>.from(generalResponseModel.data['election_types']
-            .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
-        pageTypes = List<GlobalPartyLevelModel>.from(generalResponseModel.data['page_types']
+        pageTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
+            .data['page_types']
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
         volunteerTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
             .data['volunteer_work_types']
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
         volunteerTypes.add(GlobalPartyLevelModel(id: -1, name: AppTexts.other));
-        states = List<GlobalStateModel>.from(
-            generalResponseModel.data['states'].map((e) => GlobalStateModel.fromJson(e))).toList();
+        states = List<GlobalStateModel>.from(generalResponseModel.data['states']
+            .map((e) => GlobalStateModel.fromJson(e))).toList();
         jobCategoryType = generalResponseModel.data['job_category_types'];
         jobSalaryType = generalResponseModel.data['job_salary_types'];
         jobTypes = generalResponseModel.data['job_types'];
-        reportTypes = List<GlobalReportTypeModel>.from(generalResponseModel.data['report_issues']
+        reportTypes = List<GlobalReportTypeModel>.from(generalResponseModel
+            .data['report_issues']
             .map((e) => GlobalReportTypeModel.fromJson(e))).toList();
         reportTypes.add(
           GlobalReportTypeModel(title: AppTexts.other),
@@ -364,12 +376,14 @@ class AppConfigController extends GetxController implements GetxService {
   getCandidacyRelatedData() async {
     try {
       GeneralResponseModel? generalResponseModel;
-      generalResponseModel = await AppConfigRepository().getCandidacyRelatedData();
+      generalResponseModel =
+          await AppConfigRepository().getCandidacyRelatedData();
       if (generalResponseModel?.status?.success == true) {
         positionsYears = List<String>.from(generalResponseModel!.data['years']
             .map((e) => GlobalPartyLevelModel.fromJson(e).name)).toList();
-        positionStates = List<GlobalStateModel>.from(
-            generalResponseModel.data['states'].map((e) => GlobalStateModel.fromJson(e))).toList();
+        positionStates = List<GlobalStateModel>.from(generalResponseModel
+            .data['states']
+            .map((e) => GlobalStateModel.fromJson(e))).toList();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           (generalResponseModel?.error?.isEmpty ?? true) &&
@@ -389,10 +403,11 @@ class AppConfigController extends GetxController implements GetxService {
       {withTree = false}) async {
     try {
       GeneralResponseModel? generalResponseModel = await AppConfigRepository()
-          .getPositionsRepo(levelId, stateId, countyId, cityId, year, withTree: withTree);
+          .getPositionsRepo(levelId, stateId, countyId, cityId, year,
+              withTree: withTree);
       if (generalResponseModel?.status?.success == true) {
-        positions = List<GlobalPartyLevelModel>.from(
-            generalResponseModel!.data.map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+        positions = List<GlobalPartyLevelModel>.from(generalResponseModel!.data
+            .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           (generalResponseModel?.error?.isEmpty ?? true) &&
@@ -408,10 +423,12 @@ class AppConfigController extends GetxController implements GetxService {
 
   getAppSettingRequest() async {
     try {
-      GeneralResponseModel? generalResponseModel = await AppConfigRepository().getAppSettingRepo();
+      GeneralResponseModel? generalResponseModel =
+          await AppConfigRepository().getAppSettingRepo();
       if (generalResponseModel?.status?.success == true) {
-        appSettingList = List<GlobalAppSettingModel>.from(
-            generalResponseModel!.data.map((e) => GlobalAppSettingModel.fromJson(e))).toList();
+        appSettingList = List<GlobalAppSettingModel>.from(generalResponseModel!
+            .data
+            .map((e) => GlobalAppSettingModel.fromJson(e))).toList();
         update();
 
         if (appSettingList.isNotEmpty) {
@@ -455,7 +472,8 @@ class AppConfigController extends GetxController implements GetxService {
   /// convert map to list
   List<String> covertMapIntoList() {
     List<dynamic> jobTypeList = jobTypes.values.toList();
-    List<String> stringList = jobTypeList.map((item) => item.toString()).toList();
+    List<String> stringList =
+        jobTypeList.map((item) => item.toString()).toList();
 
     return stringList;
   }
@@ -498,7 +516,8 @@ class AppConfigController extends GetxController implements GetxService {
           await VendorRepository().getCategoryRepo(CategoryType.event);
       if (generalResponseModel?.status?.success == true) {
         eventCategoriesList.value = List<GlobalCategoryModel>.from(
-            generalResponseModel?.data.map((e) => GlobalCategoryModel.fromJson(e))).toList();
+            generalResponseModel?.data
+                .map((e) => GlobalCategoryModel.fromJson(e))).toList();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

@@ -17,15 +17,18 @@ class EndorsementsDataController extends GetxController implements GetxService {
       Get.find<HomeController>().tabController.animateTo(1);
     }
 
-    Get.find<StatesController>().updatePageStatesTotalCount(page);
+    Get.find<StatesController>()
+        .updatePageStatesTotalCount(page, PageTypeEnums.Politician);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
+    Get.find<StatesController>().getStatesListing(page.user!.id!,
+        action: StatesEnums.Endorsements.name);
     Get.find<StatesController>()
-        .getStatesListing(page.user!.id!, action: StatesEnums.Endorsements.name);
-    Get.find<StatesController>().getStatesListing(page.id!, action: StatesEnums.Likers.name);
+        .getStatesListing(page.id!, action: StatesEnums.Likers.name);
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followings.name);
-    Get.find<StatesController>().getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
     Get.toNamed(
@@ -39,7 +42,8 @@ class EndorsementsDataController extends GetxController implements GetxService {
   politicianEndorsedOnTap(Page page, {isPrivateView = false}) {
     Get.find<HomeController>().tabController.animateTo(2);
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page);
+    Get.find<StatesController>()
+        .updatePageStatesTotalCount(page, PageTypeEnums.Politician);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
     if (isPrivateView) {
@@ -72,7 +76,8 @@ class EndorsementsDataController extends GetxController implements GetxService {
         ? Get.find<PartyController>().tabController?.animateTo(1)
         : null;
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page);
+    Get.find<StatesController>()
+        .updatePageStatesTotalCount(page, PageTypeEnums.Political_Party);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
     if (Get.find<PartyController>().isParty.isTrue) {
@@ -81,8 +86,8 @@ class EndorsementsDataController extends GetxController implements GetxService {
     }
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
+    Get.find<StatesController>().getStatesListing(page.id!,
+        action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(page.id!,
@@ -100,13 +105,14 @@ class EndorsementsDataController extends GetxController implements GetxService {
         ? Get.find<PartyController>().tabController?.animateTo(2)
         : Get.find<PartyController>().tabController?.animateTo(1);
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page);
+    Get.find<StatesController>()
+        .updatePageStatesTotalCount(page, PageTypeEnums.Political_Party);
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Endorsed.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
+    Get.find<StatesController>().getStatesListing(page.id!,
+        action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(page.user!.id!,
@@ -129,7 +135,8 @@ class EndorsementsDataController extends GetxController implements GetxService {
   userEndorsedCountOnTap(UserGlobal userGlobal) {
     Get.find<UserController>().timelineInfoTabController.animateTo(2);
     Get.put(StatesController());
-    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal);
+    Get.find<StatesController>()
+        .updateUserStatesTotalCount(userGlobal, PageTypeEnums.User);
     Get.find<StatesController>().statisticsData.last.userId = userGlobal.id!;
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
         action: StatesEnums.Endorsed.name, type: PageTypeEnums.User.name);

@@ -31,14 +31,17 @@ class MyInfoScreen extends StatelessWidget {
             }),
         body: GetBuilder<StatesController>(builder: (statesController) {
           return DefaultTabController(
-            length: 3,
+            length: 4,
             child: Column(
               children: [
-                commonTabBar(myInfoTabs,
-                    isScrollable: true,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                    controller: userController.timelineInfoTabController),
+                PreferredSize(
+                  preferredSize: const Size.fromHeight(48.0),
+                  child: commonTabBar(myInfoTabs,
+                      isScrollable: true,
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                      controller: userController.timelineInfoTabController),
+                ),
                 Expanded(
                   child: Container(
                     color: AppColors.background,
