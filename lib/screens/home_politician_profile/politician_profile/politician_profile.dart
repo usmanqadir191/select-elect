@@ -51,8 +51,10 @@ class PoliticianProfile extends StatelessWidget {
           appBar: customAppBar(
             showBackButton: true,
             title: homeController.isProfileScroll.isTrue &&
-                    politicianController.politicianDetail?.firstName != null
-                ? "${politicianController.politicianDetail?.page?.displayName}"
+                politicianController.politicianDetailList.last
+                    .politicianDetailModel.firstName != null
+                ? "${politicianController.politicianDetailList.last
+                .politicianDetailModel.page?.displayName}"
                 : "",
             centerTitle: false,
             actions: [
@@ -64,8 +66,10 @@ class PoliticianProfile extends StatelessWidget {
                   showBorder: false,
                   onTap: () {
                     homeController.updateCompareListFromPoliticians(Candidates(
-                        userId: politicianController.politicianDetail?.id,
-                        politicianDetail: politicianController.politicianDetail));
+                        userId: politicianController.politicianDetailList.last
+                            .politicianDetailModel.id,
+                        politicianDetail: politicianController.politicianDetailList.last
+                            .politicianDetailModel));
                     if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ?? true) {
                       Get.find<HomeController>().getPoliticiansToCompare(updatePage: false);
                     }
@@ -93,12 +97,15 @@ class PoliticianProfile extends StatelessWidget {
                 onSelected: (value) async {
                   if (value == 0) {
                     Uri? profileUrl = await generateDynamicLinkForPageProfile(
-                        politicianController.politicianDetail!.id!, PageTypeEnums.Politician);
-                    await shareIndent(politicianController.politicianDetail!.page!.displayName!,
+                        politicianController.politicianDetailList.last
+                            .politicianDetailModel.id!, PageTypeEnums.Politician);
+                    await shareIndent(politicianController.politicianDetailList.last
+                        .politicianDetailModel.page!.displayName!,
                         "${profileUrl?.toString()}");
                   } else if (value == 1) {
                     Uri? profileUrl = await generateDynamicLinkForPageProfile(
-                        politicianController.politicianDetail!.id!, PageTypeEnums.Politician);
+                        politicianController.politicianDetailList.last
+                            .politicianDetailModel.id!, PageTypeEnums.Politician);
                     FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                       Util.showToast("Copied");
                     });
@@ -108,7 +115,8 @@ class PoliticianProfile extends StatelessWidget {
                   } else {
                     Get.back();
                     Get.find<CommonApiController>().localReportModel?.reportableId =
-                        politicianController.politicianDetail!.page!.user!.id!;
+                    politicianController.politicianDetailList.last
+                        .politicianDetailModel.page!.user!.id!;
                     Get.find<CommonApiController>().localReportModel?.reportableType =
                         ReportTypeEnums.User.name;
                     Get.toNamed(routeReport);
@@ -118,10 +126,13 @@ class PoliticianProfile extends StatelessWidget {
               ),
             ],
           ),
-          body: politicianController.politicianDetail == null
+          body: politicianController.politicianDetailList.last
+              .politicianDetailModel == null
               ? const Center(child: ProfileShimmer())
-              : politicianController.politicianDetail != null &&
-                      politicianController.politicianDetail?.firstName == null
+              : politicianController.politicianDetailList.last
+              .politicianDetailModel != null &&
+              politicianController.politicianDetailList.last
+                  .politicianDetailModel.firstName == null
                   ? const Center(
                       child: ProfileShimmer(
                       showDataNotFound: true,
