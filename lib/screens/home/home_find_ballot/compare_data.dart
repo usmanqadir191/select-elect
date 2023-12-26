@@ -244,6 +244,25 @@ class CompareData extends StatelessWidget {
                                                                   .id)
                                                           ? false.obs
                                                           : true.obs));
+
+                                                  Get.find<PoliticianController>()
+                                                      .goToMyPoliticianDetailScreen(
+                                                    (homeController
+                                                                .findYourBallotListing![index]
+                                                                .candidates![dindex]
+                                                                .politicianDetail!
+                                                                .page!
+                                                                .createdBy !=
+                                                            Get.find<UserController>()
+                                                                .userModel
+                                                                .value
+                                                                .id)
+                                                        ? true
+                                                        : false,
+                                                    homeController.findYourBallotListing![index]
+                                                        .candidates![dindex].politicianDetail!.id!,
+                                                  );
+
                                                   Get.find<PoliticianController>()
                                                           .currentPoliticianId
                                                           .value =
@@ -263,43 +282,43 @@ class CompareData extends StatelessWidget {
                                                           .id!;
                                                   Get.find<PoliticianController>()
                                                       .politicianDetail = null;
-                                                  Get.find<PoliticianController>()
-                                                      .getPoliticianDetailRequest(
-                                                          homeController
-                                                              .findYourBallotListing![index]
-                                                              .candidates![dindex]
-                                                              .politicianDetail!
-                                                              .id!,
-                                                          isPrivate: homeController
-                                                                      .findYourBallotListing![index]
-                                                                      .candidates![dindex]
-                                                                      .politicianDetail!
-                                                                      .page
-                                                                      ?.createdBy !=
-                                                                  Get.find<UserController>()
-                                                                      .userModel
-                                                                      .value
-                                                                      .id
-                                                              ? false
-                                                              : true);
-                                                  Get.toNamed(
-                                                    routeHomePoliticianProfile,
-                                                    arguments: [
-                                                      (homeController
-                                                                  .findYourBallotListing![index]
-                                                                  .candidates![dindex]
-                                                                  .politicianDetail!
-                                                                  .page!
-                                                                  .createdBy !=
-                                                              Get.find<UserController>()
-                                                                  .userModel
-                                                                  .value
-                                                                  .id)
-                                                          ? false
-                                                          : true,
-                                                      false
-                                                    ],
-                                                  );
+                                                  // Get.find<PoliticianController>()
+                                                  //     .getPoliticianDetailRequest(
+                                                  //         homeController
+                                                  //             .findYourBallotListing![index]
+                                                  //             .candidates![dindex]
+                                                  //             .politicianDetail!
+                                                  //             .id!,
+                                                  //         isPrivate: homeController
+                                                  //                     .findYourBallotListing![index]
+                                                  //                     .candidates![dindex]
+                                                  //                     .politicianDetail!
+                                                  //                     .page
+                                                  //                     ?.createdBy !=
+                                                  //                 Get.find<UserController>()
+                                                  //                     .userModel
+                                                  //                     .value
+                                                  //                     .id
+                                                  //             ? false
+                                                  //             : true);
+                                                  // Get.toNamed(
+                                                  //   routeHomePoliticianProfile,
+                                                  //   arguments: [
+                                                  //     (homeController
+                                                  //                 .findYourBallotListing![index]
+                                                  //                 .candidates![dindex]
+                                                  //                 .politicianDetail!
+                                                  //                 .page!
+                                                  //                 .createdBy !=
+                                                  //             Get.find<UserController>()
+                                                  //                 .userModel
+                                                  //                 .value
+                                                  //                 .id)
+                                                  //         ? false
+                                                  //         : true,
+                                                  //     false
+                                                  //   ],
+                                                  // );
                                                 } else {
                                                   homeController.updateCompareList(homeController
                                                       .findYourBallotListing![index]

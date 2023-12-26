@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -343,6 +345,7 @@ class NewsFeedWidget extends StatelessWidget {
                   : false,
           removeController: true);
     } else if (globalTimelineModel?.page?.pageableType == PageTypeEnums.Politician.name) {
+      ///todo----
       Get.find<DiscoverSearchController>().goToPoliticiansDetailsScreen(
           globalTimelineModel!.page!.pageableId!, globalTimelineModel!.page!.id!,
           isPublicView:

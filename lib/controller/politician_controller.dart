@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
@@ -29,6 +30,7 @@ import 'package:select_elect/model/local/add_politician/professional_exp_model.d
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model.dart';
 import 'package:select_elect/model/local/admin_model.dart';
+import 'package:select_elect/model/local/history_models/politician_history_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/politician_repository.dart';
@@ -88,10 +90,14 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
 
   GlobalPaginationModel? timelinePagination = GlobalPaginationModel();
   GlobalPaginationModel? myTimelinePagination = GlobalPaginationModel();
+  ScrollController myTimelineScrollController = ScrollController();
   List<GlobalTimelineModel>? myTimelineListing;
   List<GlobalTimelineModel>? timelineListing;
 
   RxInt currentPoliticianId = 0.obs;
+
+  ///politician hierarchy list
+  List<PoliticianHistoryModel> politicianDetailList = [];
 
   @override
   void onInit() {
@@ -105,15 +111,56 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     super.onInit();
   }
 
-  ///update profile privacy function
-  ///
-  updateProfilePrivacy(bool value) {
-    isProfilePublic.value = value;
-    update();
+  goToMyPoliticianDetailScreen(
+    bool isPublicView,
+    int politicianId,
+  ) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    await getPoliticianDetailRequest(politicianId, isPrivate: isPublicView == false ? true : false);
+    Util.dismiss();
+    if (politicianDetail != null) {
+      politicianDetailList.add(PoliticianHistoryModel(
+          politicianDetailModel: politicianDetail!,
+          profileScrollController: ScrollController(),
+          timelineScrollController: ScrollController(),
+          isSeeMoreAbout: false,
+          currentPositionModel: currentPositionStatus.value,
+          isPublicView: isPublicView,
+          isProfileScroll: false,
+          userId: politicianDetail!.page!.user!.id!,
+          pageId: politicianDetail!.page!.id,
+          politicianId: politicianId,
+          index: politicianDetailList.length));
+      getPoliticiansTimelineListing(politicianDetail!.page!.user!.id!,
+          isPrivate: isPublicView == false ? true : false);
+    }
+
+    addListenerToMyPoliticianTimelineScrolling(
+        politicianDetailList.length - 1, isPublicView == false ? true : false);
+    listenToMyPoliticianProfileScrollingState(politicianDetailList.length - 1);
+
+    Get.toNamed(routeHomePoliticianProfile, arguments: politicianDetailList.length - 1)!
+        .then((value) {
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (Get.isRegistered<PoliticianController>()) {
+          politicianDetailList.last.profileScrollController.dispose();
+          politicianDetailList.last.timelineScrollController.dispose();
+          politicianDetailList.removeLast();
+          update();
+          if (politicianDetailList.isEmpty) {
+            Get.delete<PoliticianController>();
+          }
+        }
+      });
+    });
   }
 
-  ///adding listeners to listings
-  ///
+  ///update profile privacy function
+  ///not used anywhere
+  // updateProfilePrivacy(bool value) {
+  //   isProfilePublic.value = value;
+  //   update();
+  // }
 
   ///adding scrolling listener to my py politicians
   ///listing scroll controller
@@ -142,6 +189,38 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
           getFollowingPoliticiansListing(Get.find<UserController>().userModel.value.id!,
               updatePage: true);
         }
+      }
+    });
+  }
+
+  ///add Scrolling Listener to my politician Timeline
+
+  addListenerToMyPoliticianTimelineScrolling(int index, bool isPrivate) {
+    politicianDetailList[index].timelineScrollController.addListener(() {
+      if (politicianDetailList[index].timelineScrollController.position.maxScrollExtent ==
+          politicianDetailList[index].timelineScrollController.position.pixels) {
+        if (politicianDetailList[index].timelinePagination!.currentPage! <
+            politicianDetailList[index].timelinePagination!.lastPage!) {
+          getPoliticiansTimelineListing(
+              politicianDetailList[index].politicianDetailModel.page!.user!.id!,
+              isPrivate: isPrivate);
+        }
+      }
+    });
+  }
+
+  /// my politician profile Scrolling
+  listenToMyPoliticianProfileScrollingState(int index) {
+    politicianDetailList[index].profileScrollController.addListener(() {
+      if (politicianDetailList[index].profileScrollController.position.userScrollDirection ==
+          ScrollDirection.forward) {
+        politicianDetailList[index].isProfileScroll = false;
+        update();
+      }
+      if (politicianDetailList[index].profileScrollController.position.userScrollDirection ==
+          ScrollDirection.reverse) {
+        politicianDetailList[index].isProfileScroll = true;
+        update();
       }
     });
   }
@@ -1067,6 +1146,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   ///get timeline listing
   ///
   getPoliticiansTimelineListing(int id, {bool? updatePage = false, isPrivate = false}) async {
+    log("--->getTimeline");
     GeneralResponseModel? generalResponseModel = await CommonApiController()
         .getTimelineRequestForAllTypeOfPages(id,
             updatePage: updatePage,
@@ -1075,31 +1155,18 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     if (generalResponseModel != null) {
       if (generalResponseModel.data != null) {
         if (updatePage) {
-          timelineListing ??= [];
-          timelineListing!.addAll(List<GlobalTimelineModel>.from(
+          politicianDetailList.last.timelineListing ??= [];
+          politicianDetailList.last.timelineListing!.addAll(List<GlobalTimelineModel>.from(
                   generalResponseModel.data.map((element) => GlobalTimelineModel.fromJson(element)))
               .toList());
-          if (isPrivate!) {
-            myTimelineListing ??= [];
-            myTimelineListing!.addAll(List<GlobalTimelineModel>.from(generalResponseModel.data
-                .map((element) => GlobalTimelineModel.fromJson(element))).toList());
-          }
         } else {
-          timelineListing = List<GlobalTimelineModel>.from(
+          politicianDetailList.last.timelineListing = List<GlobalTimelineModel>.from(
                   generalResponseModel.data.map((element) => GlobalTimelineModel.fromJson(element)))
               .toList();
-          if (isPrivate!) {
-            myTimelineListing = List<GlobalTimelineModel>.from(generalResponseModel.data
-                .map((element) => GlobalTimelineModel.fromJson(element))).toList();
-          }
         }
-        if (isPrivate!) {
-          myTimelinePagination = generalResponseModel.globalPaginationModel;
-        }
-        timelinePagination = generalResponseModel.globalPaginationModel;
+        politicianDetailList.last.timelinePagination = generalResponseModel.globalPaginationModel;
       }
-      timelineListing ??= [];
-      myTimelineListing ??= [];
+      politicianDetailList.last.timelineListing ??= [];
       update();
     }
   }
