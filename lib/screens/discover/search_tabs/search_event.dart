@@ -12,18 +12,23 @@ import 'package:select_elect/utils/extra_function.dart';
 
 class SearchEvent extends StatelessWidget {
   final bool? isGeneral;
+
   const SearchEvent({super.key, this.isGeneral});
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<DiscoverSearchController>(builder: (discoverSearchController) {
+    return GetBuilder<DiscoverSearchController>(
+        builder: (discoverSearchController) {
       return Padding(
         padding: EdgeInsets.only(bottom: 46.h, left: 16.w, right: 16.w),
-        child: discoverSearchController.discoverSearchModel?.suggestedEvent == null
+        child: discoverSearchController.discoverSearchModel?.suggestedEvent ==
+                null
             ? const ListViewShimmer(
                 totalItems: 6,
               )
-            : (discoverSearchController.discoverSearchModel?.suggestedEvent?.isEmpty ?? true)
+            : (discoverSearchController
+                        .discoverSearchModel?.suggestedEvent?.isEmpty ??
+                    true)
                 ? const Align(
                     alignment: Alignment.center,
                     child: NoDataFound(
@@ -31,18 +36,21 @@ class SearchEvent extends StatelessWidget {
                       subTitle: "No event found against your search",
                     ))
                 : ListView.builder(
-                    itemCount:
-                        discoverSearchController.discoverSearchModel?.suggestedEvent?.length ?? 0,
+                    itemCount: discoverSearchController
+                            .discoverSearchModel?.suggestedEvent?.length ??
+                        0,
                     shrinkWrap: true,
                     physics: const ScrollPhysics(),
                     padding: EdgeInsets.zero,
                     itemBuilder: (context, index) {
                       GlobalEventModel event = discoverSearchController
-                          .discoverSearchModel!.suggestedEvent![index].eventModel!;
+                          .discoverSearchModel!
+                          .suggestedEvent![index]
+                          .eventModel!;
                       List<String> dateSplit = event.startDate!.split("-");
                       List<String> timeSplit = event.startTime!.split(":");
-                      DateTime date = DateTime(int.parse(dateSplit[0]), int.parse(dateSplit[1]),
-                          int.parse(dateSplit[2]));
+                      DateTime date = DateTime(int.parse(dateSplit[0]),
+                          int.parse(dateSplit[1]), int.parse(dateSplit[2]));
                       DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
                           int.parse(timeSplit[1]), int.parse(timeSplit[2]));
                       return CommonEventWidget(
@@ -50,22 +58,24 @@ class SearchEvent extends StatelessWidget {
                         margin: EdgeInsets.only(bottom: 12.h),
                         minusWidth: Get.width - 100.w,
                         eventImageWidth: double.infinity,
-                        imageUrl: discoverSearchController
-                                .discoverSearchModel?.suggestedEvent?[index].page?.profileImage ??
+                        imageUrl: discoverSearchController.discoverSearchModel
+                                ?.suggestedEvent?[index].page?.profileImage ??
                             "",
                         eventTitle: event.title!,
                         pageTitle: event.partyDetail?.name ?? "",
-                        location: discoverSearchController
-                                .discoverSearchModel?.suggestedEvent?[index].page?.address ??
+                        location: discoverSearchController.discoverSearchModel
+                                ?.suggestedEvent?[index].page?.address ??
                             "",
-                        dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
+                        dateTime:
+                            "Starts ${functionToFormatTheDate(date.toString(), [
                               dd,
                               " ",
                               M
                             ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
-                        hostName: "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
+                        hostName:
+                            "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                         buttonWidth: double.infinity,
-                        hostImageUrl: "",
+                        hostImageUrl: event.eventHost?.profileImage ?? "",
                         isPrivate: false,
                         onEventEdit: () {
                           ///TODO of event edit
@@ -73,15 +83,20 @@ class SearchEvent extends StatelessWidget {
                         isGoing: event.isGoing == true ? 1 : 0,
                         onGoingTap: () async {
                           bool? response = await Get.find<EventController>()
-                              .sendEventGoingRequest(event.id!, event.isGoing == true ? 0 : 1);
+                              .sendEventGoingRequest(
+                                  event.id!, event.isGoing == true ? 0 : 1);
                           if (response == true) {
-                            discoverSearchController.discoverSearchModel?.suggestedEvent![index]
-                                .eventModel!.isGoing = event.isGoing == true ? false : true;
+                            discoverSearchController
+                                .discoverSearchModel
+                                ?.suggestedEvent![index]
+                                .eventModel!
+                                .isGoing = event.isGoing == true ? false : true;
                             Get.find<EventController>().update();
                           }
                         },
                         onTap: () {
-                          discoverSearchController.goToEventDetailScreen(event.id!);
+                          discoverSearchController
+                              .goToEventDetailScreen(event.id!);
                         },
                       );
                     },

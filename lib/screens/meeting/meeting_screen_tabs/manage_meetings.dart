@@ -48,29 +48,36 @@ class ManageMeeting extends StatelessWidget {
                         if (meetingController.meetingDetails?.id !=
                             meetingController.globalMeetingList![index].id) {
                           meetingController.meetingDetails = null;
-                          meetingController
-                              .getMeetingDetails(meetingController.globalMeetingList![index].id!);
+                          meetingController.getMeetingDetails(
+                              meetingController.globalMeetingList![index].id!);
                         }
                         Get.toNamed(routeMeetingDetail);
                       },
                       child: CommonMeetingTile(
-                          isOnline: meetingController.globalMeetingList![index].meetingLink == null
+                          isOnline: meetingController
+                                      .globalMeetingList![index].meetingLink ==
+                                  null
                               ? false
                               : true,
-                          meetingTitle:
-                              meetingController.globalMeetingList![index].meetingAgenda ?? "",
-                          meetingLink: meetingController.globalMeetingList![index].meetingLink,
-                          venue:
-                              meetingController.globalMeetingList![index].meetingVenue?.address ??
-                                  "",
+                          meetingTitle: meetingController
+                                  .globalMeetingList![index].meetingAgenda ??
+                              "",
+                          meetingLink: meetingController
+                              .globalMeetingList![index].meetingLink,
+                          venue: meetingController.globalMeetingList![index]
+                                  .meetingVenue?.address ??
+                              "",
                           dateOrTime:
                               "Starts ${functionToFormatTheDate(meetingController.globalMeetingList![index].date ?? "", [
                                 "dd",
                                 " ",
                                 "M",
                               ])} at ${formatMeetingTime(meetingController.globalMeetingList![index].startTime ?? "00:00:00")}",
-                          imageUrl: "",
-                          hostName: "Host Name"),
+                          imageUrl: meetingController.globalMeetingList![index]
+                                  .meetingHost?.profileImage ??
+                              "",
+                          hostName:
+                              "${meetingController.globalMeetingList![index].meetingHost?.firstName ?? ""} ${meetingController.globalMeetingList![index].meetingHost?.lastName ?? ""}"),
                     );
                   },
                 ),

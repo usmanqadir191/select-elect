@@ -76,8 +76,14 @@ class UpcomingMeeting extends StatelessWidget {
                                 " ",
                                 "am",
                               ])}",
-                          imageUrl: "",
-                          hostName: "Host Name"),
+                          imageUrl: meetingController
+                              .pastMeetings?[index]
+                              .meetingHost?.profileImage ??
+                              "",
+                          hostName:
+                          "${meetingController
+                              .pastMeetings?[index].meetingHost?.firstName ?? ""} ${meetingController
+                              .pastMeetings?[index].meetingHost?.lastName ?? ""}"),
                     );
                   },
                 ),

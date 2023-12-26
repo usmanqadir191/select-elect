@@ -22,6 +22,7 @@ class GlobalMeetingModel {
   List<MeetingMembers>? volunteers;
   List<Medias>? attachments;
   EventVenue? meetingVenue;
+  UserGlobal? meetingHost;
   String? createdAt;
   String? updatedAt;
 
@@ -43,7 +44,8 @@ class GlobalMeetingModel {
       this.updatedAt,
       this.meetingVenue,
       this.volunteers,
-      this.attachments});
+      this.attachments,
+      this.meetingHost});
 
   GlobalMeetingModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -81,10 +83,14 @@ class GlobalMeetingModel {
         attachments?.add(Medias.fromJson(v));
       });
     }
-    meetingVenue =
-        json['meeting_venue'] != null ? EventVenue.fromJson(json['meeting_venue']) : null;
+    meetingVenue = json['meeting_venue'] != null
+        ? EventVenue.fromJson(json['meeting_venue'])
+        : null;
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    meetingHost = json['meeting_host'] != null
+        ? UserGlobal.fromJson(json['meeting_host'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -108,6 +114,7 @@ class GlobalMeetingModel {
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     data['meeting_venue'] = meetingVenue?.toJson();
+    data['meeting_host'] = meetingHost?.toJson();
     return data;
   }
 }
@@ -192,8 +199,9 @@ class MeetingMembers {
     isFollowed = json['is_followed'];
     isEndorsed = json['is_endorsed'];
     pageId = json['page_id'];
-    meetingsPivot =
-        json['meetings_pivot'] != null ? new MeetingsPivot.fromJson(json['meetings_pivot']) : null;
+    meetingsPivot = json['meetings_pivot'] != null
+        ? new MeetingsPivot.fromJson(json['meetings_pivot'])
+        : null;
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }

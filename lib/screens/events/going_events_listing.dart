@@ -80,9 +80,9 @@ class GoingEventsListing extends StatelessWidget {
                                 " ",
                                 M
                               ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
-                          hostName: "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
+                          hostName: "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                           buttonWidth: double.infinity,
-                          hostImageUrl: event.user?.profileImage ?? "",
+                          hostImageUrl: event.eventHost?.profileImage ?? "",
                           isPrivate: event.page?.createdBy ==
                               Get.find<UserController>().userModel.value.id,
                           onEventEdit: () {

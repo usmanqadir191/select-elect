@@ -35,7 +35,8 @@ class MyEvents extends StatelessWidget {
             else if (eventsController.eventsDataListing.last.events!.isEmpty)
               const Expanded(
                 child: NoDataFound(
-                    title: AppTexts.noEventsFound, subTitle: AppTexts.tapOnPlusToCreateEvent),
+                    title: AppTexts.noEventsFound,
+                    subTitle: AppTexts.tapOnPlusToCreateEvent),
               )
             else
               Expanded(
@@ -46,17 +47,19 @@ class MyEvents extends StatelessWidget {
                         isPublic: 0);
                   },
                   child: ListView.builder(
-                    controller: eventsController.eventsDataListing[index].eventsScrollController,
-                    itemCount: eventsController.eventsDataListing.last.events!.length,
+                    controller: eventsController
+                        .eventsDataListing[index].eventsScrollController,
+                    itemCount:
+                        eventsController.eventsDataListing.last.events!.length,
                     physics: const ClampingScrollPhysics(),
                     padding: EdgeInsets.only(bottom: 40.h),
                     itemBuilder: (context, index) {
-                      GlobalEventModel event =
-                          eventsController.eventsDataListing.last.events![index];
+                      GlobalEventModel event = eventsController
+                          .eventsDataListing.last.events![index];
                       List<String> dateSplit = event.startDate!.split("-");
                       List<String> timeSplit = event.startTime!.split(":");
-                      DateTime date = DateTime(int.parse(dateSplit[0]), int.parse(dateSplit[1]),
-                          int.parse(dateSplit[2]));
+                      DateTime date = DateTime(int.parse(dateSplit[0]),
+                          int.parse(dateSplit[1]), int.parse(dateSplit[2]));
                       DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
                           int.parse(timeSplit[1]), int.parse(timeSplit[2]));
                       return GestureDetector(
@@ -71,15 +74,17 @@ class MyEvents extends StatelessWidget {
                           eventTitle: event.title!,
                           pageTitle: event.partyDetail?.name ?? "",
                           location: event.eventVenue?.address ?? "",
-                          dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
+                          dateTime:
+                              "Starts ${functionToFormatTheDate(date.toString(), [
                                 dd,
                                 " ",
                                 M
                               ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
-                          hostName: "${event.user?.firstName ?? ""} ${event.user?.lastName ?? ""}",
+                          hostName:
+                              "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                           buttonWidth: double.infinity,
-                          hostImageUrl: event.user?.profileImage ?? "",
-                          isPrivate: event.page?.createdBy ==
+                          hostImageUrl: event.eventHost?.profileImage ?? "",
+                          isPrivate: event.eventHost?.id ==
                               Get.find<UserController>().userModel.value.id,
                           onEventEdit: () {
                             ///TODO of event edit
