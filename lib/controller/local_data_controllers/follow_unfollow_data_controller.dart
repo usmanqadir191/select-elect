@@ -18,12 +18,14 @@ import 'package:select_elect/statisticsReflectionFunctions/party_follow_unfollow
 import 'package:select_elect/statisticsReflectionFunctions/politician_follow_unfollow_reflection_functions.dart';
 import 'package:select_elect/statisticsReflectionFunctions/user_follow_unfollow_functions.dart';
 
-class FollowUnFollowDataController extends GetxController implements GetxService {
+class FollowUnFollowDataController extends GetxController
+    implements GetxService {
   followUnFollowOnTap(UserGlobal user, FollowablePlaces followablePlace,
-      {PageTypeEnums? pageType = PageTypeEnums.Politician, bool? isGeneralSearch = false}) async {
+      {PageTypeEnums? pageType = PageTypeEnums.Politician,
+      bool? isGeneralSearch = false}) async {
     if (user.isFollowed == true) {
-      await unFollowOnTap(
-          user, Get.find<UserController>().userModel.value.id!, followablePlace, pageType!,
+      await unFollowOnTap(user, Get.find<UserController>().userModel.value.id!,
+          followablePlace, pageType!,
           isGeneralSearch: isGeneralSearch);
     } else {
       await followOnTap(
@@ -39,13 +41,17 @@ class FollowUnFollowDataController extends GetxController implements GetxService
   ///Follow on tap
   ///
   /// on tap function of follow button
-  followOnTap(UserGlobal user, int followerId, FollowablePlaces followablePlace, PageTypeEnums type,
+  followOnTap(UserGlobal user, int followerId, FollowablePlaces followablePlace,
+      PageTypeEnums type,
       {bool? isGeneralSearch = false}) async {
     GeneralResponseModel? generalResponseModel =
-        await Get.find<CommonApiController>().followRequest(user.id!, followerId);
+        await Get.find<CommonApiController>()
+            .followRequest(user.id!, followerId);
+
     try {
       if (generalResponseModel?.status?.success == true) {
-        followEffect(followablePlace, user, type);
+        followEffect(followablePlace, user, type,
+            UserGlobal.fromJson(generalResponseModel!.data));
       }
     } catch (e) {
       log("exception in follow => ${e.toString()}");
@@ -54,45 +60,51 @@ class FollowUnFollowDataController extends GetxController implements GetxService
 
   ///function to handle follow effect anywhere from the app
   ///
-  followEffect(FollowablePlaces followablePlace, UserGlobal user, PageTypeEnums pageType) {
+  followEffect(FollowablePlaces followablePlace, UserGlobal user,
+      PageTypeEnums pageType, UserGlobal response) {
     if (pageType == PageTypeEnums.Politician) {
-      PoliticianFollowUnfollowReflectionFunctions.followUnfollowEffectOnPoliticians(
-          followablePlace, user,
-          isUnfollow: false);
+      PoliticianFollowUnfollowReflectionFunctions
+          .followUnfollowEffectOnPoliticians(followablePlace, user, response,
+              isUnfollow: false);
       update();
     } else if (pageType == PageTypeEnums.Political_Party) {
-      PartyFollowUnfollowReflectionFunctions.followUnfollowEffectOnParties(followablePlace, user,
+      PartyFollowUnfollowReflectionFunctions.followUnfollowEffectOnParties(
+          followablePlace, user, response,
           isUnfollow: false);
       update();
     } else if (pageType == PageTypeEnums.Organization) {
-      OrganizationFollowUnfollowReflectionFunctions.followUnfollowEffectOnOrganizations(
-          followablePlace, user,
-          isUnfollow: false);
+      OrganizationFollowUnfollowReflectionFunctions
+          .followUnfollowEffectOnOrganizations(followablePlace, user, response,
+              isUnfollow: false);
       update();
     } else if (pageType == PageTypeEnums.Business) {
       BusinessFollowUnfollowReflectionFunctions.followUnfollowEffectOnBusiness(
-          followablePlace, user,
+          followablePlace, user, response,
           isUnfollow: false);
       update();
     } else if (pageType == PageTypeEnums.User) {
-      UserFollowUnfollowReflectionFunctions.followUnfollowEffectOnUsers(followablePlace, user,
+      UserFollowUnfollowReflectionFunctions.followUnfollowEffectOnUsers(
+          followablePlace, user, response,
           isUnfollow: false);
       update();
     } else if (followablePlace == FollowablePlaces.newsFeedListing) {
       log("news feed followable place");
       try {
-        PoliticianFollowUnfollowReflectionFunctions.followUnfollowEffectOnPoliticians(
-            followablePlace, user,
+        PoliticianFollowUnfollowReflectionFunctions
+            .followUnfollowEffectOnPoliticians(followablePlace, user, response,
+                isUnfollow: false);
+        PartyFollowUnfollowReflectionFunctions.followUnfollowEffectOnParties(
+            followablePlace, user, response,
             isUnfollow: false);
-        PartyFollowUnfollowReflectionFunctions.followUnfollowEffectOnParties(followablePlace, user,
-            isUnfollow: false);
-        OrganizationFollowUnfollowReflectionFunctions.followUnfollowEffectOnOrganizations(
-            followablePlace, user,
-            isUnfollow: false);
-        BusinessFollowUnfollowReflectionFunctions.followUnfollowEffectOnBusiness(
-            followablePlace, user,
-            isUnfollow: false);
-        UserFollowUnfollowReflectionFunctions.followUnfollowEffectOnUsers(followablePlace, user,
+        OrganizationFollowUnfollowReflectionFunctions
+            .followUnfollowEffectOnOrganizations(
+                followablePlace, user, response,
+                isUnfollow: false);
+        BusinessFollowUnfollowReflectionFunctions
+            .followUnfollowEffectOnBusiness(followablePlace, user, response,
+                isUnfollow: false);
+        UserFollowUnfollowReflectionFunctions.followUnfollowEffectOnUsers(
+            followablePlace, user, response,
             isUnfollow: false);
       } catch (e) {
         log("Exception in follow reflection for news feed => ${e.toString()}");
@@ -106,15 +118,20 @@ class FollowUnFollowDataController extends GetxController implements GetxService
 
   /// unfollow on tap
   ///
-  unFollowOnTap(
-      UserGlobal user, int unFollowerId, FollowablePlaces followablePlace, PageTypeEnums type,
+  unFollowOnTap(UserGlobal user, int unFollowerId,
+      FollowablePlaces followablePlace, PageTypeEnums type,
       {bool? isGeneralSearch = false}) async {
     GeneralResponseModel? generalResponseModel =
-        await Get.find<CommonApiController>().unfollowRequest(user.id!, unFollowerId);
-    log("before try");
+        await Get.find<CommonApiController>()
+            .unfollowRequest(user.id!, unFollowerId);
     try {
       if (generalResponseModel?.status?.success == true) {
-        unFollowEffect(followablePlace, user, type);
+        unFollowEffect(
+          followablePlace,
+          user,
+          UserGlobal.fromJson(generalResponseModel!.data),
+          type,
+        );
         update();
       }
     } catch (e) {
@@ -124,28 +141,31 @@ class FollowUnFollowDataController extends GetxController implements GetxService
 
   ///function to handle unfollow effect anywhere from the app
   ///
-  unFollowEffect(FollowablePlaces followablePlace, UserGlobal user, PageTypeEnums pageType) {
+  unFollowEffect(FollowablePlaces followablePlace, UserGlobal user,
+      UserGlobal response, PageTypeEnums pageType) {
     if (pageType == PageTypeEnums.Politician) {
-      PoliticianFollowUnfollowReflectionFunctions.followUnfollowEffectOnPoliticians(
-          followablePlace, user,
-          isUnfollow: true);
+      PoliticianFollowUnfollowReflectionFunctions
+          .followUnfollowEffectOnPoliticians(followablePlace, user, response,
+              isUnfollow: true);
       update();
     } else if (pageType == PageTypeEnums.Political_Party) {
-      PartyFollowUnfollowReflectionFunctions.followUnfollowEffectOnParties(followablePlace, user,
+      PartyFollowUnfollowReflectionFunctions.followUnfollowEffectOnParties(
+          followablePlace, user, response,
           isUnfollow: true);
       update();
     } else if (pageType == PageTypeEnums.Organization) {
-      OrganizationFollowUnfollowReflectionFunctions.followUnfollowEffectOnOrganizations(
-          followablePlace, user,
-          isUnfollow: true);
+      OrganizationFollowUnfollowReflectionFunctions
+          .followUnfollowEffectOnOrganizations(followablePlace, user, response,
+              isUnfollow: true);
       update();
     } else if (pageType == PageTypeEnums.Business) {
       BusinessFollowUnfollowReflectionFunctions.followUnfollowEffectOnBusiness(
-          followablePlace, user,
+          followablePlace, user, response,
           isUnfollow: true);
       update();
     } else if (pageType == PageTypeEnums.User) {
-      UserFollowUnfollowReflectionFunctions.followUnfollowEffectOnUsers(followablePlace, user,
+      UserFollowUnfollowReflectionFunctions.followUnfollowEffectOnUsers(
+          followablePlace, user, response,
           isUnfollow: true);
       update();
     }
@@ -161,8 +181,8 @@ class FollowUnFollowDataController extends GetxController implements GetxService
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Likers.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>().getStatesListing(page.id!,
+        action: StatesEnums.Likers.name, type: PageTypeEnums.User.name);
     Get.find<StatesController>().getStatesListing(page.id!,
         action: StatesEnums.Volunteers.name, type: PageTypeEnums.Page.name);
     Get.find<StatesController>().getStatesListing(page.user!.id!,
@@ -189,8 +209,8 @@ class FollowUnFollowDataController extends GetxController implements GetxService
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
+    Get.find<StatesController>().getStatesListing(page.id!,
+        action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
     if (Get.find<PartyController>().isParty.isTrue) {
       Get.find<StatesController>().getStatesListing(page.user!.id!,
           action: StatesEnums.Endorsements.name, type: PageTypeEnums.User.name);
@@ -223,8 +243,8 @@ class FollowUnFollowDataController extends GetxController implements GetxService
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
     Get.find<StatesController>().getStatesListing(page.user!.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
-    Get.find<StatesController>()
-        .getStatesListing(page.id!, action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
+    Get.find<StatesController>().getStatesListing(page.id!,
+        action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
     Get.toNamed(
       routeViewVendorStats,
       arguments: isPrivate,

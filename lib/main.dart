@@ -36,8 +36,6 @@ class MyApp extends StatelessWidget {
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: ScreenUtilInit(
-          // designSize: Size(MediaQuery.of(context).size.width,
-          //     MediaQuery.of(context).size.height),
           splitScreenMode: true,
           builder: (context, child) {
             final easyLoading = EasyLoading.init();
@@ -46,8 +44,8 @@ class MyApp extends StatelessWidget {
               builder: (context, child) {
                 ScreenUtil.init(
                   context,
-                  designSize:
-                      Size(MediaQuery.of(context).size.width, MediaQuery.of(context).size.height),
+                  designSize: Size(MediaQuery.of(context).size.width,
+                      MediaQuery.of(context).size.height),
                 );
                 child = easyLoading(context, child);
                 Util.setEasyLoading();

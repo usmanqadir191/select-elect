@@ -15,31 +15,32 @@ class PartyFollowUnfollowReflectionFunctions {
   ///main function to reflect the impact of follow or unfollow action
   ///
   static followUnfollowEffectOnParties(
-      FollowablePlaces followablePlace, UserGlobal user,
+      FollowablePlaces followablePlace, UserGlobal user, UserGlobal response,
       {bool? isUnfollow = false}) {
     if (isUnfollow!) {
-      partyUnfollowEffectOnGeneralSearch(user);
-      partyUnfollowEffectFromDiscoverSeeAll(user);
-      partyUnfollowEffectOnDiscover(user);
-      unfollowEffectOnNewsFeed(user);
+      partyUnfollowEffectOnGeneralSearch(user, response);
+      partyUnfollowEffectFromDiscoverSeeAll(user, response);
+      partyUnfollowEffectOnDiscover(user, response);
+      unfollowEffectOnNewsFeed(user, response);
       UserFollowUnfollowReflectionFunctions
-          .followUnFollowEffectOnUSerFollowingsList(user, isUnfollow: true);
+          .followUnFollowEffectOnUSerFollowingsList(user, response,
+              isUnfollow: true);
       unfollowEffectOnFollowedParties(user);
-      unfollowEffectOnPartyProfileDetails(user);
+      unfollowEffectOnPartyProfileDetails(user, response);
     } else {
       if (followablePlace == FollowablePlaces.generalSearch ||
           Get.find<DiscoverSearchController>().isGeneralSearch.isTrue) {
-        partyFollowEffectOnGeneralSearch(user);
+        partyFollowEffectOnGeneralSearch(user, response);
       } else {
         partyFollowEffectOnDiscoverSearch(user);
       }
       partyFollowEffectOnDiscoverSeeAll(user);
       partyFollowEffectOnDiscoverMain(user);
       UserFollowUnfollowReflectionFunctions
-          .followUnFollowEffectOnUSerFollowingsList(user);
-      followEffectOnNewsFeed(user.id!);
+          .followUnFollowEffectOnUSerFollowingsList(user, response);
+      followEffectOnNewsFeed(user.id!, response);
       followEffectOnFollowedParties(user);
-      followEffectOnPartyProfileDetails(user);
+      followEffectOnPartyProfileDetails(user, response);
     }
   }
 
@@ -48,7 +49,8 @@ class PartyFollowUnfollowReflectionFunctions {
 
   ///party unfollow effect from general search
   ///
-  static partyUnfollowEffectOnGeneralSearch(UserGlobal user) {
+  static partyUnfollowEffectOnGeneralSearch(
+      UserGlobal user, UserGlobal response) {
     log("unfollow general search");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
@@ -56,9 +58,7 @@ class PartyFollowUnfollowReflectionFunctions {
         ?.every((element) {
       log("un follow in general search every");
       if (element.page?.user?.id == user.id) {
-        element.page?.user?.isFollowed = false;
-        element.page?.user?.followersCount =
-            (element.page?.user?.followersCount ?? 0) - 1;
+        element.page?.user = response;
       }
       discoverSearchController.update();
       return true;
@@ -67,22 +67,19 @@ class PartyFollowUnfollowReflectionFunctions {
 
   ///unfollow effect on party details
   ///
-  static unfollowEffectOnPartyProfileDetails(UserGlobal user) {
+  static unfollowEffectOnPartyProfileDetails(
+      UserGlobal user, UserGlobal response) {
     log("unfollow profile details");
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
-      log("followers count => ${partyController.partyDetail?.page?.user?.followersCount}");
-      partyController.partyDetail?.page?.user?.isFollowed = false;
-      partyController.partyDetail?.page?.user?.followersCount =
-          (partyController.partyDetail?.page?.user?.followersCount ?? 0) - 1;
-      log("followers count => ${partyController.partyDetail?.page?.user?.followersCount}");
+      partyController.partyDetail?.page?.user = response;
       partyController.update();
     }
   }
 
   ///unfollow effect on discover main, and discover search screen
   ///
-  static partyUnfollowEffectOnDiscover(UserGlobal user) {
+  static partyUnfollowEffectOnDiscover(UserGlobal user, UserGlobal response) {
     log("unfollow on discover");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
@@ -92,9 +89,7 @@ class PartyFollowUnfollowReflectionFunctions {
       if (discoverSearchController.discoverMainModel!.suggestedParties!.length <
           10) {
         Page? page = user.page;
-        page?.user = user;
-        page?.user?.isFollowed = false;
-        page?.user?.followersCount = (page.user?.followersCount ?? 0) - 1;
+        page?.user = response;
         discoverSearchController.discoverMainModel?.suggestedParties
             ?.add(DiscoverPartyModel(
           details: GlobalVendorModel(id: page?.pageableId),
@@ -119,7 +114,8 @@ class PartyFollowUnfollowReflectionFunctions {
 
   ///party unfollow effect discover see all parties
   ///
-  static partyUnfollowEffectFromDiscoverSeeAll(UserGlobal user) {
+  static partyUnfollowEffectFromDiscoverSeeAll(
+      UserGlobal user, UserGlobal response) {
     log("unfollow on discover see all");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
@@ -130,9 +126,7 @@ class PartyFollowUnfollowReflectionFunctions {
           discoverSearchController.suggestedPartiesPagination.currentPage! *
               10) {
         Page? page = user.page;
-        page?.user = user;
-        page?.user?.followersCount = (page.user?.followersCount ?? 0) - 1;
-        page?.user?.isFollowed = false;
+        page?.user = response;
         discoverSearchController.suggestedPartiesListing!
             .add(DiscoverPartyModel(
           details: GlobalVendorModel(id: page?.pageableId),
@@ -145,13 +139,12 @@ class PartyFollowUnfollowReflectionFunctions {
 
   ///check for unfollow effect in news feed if user
   ///unfollow a party which exits in user's newsfeed
-  static unfollowEffectOnNewsFeed(UserGlobal user) {
+  static unfollowEffectOnNewsFeed(UserGlobal user, UserGlobal response) {
     log("unfollow on news feed");
     HomeController homeController = Get.find<HomeController>();
     homeController.newsFeedListing?.every((element) {
       if (element.user?.id == user.id) {
-        element.user?.isFollowed = false;
-        element.user?.followersCount = (element.user?.followersCount ?? 0) - 1;
+        element.user = response;
       }
       homeController.update();
       return true;
@@ -174,7 +167,8 @@ class PartyFollowUnfollowReflectionFunctions {
 
   ///party follow effect on discover search
   ///
-  static partyFollowEffectOnGeneralSearch(UserGlobal user) {
+  static partyFollowEffectOnGeneralSearch(
+      UserGlobal user, UserGlobal response) {
     log("follow on general search");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
@@ -182,9 +176,7 @@ class PartyFollowUnfollowReflectionFunctions {
         ?.every((element) {
       log("in general search every");
       if (element.page?.user?.id == user.id) {
-        element.page?.user?.isFollowed = true;
-        element.page?.user?.followersCount =
-            (element.page?.user?.followersCount ?? 0) + 1;
+        element.page?.user = response;
       }
       return true;
     });
@@ -227,13 +219,12 @@ class PartyFollowUnfollowReflectionFunctions {
 
   ///check for follow effect in news feed if user
   ///follow a party which exits in user's newsfeed
-  static followEffectOnNewsFeed(int followId) {
+  static followEffectOnNewsFeed(int followId, UserGlobal response) {
     log("follow effect on news feed");
     HomeController homeController = Get.find<HomeController>();
     homeController.newsFeedListing?.every((element) {
       if (element.user?.id == followId) {
-        element.user?.isFollowed = true;
-        element.user?.followersCount = (element.user?.followersCount ?? 0) + 1;
+        element.user = response;
       }
       homeController.update();
       return true;
@@ -254,13 +245,12 @@ class PartyFollowUnfollowReflectionFunctions {
 
   ///follow effect on parties details
   ///
-  static followEffectOnPartyProfileDetails(UserGlobal user) {
+  static followEffectOnPartyProfileDetails(
+      UserGlobal user, UserGlobal response) {
     log("follow effect on party profile details");
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
-      partyController.partyDetail?.page?.user?.isFollowed = true;
-      partyController.partyDetail?.page?.user?.followersCount =
-          (partyController.partyDetail?.page?.user?.followersCount ?? 0) + 1;
+      partyController.partyDetail?.page?.user = response;
       partyController.update();
     }
   }
