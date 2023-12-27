@@ -29,15 +29,14 @@ class PoliticalExperienceScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 onLeadingTap: () {
-                  if (politiciansController.localPoliticianModel.value
-                          .isAddingPoliticalExperience ==
+                  if (politiciansController
+                          .localPoliticianModel.value.isAddingPoliticalExperience ==
                       true) {
-                    politiciansController.localPoliticianModel.value
-                        .isAddingPoliticalExperience = false;
+                    politiciansController.localPoliticianModel.value.isAddingPoliticalExperience =
+                        false;
                     politiciansController.update();
                   } else {
-                    politiciansController.localPoliticianModel.value =
-                        AddPoliticianMD();
+                    politiciansController.localPoliticianModel.value = AddPoliticianMD();
                     politiciansController.localPoliticalExperience.value =
                         PoliticalExperienceModel();
                     politiciansController.update();
@@ -47,7 +46,8 @@ class PoliticalExperienceScreen extends StatelessWidget {
                 showBackButton: true,
                 centerTitle: false,
                 title: showAppBar == true
-                    ? politiciansController.politicianDetail?.page?.displayName
+                    ? politiciansController
+                        .politicianDetailList.last.politicianDetailModel?.page?.displayName
                     : null)
             : null,
         body: Padding(
@@ -65,42 +65,39 @@ class PoliticalExperienceScreen extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.politicalExperience,
-                      style: AppTextStyle.headingsH5
-                          .copyWith(fontSize: 24.sp, height: 1.6),
+                      style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
                     ),
                   ],
                 ),
                 WidgetSpacer(
                   height: 8.h,
                 ),
-                if (politiciansController.localPoliticianModel.value
-                        .isAddingPoliticalExperience ==
+                if (politiciansController.localPoliticianModel.value.isAddingPoliticalExperience ==
                     true)
                   const AddPoliticalExperienceForm()
-                else if (politiciansController
-                            .localPoliticianModel.value.politicalExperiences !=
+                else if (politiciansController.localPoliticianModel.value.politicalExperiences !=
                         null &&
-                    politiciansController.localPoliticianModel.value
-                            .politicalExperiences?.isEmpty !=
+                    politiciansController
+                            .localPoliticianModel.value.politicalExperiences?.isEmpty !=
                         true)
                   ListView.builder(
-                      itemCount: (politiciansController.localPoliticianModel
-                                  .value.politicalExperiences?.length ??
+                      itemCount: (politiciansController
+                                  .localPoliticianModel.value.politicalExperiences?.length ??
                               0) +
                           1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         if (index ==
-                            politiciansController.localPoliticianModel.value
-                                .politicalExperiences?.length) {
+                            politiciansController
+                                .localPoliticianModel.value.politicalExperiences?.length) {
                           return AddMoreWidget(
                             title: AppTexts.addExperience,
                             onPressed: () {
-                              politiciansController.localPoliticianModel.value
-                                  .isAddingPoliticalExperience = true;
-                              politiciansController.localPoliticalExperience
-                                  .value = PoliticalExperienceModel();
+                              politiciansController
+                                  .localPoliticianModel.value.isAddingPoliticalExperience = true;
+                              politiciansController.localPoliticalExperience.value =
+                                  PoliticalExperienceModel();
                               politiciansController.positionController.clear();
                               politiciansController.update();
                               politiciansController.update();
@@ -111,37 +108,27 @@ class PoliticalExperienceScreen extends StatelessWidget {
                             badge: getBadge(
                                 politiciansController.localPoliticianModel.value
                                     .politicalExperiences![index].endYear!,
-                                politiciansController
-                                        .localPoliticianModel
-                                        .value
-                                        .politicalExperiences![index]
-                                        .wasElected ??
+                                politiciansController.localPoliticianModel.value
+                                        .politicalExperiences![index].wasElected ??
                                     false),
                             showActions: true,
                             politicalExperienceModel: politiciansController
-                                .localPoliticianModel
-                                .value
-                                .politicalExperiences![index],
+                                .localPoliticianModel.value.politicalExperiences![index],
                             removeOnTap: () {
-                              Util.deletePoliticianPage(
-                                  AppTexts.recordDeleteWaningHeading,
+                              Util.deletePoliticianPage(AppTexts.recordDeleteWaningHeading,
                                   "${politiciansController.localPoliticianModel.value.politicalExperiences![index].position?.positionName} ${AppTexts.recordDeleteWaningDetail}",
                                   () {
                                 Get.back();
                                 politiciansController.deleteExperiencesRequest(
                                     "political",
-                                    politiciansController
-                                        .localPoliticianModel
-                                        .value
-                                        .politicalExperiences![index]
-                                        .id!);
+                                    politiciansController.localPoliticianModel.value
+                                        .politicalExperiences![index].id!);
                               });
                             },
                             editOnTap: () {
-                              politiciansController
-                                  .dataAssignmentToEditUpdatePoliticalExperience(
-                                      politiciansController.localPoliticianModel
-                                          .value.politicalExperiences![index]);
+                              politiciansController.dataAssignmentToEditUpdatePoliticalExperience(
+                                  politiciansController
+                                      .localPoliticianModel.value.politicalExperiences![index]);
                             },
                           );
                         }
@@ -149,15 +136,15 @@ class PoliticalExperienceScreen extends StatelessWidget {
                 else
                   AddDetailPlaceHolder(
                     onPressed: () {
-                      politiciansController.localPoliticianModel.value
-                          .isAddingPoliticalExperience = true;
+                      politiciansController.localPoliticianModel.value.isAddingPoliticalExperience =
+                          true;
                       politiciansController.update();
                     },
                     title: AppTexts.addPositions,
                   ),
                 WidgetSpacer(
-                  height: politiciansController.localPoliticianModel.value
-                              .isAddingPoliticalExperience ==
+                  height: politiciansController
+                              .localPoliticianModel.value.isAddingPoliticalExperience ==
                           true
                       ? 70.h
                       : 40.h,

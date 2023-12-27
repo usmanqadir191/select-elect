@@ -60,8 +60,8 @@ class BusinessScreen extends StatelessWidget {
                     color: AppColors.background,
                     child: const TabBarView(
                       children: [
-                        BusinessListing(),
                         FollowingVendorsListing(),
+                        BusinessListing(),
                       ],
                     ),
                   ),

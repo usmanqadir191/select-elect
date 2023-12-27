@@ -102,8 +102,10 @@ class VolunteerInfo extends StatelessWidget {
                                   Get.put(CommonApiController());
                                   Get.find<CommonApiController>().acceptOrRejectVolunteerRequest(
                                       Get.find<PoliticianController>()
-                                              .myProfileDetails
-                                              ?.page
+                                              .politicianDetailList
+                                              .last
+                                              .politicianDetailModel
+                                              .page
                                               ?.id
                                               .toString() ??
                                           "",
@@ -133,8 +135,10 @@ class VolunteerInfo extends StatelessWidget {
                                           Get.find<CommonApiController>()
                                               .acceptOrRejectVolunteerRequest(
                                                   Get.find<PoliticianController>()
-                                                          .myProfileDetails
-                                                          ?.page
+                                                          .politicianDetailList
+                                                          .last
+                                                          .politicianDetailModel
+                                                          .page
                                                           ?.id
                                                           .toString() ??
                                                       "",

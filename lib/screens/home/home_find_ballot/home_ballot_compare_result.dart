@@ -131,13 +131,12 @@ class HomeBallotCompareResult extends StatelessWidget {
                                         Get.find<UserController>().userModel.value.id
                                     ? false.obs
                                     : true.obs));
-                            Get.find<PoliticianController>().politicianDetail = null;
+
                             Get.find<PoliticianController>().update();
                             Get.find<PoliticianController>().currentPoliticianId.value =
                                 homeController.compareResult.last.id!;
                             Get.find<PoliticianController>().currentPageId.value =
                                 homeController.compareResult.last.page!.id!;
-                            Get.find<PoliticianController>().politicianDetail = null;
 
                             Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
                               homeController.compareResult.last.page!.createdBy! !=

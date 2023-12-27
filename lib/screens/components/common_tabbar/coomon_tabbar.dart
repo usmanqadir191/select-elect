@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 
@@ -17,8 +17,7 @@ Widget commonTabBar(
     decoration: BoxDecoration(
         color: AppColors.white,
         border: Border(
-          bottom:
-              BorderSide(width: 2, color: AppColors.primary.withOpacity(0.04)),
+          bottom: BorderSide(width: 2, color: AppColors.primary.withOpacity(0.04)),
         ),
         boxShadow: showShadow == true
             ? [
@@ -39,10 +38,8 @@ Widget commonTabBar(
       labelColor: AppColors.primary,
       tabAlignment: isScrollable == true ? TabAlignment.start : null,
       unselectedLabelColor: AppColors.generalSecondary,
-      labelPadding:
-          padding ?? EdgeInsets.symmetric(horizontal: 9.w, vertical: 8.h),
-      labelStyle: AppTextStyle.bodySmallMedium
-          .copyWith(color: AppColors.primary, fontSize: 15.sp),
+      labelPadding: padding ?? EdgeInsets.symmetric(horizontal: 9.w, vertical: 8.h),
+      labelStyle: AppTextStyle.bodySmallMedium.copyWith(color: AppColors.primary, fontSize: 15.sp),
       unselectedLabelStyle: AppTextStyle.bodySmallRegular
           .copyWith(color: AppColors.generalSecondary, fontSize: 15.sp),
       tabs: tabs,

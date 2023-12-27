@@ -279,8 +279,7 @@ class CompareData extends StatelessWidget {
                                                           .politicianDetail!
                                                           .page!
                                                           .id!;
-                                                  Get.find<PoliticianController>()
-                                                      .politicianDetail = null;
+
                                                   // Get.find<PoliticianController>()
                                                   //     .getPoliticianDetailRequest(
                                                   //         homeController

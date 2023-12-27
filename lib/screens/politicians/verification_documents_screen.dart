@@ -27,9 +27,9 @@ class VerificationDocumentsScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 showBackButton: true,
-                title:
-                    politiciansController.politicianDetail?.page?.displayName ??
-                        "",
+                title: politiciansController
+                        .politicianDetailList.last.politicianDetailModel.page?.displayName ??
+                    "",
                 centerTitle: false)
             : null,
         body: SingleChildScrollView(
@@ -50,8 +50,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         showAppBar == false
                             ? AppTexts.verifyDocuments
                             : AppTexts.verifyDocumentsChooseOne,
-                        style: AppTextStyle.headingsH5
-                            .copyWith(fontSize: 24.sp, height: 1.6),
+                        style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -63,28 +62,23 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 ),
                 CommonRadioTile(
                   height: 28.h,
-                  selectedValue: politiciansController
-                          .localVerificationModel.value.documentType ??
-                      "",
+                  selectedValue:
+                      politiciansController.localVerificationModel.value.documentType ?? "",
                   title: AppTexts.passportId,
                   radioButtonValue: VerificationDocumentsEnums.passport_id.name,
                   isImageRequired: false,
                   onPressed: () {
-                    politiciansController
-                            .localVerificationModel.value.documentType =
+                    politiciansController.localVerificationModel.value.documentType =
                         VerificationDocumentsEnums.passport_id.name;
-                    log(politiciansController
-                        .localVerificationModel.value.documentType
-                        .toString());
-                    log(politiciansController
-                            .politicianDetail?.page?.pageDocument?.documentType
+                    log(politiciansController.localVerificationModel.value.documentType.toString());
+                    log(politiciansController.politicianDetailList.last.politicianDetailModel.page
+                            ?.pageDocument?.documentType
                             .toString() ??
                         "");
                     politiciansController.update();
                   },
                 ),
-                if (politiciansController
-                        .localVerificationModel.value.documentType ==
+                if (politiciansController.localVerificationModel.value.documentType ==
                     VerificationDocumentsEnums.passport_id.name)
                   Column(
                     children: [
@@ -95,27 +89,25 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
-                        initialText: politiciansController.politicianDetail
-                                    ?.page?.pageDocument?.documentType ==
+                        initialText: politiciansController.politicianDetailList.last
+                                    .politicianDetailModel.page?.pageDocument?.documentType ==
                                 VerificationDocumentsEnums.passport_id.name
-                            ? politiciansController
-                                .localVerificationModel.value.documentValue
+                            ? politiciansController.localVerificationModel.value.documentValue
                             : null,
                         hintText: AppTexts.passportId,
                         capitalization: TextCapitalization.none,
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
-                          politiciansController.localVerificationModel.value
-                              .documentValue = value?.trim();
+                          politiciansController.localVerificationModel.value.documentValue =
+                              value?.trim();
                           politiciansController.update();
                         },
                         validator: (value) {
                           return null;
                         },
                         onChanged: (value) {
-                          politiciansController.localVerificationModel.value
-                              .documentValue = value?.trim();
+                          politiciansController.localVerificationModel.value.documentValue =
+                              value?.trim();
                           politiciansController.update();
                         },
                         filled: false,
@@ -127,29 +119,23 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 ),
                 CommonRadioTile(
                   height: 28.h,
-                  selectedValue: politiciansController
-                          .localVerificationModel.value.documentType ??
-                      "",
+                  selectedValue:
+                      politiciansController.localVerificationModel.value.documentType ?? "",
                   title: AppTexts.drivingLicense,
-                  radioButtonValue:
-                      VerificationDocumentsEnums.driving_license_id.name,
+                  radioButtonValue: VerificationDocumentsEnums.driving_license_id.name,
                   isImageRequired: false,
                   onPressed: () {
-                    politiciansController
-                            .localVerificationModel.value.documentType =
+                    politiciansController.localVerificationModel.value.documentType =
                         VerificationDocumentsEnums.driving_license_id.name;
-                    log(politiciansController
-                        .localVerificationModel.value.documentType
-                        .toString());
-                    log(politiciansController
-                            .politicianDetail?.page?.pageDocument?.documentType
+                    log(politiciansController.localVerificationModel.value.documentType.toString());
+                    log(politiciansController.politicianDetailList.last.politicianDetailModel.page
+                            ?.pageDocument?.documentType
                             .toString() ??
                         "");
                     politiciansController.update();
                   },
                 ),
-                if (politiciansController
-                        .localVerificationModel.value.documentType ==
+                if (politiciansController.localVerificationModel.value.documentType ==
                     VerificationDocumentsEnums.driving_license_id.name)
                   Column(
                     children: [
@@ -160,28 +146,25 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
-                        initialText: politiciansController.politicianDetail
-                                    ?.page?.pageDocument?.documentType ==
-                                VerificationDocumentsEnums
-                                    .driving_license_id.name
-                            ? politiciansController
-                                .localVerificationModel.value.documentValue
+                        initialText: politiciansController.politicianDetailList.last
+                                    .politicianDetailModel.page?.pageDocument?.documentType ==
+                                VerificationDocumentsEnums.driving_license_id.name
+                            ? politiciansController.localVerificationModel.value.documentValue
                             : null,
                         hintText: AppTexts.drivingLicenceId,
                         capitalization: TextCapitalization.none,
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
-                          politiciansController.localVerificationModel.value
-                              .documentValue = value?.trim();
+                          politiciansController.localVerificationModel.value.documentValue =
+                              value?.trim();
                           politiciansController.update();
                         },
                         validator: (value) {
                           return null;
                         },
                         onChanged: (value) {
-                          politiciansController.localVerificationModel.value
-                              .documentValue = value?.trim();
+                          politiciansController.localVerificationModel.value.documentValue =
+                              value?.trim();
                           politiciansController.update();
                         },
                         filled: false,
@@ -193,28 +176,23 @@ class VerificationDocumentsScreen extends StatelessWidget {
                 ),
                 CommonRadioTile(
                   height: 28.h,
-                  selectedValue: politiciansController
-                          .localVerificationModel.value.documentType ??
-                      "",
+                  selectedValue:
+                      politiciansController.localVerificationModel.value.documentType ?? "",
                   title: AppTexts.stateID,
                   radioButtonValue: VerificationDocumentsEnums.state_id.name,
                   isImageRequired: false,
                   onPressed: () {
-                    politiciansController
-                            .localVerificationModel.value.documentType =
+                    politiciansController.localVerificationModel.value.documentType =
                         VerificationDocumentsEnums.state_id.name;
-                    log(politiciansController
-                        .localVerificationModel.value.documentType
-                        .toString());
-                    log(politiciansController
-                            .politicianDetail?.page?.pageDocument?.documentType
+                    log(politiciansController.localVerificationModel.value.documentType.toString());
+                    log(politiciansController.politicianDetailList.last.politicianDetailModel.page
+                            ?.pageDocument?.documentType
                             .toString() ??
                         "");
                     politiciansController.update();
                   },
                 ),
-                if (politiciansController
-                        .localVerificationModel.value.documentType ==
+                if (politiciansController.localVerificationModel.value.documentType ==
                     VerificationDocumentsEnums.state_id.name)
                   Column(
                     children: [
@@ -225,27 +203,25 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
-                        initialText: politiciansController.politicianDetail
-                                    ?.page?.pageDocument?.documentType ==
+                        initialText: politiciansController.politicianDetailList.last
+                                    .politicianDetailModel.page?.pageDocument?.documentType ==
                                 VerificationDocumentsEnums.state_id.name
-                            ? politiciansController
-                                .localVerificationModel.value.documentValue
+                            ? politiciansController.localVerificationModel.value.documentValue
                             : null,
                         hintText: AppTexts.stateID,
                         capitalization: TextCapitalization.none,
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
-                          politiciansController.localVerificationModel.value
-                              .documentValue = value?.trim();
+                          politiciansController.localVerificationModel.value.documentValue =
+                              value?.trim();
                           politiciansController.update();
                         },
                         validator: (value) {
                           return null;
                         },
                         onChanged: (value) {
-                          politiciansController.localVerificationModel.value
-                              .documentValue = value?.trim();
+                          politiciansController.localVerificationModel.value.documentValue =
+                              value?.trim();
                           politiciansController.update();
                         },
                         filled: false,
@@ -260,18 +236,15 @@ class VerificationDocumentsScreen extends StatelessWidget {
                       ),
                       CommonRadioTile(
                         height: 28.h,
-                        selectedValue: politiciansController
-                                .localVerificationModel.value.documentType ??
-                            "",
+                        selectedValue:
+                            politiciansController.localVerificationModel.value.documentType ?? "",
                         radioButtonValue: AppTexts.skip,
                         isImageRequired: false,
                         onPressed: () {
-                          politiciansController.localVerificationModel.value
-                              .documentType = AppTexts.skip;
-                          politiciansController
-                                  .localVerificationModel.value.documentValue =
-                              politiciansController
-                                  .localVerificationModel.value.documentValue;
+                          politiciansController.localVerificationModel.value.documentType =
+                              AppTexts.skip;
+                          politiciansController.localVerificationModel.value.documentValue =
+                              politiciansController.localVerificationModel.value.documentValue;
                           politiciansController.update();
                         },
                       ),
@@ -286,28 +259,22 @@ class VerificationDocumentsScreen extends StatelessWidget {
                     width: double.infinity,
                     child: MainButton(
                         onTap: () {
-                          if (politiciansController.localVerificationModel.value
-                                      .documentValue !=
+                          if (politiciansController.localVerificationModel.value.documentValue !=
                                   null &&
-                              politiciansController.localVerificationModel.value
-                                      .documentValue !=
+                              politiciansController.localVerificationModel.value.documentValue !=
                                   AppTexts.skip) {
-                            politiciansController
-                                    .localVerificationModel.value.pageId =
+                            politiciansController.localVerificationModel.value.pageId =
                                 politiciansController.currentPageId.value;
                             log("page id => ${politiciansController.currentPageId.value}");
-                            politiciansController
-                                .addUpdateVerificationDocumentsRequest(
-                                    politiciansController
-                                        .localVerificationModel.value,
-                                    isUpdate: true);
+                            politiciansController.addUpdateVerificationDocumentsRequest(
+                                politiciansController.localVerificationModel.value,
+                                isUpdate: true);
                           }
                         },
-                        isActive: politiciansController.localVerificationModel
-                                    .value.documentValue !=
-                                null
-                            ? true
-                            : false,
+                        isActive:
+                            politiciansController.localVerificationModel.value.documentValue != null
+                                ? true
+                                : false,
                         title: AppTexts.sendRequest),
                   ),
                 WidgetSpacer(

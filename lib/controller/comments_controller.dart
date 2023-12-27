@@ -55,8 +55,7 @@ class CommentsController extends GetxController {
           postId: globalTimelineModel.id!,
           userId: Get.find<UserController>().userModel.value.id!,
         ).obs,
-        index:
-            commentsHistoryListing.isEmpty ? 0 : commentsHistoryListing.length,
+        index: commentsHistoryListing.isEmpty ? 0 : commentsHistoryListing.length,
         commentTextController: TextEditingController(),
         focusNode: FocusNode().obs,
         isBottomSheetOpened: false.obs,
@@ -65,9 +64,7 @@ class CommentsController extends GetxController {
     commentsHistoryListing.add(commentsHistoryModel);
     addListenerToCommentsScrolling(globalTimelineModel.id!);
     getCommentsListingRequest(globalTimelineModel.id!);
-    Get.toNamed(routeCommentsScreen,
-            arguments: commentsHistoryListing.length - 1)
-        ?.then((value) {
+    Get.toNamed(routeCommentsScreen, arguments: commentsHistoryListing.length - 1)?.then((value) {
       Future.delayed(const Duration(seconds: 1), () {
         commentsHistoryListing.last.commentsScrollerController.dispose();
         commentsHistoryListing.last.commentTextController.clear();
@@ -86,10 +83,8 @@ class CommentsController extends GetxController {
   ///
   addListenerToCommentsScrolling(int postId) {
     commentsHistoryListing.last.commentsScrollerController.addListener(() {
-      if (commentsHistoryListing
-              .last.commentsScrollerController.position.maxScrollExtent ==
-          commentsHistoryListing
-              .last.commentsScrollerController.position.pixels) {
+      if (commentsHistoryListing.last.commentsScrollerController.position.maxScrollExtent ==
+          commentsHistoryListing.last.commentsScrollerController.position.pixels) {
         if (commentsHistoryListing.last.commentsPagination!.currentPage! <
             commentsHistoryListing.last.commentsPagination!.lastPage!) {
           getCommentsListingRequest(postId, updatePage: true);
@@ -102,31 +97,25 @@ class CommentsController extends GetxController {
   ///
   getCommentsListingRequest(int postId, {bool? updatePage = false}) async {
     try {
-      GeneralResponseModel? generalResponseModel =
-          await Get.find<CommonApiController>().getCommentsListingRequest(
+      GeneralResponseModel? generalResponseModel = await Get.find<CommonApiController>()
+          .getCommentsListingRequest(
               postId,
               updatePage!
-                  ? (commentsHistoryListing
-                              .last.commentsPagination?.currentPage ??
-                          0) +
-                      1
+                  ? (commentsHistoryListing.last.commentsPagination?.currentPage ?? 0) + 1
                   : null);
-      if (generalResponseModel?.status?.success == true &&
-          generalResponseModel?.data != null) {
+      if (generalResponseModel?.status?.success == true && generalResponseModel?.data != null) {
         if (updatePage) {
           commentsHistoryListing.last.commentsListing ??= [];
-          commentsHistoryListing.last.commentsListing!.addAll(
-              List<GlobalCommentModel>.from(generalResponseModel?.data
-                      .map((dynamic e) => GlobalCommentModel.fromJson(e)))
-                  .toList());
+          commentsHistoryListing.last.commentsListing!.addAll(List<GlobalCommentModel>.from(
+                  generalResponseModel?.data.map((dynamic e) => GlobalCommentModel.fromJson(e)))
+              .toList());
         } else {
-          commentsHistoryListing.last.commentsListing =
-              List<GlobalCommentModel>.from(generalResponseModel?.data
-                  .map((dynamic e) => GlobalCommentModel.fromJson(e))).toList();
+          commentsHistoryListing.last.commentsListing = List<GlobalCommentModel>.from(
+                  generalResponseModel?.data.map((dynamic e) => GlobalCommentModel.fromJson(e)))
+              .toList();
         }
         commentsHistoryListing.last.commentsPagination =
-            generalResponseModel?.globalPaginationModel ??
-                GlobalPaginationModel();
+            generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
       }
     } catch (e) {
       log("Exception in parsing comments data=> ${e.toString()}");
@@ -138,18 +127,14 @@ class CommentsController extends GetxController {
   ///like button On tap
   ///
   likeAComment(int commentId, int? parentId) async {
-    GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().likeRequest(
-            PageTypeEnums.Comment.name,
-            commentId,
-            Get.find<UserController>().userModel.value.id!);
+    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>().likeRequest(
+        PageTypeEnums.Comment.name, commentId, Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       if (parentId != null && parentId != 0) {
         int? index = commentsHistoryListing.last.commentsListing
             ?.indexWhere((element) => element.id == parentId);
         if (index != null && index != -1) {
-          int? replyIndex = commentsHistoryListing
-              .last.commentsListing![index].replies
+          int? replyIndex = commentsHistoryListing.last.commentsListing![index].replies
               ?.indexWhere((element) => element.id == commentId);
           if (replyIndex != null && replyIndex != -1) {
             commentsHistoryListing.last.commentsListing?[index]
@@ -439,19 +424,20 @@ class CommentsController extends GetxController {
   ///
   commentEffectOnPoliticianTimeline(postId, {bool? isDeleted = false}) {
     if (Get.isRegistered<PoliticianController>()) {
-      PoliticianController politicianController =
-          Get.find<PoliticianController>();
-      int? index = politicianController.timelineListing
+      PoliticianController politicianController = Get.find<PoliticianController>();
+      int? index = politicianController.politicianDetailList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
         if (isDeleted == true) {
-          politicianController.timelineListing?[index].commentsCount =
-              (politicianController.timelineListing?[index].commentsCount ??
+          politicianController.politicianDetailList.last.timelineListing?[index].commentsCount =
+              (politicianController
+                          .politicianDetailList.last.timelineListing?[index].commentsCount ??
                       0) -
                   1;
         } else {
-          politicianController.timelineListing?[index].commentsCount =
-              (politicianController.timelineListing?[index].commentsCount ??
+          politicianController.politicianDetailList.last.timelineListing?[index].commentsCount =
+              (politicianController
+                          .politicianDetailList.last.timelineListing?[index].commentsCount ??
                       0) +
                   1;
         }

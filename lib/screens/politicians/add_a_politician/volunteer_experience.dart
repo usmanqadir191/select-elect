@@ -31,15 +31,12 @@ class VolunteerExperienceScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 onLeadingTap: () {
-                  if (politiciansController
-                          .localPoliticianModel.value.isAddingVolunteerExp ==
+                  if (politiciansController.localPoliticianModel.value.isAddingVolunteerExp ==
                       true) {
-                    politiciansController.localPoliticianModel.value
-                        .isAddingVolunteerExp = false;
+                    politiciansController.localPoliticianModel.value.isAddingVolunteerExp = false;
                     politiciansController.update();
                   } else {
-                    politiciansController.localPoliticianModel.value =
-                        AddPoliticianMD();
+                    politiciansController.localPoliticianModel.value = AddPoliticianMD();
                     politiciansController.localVolunteerExperienceModel.value =
                         VolunteerWorkExpModel();
                     politiciansController.update();
@@ -49,7 +46,8 @@ class VolunteerExperienceScreen extends StatelessWidget {
                 showBackButton: true,
                 centerTitle: false,
                 title: showAppBar == true
-                    ? politiciansController.politicianDetail?.page?.displayName
+                    ? politiciansController
+                        .politicianDetailList.last.politicianDetailModel?.page?.displayName
                     : null)
             : null,
         body: Padding(
@@ -67,40 +65,34 @@ class VolunteerExperienceScreen extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.volunteerWork,
-                      style: AppTextStyle.headingsH5
-                          .copyWith(fontSize: 24.sp, height: 1.6),
+                      style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
                     ),
                   ],
                 ),
                 WidgetSpacer(
                   height: 8.h,
                 ),
-                if (politiciansController
-                        .localPoliticianModel.value.isAddingVolunteerExp ==
-                    true)
+                if (politiciansController.localPoliticianModel.value.isAddingVolunteerExp == true)
                   const AddVolunteerExperienceForm()
-                else if (politiciansController
-                            .localPoliticianModel.value.volunteerWorks !=
-                        null &&
-                    politiciansController.localPoliticianModel.value
-                            .volunteerWorks?.isEmpty !=
+                else if (politiciansController.localPoliticianModel.value.volunteerWorks != null &&
+                    politiciansController.localPoliticianModel.value.volunteerWorks?.isEmpty !=
                         true)
                   ListView.builder(
-                      itemCount: (politiciansController.localPoliticianModel
-                                  .value.volunteerWorks?.length ??
+                      itemCount: (politiciansController
+                                  .localPoliticianModel.value.volunteerWorks?.length ??
                               0) +
                           1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         if (index ==
-                            politiciansController.localPoliticianModel.value
-                                .volunteerWorks?.length) {
+                            politiciansController
+                                .localPoliticianModel.value.volunteerWorks?.length) {
                           return AddMoreWidget(
                             title: AppTexts.addExperience,
                             onPressed: () {
-                              politiciansController.localPoliticianModel.value
-                                  .isAddingVolunteerExp = true;
+                              politiciansController
+                                  .localPoliticianModel.value.isAddingVolunteerExp = true;
                               politiciansController.update();
                             },
                           );
@@ -108,31 +100,25 @@ class VolunteerExperienceScreen extends StatelessWidget {
                           return AddedVolunteerExperienceItem(
                             showActions: true,
                             volunteerWorkExpModel: politiciansController
-                                .localPoliticianModel
-                                .value
-                                .volunteerWorks![index],
+                                .localPoliticianModel.value.volunteerWorks![index],
                             removeOnTap: () {
-                              Util.deletePoliticianPage(
-                                  AppTexts.recordDeleteWaningHeading,
+                              Util.deletePoliticianPage(AppTexts.recordDeleteWaningHeading,
                                   "${politiciansController.localPoliticianModel.value.volunteerWorks![index].volunteerTitle} ${AppTexts.recordDeleteWaningDetail}",
                                   () {
                                 Get.back();
                                 politiciansController.deleteExperiencesRequest(
                                     "volunteer",
-                                    politiciansController.localPoliticianModel
-                                        .value.volunteerWorks![index].id!);
+                                    politiciansController
+                                        .localPoliticianModel.value.volunteerWorks![index].id!);
                               });
                             },
                             editOnTap: () {
                               log(jsonEncode(politiciansController
-                                  .localPoliticianModel
-                                  .value
-                                  .volunteerWorks![index]
+                                  .localPoliticianModel.value.volunteerWorks![index]
                                   .toJson()));
-                              politiciansController
-                                  .dataAssignmentToEditUpdateVolunteerExperience(
-                                      politiciansController.localPoliticianModel
-                                          .value.volunteerWorks![index]);
+                              politiciansController.dataAssignmentToEditUpdateVolunteerExperience(
+                                  politiciansController
+                                      .localPoliticianModel.value.volunteerWorks![index]);
                             },
                           );
                         }
@@ -140,8 +126,7 @@ class VolunteerExperienceScreen extends StatelessWidget {
                 else
                   AddDetailPlaceHolder(
                     onPressed: () {
-                      politiciansController.localPoliticianModel.value
-                          .isAddingVolunteerExp = true;
+                      politiciansController.localPoliticianModel.value.isAddingVolunteerExp = true;
                       politiciansController.update();
                     },
                     title: AppTexts.addYourVolunteerExperience,

@@ -28,17 +28,12 @@ class EducationDetailsScreen extends StatelessWidget {
         appBar: showAppBar == true
             ? customAppBar(
                 onLeadingTap: () {
-                  if (politiciansController
-                          .localPoliticianModel.value.isAddingEducation ==
-                      true) {
-                    politiciansController
-                        .localPoliticianModel.value.isAddingEducation = false;
+                  if (politiciansController.localPoliticianModel.value.isAddingEducation == true) {
+                    politiciansController.localPoliticianModel.value.isAddingEducation = false;
                     politiciansController.update();
                   } else {
-                    politiciansController.localPoliticianModel.value =
-                        AddPoliticianMD();
-                    politiciansController.localEducationModel.value =
-                        EducationModel();
+                    politiciansController.localPoliticianModel.value = AddPoliticianMD();
+                    politiciansController.localEducationModel.value = EducationModel();
                     politiciansController.update();
                     Get.back();
                   }
@@ -46,7 +41,8 @@ class EducationDetailsScreen extends StatelessWidget {
                 showBackButton: true,
                 centerTitle: false,
                 title: showAppBar == true
-                    ? politiciansController.politicianDetail?.page?.displayName
+                    ? politiciansController
+                        .politicianDetailList.last.politicianDetailModel?.page?.displayName
                     : null)
             : null,
         body: Padding(
@@ -64,65 +60,55 @@ class EducationDetailsScreen extends StatelessWidget {
                   children: [
                     Text(
                       AppTexts.education,
-                      style: AppTextStyle.headingsH5
-                          .copyWith(fontSize: 24.sp, height: 1.6),
+                      style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
                     ),
                   ],
                 ),
                 WidgetSpacer(
                   height: 8.h,
                 ),
-                if (politiciansController
-                        .localPoliticianModel.value.isAddingEducation ==
-                    true)
+                if (politiciansController.localPoliticianModel.value.isAddingEducation == true)
                   const AddEducationForm()
-                else if (politiciansController
-                            .localPoliticianModel.value.educations !=
-                        null &&
-                    politiciansController
-                            .localPoliticianModel.value.educations?.isEmpty !=
-                        true)
+                else if (politiciansController.localPoliticianModel.value.educations != null &&
+                    politiciansController.localPoliticianModel.value.educations?.isEmpty != true)
                   ListView.builder(
-                      itemCount: (politiciansController.localPoliticianModel
-                                  .value.educations?.length ??
-                              0) +
-                          1,
+                      itemCount:
+                          (politiciansController.localPoliticianModel.value.educations?.length ??
+                                  0) +
+                              1,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         if (index ==
-                            politiciansController.localPoliticianModel.value
-                                .educations?.length) {
+                            politiciansController.localPoliticianModel.value.educations?.length) {
                           return AddMoreWidget(
                             title: AppTexts.addEducation,
                             onPressed: () {
-                              politiciansController.localPoliticianModel.value
-                                  .isAddingEducation = true;
+                              politiciansController.localPoliticianModel.value.isAddingEducation =
+                                  true;
                               politiciansController.update();
                             },
                           );
                         } else {
                           return EducationAchievement(
-                            educationModel: politiciansController
-                                .localPoliticianModel.value.educations?[index],
+                            educationModel:
+                                politiciansController.localPoliticianModel.value.educations?[index],
                             showActions: true,
                             removeOnTap: () {
-                              Util.deletePoliticianPage(
-                                  AppTexts.recordDeleteWaningHeading,
+                              Util.deletePoliticianPage(AppTexts.recordDeleteWaningHeading,
                                   "${politiciansController.localPoliticianModel.value.educations![index].degreeTitle} ${AppTexts.recordDeleteWaningDetail}",
                                   () {
                                 Get.back();
                                 politiciansController.deleteExperiencesRequest(
                                     "education",
-                                    politiciansController.localPoliticianModel
-                                        .value.educations![index].id!);
+                                    politiciansController
+                                        .localPoliticianModel.value.educations![index].id!);
                               });
                             },
                             editOnTap: () {
-                              politiciansController
-                                  .dataAssignmentToEditUpdateEducationalRecord(
-                                      politiciansController.localPoliticianModel
-                                          .value.educations![index]);
+                              politiciansController.dataAssignmentToEditUpdateEducationalRecord(
+                                  politiciansController
+                                      .localPoliticianModel.value.educations![index]);
                               politiciansController.update();
                             },
                           );
@@ -131,8 +117,7 @@ class EducationDetailsScreen extends StatelessWidget {
                 else
                   AddDetailPlaceHolder(
                     onPressed: () {
-                      politiciansController
-                          .localPoliticianModel.value.isAddingEducation = true;
+                      politiciansController.localPoliticianModel.value.isAddingEducation = true;
                       politiciansController.update();
                     },
                     title: AppTexts.addYourEducation,
