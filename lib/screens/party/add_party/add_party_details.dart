@@ -79,7 +79,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                 CommonDropdownFormField(
                   label: AppTexts.partyLevel,
                   value: partyController.localAddParty.value.partyDetails.partyLevel,
-                  isRequired: true,
+                  isRequired: false,
                   hintText: Text(
                     AppTexts.partyLevel,
                     style: AppTextStyle.bodyNormalRegular
@@ -97,7 +97,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                           ))
                       .toList(),
                   validator: (value) {
-                    return simpleValidator(value?.name, null);
+                    return null;
                   },
                   onSaved: (value) {
                     partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.partyLevel);

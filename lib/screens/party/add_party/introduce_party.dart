@@ -40,11 +40,9 @@ class IntroduceParty extends StatelessWidget {
                 height: 8.h,
               ),
               Text(
-                isParty == true
-                    ? AppTexts.partyIntroGuideLines
-                    : AppTexts.organizationGuideLine,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 16.sp, color: AppColors.generalSecondary, height: 1.5),
+                isParty == true ? AppTexts.partyIntroGuideLines : AppTexts.organizationGuideLine,
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 16.sp, color: AppColors.generalSecondary, height: 1.5),
               ),
               WidgetSpacer(
                 height: 20.h,
@@ -59,14 +57,12 @@ class IntroduceParty extends StatelessWidget {
                         onTap: () {
                           partyController.localAddParty.value.is18YearsOld =
                               !partyController.localAddParty.value.is18YearsOld!;
-                          partyController.localAddParty.value.partyDetails =
-                              PartyDetailModel();
+                          partyController.localAddParty.value.partyDetails = PartyDetailModel();
                           partyController.update();
                         },
                         svg: AppAssets.check,
-                        showBorder: partyController.localAddParty.value.is18YearsOld!
-                            ? false
-                            : true,
+                        showBorder:
+                            partyController.localAddParty.value.is18YearsOld! ? false : true,
                         fillColor: partyController.localAddParty.value.is18YearsOld!
                             ? AppColors.primary
                             : AppColors.background,
@@ -103,9 +99,8 @@ class IntroduceParty extends StatelessWidget {
                         partyController.update();
                       },
                       svg: AppAssets.check,
-                      showBorder: partyController.localAddParty.value.isAmericanCitizen!
-                          ? false
-                          : true,
+                      showBorder:
+                          partyController.localAddParty.value.isAmericanCitizen! ? false : true,
                       fillColor: partyController.localAddParty.value.isAmericanCitizen!
                           ? AppColors.primary
                           : AppColors.background,
@@ -145,12 +140,7 @@ class IntroduceParty extends StatelessWidget {
                         partyController.localAddParty.value.profilePhoto = null;
                         partyController.localAddParty.value.coverPhoto = null;
                         partyController.localAddParty.value.currentPartyId = null;
-                        if (isParty == true) {
-                          partyController.prefillPartyDetailFormDropdownFields();
-                        } else {
-                          partyController.prefillOrganizationDetailFromDropdownFields();
-                        }
-                        partyController.prefillPartyDetailFormDropdownFields();
+
                         Get.toNamed(routeAddParty, arguments: isParty);
                         partyController.updateIsParty(isParty ?? true);
                       } else {

@@ -21,7 +21,6 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_party_detail_model.dart';
-import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
@@ -536,32 +535,32 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///prefill dropdown fields to avoid selection
   ///if user don't want to change for organization details
   ///
-  prefillOrganizationDetailFromDropdownFields() {
-    localAddParty.value.partyDetails.partyAffiliation =
-        Get.find<AppConfigController>().partyAffiliations.first;
-    localAddParty.value.partyDetails.partyLevel = Get.find<AppConfigController>().levels.first;
-    localAddParty.value.partyDetails.organizationIdeology =
-        Get.find<AppConfigController>().organizationIdeology.first;
-    localAddParty.value.partyDetails.organizationType =
-        Get.find<AppConfigController>().organizationTypes.first;
-  }
+  // prefillOrganizationDetailFromDropdownFields() {
+  //   localAddParty.value.partyDetails.partyAffiliation =
+  //       Get.find<AppConfigController>().partyAffiliations.first;
+  //   localAddParty.value.partyDetails.partyLevel = Get.find<AppConfigController>().levels.first;
+  //   localAddParty.value.partyDetails.organizationIdeology =
+  //       Get.find<AppConfigController>().organizationIdeology.first;
+  //   localAddParty.value.partyDetails.organizationType =
+  //       Get.find<AppConfigController>().organizationTypes.first;
+  // }
 
   ///prefill dropdown fields to avoid selection
   ///if user don't want to change for party details
   ///
-  prefillPartyDetailFormDropdownFields() {
-    localAddParty.value.partyDetails.partyLevel = Get.find<AppConfigController>().levels.first;
-    localAddParty.value.partyDetails.partyAffiliation =
-        Get.find<AppConfigController>().partyAffiliations.isNotEmpty
-            ? Get.find<AppConfigController>().partyAffiliations.first
-            : GlobalPartyLevelModel();
-    localAddParty.value.partyDetails.organizationIdeology =
-        Get.find<AppConfigController>().organizationIdeology.first;
-
-    localAddParty.value.partyDetails.state = Get.find<AppConfigController>().states.first;
-    localAddParty.value.partyDetails.county =
-        localAddParty.value.partyDetails.state?.stateCounties?.first;
-  }
+  // prefillPartyDetailFormDropdownFields() {
+  //   localAddParty.value.partyDetails.partyLevel = Get.find<AppConfigController>().levels.first;
+  //   localAddParty.value.partyDetails.partyAffiliation =
+  //       Get.find<AppConfigController>().partyAffiliations.isNotEmpty
+  //           ? Get.find<AppConfigController>().partyAffiliations.first
+  //           : GlobalPartyLevelModel();
+  //   localAddParty.value.partyDetails.organizationIdeology =
+  //       Get.find<AppConfigController>().organizationIdeology.first;
+  //
+  //   localAddParty.value.partyDetails.state = Get.find<AppConfigController>().states.first;
+  //   localAddParty.value.partyDetails.county =
+  //       localAddParty.value.partyDetails.state?.stateCounties?.first;
+  // }
 
   ///change cover picture on tap
   ///
@@ -1563,16 +1562,23 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     if (partyDetailModel?.page?.about != null) {
       detailList.add([AppTexts.about, partyDetail!.page!.about!]);
     }
-
+    if (partyDetailModel?.level != null) {
+      detailList.add([AppTexts.partyLevel, partyDetail?.level?.name ?? ""]);
+    }
     if (partyDetailModel?.ideologyId != null &&
         partyDetailModel?.ideologyId.runtimeType == String) {
       detailList.add([
-        AppTexts.ideology,
+        AppTexts.partyIdeology,
         Get.find<AppConfigController>()
                 .getIdeologyNameFromId(int.parse(partyDetailModel!.ideologyId ?? "")) ??
             ""
       ]);
     }
+
+    if (partyDetailModel?.state != null) {
+      detailList.add([AppTexts.state, partyDetail?.state?.state ?? ""]);
+    }
+
     if (partyDetailModel?.missionStatement != null) {
       detailList.add([AppTexts.missionStatement, partyDetail!.missionStatement]);
     }

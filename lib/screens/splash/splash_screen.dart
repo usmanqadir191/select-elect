@@ -37,6 +37,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     super.initState();
     Get.find<AppConfigController>().getAppSettingRequest();
     Get.find<AppConfigController>().getConfigDataRequest();
+    Get.find<AppConfigController>().getStatesRequest();
 
     Get.find<AppConfigController>().loadYearsJsonFile(context);
     Get.find<AppConfigController>().loadCountriesFromAssets(context);

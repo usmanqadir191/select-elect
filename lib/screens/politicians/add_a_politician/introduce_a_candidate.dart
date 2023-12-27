@@ -33,7 +33,7 @@ class IntroduceCandidate extends StatelessWidget {
                 centerTitle: false,
                 title: showAppBar == true
                     ? politicianController
-                        .politicianDetailList.last.politicianDetailModel?.page?.displayName
+                        .politicianDetailList.last.politicianDetailModel.page?.displayName
                     : null)
             : null,
         body: Padding(

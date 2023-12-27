@@ -129,16 +129,11 @@ class PoliticianStats extends StatelessWidget {
         if (announceCandidacyModel != null)
           CommonInfoNote(
             imagePath: AppAssets.info,
+            isHavingMargin: true,
             title:
                 "${AppTexts.contesting} ${AppTexts.inText} ${announceCandidacyModel?.electionYear} ${AppTexts.elections}",
             description:
                 "${AppTexts.candidateFor} ${AppTexts.contesting} ${AppTexts.forText} ${announceCandidacyModel?.position?.name ?? ""}${announceCandidacyModel?.stateId != null ? " ${Get.find<AppConfigController>().getStateNameFromId(announceCandidacyModel!.stateId!)}" : ""}${announceCandidacyModel?.countyId != null ? ", ${Get.find<AppConfigController>().getCountyObjectFromStateAndCountyId(announceCandidacyModel!.stateId!, announceCandidacyModel!.countyId!)?.countyName ?? " "}" : ""}",
-            // trailing:
-            // SvgDisplayComponent(
-            //   iconPath: AppAssets.arrowForward,
-            //   height: 11.67.h,
-            //   width: 5.89.w,
-            // ),
           ),
         Padding(
           padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),

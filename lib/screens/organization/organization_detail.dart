@@ -78,6 +78,11 @@ class OrganizationDetailPage extends StatelessWidget {
                 CommonDropdownFormField(
                   label: AppTexts.level,
                   isRequired: false,
+                  hintText: Text(
+                    AppTexts.level,
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 12.sp, color: AppColors.generalPlaceHolder),
+                  ),
                   items: Get.find<AppConfigController>()
                       .levels
                       .map((GlobalPartyLevelModel item) => DropdownMenuItem<GlobalPartyLevelModel>(
@@ -146,7 +151,7 @@ class OrganizationDetailPage extends StatelessWidget {
                   hintText: Text(
                     AppTexts.partyAffiliation,
                     style: AppTextStyle.bodyNormalRegular
-                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                        .copyWith(fontSize: 12.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: Get.find<AppConfigController>()
                       .partyAffiliations
@@ -177,9 +182,9 @@ class OrganizationDetailPage extends StatelessWidget {
                   label: AppTexts.organizationIdeology,
                   isRequired: false,
                   hintText: Text(
-                    "Ideology",
-                    style: AppTextStyle.captionRegular
-                        .copyWith(color: AppColors.generalOnDisabled, fontSize: 10.sp),
+                    AppTexts.ideology,
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 12.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: Get.find<AppConfigController>()
                       .organizationIdeology
@@ -214,6 +219,11 @@ class OrganizationDetailPage extends StatelessWidget {
                 CommonDropdownFormField(
                   label: AppTexts.typeOfOrganization,
                   isRequired: false,
+                  hintText: Text(
+                    AppTexts.organization,
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 12.sp, color: AppColors.generalPlaceHolder),
+                  ),
                   items: Get.find<AppConfigController>()
                       .organizationTypes
                       .map((GlobalPartyLevelModel item) => DropdownMenuItem<GlobalPartyLevelModel>(
@@ -246,7 +256,7 @@ class OrganizationDetailPage extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                   initialText: partyController.localAddParty.value.partyDetails.address,
                   isRequired: false,
-                  hintText: "Arizona,USA",
+                  hintText: AppTexts.egArizona,
                   outerLabelText: AppTexts.address,
                   onSaved: (value) {
                     partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.address);

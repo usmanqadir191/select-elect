@@ -45,6 +45,7 @@ Future<void> init() async {
   await Hive.openBox(AppTexts.hiveIsGuest);
   await Hive.openBox(AppTexts.hiveToken);
   await Hive.openBox(AppTexts.appConfig);
+  await Hive.openBox(AppTexts.appConfigStates);
   await Hive.openBox(AppTexts.configGetTime);
   await Hive.openBox(AppTexts.discoverSearchBox);
 
@@ -68,6 +69,7 @@ Future<void> hiveInIt() async {
   await Hive.openBox(AppTexts.hiveIsGuest);
   await Hive.openBox(AppTexts.hiveToken);
   await Hive.openBox(AppTexts.appConfig);
+  await Hive.openBox(AppTexts.appConfigStates);
   await Hive.openBox(AppTexts.configGetTime);
   await Hive.openBox(AppTexts.discoverSearchBox);
 }

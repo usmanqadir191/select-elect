@@ -670,7 +670,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     currentPositionStatus.value =
         ((politicianDetailList.last.politicianDetailModel.politicalExperiences?.isNotEmpty ?? false)
             ? politicianDetailList.last.politicianDetailModel.politicalExperiences!.first
-            : PoliticalExperienceModel())!;
+            : PoliticalExperienceModel());
     for (PoliticalExperienceModel politicalExperience
         in (politicianDetailList.last.politicianDetailModel.politicalExperiences ?? [])) {
       if (int.parse(currentPositionStatus.value.endYear!) <

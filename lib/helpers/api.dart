@@ -19,6 +19,7 @@ class ApiHelper {
   ///base url for APIs request
   ///
   String baseURL = baseUrlForStaging;
+  String baseURLState = baseUrlForStateCity;
   String devBaseURL = baseUrlForDevelopment;
   String stagingTestingBaseURL = baseUrlForStaging;
   String imagesBaseUrl = imagesBaseUrlTestingStaging;
@@ -227,6 +228,9 @@ class ApiHelper {
   ///
   String appSettings = "app-settings";
 
+  ///states
+  String getStatesJson = "states.json";
+
   ///function to change update the base url
   ///
   updateBaseUrl(String? url) {
@@ -419,6 +423,8 @@ class ApiHelper {
       ///report the content
       ///
       reportTheContent: Uri.parse("$baseURL/$reportTheContent"),
+
+      getStatesJson: Uri.parse("$baseURLState/$getStatesJson"),
     };
   }
 
