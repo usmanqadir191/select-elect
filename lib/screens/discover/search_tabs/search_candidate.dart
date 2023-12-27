@@ -6,6 +6,7 @@ import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
@@ -38,8 +39,8 @@ class SearchCandidate extends StatelessWidget {
                         ? const Align(
                             alignment: Alignment.center,
                             child: NoDataFound(
-                              title: "No data Found",
-                              subTitle: "No politicians found against your search",
+                              title: AppTexts.noDataFound,
+                              subTitle: AppTexts.noPoliticianFoundAgainstYourSearch,
                             ))
                         : ListView.builder(
                             itemCount: discoverSearchController
@@ -155,8 +156,8 @@ class SearchCandidate extends StatelessWidget {
                         ? const Align(
                             alignment: Alignment.center,
                             child: NoDataFound(
-                              title: "No Organizations Found",
-                              subTitle: "No organizations found against your search",
+                              title: AppTexts.noDataFound,
+                              subTitle: AppTexts.noOrganizationFoundAgainstYourSearch,
                             ))
                         : ListView.builder(
                             itemCount: discoverSearchController
@@ -271,8 +272,8 @@ class SearchCandidate extends StatelessWidget {
                         ? const Align(
                             alignment: Alignment.center,
                             child: NoDataFound(
-                              title: "No Data Found",
-                              subTitle: "No parties found against your search",
+                              title: AppTexts.noDataFound,
+                              subTitle: AppTexts.noPartiesFoundAgainstYourSearch,
                             ))
                         : ListView.builder(
                             itemCount: discoverSearchController
@@ -369,8 +370,8 @@ class SearchCandidate extends StatelessWidget {
                         ? const Align(
                             alignment: Alignment.center,
                             child: NoDataFound(
-                              title: "No Data Found",
-                              subTitle: "No businesses found against your search",
+                              title: AppTexts.noDataFound,
+                              subTitle: AppTexts.noBusinessFoundAgainstYourSearch,
                             ))
                         : ListView.builder(
                             itemCount: discoverSearchController

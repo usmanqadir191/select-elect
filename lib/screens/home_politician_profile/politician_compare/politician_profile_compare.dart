@@ -13,7 +13,7 @@ import 'package:select_elect/model/global/find_your_ballot/candidate.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
-import 'package:select_elect/screens/components/shimmer/product_listing_shimmer.dart';
+import 'package:select_elect/screens/components/shimmer/compare_politician_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
@@ -99,7 +99,7 @@ class HomePoliticianProfileCompare extends StatelessWidget {
           child: Column(
             children: [
               if (homeController.comparePoliticiansListing == null)
-                const ProductListingShimmer(length: 6)
+                const PoliticianCompareListingShimmer(length: 6)
               else if (homeController.comparePoliticiansListing?.isEmpty ?? true)
                 Center(
                   child: Padding(

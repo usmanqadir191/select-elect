@@ -70,9 +70,8 @@ class DiscoverMore extends StatelessWidget {
                         ? const Expanded(
                             child: Center(
                                 child: NoDataFound(
-                                    title: "No Data Found",
-                                    subTitle:
-                                        "No politician found, please complete your profile to increase your reach")))
+                                    title: AppTexts.noDataFound,
+                                    subTitle: AppTexts.noPoliticianFoundPleaseCompleteProfile)))
                         : Expanded(
                             child: Padding(
                               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -182,7 +181,7 @@ class DiscoverMore extends StatelessWidget {
                             : (discoverSearchController.suggestedPartiesListing?.isEmpty ?? true)
                                 ? const Center(
                                     child: NoDataFound(
-                                        title: "No data found",
+                                        title: AppTexts.noDataFound,
                                         subTitle: AppTexts.noSuggestedPartiesFound),
                                   )
                                 : Padding(
@@ -266,7 +265,7 @@ class DiscoverMore extends StatelessWidget {
                                         true)
                                     ? const Center(
                                         child: NoDataFound(
-                                            title: "No data found",
+                                            title: AppTexts.noDataFound,
                                             subTitle: AppTexts.noSuggestedOrganizationsFound),
                                       )
                                     : Padding(
@@ -358,7 +357,7 @@ class DiscoverMore extends StatelessWidget {
                                             true)
                                         ? const Center(
                                             child: NoDataFound(
-                                                title: "No data found",
+                                                title: AppTexts.noDataFound,
                                                 subTitle: AppTexts.noSuggestedVendorsFound),
                                           )
                                         : Padding(
@@ -449,9 +448,9 @@ class DiscoverMore extends StatelessWidget {
                                     ? const Expanded(
                                         child: Center(
                                             child: NoDataFound(
-                                                title: "No Data Found",
+                                                title: AppTexts.noDataFound,
                                                 subTitle:
-                                                    "No Users found, please complete user profile to increase your reach")))
+                                                    AppTexts.noUserFoundPleaseCompleteProfile)))
                                     : Expanded(
                                         child: Padding(
                                           padding: EdgeInsets.symmetric(horizontal: 16.w),

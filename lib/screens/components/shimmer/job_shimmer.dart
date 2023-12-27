@@ -37,7 +37,7 @@ class JobListViewShimmer extends StatelessWidget {
       itemCount: totalItems!,
       itemBuilder: (context, index) {
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+          padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 0.w),
           child: const JobShimmers(),
         );
       },

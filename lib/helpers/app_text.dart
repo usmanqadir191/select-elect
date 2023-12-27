@@ -796,6 +796,7 @@ class AppTexts {
   static const close = "Close";
   static const searchProduct = "Search Products";
   static const noDataFound = "No Data Found";
+  static const noDataFoundUnderDiscoverSec = "No data found under discover section";
   static const weCannotFindForYouSearchTerm = "We cannot find any matches for your search term";
   static const inviteFollowers = "Invite Followers";
   static const privacyPolicy = "Privacy Policy";
@@ -816,6 +817,22 @@ class AppTexts {
   static const commentIsHidden = "This comment has been hidden";
   static const votes = "Votes";
   static const problemSubmitted = "Problem Submitted";
+  static const youAreNotFollowingAnyPolitician =
+      "You are not following to any politicians yet, Please go to discover section and follow the politicians you like";
+  static const noEventFoundPleaseCompleteProfile =
+      "No event found, please complete your profile to increase your reach";
+  static const noPoliticianFoundPleaseCompleteProfile =
+      "No politician found, please complete your profile to increase your reach";
+  static const noUserFoundPleaseCompleteProfile =
+      "No Users found, please complete user profile to increase your reach";
+  static const noJobFoundAgainstYourSearch = "No jobs found against your search";
+  static const noPoliticianFoundAgainstYourSearch = "No politicians found against your search";
+  static const noOrganizationFoundAgainstYourSearch = "No organization found against your search";
+  static const noBusinessFoundAgainstYourSearch = "No business found against your search";
+  static const noPartiesFoundAgainstYourSearch = "No parties found against your search";
+  static const noUserFoundAgainstYourSearch = "No user found against your search";
+  static const noEventFoundAgainstYourSearch = "No event found against your search";
+  static const noPostFoundAgainstYourSearch = "No post found against your search";
   static const thankForReportingProblem =
       "Thank you for reporting this problem. We'll try to resolve it as soon as possible";
 }

@@ -144,7 +144,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
           politicianDetailList.last.timelineScrollController.dispose();
           politicianDetailList.removeLast();
           update();
-          if (politicianDetailList.isEmpty) {
+          if (politicianDetailList.isEmpty && Get.currentRoute != routePoliticiansScreen) {
             Get.delete<PoliticianController>();
           }
         }
@@ -241,7 +241,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   ///function to refresh the profile
   ///
   refreshThePoliticianProfile({bool? isPrivate = false}) async {
-    getPoliticianDetailRequest(currentPoliticianId.value,
+    getPoliticianDetailRequest(politicianDetailList.last.politicianDetailModel.id!,
         isPrivate: isPrivate, getOtherDetails: true);
     return;
   }

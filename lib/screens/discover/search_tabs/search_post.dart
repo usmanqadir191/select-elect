@@ -6,6 +6,7 @@ import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/timeline_models/poll_answer_model.dart';
@@ -36,8 +37,8 @@ class SearchPost extends StatelessWidget {
               child: Align(
                   alignment: Alignment.center,
                   child: NoDataFound(
-                    title: "No Data Found",
-                    subTitle: "No posts found against your search",
+                    title: AppTexts.noDataFound,
+                    subTitle: AppTexts.noPostFoundAgainstYourSearch,
                   )),
             )
           else

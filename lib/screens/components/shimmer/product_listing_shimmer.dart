@@ -18,9 +18,8 @@ class ProductShimmer extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(4.r)),
+                decoration:
+                    BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(4.r)),
                 height: 140.h,
                 width: 173.w,
               ),
@@ -72,7 +71,7 @@ class ProductListingShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: GridView.builder(
-          itemCount: 4,
+          itemCount: length,
           gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 220.w,
               mainAxisExtent: 288.h,

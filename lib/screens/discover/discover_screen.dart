@@ -40,7 +40,6 @@ class DiscoverScreen extends StatelessWidget {
             showBackButton: false,
             titleSpacing: 16.w,
             scrollUnderElevation: 4.0,
-            // elevation: 4,
             actions: [
               AppBarActionButton(
                 onTap: () {
@@ -52,9 +51,6 @@ class DiscoverScreen extends StatelessWidget {
                 },
                 svg: AppAssets.search,
               ),
-              WidgetSpacer(
-                width: 16.w,
-              )
             ]),
         body: SizedBox(
           height: Get.height,
@@ -171,15 +167,6 @@ class DiscoverScreen extends StatelessWidget {
                                     discoverSearchController.discoverMainModel!
                                         .suggestedPoliticians![index].politicianDetails!.id!,
                                   );
-
-                                  // discoverSearchController
-                                  //     .addListenerToSuggestedPoliticiansScrollController();
-                                  //
-                                  // discoverSearchController.goToPoliticiansDetailsScreen(
-                                  //     discoverSearchController.discoverMainModel!
-                                  //         .suggestedPoliticians![index].politicianDetails!.id!,
-                                  //     discoverSearchController.discoverMainModel!
-                                  //         .suggestedPoliticians![index].page!.id!);
                                 },
                               );
                             },
@@ -697,9 +684,6 @@ class DiscoverScreen extends StatelessWidget {
                                     discoverSearchController
                                         .discoverMainModel!.suggestedEvent![index].eventModel!.id!,
                                   );
-
-                                  // Get.toNamed(routeExploreEventDetail);
-                                  ///TODO of going events on tap
                                 },
                                 child: CommonEventWidget(
                                     minusWidth: Get.width - 130.w,
@@ -722,8 +706,7 @@ class DiscoverScreen extends StatelessWidget {
                                     isGoing: event.isGoing == true ? 1 : 0,
                                     hostName:
                                         "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
-                                    hostImageUrl:
-                                        event.eventHost?.profileImage ?? "",
+                                    hostImageUrl: event.eventHost?.profileImage ?? "",
                                     isPrivate: false,
                                     onGoingTap: () async {
                                       Get.put(EventController());
@@ -759,8 +742,8 @@ class DiscoverScreen extends StatelessWidget {
                       (discoverSearchController.discoverMainModel?.suggestedUsers?.isEmpty ?? true))
                     const Center(
                       child: NoDataFound(
-                        title: "No data found",
-                        subTitle: "No data found under discover section",
+                        title: AppTexts.noDataFound,
+                        subTitle: AppTexts.noDataFoundUnderDiscoverSec,
                       ),
                     ),
                   WidgetSpacer(
