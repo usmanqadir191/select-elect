@@ -14,6 +14,7 @@ class CommonJobCard extends StatelessWidget {
   final Function() applyOnTap;
   final String? userImage, userName;
   final bool? isPrivate;
+
   const CommonJobCard({
     super.key,
     required this.title,
@@ -63,9 +64,10 @@ class CommonJobCard extends StatelessWidget {
                 MainButton(
                   title: AppTexts.apply,
                   isActive: true,
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                  titleStyle:
-                      AppTextStyle.bodyNormalBold.copyWith(color: AppColors.background),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 1.h),
+                  titleStyle: AppTextStyle.bodyNormalBold
+                      .copyWith(color: AppColors.background),
                   onTap: applyOnTap,
                 ),
             ],

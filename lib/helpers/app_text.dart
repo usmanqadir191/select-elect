@@ -41,7 +41,8 @@ class AppTexts {
   static const changePassword = "Change Password";
   static const newPassword = "New Password";
   static const confirmPassword = "Confirm Password";
-  static const passwordResetSuccessfully = "Your password has reset successfully";
+  static const passwordResetSuccessfully =
+      "Your password has reset successfully";
   static const continueText = "Continue";
   static const searchByCountryName = "Search By Country Name";
   static const confirmPhoneNumber = "Confirm Phone Number";
@@ -58,7 +59,8 @@ class AppTexts {
   static const String campaign = "Campaigns";
   static const String emptyField = "This field cannot be empty";
   static const String invalidEmail = "This email is invalid";
-  static const String emailContainWhiteSpaces = "Email should not contain white space";
+  static const String emailContainWhiteSpaces =
+      "Email should not contain white space";
   static const String passwordLength = "Password must be at least 8 characters";
   static const String completeProfile = "Complete Profile";
   static const String addYourDetails = "Add your details";
@@ -92,7 +94,8 @@ class AppTexts {
   static const String message = "Message";
   static const String selectVolunteerType = "Select Volunteer Type";
   static const String submit = "Submit";
-  static const String createAnAccountToContinue = "Create an account to continue";
+  static const String createAnAccountToContinue =
+      "Create an account to continue";
   static const String join = "Join";
   static const String whatOnYourMind = "What’s on your mind?";
   static const String comment = "Comment";
@@ -111,7 +114,8 @@ class AppTexts {
   static const String public = "Public";
   static const String private = "Private";
   static const String anyoneCanViewPost = "Anyone can view the post";
-  static const String onlyFollowerCanViewPost = "Only your follower can view the post";
+  static const String onlyFollowerCanViewPost =
+      "Only your follower can view the post";
   static const String onlyYouCanViewPost = "Only you can view the post";
   static const String privacy = "Privacy";
   static const String media = "Media";
@@ -142,8 +146,10 @@ class AppTexts {
   static const String egDemocrats = "e.g. Democrats";
   static const String egPresident = "e.g. President";
   static const String eg2024 = "e.g. 2024";
-  static const String notMatched = "Password and confirm password doesn't match";
-  static const String notMatchedPassword = "New password and confirm password doesn't match";
+  static const String notMatched =
+      "Password and confirm password doesn't match";
+  static const String notMatchedPassword =
+      "New password and confirm password doesn't match";
   static const String replyingTo = "Replying to";
   static const String cancel = "Cancel";
   static const String reportComment = "Report comment";
@@ -250,7 +256,8 @@ class AppTexts {
   static const String edit = "Edit";
   static const String addExperience = "Add Experience";
   static const String addYourEducation = "Add your education";
-  static const String addYourVolunteerExperience = "Add your volunteer experience";
+  static const String addYourVolunteerExperience =
+      "Add your volunteer experience";
   static const String addYourWorkingExperience = "Add your working experience";
   static const String addPositions = "Add your political experience";
   static const String degreeTitle = "Degree Title";
@@ -258,7 +265,8 @@ class AppTexts {
   static const String addEducation = "Add Education";
   static const String uploadPictures = "Upload Pictures";
   static const String verifyDocuments = "Verify Documents (Optional)";
-  static const String verifyDocumentsChooseOne = "Verify Documents (Choose one)";
+  static const String verifyDocumentsChooseOne =
+      "Verify Documents (Choose one)";
   static const String verifyDocument = "Verify Documents";
   static const String passport = "Passport";
   static const String drivingLicense = "Driving License";
@@ -277,24 +285,29 @@ class AppTexts {
   static const String businessCreationApplicationSubmittedDetail =
       "Your application has been submitted for review. Business will be created after approval";
   static const String goToPoliticians = "Go to Politicians";
-  static const String citizenCheckMark = "To continue! Please confirm you are a USA citizen";
+  static const String citizenCheckMark =
+      "To continue! Please confirm you are a USA citizen";
   static const String ageFactorCheckMark =
       "To continue! Please confirm you are at least 18 years old";
   static const String clearAll = "Clear All";
   static const String pagePrivacyPublic = "Page Privacy: Public";
-  static const String turnOffToMakeYourPagePrivate = "Turn off to make your page private";
+  static const String turnOffToMakeYourPagePrivate =
+      "Turn off to make your page private";
   static const String admins = "Admins";
   static const String addAdmin = "Add Admin";
   static const String editProfileOf = "Edit Profile of";
   static const String editDetailsOf = "Edit Details of";
-  static const String prefixFirstLastMiddle = "Prefix, first, last and middle name, suffix";
+  static const String prefixFirstLastMiddle =
+      "Prefix, first, last and middle name, suffix";
   static const String aboutEmailPhoneLink = "About, email, phone, links etc";
   static const String sendInvite = "Send Invite";
   static const String deletePoliticalPage = "Delete Politician Page";
-  static const String youRanOnRunningElection = "When you ran or running for elections";
+  static const String youRanOnRunningElection =
+      "When you ran or running for elections";
   static const String whoDidyYouWorkFor = "Who did you work for";
   static const String whereDidYouStudy = "Where did you study";
-  static const String whichPartyCandidateYouWork = "Which party or candidate you worked with";
+  static const String whichPartyCandidateYouWork =
+      "Which party or candidate you worked with";
   static const String yourStanceOnDifferentPoliticalIssue =
       "Your stance on different political issues";
   static const String deleteOwner = "Delete owner";
@@ -307,10 +320,12 @@ class AppTexts {
   static const String no = "No";
   static const String yes = "Exit";
   static const String doYouWantToExitThisApp = "Do you want to exit this app?";
-  static const String ownershipWarning = "Are you sure you want to transfer ownership?";
+  static const String ownershipWarning =
+      "Are you sure you want to transfer ownership?";
   static const String deletePoliticianPageWarning =
       "will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
-  static const String youWillAskedToTransferOwnership = "You will be asked to transfer ownership";
+  static const String youWillAskedToTransferOwnership =
+      "You will be asked to transfer ownership";
   static const String wasElected = "Was this person elected?";
   static const String general = "General";
   static const String custom = "Custom";
@@ -318,16 +333,20 @@ class AppTexts {
   static const String addIssue = "Add Issue";
   static const String add = "Add";
   static const String addInformation = "Add Information";
-  static const String writeYourPositionOnThisIssue = "Write your position on this issue";
+  static const String writeYourPositionOnThisIssue =
+      "Write your position on this issue";
   static const String youCanAddYourOwnCustomIssue =
       "You can add your own custom issues that will appear on your profile";
-  static const String verificationFailed = "Phone verification failed, please try again";
+  static const String verificationFailed =
+      "Phone verification failed, please try again";
   static const String phoneVerified = "Phone verified successfully";
-  static const String verificationCodeSent = "Verification code sent successfully to";
+  static const String verificationCodeSent =
+      "Verification code sent successfully to";
   static const String internetNotAvailable = "Internet is not available";
   static const String copyLink = "Copy link";
   static const String noPartyFound = "You don’t have any parties";
-  static const String addParty = "Press the plus button on the top to introduce your own party";
+  static const String addParty =
+      "Press the plus button on the top to introduce your own party";
 
   static const String introduceParty = "Introduce a Party";
 
@@ -344,7 +363,8 @@ class AppTexts {
   static const String organizationDetails = "Organization Details";
   static const String partyName = "Party Name";
   static const String organizationName = "Organization Name";
-  static const String addPartyAffiliation = "Party Affiliation (why do we need it)";
+  static const String addPartyAffiliation =
+      "Party Affiliation (why do we need it)";
   static const String partyLevel = "Party Level";
   static const String stateName = "State Name";
   static const String countryName = "Country Name";
@@ -377,12 +397,14 @@ class AppTexts {
       "Green Party will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
   static const String organizationDeleteWaning =
       "ABC Organization will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
-  static const String errorTryAGainLater = "An error occurred, please try again later";
+  static const String errorTryAGainLater =
+      "An error occurred, please try again later";
   static const String pleaseWait = "Please wait";
   static const String associatedPolitician = "Associated Politicians";
   static const String all = "All";
   static const String location = "Location";
-  static const String invalidPhoneNumber = "The provided phone number is not valid.";
+  static const String invalidPhoneNumber =
+      "The provided phone number is not valid.";
   static const String toManyAttempts = "Too many requests, Please try later";
   static const String codeExpired =
       "The SMS code has expired. Please re-send the verification code to try again.";
@@ -445,7 +467,8 @@ class AppTexts {
   static const String sortNotificationBy = "Sort notifications by";
   static const String markAllAsRead = "Mark all as read";
   static const String markAllAsUnread = "Mark all as unread";
-  static const String chooseProfileToCommentFrom = "Choose a profile to comment from";
+  static const String chooseProfileToCommentFrom =
+      "Choose a profile to comment from";
   static const String appConfig = "AppConfig";
   static const String appConfigStates = "AppConfigStates";
   static const String noVendorsFound = "You don’t have any businesses";
@@ -469,7 +492,8 @@ class AppTexts {
   static const String thisProfileHasBeenBlock =
       "This profile has been blocked for 7 days. If you want, you can appeal against this decision or go back";
   static const String yourProfileWasReported = "Your profile was reported";
-  static const String reportSuccessfullySubmitted = "Your report has been submitted successfully";
+  static const String reportSuccessfullySubmitted =
+      "Your report has been submitted successfully";
   static const String organizationIdeology = "Organization Ideology";
 
   static const String update = "Update";
@@ -489,13 +513,15 @@ class AppTexts {
   static const String editCoverPicture = "Edit Cover Picture";
   static const String deleteYourAccount = "Delete your account";
   static const String profilePrivacyPublic = "Profile Privacy: Public";
-  static const String turnOffToMakeYourProfilePrivate = "Turn off to make your profile private";
+  static const String turnOffToMakeYourProfilePrivate =
+      "Turn off to make your profile private";
   static const String editAbout = "Edit About";
   static const String editDetails = "Edit Details";
   static const notFound = "Detail not Found";
   static const detailNotFound = "We couldn't find the detail of this account";
   static const pageDeleted = "deleted successfully";
-  static const loginOrCreateAccountToProceed = "Please login or create an account first to proceed";
+  static const loginOrCreateAccountToProceed =
+      "Please login or create an account first to proceed";
   static const search = "Search";
   static const searchingForCandidates = "Searching for Candidates";
   static const noCandidatesFound = "No candidates found";
@@ -519,11 +545,14 @@ class AppTexts {
   static const decline = "Decline";
   static const approve = "Approve";
   static const volunteerType = "Volunteer Type";
-  static const goToDiscoverToFollowParties = "Go to discover and follow the parties you like";
+  static const goToDiscoverToFollowParties =
+      "Go to discover and follow the parties you like";
   static const goToDiscoverToFollowOrganization =
       "Go to discover and follow the organizations you like";
-  static const goToDiscoverToFollowVendor = "Go to discover and follow the businesses you like";
-  static const noSuggestedOrganizationsFound = "No suggested organizations found";
+  static const goToDiscoverToFollowVendor =
+      "Go to discover and follow the businesses you like";
+  static const noSuggestedOrganizationsFound =
+      "No suggested organizations found";
   static const noSuggestedPartiesFound = "No suggested parties found";
   static const noSuggestedVendorsFound = "No suggested businesses found";
   static const noSuggestedUsersFound = "No suggested users found";
@@ -533,17 +562,22 @@ class AppTexts {
   static const removeVolunteer = "Remove Volunteer";
   static const noPostsHeading = "No posts yet";
   static const noProductsHeading = "No products yet";
-  static const tapOnPlusButtonToCreatePost = "Tap on plus button to create post.";
-  static const tapOnPlusButtonToCreateProducts = "Tap on plus button to create product.";
-  static const tapOnAddIssueButtonToCreateIssue = "Tap on 'Add Issue' button to create issue";
-  static const nothingPostedYetFromThisUser = "Nothing is posted yet from this user";
+  static const tapOnPlusButtonToCreatePost =
+      "Tap on plus button to create post.";
+  static const tapOnPlusButtonToCreateProducts =
+      "Tap on plus button to create product.";
+  static const tapOnAddIssueButtonToCreateIssue =
+      "Tap on 'Add Issue' button to create issue";
+  static const nothingPostedYetFromThisUser =
+      "Nothing is posted yet from this user";
   static const noProductsYet = "Nothing in the products";
   static const jobBoard = "Job Board";
   static const explore = "Explore";
   static const exploreMoreJobs = "Explore more jobs";
   static const profile = "Profile";
   static const noCommentsFound = "No comments yet";
-  static const addCommentToThePost = "Add a comment to become the first commenter";
+  static const addCommentToThePost =
+      "Add a comment to become the first commenter";
   static const transferOwnershipRequestSubmission =
       "Your request submitted successfully, you will be notified once it will be approved";
   static const applied = "Applied";
@@ -586,7 +620,8 @@ class AppTexts {
   static const declined = "Declined";
   static const experience = "Experience";
   static const cvResume = "CV/Resume";
-  static const String cvMediaTitle = "Upload a your CV/Resume in PDF format. Max file size: 10MB";
+  static const String cvMediaTitle =
+      "Upload a your CV/Resume in PDF format. Max file size: 10MB";
   static const jobHasBeenPosted = "Your job has been posted successfully";
   static const jobApplicationSubmitted = "Job application submitted";
   static const youApplicationHasBeenSubmitted =
@@ -607,7 +642,8 @@ class AppTexts {
   static const posterType = "Poster Type";
   static const posterName = "Poster Name";
   static const deletePostConfirmation = "Delete post confirmation";
-  static const deletePostDetail = "Are you sure? you want to delete the selected post";
+  static const deletePostDetail =
+      "Are you sure? you want to delete the selected post";
   static const addToCart = "Add to Cart";
   static const hideProduct = "Hide Product";
   static const showProduct = "Show Product";
@@ -624,14 +660,16 @@ class AppTexts {
   static const mostComment = "Most Comments";
   static const sortPostBy = "Sort posts by";
   static const addProduct = "Add Product";
-  static const useSameNumberAsPhoneNumber = "Use the same number as phone number";
+  static const useSameNumberAsPhoneNumber =
+      "Use the same number as phone number";
   static const peopleAreTalkingAboutThis = "People are talking about this";
   static const associateWithIssue = "Associate with an Issue";
   static const setAsATopProduct = "Set as a top product?";
   static const productName = "Product Name";
   static const categoryName = "Category Name";
   static const price = "Price";
-  static const productImageGuide = "You can upload max 5 images. Max file size is 5MB";
+  static const productImageGuide =
+      "You can upload max 5 images. Max file size is 5MB";
   static const subCategoryName = "Sub Category Name";
   static const writeAboutYourProducts = "Write about your product here...";
   static const anIssueIsLikeATagToKeepPost =
@@ -709,9 +747,11 @@ class AppTexts {
   static const attachments = "Attachments";
   static const meetingImageGuide =
       "You can upload max 4 files. Only PDF and JPEG are supported. Max file size is 500MB ";
-  static const yourMeetingHasBeenSentTo = "Your meeting invite has been sent to invitees";
+  static const yourMeetingHasBeenSentTo =
+      "Your meeting invite has been sent to invitees";
 
-  static const anInActiveMemberCannotAccess = "An inactive member cannot access your page";
+  static const anInActiveMemberCannotAccess =
+      "An inactive member cannot access your page";
   static const youAreInvitedToBecomeAMember =
       "You are invited to become a member for the following party: ";
   static const myEvents = "My Events";
@@ -735,7 +775,8 @@ class AppTexts {
   static const goToEvent = "Go to Events";
   static const removeMember = "Remove Member";
   static const youDontHaveAnyMember = "You don’t have any members";
-  static const pressThePlusToAddMember = "Press the plus button on the top to add your own members";
+  static const pressThePlusToAddMember =
+      "Press the plus button on the top to add your own members";
   static const createCampaign = "Create Campaign";
   static const createACampaign = "Create a Campaign";
   static const createCampaignGuideLine =
@@ -749,7 +790,8 @@ class AppTexts {
   static const bankAccountNumber = "Bank Account Number";
   static const viewCampaign = "View Campaign";
   static const campaignCreated = "Campaign created";
-  static const yourCampaignIsCreatedSuccess = "Your campaign is created successfully";
+  static const yourCampaignIsCreatedSuccess =
+      "Your campaign is created successfully";
   static const runBY = "Run by";
   static const refresh = "Refresh";
   static const sharePost = "Share Post";
@@ -765,13 +807,16 @@ class AppTexts {
   static const noMemberFoundTitle = "No member found";
   static const noMemberFoundDescription = "No one from members is invited";
   static const noVolunteerFoundTitle = "No volunteer found";
-  static const noVolunteerFoundDescription = "No one from volunteers is invited";
+  static const noVolunteerFoundDescription =
+      "No one from volunteers is invited";
   static const noUpComingMeetingsTitle = "No upcoming meetings";
   static const noPastMeetingsTitle = "No past meetings";
   static const noMeetingsDescription = "There is nothing here";
   static const noMeetingsYet = "No meetings yet";
-  static const tapOnPlusButtonToCreateMeeting = "Tap on plus button to create a meeting.";
-  static const sendMeetingMinutesToInviteesHeading = "Send meeting minutes to all invitees";
+  static const tapOnPlusButtonToCreateMeeting =
+      "Tap on plus button to create a meeting.";
+  static const sendMeetingMinutesToInviteesHeading =
+      "Send meeting minutes to all invitees";
   static const meetingMinutes = "Meeting Minutes";
   static const typeHere = "Type here";
   static const pickProductsImage = "Pick Product Images";
@@ -785,7 +830,8 @@ class AppTexts {
   static const tapOnPlusToCreateEvent =
       "You don't have any events. Tap on plus button to create your event";
   static const deleteEvent = "Delete Event";
-  static const eventDetailsNotFoundDescription = "We couldn't find the details of selected event";
+  static const eventDetailsNotFoundDescription =
+      "We couldn't find the details of selected event";
   static const titleHintText = "Title";
   static const dateHintText = "e.g 20 Dec 2023";
   static const noJobFound = "No jobs founds";
@@ -796,7 +842,8 @@ class AppTexts {
   static const close = "Close";
   static const searchProduct = "Search Products";
   static const noDataFound = "No Data Found";
-  static const weCannotFindForYouSearchTerm = "We cannot find any matches for your search term";
+  static const weCannotFindForYouSearchTerm =
+      "We cannot find any matches for your search term";
   static const inviteFollowers = "Invite Followers";
   static const privacyPolicy = "Privacy Policy";
   static const deactivateMyAccount = "Deactivate my Account";
@@ -806,16 +853,21 @@ class AppTexts {
       "Others will not be able to search and open your profile once your account is deactivated. You can activate it again at anytime by logging with the same credentials";
   static const deactivate = "Deactivate";
   static const okay = "Okay";
-  static const ifYouHaveAnyQueriesPleaseEmail = "If you have any queries, please email us at ";
+  static const ifYouHaveAnyQueriesPleaseEmail =
+      "If you have any queries, please email us at ";
   static const updatePassword = "Update Password";
   static const currentPassword = "Current Password";
   static const reportAProblem = "Report a problem";
   static const title = "Title";
   static const reportHint = "e.g. app is not working properly";
-  static const reportProblemImageGuide = "Upload an image. Max file size is 5MB ";
+  static const reportProblemImageGuide =
+      "Upload an image. Max file size is 5MB ";
   static const commentIsHidden = "This comment has been hidden";
   static const votes = "Votes";
   static const problemSubmitted = "Problem Submitted";
   static const thankForReportingProblem =
       "Thank you for reporting this problem. We'll try to resolve it as soon as possible";
+  static const deleteMyAccount = "Delete my Account";
+  static const deleteMyAccountAlertMessage =
+      "Others will not be able to search and open your profile for next 7 days, once your account is deleted. If you will not login within 7 days then your account & data will be permanently deleted";
 }

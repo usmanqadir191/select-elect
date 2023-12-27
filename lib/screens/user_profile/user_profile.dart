@@ -115,7 +115,7 @@ class UserProfile extends StatelessWidget {
                               .userProfileDetailsList[index].userGlobal!.id!;
                       Get.find<CommonApiController>()
                           .localReportModel
-                          ?.reportableType = ReportTypeEnums.Post.name;
+                          ?.reportableType = ReportTypeEnums.User.name;
                       Get.toNamed(routeReport);
                       Get.toNamed(routeReport,
                           arguments: {"reportFrom": "User"});

@@ -26,16 +26,17 @@ class NotificationsRepository extends ApiHelper {
 
   ///function to mark as read a single or all notifications list
   ///
-  Future<GeneralResponseModel?>? markAsReadOneOrAllRepo(int? id,
+  Future<GeneralResponseModel?>? markAsReadOneOrAllRepo(int? id, String status,
       {Map<String, dynamic>? params}) async {
     try {
       dynamic resultData = await super.put(
           "markAsReadNotifications",
           id == null
-              ? super.getApiUrls()[markAsReadNotification]!
-              : Uri.parse("${super.getApiUrls()[markAsReadNotification]!}$id"),
+              ? super.getApiUrls()[markAsReadUnReadNotification]!
+              : Uri.parse(
+                  "${super.getApiUrls()[markAsReadUnReadNotification]!}$id"),
           super.getAuthHeader(),
-          {});
+          {"status": status});
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in mark as read notifications api repo => ${e.toString()}");
@@ -45,16 +46,17 @@ class NotificationsRepository extends ApiHelper {
 
   ///function to mark as unread a single or all notifications list
   ///
-  Future<GeneralResponseModel?>? markAllAsUnReadRepo(int? id,
+  Future<GeneralResponseModel?>? markAllAsUnReadRepo(int? id, String status,
       {Map<String, dynamic>? params}) async {
     try {
-      dynamic resultData = await super.get(
+      dynamic resultData = await super.put(
           "markAsUnreadNotifications",
           id == null
-              ? super.getApiUrls()[markAsUnreadNotification]!
+              ? super.getApiUrls()[markAsReadUnReadNotification]!
               : Uri.parse(
-                  "${super.getApiUrls()[markAsUnreadNotification]!}$id"),
-          super.getAuthHeader());
+                  "${super.getApiUrls()[markAsReadUnReadNotification]!}$id"),
+          super.getAuthHeader(),
+          {"status": status});
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in mark as un read notifications api repo => ${e.toString()}");

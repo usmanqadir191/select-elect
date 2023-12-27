@@ -48,7 +48,7 @@ class SettingScreen extends StatelessWidget {
                   Get.toNamed(routeTermsCondition);
                 }),
             CommonSettingListTile(
-                title: AppTexts.deactivateMyAccount,
+                title: AppTexts.deleteMyAccount,
                 iconUrl: AppAssets.powerSvg,
                 onTap: () {
                   Util().deactivateMyAccountDialog();

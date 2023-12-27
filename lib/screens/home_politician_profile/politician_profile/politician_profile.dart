@@ -50,39 +50,49 @@ class PoliticianProfile extends StatelessWidget {
           appBar: customAppBar(
             showBackButton: true,
             title: homeController.isProfileScroll.isTrue &&
-                    politicianController
-                            .politicianDetailList.last.politicianDetailModel.firstName !=
+                    politicianController.politicianDetailList.last
+                            .politicianDetailModel.firstName !=
                         null
                 ? "${politicianController.politicianDetailList.last.politicianDetailModel.page?.displayName}"
                 : "",
             centerTitle: false,
             actions: [
-              if (politicianController.politicianDetailList[index].isPublicView == false)
+              if (politicianController
+                      .politicianDetailList[index].isPublicView ==
+                  false)
                 const PoliticianDrawer(),
               CommonIconButton(
-                  padding: EdgeInsets.only(top: 12.h, bottom: 11.h, left: 6.w, right: 6.w),
+                  padding: EdgeInsets.only(
+                      top: 12.h, bottom: 11.h, left: 6.w, right: 6.w),
                   svg: AppAssets.compare,
                   showBorder: false,
                   onTap: () {
                     homeController.updateCompareListFromPoliticians(Candidates(
-                        userId:
-                            politicianController.politicianDetailList.last.politicianDetailModel.id,
-                        politicianDetail:
-                            politicianController.politicianDetailList.last.politicianDetailModel));
-                    if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ?? true) {
-                      Get.find<HomeController>().getPoliticiansToCompare(updatePage: false);
+                        userId: politicianController
+                            .politicianDetailList.last.politicianDetailModel.id,
+                        politicianDetail: politicianController
+                            .politicianDetailList.last.politicianDetailModel));
+                    if (Get.find<HomeController>()
+                            .comparePoliticiansListing
+                            ?.isEmpty ??
+                        true) {
+                      Get.find<HomeController>()
+                          .getPoliticiansToCompare(updatePage: false);
                     }
                     Get.toNamed(routeProfileCompare);
                   }),
               CommonIconButton(
-                  padding: EdgeInsets.only(top: 12.h, bottom: 11.h, left: 6.w, right: 6.w),
+                  padding: EdgeInsets.only(
+                      top: 12.h, bottom: 11.h, left: 6.w, right: 6.w),
                   svg: AppAssets.search,
                   showBorder: false,
                   onTap: () {
                     Get.toNamed(routeSearch);
                   }),
               CommonPopUpMenuButton(
-                items: politicianController.politicianDetailList[index].isPublicView == false
+                items: politicianController
+                            .politicianDetailList[index].isPublicView ==
+                        false
                     ? [
                         [AppTexts.share, AppAssets.share1],
                         [AppTexts.copyLink, AppAssets.copyLinkWhite],
@@ -96,31 +106,40 @@ class PoliticianProfile extends StatelessWidget {
                 onSelected: (value) async {
                   if (value == 0) {
                     Uri? profileUrl = await generateDynamicLinkForPageProfile(
-                        politicianController.politicianDetailList.last.politicianDetailModel.id!,
+                        politicianController.politicianDetailList.last
+                            .politicianDetailModel.id!,
                         PageTypeEnums.Politician);
                     await shareIndent(
-                        politicianController
-                            .politicianDetailList.last.politicianDetailModel.page!.displayName!,
+                        politicianController.politicianDetailList.last
+                            .politicianDetailModel.page!.displayName!,
                         "${profileUrl?.toString()}");
                   } else if (value == 1) {
                     Uri? profileUrl = await generateDynamicLinkForPageProfile(
-                        politicianController.politicianDetailList.last.politicianDetailModel.id!,
+                        politicianController.politicianDetailList.last
+                            .politicianDetailModel.id!,
                         PageTypeEnums.Politician);
-                    FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
+                    FlutterClipboard.copy("${profileUrl?.toString()}")
+                        .then((value) {
                       Util.showToast("Copied");
                     });
                   } else if (value == 2 &&
-                      !politicianController.politicianDetailList[index].isPublicView) {
-                    Get.toNamed(routeReport, arguments: {"reportFrom": "Politician"});
+                      !politicianController
+                          .politicianDetailList[index].isPublicView) {
+                    Get.toNamed(routeReport,
+                        arguments: {"reportFrom": "Politician"});
                   } else {
                     Get.back();
-                    Get.find<CommonApiController>().localReportModel?.reportableId =
-                        politicianController
-                            .politicianDetailList.last.politicianDetailModel.page!.user!.id!;
-                    Get.find<CommonApiController>().localReportModel?.reportableType =
-                        ReportTypeEnums.User.name;
+                    Get.find<CommonApiController>()
+                            .localReportModel
+                            ?.reportableId =
+                        politicianController.politicianDetailList.last
+                            .politicianDetailModel.page!.user!.id!;
+                    Get.find<CommonApiController>()
+                        .localReportModel
+                        ?.reportableType = ReportTypeEnums.User.name;
                     Get.toNamed(routeReport);
-                    Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.politician});
+                    Get.toNamed(routeReport,
+                        arguments: {"reportFrom": AppTexts.politician});
                   }
                 },
               ),
@@ -129,18 +148,22 @@ class PoliticianProfile extends StatelessWidget {
           body: DefaultTabController(
             length: 2,
             child: NestedScrollView(
-              controller: politicianController.politicianDetailList.last.profileScrollController,
+              controller: politicianController
+                  .politicianDetailList.last.profileScrollController,
               floatHeaderSlivers: false,
               headerSliverBuilder: (context, innerBoxIsScrolled) {
                 return [
-                  if (politicianController.politicianDetailList.last.politicianDetailModel.page
-                              ?.isUnderReview ==
+                  if (politicianController.politicianDetailList.last
+                              .politicianDetailModel.page?.isUnderReview ==
                           true &&
-                      politicianController.politicianDetailList[index].isPublicView == false)
+                      politicianController
+                              .politicianDetailList[index].isPublicView ==
+                          false)
                     SliverToBoxAdapter(
                       child: Container(
                         color: AppColors.primary100,
-                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 16.w, vertical: 12.h),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -174,16 +197,17 @@ class PoliticianProfile extends StatelessWidget {
                     ),
                   SliverToBoxAdapter(
                     child: PoliticianProfileImage(
-                      coverImage: politicianController
-                          .politicianDetailList.last.politicianDetailModel.page?.bannerImage,
-                      profile: politicianController
-                          .politicianDetailList.last.politicianDetailModel.page?.profileImage,
+                      coverImage: politicianController.politicianDetailList.last
+                          .politicianDetailModel.page?.bannerImage,
+                      profile: politicianController.politicianDetailList.last
+                          .politicianDetailModel.page?.profileImage,
                       errorImage: splitFullNameToFirstAndLastName(
-                        politicianController.politicianDetailList.last.politicianDetailModel.page
-                                ?.displayName ??
+                        politicianController.politicianDetailList.last
+                                .politicianDetailModel.page?.displayName ??
                             "",
                       ),
-                      isPublicView: politicianController.politicianDetailList[index].isPublicView,
+                      isPublicView: politicianController
+                          .politicianDetailList[index].isPublicView,
                       profilePicOnTap: politicianController.pickProfilePicture,
                       coverPicOnTap: politicianController.pickCoverPicture,
                     ),
@@ -195,80 +219,121 @@ class PoliticianProfile extends StatelessWidget {
                   ),
                   SliverToBoxAdapter(
                     child: PoliticianStats(
-                      isPolitician: politicianController
-                          .politicianDetailList.last.politicianDetailModel.page?.pageableType
+                      isPolitician: politicianController.politicianDetailList
+                          .last.politicianDetailModel.page?.pageableType
                           ?.toLowerCase()
                           .contains("politician"),
-                      isPrivateView: !politicianController.politicianDetailList[index].isPublicView,
-                      partyName: (politicianController.politicianDetailList.last
-                                      .politicianDetailModel.politicalExperiences?.isNotEmpty ??
+                      isPrivateView: !politicianController
+                          .politicianDetailList[index].isPublicView,
+                      partyName: (politicianController
+                                      .politicianDetailList
+                                      .last
+                                      .politicianDetailModel
+                                      .politicalExperiences
+                                      ?.isNotEmpty ??
                                   false) &&
-                              (politicianController.politicianDetailList.last.currentPositionModel
+                              (politicianController
+                                          .politicianDetailList
+                                          .last
+                                          .currentPositionModel
                                           .partyAffiliationId !=
                                       null &&
-                                  politicianController.politicianDetailList.last
-                                          .currentPositionModel.partyAffiliationId
+                                  politicianController
+                                          .politicianDetailList
+                                          .last
+                                          .currentPositionModel
+                                          .partyAffiliationId
                                           .toString() !=
                                       "0")
-                          ? (Get.find<AppConfigController>().getPartyNameFromId(politicianController
-                              .politicianDetailList.last.currentPositionModel.partyAffiliationId!))
+                          ? (Get.find<AppConfigController>().getPartyNameFromId(
+                              politicianController.politicianDetailList.last
+                                  .currentPositionModel.partyAffiliationId!))
                           : null,
                       politicianName:
                           "${politicianController.politicianDetailList.last.politicianDetailModel.page?.displayName}",
-                      position: politicianController.politicianDetailList.last.currentPositionModel
-                              .position?.positionName ??
+                      position: politicianController.politicianDetailList.last
+                              .currentPositionModel.position?.positionName ??
                           "",
-                      state: politicianController
-                                  .politicianDetailList.last.currentPositionModel.stateId !=
+                      state: politicianController.politicianDetailList.last
+                                  .currentPositionModel.stateId !=
                               null
-                          ? Get.find<AppConfigController>().getStateNameFromId(politicianController
-                              .politicianDetailList.last.currentPositionModel.stateId!)
+                          ? Get.find<AppConfigController>().getStateNameFromId(
+                              politicianController.politicianDetailList.last
+                                  .currentPositionModel.stateId!)
                           : null,
                       positionDate: "(Jan 20, 2021 – Present)",
                       followers: politicianController.politicianDetailList.last
                           .politicianDetailModel.page!.user!.followersCount
                           .toString(),
-                      endorsedCount: politicianController.politicianDetailList.last
-                              .politicianDetailModel.page!.user!.endorsedCount
+                      endorsedCount: politicianController
+                              .politicianDetailList
+                              .last
+                              .politicianDetailModel
+                              .page!
+                              .user!
+                              .endorsedCount
                               ?.toString() ??
                           "0",
-                      endorsements: politicianController.politicianDetailList.last
-                              .politicianDetailModel.page!.user!.endorsementCount
+                      endorsements: politicianController
+                              .politicianDetailList
+                              .last
+                              .politicianDetailModel
+                              .page!
+                              .user!
+                              .endorsementCount
                               ?.toString() ??
                           "0",
-                      likes: politicianController
-                          .politicianDetailList.last.politicianDetailModel.page!.likesCount
+                      likes: politicianController.politicianDetailList.last
+                          .politicianDetailModel.page!.likesCount
                           .toString(),
-                      volunteers: politicianController
-                          .politicianDetailList.last.politicianDetailModel.page!.volunteersCount
+                      volunteers: politicianController.politicianDetailList.last
+                          .politicianDetailModel.page!.volunteersCount
                           .toString(),
                       announceCandidacyModel: politicianController
-                          .politicianDetailList.last.politicianDetailModel.candidacyDetails,
+                          .politicianDetailList
+                          .last
+                          .politicianDetailModel
+                          .candidacyDetails,
                       followOnTap: () {
                         UserGlobal user = politicianController
-                            .politicianDetailList.last.politicianDetailModel.page!.user!;
-                        user.page = politicianController
-                            .politicianDetailList.last.politicianDetailModel.page!;
+                            .politicianDetailList
+                            .last
+                            .politicianDetailModel
+                            .page!
+                            .user!;
+                        user.page = politicianController.politicianDetailList
+                            .last.politicianDetailModel.page!;
                         followUnFollowDataController.followUnFollowOnTap(
                             user, FollowablePlaces.politicianDetail,
-                            pageType: PageTypeEnums.Politician, isGeneralSearch: false);
+                            pageType: PageTypeEnums.Politician,
+                            isGeneralSearch: false);
                       },
-                      isFollowed: politicianController.politicianDetailList.last
-                                  .politicianDetailModel.page?.user?.isFollowed ==
+                      isFollowed: politicianController
+                                  .politicianDetailList
+                                  .last
+                                  .politicianDetailModel
+                                  .page
+                                  ?.user
+                                  ?.isFollowed ==
                               true
                           ? 1
                           : 0,
-                      isVolunteered: politicianController
-                          .politicianDetailList.last.politicianDetailModel.page?.isVolunteered,
-                      isEndorsed: politicianController
-                          .politicianDetailList.last.politicianDetailModel.page?.user?.isEndorsed,
-                      isLiked: politicianController
-                                  .politicianDetailList.last.politicianDetailModel.page?.isLiked ==
+                      isVolunteered: politicianController.politicianDetailList
+                          .last.politicianDetailModel.page?.isVolunteered,
+                      isEndorsed: politicianController.politicianDetailList.last
+                          .politicianDetailModel.page?.user?.isEndorsed,
+                      isLiked: politicianController.politicianDetailList.last
+                                  .politicianDetailModel.page?.isLiked ==
                               true
                           ? 1
                           : 0,
-                      endorseOnTap: politicianController.politicianDetailList.last
-                                  .politicianDetailModel.page?.user?.isEndorsed ==
+                      endorseOnTap: politicianController
+                                  .politicianDetailList
+                                  .last
+                                  .politicianDetailModel
+                                  .page
+                                  ?.user
+                                  ?.isEndorsed ==
                               true
                           ? null
                           : () {
@@ -277,76 +342,95 @@ class PoliticianProfile extends StatelessWidget {
                             },
                       followerOnTap: () {
                         try {
-                          Get.find<FollowUnFollowDataController>().politicianFollowersCountOnTap(
-                              politicianController
-                                  .politicianDetailList.last.politicianDetailModel.page!,
-                              isPrivate:
-                                  !politicianController.politicianDetailList[index].isPublicView);
+                          Get.find<FollowUnFollowDataController>()
+                              .politicianFollowersCountOnTap(
+                                  politicianController.politicianDetailList.last
+                                      .politicianDetailModel.page!,
+                                  isPrivate: !politicianController
+                                      .politicianDetailList[index]
+                                      .isPublicView);
                         } catch (e) {
                           log("exception ${e.toString()}");
                         }
                       },
-                      likeOnTap: politicianController
-                                  .politicianDetailList.last.politicianDetailModel.page?.isLiked ==
+                      likeOnTap: politicianController.politicianDetailList.last
+                                  .politicianDetailModel.page?.isLiked ==
                               true
                           ? politicianController.unlikeButtonOnTap
                           : politicianController.likeButtonOnTap,
                       likesOnTap: () {
-                        Get.find<LikeUnLikeDataController>().politicianLikesCountOnTap(
-                            politicianController
-                                .politicianDetailList.last.politicianDetailModel.page!,
-                            isPrivate:
-                                !politicianController.politicianDetailList[index].isPublicView);
+                        Get.find<LikeUnLikeDataController>()
+                            .politicianLikesCountOnTap(
+                                politicianController.politicianDetailList.last
+                                    .politicianDetailModel.page!,
+                                isPrivate: !politicianController
+                                    .politicianDetailList[index].isPublicView);
                       },
                       endorsementOnTap: () {
-                        Get.find<EndorsementsDataController>().politicianEndorsementsOnTap(
-                            politicianController
-                                .politicianDetailList.last.politicianDetailModel.page!,
-                            isPrivateView:
-                                !politicianController.politicianDetailList[index].isPublicView);
+                        Get.find<EndorsementsDataController>()
+                            .politicianEndorsementsOnTap(
+                                politicianController.politicianDetailList.last
+                                    .politicianDetailModel.page!,
+                                isPrivateView: !politicianController
+                                    .politicianDetailList[index].isPublicView);
                       },
                       endorseByOnTap: () {
-                        Get.find<EndorsementsDataController>().politicianEndorsedOnTap(
-                            politicianController
-                                .politicianDetailList.last.politicianDetailModel.page!,
-                            isPrivateView:
-                                !politicianController.politicianDetailList[index].isPublicView);
+                        Get.find<EndorsementsDataController>()
+                            .politicianEndorsedOnTap(
+                                politicianController.politicianDetailList.last
+                                    .politicianDetailModel.page!,
+                                isPrivateView: !politicianController
+                                    .politicianDetailList[index].isPublicView);
                       },
                       becomeVolunteerOnTap: () {
-                        politicianController.politicianDetailList.last.politicianDetailModel.page
+                        politicianController
+                                    .politicianDetailList
+                                    .last
+                                    .politicianDetailModel
+                                    .page
                                     ?.isVolunteered ==
                                 true
-                            ? politicianController.goToUpdateVolunteerDetails(politicianController
-                                .politicianDetailList
-                                .last
-                                .politicianDetailModel
-                                .page!
-                                .volunteerModel!)
+                            ? politicianController.goToUpdateVolunteerDetails(
+                                politicianController
+                                    .politicianDetailList
+                                    .last
+                                    .politicianDetailModel
+                                    .page!
+                                    .volunteerModel!)
                             : politicianController.goToVolunteerRoute();
                       },
                       // editProfileOnTap: () {
                       //   //Get.toNamed(routeEditPoliticianProfile);
                       // },
-                      removeCandidacyOnTap: politicianController.politicianDetailList.last
-                                  .politicianDetailModel.candidacyDetails !=
+                      removeCandidacyOnTap: politicianController
+                                  .politicianDetailList
+                                  .last
+                                  .politicianDetailModel
+                                  .candidacyDetails !=
                               null
                           ? () {
                               Util.deletePoliticianPage(
-                                  AppTexts.removeCandidacy, AppTexts.removeCandidacyConfirmation,
-                                  () {
+                                  AppTexts.removeCandidacy,
+                                  AppTexts.removeCandidacyConfirmation, () {
                                 Get.back();
-                                politicianController.deletedCandidacyDetailsRequest(
-                                    politicianController.politicianDetailList.last
-                                        .politicianDetailModel.candidacyDetails!.id!);
+                                politicianController
+                                    .deletedCandidacyDetailsRequest(
+                                        politicianController
+                                            .politicianDetailList
+                                            .last
+                                            .politicianDetailModel
+                                            .candidacyDetails!
+                                            .id!);
                               });
                             }
                           : null,
                       volunteerOnTap: () {
-                        Get.find<VolunteersDataController>().politicianVolunteersCountOnTap(
-                            politicianController
-                                .politicianDetailList.last.politicianDetailModel.page!,
-                            isPrivate:
-                                !politicianController.politicianDetailList[index].isPublicView);
+                        Get.find<VolunteersDataController>()
+                            .politicianVolunteersCountOnTap(
+                                politicianController.politicianDetailList.last
+                                    .politicianDetailModel.page!,
+                                isPrivate: !politicianController
+                                    .politicianDetailList[index].isPublicView);
                       },
                       isOfficial: politicianController.politicianDetailList.last
                                   .politicianDetailModel.page?.isOfficial ==
@@ -374,22 +458,26 @@ class PoliticianProfile extends StatelessWidget {
                         children: [
                           RefreshIndicator(
                               onRefresh: () async {
-                                politicianController.refreshThePoliticianProfile(
-                                    isPrivate: !politicianController
-                                        .politicianDetailList[index].isPublicView);
+                                politicianController
+                                    .refreshThePoliticianProfile(
+                                        isPrivate: !politicianController
+                                            .politicianDetailList[index]
+                                            .isPublicView);
                               },
                               child: const PoliticianDetails()),
                           RefreshIndicator(
                             onRefresh: () async {
                               politicianController.refreshThePoliticianProfile(
                                   isPrivate: !politicianController
-                                      .politicianDetailList[index].isPublicView);
+                                      .politicianDetailList[index]
+                                      .isPublicView);
                             },
                             child: Container(
                                 color: AppColors.generalBG1,
                                 child: PoliticianTimeLine(
                                     fromProfile: !politicianController
-                                        .politicianDetailList[index].isPublicView)),
+                                        .politicianDetailList[index]
+                                        .isPublicView)),
                           ),
                         ],
                       ),
@@ -423,7 +511,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 
