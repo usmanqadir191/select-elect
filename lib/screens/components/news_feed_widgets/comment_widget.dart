@@ -27,25 +27,34 @@ class CommentWidget extends StatelessWidget {
   final bool? isChild;
 
   const CommentWidget(
-      {Key? key, this.hasChild, this.comment, this.comments, this.index = 0, this.isChild = false})
+      {Key? key,
+      this.hasChild,
+      this.comment,
+      this.comments,
+      this.index = 0,
+      this.isChild = false})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return CommentTreeWidget(comments, hasChild == true ? comment!.replies! : [],
+    return CommentTreeWidget(
+        comments, hasChild == true ? comment!.replies! : [],
         treeThemeData: TreeThemeData(
-            lineColor: hasChild == true ? AppColors.generalTertiary : Colors.transparent,
+            lineColor: hasChild == true
+                ? AppColors.generalTertiary
+                : Colors.transparent,
             lineWidth: 1),
         avatarRoot: (context, data) => PreferredSize(
               preferredSize: isChild! ? Size(30.w, 30.h) : Size(40.w, 40.h),
               child: GestureDetector(
                 onTap: () {
                   Get.put(ProfileViewController());
-                  Get.find<ProfileViewController>().goToUserDetailsScreen(data![index!].user!,
-                      isPublicView:
-                          data[index!].user?.id != Get.find<UserController>().userModel.value.id
-                              ? true
-                              : false);
+                  Get.find<ProfileViewController>().goToUserDetailsScreen(
+                      data![index!].user!,
+                      isPublicView: data[index!].user?.id !=
+                              Get.find<UserController>().userModel.value.id
+                          ? true
+                          : false);
                 },
                 child: UserAvatar(
                   radius: isChild! ? 17.h : 20.h,
@@ -72,7 +81,9 @@ class CommentWidget extends StatelessWidget {
             comments: [data],
             index: 0,
             isChild: true,
-            hasChild: data.replies != null && (data.replies.isNotEmpty ?? false) ? true : false,
+            hasChild: data.replies != null && (data.replies.isNotEmpty ?? false)
+                ? true
+                : false,
           );
         },
         contentRoot: (context, data) {
@@ -89,7 +100,8 @@ class CommentContent extends StatelessWidget {
   final bool? isChild;
   final GlobalCommentModel? commentModel;
 
-  const CommentContent({Key? key, this.id, this.commentModel, this.isChild = false})
+  const CommentContent(
+      {Key? key, this.id, this.commentModel, this.isChild = false})
       : super(key: key);
 
   @override
@@ -104,21 +116,29 @@ class CommentContent extends StatelessWidget {
           GestureDetector(
             onTap: () {},
             onLongPress: () {
-              commentsCon.commentsHistoryListing.last.commentLocaleModel.value.isLongPress = true;
-              commentsCon.commentsHistoryListing.last.commentLocaleModel.value.isReply = false;
+              commentsCon.commentsHistoryListing.last.commentLocaleModel.value
+                  .isLongPress = true;
+              commentsCon.commentsHistoryListing.last.commentLocaleModel.value
+                  .isReply = false;
               commentsCon.update();
-              if (commentModel?.createdBy == Get.find<UserController>().userModel.value.id ||
-                  commentsCon.commentsHistoryListing.last.globalTimelineModel?.userId ==
+              if (commentModel?.createdBy ==
+                      Get.find<UserController>().userModel.value.id ||
+                  commentsCon.commentsHistoryListing.last.globalTimelineModel
+                          ?.userId ==
                       Get.find<UserController>().userModel.value.id) {
-                Util.selectedCommentOptionBottomSheet(context, commentModel!, isPublic: false);
+                Util.selectedCommentOptionBottomSheet(context, commentModel!,
+                    isPublic: false);
               } else {
-                Util.selectedCommentOptionBottomSheet(context, commentModel!, isPublic: true);
+                Util.selectedCommentOptionBottomSheet(context, commentModel!,
+                    isPublic: true);
               }
             },
             child: Container(
               padding: EdgeInsets.all(8.h),
               decoration: BoxDecoration(
-                  color: commentsCon.commentsHistoryListing.last.commentLocaleModel.value.id == id
+                  color: commentsCon.commentsHistoryListing.last
+                              .commentLocaleModel.value.id ==
+                          id
                       ? AppColors.primary100
                       : AppColors.generalBG1,
                   borderRadius: BorderRadius.circular(kBorderRadius8)),
@@ -133,7 +153,8 @@ class CommentContent extends StatelessWidget {
                     children: [
                       Text(
                         "${commentModel?.user?.firstName ?? "@"} ${commentModel?.user?.lastName ?? "user"}",
-                        style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
+                        style: AppTextStyle.bodySmallBold
+                            .copyWith(fontSize: 14.sp),
                       ),
                       WidgetSpacer(
                         width: 5.w,
@@ -142,7 +163,8 @@ class CommentContent extends StatelessWidget {
                         height: 2,
                         width: 2,
                         decoration: const BoxDecoration(
-                            shape: BoxShape.circle, color: AppColors.generalSecondary),
+                            shape: BoxShape.circle,
+                            color: AppColors.generalSecondary),
                       ),
                       WidgetSpacer(
                         width: 5.w,
@@ -150,8 +172,8 @@ class CommentContent extends StatelessWidget {
                       Text(
                         postTimeFormat(commentModel?.updatedAt?.toString() ??
                             DateTime.now().toUtc().toString()),
-                        style:
-                            AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
+                        style: AppTextStyle.captionRegular
+                            .copyWith(color: AppColors.generalSecondary),
                       ),
                     ],
                   ),
@@ -174,15 +196,17 @@ class CommentContent extends StatelessWidget {
                         ),
                         Text(
                           AppTexts.commentIsHidden,
-                          style: AppTextStyle.bodyNormalRegular
-                              .copyWith(fontSize: 16.sp, color: AppColors.generalSecondary),
+                          style: AppTextStyle.bodyNormalRegular.copyWith(
+                              fontSize: 16.sp,
+                              color: AppColors.generalSecondary),
                         ),
                       ],
                     )
                   else
                     Text(
                       commentModel?.commentText ?? "",
-                      style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 16.sp),
                     )
                 ],
               ),
@@ -197,17 +221,22 @@ class CommentContent extends StatelessWidget {
                 IconButtonWithCount(
                   iconWidth: 20.w,
                   iconHeight: 19.04.h,
-                  iconPath: commentModel!.isLiked == true ? AppAssets.likedSvg : AppAssets.like,
+                  iconPath: commentModel!.isLiked == 1
+                      ? AppAssets.likedSvg
+                      : AppAssets.like,
                   countWithUnit: commentModel?.likesCount?.toString() ?? "0",
                   color: AppColors.generalSecondary,
                   iconOnTap: () {
                     commentModel!.isLiked == true
-                        ? commentsCon.unlikeAComment(commentModel!.id!, commentModel?.parentId)
-                        : commentsCon.likeAComment(commentModel!.id!, commentModel?.parentId);
+                        ? commentsCon.unlikeAComment(
+                            commentModel!.id!, commentModel?.parentId)
+                        : commentsCon.likeAComment(
+                            commentModel!.id!, commentModel?.parentId);
                   },
                   textOnTap: () {
                     Get.put(PostStatisticsController());
-                    Get.find<PostStatisticsController>().commentLikesCountOnTap(commentModel!);
+                    Get.find<PostStatisticsController>()
+                        .commentLikesCountOnTap(commentModel!);
                   },
                 ),
                 Row(
@@ -218,14 +247,17 @@ class CommentContent extends StatelessWidget {
                     ),
                     IconButtonWithCount(
                       textOnTap: () {
-                        commentsCon.commentsHistoryListing.last.commentLocaleModel.value
-                            .isLongPress = false;
-                        commentsCon.commentsHistoryListing.last.commentLocaleModel.value.isReply =
-                            true;
-                        commentsCon.commentsHistoryListing.last.commentLocaleModel.value.parentId =
-                            isChild! ? commentModel!.parentId : commentModel!.id!;
-                        commentsCon
-                                .commentsHistoryListing.last.commentLocaleModel.value.replyingTo =
+                        commentsCon.commentsHistoryListing.last
+                            .commentLocaleModel.value.isLongPress = false;
+                        commentsCon.commentsHistoryListing.last
+                            .commentLocaleModel.value.isReply = true;
+                        commentsCon.commentsHistoryListing.last
+                                .commentLocaleModel.value.parentId =
+                            isChild!
+                                ? commentModel!.parentId
+                                : commentModel!.id!;
+                        commentsCon.commentsHistoryListing.last
+                                .commentLocaleModel.value.replyingTo =
                             "${commentModel?.user?.firstName ?? ""} ${commentModel?.user?.lastName ?? ""}";
                         commentsCon.update();
                       },

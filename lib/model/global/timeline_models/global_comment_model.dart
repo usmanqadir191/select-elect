@@ -17,7 +17,7 @@ class GlobalCommentModel {
     this.status,
     this.userId,
     this.user,
-    this.isLiked = false,
+    this.isLiked = 0,
   });
 
   GlobalCommentModel.fromJson(Map<String, dynamic> json) {
@@ -30,7 +30,7 @@ class GlobalCommentModel {
     userId = json["user_id"].runtimeType == int
         ? json["user_id"]
         : int.parse(json["user_id"].toString());
-    isLiked = json['is_liked'] ?? false;
+    isLiked = json['is_liked'] ?? 0;
     status = json['status'] ?? 1;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
@@ -38,8 +38,8 @@ class GlobalCommentModel {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     if (json['children'] != null && json['children'].isNotEmpty) {
-      replies = List<GlobalCommentModel>.from(
-          json['children']!.map((reply) => GlobalCommentModel.fromJson(reply))).toList();
+      replies = List<GlobalCommentModel>.from(json['children']!
+          .map((reply) => GlobalCommentModel.fromJson(reply))).toList();
     }
     if (json['user'] != null) {
       user = UserGlobal.fromJson(json['user']);
@@ -57,7 +57,7 @@ class GlobalCommentModel {
   dynamic deletedAt;
   String? createdAt;
   String? updatedAt;
-  bool? isLiked;
+  int? isLiked;
   int? userId;
   int? status;
   UserGlobal? user;

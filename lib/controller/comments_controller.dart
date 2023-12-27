@@ -160,8 +160,8 @@ class CommentsController extends GetxController {
                         .likesCount ??
                     0) +
                 1;
-            commentsHistoryListing.last.commentsListing?[index]
-                .replies![replyIndex].isLiked = true;
+            commentsHistoryListing
+                .last.commentsListing?[index].replies![replyIndex].isLiked = 1;
           }
         }
       } else {
@@ -172,7 +172,7 @@ class CommentsController extends GetxController {
               (commentsHistoryListing.last.commentsListing?[index].likesCount ??
                       0) +
                   1;
-          commentsHistoryListing.last.commentsListing?[index].isLiked = true;
+          commentsHistoryListing.last.commentsListing?[index].isLiked = 1;
         }
       }
       update();
@@ -204,8 +204,8 @@ class CommentsController extends GetxController {
                         .likesCount ??
                     0) -
                 1;
-            commentsHistoryListing.last.commentsListing?[index]
-                .replies![replyIndex].isLiked = false;
+            commentsHistoryListing
+                .last.commentsListing?[index].replies![replyIndex].isLiked = 0;
           }
         }
       } else {
@@ -216,7 +216,7 @@ class CommentsController extends GetxController {
               (commentsHistoryListing.last.commentsListing?[index].likesCount ??
                       0) -
                   1;
-          commentsHistoryListing.last.commentsListing?[index].isLiked = false;
+          commentsHistoryListing.last.commentsListing?[index].isLiked = 0;
         }
       }
       update();
