@@ -76,7 +76,7 @@ class PoliticianFollowUnfollowReflectionFunctions {
     log(" in profile details");
     if (Get.isRegistered<PoliticianController>()) {
       PoliticianController politicianController = Get.find<PoliticianController>();
-      politicianController.politicianDetailList.last.politicianDetailModel?.page?.user = response;
+      politicianController.politicianDetailList.last.politicianDetailModel.page?.user = response;
       politicianController.update();
     }
   }

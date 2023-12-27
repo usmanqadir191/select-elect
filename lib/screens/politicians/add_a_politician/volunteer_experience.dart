@@ -47,7 +47,7 @@ class VolunteerExperienceScreen extends StatelessWidget {
                 centerTitle: false,
                 title: showAppBar == true
                     ? politiciansController
-                        .politicianDetailList.last.politicianDetailModel?.page?.displayName
+                        .politicianDetailList.last.politicianDetailModel.page?.displayName
                     : null)
             : null,
         body: Padding(

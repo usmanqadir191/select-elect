@@ -82,7 +82,11 @@ class ViewPartyDetailTab extends StatelessWidget {
                   children: [
                     Text(
                       partyController.detailList[index][0],
-                      style: AppTextStyle.headingH6.copyWith(height: 1.6),
+                      style: partyController.detailList[index][0] == "About" ||
+                              partyController.detailList[index][0] == AppTexts.missionStatement
+                          ? AppTextStyle.headingH6.copyWith(height: 1.6)
+                          : AppTextStyle.bodySmallRegular
+                              .copyWith(color: AppColors.generalSecondary),
                     ),
                     Padding(
                       padding: EdgeInsets.only(top: 4.h),

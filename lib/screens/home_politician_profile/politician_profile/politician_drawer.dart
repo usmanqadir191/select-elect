@@ -100,7 +100,7 @@ class PoliticianDrawer extends StatelessWidget {
                                   Get.find<PoliticianController>()
                                       .politicianDetailList
                                       .last
-                                      .politicianDetailModel!
+                                      .politicianDetailModel
                                       .page!,
                                   isPrivate: true,
                                   isFromDrawer: true,
@@ -113,7 +113,9 @@ class PoliticianDrawer extends StatelessWidget {
                               heading: AppTexts.editProfile,
                               iconSvg: AppAssets.editProfileSvg,
                               onTap: () {
-                                Get.toNamed(routeEditPoliticianProfile);
+                                Get.toNamed(routeEditPoliticianProfile)?.then((value) {
+                                  Navigator.pop(context);
+                                });
                               }),
                           // CommonDrawerWidget(
                           //     heading: AppTexts.ads,

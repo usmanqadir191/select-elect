@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 
@@ -49,6 +48,18 @@ class AppConfigRepository extends ApiHelper {
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in get app-setting repo => ${e.toString()}");
+    }
+    return null;
+  }
+
+  ///Get States Json
+  Future<GeneralResponseModel?> getStateJsonRepo() async {
+    try {
+      dynamic resultData = await super.get("getStates", super.getApiUrls()[getStatesJson]!, null);
+
+      return GeneralResponseModel(data: resultData, status: Status(success: true));
+    } catch (e) {
+      log("Exception in get states repo => ${e.toString()}");
     }
     return null;
   }

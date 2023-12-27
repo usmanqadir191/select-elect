@@ -351,6 +351,7 @@ class AppTexts {
   static const String countyName = "County Name";
   static const String partyPosition = "Party Position";
   static const String ideology = "Ideology";
+  static const String partyIdeology = "Party Ideology";
   static const String spectrum = "Spectrum";
   static const String missionStatement = "Mission Statement";
   static const String contactInfo = "Contact Info";
@@ -446,6 +447,7 @@ class AppTexts {
   static const String markAllAsUnread = "Mark all as unread";
   static const String chooseProfileToCommentFrom = "Choose a profile to comment from";
   static const String appConfig = "AppConfig";
+  static const String appConfigStates = "AppConfigStates";
   static const String noVendorsFound = "You don’t have any businesses";
   static const String tapButtonToCreateVendors =
       "Press the plus button on the top to introduce your own business";

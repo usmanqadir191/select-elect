@@ -27,7 +27,6 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
-import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_details.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
@@ -127,298 +126,279 @@ class PoliticianProfile extends StatelessWidget {
               ),
             ],
           ),
-          body: politicianController.politicianDetailList.last.politicianDetailModel == null
-              ? const Center(child: ProfileShimmer())
-              : politicianController.politicianDetailList.last.politicianDetailModel != null &&
-                      politicianController
-                              .politicianDetailList.last.politicianDetailModel.firstName ==
-                          null
-                  ? const Center(
-                      child: ProfileShimmer(
-                      showDataNotFound: true,
-                    ))
-                  : DefaultTabController(
-                      length: 2,
-                      child: NestedScrollView(
-                        controller:
-                            politicianController.politicianDetailList.last.profileScrollController,
-                        floatHeaderSlivers: false,
-                        headerSliverBuilder: (context, innerBoxIsScrolled) {
-                          return [
-                            if (politicianController.politicianDetailList.last.politicianDetailModel
-                                        .page?.isUnderReview ==
-                                    true &&
-                                politicianController.politicianDetailList[index].isPublicView ==
-                                    false)
-                              SliverToBoxAdapter(
-                                child: Container(
-                                  color: AppColors.primary100,
-                                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Expanded(
-                                        child: Row(
-                                          children: [
-                                            SvgPicture.asset(AppAssets.info),
-                                            WidgetSpacer(
-                                              width: 12.w,
-                                            ),
-                                            Text(
-                                              AppTexts.thisProfileUnderReview,
-                                              style: AppTextStyle.bodyNormalBold
-                                                  .copyWith(color: AppColors.primary),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      GestureDetector(
-                                        onTap: () {
-                                          politicianController.closeUnderReviewMessage();
-                                        },
-                                        child: Padding(
-                                          padding: EdgeInsets.symmetric(horizontal: 8.w),
-                                          child: SvgPicture.asset(AppAssets.cross),
-                                        ),
-                                      ),
-                                    ],
+          body: DefaultTabController(
+            length: 2,
+            child: NestedScrollView(
+              controller: politicianController.politicianDetailList.last.profileScrollController,
+              floatHeaderSlivers: false,
+              headerSliverBuilder: (context, innerBoxIsScrolled) {
+                return [
+                  if (politicianController.politicianDetailList.last.politicianDetailModel.page
+                              ?.isUnderReview ==
+                          true &&
+                      politicianController.politicianDetailList[index].isPublicView == false)
+                    SliverToBoxAdapter(
+                      child: Container(
+                        color: AppColors.primary100,
+                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  SvgPicture.asset(AppAssets.info),
+                                  WidgetSpacer(
+                                    width: 12.w,
                                   ),
-                                ),
-                              ),
-                            SliverToBoxAdapter(
-                              child: PoliticianProfileImage(
-                                coverImage: politicianController.politicianDetailList.last
-                                    .politicianDetailModel.page?.bannerImage,
-                                profile: politicianController.politicianDetailList.last
-                                    .politicianDetailModel.page?.profileImage,
-                                errorImage: splitFullNameToFirstAndLastName(
-                                  politicianController.politicianDetailList.last
-                                          .politicianDetailModel.page?.displayName ??
-                                      "",
-                                ),
-                                isPublicView:
-                                    politicianController.politicianDetailList[index].isPublicView,
-                                profilePicOnTap: politicianController.pickProfilePicture,
-                                coverPicOnTap: politicianController.pickCoverPicture,
+                                  Text(
+                                    AppTexts.thisProfileUnderReview,
+                                    style: AppTextStyle.bodyNormalBold
+                                        .copyWith(color: AppColors.primary),
+                                  ),
+                                ],
                               ),
                             ),
-                            SliverToBoxAdapter(
-                              child: WidgetSpacer(
-                                height: 7.h,
+                            GestureDetector(
+                              onTap: () {
+                                politicianController.closeUnderReviewMessage();
+                              },
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 8.w),
+                                child: SvgPicture.asset(AppAssets.cross),
                               ),
                             ),
-                            SliverToBoxAdapter(
-                              child: PoliticianStats(
-                                isPolitician: politicianController.politicianDetailList.last
-                                    .politicianDetailModel.page?.pageableType
-                                    ?.toLowerCase()
-                                    .contains("politician"),
-                                isPrivateView:
-                                    !politicianController.politicianDetailList[index].isPublicView,
-                                partyName: (politicianController
-                                                .politicianDetailList
-                                                .last
-                                                .politicianDetailModel
-                                                .politicalExperiences
-                                                ?.isNotEmpty ??
-                                            false) &&
-                                        (politicianController.politicianDetailList.last
-                                                    .currentPositionModel.partyAffiliationId !=
-                                                null &&
-                                            politicianController.politicianDetailList.last
-                                                    .currentPositionModel.partyAffiliationId
-                                                    .toString() !=
-                                                "0")
-                                    ? (Get.find<AppConfigController>().getPartyNameFromId(
-                                        politicianController.politicianDetailList.last
-                                            .currentPositionModel.partyAffiliationId!))
-                                    : null,
-                                politicianName:
-                                    "${politicianController.politicianDetailList.last.politicianDetailModel.page?.displayName}",
-                                position: politicianController.politicianDetailList.last
-                                        .currentPositionModel.position?.positionName ??
-                                    "",
-                                state: politicianController.politicianDetailList.last
-                                            .currentPositionModel.stateId !=
-                                        null
-                                    ? Get.find<AppConfigController>().getStateNameFromId(
-                                        politicianController.politicianDetailList.last
-                                            .currentPositionModel.stateId!)
-                                    : null,
-                                positionDate: "(Jan 20, 2021 – Present)",
-                                followers: politicianController.politicianDetailList.last
-                                    .politicianDetailModel!.page!.user!.followersCount
-                                    .toString(),
-                                endorsedCount: politicianController.politicianDetailList.last
-                                        .politicianDetailModel.page!.user!.endorsedCount
-                                        ?.toString() ??
-                                    "0",
-                                endorsements: politicianController.politicianDetailList.last
-                                        .politicianDetailModel.page!.user!.endorsementCount
-                                        ?.toString() ??
-                                    "0",
-                                likes: politicianController.politicianDetailList.last
-                                    .politicianDetailModel.page!.likesCount
-                                    .toString(),
-                                volunteers: politicianController.politicianDetailList.last
-                                    .politicianDetailModel.page!.volunteersCount
-                                    .toString(),
-                                announceCandidacyModel: politicianController.politicianDetailList
-                                    .last.politicianDetailModel.candidacyDetails,
-                                followOnTap: () {
-                                  UserGlobal user = politicianController
-                                      .politicianDetailList.last.politicianDetailModel.page!.user!;
-                                  user.page = politicianController
-                                      .politicianDetailList.last.politicianDetailModel.page!;
-                                  followUnFollowDataController.followUnFollowOnTap(
-                                      user, FollowablePlaces.politicianDetail,
-                                      pageType: PageTypeEnums.Politician, isGeneralSearch: false);
-                                },
-                                isFollowed: politicianController.politicianDetailList.last
-                                            .politicianDetailModel.page?.user?.isFollowed ==
-                                        true
-                                    ? 1
-                                    : 0,
-                                isVolunteered: politicianController.politicianDetailList.last
-                                    .politicianDetailModel.page?.isVolunteered,
-                                isEndorsed: politicianController.politicianDetailList.last
-                                    .politicianDetailModel.page?.user?.isEndorsed,
-                                isLiked: politicianController.politicianDetailList.last
-                                            .politicianDetailModel.page?.isLiked ==
-                                        true
-                                    ? 1
-                                    : 0,
-                                endorseOnTap: politicianController.politicianDetailList.last
-                                            .politicianDetailModel.page?.user?.isEndorsed ==
-                                        true
-                                    ? null
-                                    : () {
-                                        politicianController.goToEndorsementRoute();
-                                        Get.toNamed(routeEndorse);
-                                      },
-                                followerOnTap: () {
-                                  try {
-                                    Get.find<FollowUnFollowDataController>()
-                                        .politicianFollowersCountOnTap(
-                                            politicianController.politicianDetailList.last
-                                                .politicianDetailModel.page!,
-                                            isPrivate: !politicianController
-                                                .politicianDetailList[index].isPublicView);
-                                  } catch (e) {
-                                    log("exception ${e.toString()}");
-                                  }
-                                },
-                                likeOnTap: politicianController.politicianDetailList.last
-                                            .politicianDetailModel.page?.isLiked ==
-                                        true
-                                    ? politicianController.unlikeButtonOnTap
-                                    : politicianController.likeButtonOnTap,
-                                likesOnTap: () {
-                                  Get.find<LikeUnLikeDataController>().politicianLikesCountOnTap(
-                                      politicianController
-                                          .politicianDetailList.last.politicianDetailModel.page!,
-                                      isPrivate: !politicianController
-                                          .politicianDetailList[index].isPublicView);
-                                },
-                                endorsementOnTap: () {
-                                  Get.find<EndorsementsDataController>()
-                                      .politicianEndorsementsOnTap(
-                                          politicianController.politicianDetailList.last
-                                              .politicianDetailModel.page!,
-                                          isPrivateView: !politicianController
-                                              .politicianDetailList[index].isPublicView);
-                                },
-                                endorseByOnTap: () {
-                                  Get.find<EndorsementsDataController>().politicianEndorsedOnTap(
-                                      politicianController
-                                          .politicianDetailList.last.politicianDetailModel.page!,
-                                      isPrivateView: !politicianController
-                                          .politicianDetailList[index].isPublicView);
-                                },
-                                becomeVolunteerOnTap: () {
-                                  politicianController.politicianDetailList.last
-                                              .politicianDetailModel.page?.isVolunteered ==
-                                          true
-                                      ? politicianController.goToUpdateVolunteerDetails(
-                                          politicianController.politicianDetailList.last
-                                              .politicianDetailModel.page!.volunteerModel!)
-                                      : politicianController.goToVolunteerRoute();
-                                },
-                                // editProfileOnTap: () {
-                                //   //Get.toNamed(routeEditPoliticianProfile);
-                                // },
-                                removeCandidacyOnTap: politicianController.politicianDetailList.last
-                                            .politicianDetailModel.candidacyDetails !=
-                                        null
-                                    ? () {
-                                        Util.deletePoliticianPage(AppTexts.removeCandidacy,
-                                            AppTexts.removeCandidacyConfirmation, () {
-                                          Get.back();
-                                          politicianController.deletedCandidacyDetailsRequest(
-                                              politicianController.politicianDetailList.last
-                                                  .politicianDetailModel.candidacyDetails!.id!);
-                                        });
-                                      }
-                                    : null,
-                                volunteerOnTap: () {
-                                  Get.find<VolunteersDataController>()
-                                      .politicianVolunteersCountOnTap(
-                                          politicianController.politicianDetailList.last
-                                              .politicianDetailModel.page!,
-                                          isPrivate: !politicianController
-                                              .politicianDetailList[index].isPublicView);
-                                },
-                                isOfficial: politicianController.politicianDetailList.last
-                                            .politicianDetailModel.page?.isOfficial ==
-                                        1
-                                    ? true
-                                    : false,
-                              ),
-                            ),
-                            SliverPersistentHeader(
-                              pinned: true,
-                              floating: false,
-                              delegate: _SliverAppBarDelegate(
-                                  maxHeight: 60.h,
-                                  minHeight: 60.h,
-                                  child: commonTabBar(homePoliticianProfile)),
-                            ),
-                          ];
-                        },
-                        body: Container(
-                          color: AppColors.background,
-                          child: Column(
-                            children: [
-                              Expanded(
-                                child: TabBarView(
-                                  children: [
-                                    RefreshIndicator(
-                                        onRefresh: () async {
-                                          politicianController.refreshThePoliticianProfile(
-                                              isPrivate: !politicianController
-                                                  .politicianDetailList[index].isPublicView);
-                                        },
-                                        child: const PoliticianDetails()),
-                                    RefreshIndicator(
-                                      onRefresh: () async {
-                                        politicianController.refreshThePoliticianProfile(
-                                            isPrivate: !politicianController
-                                                .politicianDetailList[index].isPublicView);
-                                      },
-                                      child: Container(
-                                          color: AppColors.generalBG1,
-                                          child: PoliticianTimeLine(
-                                              fromProfile: !politicianController
-                                                  .politicianDetailList[index].isPublicView)),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
+                          ],
                         ),
                       ),
                     ),
+                  SliverToBoxAdapter(
+                    child: PoliticianProfileImage(
+                      coverImage: politicianController
+                          .politicianDetailList.last.politicianDetailModel.page?.bannerImage,
+                      profile: politicianController
+                          .politicianDetailList.last.politicianDetailModel.page?.profileImage,
+                      errorImage: splitFullNameToFirstAndLastName(
+                        politicianController.politicianDetailList.last.politicianDetailModel.page
+                                ?.displayName ??
+                            "",
+                      ),
+                      isPublicView: politicianController.politicianDetailList[index].isPublicView,
+                      profilePicOnTap: politicianController.pickProfilePicture,
+                      coverPicOnTap: politicianController.pickCoverPicture,
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: WidgetSpacer(
+                      height: 7.h,
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: PoliticianStats(
+                      isPolitician: politicianController
+                          .politicianDetailList.last.politicianDetailModel.page?.pageableType
+                          ?.toLowerCase()
+                          .contains("politician"),
+                      isPrivateView: !politicianController.politicianDetailList[index].isPublicView,
+                      partyName: (politicianController.politicianDetailList.last
+                                      .politicianDetailModel.politicalExperiences?.isNotEmpty ??
+                                  false) &&
+                              (politicianController.politicianDetailList.last.currentPositionModel
+                                          .partyAffiliationId !=
+                                      null &&
+                                  politicianController.politicianDetailList.last
+                                          .currentPositionModel.partyAffiliationId
+                                          .toString() !=
+                                      "0")
+                          ? (Get.find<AppConfigController>().getPartyNameFromId(politicianController
+                              .politicianDetailList.last.currentPositionModel.partyAffiliationId!))
+                          : null,
+                      politicianName:
+                          "${politicianController.politicianDetailList.last.politicianDetailModel.page?.displayName}",
+                      position: politicianController.politicianDetailList.last.currentPositionModel
+                              .position?.positionName ??
+                          "",
+                      state: politicianController
+                                  .politicianDetailList.last.currentPositionModel.stateId !=
+                              null
+                          ? Get.find<AppConfigController>().getStateNameFromId(politicianController
+                              .politicianDetailList.last.currentPositionModel.stateId!)
+                          : null,
+                      positionDate: "(Jan 20, 2021 – Present)",
+                      followers: politicianController.politicianDetailList.last
+                          .politicianDetailModel.page!.user!.followersCount
+                          .toString(),
+                      endorsedCount: politicianController.politicianDetailList.last
+                              .politicianDetailModel.page!.user!.endorsedCount
+                              ?.toString() ??
+                          "0",
+                      endorsements: politicianController.politicianDetailList.last
+                              .politicianDetailModel.page!.user!.endorsementCount
+                              ?.toString() ??
+                          "0",
+                      likes: politicianController
+                          .politicianDetailList.last.politicianDetailModel.page!.likesCount
+                          .toString(),
+                      volunteers: politicianController
+                          .politicianDetailList.last.politicianDetailModel.page!.volunteersCount
+                          .toString(),
+                      announceCandidacyModel: politicianController
+                          .politicianDetailList.last.politicianDetailModel.candidacyDetails,
+                      followOnTap: () {
+                        UserGlobal user = politicianController
+                            .politicianDetailList.last.politicianDetailModel.page!.user!;
+                        user.page = politicianController
+                            .politicianDetailList.last.politicianDetailModel.page!;
+                        followUnFollowDataController.followUnFollowOnTap(
+                            user, FollowablePlaces.politicianDetail,
+                            pageType: PageTypeEnums.Politician, isGeneralSearch: false);
+                      },
+                      isFollowed: politicianController.politicianDetailList.last
+                                  .politicianDetailModel.page?.user?.isFollowed ==
+                              true
+                          ? 1
+                          : 0,
+                      isVolunteered: politicianController
+                          .politicianDetailList.last.politicianDetailModel.page?.isVolunteered,
+                      isEndorsed: politicianController
+                          .politicianDetailList.last.politicianDetailModel.page?.user?.isEndorsed,
+                      isLiked: politicianController
+                                  .politicianDetailList.last.politicianDetailModel.page?.isLiked ==
+                              true
+                          ? 1
+                          : 0,
+                      endorseOnTap: politicianController.politicianDetailList.last
+                                  .politicianDetailModel.page?.user?.isEndorsed ==
+                              true
+                          ? null
+                          : () {
+                              politicianController.goToEndorsementRoute();
+                              Get.toNamed(routeEndorse);
+                            },
+                      followerOnTap: () {
+                        try {
+                          Get.find<FollowUnFollowDataController>().politicianFollowersCountOnTap(
+                              politicianController
+                                  .politicianDetailList.last.politicianDetailModel.page!,
+                              isPrivate:
+                                  !politicianController.politicianDetailList[index].isPublicView);
+                        } catch (e) {
+                          log("exception ${e.toString()}");
+                        }
+                      },
+                      likeOnTap: politicianController
+                                  .politicianDetailList.last.politicianDetailModel.page?.isLiked ==
+                              true
+                          ? politicianController.unlikeButtonOnTap
+                          : politicianController.likeButtonOnTap,
+                      likesOnTap: () {
+                        Get.find<LikeUnLikeDataController>().politicianLikesCountOnTap(
+                            politicianController
+                                .politicianDetailList.last.politicianDetailModel.page!,
+                            isPrivate:
+                                !politicianController.politicianDetailList[index].isPublicView);
+                      },
+                      endorsementOnTap: () {
+                        Get.find<EndorsementsDataController>().politicianEndorsementsOnTap(
+                            politicianController
+                                .politicianDetailList.last.politicianDetailModel.page!,
+                            isPrivateView:
+                                !politicianController.politicianDetailList[index].isPublicView);
+                      },
+                      endorseByOnTap: () {
+                        Get.find<EndorsementsDataController>().politicianEndorsedOnTap(
+                            politicianController
+                                .politicianDetailList.last.politicianDetailModel.page!,
+                            isPrivateView:
+                                !politicianController.politicianDetailList[index].isPublicView);
+                      },
+                      becomeVolunteerOnTap: () {
+                        politicianController.politicianDetailList.last.politicianDetailModel.page
+                                    ?.isVolunteered ==
+                                true
+                            ? politicianController.goToUpdateVolunteerDetails(politicianController
+                                .politicianDetailList
+                                .last
+                                .politicianDetailModel
+                                .page!
+                                .volunteerModel!)
+                            : politicianController.goToVolunteerRoute();
+                      },
+                      // editProfileOnTap: () {
+                      //   //Get.toNamed(routeEditPoliticianProfile);
+                      // },
+                      removeCandidacyOnTap: politicianController.politicianDetailList.last
+                                  .politicianDetailModel.candidacyDetails !=
+                              null
+                          ? () {
+                              Util.deletePoliticianPage(
+                                  AppTexts.removeCandidacy, AppTexts.removeCandidacyConfirmation,
+                                  () {
+                                Get.back();
+                                politicianController.deletedCandidacyDetailsRequest(
+                                    politicianController.politicianDetailList.last
+                                        .politicianDetailModel.candidacyDetails!.id!);
+                              });
+                            }
+                          : null,
+                      volunteerOnTap: () {
+                        Get.find<VolunteersDataController>().politicianVolunteersCountOnTap(
+                            politicianController
+                                .politicianDetailList.last.politicianDetailModel.page!,
+                            isPrivate:
+                                !politicianController.politicianDetailList[index].isPublicView);
+                      },
+                      isOfficial: politicianController.politicianDetailList.last
+                                  .politicianDetailModel.page?.isOfficial ==
+                              1
+                          ? true
+                          : false,
+                    ),
+                  ),
+                  SliverPersistentHeader(
+                    pinned: true,
+                    floating: false,
+                    delegate: _SliverAppBarDelegate(
+                        maxHeight: 60.h,
+                        minHeight: 60.h,
+                        child: commonTabBar(homePoliticianProfile)),
+                  ),
+                ];
+              },
+              body: Container(
+                color: AppColors.background,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: TabBarView(
+                        children: [
+                          RefreshIndicator(
+                              onRefresh: () async {
+                                politicianController.refreshThePoliticianProfile(
+                                    isPrivate: !politicianController
+                                        .politicianDetailList[index].isPublicView);
+                              },
+                              child: const PoliticianDetails()),
+                          RefreshIndicator(
+                            onRefresh: () async {
+                              politicianController.refreshThePoliticianProfile(
+                                  isPrivate: !politicianController
+                                      .politicianDetailList[index].isPublicView);
+                            },
+                            child: Container(
+                                color: AppColors.generalBG1,
+                                child: PoliticianTimeLine(
+                                    fromProfile: !politicianController
+                                        .politicianDetailList[index].isPublicView)),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         );
       });
     });
