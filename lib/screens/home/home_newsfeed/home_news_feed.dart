@@ -277,7 +277,7 @@ class HomeNewsFeed extends StatelessWidget {
               ))
             ],
           ),
-        )
+        );
       } else {
         return const NotLoggedIn();
       }
