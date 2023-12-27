@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -102,12 +103,12 @@ class UserProfileStateEndorsed extends StatelessWidget {
                                     if (statesController.statisticsData.last.endorsedList?[index]
                                             .page?.pageableType ==
                                         PageTypeEnums.Politician.name) {
-                                      Get.find<DiscoverSearchController>()
-                                          .goToPoliticiansDetailsScreen(
-                                              statesController.statisticsData.last
-                                                  .endorsedList![index].page!.pageableId!,
-                                              statesController.statisticsData.last
-                                                  .endorsedList![index].pageId!);
+                                      Get.put(PoliticianController(isPrivateView: false.obs));
+                                      Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
+                                        false,
+                                        statesController.statisticsData.last.endorsedList![index]
+                                            .page!.pageableId!,
+                                      );
                                     } else if (statesController.statisticsData.last
                                             .endorsedList?[index].page?.pageableType ==
                                         PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {

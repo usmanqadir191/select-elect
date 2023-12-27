@@ -49,8 +49,8 @@ class OrganizationsScreen extends StatelessWidget {
                   color: AppColors.background,
                   child: const TabBarView(
                     children: [
-                      OrganizationsListing(),
                       FollowingOrganizationsListing(),
+                      OrganizationsListing(),
                     ],
                   ),
                 ),

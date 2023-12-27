@@ -28,7 +28,8 @@ class PoliticianName extends StatelessWidget {
                 showBackButton: true,
                 centerTitle: false,
                 title: showAppBar == true
-                    ? politicianController.politicianDetail?.page?.displayName
+                    ? politicianController
+                        .politicianDetailList.last.politicianDetailModel.page?.displayName
                     : null)
             : null,
         body: Form(
@@ -48,8 +49,7 @@ class PoliticianName extends StatelessWidget {
                     children: [
                       Text(
                         AppTexts.politicianName,
-                        style: AppTextStyle.headingsH5
-                            .copyWith(fontSize: 24.sp, height: 1.6),
+                        style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.6),
                       ),
                     ],
                   ),
@@ -60,11 +60,10 @@ class PoliticianName extends StatelessWidget {
                       outerLabelText: AppTexts.prefix,
                       isRequired: false,
                       hintText: "Mr",
-                      initialText: politicianController
-                          .localPoliticianModel.value.politicianNames?.prefix,
+                      initialText:
+                          politicianController.localPoliticianModel.value.politicianNames?.prefix,
                       capitalization: TextCapitalization.words,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       inputType: TextInputType.name,
                       onSaved: (value) {
                         politicianController.updatePoliticianNames(
@@ -92,10 +91,9 @@ class PoliticianName extends StatelessWidget {
                       enabled: true,
                       hintText: "John",
                       capitalization: TextCapitalization.words,
-                      initialText: politicianController.localPoliticianModel
-                          .value.politicianNames?.firstName,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.w, vertical: 12.h),
+                      initialText: politicianController
+                          .localPoliticianModel.value.politicianNames?.firstName,
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       inputType: TextInputType.name,
                       onSaved: (value) {
                         politicianController.updatePoliticianNames(
@@ -118,10 +116,9 @@ class PoliticianName extends StatelessWidget {
                       isRequired: false,
                       hintText: "Anderson",
                       inputType: TextInputType.name,
-                      initialText: politicianController.localPoliticianModel
-                          .value.politicianNames?.middleName,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.w, vertical: 12.h),
+                      initialText: politicianController
+                          .localPoliticianModel.value.politicianNames?.middleName,
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         politicianController.updatePoliticianNames(
                             value, PoliticianNameEnums.middleName);
@@ -148,10 +145,9 @@ class PoliticianName extends StatelessWidget {
                       hintText: "Doe",
                       capitalization: TextCapitalization.none,
                       inputType: TextInputType.name,
-                      initialText: politicianController
-                          .localPoliticianModel.value.politicianNames?.lastName,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.w, vertical: 12.h),
+                      initialText:
+                          politicianController.localPoliticianModel.value.politicianNames?.lastName,
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         politicianController.updatePoliticianNames(
                             value, PoliticianNameEnums.lastName);
@@ -173,10 +169,9 @@ class PoliticianName extends StatelessWidget {
                       hintText: "Jr.",
                       capitalization: TextCapitalization.none,
                       inputType: TextInputType.name,
-                      initialText: politicianController
-                          .localPoliticianModel.value.politicianNames?.suffix,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.w, vertical: 12.h),
+                      initialText:
+                          politicianController.localPoliticianModel.value.politicianNames?.suffix,
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         politicianController.updatePoliticianNames(
                             value, PoliticianNameEnums.suffix);
@@ -202,37 +197,28 @@ class PoliticianName extends StatelessWidget {
                       width: double.infinity,
                       child: MainButton(
                           onTap: () {
-                            if (politicianController
-                                .validatePoliticianNamesForm()) {
-                              if (politicianController.localPoliticianModel
-                                      .value.politicianNames?.isUpdate ??
+                            if (politicianController.validatePoliticianNamesForm()) {
+                              if (politicianController
+                                      .localPoliticianModel.value.politicianNames?.isUpdate ??
                                   false) {
-                                if (politicianController
-                                    .politicianNamesKey.currentState!
+                                if (politicianController.politicianNamesKey.currentState!
                                     .validate()) {
+                                  politicianController.politicianNamesKey.currentState!.save();
+                                  politicianController.localPoliticianModel.value.officialInfo =
+                                      OfficialInfoModel();
                                   politicianController
-                                      .politicianNamesKey.currentState!
-                                      .save();
-                                  politicianController.localPoliticianModel
-                                      .value.officialInfo = OfficialInfoModel();
-                                  politicianController.localPoliticianModel
-                                          .value.officialInfo?.dateOfBirth =
+                                          .localPoliticianModel.value.officialInfo?.dateOfBirth =
                                       politicianController
-                                          .politicianDetail?.dob;
-                                  politicianController
-                                          .localPoliticianModel.value.id =
-                                      politicianController
-                                          .currentPoliticianId.value;
-                                  politicianController
-                                      .updatePoliticianNamesRequest(
-                                          politicianController
-                                              .localPoliticianModel.value);
+                                          .politicianDetailList.last.politicianDetailModel.dob;
+                                  politicianController.localPoliticianModel.value.id =
+                                      politicianController.currentPoliticianId.value;
+                                  politicianController.updatePoliticianNamesRequest(
+                                      politicianController.localPoliticianModel.value);
                                 }
                               }
                             }
                           },
-                          isActive: politicianController
-                              .checkForPoliticianNamesUpdateButtonState(),
+                          isActive: politicianController.checkForPoliticianNamesUpdateButtonState(),
                           title: AppTexts.update),
                     ),
                   WidgetSpacer(

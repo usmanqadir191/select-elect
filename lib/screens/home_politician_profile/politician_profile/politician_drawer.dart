@@ -65,7 +65,9 @@ class PoliticianDrawer extends StatelessWidget {
                                 Get.put(EventController());
                                 Get.find<EventController>().userId =
                                     Get.find<PoliticianController>()
-                                        .politicianDetail!
+                                        .politicianDetailList
+                                        .last
+                                        .politicianDetailModel
                                         .page!
                                         .user!
                                         .id!;
@@ -77,8 +79,10 @@ class PoliticianDrawer extends StatelessWidget {
                                     Get.find<EventController>().userId!,
                                     isPage: true,
                                     isPublic: Get.find<PoliticianController>()
-                                                .politicianDetail
-                                                ?.page
+                                                .politicianDetailList
+                                                .last
+                                                .politicianDetailModel
+                                                .page
                                                 ?.createdBy !=
                                             Get.find<UserController>().userModel.value.id
                                         ? 1
@@ -93,7 +97,11 @@ class PoliticianDrawer extends StatelessWidget {
                               onTap: () {
                                 Get.back();
                                 Get.find<VolunteersDataController>().politicianVolunteersCountOnTap(
-                                  Get.find<PoliticianController>().politicianDetail!.page!,
+                                  Get.find<PoliticianController>()
+                                      .politicianDetailList
+                                      .last
+                                      .politicianDetailModel!
+                                      .page!,
                                   isPrivate: true,
                                   isFromDrawer: true,
                                 );

@@ -49,8 +49,8 @@ class PartyScreen extends StatelessWidget {
                   color: AppColors.background,
                   child: const TabBarView(
                     children: [
-                      PartyListing(),
                       FollowingPartiesListing(),
+                      PartyListing(),
                     ],
                   ),
                 ),

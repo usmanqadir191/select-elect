@@ -37,8 +37,7 @@ import 'package:select_elect/repositories/politician_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
-class PoliticianController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+class PoliticianController extends GetxController with GetSingleTickerProviderStateMixin {
   PoliticianController({required this.isPrivateView});
 
   RxBool isPrivateView = true.obs;
@@ -48,18 +47,13 @@ class PoliticianController extends GetxController
 
   ///locale objects or variables list => that we only use to take inputs from user
   Rx<AddPoliticianMD> localPoliticianModel = AddPoliticianMD().obs;
-  Rx<PoliticalExperienceModel> localPoliticalExperience =
-      PoliticalExperienceModel().obs;
-  Rx<ProfessionalExperienceModel> localProfessionalExperience =
-      ProfessionalExperienceModel().obs;
-  Rx<VolunteerWorkExpModel> localVolunteerExperienceModel =
-      VolunteerWorkExpModel().obs;
+  Rx<PoliticalExperienceModel> localPoliticalExperience = PoliticalExperienceModel().obs;
+  Rx<ProfessionalExperienceModel> localProfessionalExperience = ProfessionalExperienceModel().obs;
+  Rx<VolunteerWorkExpModel> localVolunteerExperienceModel = VolunteerWorkExpModel().obs;
   Rx<EducationModel> localEducationModel = EducationModel().obs;
-  Rx<VerificationModel> localVerificationModel = VerificationModel(
-          documentType: VerificationDocumentsEnums.passport_id.name)
-      .obs;
-  Rx<AnnounceCandidacyModel> localAnnounceCandidacy =
-      AnnounceCandidacyModel().obs;
+  Rx<VerificationModel> localVerificationModel =
+      VerificationModel(documentType: VerificationDocumentsEnums.passport_id.name).obs;
+  Rx<AnnounceCandidacyModel> localAnnounceCandidacy = AnnounceCandidacyModel().obs;
   RxInt currentStep = 1.obs;
   Rx<AdminData> addAdmin = AdminData(0, "", "").obs;
   RxBool isAdminSelect = false.obs;
@@ -71,10 +65,8 @@ class PoliticianController extends GetxController
   GlobalKey<FormState> politicianNamesKey = GlobalKey();
   GlobalKey<FormState> politicianOfficialKey = GlobalKey();
   TextEditingController dobController = TextEditingController();
-  GlobalPaginationModel myPoliticiansListingPagination =
-      GlobalPaginationModel();
-  GlobalPaginationModel followingPoliticiansPagination =
-      GlobalPaginationModel();
+  GlobalPaginationModel myPoliticiansListingPagination = GlobalPaginationModel();
+  GlobalPaginationModel followingPoliticiansPagination = GlobalPaginationModel();
   RxBool isProfileUnderReview = true.obs;
   TextEditingController positionController = TextEditingController();
 
@@ -94,15 +86,8 @@ class PoliticianController extends GetxController
   List<UserGlobal>? followingPoliticians;
 
   GlobalPoliticianModel? politicianDetail;
-  GlobalPoliticianModel? myProfileDetails;
-  Rx<PoliticalExperienceModel> currentPositionStatus =
-      PoliticalExperienceModel().obs;
 
-  GlobalPaginationModel? timelinePagination = GlobalPaginationModel();
-  GlobalPaginationModel? myTimelinePagination = GlobalPaginationModel();
-  ScrollController myTimelineScrollController = ScrollController();
-  List<GlobalTimelineModel>? myTimelineListing;
-  List<GlobalTimelineModel>? timelineListing;
+  Rx<PoliticalExperienceModel> currentPositionStatus = PoliticalExperienceModel().obs;
 
   RxInt currentPoliticianId = 0.obs;
 
@@ -115,8 +100,7 @@ class PoliticianController extends GetxController
     tabController = TabController(length: 2, vsync: this);
     if (isPrivateView.isTrue) {
       getPoliticiansListingRequest();
-      getFollowingPoliticiansListing(
-          Get.find<UserController>().userModel.value.id!);
+      getFollowingPoliticiansListing(Get.find<UserController>().userModel.value.id!);
       addListenerToPoliticiansScrolling();
     }
     super.onInit();
@@ -127,11 +111,11 @@ class PoliticianController extends GetxController
     int politicianId,
   ) async {
     Util.showLoading(AppTexts.pleaseWait);
-    await getPoliticianDetailRequest(politicianId,
-        isPrivate: isPublicView == false ? true : false);
+    await getPoliticianDetailRequest(politicianId, isPrivate: isPublicView == false ? true : false);
     Util.dismiss();
-    log("id-->$politicianId");
+
     if (politicianDetail != null) {
+      log("we are ${politicianDetail?.toJson()}");
       politicianDetailList.add(PoliticianHistoryModel(
           politicianDetailModel: politicianDetail!,
           profileScrollController: ScrollController(),
@@ -152,8 +136,7 @@ class PoliticianController extends GetxController
         politicianDetailList.length - 1, isPublicView == false ? true : false);
     listenToMyPoliticianProfileScrollingState(politicianDetailList.length - 1);
 
-    Get.toNamed(routeHomePoliticianProfile,
-            arguments: politicianDetailList.length - 1)!
+    Get.toNamed(routeHomePoliticianProfile, arguments: politicianDetailList.length - 1)!
         .then((value) {
       Future.delayed(const Duration(milliseconds: 500), () {
         if (Get.isRegistered<PoliticianController>()) {
@@ -200,8 +183,7 @@ class PoliticianController extends GetxController
           followingPoliticiansScrollController.position.pixels) {
         if (followingPoliticiansPagination.currentPage! <
             followingPoliticiansPagination.lastPage!) {
-          getFollowingPoliticiansListing(
-              Get.find<UserController>().userModel.value.id!,
+          getFollowingPoliticiansListing(Get.find<UserController>().userModel.value.id!,
               updatePage: true);
         }
       }
@@ -212,14 +194,8 @@ class PoliticianController extends GetxController
 
   addListenerToMyPoliticianTimelineScrolling(int index, bool isPrivate) {
     politicianDetailList[index].timelineScrollController.addListener(() {
-      if (politicianDetailList[index]
-              .timelineScrollController
-              .position
-              .maxScrollExtent ==
-          politicianDetailList[index]
-              .timelineScrollController
-              .position
-              .pixels) {
+      if (politicianDetailList[index].timelineScrollController.position.maxScrollExtent ==
+          politicianDetailList[index].timelineScrollController.position.pixels) {
         if (politicianDetailList[index].timelinePagination!.currentPage! <
             politicianDetailList[index].timelinePagination!.lastPage!) {
           getPoliticiansTimelineListing(
@@ -233,18 +209,12 @@ class PoliticianController extends GetxController
   /// my politician profile Scrolling
   listenToMyPoliticianProfileScrollingState(int index) {
     politicianDetailList[index].profileScrollController.addListener(() {
-      if (politicianDetailList[index]
-              .profileScrollController
-              .position
-              .userScrollDirection ==
+      if (politicianDetailList[index].profileScrollController.position.userScrollDirection ==
           ScrollDirection.forward) {
         politicianDetailList[index].isProfileScroll = false;
         update();
       }
-      if (politicianDetailList[index]
-              .profileScrollController
-              .position
-              .userScrollDirection ==
+      if (politicianDetailList[index].profileScrollController.position.userScrollDirection ==
           ScrollDirection.reverse) {
         politicianDetailList[index].isProfileScroll = true;
         update();
@@ -264,7 +234,7 @@ class PoliticianController extends GetxController
   ///update is profile underReview
   ///
   closeUnderReviewMessage() {
-    politicianDetail?.page?.isUnderReview = false;
+    politicianDetailList.last.politicianDetailModel.page?.isUnderReview = false;
     update();
   }
 
@@ -286,10 +256,10 @@ class PoliticianController extends GetxController
   ///on page view change function
   ///
   onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel) {
-    int? index = timelineListing!
+    int? index = politicianDetailList.last.timelineListing!
         .indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
-      timelineListing?[index].currentVisibleMedia = page + 1;
+      politicianDetailList.last.timelineListing?[index].currentVisibleMedia = page + 1;
     }
     update();
   }
@@ -297,10 +267,10 @@ class PoliticianController extends GetxController
   ///post caption read more on tap to read the complete caption of post
   ///
   readMorePostCaption(GlobalTimelineModel? globalTimelineModel) {
-    int? index = timelineListing!
+    int? index = politicianDetailList.last.timelineListing!
         .indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
-      timelineListing?[index].isExpanded = true;
+      politicianDetailList.last.timelineListing?[index].isExpanded = true;
     }
     update();
   }
@@ -308,10 +278,10 @@ class PoliticianController extends GetxController
   ///post caption read less on tap to hide the most part of caption
   ///
   readLessPostCaption(GlobalTimelineModel? globalTimelineModel) {
-    int? index = timelineListing!
+    int? index = politicianDetailList.last.timelineListing!
         .indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
-      timelineListing?[index].isExpanded = false;
+      politicianDetailList.last.timelineListing?[index].isExpanded = false;
     }
     update();
   }
@@ -375,21 +345,11 @@ class PoliticianController extends GetxController
   Future<void> openCalender(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: DateTime(
-            DateTime.now().year - 18,
-            DateTime.now().month,
-            DateTime.now().day,
-            DateTime.now().minute,
-            DateTime.now().second,
-            DateTime.now().millisecond),
+        initialDate: DateTime(DateTime.now().year - 18, DateTime.now().month, DateTime.now().day,
+            DateTime.now().minute, DateTime.now().second, DateTime.now().millisecond),
         firstDate: DateTime(1930),
-        lastDate: DateTime(
-            DateTime.now().year - 18,
-            DateTime.now().month,
-            DateTime.now().day,
-            DateTime.now().minute,
-            DateTime.now().second,
-            DateTime.now().millisecond),
+        lastDate: DateTime(DateTime.now().year - 18, DateTime.now().month, DateTime.now().day,
+            DateTime.now().minute, DateTime.now().second, DateTime.now().millisecond),
         builder: (context, Widget? child) => Theme(
               data: calenderThemeData,
               child: child!,
@@ -409,8 +369,7 @@ class PoliticianController extends GetxController
       ]);
       dobController.text = selectDateOfBirth.value;
       update();
-      addUpPoliticianOfficialInfo(
-          selectDateOfBirth.value, PoliticianOfficialInfoEnums.dateOfBirth);
+      addUpPoliticianOfficialInfo(selectDateOfBirth.value, PoliticianOfficialInfoEnums.dateOfBirth);
       log(selectDateOfBirth.value);
     }
   }
@@ -447,8 +406,7 @@ class PoliticianController extends GetxController
 
   /// update add politician model with the official info of politician
   ///
-  addUpPoliticianOfficialInfo(
-      dynamic value, PoliticianOfficialInfoEnums parameterEnum) {
+  addUpPoliticianOfficialInfo(dynamic value, PoliticianOfficialInfoEnums parameterEnum) {
     log("value => $value");
     log("enum => $parameterEnum");
     localPoliticianModel.value.officialInfo ??= OfficialInfoModel();
@@ -519,14 +477,8 @@ class PoliticianController extends GetxController
   ///validate politician names form
   ///
   bool checkForPoliticianNamesUpdateButtonState() {
-    if ((localPoliticianModel.value.politicianNames?.firstName
-                ?.trim()
-                .isNotEmpty ??
-            false) &&
-        (localPoliticianModel.value.politicianNames?.lastName
-                ?.trim()
-                .isNotEmpty ??
-            false)) {
+    if ((localPoliticianModel.value.politicianNames?.firstName?.trim().isNotEmpty ?? false) &&
+        (localPoliticianModel.value.politicianNames?.lastName?.trim().isNotEmpty ?? false)) {
       return true;
     } else {
       return false;
@@ -536,12 +488,8 @@ class PoliticianController extends GetxController
   ///validate politician names form
   ///
   bool checkForPoliticianOfficialInfoUpdateButtonState() {
-    if ((localPoliticianModel.value.officialInfo?.about?.trim().isNotEmpty ??
-            false) &&
-        (localPoliticianModel.value.officialInfo?.dateOfBirth
-                ?.trim()
-                .isNotEmpty ??
-            false)) {
+    if ((localPoliticianModel.value.officialInfo?.about?.trim().isNotEmpty ?? false) &&
+        (localPoliticianModel.value.officialInfo?.dateOfBirth?.trim().isNotEmpty ?? false)) {
       return true;
     } else {
       return false;
@@ -720,11 +668,11 @@ class PoliticianController extends GetxController
   ///
   getPoliticalExperienceFromList() {
     currentPositionStatus.value =
-        ((politicianDetail?.politicalExperiences?.isNotEmpty ?? false)
-            ? politicianDetail?.politicalExperiences!.first
+        ((politicianDetailList.last.politicianDetailModel.politicalExperiences?.isNotEmpty ?? false)
+            ? politicianDetailList.last.politicianDetailModel.politicalExperiences!.first
             : PoliticalExperienceModel())!;
     for (PoliticalExperienceModel politicalExperience
-        in (politicianDetail?.politicalExperiences ?? [])) {
+        in (politicianDetailList.last.politicianDetailModel.politicalExperiences ?? [])) {
       if (int.parse(currentPositionStatus.value.endYear!) <
           int.parse(politicalExperience.endYear!)) {
         currentPositionStatus.value = politicalExperience;
@@ -746,15 +694,12 @@ class PoliticianController extends GetxController
   pickCoverPicture() {
     localPoliticianModel.value = AddPoliticianMD();
     Util.editProfilePicture(AppTexts.editCoverPicture, () async {
-      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
-          .then((value) async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false).then((value) async {
         if (value != null) {
-          localPoliticianModel.value.coverPhoto =
-              await Util().cropImage(value[0], true, false);
+          localPoliticianModel.value.coverPhoto = await Util().cropImage(value[0], true, false);
           if (localPoliticianModel.value.coverPhoto != null &&
               localPoliticianModel.value.coverPhoto!.path.isNotEmpty) {
-            uploadProfileAndBannerImagesRequest(localPoliticianModel.value,
-                fromProfile: true);
+            uploadProfileAndBannerImagesRequest(localPoliticianModel.value, fromProfile: true);
           }
 
           //localPoliticianModel.value.coverPhoto = File(value[0].path);
@@ -762,15 +707,12 @@ class PoliticianController extends GetxController
         Get.back();
       });
     }, () async {
-      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
-          .then((value) async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false).then((value) async {
         if (value != null) {
-          localPoliticianModel.value.coverPhoto =
-              await Util().cropImage(value[0], true, false);
+          localPoliticianModel.value.coverPhoto = await Util().cropImage(value[0], true, false);
           if (localPoliticianModel.value.coverPhoto != null &&
               localPoliticianModel.value.coverPhoto!.path.isNotEmpty) {
-            uploadProfileAndBannerImagesRequest(localPoliticianModel.value,
-                fromProfile: true);
+            uploadProfileAndBannerImagesRequest(localPoliticianModel.value, fromProfile: true);
           }
           //
           // localPoliticianModel.value.coverPhoto = File(value[0].path);
@@ -793,15 +735,12 @@ class PoliticianController extends GetxController
   pickProfilePicture() {
     localPoliticianModel.value = AddPoliticianMD();
     Util.editProfilePicture(AppTexts.editCoverPicture, () async {
-      await Util.pickImage(source: ImageSource.camera, getMultiImages: false)
-          .then((value) async {
+      await Util.pickImage(source: ImageSource.camera, getMultiImages: false).then((value) async {
         if (value != null) {
-          localPoliticianModel.value.profilePhoto =
-              await Util().cropImage(value[0], false, true);
+          localPoliticianModel.value.profilePhoto = await Util().cropImage(value[0], false, true);
           if (localPoliticianModel.value.profilePhoto != null &&
               localPoliticianModel.value.profilePhoto!.path.isNotEmpty) {
-            uploadProfileAndBannerImagesRequest(localPoliticianModel.value,
-                fromProfile: true);
+            uploadProfileAndBannerImagesRequest(localPoliticianModel.value, fromProfile: true);
           }
           //
           // localPoliticianModel.value.profilePhoto = File(value[0].path);
@@ -809,15 +748,12 @@ class PoliticianController extends GetxController
         Get.back();
       });
     }, () async {
-      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false)
-          .then((value) async {
+      await Util.pickImage(source: ImageSource.gallery, getMultiImages: false).then((value) async {
         if (value != null) {
-          localPoliticianModel.value.profilePhoto =
-              await Util().cropImage(value[0], false, true);
+          localPoliticianModel.value.profilePhoto = await Util().cropImage(value[0], false, true);
           if (localPoliticianModel.value.profilePhoto != null &&
               localPoliticianModel.value.profilePhoto!.path.isNotEmpty) {
-            uploadProfileAndBannerImagesRequest(localPoliticianModel.value,
-                fromProfile: true);
+            uploadProfileAndBannerImagesRequest(localPoliticianModel.value, fromProfile: true);
           }
 
           //localPoliticianModel.value.profilePhoto = File(value[0].path);
@@ -837,11 +773,9 @@ class PoliticianController extends GetxController
   ///
   addUpProfileImage(int userId, String profileImageUrl) {
     try {
-      int? index =
-          globalPoliticians?.indexWhere((element) => element.id == userId);
+      int? index = globalPoliticians?.indexWhere((element) => element.id == userId);
       if (index != null) {
-        GlobalPoliticianModel? globalPoliticianModel =
-            globalPoliticians![index];
+        GlobalPoliticianModel? globalPoliticianModel = globalPoliticians![index];
         globalPoliticianModel.page ??= page.Page();
         globalPoliticianModel.page?.profileImage = profileImageUrl;
         globalPoliticians?.removeAt(index);
@@ -857,11 +791,9 @@ class PoliticianController extends GetxController
   ///
   removeProfileImage(int userId) {
     try {
-      int? index =
-          globalPoliticians?.indexWhere((element) => element.id == userId);
+      int? index = globalPoliticians?.indexWhere((element) => element.id == userId);
       if (index != null) {
-        GlobalPoliticianModel? globalPoliticianModel =
-            globalPoliticians![index];
+        GlobalPoliticianModel? globalPoliticianModel = globalPoliticians![index];
         globalPoliticianModel.page ??= page.Page();
         globalPoliticianModel.page?.profileImage = null;
         globalPoliticians?.removeAt(index);
@@ -877,11 +809,9 @@ class PoliticianController extends GetxController
   ///
   addUpBannerImage(int userId, String bannerImageUrl) {
     try {
-      int? index =
-          globalPoliticians?.indexWhere((element) => element.id == userId);
+      int? index = globalPoliticians?.indexWhere((element) => element.id == userId);
       if (index != null) {
-        GlobalPoliticianModel? globalPoliticianModel =
-            globalPoliticians![index];
+        GlobalPoliticianModel? globalPoliticianModel = globalPoliticians![index];
         globalPoliticianModel.page ??= page.Page();
         globalPoliticianModel.page?.bannerImage = bannerImageUrl;
         globalPoliticians?.removeAt(index);
@@ -897,11 +827,9 @@ class PoliticianController extends GetxController
   ///
   removeBannerImage(int userId) {
     try {
-      int? index =
-          globalPoliticians?.indexWhere((element) => element.id == userId);
+      int? index = globalPoliticians?.indexWhere((element) => element.id == userId);
       if (index != null) {
-        GlobalPoliticianModel? globalPoliticianModel =
-            globalPoliticians![index];
+        GlobalPoliticianModel? globalPoliticianModel = globalPoliticians![index];
         globalPoliticianModel.page ??= page.Page();
         globalPoliticianModel.page?.bannerImage = null;
         globalPoliticians?.removeAt(index);
@@ -924,15 +852,14 @@ class PoliticianController extends GetxController
   ///like button On tap
   ///
   likeButtonOnTap() async {
-    GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().likeRequest(
-            PageTypeEnums.Page.name,
-            politicianDetail!.page!.id!,
-            Get.find<UserController>().userModel.value.id!);
+    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>().likeRequest(
+        PageTypeEnums.Page.name,
+        politicianDetailList.last.politicianDetailModel.page!.id!,
+        Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      politicianDetail?.page?.isLiked = true;
-      politicianDetail?.page?.likesCount =
-          politicianDetail?.page?.likesCount + 1;
+      politicianDetailList.last.politicianDetailModel.page?.isLiked = true;
+      politicianDetailList.last.politicianDetailModel.page?.likesCount =
+          politicianDetailList.last.politicianDetailModel.page?.likesCount + 1;
       update();
       update();
     }
@@ -941,15 +868,14 @@ class PoliticianController extends GetxController
   ///like button On tap
   ///
   unlikeButtonOnTap() async {
-    GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().unlikeRequest(
-            PageTypeEnums.Page.name,
-            politicianDetail!.page!.id!,
-            Get.find<UserController>().userModel.value.id!);
+    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>().unlikeRequest(
+        PageTypeEnums.Page.name,
+        politicianDetailList.last.politicianDetailModel.page!.id!,
+        Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      politicianDetail?.page?.isLiked = false;
-      politicianDetail?.page?.likesCount =
-          politicianDetail?.page?.likesCount - 1;
+      politicianDetailList.last.politicianDetailModel.page?.isLiked = false;
+      politicianDetailList.last.politicianDetailModel.page?.likesCount =
+          politicianDetailList.last.politicianDetailModel.page?.likesCount - 1;
       update();
     }
   }
@@ -965,24 +891,19 @@ class PoliticianController extends GetxController
   ///political experience data assignment to edit
   ///political experience
   ///
-  dataAssignmentToEditUpdatePoliticalExperience(
-      PoliticalExperienceModel politicalExperienceModel) {
+  dataAssignmentToEditUpdatePoliticalExperience(PoliticalExperienceModel politicalExperienceModel) {
     localPoliticalExperience.value = politicalExperienceModel;
-    localPoliticalExperience.value.state = Get.find<AppConfigController>()
-        .getStateObjectFromId(politicalExperienceModel.stateId);
+    localPoliticalExperience.value.state =
+        Get.find<AppConfigController>().getStateObjectFromId(politicalExperienceModel.stateId);
 
     if (localPoliticalExperience.value.partyAffiliationId != null) {
-      localPoliticalExperience.value.partyAffiliation =
-          Get.find<AppConfigController>().getAffiliationObjectFromId(
-              localPoliticalExperience.value.partyAffiliationId!);
+      localPoliticalExperience.value.partyAffiliation = Get.find<AppConfigController>()
+          .getAffiliationObjectFromId(localPoliticalExperience.value.partyAffiliationId!);
     }
-    localPoliticalExperience.value.positionName =
-        politicalExperienceModel.position?.id;
-    positionController.text =
-        politicalExperienceModel.position?.positionName ?? "";
-    localPoliticalExperience.value.typeOfElection =
-        Get.find<AppConfigController>().getElectionTypeObjectFromId(
-            politicalExperienceModel.electionTypeId!);
+    localPoliticalExperience.value.positionName = politicalExperienceModel.position?.id;
+    positionController.text = politicalExperienceModel.position?.positionName ?? "";
+    localPoliticalExperience.value.typeOfElection = Get.find<AppConfigController>()
+        .getElectionTypeObjectFromId(politicalExperienceModel.electionTypeId!);
     Get.find<AppConfigController>()
         .getEndYearList(int.parse(localPoliticalExperience.value.startYear!));
     localPoliticianModel.value.isAddingPoliticalExperience = true;
@@ -997,10 +918,9 @@ class PoliticianController extends GetxController
       ProfessionalExperienceModel professionalExperienceModel) {
     localProfessionalExperience.value = professionalExperienceModel;
     localProfessionalExperience.value.state = Get.find<AppConfigController>()
-        .getStateObjectFromId(
-            int.parse(localProfessionalExperience.value.stateId.toString()));
-    Get.find<AppConfigController>().getEndYearList(
-        int.parse(localProfessionalExperience.value.startYear!));
+        .getStateObjectFromId(int.parse(localProfessionalExperience.value.stateId.toString()));
+    Get.find<AppConfigController>()
+        .getEndYearList(int.parse(localProfessionalExperience.value.startYear!));
     localPoliticianModel.value.isAddingProfessionalExp = true;
     localProfessionalExperience.value.isUpdate = true;
     update();
@@ -1009,14 +929,11 @@ class PoliticianController extends GetxController
   ///verification document data assignment to edit
   ///verification data
   ///
-  dataAssignmentToEditUpdateVerificationDocument(
-      VerificationModel verificationModel) {
+  dataAssignmentToEditUpdateVerificationDocument(VerificationModel verificationModel) {
     try {
       localVerificationModel.value.documentType =
-          verificationModel.documentType ??
-              VerificationDocumentsEnums.passport_id.name;
-      localVerificationModel.value.documentValue =
-          verificationModel.documentValue;
+          verificationModel.documentType ?? VerificationDocumentsEnums.passport_id.name;
+      localVerificationModel.value.documentValue = verificationModel.documentValue;
       localVerificationModel.value.id = verificationModel.id;
       localVerificationModel.value.pageId = verificationModel.pageId;
       localVerificationModel.value.comment = verificationModel.comment;
@@ -1031,14 +948,12 @@ class PoliticianController extends GetxController
   ///Volunteer experience data assignment to edit
   ///volunteer experience
   ///
-  dataAssignmentToEditUpdateVolunteerExperience(
-      VolunteerWorkExpModel volunteerExperienceModel) {
+  dataAssignmentToEditUpdateVolunteerExperience(VolunteerWorkExpModel volunteerExperienceModel) {
     localVolunteerExperienceModel.value = volunteerExperienceModel;
     localVolunteerExperienceModel.value.state = Get.find<AppConfigController>()
-        .getStateObjectFromId(
-            int.parse(volunteerExperienceModel.stateId.toString()));
-    Get.find<AppConfigController>().getEndYearList(
-        int.parse(localVolunteerExperienceModel.value.startYear!));
+        .getStateObjectFromId(int.parse(volunteerExperienceModel.stateId.toString()));
+    Get.find<AppConfigController>()
+        .getEndYearList(int.parse(localVolunteerExperienceModel.value.startYear!));
     localPoliticianModel.value.isAddingVolunteerExp = true;
     localVolunteerExperienceModel.value.isUpdate = true;
     update();
@@ -1051,8 +966,7 @@ class PoliticianController extends GetxController
     localEducationModel.value = educationModel;
     localEducationModel.value.state = Get.find<AppConfigController>()
         .getStateObjectFromId(int.parse(educationModel.stateId.toString()));
-    Get.find<AppConfigController>()
-        .getEndYearList(int.parse(localEducationModel.value.startYear!));
+    Get.find<AppConfigController>().getEndYearList(int.parse(localEducationModel.value.startYear!));
     localPoliticianModel.value.isAddingEducation = true;
     localEducationModel.value.isUpdate = true;
     update();
@@ -1064,16 +978,11 @@ class PoliticianController extends GetxController
     try {
       localPoliticianModel.value = AddPoliticianMD();
       localPoliticianModel.value.politicianNames = PoliticianNameMD();
-      localPoliticianModel.value.politicianNames?.prefix =
-          globalPoliticianModel.prefix;
-      localPoliticianModel.value.politicianNames?.firstName =
-          globalPoliticianModel.firstName;
-      localPoliticianModel.value.politicianNames?.middleName =
-          globalPoliticianModel.middleName;
-      localPoliticianModel.value.politicianNames?.lastName =
-          globalPoliticianModel.lastName;
-      localPoliticianModel.value.politicianNames?.suffix =
-          globalPoliticianModel.suffix;
+      localPoliticianModel.value.politicianNames?.prefix = globalPoliticianModel.prefix;
+      localPoliticianModel.value.politicianNames?.firstName = globalPoliticianModel.firstName;
+      localPoliticianModel.value.politicianNames?.middleName = globalPoliticianModel.middleName;
+      localPoliticianModel.value.politicianNames?.lastName = globalPoliticianModel.lastName;
+      localPoliticianModel.value.politicianNames?.suffix = globalPoliticianModel.suffix;
       localPoliticianModel.value.politicianNames?.isUpdate = true;
     } catch (e) {
       log(e.toString());
@@ -1083,13 +992,11 @@ class PoliticianController extends GetxController
 
   ///Politician official ifno data assignment to update the official info
   ///
-  dataAssignmentToEditUpdateOfficialInfo(
-      GlobalPoliticianModel globalPoliticianModel) {
+  dataAssignmentToEditUpdateOfficialInfo(GlobalPoliticianModel globalPoliticianModel) {
     try {
       localPoliticianModel.value = AddPoliticianMD();
       localPoliticianModel.value.officialInfo = OfficialInfoModel();
-      localPoliticianModel.value.officialInfo?.about =
-          globalPoliticianModel.page?.about;
+      localPoliticianModel.value.officialInfo?.about = globalPoliticianModel.page?.about;
       localPoliticianModel.value.officialInfo?.email =
           (globalPoliticianModel.page?.email?.isNotEmpty ?? false)
               ? globalPoliticianModel.page?.email![0]
@@ -1098,13 +1005,10 @@ class PoliticianController extends GetxController
           (globalPoliticianModel.page?.phoneNumber?.isNotEmpty ?? false)
               ? globalPoliticianModel.page?.phoneNumber![0]
               : null;
-      localPoliticianModel.value.officialInfo?.dateOfBirth =
-          globalPoliticianModel.dob;
+      localPoliticianModel.value.officialInfo?.dateOfBirth = globalPoliticianModel.dob;
       dobController.text = globalPoliticianModel.dob ?? "";
-      localPoliticianModel.value.officialInfo?.streetAddress =
-          globalPoliticianModel.page?.address;
-      localPoliticianModel.value.officialInfo?.gender =
-          globalPoliticianModel.gender;
+      localPoliticianModel.value.officialInfo?.streetAddress = globalPoliticianModel.page?.address;
+      localPoliticianModel.value.officialInfo?.gender = globalPoliticianModel.gender;
       localPoliticianModel.value.officialInfo?.officialWebsite =
           globalPoliticianModel.page?.websiteLink;
       localPoliticianModel.value.officialInfo?.facebookLink =
@@ -1132,8 +1036,7 @@ class PoliticianController extends GetxController
 
   ///create politician
   ///
-  Future<GeneralResponseModel?> createPoliticianRequest(
-      AddPoliticianMD addPoliticianMD) async {
+  Future<GeneralResponseModel?> createPoliticianRequest(AddPoliticianMD addPoliticianMD) async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
         await politicianRepository.createPoliticianRepo(addPoliticianMD);
@@ -1146,8 +1049,7 @@ class PoliticianController extends GetxController
       GlobalPoliticianModel? globalPoliticianModel =
           GlobalPoliticianModel.fromJson(generalResponseModel.data);
       globalPoliticianModel.page ??= page.Page();
-      globalPoliticianModel.page?.address =
-          addPoliticianMD.officialInfo?.streetAddress;
+      globalPoliticianModel.page?.address = addPoliticianMD.officialInfo?.streetAddress;
       localPoliticianModel.value.is18YearsOld = false;
       localPoliticianModel.value.isAmericanCitizen = false;
       globalPoliticians ??= [];
@@ -1172,32 +1074,27 @@ class PoliticianController extends GetxController
   getPoliticiansListingRequest({bool updatePage = false}) async {
     try {
       if (updatePage == true &&
-          myPoliticiansListingPagination.currentPage! <
-              myPoliticiansListingPagination.lastPage!) {
+          myPoliticiansListingPagination.currentPage! < myPoliticiansListingPagination.lastPage!) {
         myPoliticiansListingPagination.currentPage =
             myPoliticiansListingPagination.currentPage! + 1;
       }
-      GeneralResponseModel? generalResponseModel =
-          await politicianRepository.getPoliticiansRepo(
-              queryParams: ApiHelper.getQueryParamsWithCustomPage(
-                  myPoliticiansListingPagination.currentPage!,
-                  perPage: 15,
-                  isPrivate: 1));
+      GeneralResponseModel? generalResponseModel = await politicianRepository.getPoliticiansRepo(
+          queryParams: ApiHelper.getQueryParamsWithCustomPage(
+              myPoliticiansListingPagination.currentPage!,
+              perPage: 15,
+              isPrivate: 1));
       if (generalResponseModel?.status?.success == true) {
         log("success-->>");
         if (myPoliticiansListingPagination.currentPage == 1) {
           globalPoliticians = List<GlobalPoliticianModel>.from(
-              generalResponseModel?.data
-                  .map((e) => GlobalPoliticianModel.fromJson(e))).toList();
+              generalResponseModel?.data.map((e) => GlobalPoliticianModel.fromJson(e))).toList();
         } else {
           globalPoliticians ??= [];
           globalPoliticians!.addAll(List<GlobalPoliticianModel>.from(
-              generalResponseModel?.data
-                  .map((e) => GlobalPoliticianModel.fromJson(e))).toList());
+              generalResponseModel?.data.map((e) => GlobalPoliticianModel.fromJson(e))).toList());
         }
         if (generalResponseModel?.globalPaginationModel != null) {
-          myPoliticiansListingPagination =
-              generalResponseModel!.globalPaginationModel!;
+          myPoliticiansListingPagination = generalResponseModel!.globalPaginationModel!;
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -1223,62 +1120,50 @@ class PoliticianController extends GetxController
       GeneralResponseModel? generalResponseModel =
           await politicianRepository.getPoliticianDetailRepo(id);
       if (generalResponseModel?.status?.success == true) {
-        politicianDetail =
-            GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
-        if (isPrivate!) {
-          myProfileDetails =
-              GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
-        }
+        log("hiii");
+        politicianDetail = GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
+
         update();
         getPoliticalExperienceFromList();
         currentPageId.value = politicianDetail!.page!.id!;
         currentPoliticianId.value = politicianDetail!.id!;
-        if (getOtherDetails!) {
-          getPoliticiansTimelineListing(politicianDetail!.page!.user!.id!,
-              isPrivate: isPrivate);
-        }
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         politicianDetail = GlobalPoliticianModel();
-        Util.showToast(
-            generalResponseModel?.status?.message ?? "Here is an error");
+        Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
       } else {
         politicianDetail = GlobalPoliticianModel();
         Util.showToast(AppTexts.errorTryAGainLater);
       }
     } catch (e) {
       log("exception in politician detail request => ${e.toString()}");
-      politicianDetail = GlobalPoliticianModel();
+      politicianDetail ??= GlobalPoliticianModel();
     }
     update();
   }
 
   ///get timeline listing
   ///
-  getPoliticiansTimelineListing(int id,
-      {bool? updatePage = false, isPrivate = false}) async {
+  getPoliticiansTimelineListing(int id, {bool? updatePage = false, isPrivate = false}) async {
     log("--->getTimeline");
     GeneralResponseModel? generalResponseModel = await CommonApiController()
         .getTimelineRequestForAllTypeOfPages(id,
             updatePage: updatePage,
-            pageNumber: updatePage! ? timelinePagination!.currentPage : 1,
+            pageNumber: updatePage! ? politicianDetailList.last.timelinePagination!.currentPage : 1,
             isPublic: isPrivate == true ? 0 : 1);
     if (generalResponseModel != null) {
       if (generalResponseModel.data != null) {
         if (updatePage) {
           politicianDetailList.last.timelineListing ??= [];
-          politicianDetailList.last.timelineListing!.addAll(
-              List<GlobalTimelineModel>.from(generalResponseModel.data
-                      .map((element) => GlobalTimelineModel.fromJson(element)))
-                  .toList());
+          politicianDetailList.last.timelineListing!.addAll(List<GlobalTimelineModel>.from(
+                  generalResponseModel.data.map((element) => GlobalTimelineModel.fromJson(element)))
+              .toList());
         } else {
-          politicianDetailList.last.timelineListing =
-              List<GlobalTimelineModel>.from(generalResponseModel.data
-                      .map((element) => GlobalTimelineModel.fromJson(element)))
-                  .toList();
+          politicianDetailList.last.timelineListing = List<GlobalTimelineModel>.from(
+                  generalResponseModel.data.map((element) => GlobalTimelineModel.fromJson(element)))
+              .toList();
         }
-        politicianDetailList.last.timelinePagination =
-            generalResponseModel.globalPaginationModel;
+        politicianDetailList.last.timelinePagination = generalResponseModel.globalPaginationModel;
       }
       politicianDetailList.last.timelineListing ??= [];
       update();
@@ -1287,14 +1172,12 @@ class PoliticianController extends GetxController
 
   ///add professional experience
   ///
-  addProfessionalExperienceRequest(
-      ProfessionalExperienceModel professionalExperienceModel,
+  addProfessionalExperienceRequest(ProfessionalExperienceModel professionalExperienceModel,
       {bool? isUpdate}) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel = await politicianRepository
-          .addProfessionalExperienceRepo(professionalExperienceModel,
-              isUpdate: isUpdate);
+          .addProfessionalExperienceRepo(professionalExperienceModel, isUpdate: isUpdate);
       log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
@@ -1302,15 +1185,11 @@ class PoliticianController extends GetxController
         localPoliticianModel.value.isAddingProfessionalExp = false;
         localPoliticianModel.value.professionalExperiences ??= [];
         if (isUpdate!) {
-          localPoliticianModel.value.professionalExperiences?.removeWhere(
-              (element) =>
-                  element.id ==
-                  ProfessionalExperienceModel.fromJson(
-                          generalResponseModel.data)
-                      .id);
+          localPoliticianModel.value.professionalExperiences?.removeWhere((element) =>
+              element.id == ProfessionalExperienceModel.fromJson(generalResponseModel.data).id);
         }
-        localPoliticianModel.value.professionalExperiences?.add(
-            ProfessionalExperienceModel.fromJson(generalResponseModel.data));
+        localPoliticianModel.value.professionalExperiences
+            ?.add(ProfessionalExperienceModel.fromJson(generalResponseModel.data));
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -1329,8 +1208,7 @@ class PoliticianController extends GetxController
 
   ///add educational details
   ///
-  addEducationRequest(EducationModel educationModel,
-      {bool? isUpdate = false}) async {
+  addEducationRequest(EducationModel educationModel, {bool? isUpdate = false}) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel = await politicianRepository
@@ -1339,9 +1217,8 @@ class PoliticianController extends GetxController
         localPoliticianModel.value.isAddingEducation = false;
         localPoliticianModel.value.educations ??= [];
         if (isUpdate!) {
-          localPoliticianModel.value.educations?.removeWhere((element) =>
-              element.id ==
-              EducationModel.fromJson(generalResponseModel?.data).id);
+          localPoliticianModel.value.educations?.removeWhere(
+              (element) => element.id == EducationModel.fromJson(generalResponseModel?.data).id);
         }
         localPoliticianModel.value.educations
             ?.add(EducationModel.fromJson(generalResponseModel?.data));
@@ -1378,8 +1255,7 @@ class PoliticianController extends GetxController
         localPoliticianModel.value.volunteerWorks ??= [];
         if (isUpdate!) {
           localPoliticianModel.value.volunteerWorks?.removeWhere((element) =>
-              element.id ==
-              VolunteerWorkExpModel.fromJson(generalResponseModel?.data).id);
+              element.id == VolunteerWorkExpModel.fromJson(generalResponseModel?.data).id);
         }
         localPoliticianModel.value.volunteerWorks
             ?.add(VolunteerWorkExpModel.fromJson(generalResponseModel?.data));
@@ -1403,28 +1279,23 @@ class PoliticianController extends GetxController
 
   ///add volunteer detail of a politician
   ///
-  addPoliticalExperienceRequest(
-      PoliticalExperienceModel politicalExperienceModel,
+  addPoliticalExperienceRequest(PoliticalExperienceModel politicalExperienceModel,
       {bool? isUpdate = false}) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel = await politicianRepository
-          .addPoliticalExperienceRepo(politicalExperienceModel,
-              isUpdate: isUpdate);
+          .addPoliticalExperienceRepo(politicalExperienceModel, isUpdate: isUpdate);
       if (generalResponseModel?.status?.success == true) {
         localPoliticianModel.value.isAddingPoliticalExperience = false;
         localPoliticalExperience.value = PoliticalExperienceModel();
         localPoliticianModel.value.politicalExperiences ??= [];
         if (isUpdate!) {
-          localPoliticianModel.value.politicalExperiences?.removeWhere(
-              (element) =>
-                  element.id ==
-                  PoliticalExperienceModel.fromJson(generalResponseModel?.data)
-                      .id);
+          localPoliticianModel.value.politicalExperiences?.removeWhere((element) =>
+              element.id == PoliticalExperienceModel.fromJson(generalResponseModel?.data).id);
         }
         positionController.clear();
-        localPoliticianModel.value.politicalExperiences?.add(
-            PoliticalExperienceModel.fromJson(generalResponseModel?.data));
+        localPoliticianModel.value.politicalExperiences
+            ?.add(PoliticalExperienceModel.fromJson(generalResponseModel?.data));
         getPoliticalExperienceFromList();
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -1450,8 +1321,8 @@ class PoliticianController extends GetxController
       {bool? fromProfile = false}) async {
     try {
       Util.showLoading(AppTexts.pleaseWait);
-      GeneralResponseModel? generalResponseModel = await politicianRepository
-          .announceCandidacyRepo(announceCandidacyModel);
+      GeneralResponseModel? generalResponseModel =
+          await politicianRepository.announceCandidacyRepo(announceCandidacyModel);
       if (generalResponseModel?.status?.success == true) {
         localAnnounceCandidacy.value = AnnounceCandidacyModel();
         await getPoliticianDetailRequest(currentPoliticianId.value);
@@ -1480,10 +1351,8 @@ class PoliticianController extends GetxController
 
   ///upload politician profile and banner images function
   ///
-  Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(
-      AddPoliticianMD addPoliticianMD,
-      {String type = "Politician",
-      bool? fromProfile = false}) async {
+  Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(AddPoliticianMD addPoliticianMD,
+      {String type = "Politician", bool? fromProfile = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
@@ -1491,16 +1360,12 @@ class PoliticianController extends GetxController
               addPoliticianMD.profilePhoto, addPoliticianMD.coverPhoto, type);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        if (generalResponseModel.data["profile_image_full_url"]
-                ?.toString()
-                .isNotEmpty ??
-            false) {
-          log("in profile updating");
+        if (generalResponseModel.data["profile_image_full_url"]?.toString().isNotEmpty ?? false) {
           if (fromProfile!) {
-            politicianDetail?.page?.profileImage = generalResponseModel
-                .data["profile_image_full_url"]
-                .toString()
-                .replaceAll(ApiHelper().imagesBaseUrl, "");
+            politicianDetailList.last.politicianDetailModel.page?.profileImage =
+                generalResponseModel.data["profile_image_full_url"]
+                    .toString()
+                    .replaceAll(ApiHelper().imagesBaseUrl, "");
             addUpProfileImage(
                 generalResponseModel.data["user_id"],
                 generalResponseModel.data["profile_image_full_url"]
@@ -1514,14 +1379,9 @@ class PoliticianController extends GetxController
                     .replaceAll(ApiHelper().imagesBaseUrl, ""));
           }
         }
-        if (generalResponseModel.data["banner_image_full_url"]
-                ?.toString()
-                .isNotEmpty ??
-            false) {
-          log("in banner updating");
+        if (generalResponseModel.data["banner_image_full_url"]?.toString().isNotEmpty ?? false) {
           if (fromProfile!) {
-            log("in from profile for banner");
-            politicianDetail?.page?.bannerImage = generalResponseModel
+            politicianDetailList.last.politicianDetailModel.page?.bannerImage = generalResponseModel
                 .data["banner_image_full_url"]
                 .toString()
                 .replaceAll(ApiHelper().imagesBaseUrl, "");
@@ -1562,14 +1422,14 @@ class PoliticianController extends GetxController
   goToEndorsementRoute() {
     Get.put(StatesController());
     Get.find<StatesController>().localEndorsementSetter(
-        politicianDetail!.page!.user!.id!,
-        politicianDetail?.page?.partyAffiliationId != null &&
-                politicianDetail?.page?.partyAffiliationId != 0
-            ? Get.find<AppConfigController>()
-                .getPartyNameFromId(politicianDetail?.page?.partyAffiliationId)
+        politicianDetailList.last.politicianDetailModel.page!.user!.id!,
+        politicianDetailList.last.politicianDetailModel.page?.partyAffiliationId != null &&
+                politicianDetailList.last.politicianDetailModel.page?.partyAffiliationId != 0
+            ? Get.find<AppConfigController>().getPartyNameFromId(
+                politicianDetailList.last.politicianDetailModel.page?.partyAffiliationId)
             : "",
-        politicianDetail!.page!.displayName!,
-        politicianDetail!.page!.profileImage ?? "",
+        politicianDetailList.last.politicianDetailModel.page!.displayName!,
+        politicianDetailList.last.politicianDetailModel.page!.profileImage ?? "",
         getPoliticalExperienceFromList() ?? PoliticalExperienceModel());
   }
 
@@ -1578,15 +1438,15 @@ class PoliticianController extends GetxController
   goToVolunteerRoute() {
     Get.put(StatesController());
     Get.find<StatesController>().localVolunteerSetter(
-        politicianDetail!.id!,
-        politicianDetail!.page!.id!,
-        politicianDetail?.page?.partyAffiliationId != null &&
-                politicianDetail?.page?.partyAffiliationId != 0
-            ? Get.find<AppConfigController>()
-                .getPartyNameFromId(politicianDetail?.page?.partyAffiliationId)
+        politicianDetailList.last.politicianDetailModel.id!,
+        politicianDetailList.last.politicianDetailModel.page!.id!,
+        politicianDetailList.last.politicianDetailModel.page?.partyAffiliationId != null &&
+                politicianDetailList.last.politicianDetailModel.page?.partyAffiliationId != 0
+            ? Get.find<AppConfigController>().getPartyNameFromId(
+                politicianDetailList.last.politicianDetailModel.page?.partyAffiliationId)
             : "",
-        politicianDetail!.page!.displayName!,
-        politicianDetail!.page!.profileImage ?? "",
+        politicianDetailList.last.politicianDetailModel.page!.displayName!,
+        politicianDetailList.last.politicianDetailModel.page!.profileImage ?? "",
         getPoliticalExperienceFromList() ?? PoliticalExperienceModel(),
         null);
     Get.toNamed(routeBecomeVolunteer);
@@ -1597,15 +1457,15 @@ class PoliticianController extends GetxController
   goToUpdateVolunteerDetails(GlobalVolunteerModel globalVolunteerModel) {
     Get.put(StatesController());
     Get.find<StatesController>().localVolunteerSetter(
-        politicianDetail!.id!,
-        politicianDetail!.page!.id!,
-        politicianDetail?.page?.partyAffiliationId != null &&
-                politicianDetail?.page?.partyAffiliationId != 0
-            ? Get.find<AppConfigController>()
-                .getPartyNameFromId(politicianDetail?.page?.partyAffiliationId)
+        politicianDetailList.last.politicianDetailModel.id!,
+        politicianDetailList.last.politicianDetailModel.page!.id!,
+        politicianDetailList.last.politicianDetailModel.page?.partyAffiliationId != null &&
+                politicianDetailList.last.politicianDetailModel.page?.partyAffiliationId != 0
+            ? Get.find<AppConfigController>().getPartyNameFromId(
+                politicianDetailList.last.politicianDetailModel.page?.partyAffiliationId)
             : "",
-        politicianDetail!.page!.displayName!,
-        politicianDetail!.page!.profileImage ?? "",
+        politicianDetailList.last.politicianDetailModel.page!.displayName!,
+        politicianDetailList.last.politicianDetailModel.page!.profileImage ?? "",
         getPoliticalExperienceFromList() ?? PoliticalExperienceModel(),
         globalVolunteerModel,
         isUpdate: true);
@@ -1641,16 +1501,15 @@ class PoliticianController extends GetxController
   ///update politician official info like website name,
   ///about, or social links etc api
   ///
-  Future<GeneralResponseModel?> updatePoliticianOfficialInfoRequest(
-      AddPoliticianMD addPoliticianMD,
+  Future<GeneralResponseModel?> updatePoliticianOfficialInfoRequest(AddPoliticianMD addPoliticianMD,
       {bool? fromProfile = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
-    GeneralResponseModel? generalResponseModel = await politicianRepository
-        .updatePoliticianOfficialInfoRepo(addPoliticianMD);
+    GeneralResponseModel? generalResponseModel =
+        await politicianRepository.updatePoliticianOfficialInfoRepo(addPoliticianMD);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
-      localPoliticianModel.value.verificationModel = VerificationModel(
-          documentType: VerificationDocumentsEnums.passport_id.name);
+      localPoliticianModel.value.verificationModel =
+          VerificationModel(documentType: VerificationDocumentsEnums.passport_id.name);
       getPoliticianDetailRequest(currentPoliticianId.value);
       Util.dismiss();
       if (fromProfile!) {
@@ -1678,11 +1537,10 @@ class PoliticianController extends GetxController
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .addUpdateVerificationDocumentsRepo(verificationModel,
-              isUpdate: isUpdate);
+          .addUpdateVerificationDocumentsRepo(verificationModel, isUpdate: isUpdate);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        politicianDetail?.page?.pageDocument = verificationModel;
+        politicianDetailList.last.politicianDetailModel.page?.pageDocument = verificationModel;
         localVerificationModel.value = VerificationModel();
         Util.dismiss();
         if (isUpdate!) {
@@ -1712,17 +1570,13 @@ class PoliticianController extends GetxController
     Util.showLoading(AppTexts.pleaseWait);
     Uri? uri;
     if (type.toLowerCase() == "political") {
-      uri = Uri.parse(
-          "${ApiHelper().getApiUrls()[ApiHelper().deletePoliticalExperience]}$id");
+      uri = Uri.parse("${ApiHelper().getApiUrls()[ApiHelper().deletePoliticalExperience]}$id");
     } else if (type.toLowerCase() == "professional") {
-      uri = Uri.parse(
-          "${ApiHelper().getApiUrls()[ApiHelper().deleteProfessionalExperience]}$id");
+      uri = Uri.parse("${ApiHelper().getApiUrls()[ApiHelper().deleteProfessionalExperience]}$id");
     } else if (type.toLowerCase() == "volunteer") {
-      uri = Uri.parse(
-          "${ApiHelper().getApiUrls()[ApiHelper().deleteVolunteerExperience]}$id");
+      uri = Uri.parse("${ApiHelper().getApiUrls()[ApiHelper().deleteVolunteerExperience]}$id");
     } else {
-      uri = Uri.parse(
-          "${ApiHelper().getApiUrls()[ApiHelper().deleteEducationDetail]}$id");
+      uri = Uri.parse("${ApiHelper().getApiUrls()[ApiHelper().deleteEducationDetail]}$id");
     }
     try {
       GeneralResponseModel? generalResponseModel =
@@ -1752,17 +1606,14 @@ class PoliticianController extends GetxController
   removeDeletedExperienceFromRepo(String type, int id) {
     try {
       if (type.toLowerCase() == "political") {
-        localPoliticianModel.value.politicalExperiences
-            ?.removeWhere((element) => element.id == id);
+        localPoliticianModel.value.politicalExperiences?.removeWhere((element) => element.id == id);
       } else if (type.toLowerCase() == "professional") {
         localPoliticianModel.value.professionalExperiences
             ?.removeWhere((element) => element.id == id);
       } else if (type.toLowerCase() == "volunteer") {
-        localPoliticianModel.value.volunteerWorks
-            ?.removeWhere((element) => element.id == id);
+        localPoliticianModel.value.volunteerWorks?.removeWhere((element) => element.id == id);
       } else {
-        localPoliticianModel.value.educations
-            ?.removeWhere((element) => element.id == id);
+        localPoliticianModel.value.educations?.removeWhere((element) => element.id == id);
       }
     } catch (e) {
       log("Exception in remove experiences => ${e.toString()}");
@@ -1779,7 +1630,7 @@ class PoliticianController extends GetxController
           await politicianRepository.deleteCandidacyDetails(id);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        politicianDetail?.candidacyDetails = null;
+        politicianDetailList.last.politicianDetailModel.candidacyDetails = null;
         Util.dismiss();
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -1806,7 +1657,7 @@ class PoliticianController extends GetxController
           await CommonRepository().deletePageRepo(id, type);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(
-            "${politicianDetail!.page!.displayName!} ${AppTexts.pageDeleted}");
+            "${politicianDetailList.last.politicianDetailModel.page!.displayName!} ${AppTexts.pageDeleted}");
         Util.dismiss();
         Future.delayed(const Duration(seconds: 1), () {
           Get.back();
@@ -1831,38 +1682,34 @@ class PoliticianController extends GetxController
 
   ///get following politicians listing
   ///
-  getFollowingPoliticiansListing(int id,
-      {String? type, bool? updatePage = false}) async {
+  getFollowingPoliticiansListing(int id, {String? type, bool? updatePage = false}) async {
     int currentPage = 1;
     if (updatePage!) {
       currentPage = followingPoliticiansPagination.currentPage! + 1;
     }
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .getStatesListingRepoFunction(ApiHelper()
-              .getCustomStatesListingParams(
-                  action: StatesEnums.Followings.name,
-                  type: PageTypeEnums.User.name,
-                  actionType: PageTypeEnums.Politician.name,
-                  id: id,
-                  page: currentPage,
-                  perPage: 15));
+          .getStatesListingRepoFunction(ApiHelper().getCustomStatesListingParams(
+              action: StatesEnums.Followings.name,
+              type: PageTypeEnums.User.name,
+              actionType: PageTypeEnums.Politician.name,
+              id: id,
+              page: currentPage,
+              perPage: 15));
       update();
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           followingPoliticians ??= [];
-          followingPoliticians?.addAll(
-              List<UserGlobal>.from(generalResponseModel?.data)
-                  .map((e) => UserGlobal.fromJson(e))
-                  .toList());
+          followingPoliticians?.addAll(List<UserGlobal>.from(generalResponseModel?.data)
+              .map((e) => UserGlobal.fromJson(e))
+              .toList());
         } else {
-          followingPoliticians = List<UserGlobal>.from(
-                  generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
-              .toList();
+          followingPoliticians =
+              List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+                  .toList();
         }
         followingPoliticiansPagination =
-            generalResponseModel?.globalPaginationModel ??
-                GlobalPaginationModel();
+            generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);

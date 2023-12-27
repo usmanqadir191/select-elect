@@ -128,15 +128,15 @@ class EditPoliticianProfile extends StatelessWidget {
               ),
               const CommonDividerLightColor(),
               Text(
-                "${AppTexts.editDetailsOf} ${politicianController.politicianDetail?.page?.displayName}",
+                "${AppTexts.editDetailsOf} ${politicianController.politicianDetailList.last.politicianDetailModel.page?.displayName}",
                 style: AppTextStyle.headingH6,
               ),
               EditProfileOfListItem(
                 heading: AppTexts.politicianName,
                 items: AppTexts.prefixFirstLastMiddle,
                 onTap: () {
-                  politicianController
-                      .dataAssignmentToEditUpdateNames(politicianController.politicianDetail!);
+                  politicianController.dataAssignmentToEditUpdateNames(
+                      politicianController.politicianDetailList.last.politicianDetailModel);
                   Get.toNamed(routePoliticianName, arguments: true);
                 },
               ),
@@ -145,7 +145,7 @@ class EditPoliticianProfile extends StatelessWidget {
                 items: AppTexts.aboutEmailPhoneLink,
                 onTap: () {
                   politicianController.dataAssignmentToEditUpdateOfficialInfo(
-                      politicianController.politicianDetail!);
+                      politicianController.politicianDetailList.last.politicianDetailModel);
                   Get.toNamed(routePoliticianOfficialInfo, arguments: true);
                 },
               ),
@@ -154,9 +154,12 @@ class EditPoliticianProfile extends StatelessWidget {
                 items: AppTexts.yourStanceOnDifferentPoliticalIssue,
                 onTap: () {
                   Get.find<CommonApiController>().updateIssuesFunction(
-                      politicianController.politicianDetail?.page?.positionOnIssues ?? [],
+                      politicianController.politicianDetailList.last.politicianDetailModel.page
+                              ?.positionOnIssues ??
+                          [],
                       PageTypeEnums.Politician,
-                      politicianController.politicianDetail!.page!.id!);
+                      politicianController
+                          .politicianDetailList.last.politicianDetailModel.page!.id!);
                   Get.toNamed(routePoliticianPositionIssues);
                 },
               ),
@@ -167,7 +170,8 @@ class EditPoliticianProfile extends StatelessWidget {
                   Get.find<AppConfigController>()
                       .getPositionsRequest(null, null, null, null, null, withTree: null);
                   politicianController.localPoliticianModel.value.politicalExperiences =
-                      politicianController.politicianDetail?.politicalExperiences;
+                      politicianController
+                          .politicianDetailList.last.politicianDetailModel.politicalExperiences;
                   politicianController.localPoliticalExperience.value = PoliticalExperienceModel();
                   politicianController.positionController.clear();
                   politicianController.update();
@@ -179,7 +183,8 @@ class EditPoliticianProfile extends StatelessWidget {
                 items: AppTexts.whoDidyYouWorkFor,
                 onTap: () {
                   politicianController.localPoliticianModel.value.professionalExperiences =
-                      politicianController.politicianDetail?.professionalExperiences;
+                      politicianController
+                          .politicianDetailList.last.politicianDetailModel.professionalExperiences;
                   politicianController.update();
                   Get.toNamed(routePoliticianProfessionalExperience, arguments: true);
                 },
@@ -189,7 +194,8 @@ class EditPoliticianProfile extends StatelessWidget {
                 items: AppTexts.whichPartyCandidateYouWork,
                 onTap: () {
                   politicianController.localPoliticianModel.value.volunteerWorks =
-                      politicianController.politicianDetail?.volunteerWorks;
+                      politicianController
+                          .politicianDetailList.last.politicianDetailModel.volunteerWorks;
                   politicianController.update();
                   Get.toNamed(routePoliticianVolunteerExperience, arguments: true);
                 },
@@ -198,20 +204,25 @@ class EditPoliticianProfile extends StatelessWidget {
                 heading: AppTexts.education,
                 items: AppTexts.whereDidYouStudy,
                 onTap: () {
-                  politicianController.localPoliticianModel.value.educations =
-                      politicianController.politicianDetail?.educations;
+                  politicianController.localPoliticianModel.value.educations = politicianController
+                      .politicianDetailList.last.politicianDetailModel.educations;
                   politicianController.update();
                   Get.toNamed(routePoliticianEducation, arguments: true);
                 },
               ),
-              if (politicianController.politicianDetail?.page?.isOfficial != 1)
+              if (politicianController
+                      .politicianDetailList.last.politicianDetailModel.page?.isOfficial !=
+                  1)
                 EditProfileOfListItem(
                   heading: AppTexts.verifyDocument,
                   items: AppTexts.makeYourPageOfficial,
                   onTap: () {
-                    if (politicianController.politicianDetail?.page?.pageDocument != null) {
+                    if (politicianController
+                            .politicianDetailList.last.politicianDetailModel.page?.pageDocument !=
+                        null) {
                       politicianController.dataAssignmentToEditUpdateVerificationDocument(
-                          politicianController.politicianDetail!.page!.pageDocument!);
+                          politicianController
+                              .politicianDetailList.last.politicianDetailModel.page!.pageDocument!);
                     } else {
                       politicianController.localVerificationModel.value = VerificationModel();
                     }
@@ -227,12 +238,15 @@ class EditPoliticianProfile extends StatelessWidget {
                   onTap: () {
                     Util.deletePoliticianPage(
                       AppTexts.deletePoliticalPage,
-                      (politicianController.politicianDetail?.page?.displayName ?? "") +
+                      (politicianController.politicianDetailList.last.politicianDetailModel.page
+                                  ?.displayName ??
+                              "") +
                           AppTexts.deletePoliticianPageWarning,
                       () {
                         Get.back();
                         politicianController.deletedPageRequest(
-                            politicianController.politicianDetail!.id!,
+                            politicianController
+                                .politicianDetailList.last.politicianDetailModel.id!,
                             PageTypeEnums.Politician.name);
                       },
                     );

@@ -51,10 +51,10 @@ class PoliticianProfile extends StatelessWidget {
           appBar: customAppBar(
             showBackButton: true,
             title: homeController.isProfileScroll.isTrue &&
-                politicianController.politicianDetailList.last
-                    .politicianDetailModel.firstName != null
-                ? "${politicianController.politicianDetailList.last
-                .politicianDetailModel.page?.displayName}"
+                    politicianController
+                            .politicianDetailList.last.politicianDetailModel.firstName !=
+                        null
+                ? "${politicianController.politicianDetailList.last.politicianDetailModel.page?.displayName}"
                 : "",
             centerTitle: false,
             actions: [
@@ -66,10 +66,10 @@ class PoliticianProfile extends StatelessWidget {
                   showBorder: false,
                   onTap: () {
                     homeController.updateCompareListFromPoliticians(Candidates(
-                        userId: politicianController.politicianDetailList.last
-                            .politicianDetailModel.id,
-                        politicianDetail: politicianController.politicianDetailList.last
-                            .politicianDetailModel));
+                        userId:
+                            politicianController.politicianDetailList.last.politicianDetailModel.id,
+                        politicianDetail:
+                            politicianController.politicianDetailList.last.politicianDetailModel));
                     if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ?? true) {
                       Get.find<HomeController>().getPoliticiansToCompare(updatePage: false);
                     }
@@ -97,15 +97,16 @@ class PoliticianProfile extends StatelessWidget {
                 onSelected: (value) async {
                   if (value == 0) {
                     Uri? profileUrl = await generateDynamicLinkForPageProfile(
-                        politicianController.politicianDetailList.last
-                            .politicianDetailModel.id!, PageTypeEnums.Politician);
-                    await shareIndent(politicianController.politicianDetailList.last
-                        .politicianDetailModel.page!.displayName!,
+                        politicianController.politicianDetailList.last.politicianDetailModel.id!,
+                        PageTypeEnums.Politician);
+                    await shareIndent(
+                        politicianController
+                            .politicianDetailList.last.politicianDetailModel.page!.displayName!,
                         "${profileUrl?.toString()}");
                   } else if (value == 1) {
                     Uri? profileUrl = await generateDynamicLinkForPageProfile(
-                        politicianController.politicianDetailList.last
-                            .politicianDetailModel.id!, PageTypeEnums.Politician);
+                        politicianController.politicianDetailList.last.politicianDetailModel.id!,
+                        PageTypeEnums.Politician);
                     FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                       Util.showToast("Copied");
                     });
@@ -115,8 +116,8 @@ class PoliticianProfile extends StatelessWidget {
                   } else {
                     Get.back();
                     Get.find<CommonApiController>().localReportModel?.reportableId =
-                    politicianController.politicianDetailList.last
-                        .politicianDetailModel.page!.user!.id!;
+                        politicianController
+                            .politicianDetailList.last.politicianDetailModel.page!.user!.id!;
                     Get.find<CommonApiController>().localReportModel?.reportableType =
                         ReportTypeEnums.User.name;
                     Get.toNamed(routeReport);
@@ -126,13 +127,12 @@ class PoliticianProfile extends StatelessWidget {
               ),
             ],
           ),
-          body: politicianController.politicianDetailList.last
-              .politicianDetailModel == null
+          body: politicianController.politicianDetailList.last.politicianDetailModel == null
               ? const Center(child: ProfileShimmer())
-              : politicianController.politicianDetailList.last
-              .politicianDetailModel != null &&
-              politicianController.politicianDetailList.last
-                  .politicianDetailModel.firstName == null
+              : politicianController.politicianDetailList.last.politicianDetailModel != null &&
+                      politicianController
+                              .politicianDetailList.last.politicianDetailModel.firstName ==
+                          null
                   ? const Center(
                       child: ProfileShimmer(
                       showDataNotFound: true,
@@ -145,7 +145,8 @@ class PoliticianProfile extends StatelessWidget {
                         floatHeaderSlivers: false,
                         headerSliverBuilder: (context, innerBoxIsScrolled) {
                           return [
-                            if (politicianController.politicianDetail?.page?.isUnderReview ==
+                            if (politicianController.politicianDetailList.last.politicianDetailModel
+                                        .page?.isUnderReview ==
                                     true &&
                                 politicianController.politicianDetailList[index].isPublicView ==
                                     false)
@@ -245,8 +246,8 @@ class PoliticianProfile extends StatelessWidget {
                                             .currentPositionModel.stateId!)
                                     : null,
                                 positionDate: "(Jan 20, 2021 – Present)",
-                                followers: politicianController
-                                    .politicianDetail!.page!.user!.followersCount
+                                followers: politicianController.politicianDetailList.last
+                                    .politicianDetailModel!.page!.user!.followersCount
                                     .toString(),
                                 endorsedCount: politicianController.politicianDetailList.last
                                         .politicianDetailModel.page!.user!.endorsedCount
@@ -335,7 +336,9 @@ class PoliticianProfile extends StatelessWidget {
                                           .politicianDetailList[index].isPublicView);
                                 },
                                 becomeVolunteerOnTap: () {
-                                  politicianController.politicianDetail?.page?.isVolunteered == true
+                                  politicianController.politicianDetailList.last
+                                              .politicianDetailModel.page?.isVolunteered ==
+                                          true
                                       ? politicianController.goToUpdateVolunteerDetails(
                                           politicianController.politicianDetailList.last
                                               .politicianDetailModel.page!.volunteerModel!)

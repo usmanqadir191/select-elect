@@ -55,13 +55,8 @@ class PoliticiansScreen extends StatelessWidget {
                   child: TabBarView(
                     controller: politiciansCon.tabController,
                     children: const [
-                      MyPoliticiansListing(),
                       FollowingPoliticiansListing(),
-
-                      // DiscoverMore(
-                      //   type: PageTypeEnums.Politician.name,
-                      //   hideAppBar: true,
-                      // ),
+                      MyPoliticiansListing(),
                     ],
                   ),
                 ),
