@@ -16,74 +16,75 @@ class ManageMeeting extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MeetingController>(builder: (meetingController) {
-      return Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          children: [
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            if (meetingController.globalMeetingList == null)
-              const Expanded(
-                child: JobListViewShimmer(
-                  totalItems: 5,
-                ),
-              )
-            else if (meetingController.globalMeetingList!.isEmpty)
-              Expanded(
+      return Column(
+        children: [
+          WidgetSpacer(
+            height: 16.h,
+          ),
+          if (meetingController.globalMeetingList == null)
+            const Expanded(
+              child: JobListViewShimmer(
+                totalItems: 5,
+              ),
+            )
+          else if (meetingController.globalMeetingList!.isEmpty)
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: NoDataFound(
                     title: AppTexts.noMeetingsYet,
                     titleSize: 14.sp,
                     subTitle: AppTexts.tapOnPlusButtonToCreateMeeting),
-              )
-            else
-              Expanded(
-                child: ListView.builder(
-                  itemCount: meetingController.globalMeetingList?.length ?? 0,
-                  physics: const ClampingScrollPhysics(),
-                  controller: meetingController.meetingScrollController,
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: () {
-                        if (meetingController.meetingDetails?.id !=
-                            meetingController.globalMeetingList![index].id) {
-                          meetingController.meetingDetails = null;
-                          meetingController.getMeetingDetails(
-                              meetingController.globalMeetingList![index].id!);
-                        }
-                        Get.toNamed(routeMeetingDetail);
-                      },
-                      child: CommonMeetingTile(
-                          isOnline: meetingController
-                                      .globalMeetingList![index].meetingLink ==
-                                  null
-                              ? false
-                              : true,
-                          meetingTitle: meetingController
-                                  .globalMeetingList![index].meetingAgenda ??
-                              "",
-                          meetingLink: meetingController
-                              .globalMeetingList![index].meetingLink,
-                          venue: meetingController.globalMeetingList![index]
-                                  .meetingVenue?.address ??
-                              "",
-                          dateOrTime:
-                              "Starts ${functionToFormatTheDate(meetingController.globalMeetingList![index].date ?? "", [
-                                "dd",
-                                " ",
-                                "M",
-                              ])} at ${formatMeetingTime(meetingController.globalMeetingList![index].startTime ?? "00:00:00")}",
-                          imageUrl: meetingController.globalMeetingList![index]
-                                  .meetingHost?.profileImage ??
-                              "",
-                          hostName:
-                              "${meetingController.globalMeetingList![index].meetingHost?.firstName ?? ""} ${meetingController.globalMeetingList![index].meetingHost?.lastName ?? ""}"),
-                    );
-                  },
-                ),
-              )
-          ],
-        ),
+              ),
+            )
+          else
+            Expanded(
+              child: ListView.builder(
+                itemCount: meetingController.globalMeetingList?.length ?? 0,
+                physics: const ClampingScrollPhysics(),
+                controller: meetingController.meetingScrollController,
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                    onTap: () {
+                      if (meetingController.meetingDetails?.id !=
+                          meetingController.globalMeetingList![index].id) {
+                        meetingController.meetingDetails = null;
+                        meetingController.getMeetingDetails(
+                            meetingController.globalMeetingList![index].id!);
+                      }
+                      Get.toNamed(routeMeetingDetail);
+                    },
+                    child: CommonMeetingTile(
+                        isOnline: meetingController
+                                    .globalMeetingList![index].meetingLink ==
+                                null
+                            ? false
+                            : true,
+                        meetingTitle: meetingController
+                                .globalMeetingList![index].meetingAgenda ??
+                            "",
+                        meetingLink: meetingController
+                            .globalMeetingList![index].meetingLink,
+                        venue: meetingController.globalMeetingList![index]
+                                .meetingVenue?.address ??
+                            "",
+                        dateOrTime:
+                            "Starts ${functionToFormatTheDate(meetingController.globalMeetingList![index].date ?? "", [
+                              "dd",
+                              " ",
+                              "M",
+                            ])} at ${formatMeetingTime(meetingController.globalMeetingList![index].startTime ?? "00:00:00")}",
+                        imageUrl: meetingController.globalMeetingList![index]
+                                .meetingHost?.profileImage ??
+                            "",
+                        hostName:
+                            "${meetingController.globalMeetingList![index].meetingHost?.firstName ?? ""} ${meetingController.globalMeetingList![index].meetingHost?.lastName ?? ""}"),
+                  );
+                },
+              ),
+            )
+        ],
       );
     });
   }

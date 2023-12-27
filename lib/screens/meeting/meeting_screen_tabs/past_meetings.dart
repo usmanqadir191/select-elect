@@ -64,19 +64,14 @@ class PastMeetings extends StatelessWidget {
                           meetingLink: meetingController
                               .pastMeetings?[index].meetingLink,
                           dateOrTime:
-                              "${functionToFormatTheDate(meetingController.pastMeetings?[index].createdAt ?? "", [
+                              "${functionToFormatTheDate(meetingController.pastMeetings?[index].date ?? "", [
                                 "dd",
                                 " ",
                                 "M",
                                 ", ",
                                 "yyyy",
                                 " – ",
-                                "hh",
-                                ":",
-                                "m",
-                                " ",
-                                "am",
-                              ])}",
+                              ])}${formatMeetingTime(meetingController.pastMeetings![index].startTime!)}",
                           imageUrl: meetingController.pastMeetings?[index]
                                   .meetingHost?.profileImage ??
                               "",

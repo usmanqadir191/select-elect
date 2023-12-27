@@ -308,6 +308,7 @@ class CommentsScreen extends StatelessWidget {
                                               commentsController.isLoading == false
                                           ? AppColors.white
                                           : AppColors.generalOnDisabled,
+                                      iconSize: 20.sp,
                                     )
                                   ],
                                 )

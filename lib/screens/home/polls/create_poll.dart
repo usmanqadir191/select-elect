@@ -34,14 +34,12 @@ class CreatePoll extends StatelessWidget {
             elevation: 5,
             actions: [
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
                 child: MainButton(
                     onTap: () async {
                       if (homeController.checkPollOptionValidation() == true) {
                         homeController.createPostRequest(
                             homeController.createPostModel.value);
-                      } else {
-                        // Util.showToast("2 options required for poll");
                       }
                     },
                     padding:

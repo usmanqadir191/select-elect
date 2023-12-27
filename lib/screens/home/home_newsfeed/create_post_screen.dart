@@ -49,7 +49,7 @@ class CreatePostScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 11.h),
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                       child: Center(
                         child: MainButton(
                           onTap: () {
@@ -64,7 +64,7 @@ class CreatePostScreen extends StatelessWidget {
                                   homeController.createPostModel.value);
                             }
                           },
-                          padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                          padding: EdgeInsets.symmetric(vertical: 0.h, horizontal: 12.w),
                           textColor: AppColors.white,
                           isActive: true,
                           titleStyle: AppTextStyle.bodySmallBold.copyWith(

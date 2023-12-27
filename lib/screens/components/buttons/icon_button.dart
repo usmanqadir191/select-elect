@@ -36,21 +36,22 @@ class CommonIconButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-          // height: height ?? 40.h,
-          // width: width ?? 40.w,
-          padding: padding ?? EdgeInsets.only(top: 12.h, bottom: 11.h, left: 10.w, right: 10.w),
+          padding: padding ??
+              EdgeInsets.only(top: 12.h, bottom: 11.h, left: 10.w, right: 10.w),
           decoration: BoxDecoration(
               color: fillColor,
-              border: showBorder! ? Border.all(color: AppColors.generalTertiary) : null,
+              border: showBorder!
+                  ? Border.all(color: AppColors.generalTertiary)
+                  : null,
               shape: boxShape ?? BoxShape.rectangle,
               borderRadius: boxShape == BoxShape.circle
                   ? null
                   : BorderRadius.circular(borderRadius ?? kBorderRadius8)),
           child: SvgPicture.asset(
             svg,
-            height: iconSize ?? 20.h,
-            width: iconSize ?? 20.w,
-            fit: BoxFit.scaleDown,
+            height: iconSize ?? 16.h,
+            width: iconSize ?? 16.w,
+            fit: BoxFit.contain,
             color: iconColor,
           )),
     );
