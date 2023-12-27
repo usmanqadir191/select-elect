@@ -5,6 +5,7 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
@@ -26,18 +27,16 @@ class SearchPeople extends StatelessWidget {
             ? const ListViewShimmer(
                 totalItems: 6,
               )
-            : (discoverSearchController.discoverSearchModel?.suggestedUsers?.isEmpty ??
-                    true)
+            : (discoverSearchController.discoverSearchModel?.suggestedUsers?.isEmpty ?? true)
                 ? const Align(
                     alignment: Alignment.center,
                     child: NoDataFound(
-                      title: "No Data Found",
-                      subTitle: "No users found against your search",
+                      title: AppTexts.noDataFound,
+                      subTitle: AppTexts.noUserFoundAgainstYourSearch,
                     ))
                 : ListView.builder(
-                    itemCount: discoverSearchController
-                            .discoverSearchModel?.suggestedUsers?.length ??
-                        0,
+                    itemCount:
+                        discoverSearchController.discoverSearchModel?.suggestedUsers?.length ?? 0,
                     shrinkWrap: true,
                     physics: const ScrollPhysics(),
                     itemBuilder: (context, index) {
@@ -47,18 +46,18 @@ class SearchPeople extends StatelessWidget {
                           isPolitician: false,
                           name:
                               "${discoverSearchController.discoverSearchModel?.suggestedUsers?[index].firstName} ${discoverSearchController.discoverSearchModel?.suggestedUsers?[index].lastName}",
-                          followers: discoverSearchController.discoverSearchModel!
-                                  .suggestedUsers![index].followersCount
+                          followers: discoverSearchController
+                                  .discoverSearchModel!.suggestedUsers![index].followersCount
                                   ?.toString() ??
                               "0",
                           imageUrl:
                               "${discoverSearchController.discoverSearchModel?.suggestedUsers?[index].profileImage}",
                           errorImage: getFirstLetterOfNames(
-                                  (discoverSearchController.discoverSearchModel
-                                          ?.suggestedUsers?[index].firstName ??
+                                  (discoverSearchController
+                                          .discoverSearchModel?.suggestedUsers?[index].firstName ??
                                       ""),
-                                  (discoverSearchController.discoverSearchModel
-                                          ?.suggestedUsers?[index].lastName ??
+                                  (discoverSearchController
+                                          .discoverSearchModel?.suggestedUsers?[index].lastName ??
                                       "")) ??
                               "",
                           onTap: () {
@@ -66,24 +65,22 @@ class SearchPeople extends StatelessWidget {
                                     .discoverSearchModel!.suggestedUsers![index].id !=
                                 Get.find<UserController>().userModel.value.id) {
                               Get.put(ProfileViewController());
-                              Get.find<ProfileViewController>()
-                                  .goToUserDetailsScreen(
-                                discoverSearchController.discoverSearchModel!
-                                    .suggestedUsers![index],
+                              Get.find<ProfileViewController>().goToUserDetailsScreen(
+                                discoverSearchController
+                                    .discoverSearchModel!.suggestedUsers![index],
                                 isPublicView: true,
                               );
                             } else {
                               Get.put(ProfileViewController());
-                              Get.find<ProfileViewController>()
-                                  .goToUserDetailsScreen(
-                                discoverSearchController.discoverSearchModel!
-                                    .suggestedUsers![index],
+                              Get.find<ProfileViewController>().goToUserDetailsScreen(
+                                discoverSearchController
+                                    .discoverSearchModel!.suggestedUsers![index],
                                 isPublicView: false,
                               );
                             }
                           },
-                          isFollowed: discoverSearchController.discoverSearchModel!
-                                      .suggestedUsers![index].isFollowed ==
+                          isFollowed: discoverSearchController
+                                      .discoverSearchModel!.suggestedUsers![index].isFollowed ==
                                   true
                               ? 1
                               : 0,
@@ -92,13 +89,10 @@ class SearchPeople extends StatelessWidget {
                                   Get.find<UserController>().userModel.value.id
                               ? () {
                                   UserGlobal user = discoverSearchController
-                                      .discoverSearchModel!
-                                      .suggestedUsers![index];
-                                  followUnFollowDataController
-                                      .followUnFollowOnTap(
-                                          user, FollowablePlaces.generalSearch,
-                                          pageType: PageTypeEnums.User,
-                                          isGeneralSearch: isGeneral);
+                                      .discoverSearchModel!.suggestedUsers![index];
+                                  followUnFollowDataController.followUnFollowOnTap(
+                                      user, FollowablePlaces.generalSearch,
+                                      pageType: PageTypeEnums.User, isGeneralSearch: isGeneral);
                                 }
                               : null,
                         ),

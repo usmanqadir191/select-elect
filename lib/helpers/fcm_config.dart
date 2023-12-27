@@ -24,7 +24,7 @@ const AndroidNotificationChannel androidFcmChannel = AndroidNotificationChannel(
 );
 
 const InitializationSettings foregroundFcmSettings = InitializationSettings(
-  android: AndroidInitializationSettings('@mipmap/app_icon'),
+  android: AndroidInitializationSettings('app_icon'),
   iOS: DarwinInitializationSettings(
     requestAlertPermission: true,
     requestBadgePermission: true,
@@ -130,26 +130,31 @@ Future<void> onBgNotification(RemoteMessage message) async {
   log("message = $msg3");
   log("message = $msg4");
 
-  //
-  // final InitializationSettings initializationSettings = InitializationSettings(
-  //     android: foregroundFcmSettings.android, iOS: null, macOS: null);
+  // final InitializationSettings initializationSettings =
+  //     InitializationSettings(android: foregroundFcmSettings.android, iOS: null, macOS: null);
   //
   // await foregroundFcmPlugin.initialize(initializationSettings);
-  // const AndroidNotificationDetails androidNotificationDetails =
-  //     AndroidNotificationDetails('mychannel', 'channela',
-  //         channelDescription: 'your channel description',
-  //         importance: Importance.max,
-  //         priority: Priority.high,
-  //         ticker: 'ticker');
+  // const AndroidNotificationDetails androidNotificationDetails = AndroidNotificationDetails(
+  //   'mychannel',
+  //   'channela',
+  //   channelDescription: 'your channel description',
+  //   importance: Importance.max,
+  //   priority: Priority.high,
+  //   ticker: 'ticker',
+  //   styleInformation: MediaStyleInformation(
+  //     htmlFormatContent: true,
+  //     htmlFormatTitle: true,
+  //   ),
+  // );
   //
   // const NotificationDetails platformChannelSpecifics =
   //     NotificationDetails(android: androidNotificationDetails);
   // await foregroundFcmPlugin.show(
   //   0,
-  //   message.notification?.title,
-  //   message.notification?.body,
+  //   "DummyTest",
+  //   "Description",
   //   platformChannelSpecifics,
-  //   payload: message.data["body"],
+  //   payload: "My PayLoad",
   // );
 }
 

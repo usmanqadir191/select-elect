@@ -47,9 +47,8 @@ class BusinessSearch extends StatelessWidget {
               onFieldSubmit: (value) async {
                 await vendorController.getBusinessSearchListingRequest();
               },
-              suffixSvg: vendorController.businessSearchText.text.isNotEmpty
-                  ? AppAssets.cross
-                  : null,
+              suffixSvg:
+                  vendorController.businessSearchText.text.isNotEmpty ? AppAssets.cross : null,
               suffixOnTap: () {
                 vendorController.businessSearchText.clear();
                 vendorController.businessSearchModel.value.searchKeyWord = null;
@@ -147,10 +146,10 @@ class BusinessSearch extends StatelessWidget {
               vendorController.myBusinessSearch == null
                   ? const CircularProgressIndicator.adaptive()
                   : vendorController.myBusinessSearch!.isEmpty
-                      ? const Expanded(
+                      ? Expanded(
                           child: NoDataFound(
-                              title: "No Data Found ",
-                              subTitle: "We cannot find any matches for you search term"),
+                              title: AppTexts.noDataFound,
+                              subTitle: AppTexts.weCannotFindForYouSearchTerm),
                         )
                       : Expanded(
                           child: ListView.builder(
@@ -164,8 +163,7 @@ class BusinessSearch extends StatelessWidget {
                                 child: CommonDiscoverCard(
                                   isPolitician: false,
                                   partyName: "",
-                                  name: vendorController.myBusinessSearch?[index].name ??
-                                      "",
+                                  name: vendorController.myBusinessSearch?[index].name ?? "",
                                   followers:
                                       '${vendorController.myBusinessSearch?[index].page?.user?.followersCount ?? 0}',
                                   imageUrl:
