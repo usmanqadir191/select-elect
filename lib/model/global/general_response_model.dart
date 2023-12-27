@@ -14,7 +14,7 @@ class GeneralResponseModel {
     status = json['status'] != null
         ? Status.fromJson(json['status'])
         : json['message'] != null && json['errors'] != null
-            ? Status(success: false, message: json['message'])
+            ? Status(success: false, message: json['errors'])
             : null;
     links = json['links'] != null ? Links.fromJson(json['links']) : null;
     globalPaginationModel =
