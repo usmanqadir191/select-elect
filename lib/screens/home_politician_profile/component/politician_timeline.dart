@@ -85,9 +85,7 @@ class PoliticianTimeLine extends StatelessWidget {
                             timelineTypeEnum: TimelineTypeEnums.PoliticianTimeline,
                             title: returnNameForPost(
                                 politicianController
-                                    .politicianDetailList.last.timelineListing?[index].user,
-                                politicianController
-                                    .politicianDetailList.last.timelineListing?[index].page),
+                                    .politicianDetailList.last.timelineListing?[index].user),
                             globalTimelineModel: politicianController
                                 .politicianDetailList.last.timelineListing?[index],
                             captionReadMoreOnTap: () {

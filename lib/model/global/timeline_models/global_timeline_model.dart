@@ -1,4 +1,3 @@
-import 'package:select_elect/model/global/page.dart';
 import 'package:select_elect/model/global/timeline_models/global_poll.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
@@ -18,8 +17,8 @@ class GlobalTimelineModel {
     this.isExpanded = false,
     this.currentVisibleMedia = 1,
     this.user,
+    this.createdBy,
     this.isLiked = false,
-    this.page,
   });
 
   GlobalTimelineModel.fromJson(dynamic json) {
@@ -53,6 +52,10 @@ class GlobalTimelineModel {
       json['post_media'] = null;
     }
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
+    createdBy =
+        json['created_by'] != null && json['created_by'].runtimeType == Map
+            ? UserGlobal.fromJson(json['created_by'])
+            : null;
     pollModel = json['pole_question'] != null
         ? GlobalPollModel.fromJson(json['pole_question'])
         : null;
@@ -80,9 +83,9 @@ class GlobalTimelineModel {
   int? allowMultiSelect;
   GlobalPollModel? pollModel;
   UserGlobal? user;
+  UserGlobal? createdBy;
   String? createdAt;
   String? updatedAt;
-  Page? page;
   bool? isLiked;
 
   Map<String, dynamic> toJson() {
@@ -108,11 +111,12 @@ class GlobalTimelineModel {
 
     if (user != null) {
       map['userable_object'] = user?.toJson();
-    } else if (page != null) {
-      map['userable_object'] = page?.toJson();
     }
     if (postMedia != null) {
       map['post_media'] = postMedia?.map((v) => v.toJson()).toList();
+    }
+    if (createdBy != null) {
+      map['created_by'] = createdBy?.toJson();
     }
     return map;
   }

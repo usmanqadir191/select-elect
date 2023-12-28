@@ -78,15 +78,10 @@ class UserTimeLine extends StatelessWidget {
                           index: index,
                           fromProfile: isPrivateView,
                           timelineTypeEnum: TimelineTypeEnums.UserTimeline,
-                          title: returnNameForPost(
-                              profileViewController
-                                  .userProfileDetailsList[profileIndex]
-                                  .timelineListing?[index]
-                                  .user,
-                              profileViewController
-                                  .userProfileDetailsList[profileIndex]
-                                  .timelineListing?[index]
-                                  .page),
+                          title: returnNameForPost(profileViewController
+                              .userProfileDetailsList[profileIndex]
+                              .timelineListing?[index]
+                              .user),
                           globalTimelineModel: profileViewController
                               .userProfileDetailsList[profileIndex]
                               .timelineListing?[index],

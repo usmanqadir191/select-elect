@@ -87,7 +87,7 @@ class HomeNewsFeed extends StatelessWidget {
               // AppBarActionButton(onTap: () {}, svg: AppAssets.chatIcon),
               // WidgetSpacer(
               //   width: 16.w,
-              // )
+              // ) ///TODO for the time being we are hiding chat icon from home but in future it will be functional
             ],
             // bottom:
           ),
@@ -202,11 +202,8 @@ class HomeNewsFeed extends StatelessWidget {
                                         TimelineTypeEnums.Newsfeed,
                                     globalTimelineModel:
                                         homeController.newsFeedListing![index],
-                                    title: returnNameForPost(
-                                        homeController
-                                            .newsFeedListing?[index].user,
-                                        homeController
-                                            .newsFeedListing?[index].page),
+                                    title: returnNameForPost(homeController
+                                        .newsFeedListing?[index].user),
                                     isLiked: homeController
                                         .newsFeedListing?[index].isLiked,
                                     captionReadLessOnTap: () {

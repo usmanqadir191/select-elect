@@ -78,6 +78,7 @@ class GlobalCommentModel {
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
     map['status'] = status;
+    map['is_liked'] = isLiked;
     map['user'] = user?.toJson();
     return map;
   }

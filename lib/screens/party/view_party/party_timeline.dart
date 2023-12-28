@@ -83,8 +83,7 @@ class PartyTimeLine extends StatelessWidget {
                             fromProfile: true,
                             timelineTypeEnum: TimelineTypeEnums.PartyTimeline,
                             title: returnNameForPost(
-                                partyController.timelineListing?[index].user,
-                                partyController.timelineListing?[index].page),
+                                partyController.timelineListing?[index].user),
                             globalTimelineModel:
                                 partyController.timelineListing?[index],
                             isLiked:

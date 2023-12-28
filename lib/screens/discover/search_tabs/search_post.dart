@@ -23,16 +23,20 @@ class SearchPost extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<DiscoverSearchController>(builder: (discoverSearchController) {
+    return GetBuilder<DiscoverSearchController>(
+        builder: (discoverSearchController) {
       return Column(
         children: [
-          if (discoverSearchController.discoverSearchModel?.searchedPosts == null)
+          if (discoverSearchController.discoverSearchModel?.searchedPosts ==
+              null)
             const Expanded(
               child: ListViewShimmer(
                 totalItems: 6,
               ),
             )
-          else if (discoverSearchController.discoverSearchModel?.searchedPosts?.isEmpty ?? true)
+          else if (discoverSearchController
+                  .discoverSearchModel?.searchedPosts?.isEmpty ??
+              true)
             const Expanded(
               child: Align(
                   alignment: Alignment.center,
@@ -50,8 +54,9 @@ class SearchPost extends StatelessWidget {
                     bottom: 46.h,
                   ),
                   child: ListView.builder(
-                      itemCount:
-                          discoverSearchController.discoverSearchModel?.searchedPosts?.length ?? 0,
+                      itemCount: discoverSearchController
+                              .discoverSearchModel?.searchedPosts?.length ??
+                          0,
                       physics: const ScrollPhysics(),
                       shrinkWrap: true,
                       padding: EdgeInsets.zero,
@@ -62,79 +67,112 @@ class SearchPost extends StatelessWidget {
                             index: index,
                             fromProfile: false,
                             timelineTypeEnum: TimelineTypeEnums.Search,
-                            globalTimelineModel:
-                                discoverSearchController.discoverSearchModel?.searchedPosts?[index],
-                            title: returnNameForPost(
-                                discoverSearchController
-                                    .discoverSearchModel?.searchedPosts?[index].user,
-                                discoverSearchController
-                                    .discoverSearchModel?.searchedPosts?[index].page),
+                            globalTimelineModel: discoverSearchController
+                                .discoverSearchModel?.searchedPosts?[index],
+                            title: returnNameForPost(discoverSearchController
+                                .discoverSearchModel
+                                ?.searchedPosts?[index]
+                                .user),
                             captionReadLessOnTap: () {
-                              discoverSearchController.readLessPostCaption(discoverSearchController
-                                  .discoverSearchModel?.searchedPosts?[index]);
+                              discoverSearchController.readLessPostCaption(
+                                  discoverSearchController.discoverSearchModel
+                                      ?.searchedPosts?[index]);
                             },
                             isLiked: discoverSearchController
-                                .discoverSearchModel!.searchedPosts![index].isLiked,
+                                .discoverSearchModel!
+                                .searchedPosts![index]
+                                .isLiked,
                             captionReadMoreOnTap: () {
-                              discoverSearchController.readMorePostCaption(discoverSearchController
-                                  .discoverSearchModel?.searchedPosts?[index]);
+                              discoverSearchController.readMorePostCaption(
+                                  discoverSearchController.discoverSearchModel
+                                      ?.searchedPosts?[index]);
                             },
                             likeOnTap: () {
-                              (discoverSearchController
-                                          .discoverSearchModel!.searchedPosts![index].isLiked ??
+                              (discoverSearchController.discoverSearchModel!
+                                          .searchedPosts![index].isLiked ??
                                       false)
-                                  ? Get.find<HomeController>().unlikeAPost(discoverSearchController
-                                      .discoverSearchModel!.searchedPosts![index].id!)
-                                  : Get.find<HomeController>().likeAPost(discoverSearchController
-                                      .discoverSearchModel!.searchedPosts![index].id!);
+                                  ? Get.find<HomeController>().unlikeAPost(
+                                      discoverSearchController
+                                          .discoverSearchModel!
+                                          .searchedPosts![index]
+                                          .id!)
+                                  : Get.find<HomeController>().likeAPost(
+                                      discoverSearchController
+                                          .discoverSearchModel!
+                                          .searchedPosts![index]
+                                          .id!);
                             },
                             onVote: (PollOption pollOption) async {
-                              int id = Get.find<HomeController>().findVotedAnswerId(
-                                  discoverSearchController.discoverSearchModel!
-                                      .searchedPosts![index].pollModel!.poleAnswers!);
-                              GeneralResponseModel? response = await Get.find<CommonApiController>()
-                                  .voteOnPoll(
-                                      Get.find<UserController>().userModel.value.id!,
-                                      discoverSearchController.discoverSearchModel!
-                                          .searchedPosts![index].pollModel!.id!,
-                                      int.parse(pollOption.id.toString()));
-                              if (id == 0) {
-                                if (response?.status?.success == true) {
-                                  PoleAnswers poleAnswer = discoverSearchController
+                              int id = Get.find<HomeController>()
+                                  .findVotedAnswerId(discoverSearchController
                                       .discoverSearchModel!
                                       .searchedPosts![index]
                                       .pollModel!
-                                      .poleAnswers!
-                                      .where((element) => element.id.toString() == pollOption.id)
-                                      .toList()
-                                      .first;
-                                  poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                                      .poleAnswers!);
+                              GeneralResponseModel? response =
+                                  await Get.find<CommonApiController>()
+                                      .voteOnPoll(
+                                          Get.find<UserController>()
+                                              .userModel
+                                              .value
+                                              .id!,
+                                          discoverSearchController
+                                              .discoverSearchModel!
+                                              .searchedPosts![index]
+                                              .pollModel!
+                                              .id!,
+                                          int.parse(pollOption.id.toString()));
+                              if (id == 0) {
+                                if (response?.status?.success == true) {
+                                  PoleAnswers poleAnswer =
+                                      discoverSearchController
+                                          .discoverSearchModel!
+                                          .searchedPosts![index]
+                                          .pollModel!
+                                          .poleAnswers!
+                                          .where((element) =>
+                                              element.id.toString() ==
+                                              pollOption.id)
+                                          .toList()
+                                          .first;
+                                  poleAnswer.votesCount =
+                                      poleAnswer.votesCount! + 1;
                                   poleAnswer.isVoted = 1;
-                                  discoverSearchController.discoverSearchModel!
-                                      .searchedPosts![index].votesCount = discoverSearchController
-                                          .discoverSearchModel!.searchedPosts![index].votesCount! +
+                                  discoverSearchController
+                                      .discoverSearchModel!
+                                      .searchedPosts![index]
+                                      .votesCount = discoverSearchController
+                                          .discoverSearchModel!
+                                          .searchedPosts![index]
+                                          .votesCount! +
                                       1;
                                 }
                               } else {
-                                PoleAnswers votedAnswer = discoverSearchController
-                                    .discoverSearchModel!
-                                    .searchedPosts![index]
-                                    .pollModel!
-                                    .poleAnswers!
-                                    .where((element) => element.id == id)
-                                    .toList()
-                                    .first;
-                                votedAnswer.votesCount = votedAnswer.votesCount! - 1;
+                                PoleAnswers votedAnswer =
+                                    discoverSearchController
+                                        .discoverSearchModel!
+                                        .searchedPosts![index]
+                                        .pollModel!
+                                        .poleAnswers!
+                                        .where((element) => element.id == id)
+                                        .toList()
+                                        .first;
+                                votedAnswer.votesCount =
+                                    votedAnswer.votesCount! - 1;
                                 votedAnswer.isVoted = 0;
-                                PoleAnswers poleAnswer = discoverSearchController
-                                    .discoverSearchModel!
-                                    .searchedPosts![index]
-                                    .pollModel!
-                                    .poleAnswers!
-                                    .where((element) => element.id.toString() == pollOption.id)
-                                    .toList()
-                                    .first;
-                                poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                                PoleAnswers poleAnswer =
+                                    discoverSearchController
+                                        .discoverSearchModel!
+                                        .searchedPosts![index]
+                                        .pollModel!
+                                        .poleAnswers!
+                                        .where((element) =>
+                                            element.id.toString() ==
+                                            pollOption.id)
+                                        .toList()
+                                        .first;
+                                poleAnswer.votesCount =
+                                    poleAnswer.votesCount! + 1;
                                 poleAnswer.isVoted = 1;
                               }
                             },

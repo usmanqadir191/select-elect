@@ -113,8 +113,7 @@ class ImagePostPreviewScreen extends StatelessWidget {
                           children: [
                             Text(
                               returnNameForPost(
-                                  mediaPreviewCon.globalTimelineModel?.user,
-                                  mediaPreviewCon.globalTimelineModel?.page),
+                                  mediaPreviewCon.globalTimelineModel?.user),
                               style: AppTextStyle.bodyNormalBold.copyWith(
                                   fontSize: 14.sp, color: AppColors.white),
                             )
