@@ -9,6 +9,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class EditUserAbout extends StatelessWidget {
   const EditUserAbout({super.key});
@@ -36,8 +37,7 @@ class EditUserAbout extends StatelessWidget {
                   showLabel: false,
                   hintText: "",
                   initialText: userController.userLocalModel.value.about,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   onSaved: (value) {
                     userController.userLocalModel.value.about = value;
                     userController.update();
@@ -59,13 +59,12 @@ class EditUserAbout extends StatelessWidget {
                 width: double.infinity,
                 child: MainButton(
                   title: AppTexts.update,
-                  isActive:
-                      userController.userLocalModel.value.about?.isNotEmpty,
+                  isActive: userController.userLocalModel.value.about?.isNotEmpty,
                   titleStyle: AppTextStyle.bodyNormalBold
                       .copyWith(fontSize: 16.sp, color: AppColors.background),
                   onTap: () {
-                    userController.updateUserVoterProfile(
-                        userController.userLocalModel.value);
+                    closeKeyBoard(context);
+                    userController.updateUserVoterProfile(userController.userLocalModel.value);
                   },
                 ),
               ),

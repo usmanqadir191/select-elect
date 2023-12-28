@@ -70,11 +70,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                   onPressed: () {
                     politiciansController.localVerificationModel.value.documentType =
                         VerificationDocumentsEnums.passport_id.name;
-                    log(politiciansController.localVerificationModel.value.documentType.toString());
-                    log(politiciansController.politicianDetailList.last.politicianDetailModel.page
-                            ?.pageDocument?.documentType
-                            .toString() ??
-                        "");
+
                     politiciansController.update();
                   },
                 ),
@@ -89,10 +85,12 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
-                        initialText: politiciansController.politicianDetailList.last
-                                    .politicianDetailModel.page?.pageDocument?.documentType ==
-                                VerificationDocumentsEnums.passport_id.name
-                            ? politiciansController.localVerificationModel.value.documentValue
+                        initialText: showAppBar == true
+                            ? politiciansController.politicianDetailList.last.politicianDetailModel
+                                        .page?.pageDocument?.documentType ==
+                                    VerificationDocumentsEnums.passport_id.name
+                                ? politiciansController.localVerificationModel.value.documentValue
+                                : null
                             : null,
                         hintText: AppTexts.passportId,
                         capitalization: TextCapitalization.none,
@@ -127,11 +125,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                   onPressed: () {
                     politiciansController.localVerificationModel.value.documentType =
                         VerificationDocumentsEnums.driving_license_id.name;
-                    log(politiciansController.localVerificationModel.value.documentType.toString());
-                    log(politiciansController.politicianDetailList.last.politicianDetailModel.page
-                            ?.pageDocument?.documentType
-                            .toString() ??
-                        "");
+
                     politiciansController.update();
                   },
                 ),
@@ -146,10 +140,12 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
-                        initialText: politiciansController.politicianDetailList.last
-                                    .politicianDetailModel.page?.pageDocument?.documentType ==
-                                VerificationDocumentsEnums.driving_license_id.name
-                            ? politiciansController.localVerificationModel.value.documentValue
+                        initialText: showAppBar == true
+                            ? politiciansController.politicianDetailList.last.politicianDetailModel
+                                        .page?.pageDocument?.documentType ==
+                                    VerificationDocumentsEnums.driving_license_id.name
+                                ? politiciansController.localVerificationModel.value.documentValue
+                                : null
                             : null,
                         hintText: AppTexts.drivingLicenceId,
                         capitalization: TextCapitalization.none,
@@ -184,11 +180,7 @@ class VerificationDocumentsScreen extends StatelessWidget {
                   onPressed: () {
                     politiciansController.localVerificationModel.value.documentType =
                         VerificationDocumentsEnums.state_id.name;
-                    log(politiciansController.localVerificationModel.value.documentType.toString());
-                    log(politiciansController.politicianDetailList.last.politicianDetailModel.page
-                            ?.pageDocument?.documentType
-                            .toString() ??
-                        "");
+
                     politiciansController.update();
                   },
                 ),
@@ -203,10 +195,12 @@ class VerificationDocumentsScreen extends StatelessWidget {
                         outerLabelText: "",
                         showLabel: false,
                         isRequired: false,
-                        initialText: politiciansController.politicianDetailList.last
-                                    .politicianDetailModel.page?.pageDocument?.documentType ==
-                                VerificationDocumentsEnums.state_id.name
-                            ? politiciansController.localVerificationModel.value.documentValue
+                        initialText: showAppBar == true
+                            ? politiciansController.politicianDetailList.last.politicianDetailModel
+                                        .page?.pageDocument?.documentType ==
+                                    VerificationDocumentsEnums.state_id.name
+                                ? politiciansController.localVerificationModel.value.documentValue
+                                : null
                             : null,
                         hintText: AppTexts.stateID,
                         capitalization: TextCapitalization.none,

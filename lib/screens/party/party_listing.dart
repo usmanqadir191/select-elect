@@ -27,10 +27,13 @@ class PartyListing extends StatelessWidget {
             ),
             Expanded(
               child: partyController.myParties == null
-                  ? const Center(
-                      child: ListViewShimmer(
-                      totalItems: 8,
-                    ))
+                  ? Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const Center(
+                          child: ListViewShimmer(
+                        totalItems: 8,
+                      )),
+                    )
                   : partyController.myParties!.isEmpty
                       ? const Align(
                           alignment: Alignment.center,
@@ -44,9 +47,7 @@ class PartyListing extends StatelessWidget {
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
-                              imagePath:
-                                  partyController.myParties?[index].page?.profileImage ??
-                                      "",
+                              imagePath: partyController.myParties?[index].page?.profileImage ?? "",
                               title: partyController.myParties?[index].name,
                               onPressed: () {
                                 partyController.partyDetail = null;
@@ -60,21 +61,17 @@ class PartyListing extends StatelessWidget {
                                 Get.toNamed(routeViewPartyScreen, arguments: true);
                                 Get.find<PartyController>().updateIsParty(true);
                               },
-                              subTitle: partyController.myParties?[index].page?.status ==
-                                      "non_verified"
-                                  ? AppTexts.pending
-                                  : AppTexts.verified,
+                              subTitle: null,
                               isImage: true,
                               errorImage: splitFullNameToFirstAndLastName(
                                   partyController.myParties?[index].name ?? ""),
-                              isVerified:
-                                  partyController.myParties?[index].page?.isOfficial == 1
-                                      ? true
-                                      : false,
-                              isPending: partyController.myParties?[index].page?.status ==
-                                      "non_verified"
+                              isVerified: partyController.myParties?[index].page?.isOfficial == 1
                                   ? true
                                   : false,
+                              isPending:
+                                  partyController.myParties?[index].page?.status == "non_verified"
+                                      ? true
+                                      : false,
                             );
                           }),
             ),

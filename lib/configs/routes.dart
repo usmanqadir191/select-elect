@@ -388,7 +388,9 @@ class Routes {
     ),
     GetPage(
       name: routeBecomeVolunteer,
-      page: () => const TKDismiss(PoliticianVolunteer()),
+      page: () => TKDismiss(PoliticianVolunteer(
+        type: Get.arguments as String,
+      )),
     ),
     GetPage(
         name: routeDashboard,

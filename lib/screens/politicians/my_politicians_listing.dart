@@ -28,8 +28,11 @@ class MyPoliticiansListing extends StatelessWidget {
             ),
             Expanded(
               child: politicianController.globalPoliticians == null
-                  ? const ListViewShimmer(
-                      totalItems: 8,
+                  ? Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const ListViewShimmer(
+                        totalItems: 8,
+                      ),
                     )
                   : politicianController.globalPoliticians!.isEmpty
                       ?
@@ -56,15 +59,6 @@ class MyPoliticiansListing extends StatelessWidget {
                                   false,
                                   politicianController.globalPoliticians![index].id!,
                                 );
-
-                                // politicianController.politicianDetail = null;
-                                // politicianController.clearLocaleExperiencesFormsAndListing();
-                                // politicianController.getPoliticianDetailRequest(
-                                //     politicianController.globalPoliticians![index].id!,
-                                //     isPrivate: true);
-                                //
-                                // ///TODO of go to politician profile's private view
-                                // Get.toNamed(routeHomePoliticianProfile, arguments: [true, false]);
                               },
                               imagePath: politicianController
                                       .globalPoliticians?[index].page?.profileImage ??
@@ -75,8 +69,6 @@ class MyPoliticiansListing extends StatelessWidget {
                               errorImage: getFirstLetterOfNames(
                                   politicianController.globalPoliticians![index].firstName ?? "",
                                   politicianController.globalPoliticians![index].lastName ?? ""),
-                              subTitle:
-                                  politicianController.globalPoliticians?[index].page?.address,
                               isPending:
                                   politicianController.globalPoliticians?[index].page?.status ==
                                           "non_verified"

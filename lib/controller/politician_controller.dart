@@ -41,7 +41,6 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   PoliticianController({required this.isPrivateView});
 
   RxBool isPrivateView = true.obs;
-  RxInt politicianId = 0.obs;
   RxInt currentPageId = 0.obs;
   TabController? tabController;
 
@@ -111,11 +110,11 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     int politicianId,
   ) async {
     Util.showLoading(AppTexts.pleaseWait);
-    await getPoliticianDetailRequest(politicianId, isPrivate: isPublicView == false ? true : false);
+    await getPoliticianDetailRequest(politicianId,
+        isPrivate: isPublicView == false ? true : false, isToUpdateLastIndex: false);
     Util.dismiss();
 
     if (politicianDetail != null) {
-      log("we are ${politicianDetail?.toJson()}");
       politicianDetailList.add(PoliticianHistoryModel(
           politicianDetailModel: politicianDetail!,
           profileScrollController: ScrollController(),
@@ -146,6 +145,11 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
           update();
           if (politicianDetailList.isEmpty && Get.currentRoute != routePoliticiansScreen) {
             Get.delete<PoliticianController>();
+          } else {
+            // politicianDetail = politicianDetailList.last.politicianDetailModel;
+            // currentPoliticianId.value = politicianDetailList.last.politicianDetailModel.id!;
+            // currentPageId.value = politicianDetailList.last.politicianDetailModel.page!.id!;
+            // update();
           }
         }
       });
@@ -358,7 +362,6 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     if (picked != null && picked != selectedDate) {
       selectedDate = picked;
       var parse = DateTime.parse(selectedDate.toString());
-      log(parse.toString());
 
       selectDateOfBirth.value = formatDate(parse, [
         yyyy,
@@ -370,7 +373,6 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
       dobController.text = selectDateOfBirth.value;
       update();
       addUpPoliticianOfficialInfo(selectDateOfBirth.value, PoliticianOfficialInfoEnums.dateOfBirth);
-      log(selectDateOfBirth.value);
     }
   }
 
@@ -378,8 +380,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   ///
   updatePoliticianNames(dynamic value, PoliticianNameEnums parameterEnum) {
     localPoliticianModel.value.politicianNames ??= PoliticianNameMD();
-    log("value => $value");
-    log("enum => $parameterEnum");
+
     switch (parameterEnum) {
       case PoliticianNameEnums.prefix:
         localPoliticianModel.value.politicianNames?.prefix = value;
@@ -407,8 +408,6 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   /// update add politician model with the official info of politician
   ///
   addUpPoliticianOfficialInfo(dynamic value, PoliticianOfficialInfoEnums parameterEnum) {
-    log("value => $value");
-    log("enum => $parameterEnum");
     localPoliticianModel.value.officialInfo ??= OfficialInfoModel();
     switch (parameterEnum) {
       case PoliticianOfficialInfoEnums.about:
@@ -938,7 +937,6 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
       localVerificationModel.value.pageId = verificationModel.pageId;
       localVerificationModel.value.comment = verificationModel.comment;
       localVerificationModel.value.status = verificationModel.status;
-      log("verification data => ${localVerificationModel.value.toJson()}");
     } catch (e) {
       log("exception in => ${e.toString()}");
     }
@@ -978,6 +976,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     try {
       localPoliticianModel.value = AddPoliticianMD();
       localPoliticianModel.value.politicianNames = PoliticianNameMD();
+      localPoliticianModel.value.id = globalPoliticianModel.id;
       localPoliticianModel.value.politicianNames?.prefix = globalPoliticianModel.prefix;
       localPoliticianModel.value.politicianNames?.firstName = globalPoliticianModel.firstName;
       localPoliticianModel.value.politicianNames?.middleName = globalPoliticianModel.middleName;
@@ -996,6 +995,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     try {
       localPoliticianModel.value = AddPoliticianMD();
       localPoliticianModel.value.officialInfo = OfficialInfoModel();
+      localPoliticianModel.value.id = globalPoliticianModel.id;
       localPoliticianModel.value.officialInfo?.about = globalPoliticianModel.page?.about;
       localPoliticianModel.value.officialInfo?.email =
           (globalPoliticianModel.page?.email?.isNotEmpty ?? false)
@@ -1084,7 +1084,6 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
               perPage: 15,
               isPrivate: 1));
       if (generalResponseModel?.status?.success == true) {
-        log("success-->>");
         if (myPoliticiansListingPagination.currentPage == 1) {
           globalPoliticians = List<GlobalPoliticianModel>.from(
               generalResponseModel?.data.map((e) => GlobalPoliticianModel.fromJson(e))).toList();
@@ -1113,20 +1112,25 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   ///get politician detail
   ///
   getPoliticianDetailRequest(int id,
-      {bool? isPrivate = false, bool? getOtherDetails = true}) async {
+      {bool? isPrivate = false,
+      bool? getOtherDetails = true,
+      bool? isToUpdateLastIndex = true}) async {
     currentPositionStatus.value = PoliticalExperienceModel();
     update();
     try {
       GeneralResponseModel? generalResponseModel =
           await politicianRepository.getPoliticianDetailRepo(id);
       if (generalResponseModel?.status?.success == true) {
-        log("hiii");
         politicianDetail = GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
-
         update();
         getPoliticalExperienceFromList();
         currentPageId.value = politicianDetail!.page!.id!;
         currentPoliticianId.value = politicianDetail!.id!;
+
+        if (isToUpdateLastIndex == true && politicianDetail != null) {
+          politicianDetailList.last.politicianDetailModel = politicianDetail!;
+          update();
+        }
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         politicianDetail = GlobalPoliticianModel();
@@ -1145,7 +1149,6 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   ///get timeline listing
   ///
   getPoliticiansTimelineListing(int id, {bool? updatePage = false, isPrivate = false}) async {
-    log("--->getTimeline");
     GeneralResponseModel? generalResponseModel = await CommonApiController()
         .getTimelineRequestForAllTypeOfPages(id,
             updatePage: updatePage,
@@ -1178,7 +1181,6 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
       Util.showLoading(AppTexts.pleaseWait);
       GeneralResponseModel? generalResponseModel = await politicianRepository
           .addProfessionalExperienceRepo(professionalExperienceModel, isUpdate: isUpdate);
-      log('general response model => ${generalResponseModel?.toJson()}');
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
@@ -1325,7 +1327,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
           await politicianRepository.announceCandidacyRepo(announceCandidacyModel);
       if (generalResponseModel?.status?.success == true) {
         localAnnounceCandidacy.value = AnnounceCandidacyModel();
-        await getPoliticianDetailRequest(currentPoliticianId.value);
+        await getPoliticianDetailRequest(politicianDetailList.last.politicianDetailModel.id!);
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
         if (fromProfile!) {
@@ -1449,7 +1451,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
         politicianDetailList.last.politicianDetailModel.page!.profileImage ?? "",
         getPoliticalExperienceFromList() ?? PoliticalExperienceModel(),
         null);
-    Get.toNamed(routeBecomeVolunteer);
+    Get.toNamed(routeBecomeVolunteer, arguments: PageTypeEnums.Politician.name);
   }
 
   ///function to route the user to become a volunteer screen
@@ -1469,7 +1471,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
         getPoliticalExperienceFromList() ?? PoliticalExperienceModel(),
         globalVolunteerModel,
         isUpdate: true);
-    Get.toNamed(routeBecomeVolunteer);
+    Get.toNamed(routeBecomeVolunteer, arguments: PageTypeEnums.Politician.name);
   }
 
   ///update politician personal info like middle name,
@@ -1483,7 +1485,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
       localPoliticianModel.value.politicianNames = PoliticianNameMD();
-      getPoliticianDetailRequest(currentPoliticianId.value);
+      getPoliticianDetailRequest(politicianDetailList.last.politicianDetailModel.id!);
       Util.dismiss();
       update();
       Get.back();
@@ -1510,7 +1512,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
       Util.showToast(generalResponseModel!.status!.message!);
       localPoliticianModel.value.verificationModel =
           VerificationModel(documentType: VerificationDocumentsEnums.passport_id.name);
-      getPoliticianDetailRequest(currentPoliticianId.value);
+      getPoliticianDetailRequest(politicianDetailList.last.politicianDetailModel.id!);
       Util.dismiss();
       if (fromProfile!) {
         Get.back();

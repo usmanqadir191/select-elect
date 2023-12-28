@@ -650,13 +650,14 @@ final calenderThemeData = ThemeData().copyWith(
     unselectedWidgetColor: AppColors.white,
     colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
-        surface: AppColors.primary,
-        onSurface: AppColors.generalPrimary,
         onPrimary: AppColors.white,
-        secondary: AppColors.generalPrimary,
-        onSecondary: AppColors.generalPrimary,
-        background: AppColors.background,
+        onSurface: AppColors.generalPrimary,
+        background: AppColors.white, //correct
         onBackground: AppColors.white));
+
+closeKeyBoard(BuildContext context) {
+  FocusScope.of(context).unfocus();
+}
 
 const List<Tab> tabs = [
   Tab(

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -39,15 +41,13 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                 children: [
                   Expanded(
                     child: CommonDropdownFormField(
-                      value: politicianController
-                          .localVolunteerExperienceModel.value.startYear,
+                      value: politicianController.localVolunteerExperienceModel.value.startYear,
                       label: AppTexts.startYear,
                       isRequired: true,
                       hintText: Text(
                         AppTexts.startYear,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 14.sp,
-                            color: AppColors.generalPlaceHolder),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                       ),
                       items: Get.find<AppConfigController>()
                           .getStartYearsTillCurrentYear()
@@ -65,20 +65,18 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                       },
                       onSaved: (value) {
                         if (value != null) {
-                          politicianController.localVolunteerExperienceModel
-                              .value.startYear = value;
+                          politicianController.localVolunteerExperienceModel.value.startYear =
+                              value;
                           politicianController.update();
                         }
                         return null;
                       },
                       onChanged: (dynamic value) {
                         if (value != null) {
-                          politicianController.localVolunteerExperienceModel
-                              .value.startYear = value;
-                          politicianController.localVolunteerExperienceModel
-                              .value.endYear = null;
-                          Get.find<AppConfigController>()
-                              .getEndYearList(int.parse(value));
+                          politicianController.localVolunteerExperienceModel.value.startYear =
+                              value;
+                          politicianController.localVolunteerExperienceModel.value.endYear = null;
+                          Get.find<AppConfigController>().getEndYearList(int.parse(value));
                           politicianController.update();
                         }
                         return null;
@@ -90,15 +88,13 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                   ),
                   Expanded(
                     child: CommonDropdownFormField(
-                      value: politicianController
-                          .localVolunteerExperienceModel.value.endYear,
+                      value: politicianController.localVolunteerExperienceModel.value.endYear,
                       label: AppTexts.endYear,
                       isRequired: true,
                       hintText: Text(
                         AppTexts.endYear,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 14.sp,
-                            color: AppColors.generalPlaceHolder),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                       ),
                       items: Get.find<AppConfigController>()
                           .endYears
@@ -116,16 +112,14 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                       },
                       onSaved: (value) {
                         if (value != null) {
-                          politicianController.localVolunteerExperienceModel
-                              .value.endYear = value;
+                          politicianController.localVolunteerExperienceModel.value.endYear = value;
                           politicianController.update();
                         }
                         return null;
                       },
                       onChanged: (dynamic value) {
                         if (value != null) {
-                          politicianController.localVolunteerExperienceModel
-                              .value.endYear = value;
+                          politicianController.localVolunteerExperienceModel.value.endYear = value;
                           politicianController.update();
                         }
                         return null;
@@ -140,19 +134,17 @@ class AddVolunteerExperienceForm extends StatelessWidget {
 
               ///state dropdown
               CommonDropdownFormField(
-                value: politicianController
-                    .localVolunteerExperienceModel.value.state,
+                value: politicianController.localVolunteerExperienceModel.value.state,
                 label: AppTexts.state,
                 isRequired: true,
                 hintText: Text(
                   AppTexts.state,
-                  style: AppTextStyle.bodyNormalRegular.copyWith(
-                      fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                  style: AppTextStyle.bodyNormalRegular
+                      .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                 ),
                 items: Get.find<AppConfigController>()
                     .states
-                    .map((GlobalStateModel item) =>
-                        DropdownMenuItem<GlobalStateModel>(
+                    .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
                           value: item,
                           child: Text(
                             item.state ?? "",
@@ -163,16 +155,14 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                     .toList(),
                 onSaved: (value) {
                   if (value != null) {
-                    politicianController
-                        .localVolunteerExperienceModel.value.state = value;
+                    politicianController.localVolunteerExperienceModel.value.state = value;
                     politicianController.update();
                   }
                   return null;
                 },
                 onChanged: (dynamic value) {
                   if (value != null) {
-                    politicianController
-                        .localVolunteerExperienceModel.value.state = value;
+                    politicianController.localVolunteerExperienceModel.value.state = value;
                     politicianController.update();
                   }
                   return null;
@@ -187,8 +177,8 @@ class AddVolunteerExperienceForm extends StatelessWidget {
 
               ///volunteer title text field
               CommonTextFieldNewWithLabel(
-                initialText: politicianController
-                    .localVolunteerExperienceModel.value.volunteerTitle,
+                initialText:
+                    politicianController.localVolunteerExperienceModel.value.volunteerTitle,
                 outerLabelText: AppTexts.volunteerTitle,
                 hintText: AppTexts.volunteerTitle,
                 isRequired: true,
@@ -196,19 +186,16 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                 fillColor: AppColors.background,
                 minLines: 1,
                 maxLines: 1,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
-                  politicianController.localVolunteerExperienceModel.value
-                      .volunteerTitle = value;
+                  politicianController.localVolunteerExperienceModel.value.volunteerTitle = value;
                   politicianController.update();
                 },
                 validator: (value) {
                   return simpleValidator(value, null);
                 },
                 onChanged: (value) {
-                  politicianController.localVolunteerExperienceModel.value
-                      .volunteerTitle = value;
+                  politicianController.localVolunteerExperienceModel.value.volunteerTitle = value;
                   politicianController.update();
                 },
               ),
@@ -218,8 +205,7 @@ class AddVolunteerExperienceForm extends StatelessWidget {
 
               ///organization name text field
               CommonTextFieldNewWithLabel(
-                initialText: politicianController
-                    .localVolunteerExperienceModel.value.organization,
+                initialText: politicianController.localVolunteerExperienceModel.value.organization,
                 outerLabelText: AppTexts.organizationName,
                 hintText: AppTexts.organizationName,
                 isRequired: false,
@@ -227,11 +213,9 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                 fillColor: AppColors.background,
                 minLines: 1,
                 maxLines: 1,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
-                  politicianController
-                      .localVolunteerExperienceModel.value.organization = value;
+                  politicianController.localVolunteerExperienceModel.value.organization = value;
                   politicianController.update();
                 },
                 validator: (value) {
@@ -239,8 +223,7 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                 },
                 onChanged: (value) {
                   if (value != null) {
-                    politicianController.localVolunteerExperienceModel.value
-                        .organization = value;
+                    politicianController.localVolunteerExperienceModel.value.organization = value;
                     politicianController.update();
                   }
                 },
@@ -252,27 +235,24 @@ class AddVolunteerExperienceForm extends StatelessWidget {
               ///role description text area
               CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.roleDescription,
-                initialText: politicianController
-                    .localVolunteerExperienceModel.value.roleDescription,
+                initialText:
+                    politicianController.localVolunteerExperienceModel.value.roleDescription,
                 hintText: AppTexts.writeHere,
                 isRequired: false,
                 filled: true,
                 fillColor: AppColors.background,
                 minLines: 6,
                 maxLines: 15,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
-                  politicianController.localVolunteerExperienceModel.value
-                      .roleDescription = value;
+                  politicianController.localVolunteerExperienceModel.value.roleDescription = value;
                   politicianController.update();
                 },
                 validator: (value) {
                   return null;
                 },
                 onChanged: (value) {
-                  politicianController.localVolunteerExperienceModel.value
-                      .roleDescription = value;
+                  politicianController.localVolunteerExperienceModel.value.roleDescription = value;
                   politicianController.update();
                 },
               ),
@@ -284,45 +264,37 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                   Expanded(
                       child: MainButton(
                           onTap: () {
+                            closeKeyBoard(context);
                             if (politicianController.validateVolunteerForm()) {
-                              politicianController.localVolunteerExperienceModel
-                                      .value.userId =
-                                  politicianController
-                                      .currentPoliticianId.value;
+                              log("--id->${politicianController.currentPoliticianId.value}");
+                              politicianController.localVolunteerExperienceModel.value.userId =
+                                  politicianController.currentPoliticianId.value;
                               politicianController.addVolunteerDetailRequest(
-                                  politicianController
-                                      .localVolunteerExperienceModel.value,
+                                  politicianController.localVolunteerExperienceModel.value,
                                   isUpdate: politicianController
-                                          .localVolunteerExperienceModel
-                                          .value
-                                          .isUpdate ??
+                                          .localVolunteerExperienceModel.value.isUpdate ??
                                       false);
                             }
                           },
                           isActive: true,
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 20.w, vertical: 8.5.h),
-                          title: (politicianController
-                                      .localVolunteerExperienceModel
-                                      .value
-                                      .isUpdate ??
-                                  false)
-                              ? AppTexts.update
-                              : AppTexts.addExperience)),
+                          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
+                          title:
+                              (politicianController.localVolunteerExperienceModel.value.isUpdate ??
+                                      false)
+                                  ? AppTexts.update
+                                  : AppTexts.addExperience)),
                   WidgetSpacer(
                     width: 8.w,
                   ),
                   CommonIconButton(
                     onTap: () {
-                      politicianController.localPoliticianModel.value
-                          .isAddingVolunteerExp = false;
+                      politicianController.localPoliticianModel.value.isAddingVolunteerExp = false;
                       politicianController.update();
                     },
                     iconColor: AppColors.generalPrimary,
                     fillColor: AppColors.background,
                     svg: AppAssets.delete,
-                    padding: EdgeInsets.symmetric(
-                        horizontal: 11.5.w, vertical: 11.5.h),
+                    padding: EdgeInsets.symmetric(horizontal: 11.5.w, vertical: 11.5.h),
                   )
                 ],
               )

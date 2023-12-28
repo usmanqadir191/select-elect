@@ -95,8 +95,10 @@ enum PageTypeEnums {
   Post,
   Comment,
   jobs,
-  Event
+  Event,
 }
+
+enum VolunteerTypeEnums { candidate, party, organization }
 
 ///Followable type enums
 ///

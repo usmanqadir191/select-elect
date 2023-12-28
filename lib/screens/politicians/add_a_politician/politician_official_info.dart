@@ -408,6 +408,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                       width: double.infinity,
                       child: MainButton(
                           onTap: () {
+                            closeKeyBoard(context);
                             if (politiciansController.validatePoliticianOfficialInfoForm()) {
                               if (politiciansController
                                       .localPoliticianModel.value.officialInfo?.isUpdate ??
@@ -415,8 +416,7 @@ class PoliticianOfficialInfo extends StatelessWidget {
                                 if (politiciansController.politicianOfficialKey.currentState!
                                     .validate()) {
                                   politiciansController.politicianOfficialKey.currentState!.save();
-                                  politiciansController.localPoliticianModel.value.id =
-                                      politiciansController.currentPoliticianId.value;
+
                                   politiciansController.localPoliticianModel.value.politicianNames =
                                       PoliticianNameMD();
                                   politiciansController

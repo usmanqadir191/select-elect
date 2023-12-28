@@ -58,8 +58,7 @@ class PoliticiansListingItem extends StatelessWidget {
             Expanded(
               child: Text(
                 title!,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 16.sp, height: 1.6),
+                style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp, height: 1.6),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -81,8 +80,8 @@ class PoliticiansListingItem extends StatelessWidget {
         subtitle: subTitle != null
             ? Text(
                 subTitle!,
-                style: AppTextStyle.bodySmallRegular.copyWith(
-                    fontSize: 14.sp, color: AppColors.generalSecondary),
+                style: AppTextStyle.bodySmallRegular
+                    .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               )

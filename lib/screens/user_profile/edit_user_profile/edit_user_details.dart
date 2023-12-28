@@ -46,8 +46,7 @@ class EditUserDetail extends StatelessWidget {
                     outerLabelText: AppTexts.firstName,
                     hintText: "",
                     initialText: userController.userLocalModel.value.firstName,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       userController.userLocalModel.value.firstName = value;
                       userController.update();
@@ -67,8 +66,7 @@ class EditUserDetail extends StatelessWidget {
                     outerLabelText: AppTexts.lastName,
                     hintText: "",
                     initialText: userController.userLocalModel.value.lastName,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       userController.userLocalModel.value.lastName = value;
                       userController.update();
@@ -93,8 +91,7 @@ class EditUserDetail extends StatelessWidget {
                       outerLabelText: AppTexts.dateOfBirth,
                       hintText: "",
                       enabled: false,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         userController.userLocalModel.value.dob = value;
                         userController.update();
@@ -118,8 +115,7 @@ class EditUserDetail extends StatelessWidget {
                     outerLabelText: AppTexts.address,
                     hintText: "",
                     initialText: userController.userLocalModel.value.address,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       userController.userLocalModel.value.address = value;
                       userController.update();
@@ -141,21 +137,18 @@ class EditUserDetail extends StatelessWidget {
                   //padding: EdgeInsets.only(top: 12.h),
                   items: Get.find<AppConfigController>()
                       .partyAffiliations
-                      .map((GlobalPartyLevelModel item) =>
-                          DropdownMenuItem<GlobalPartyLevelModel>(
+                      .map((GlobalPartyLevelModel item) => DropdownMenuItem<GlobalPartyLevelModel>(
                             value: item,
                             child: Text(
                               item.name ?? "",
-                              style: AppTextStyle.bodyNormalRegular
-                                  .copyWith(fontSize: 16.sp),
+                              style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                               // overflow: TextOverflow.ellipsis,
                             ),
                           ))
                       .toList(),
                   value: userController.userLocalModel.value.partyAffiliation,
                   onChanged: (dynamic value) {
-                    userController.userLocalModel.value.partyAffiliation =
-                        value;
+                    userController.userLocalModel.value.partyAffiliation = value;
                     userController.update();
                     return null;
                   },
@@ -168,39 +161,33 @@ class EditUserDetail extends StatelessWidget {
                   height: 8.h,
                 ),
                 CommonRadioTile(
-                    selectedValue:
-                        userController.userLocalModel.value.gender ?? "",
+                    selectedValue: userController.userLocalModel.value.gender ?? "",
                     radioButtonValue: AppTexts.male,
                     isImageRequired: false,
                     onPressed: () {
-                      userController.userLocalModel.value.gender =
-                          AppTexts.male;
+                      userController.userLocalModel.value.gender = AppTexts.male;
                       userController.update();
                     }),
                 WidgetSpacer(
                   height: 12.h,
                 ),
                 CommonRadioTile(
-                    selectedValue:
-                        userController.userLocalModel.value.gender ?? "",
+                    selectedValue: userController.userLocalModel.value.gender ?? "",
                     radioButtonValue: AppTexts.female,
                     isImageRequired: false,
                     onPressed: () {
-                      userController.userLocalModel.value.gender =
-                          AppTexts.female;
+                      userController.userLocalModel.value.gender = AppTexts.female;
                       userController.update();
                     }),
                 WidgetSpacer(
                   height: 12.h,
                 ),
                 CommonRadioTile(
-                    selectedValue:
-                        userController.userLocalModel.value.gender ?? "",
+                    selectedValue: userController.userLocalModel.value.gender ?? "",
                     radioButtonValue: AppTexts.other,
                     isImageRequired: false,
                     onPressed: () {
-                      userController.userLocalModel.value.gender =
-                          AppTexts.other;
+                      userController.userLocalModel.value.gender = AppTexts.other;
                       userController.update();
                     }),
                 WidgetSpacer(
@@ -214,9 +201,9 @@ class EditUserDetail extends StatelessWidget {
                     titleStyle: AppTextStyle.bodyNormalBold
                         .copyWith(fontSize: 16.sp, color: AppColors.background),
                     onTap: () {
+                      closeKeyBoard(context);
                       userController.userDetailsKey.currentState!.save();
-                      userController.updateUserVoterProfile(
-                          userController.userLocalModel.value);
+                      userController.updateUserVoterProfile(userController.userLocalModel.value);
                     },
                   ),
                 ),
