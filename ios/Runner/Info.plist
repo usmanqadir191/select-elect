@@ -61,11 +61,11 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>$(PRODUCT_NAME) camera use</string>
+	<string>$(PRODUCT_NAME) Access to the camera allow user to take photos for profile, cover and post</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs access user current location</string>
+	<string>This app needs access user current location for show accurate search result</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>$(PRODUCT_NAME) photo use</string>
+	<string>$(PRODUCT_NAME) Allow photo access to add photo to you profile, cover and post </string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>
