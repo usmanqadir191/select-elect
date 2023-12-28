@@ -27,10 +27,13 @@ class BusinessListing extends StatelessWidget {
             ),
             Expanded(
               child: vendorController.myVendors == null
-                  ? const Center(
-                      child: ListViewShimmer(
-                      totalItems: 8,
-                    ))
+                  ? Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const Center(
+                          child: ListViewShimmer(
+                        totalItems: 8,
+                      )),
+                    )
                   : vendorController.myVendors!.isEmpty
                       ? const NoDataFound(
                           title: AppTexts.noVendorsFound,
@@ -43,8 +46,7 @@ class BusinessListing extends StatelessWidget {
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
                               imagePath:
-                                  vendorController.myVendors?[index].page?.profileImage ??
-                                      "",
+                                  vendorController.myVendors?[index].page?.profileImage ?? "",
                               title: vendorController.myVendors?[index].name,
                               isImage: true,
                               errorImage: splitFullNameToFirstAndLastName(
@@ -59,13 +61,11 @@ class BusinessListing extends StatelessWidget {
                                 Get.toNamed(routeViewVendor, arguments: true);
                               },
                               subTitle: vendorController.myVendors?[index].page?.address,
-                              isVerified:
-                                  vendorController.myVendors?[index].page?.isOfficial == 1
-                                      ? true
-                                      : false,
+                              isVerified: vendorController.myVendors?[index].page?.isOfficial == 1
+                                  ? true
+                                  : false,
                               isPending:
-                                  vendorController.myVendors?[index].page?.status ==
-                                          'non_verified'
+                                  vendorController.myVendors?[index].page?.status == 'non_verified'
                                       ? true
                                       : false,
                             );

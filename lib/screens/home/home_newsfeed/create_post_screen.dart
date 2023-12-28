@@ -53,6 +53,7 @@ class CreatePostScreen extends StatelessWidget {
                       child: Center(
                         child: MainButton(
                           onTap: () {
+                            closeKeyBoard(context);
                             if (homeController.createPostModel.value.id != null) {
                               homeController.updatePostFunction(
                                   homeController.createPostModel.value,
@@ -60,8 +61,8 @@ class CreatePostScreen extends StatelessWidget {
                                       TimelineTypeEnums.UserTimeline,
                                   null);
                             } else {
-                              homeController.createPostRequest(
-                                  homeController.createPostModel.value);
+                              homeController
+                                  .createPostRequest(homeController.createPostModel.value);
                             }
                           },
                           padding: EdgeInsets.symmetric(vertical: 0.h, horizontal: 12.w),
@@ -191,8 +192,7 @@ class CreatePostScreen extends StatelessWidget {
                             children: [
                               Text(
                                 AppTexts.associateWithIssue,
-                                style: AppTextStyle.bodySmallMedium
-                                    .copyWith(fontSize: 14.sp),
+                                style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
                               ),
                               GestureDetector(
                                   onTap: () async {
@@ -218,8 +218,7 @@ class CreatePostScreen extends StatelessWidget {
                                             .copyWith(color: AppColors.white)),
                                     child: Container(
                                         margin: EdgeInsets.symmetric(horizontal: 4.w),
-                                        child:
-                                            SvgPicture.asset(AppAssets.interrogationSvg)),
+                                        child: SvgPicture.asset(AppAssets.interrogationSvg)),
                                   )),
                             ],
                           ),
@@ -237,8 +236,8 @@ class CreatePostScreen extends StatelessWidget {
                             },
                             hintText: Text(
                               AppTexts.select,
-                              style: AppTextStyle.bodyNormalRegular.copyWith(
-                                  fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                              style: AppTextStyle.bodyNormalRegular
+                                  .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                             ),
                             items: issueDummy.map((key) {
                               return DropdownMenuItem<String>(
@@ -273,25 +272,20 @@ class CreatePostScreen extends StatelessWidget {
                           WidgetSpacer(
                             height: 8.h,
                           ),
-                          if ((homeController.createPostModel.value.postMedia?.isEmpty ??
-                                  true) &&
-                              (homeController
-                                      .createPostModel.value.previousMedia?.isEmpty ??
-                                  true))
+                          if ((homeController.createPostModel.value.postMedia?.isEmpty ?? true) &&
+                              (homeController.createPostModel.value.previousMedia?.isEmpty ?? true))
                             AddMediaPlaceholder(
                               onPressed: () async {
                                 Util.editProfilePicture(AppTexts.pickImage, () async {
                                   List<XFile>? images =
                                       await Util.pickImage(source: ImageSource.camera);
                                   Get.back();
-                                  homeController
-                                      .addedSelectedImagesToPostModel(images ?? []);
+                                  homeController.addedSelectedImagesToPostModel(images ?? []);
                                 }, () async {
                                   List<XFile>? images =
                                       await Util.pickImage(source: ImageSource.gallery);
                                   Get.back();
-                                  homeController
-                                      .addedSelectedImagesToPostModel(images ?? []);
+                                  homeController.addedSelectedImagesToPostModel(images ?? []);
                                 }, closeText: "Close");
                               },
                               height: 160.h,
@@ -309,34 +303,31 @@ class CreatePostScreen extends StatelessWidget {
                                     mainAxisSpacing: 8.h),
                                 itemBuilder: (BuildContext context, int index) {
                                   if ((index ==
-                                          (homeController.createPostModel.value.postMedia
-                                                      ?.length ??
+                                          (homeController.createPostModel.value.postMedia?.length ??
                                                   0) +
-                                              (homeController.createPostModel.value
-                                                      .previousMedia?.length ??
+                                              (homeController.createPostModel.value.previousMedia
+                                                      ?.length ??
                                                   0)) &&
-                                      ((homeController.createPostModel.value.postMedia
-                                                      ?.length ??
+                                      ((homeController.createPostModel.value.postMedia?.length ??
                                                   0) +
-                                              (homeController.createPostModel.value
-                                                      .previousMedia?.length ??
+                                              (homeController.createPostModel.value.previousMedia
+                                                      ?.length ??
                                                   0)) <
                                           4) {
                                     return AddMediaPlaceholder(
                                       onPressed: () async {
-                                        Util.editProfilePicture(AppTexts.pickImage,
-                                            () async {
-                                          List<XFile>? images = await Util.pickImage(
-                                              source: ImageSource.camera);
+                                        Util.editProfilePicture(AppTexts.pickImage, () async {
+                                          List<XFile>? images =
+                                              await Util.pickImage(source: ImageSource.camera);
                                           Get.back();
-                                          homeController.addedSelectedImagesToPostModel(
-                                              images ?? []);
+                                          homeController
+                                              .addedSelectedImagesToPostModel(images ?? []);
                                         }, () async {
-                                          List<XFile>? images = await Util.pickImage(
-                                              source: ImageSource.gallery);
+                                          List<XFile>? images =
+                                              await Util.pickImage(source: ImageSource.gallery);
                                           Get.back();
-                                          homeController.addedSelectedImagesToPostModel(
-                                              images ?? []);
+                                          homeController
+                                              .addedSelectedImagesToPostModel(images ?? []);
                                         }, closeText: "Close");
                                         //
                                         //
@@ -370,36 +361,29 @@ class CreatePostScreen extends StatelessWidget {
                                                       0)]
                                               .mediaFile!,
                                       previewOnTap: () {
-                                        mediaPreviewCon.updateFile(homeController
-                                            .createPostModel.value.postMedia![index]);
+                                        mediaPreviewCon.updateFile(
+                                            homeController.createPostModel.value.postMedia![index]);
                                         mediaPreviewCon.update();
                                         Get.toNamed(routeImagePreview);
                                       },
                                       onTap: () async {
-                                        if ((homeController.createPostModel.value
-                                                    .previousMedia?.length ??
+                                        if ((homeController
+                                                    .createPostModel.value.previousMedia?.length ??
                                                 0) >
                                             index) {
-                                          homeController
-                                              .createPostModel.value.deletedMedia ??= [];
-                                          homeController
-                                              .createPostModel.value.deletedMedia
-                                              ?.add(homeController.createPostModel.value
-                                                  .previousMedia![index].id!);
+                                          homeController.createPostModel.value.deletedMedia ??= [];
+                                          homeController.createPostModel.value.deletedMedia?.add(
+                                              homeController
+                                                  .createPostModel.value.previousMedia![index].id!);
                                           homeController.update();
-                                          homeController
-                                              .createPostModel.value.previousMedia!
+                                          homeController.createPostModel.value.previousMedia!
                                               .removeAt(index);
                                         } else {
-                                          homeController.createPostModel.value.postMedia!
-                                              .remove(homeController
-                                                      .createPostModel.value.postMedia![
+                                          homeController.createPostModel.value.postMedia!.remove(
+                                              homeController.createPostModel.value.postMedia![
                                                   index -
-                                                      (homeController
-                                                              .createPostModel
-                                                              .value
-                                                              .previousMedia
-                                                              ?.length ??
+                                                      (homeController.createPostModel.value
+                                                              .previousMedia?.length ??
                                                           0)]);
                                           homeController.update();
                                         }

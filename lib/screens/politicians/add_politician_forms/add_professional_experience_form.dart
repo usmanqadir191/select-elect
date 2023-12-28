@@ -41,14 +41,12 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                   Expanded(
                     child: CommonDropdownFormField(
                       label: AppTexts.startYear,
-                      value: politicianController
-                          .localProfessionalExperience.value.startYear,
+                      value: politicianController.localProfessionalExperience.value.startYear,
                       isRequired: true,
                       hintText: Text(
                         AppTexts.startYear,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 14.sp,
-                            color: AppColors.generalPlaceHolder),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                       ),
                       items: Get.find<AppConfigController>()
                           .getStartYearsTillCurrentYear()
@@ -62,18 +60,14 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                               ))
                           .toList(),
                       onChanged: (dynamic value) {
-                        politicianController.localProfessionalExperience.value
-                            .startYear = value;
-                        politicianController
-                            .localProfessionalExperience.value.endYear = null;
-                        Get.find<AppConfigController>()
-                            .getEndYearList(int.parse(value));
+                        politicianController.localProfessionalExperience.value.startYear = value;
+                        politicianController.localProfessionalExperience.value.endYear = null;
+                        Get.find<AppConfigController>().getEndYearList(int.parse(value));
                         politicianController.update();
                         return null;
                       },
                       onSaved: (dynamic value) {
-                        politicianController.localProfessionalExperience.value
-                            .startYear = value;
+                        politicianController.localProfessionalExperience.value.startYear = value;
                         politicianController.update();
                         return null;
                       },
@@ -85,14 +79,12 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                   Expanded(
                     child: CommonDropdownFormField(
                       label: AppTexts.endYear,
-                      value: politicianController
-                          .localProfessionalExperience.value.endYear,
+                      value: politicianController.localProfessionalExperience.value.endYear,
                       isRequired: true,
                       hintText: Text(
                         AppTexts.endYear,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 14.sp,
-                            color: AppColors.generalPlaceHolder),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                       ),
                       items: Get.find<AppConfigController>()
                           .endYears
@@ -106,14 +98,12 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                               ))
                           .toList(),
                       onChanged: (dynamic value) {
-                        politicianController
-                            .localProfessionalExperience.value.endYear = value;
+                        politicianController.localProfessionalExperience.value.endYear = value;
                         politicianController.update();
                         return null;
                       },
                       onSaved: (dynamic value) {
-                        politicianController
-                            .localProfessionalExperience.value.endYear = value;
+                        politicianController.localProfessionalExperience.value.endYear = value;
                         politicianController.update();
                         return null;
                       },
@@ -130,17 +120,15 @@ class AddProfessionalExperienceForm extends StatelessWidget {
               CommonDropdownFormField(
                 label: AppTexts.state,
                 isRequired: true,
-                value: politicianController
-                    .localProfessionalExperience.value.state,
+                value: politicianController.localProfessionalExperience.value.state,
                 hintText: Text(
                   AppTexts.state,
-                  style: AppTextStyle.bodyNormalRegular.copyWith(
-                      fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                  style: AppTextStyle.bodyNormalRegular
+                      .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                 ),
                 items: Get.find<AppConfigController>()
                     .states
-                    .map((GlobalStateModel item) =>
-                        DropdownMenuItem<GlobalStateModel>(
+                    .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
                           value: item,
                           child: Text(
                             item.state ?? "",
@@ -150,14 +138,12 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                         ))
                     .toList(),
                 onChanged: (dynamic value) {
-                  politicianController.localProfessionalExperience.value.state =
-                      value;
+                  politicianController.localProfessionalExperience.value.state = value;
                   politicianController.update();
                   return;
                 },
                 onSaved: (dynamic value) {
-                  politicianController.localProfessionalExperience.value.state =
-                      value;
+                  politicianController.localProfessionalExperience.value.state = value;
                   politicianController.update();
                   return;
                 },
@@ -170,26 +156,22 @@ class AddProfessionalExperienceForm extends StatelessWidget {
               CommonTextFieldNewWithLabel(
                 outerLabelText: AppTexts.jobTitle,
                 hintText: AppTexts.jobTitle,
-                initialText: politicianController
-                    .localProfessionalExperience.value.jobTitle,
+                initialText: politicianController.localProfessionalExperience.value.jobTitle,
                 isRequired: true,
                 filled: true,
                 fillColor: AppColors.background,
                 minLines: 1,
                 maxLines: 1,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
-                  politicianController
-                      .localProfessionalExperience.value.jobTitle = value;
+                  politicianController.localProfessionalExperience.value.jobTitle = value;
                   politicianController.update();
                 },
                 validator: (value) {
                   return simpleValidator(value, null);
                 },
                 onChanged: (value) {
-                  politicianController
-                      .localProfessionalExperience.value.jobTitle = value;
+                  politicianController.localProfessionalExperience.value.jobTitle = value;
                   politicianController.update();
                 },
               ),
@@ -206,21 +188,17 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                 fillColor: AppColors.background,
                 minLines: 1,
                 maxLines: 1,
-                initialText: politicianController
-                    .localProfessionalExperience.value.company,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                initialText: politicianController.localProfessionalExperience.value.company,
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
-                  politicianController
-                      .localProfessionalExperience.value.company = value;
+                  politicianController.localProfessionalExperience.value.company = value;
                   politicianController.update();
                 },
                 validator: (value) {
                   return simpleValidator(value, null);
                 },
                 onChanged: (value) {
-                  politicianController
-                      .localProfessionalExperience.value.company = value;
+                  politicianController.localProfessionalExperience.value.company = value;
                   politicianController.update();
                 },
               ),
@@ -237,21 +215,17 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                 fillColor: AppColors.background,
                 minLines: 6,
                 maxLines: 15,
-                initialText: politicianController
-                    .localProfessionalExperience.value.roleDescription,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                initialText: politicianController.localProfessionalExperience.value.roleDescription,
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
-                  politicianController.localProfessionalExperience.value
-                      .roleDescription = value;
+                  politicianController.localProfessionalExperience.value.roleDescription = value;
                   politicianController.update();
                 },
                 validator: (value) {
                   return null;
                 },
                 onChanged: (value) {
-                  politicianController.localProfessionalExperience.value
-                      .roleDescription = value;
+                  politicianController.localProfessionalExperience.value.roleDescription = value;
                   politicianController.update();
                 },
               ),
@@ -263,31 +237,21 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                   Expanded(
                       child: MainButton(
                           onTap: () {
-                            if (politicianController
-                                .validateProfessionalExperienceForm()) {
-                              politicianController.localProfessionalExperience
-                                      .value.userId =
-                                  politicianController
-                                      .currentPoliticianId.value;
-                              politicianController
-                                  .addProfessionalExperienceRequest(
-                                      politicianController
-                                          .localProfessionalExperience.value,
-                                      isUpdate: politicianController
-                                              .localProfessionalExperience
-                                              .value
-                                              .isUpdate ??
-                                          false);
+                            closeKeyBoard(context);
+                            if (politicianController.validateProfessionalExperienceForm()) {
+                              politicianController.localProfessionalExperience.value.userId =
+                                  politicianController.currentPoliticianId.value;
+                              politicianController.addProfessionalExperienceRequest(
+                                  politicianController.localProfessionalExperience.value,
+                                  isUpdate: politicianController
+                                          .localProfessionalExperience.value.isUpdate ??
+                                      false);
                             } else {}
                           },
-                          isActive: politicianController
-                              .checkProfessionalExperienceFormButtonState(),
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 20.w, vertical: 8.5.h),
-                          title: (politicianController
-                                      .localProfessionalExperience
-                                      .value
-                                      .isUpdate ??
+                          isActive:
+                              politicianController.checkProfessionalExperienceFormButtonState(),
+                          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
+                          title: (politicianController.localProfessionalExperience.value.isUpdate ??
                                   false)
                               ? AppTexts.update
                               : AppTexts.addExperience)),
@@ -298,15 +262,14 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                     onTap: () {
                       politicianController.localProfessionalExperience.value =
                           ProfessionalExperienceModel();
-                      politicianController.localPoliticianModel.value
-                          .isAddingProfessionalExp = false;
+                      politicianController.localPoliticianModel.value.isAddingProfessionalExp =
+                          false;
                       politicianController.update();
                     },
                     iconColor: AppColors.generalPrimary,
                     fillColor: AppColors.background,
                     svg: AppAssets.delete,
-                    padding: EdgeInsets.symmetric(
-                        horizontal: 11.5.w, vertical: 11.5.h),
+                    padding: EdgeInsets.symmetric(horizontal: 11.5.w, vertical: 11.5.h),
                   )
                 ],
               )

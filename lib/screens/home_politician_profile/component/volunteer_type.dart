@@ -32,6 +32,7 @@ class VolunteerTypes extends StatelessWidget {
             style: AppTextStyle.bodyNormalMedium.copyWith(
               color: textColor ?? AppColors.generalPrimary,
             ),
+            maxLines: 2,
           ),
         ),
       ),

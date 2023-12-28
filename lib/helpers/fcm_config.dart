@@ -129,7 +129,7 @@ Future<void> onBgNotification(RemoteMessage message) async {
   log("notification = $msg2");
   log("message = $msg3");
   log("message = $msg4");
-
+  //
   // final InitializationSettings initializationSettings =
   //     InitializationSettings(android: foregroundFcmSettings.android, iOS: null, macOS: null);
   //
@@ -184,7 +184,10 @@ void onFgNotification(BuildContext context) {
       RemoteNotification? notification = message.notification;
       String? title;
       String? body;
-
+      log("-->Notification data--> ${message.data.toString()}");
+      log("-->Notification --> ${message.notification?.title}");
+      log("-->Notification --> ${message.notification?.body}");
+      log("-->Notification messgae.no--> ${message.notification.toString()}");
       if (message.notification != null) {
         title = message.notification!.title;
         body = message.notification!.body;

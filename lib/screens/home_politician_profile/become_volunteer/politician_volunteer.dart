@@ -7,6 +7,7 @@ import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -16,7 +17,8 @@ import 'package:select_elect/screens/home_politician_profile/component/volunteer
 import 'package:select_elect/utils/extra_function.dart';
 
 class PoliticianVolunteer extends StatelessWidget {
-  const PoliticianVolunteer({super.key});
+  final String? type;
+  const PoliticianVolunteer({super.key, this.type});
 
   @override
   Widget build(BuildContext context) {
@@ -34,16 +36,14 @@ class PoliticianVolunteer extends StatelessWidget {
               actions: [
                 UnconstrainedBox(
                   child: MainButton(
-                    padding:
-                        EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                    padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                     title: AppTexts.submit,
                     isActive: true,
-                    titleStyle: AppTextStyle.bodySmallBold
-                        .copyWith(color: AppColors.white),
+                    titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                     textColor: AppColors.background,
                     onTap: () {
-                      if (statesController.statesFormKey.currentState!
-                          .validate()) {
+                      closeKeyBoard(context);
+                      if (statesController.statesFormKey.currentState!.validate()) {
                         statesController.statesFormKey.currentState!.save();
                         statesController.becomeAVolunteerRequest(
                           statesController.localVolunteerModel!,
@@ -68,27 +68,20 @@ class PoliticianVolunteer extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: PoliticianProfileContents(
-                        profileImage: statesController.localVolunteerModel
-                                ?.volunteerAbleModel?.profileImage ??
+                        profileImage: statesController
+                                .localVolunteerModel?.volunteerAbleModel?.profileImage ??
                             "",
-                        partyName: statesController.localVolunteerModel
-                                ?.volunteerAbleModel?.partyName ??
+                        partyName:
+                            statesController.localVolunteerModel?.volunteerAbleModel?.partyName ??
+                                "",
+                        politicianName:
+                            statesController.localVolunteerModel?.volunteerAbleModel?.displayName ??
+                                "",
+                        position: statesController.localVolunteerModel?.volunteerAbleModel
+                                ?.currentOrLastPosition?.position?.positionName ??
                             "",
-                        politicianName: statesController.localVolunteerModel
-                                ?.volunteerAbleModel?.displayName ??
-                            "",
-                        position: statesController
-                                .localVolunteerModel
-                                ?.volunteerAbleModel
-                                ?.currentOrLastPosition
-                                ?.position
-                                ?.positionName ??
-                            "",
-                        positionDate: statesController
-                                    .localVolunteerModel
-                                    ?.volunteerAbleModel
-                                    ?.currentOrLastPosition
-                                    ?.startYear !=
+                        positionDate: statesController.localVolunteerModel?.volunteerAbleModel
+                                    ?.currentOrLastPosition?.startYear !=
                                 null
                             ? "(${statesController.localVolunteerModel?.volunteerAbleModel?.currentOrLastPosition?.startYear} – ${checkForIsContinue(statesController.localVolunteerModel?.volunteerAbleModel?.currentOrLastPosition?.endYear ?? "2012")})"
                             : ""),
@@ -208,49 +201,114 @@ class PoliticianVolunteer extends StatelessWidget {
                           height: 8.h,
                         ),
                         Wrap(
-                          children: Get.find<AppConfigController>()
-                              .volunteerTypes
-                              .map((e) {
-                            return GestureDetector(
-                                onTap: () {
-                                  if (e.name == AppTexts.other) {
-                                    statesController.localVolunteerModel
-                                            ?.isOtherSelected =
-                                        !(statesController.localVolunteerModel!
-                                            .isOtherSelected!);
-                                  }
+                          children: type == PageTypeEnums.Politician.name
+                              ? Get.find<AppConfigController>().politicianWorkTypeList.map((e) {
+                                  return GestureDetector(
+                                      onTap: () {
+                                        if (e.name == AppTexts.other) {
+                                          statesController.localVolunteerModel?.isOtherSelected =
+                                              !(statesController
+                                                  .localVolunteerModel!.isOtherSelected!);
+                                        }
 
-                                  statesController
-                                      .updateSelectedVolunteerTypes(e.id!);
-                                },
-                                child: VolunteerTypes(
-                                  type: e.name ?? "",
-                                  bgColor: (statesController.localVolunteerModel
-                                              ?.volunteerType
-                                              ?.contains(e.id) ??
-                                          false)
-                                      ? AppColors.primary
-                                      : AppColors.white,
-                                  textColor: (statesController
-                                              .localVolunteerModel
-                                              ?.volunteerType
-                                              ?.contains(e.id) ??
-                                          false)
-                                      ? AppColors.white
-                                      : AppColors.generalPrimary,
-                                  borderColor: (statesController
-                                              .localVolunteerModel
-                                              ?.volunteerType
-                                              ?.contains(e.id) ??
-                                          false)
-                                      ? AppColors.primary
-                                      : AppColors.generalTertiary,
-                                ));
-                          }).toList(),
+                                        statesController.updateSelectedVolunteerTypes(e.id!);
+                                      },
+                                      child: VolunteerTypes(
+                                        type: e.name! ?? "",
+                                        bgColor: (statesController
+                                                    .localVolunteerModel?.volunteerType
+                                                    ?.contains(e.id) ??
+                                                false)
+                                            ? AppColors.primary
+                                            : AppColors.white,
+                                        textColor: (statesController
+                                                    .localVolunteerModel?.volunteerType
+                                                    ?.contains(e.id) ??
+                                                false)
+                                            ? AppColors.white
+                                            : AppColors.generalPrimary,
+                                        borderColor: (statesController
+                                                    .localVolunteerModel?.volunteerType
+                                                    ?.contains(e.id) ??
+                                                false)
+                                            ? AppColors.primary
+                                            : AppColors.generalTertiary,
+                                      ));
+                                }).toList()
+                              : type == PageTypeEnums.Political_Party.name
+                                  ? Get.find<AppConfigController>().partyWorkTypeList.map((e) {
+                                      return GestureDetector(
+                                          onTap: () {
+                                            if (e.name == AppTexts.other) {
+                                              statesController
+                                                      .localVolunteerModel?.isOtherSelected =
+                                                  !(statesController
+                                                      .localVolunteerModel!.isOtherSelected!);
+                                            }
+
+                                            statesController.updateSelectedVolunteerTypes(e.id!);
+                                          },
+                                          child: VolunteerTypes(
+                                            type: e.name ?? "",
+                                            bgColor: (statesController
+                                                        .localVolunteerModel?.volunteerType
+                                                        ?.contains(e.id) ??
+                                                    false)
+                                                ? AppColors.primary
+                                                : AppColors.white,
+                                            textColor: (statesController
+                                                        .localVolunteerModel?.volunteerType
+                                                        ?.contains(e.id) ??
+                                                    false)
+                                                ? AppColors.white
+                                                : AppColors.generalPrimary,
+                                            borderColor: (statesController
+                                                        .localVolunteerModel?.volunteerType
+                                                        ?.contains(e.id) ??
+                                                    false)
+                                                ? AppColors.primary
+                                                : AppColors.generalTertiary,
+                                          ));
+                                    }).toList()
+                                  : Get.find<AppConfigController>()
+                                      .organizationWorkTypeList
+                                      .map((e) {
+                                      return GestureDetector(
+                                          onTap: () {
+                                            if (e.name == AppTexts.other) {
+                                              statesController
+                                                      .localVolunteerModel?.isOtherSelected =
+                                                  !(statesController
+                                                      .localVolunteerModel!.isOtherSelected!);
+                                            }
+
+                                            statesController.updateSelectedVolunteerTypes(e.id!);
+                                          },
+                                          child: VolunteerTypes(
+                                            type: e.name ?? "",
+                                            bgColor: (statesController
+                                                        .localVolunteerModel?.volunteerType
+                                                        ?.contains(e.id) ??
+                                                    false)
+                                                ? AppColors.primary
+                                                : AppColors.white,
+                                            textColor: (statesController
+                                                        .localVolunteerModel?.volunteerType
+                                                        ?.contains(e.id) ??
+                                                    false)
+                                                ? AppColors.white
+                                                : AppColors.generalPrimary,
+                                            borderColor: (statesController
+                                                        .localVolunteerModel?.volunteerType
+                                                        ?.contains(e.id) ??
+                                                    false)
+                                                ? AppColors.primary
+                                                : AppColors.generalTertiary,
+                                          ));
+                                    }).toList(),
                         ),
-                        if (statesController
-                                .localVolunteerModel!.isOtherSelected ==
-                            true)
+
+                        if (statesController.localVolunteerModel!.isOtherSelected == true)
                           Column(
                             children: [
                               WidgetSpacer(
@@ -260,16 +318,15 @@ class PoliticianVolunteer extends StatelessWidget {
                                   outerLabelText: '',
                                   showLabel: false,
                                   hintText: AppTexts.other,
-                                  contentPadding: EdgeInsets.symmetric(
-                                      horizontal: 12.w, vertical: 12.h),
+                                  contentPadding:
+                                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                                   onSaved: (value) {
-                                    statesController.localVolunteerModel
-                                        ?.otherVolunteerType = value;
+                                    statesController.localVolunteerModel?.otherVolunteerType =
+                                        value;
                                     statesController.update();
                                   },
                                   validator: (value) {
-                                    if (statesController.localVolunteerModel
-                                            ?.isOtherSelected ==
+                                    if (statesController.localVolunteerModel?.isOtherSelected ==
                                         true) {
                                       return simpleValidator(value, null);
                                     } else {
@@ -277,8 +334,8 @@ class PoliticianVolunteer extends StatelessWidget {
                                     }
                                   },
                                   onChanged: (value) {
-                                    statesController.localVolunteerModel
-                                        ?.otherVolunteerType = value;
+                                    statesController.localVolunteerModel?.otherVolunteerType =
+                                        value;
                                     statesController.update();
                                   },
                                   filled: false),
@@ -291,21 +348,17 @@ class PoliticianVolunteer extends StatelessWidget {
                             outerLabelText: AppTexts.message,
                             hintText: "",
                             isRequired: true,
-                            initialText:
-                                statesController.localVolunteerModel?.message,
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 12.w, vertical: 12.h),
+                            initialText: statesController.localVolunteerModel?.message,
+                            contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                             onSaved: (value) {
-                              statesController.localVolunteerModel?.message =
-                                  value;
+                              statesController.localVolunteerModel?.message = value;
                               statesController.update();
                             },
                             validator: (value) {
                               return simpleValidator(value, null);
                             },
                             onChanged: (value) {
-                              statesController.localVolunteerModel?.message =
-                                  value;
+                              statesController.localVolunteerModel?.message = value;
                               statesController.update();
                             },
                             maxLines: 4,

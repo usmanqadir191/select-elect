@@ -27,10 +27,13 @@ class OrganizationsListing extends StatelessWidget {
             ),
             Expanded(
               child: partyController.myOrganizations == null
-                  ? const Center(
-                      child: ListViewShimmer(
-                      totalItems: 8,
-                    ))
+                  ? Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const Center(
+                          child: ListViewShimmer(
+                        totalItems: 8,
+                      )),
+                    )
                   : partyController.myOrganizations?.isEmpty == true
                       ? const Align(
                           alignment: Alignment.center,
@@ -40,14 +43,12 @@ class OrganizationsListing extends StatelessWidget {
                           ))
                       : ListView.builder(
                           itemCount: partyController.myOrganizations?.length ?? 0,
-                          controller:
-                              partyController.organizationsListingScrollController,
+                          controller: partyController.organizationsListingScrollController,
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
-                              imagePath: partyController
-                                      .myOrganizations?[index].page?.profileImage ??
-                                  '',
+                              imagePath:
+                                  partyController.myOrganizations?[index].page?.profileImage ?? '',
                               title: partyController.myOrganizations?[index].name,
                               onPressed: () {
                                 partyController.partyDetail = null;
@@ -59,21 +60,18 @@ class OrganizationsListing extends StatelessWidget {
                                 Get.toNamed(routeViewPartyScreen, arguments: true);
                                 Get.find<PartyController>().updateIsParty(false);
                               },
-                              subTitle:
-                                  partyController.myOrganizations?[index].page?.address,
+                              subTitle: partyController.myOrganizations?[index].page?.address,
                               isImage: true,
                               errorImage: splitFullNameToFirstAndLastName(
                                   partyController.myOrganizations?[index].name ?? " "),
                               isVerified:
-                                  partyController.myOrganizations?[index].page?.status ==
-                                          "verified"
+                                  partyController.myOrganizations?[index].page?.status == "verified"
                                       ? true
                                       : false,
-                              isPending:
-                                  partyController.myOrganizations?[index].page?.status ==
-                                          "non_verified"
-                                      ? true
-                                      : false,
+                              isPending: partyController.myOrganizations?[index].page?.status ==
+                                      "non_verified"
+                                  ? true
+                                  : false,
                             );
                           }),
             ),

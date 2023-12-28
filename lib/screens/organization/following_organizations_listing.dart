@@ -32,8 +32,11 @@ class FollowingOrganizationsListing extends StatelessWidget {
             ),
             Expanded(
               child: partyController.followingOrganizations == null
-                  ? const ListViewShimmer(
-                      totalItems: 8,
+                  ? Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const ListViewShimmer(
+                        totalItems: 8,
+                      ),
                     )
                   : (partyController.followingOrganizations?.isEmpty ?? true)
                       ?
@@ -57,19 +60,16 @@ class FollowingOrganizationsListing extends StatelessWidget {
                                   isPolitician: true,
                                   partyName: partyController.checkForPartyAffiliationName(
                                       partyController.followingOrganizations![index]),
-                                  name: partyController.followingOrganizations?[index]
-                                          .page?.displayName ??
+                                  name: partyController
+                                          .followingOrganizations?[index].page?.displayName ??
                                       "",
                                   isFollowed: 1,
                                   followers: partyController
-                                          .followingOrganizations?[index]
-                                          .page
-                                          ?.user
-                                          ?.followersCount
+                                          .followingOrganizations?[index].page?.user?.followersCount
                                           ?.toString() ??
                                       "0",
-                                  imageUrl: partyController.followingOrganizations?[index]
-                                          .page?.profileImage ??
+                                  imageUrl: partyController
+                                          .followingOrganizations?[index].page?.profileImage ??
                                       "",
                                   errorImage: splitFullNameToFirstAndLastName(partyController
                                       .followingOrganizations![index].page!.displayName!),
@@ -77,8 +77,8 @@ class FollowingOrganizationsListing extends StatelessWidget {
                                   onTap: () {
                                     partyController.partyDetail = null;
                                     partyController.getOrganizationDetailRequest(
-                                        partyController.followingOrganizations![index]
-                                            .page!.pageableId!,
+                                        partyController
+                                            .followingOrganizations![index].page!.pageableId!,
                                         isPrivate: false);
                                     partyController.isPublic.value = true;
                                     partyController.update();
@@ -87,8 +87,8 @@ class FollowingOrganizationsListing extends StatelessWidget {
                                   followOnTap: () {
                                     UserGlobal user =
                                         partyController.followingOrganizations![index];
-                                    user.page = partyController
-                                        .followingOrganizations![index].page!;
+                                    user.page =
+                                        partyController.followingOrganizations![index].page!;
                                     followUnFollowDataController.followUnFollowOnTap(
                                         user, FollowablePlaces.organizationDetails,
                                         pageType: PageTypeEnums.Organization,

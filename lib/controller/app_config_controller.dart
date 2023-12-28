@@ -16,6 +16,7 @@ import 'package:select_elect/model/global/global_county_model.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/model/global/global_report_type_model.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
+import 'package:select_elect/model/global/global_volunteer_work_type_md.dart';
 import 'package:select_elect/repositories/app_config_repository.dart';
 import 'package:select_elect/repositories/vendor_repository.dart';
 import 'package:select_elect/utils/util.dart';
@@ -41,6 +42,10 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalPartyLevelModel> positions = [];
   List<GlobalPartyLevelModel> pageTypes = [];
   List<GlobalReportTypeModel> reportTypes = [];
+  List<GlobalVolunteerWorkTypeModel> volunteerWorkTypeList = [];
+  List<GlobalVolunteerWorkTypeModel> politicianWorkTypeList = [];
+  List<GlobalVolunteerWorkTypeModel> partyWorkTypeList = [];
+  List<GlobalVolunteerWorkTypeModel> organizationWorkTypeList = [];
   RxList<GlobalCategoryModel> eventCategoriesList = <GlobalCategoryModel>[].obs;
   Map<dynamic, dynamic> jobCategoryType = {};
   Map<dynamic, dynamic> jobSalaryType = {};
@@ -297,18 +302,19 @@ class AppConfigController extends GetxController implements GetxService {
       dynamic configData = await getAppConfigs();
       final configTimeBox = Boxes.getConfigTime();
       final DateTime? lastHitTime = await configTimeBox.get(AppTexts.configGetTime);
-      if (configData != null &&
-          configData != [] &&
-          getFromServer == false &&
-          (lastHitTime != null &&
-              (DateTime.now().toUtc().toLocal().difference(lastHitTime.toLocal()).inHours <= 12))) {
-        generalResponseModel =
-            GeneralResponseModel(status: Status(success: true), data: configData);
-      } else {
-        generalResponseModel = await AppConfigRepository().getConfigDataRepo();
-        final appConfigTimeBox = Boxes.getConfigTime();
-        appConfigTimeBox.put(AppTexts.configGetTime, DateTime.now().toUtc());
-      }
+      // if (configData != null &&
+      //     configData != [] &&
+      //     getFromServer == false &&
+      //     (lastHitTime != null &&
+      //         (DateTime.now().toUtc().toLocal().difference(lastHitTime.toLocal()).inHours <= 12))) {
+      //   generalResponseModel =
+      //       GeneralResponseModel(status: Status(success: true), data: configData);
+      // } else {
+      //   generalResponseModel = await AppConfigRepository().getConfigDataRepo();
+      //   final appConfigTimeBox = Boxes.getConfigTime();
+      //   appConfigTimeBox.put(AppTexts.configGetTime, DateTime.now().toUtc());
+      // }
+      generalResponseModel = await AppConfigRepository().getConfigDataRepo();
       if (generalResponseModel?.status?.success == true) {
         final appConfigBox = Boxes.getConfig();
         appConfigBox.put(AppTexts.appConfig, generalResponseModel?.data);
@@ -344,6 +350,22 @@ class AppConfigController extends GetxController implements GetxService {
         reportTypes.add(
           GlobalReportTypeModel(title: AppTexts.other),
         );
+        volunteerWorkTypeList = List<GlobalVolunteerWorkTypeModel>.from(generalResponseModel
+            .data['volunteer_work_types']
+            .map((e) => GlobalVolunteerWorkTypeModel.fromJson(e))).toList();
+        update();
+        if (volunteerWorkTypeList.isNotEmpty) {
+          partyWorkTypeList = volunteerWorkTypeList
+              .where((element) => element.type == VolunteerTypeEnums.party.name)
+              .toList();
+          organizationWorkTypeList = volunteerWorkTypeList
+              .where((element) => element.type == VolunteerTypeEnums.organization.name)
+              .toList();
+          politicianWorkTypeList = volunteerWorkTypeList
+              .where((element) => element.type == VolunteerTypeEnums.candidate.name)
+              .toList();
+          update();
+        }
         update();
       } else if (generalResponseModel?.status?.success == false &&
           (generalResponseModel?.error?.isEmpty ?? true) &&

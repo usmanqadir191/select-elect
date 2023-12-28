@@ -471,8 +471,8 @@ formatMeetingTime(String time) {
   int hours = int.parse(timeComponents[0]);
   int minutes = int.parse(timeComponents[1]);
   int seconds = int.parse(timeComponents[2]);
-log("minutes => ${minutes}");
-log("time => ${time}");
+  log("minutes => ${minutes}");
+  log("time => ${time}");
   //DateTime Conversion
   DateTime dateTimeObject =
       DateTime(currentDate.year, currentDate.month, currentDate.day, hours, minutes, seconds);
@@ -639,13 +639,14 @@ final calenderThemeData = ThemeData().copyWith(
     unselectedWidgetColor: AppColors.white,
     colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
-        surface: AppColors.primary,
-        onSurface: AppColors.generalPrimary,
         onPrimary: AppColors.white,
-        secondary: AppColors.generalPrimary,
-        onSecondary: AppColors.generalPrimary,
-        background: AppColors.background,
+        onSurface: AppColors.generalPrimary,
+        background: AppColors.white, //correct
         onBackground: AppColors.white));
+
+closeKeyBoard(BuildContext context) {
+  FocusScope.of(context).unfocus();
+}
 
 const List<Tab> tabs = [
   Tab(

@@ -32,8 +32,11 @@ class FollowingPoliticiansListing extends StatelessWidget {
             ),
             Expanded(
               child: politicianController.followingPoliticians == null
-                  ? const ListViewShimmer(
-                      totalItems: 8,
+                  ? Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const ListViewShimmer(
+                        totalItems: 8,
+                      ),
                     )
                   : politicianController.followingPoliticians!.isEmpty
                       ?

@@ -41,14 +41,12 @@ class AddEducationForm extends StatelessWidget {
                   Expanded(
                     child: CommonDropdownFormField(
                       label: AppTexts.startYear,
-                      value: politicianController
-                          .localEducationModel.value.startYear,
+                      value: politicianController.localEducationModel.value.startYear,
                       isRequired: true,
                       hintText: Text(
                         AppTexts.startYear,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 14.sp,
-                            color: AppColors.generalPlaceHolder),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                       ),
                       items: Get.find<AppConfigController>()
                           .getStartYearsTillCurrentYear()
@@ -62,18 +60,14 @@ class AddEducationForm extends StatelessWidget {
                               ))
                           .toList(),
                       onChanged: (dynamic value) {
-                        politicianController
-                            .localEducationModel.value.startYear = value;
-                        politicianController.localEducationModel.value.endYear =
-                            null;
-                        Get.find<AppConfigController>()
-                            .getEndYearList(int.parse(value));
+                        politicianController.localEducationModel.value.startYear = value;
+                        politicianController.localEducationModel.value.endYear = null;
+                        Get.find<AppConfigController>().getEndYearList(int.parse(value));
                         politicianController.update();
                         return null;
                       },
                       onSaved: (dynamic value) {
-                        politicianController
-                            .localEducationModel.value.startYear = value;
+                        politicianController.localEducationModel.value.startYear = value;
                         politicianController.update();
                         return null;
                       },
@@ -89,13 +83,11 @@ class AddEducationForm extends StatelessWidget {
                     child: CommonDropdownFormField(
                       label: AppTexts.endYear,
                       isRequired: true,
-                      value: politicianController
-                          .localEducationModel.value.endYear,
+                      value: politicianController.localEducationModel.value.endYear,
                       hintText: Text(
                         AppTexts.endYear,
-                        style: AppTextStyle.bodyNormalRegular.copyWith(
-                            fontSize: 14.sp,
-                            color: AppColors.generalPlaceHolder),
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                       ),
                       items: Get.find<AppConfigController>()
                           .endYears
@@ -109,14 +101,12 @@ class AddEducationForm extends StatelessWidget {
                               ))
                           .toList(),
                       onChanged: (dynamic value) {
-                        politicianController.localEducationModel.value.endYear =
-                            value;
+                        politicianController.localEducationModel.value.endYear = value;
                         politicianController.update();
                         return null;
                       },
                       onSaved: (dynamic value) {
-                        politicianController.localEducationModel.value.endYear =
-                            value;
+                        politicianController.localEducationModel.value.endYear = value;
                         politicianController.update();
                         return null;
                       },
@@ -138,13 +128,12 @@ class AddEducationForm extends StatelessWidget {
                 isRequired: true,
                 hintText: Text(
                   AppTexts.state,
-                  style: AppTextStyle.bodyNormalRegular.copyWith(
-                      fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                  style: AppTextStyle.bodyNormalRegular
+                      .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                 ),
                 items: Get.find<AppConfigController>()
                     .states
-                    .map((GlobalStateModel item) =>
-                        DropdownMenuItem<GlobalStateModel>(
+                    .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
                           value: item,
                           child: Text(
                             item.state ?? "",
@@ -180,21 +169,17 @@ class AddEducationForm extends StatelessWidget {
                 fillColor: AppColors.background,
                 minLines: 1,
                 maxLines: 1,
-                initialText:
-                    politicianController.localEducationModel.value.degreeTitle,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                initialText: politicianController.localEducationModel.value.degreeTitle,
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
-                  politicianController.localEducationModel.value.degreeTitle =
-                      value;
+                  politicianController.localEducationModel.value.degreeTitle = value;
                   politicianController.update();
                 },
                 validator: (value) {
                   return simpleValidator(value, null);
                 },
                 onChanged: (value) {
-                  politicianController.localEducationModel.value.degreeTitle =
-                      value;
+                  politicianController.localEducationModel.value.degreeTitle = value;
                   politicianController.update();
                 },
               ),
@@ -208,23 +193,19 @@ class AddEducationForm extends StatelessWidget {
                 hintText: AppTexts.school,
                 isRequired: true,
                 filled: true,
-                initialText: politicianController
-                    .localEducationModel.value.schoolOrInstitute,
+                initialText: politicianController.localEducationModel.value.schoolOrInstitute,
                 fillColor: AppColors.background,
                 minLines: 1,
                 maxLines: 1,
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                 onSaved: (value) {
-                  politicianController
-                      .localEducationModel.value.schoolOrInstitute = value;
+                  politicianController.localEducationModel.value.schoolOrInstitute = value;
                 },
                 validator: (value) {
                   return simpleValidator(value, null);
                 },
                 onChanged: (value) {
-                  politicianController
-                      .localEducationModel.value.schoolOrInstitute = value;
+                  politicianController.localEducationModel.value.schoolOrInstitute = value;
                   politicianController.update();
                 },
               ),
@@ -236,26 +217,20 @@ class AddEducationForm extends StatelessWidget {
                   Expanded(
                       child: MainButton(
                           onTap: () {
+                            closeKeyBoard(context);
                             if (politicianController.validateEducationForm()) {
-                              politicianController
-                                      .localEducationModel.value.userId =
-                                  politicianController
-                                      .currentPoliticianId.value;
+                              politicianController.localEducationModel.value.userId =
+                                  politicianController.currentPoliticianId.value;
                               politicianController.addEducationRequest(
-                                  politicianController
-                                      .localEducationModel.value,
-                                  isUpdate: politicianController
-                                          .localEducationModel.value.isUpdate ??
-                                      false);
+                                  politicianController.localEducationModel.value,
+                                  isUpdate:
+                                      politicianController.localEducationModel.value.isUpdate ??
+                                          false);
                             }
                           },
-                          isActive: politicianController
-                              .checkAddEducationFormButtonState(),
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 20.w, vertical: 8.5.h),
-                          title: (politicianController
-                                      .localEducationModel.value.isUpdate ??
-                                  false)
+                          isActive: politicianController.checkAddEducationFormButtonState(),
+                          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
+                          title: (politicianController.localEducationModel.value.isUpdate ?? false)
                               ? AppTexts.update
                               : AppTexts.addEducation)),
                   WidgetSpacer(
@@ -263,17 +238,14 @@ class AddEducationForm extends StatelessWidget {
                   ),
                   CommonIconButton(
                     onTap: () {
-                      politicianController.localEducationModel.value =
-                          EducationModel();
-                      politicianController
-                          .localPoliticianModel.value.isAddingEducation = false;
+                      politicianController.localEducationModel.value = EducationModel();
+                      politicianController.localPoliticianModel.value.isAddingEducation = false;
                       politicianController.update();
                     },
                     iconColor: AppColors.generalPrimary,
                     fillColor: AppColors.background,
                     svg: AppAssets.delete,
-                    padding: EdgeInsets.symmetric(
-                        horizontal: 11.5.w, vertical: 11.5.h),
+                    padding: EdgeInsets.symmetric(horizontal: 11.5.w, vertical: 11.5.h),
                   )
                 ],
               )

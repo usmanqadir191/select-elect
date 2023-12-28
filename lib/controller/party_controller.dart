@@ -659,7 +659,11 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         partyDetail?.page?.volunteerModel,
         isUpdate: partyDetail?.page?.volunteerModel != null ? true : false,
         pageTypeEnums: pageTypeEnums);
-    Get.toNamed(routeBecomeVolunteer)?.then((value) => Get.delete<PoliticianController>());
+    Get.toNamed(routeBecomeVolunteer,
+            arguments: isParty.isTrue
+                ? PageTypeEnums.Political_Party.name
+                : PageTypeEnums.Organization.name)
+        ?.then((value) => Get.delete<PoliticianController>());
   }
 
   ///change profile picture on tap

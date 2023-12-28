@@ -12,13 +12,10 @@ import 'package:select_elect/model/local/add_politician/volunteer_work_exp_model
 class PoliticianRepository extends ApiHelper {
   ///add/create politician api function
   ///
-  Future<GeneralResponseModel?> createPoliticianRepo(
-      AddPoliticianMD addPoliticianMD) async {
+  Future<GeneralResponseModel?> createPoliticianRepo(AddPoliticianMD addPoliticianMD) async {
     try {
-      dynamic resultData = await super.post(
-          "create politician",
-          super.getApiUrls()[createPolitician]!,
-          super.getAuthHeader(), <String, dynamic>{
+      dynamic resultData = await super.post("create politician",
+          super.getApiUrls()[createPolitician]!, super.getAuthHeader(), <String, dynamic>{
         "first_name": addPoliticianMD.politicianNames!.firstName,
         "middle_name": addPoliticianMD.politicianNames!.middleName,
         "last_name": addPoliticianMD.politicianNames!.lastName,
@@ -48,14 +45,11 @@ class PoliticianRepository extends ApiHelper {
   ///get politicians listing api function
   ///
   Future<GeneralResponseModel?> getPoliticiansRepo(
-      {Map<String, dynamic>? queryParams =
-          ApiHelper.defaultQueryParams}) async {
+      {Map<String, dynamic>? queryParams = ApiHelper.defaultQueryParams}) async {
     try {
       dynamic resultData = await super.get(
           "getPoliticiansListing",
-          super
-              .getApiUrls()[getPoliticiansListing]!
-              .replace(queryParameters: queryParams),
+          super.getApiUrls()[getPoliticiansListing]!.replace(queryParameters: queryParams),
           super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -68,10 +62,8 @@ class PoliticianRepository extends ApiHelper {
   ///
   Future<GeneralResponseModel?> getPoliticianDetailRepo(int id) async {
     try {
-      dynamic resultData = await super.get(
-          "get politician detail",
-          Uri.parse("${super.getApiUrls()[getPoliticianDetail]!}$id"),
-          super.getAuthHeader());
+      dynamic resultData = await super.get("get politician detail",
+          Uri.parse("${super.getApiUrls()[getPoliticianDetail]!}$id"), super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get politician detail exception => ${e.toString()}");
@@ -101,11 +93,8 @@ class PoliticianRepository extends ApiHelper {
                   "${super.getApiUrls()[updateProfessionalExperience]!}${professionalExperienceModel.id}"),
               super.getAuthHeader(),
               body)
-          : await super.post(
-              "addProfessionalExperience",
-              super.getApiUrls()[addProfessionalExperience]!,
-              super.getAuthHeader(),
-              body);
+          : await super.post("addProfessionalExperience",
+              super.getApiUrls()[addProfessionalExperience]!, super.getAuthHeader(), body);
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("add professional experience exception => ${e.toString()}");
@@ -115,8 +104,7 @@ class PoliticianRepository extends ApiHelper {
 
   ///add politician educational achievements api function
   ///
-  Future<GeneralResponseModel?> addEducationalAchievementsRepo(
-      EducationModel educationModel,
+  Future<GeneralResponseModel?> addEducationalAchievementsRepo(EducationModel educationModel,
       {bool? isUpdate = false}) async {
     try {
       dynamic body = {
@@ -130,12 +118,11 @@ class PoliticianRepository extends ApiHelper {
       dynamic resultData = isUpdate!
           ? await super.put(
               "updateEducationalDetails",
-              Uri.parse(
-                  "${super.getApiUrls()[updateEducationDetail]!}${educationModel.id}"),
+              Uri.parse("${super.getApiUrls()[updateEducationDetail]!}${educationModel.id}"),
               super.getAuthHeader(),
               body)
-          : await super.post("addEducationalDetails",
-              super.getApiUrls()[addEducation]!, super.getAuthHeader(), body);
+          : await super.post("addEducationalDetails", super.getApiUrls()[addEducation]!,
+              super.getAuthHeader(), body);
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("add educational details exception => ${e.toString()}");
@@ -145,8 +132,7 @@ class PoliticianRepository extends ApiHelper {
 
   ///add politician volunteer detail api function
   ///
-  Future<GeneralResponseModel?> addVolunteerDetailRepo(
-      VolunteerWorkExpModel volunteerWorkExpModel,
+  Future<GeneralResponseModel?> addVolunteerDetailRepo(VolunteerWorkExpModel volunteerWorkExpModel,
       {bool? isUpdate = false}) async {
     try {
       dynamic body = {
@@ -161,8 +147,7 @@ class PoliticianRepository extends ApiHelper {
       dynamic resultData = isUpdate!
           ? await super.put(
               "updateVolunteerDetails",
-              Uri.parse(
-                  "${super.getApiUrls()[updateVolunteer]!}${volunteerWorkExpModel.id}"),
+              Uri.parse("${super.getApiUrls()[updateVolunteer]!}${volunteerWorkExpModel.id}"),
               super.getAuthHeader(),
               body,
             )
@@ -192,10 +177,8 @@ class PoliticianRepository extends ApiHelper {
         "state_id": politicalExperienceModel.state?.id.toString(),
         "start_year": politicalExperienceModel.startYear,
         "end_year": politicalExperienceModel.endYear,
-        "election_type_id":
-            politicalExperienceModel.typeOfElection?.id.toString(),
-        "party_affiliation_id":
-            politicalExperienceModel.partyAffiliation?.id.toString(),
+        "election_type_id": politicalExperienceModel.typeOfElection?.id.toString(),
+        "party_affiliation_id": politicalExperienceModel.partyAffiliation?.id.toString(),
       };
       dynamic resultData = isUpdate!
           ? await super.put(
@@ -204,11 +187,8 @@ class PoliticianRepository extends ApiHelper {
                   "${super.getApiUrls()[updatePoliticalExperience]!}${politicalExperienceModel.id}"),
               super.getAuthHeader(),
               body)
-          : await super.post(
-              "addPoliticalExperience",
-              super.getApiUrls()[addPoliticalExperience]!,
-              super.getAuthHeader(),
-              body);
+          : await super.post("addPoliticalExperience", super.getApiUrls()[addPoliticalExperience]!,
+              super.getAuthHeader(), body);
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("${isUpdate! ? "update" : "add"} political experience exception => ${e.toString()}");
@@ -221,18 +201,15 @@ class PoliticianRepository extends ApiHelper {
   Future<GeneralResponseModel?> announceCandidacyRepo(
       AnnounceCandidacyModel announceCandidacyModel) async {
     try {
-      dynamic resultData = await super.post(
-          "announceCandidacy",
-          super.getApiUrls()[announceCandidacy]!,
-          super.getAuthHeader(), <String, dynamic>{
+      dynamic resultData = await super.post("announceCandidacy",
+          super.getApiUrls()[announceCandidacy]!, super.getAuthHeader(), <String, dynamic>{
         "user_id": announceCandidacyModel.userId.toString(),
         "election_year": announceCandidacyModel.electionYear,
         "election_type_id": announceCandidacyModel.positionLevel?.id.toString(),
         "state_id": announceCandidacyModel.state?.id?.toString() ?? "0",
         "county_id": announceCandidacyModel.county?.id.toString(),
         "position_id": announceCandidacyModel.position?.id,
-        "party_affiliation_id":
-            announceCandidacyModel.partyAffiliation?.id?.toString() ?? "0"
+        "party_affiliation_id": announceCandidacyModel.partyAffiliation?.id?.toString() ?? "0"
       });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -243,22 +220,20 @@ class PoliticianRepository extends ApiHelper {
 
   ///update politician names api function
   ///
-  Future<GeneralResponseModel?> updatePoliticianNamesRepo(
-      AddPoliticianMD addPoliticianMD) async {
+  Future<GeneralResponseModel?> updatePoliticianNamesRepo(AddPoliticianMD addPoliticianMD) async {
+    log("id->${addPoliticianMD.id}");
     try {
       dynamic resultData = await super.put(
           "updatePoliticianNames",
-          Uri.parse(
-              "${super.getApiUrls()[updatePoliticianDetail]!}${addPoliticianMD.id}"),
-          super.getAuthHeader(),
-          <String, dynamic>{
-            "first_name": addPoliticianMD.politicianNames!.firstName,
-            "last_name": addPoliticianMD.politicianNames!.lastName,
-            "middle_name": addPoliticianMD.politicianNames!.middleName,
-            "dob": addPoliticianMD.officialInfo?.dateOfBirth,
-            "suffix": addPoliticianMD.politicianNames!.suffix,
-            "prefix": addPoliticianMD.politicianNames!.prefix,
-          });
+          Uri.parse("${super.getApiUrls()[updatePoliticianDetail]!}${addPoliticianMD.id}"),
+          super.getAuthHeader(), <String, dynamic>{
+        "first_name": addPoliticianMD.politicianNames!.firstName,
+        "last_name": addPoliticianMD.politicianNames!.lastName,
+        "middle_name": addPoliticianMD.politicianNames!.middleName,
+        "dob": addPoliticianMD.officialInfo?.dateOfBirth,
+        "suffix": addPoliticianMD.politicianNames!.suffix,
+        "prefix": addPoliticianMD.politicianNames!.prefix,
+      });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("update personal info likes names politician exception => ${e.toString()}");
@@ -273,25 +248,23 @@ class PoliticianRepository extends ApiHelper {
     try {
       dynamic resultData = await super.put(
           "updatePoliticianOfficialInfo",
-          Uri.parse(
-              "${super.getApiUrls()[updatePoliticianDetail]!}${addPoliticianMD.id}"),
-          super.getAuthHeader(),
-          <String, dynamic>{
-            "first_name": addPoliticianMD.politicianNames?.firstName,
-            "last_name": addPoliticianMD.politicianNames?.lastName,
-            "about": addPoliticianMD.officialInfo!.about,
-            "email": addPoliticianMD.officialInfo!.email,
-            "dob": addPoliticianMD.officialInfo!.dateOfBirth,
-            "gender": addPoliticianMD.officialInfo!.gender,
-            "phone_number": addPoliticianMD.officialInfo!.phoneNumber,
-            "address": addPoliticianMD.officialInfo!.streetAddress,
-            "website_link": addPoliticianMD.officialInfo!.officialWebsite,
-            "facebook_link": addPoliticianMD.officialInfo!.facebookLink,
-            "twitter_link": addPoliticianMD.officialInfo!.twitterLink,
-            "linked_in_link": addPoliticianMD.officialInfo!.linkedinLink,
-            "youtube_link": addPoliticianMD.officialInfo!.youtubeLink,
-            "page_type": "Politician",
-          });
+          Uri.parse("${super.getApiUrls()[updatePoliticianDetail]!}${addPoliticianMD.id}"),
+          super.getAuthHeader(), <String, dynamic>{
+        "first_name": addPoliticianMD.politicianNames?.firstName,
+        "last_name": addPoliticianMD.politicianNames?.lastName,
+        "about": addPoliticianMD.officialInfo!.about,
+        "email": addPoliticianMD.officialInfo!.email,
+        "dob": addPoliticianMD.officialInfo!.dateOfBirth,
+        "gender": addPoliticianMD.officialInfo!.gender,
+        "phone_number": addPoliticianMD.officialInfo!.phoneNumber,
+        "address": addPoliticianMD.officialInfo!.streetAddress,
+        "website_link": addPoliticianMD.officialInfo!.officialWebsite,
+        "facebook_link": addPoliticianMD.officialInfo!.facebookLink,
+        "twitter_link": addPoliticianMD.officialInfo!.twitterLink,
+        "linked_in_link": addPoliticianMD.officialInfo!.linkedinLink,
+        "youtube_link": addPoliticianMD.officialInfo!.youtubeLink,
+        "page_type": "Politician",
+      });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("update official politician exception => ${e.toString()}");
@@ -303,8 +276,7 @@ class PoliticianRepository extends ApiHelper {
   ///
   Future<GeneralResponseModel?> deleteExperiencesRepo(Uri url) async {
     try {
-      dynamic resultData =
-          await super.delete(url.path, url, super.getAuthHeader());
+      dynamic resultData = await super.delete(url.path, url, super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete experiences exception => ${e.toString()}");
@@ -317,9 +289,7 @@ class PoliticianRepository extends ApiHelper {
   Future<GeneralResponseModel?> deleteCandidacyDetails(int id) async {
     try {
       dynamic resultData = await super.delete(
-          "",
-          Uri.parse("${super.getApiUrls()[deleteCandidacy]!}$id"),
-          super.getAuthHeader());
+          "", Uri.parse("${super.getApiUrls()[deleteCandidacy]!}$id"), super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete candidacy exception => ${e.toString()}");

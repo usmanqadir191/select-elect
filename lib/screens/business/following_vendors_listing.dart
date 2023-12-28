@@ -32,8 +32,11 @@ class FollowingVendorsListing extends StatelessWidget {
             ),
             Expanded(
               child: vendorController.followingVendors == null
-                  ? const ListViewShimmer(
-                      totalItems: 8,
+                  ? Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const ListViewShimmer(
+                        totalItems: 8,
+                      ),
                     )
                   : (vendorController.followingVendors?.isEmpty ?? true)
                       ?
@@ -57,36 +60,32 @@ class FollowingVendorsListing extends StatelessWidget {
                                   isPolitician: true,
                                   partyName: vendorController.checkForPartyAffiliationName(
                                       vendorController.followingVendors![index]),
-                                  name: vendorController
-                                          .followingVendors?[index].page?.displayName ??
-                                      "",
+                                  name:
+                                      vendorController.followingVendors?[index].page?.displayName ??
+                                          "",
                                   isFollowed: 1,
-                                  followers: vendorController.followingVendors?[index]
-                                          .page?.user?.followersCount
+                                  followers: vendorController
+                                          .followingVendors?[index].page?.user?.followersCount
                                           ?.toString() ??
                                       "0",
                                   imageUrl: vendorController
                                           .followingVendors?[index].page?.profileImage ??
                                       "",
-                                  errorImage: splitFullNameToFirstAndLastName(vendorController
-                                      .followingVendors![index].page!.displayName!),
+                                  errorImage: splitFullNameToFirstAndLastName(
+                                      vendorController.followingVendors![index].page!.displayName!),
                                   about: vendorController.followingVendors?[index].page?.about,
                                   onTap: () {
                                     vendorController.getVendorOrBusinessDetailRequest(
-                                        vendorController
-                                            .followingVendors![index].page!.pageableId!,
+                                        vendorController.followingVendors![index].page!.pageableId!,
                                         isPrivate: false);
                                     Get.toNamed(routeViewVendor, arguments: false);
                                   },
                                   followOnTap: () {
-                                    UserGlobal user =
-                                        vendorController.followingVendors![index];
-                                    user.page =
-                                        vendorController.followingVendors![index].page;
+                                    UserGlobal user = vendorController.followingVendors![index];
+                                    user.page = vendorController.followingVendors![index].page;
                                     followUnFollowDataController.followUnFollowOnTap(
                                         user, FollowablePlaces.businessDetails,
-                                        pageType: PageTypeEnums.Business,
-                                        isGeneralSearch: false);
+                                        pageType: PageTypeEnums.Business, isGeneralSearch: false);
                                   }),
                             );
                           }),
