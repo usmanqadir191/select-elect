@@ -6,6 +6,8 @@ import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 
@@ -22,79 +24,105 @@ class IssueScreen extends StatelessWidget {
           title: AppTexts.issues,
           centerTitle: false,
         ),
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              // WidgetSpacer(
-              //   height: 12.h,
-              // ),
-              // SizedBox(
-              //   height: 30.h,
-              //   child: ListView.builder(
-              //     itemCount: filterIssues.length,
-              //     shrinkWrap: true,
-              //     scrollDirection: Axis.horizontal,
-              //     physics: const BouncingScrollPhysics(),
-              //     padding: EdgeInsets.only(left: 16.w, right: 16.w),
-              //     itemBuilder: (context, index) {
-              //       return Material(
-              //         color: AppColors.white,
-              //         borderRadius: BorderRadius.circular(5.r),
-              //         child: InkWell(
-              //           customBorder: RoundedRectangleBorder(
-              //             borderRadius: BorderRadius.circular(40.r),
-              //           ),
-              //           onTap: () {
-              //             issueController.updateSelectIssueFilter(index);
-              //             // filter = bookingsFilter[index];
-              //             // if (filter.isEmpty || filter == "All") {
-              //             //   foundList = bookingController.bookingListing;
-              //             // } else {
-              //             //   foundList = bookingController.bookingListing.where((booking) => booking.statusName!.toLowerCase().contains(filter.toLowerCase())).toList();
-              //             // }
-              //           },
-              //           child: Container(
-              //             margin: EdgeInsets.only(right: 8.h),
-              //             child: CommonFilterChip(
-              //               text: filterIssues[index],
-              //               bgColor: issueController.selectIssueFilter.value == index
-              //                   ? AppColors.primary
-              //                   : AppColors.white,
-              //               textColor: issueController.selectIssueFilter.value == index
-              //                   ? AppColors.white
-              //                   : AppColors.generalPrimary,
-              //             ),
-              //           ),
-              //         ),
-              //       );
-              //     },
-              //   ),
-              // ),
-              // WidgetSpacer(
-              //   height: 12.h,
-              // ),
-              Padding(
-                padding: EdgeInsets.only(bottom: 12.h),
-                child: ListView.builder(
-                    itemCount: 2,
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return PoliticiansListingItem(
-                        imagePath: '',
-                        title: "Healthcare",
-                        isImage: false,
-                        onPressed: () {
-                          Get.toNamed(routeViewIssue);
-                        },
-                        subTitle: "City, County, State",
-                        isVerified: false,
-                        isPending: index == 0 ? true : false,
-                      );
-                    }),
+        body: Column(
+          children: [
+            // WidgetSpacer(
+            //   height: 12.h,
+            // ),
+            // SizedBox(
+            //   height: 30.h,
+            //   child: ListView.builder(
+            //     itemCount: filterIssues.length,
+            //     shrinkWrap: true,
+            //     scrollDirection: Axis.horizontal,
+            //     physics: const BouncingScrollPhysics(),
+            //     padding: EdgeInsets.only(left: 16.w, right: 16.w),
+            //     itemBuilder: (context, index) {
+            //       return Material(
+            //         color: AppColors.white,
+            //         borderRadius: BorderRadius.circular(5.r),
+            //         child: InkWell(
+            //           customBorder: RoundedRectangleBorder(
+            //             borderRadius: BorderRadius.circular(40.r),
+            //           ),
+            //           onTap: () {
+            //             issueController.updateSelectIssueFilter(index);
+            //             // filter = bookingsFilter[index];
+            //             // if (filter.isEmpty || filter == "All") {
+            //             //   foundList = bookingController.bookingListing;
+            //             // } else {
+            //             //   foundList = bookingController.bookingListing.where((booking) => booking.statusName!.toLowerCase().contains(filter.toLowerCase())).toList();
+            //             // }
+            //           },
+            //           child: Container(
+            //             margin: EdgeInsets.only(right: 8.h),
+            //             child: CommonFilterChip(
+            //               text: filterIssues[index],
+            //               bgColor: issueController.selectIssueFilter.value == index
+            //                   ? AppColors.primary
+            //                   : AppColors.white,
+            //               textColor: issueController.selectIssueFilter.value == index
+            //                   ? AppColors.white
+            //                   : AppColors.generalPrimary,
+            //             ),
+            //           ),
+            //         ),
+            //       );
+            //     },
+            //   ),
+            // ),
+            // WidgetSpacer(
+            //   height: 12.h,
+            // ),
+            if (issueController.issuesListing == null)
+              const Expanded(
+                child: ListViewShimmer(
+                  totalItems: 8,
+                ),
               )
-            ],
-          ),
+            else
+              issueController.issuesListing!.isEmpty
+                  ?
+
+                  ///no politician
+                  ///found widget
+                  Expanded(
+                      child: Align(
+                          alignment: Alignment.center,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            child: const NoDataFound(
+                              title: AppTexts.noDataFound,
+                              subTitle: AppTexts.noInformationAvailable,
+                            ),
+                          )),
+                    )
+                  : Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.only(bottom: 12.h),
+                        child: ListView.builder(
+                            itemCount: issueController.issuesListing!.length,
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            itemBuilder: (context, index) {
+                              return PoliticiansListingItem(
+                                imagePath: issueController
+                                    .issuesListing?[index].page?.profileImage,
+                                title:
+                                    issueController.issuesListing?[index].title,
+                                isImage: false,
+                                onPressed: () {
+                                  Get.find<IssuesController>()
+                                      .goToIssueDetailScreen(issueController
+                                          .issuesListing![index]);
+                                },
+                                subTitle: "City, County, State",
+                                isVerified: false,
+                                isPending: false,
+                              );
+                            }),
+                      ),
+                    )
+          ],
         ),
       );
     });

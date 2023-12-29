@@ -34,43 +34,44 @@ class WarningMessage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SvgPicture.asset(svg ?? AppAssets.info),
-              WidgetSpacer(
-                width: 12.w,
-              ),
-              SizedBox(
-                width: 250.w,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          heading ?? "",
-                          style: AppTextStyle.bodyNormalBold.copyWith(
-                              fontSize: 16.sp,
-                              color: headTextColor ?? AppColors.primary),
-                        ),
-                        WidgetSpacer(
-                          height: 1.h,
-                        ),
-                        SizedBox(
-                          width: 242.w,
-                          child: Text(
-                            message ?? "",
-                            style: AppTextStyle.bodyNormalRegular,
-                          ),
-                        )
-                      ],
-                    ),
-                  ],
+          Expanded(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SvgPicture.asset(svg ?? AppAssets.info),
+                WidgetSpacer(
+                  width: 12.w,
                 ),
-              ),
-            ],
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              heading ?? "",
+                              style: AppTextStyle.bodyNormalBold.copyWith(
+                                  fontSize: 16.sp,
+                                  color: headTextColor ?? AppColors.primary),
+                            ),
+                            WidgetSpacer(
+                              height: 1.h,
+                            ),
+                            Text(
+                              message ?? "",
+                              style: AppTextStyle.bodyNormalRegular,
+                              overflow: TextOverflow.visible,
+                            )
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
           AppBarActionButton(
               backgroundColor: AppColors.primary100,

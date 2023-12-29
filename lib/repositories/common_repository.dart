@@ -61,8 +61,11 @@ class CommonRepository extends ApiHelper {
   ///delete page API function
   Future<GeneralResponseModel?>? deletePageRepo(int id, String pageType) async {
     try {
-      dynamic resultData = await super.post("delete page api", super.getApiUrls()[deletePage]!,
-          super.getAuthHeader(), <String, String>{"id": "$id", "page_type": pageType});
+      dynamic resultData = await super.post(
+          "delete page api",
+          super.getApiUrls()[deletePage]!,
+          super.getAuthHeader(),
+          <String, String>{"id": "$id", "page_type": pageType});
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in delete page repo => ${e.toString()}");
@@ -76,8 +79,10 @@ class CommonRepository extends ApiHelper {
   Future<GeneralResponseModel?>? removePageProfileOrBannerImagesRepo(
       int userId, int profile, int banner, PageTypeEnums type) async {
     try {
-      dynamic resultData = await super.post("removeUserImages",
-          super.getApiUrls()[removePageImages]!, super.getAuthHeader(), <String, dynamic>{
+      dynamic resultData = await super.post(
+          "removeUserImages",
+          super.getApiUrls()[removePageImages]!,
+          super.getAuthHeader(), <String, dynamic>{
         "user_id": userId.toString(),
         "is_profile": profile,
         "is_banner": banner,
@@ -94,10 +99,11 @@ class CommonRepository extends ApiHelper {
   ///
 
   ///function to follow a page, user
-  Future<GeneralResponseModel?>? followRepo(int followableId, int followerableId) async {
+  Future<GeneralResponseModel?>? followRepo(
+      int followableId, int followerableId) async {
     try {
-      dynamic resultData = await super
-          .post("follow", super.getApiUrls()[follow]!, super.getAuthHeader(), <String, dynamic>{
+      dynamic resultData = await super.post("follow",
+          super.getApiUrls()[follow]!, super.getAuthHeader(), <String, dynamic>{
         "follow_id": followableId,
         "follower_id": followerableId,
       });
@@ -109,10 +115,13 @@ class CommonRepository extends ApiHelper {
   }
 
   ///function to unfollow a page, user
-  Future<GeneralResponseModel?>? unfollowRepo(int followableId, int followerableId) async {
+  Future<GeneralResponseModel?>? unfollowRepo(
+      int followableId, int followerableId) async {
     try {
-      dynamic resultData = await super
-          .post("unfollow", super.getApiUrls()[unFollow]!, super.getAuthHeader(), <String, dynamic>{
+      dynamic resultData = await super.post(
+          "unfollow",
+          super.getApiUrls()[unFollow]!,
+          super.getAuthHeader(), <String, dynamic>{
         "follow_id": followableId,
         "follower_id": followerableId,
       });
@@ -127,8 +136,8 @@ class CommonRepository extends ApiHelper {
   Future<GeneralResponseModel?>? likeRepoFunction(
       String likeableType, int likeableId, int likerId) async {
     try {
-      dynamic resultData = await super
-          .post("like", super.getApiUrls()[like]!, super.getAuthHeader(), <String, dynamic>{
+      dynamic resultData = await super.post("like", super.getApiUrls()[like]!,
+          super.getAuthHeader(), <String, dynamic>{
         "likeable_type": likeableType,
         "likeable_id": likeableId,
         "likerable_type": "User",
@@ -145,8 +154,8 @@ class CommonRepository extends ApiHelper {
   Future<GeneralResponseModel?>? unlikeRepoFunction(
       String likeableType, int likeableId, int likerId) async {
     try {
-      dynamic resultData = await super
-          .post("unlike", super.getApiUrls()[unlike]!, super.getAuthHeader(), <String, dynamic>{
+      dynamic resultData = await super.post("unlike",
+          super.getApiUrls()[unlike]!, super.getAuthHeader(), <String, dynamic>{
         "likeable_type": likeableType,
         "likeable_id": likeableId,
         "likerable_type": "User",
@@ -187,7 +196,9 @@ class CommonRepository extends ApiHelper {
     try {
       dynamic resultData = await super.get(
         "get post comments Likes listing",
-        super.getApiUrls()[getPostCommentsLikes]!.replace(queryParameters: queryParams),
+        super
+            .getApiUrls()[getPostCommentsLikes]!
+            .replace(queryParameters: queryParams),
         super.getAuthHeader(),
       );
       return GeneralResponseModel.fromJson(resultData);
@@ -202,7 +213,9 @@ class CommonRepository extends ApiHelper {
       int endorsedId, int endorsementId, String comment) async {
     try {
       dynamic resultData = await super.post(
-          "endorse", super.getApiUrls()[endorse]!, super.getAuthHeader(), <String, dynamic>{
+          "endorse",
+          super.getApiUrls()[endorse]!,
+          super.getAuthHeader(), <String, dynamic>{
         "endorsed_id": endorsedId,
         "endorsement_id": endorsementId,
         "endorsement_comment": comment
@@ -218,13 +231,17 @@ class CommonRepository extends ApiHelper {
   Future<GeneralResponseModel?>? createPositionOnIssueRepo(
       PositionOnIssueLocal positionOnIssueLocal) async {
     try {
-      dynamic resultData = await super.post("createPositionOnIssue",
-          super.getApiUrls()[createIssue]!, super.getAuthHeader(), <String, dynamic>{
+      dynamic resultData = await super.post(
+          "createPositionOnIssue",
+          super.getApiUrls()[createIssue]!,
+          super.getAuthHeader(), <String, dynamic>{
         "page_id": positionOnIssueLocal.pageId,
         "title": positionOnIssueLocal.title,
         "description": positionOnIssueLocal.description?.description,
         "order_id": positionOnIssueLocal.orderId,
-        "is_general": positionOnIssueLocal.isGeneral ?? 0,
+        "type": positionOnIssueLocal.isGeneral == 1
+            ? IssueTypeEnums.general.name
+            : IssueTypeEnums.custom.name,
       });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -240,12 +257,14 @@ class CommonRepository extends ApiHelper {
     try {
       dynamic resultData = await super.put(
           "updatePositionOnIssue",
-          Uri.parse("${super.getApiUrls()[updatePositionOnIssue]!}${positionOnIssueLocal.id}"),
-          super.getAuthHeader(), <String, dynamic>{
-        "page_id": positionOnIssueLocal.pageId,
-        "order_id": positionOnIssueLocal.orderId,
-        "description": positionOnIssueLocal.description?.description
-      });
+          Uri.parse(
+              "${super.getApiUrls()[updatePositionOnIssue]!}${positionOnIssueLocal.id}"),
+          super.getAuthHeader(),
+          <String, dynamic>{
+            "page_id": positionOnIssueLocal.pageId,
+            "order_id": positionOnIssueLocal.orderId,
+            "description": positionOnIssueLocal.description?.description
+          });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in update position on issue in repo=> ${e.toString()}");
@@ -257,8 +276,10 @@ class CommonRepository extends ApiHelper {
   ///
   deletePositionOnIssueRepo(int id) async {
     try {
-      dynamic resultData = await super.delete("deletePositionOnIssue",
-          Uri.parse("${super.getApiUrls()[deleteIssue]!}$id"), super.getAuthHeader());
+      dynamic resultData = await super.delete(
+          "deletePositionOnIssue",
+          Uri.parse("${super.getApiUrls()[deleteIssue]!}$id"),
+          super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete position exception in repo=> ${e.toString()}");
@@ -333,7 +354,11 @@ class CommonRepository extends ApiHelper {
         "becomeVolunteer",
         super.getApiUrls()[updateVolunteerStatus]!,
         super.getAuthHeader(),
-        <String, dynamic>{"page_id": pageId, "user_id": userId, "status": status},
+        <String, dynamic>{
+          "page_id": pageId,
+          "user_id": userId,
+          "status": status
+        },
       );
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -343,7 +368,8 @@ class CommonRepository extends ApiHelper {
   }
 
   ///general multi part request
-  Future<dynamic> multiPartRequestRepoFunction(http.MultipartRequest multiPartRequest) async {
+  Future<dynamic> multiPartRequestRepoFunction(
+      http.MultipartRequest multiPartRequest) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
     if (internetAvailable) {
       try {
@@ -441,7 +467,8 @@ class CommonRepository extends ApiHelper {
 
   ///get Comments listing on a post
   ///
-  Future<GeneralResponseModel?>? getCommentListingRepo(int postId, int? page) async {
+  Future<GeneralResponseModel?>? getCommentListingRepo(
+      int postId, int? page) async {
     try {
       dynamic resultData = await super.post(
           "getComments",
@@ -459,10 +486,14 @@ class CommonRepository extends ApiHelper {
 
   ///delete media repo function
   ///
-  Future<GeneralResponseModel?>? deleteMediaRepoFunction(List<int> mediaId) async {
+  Future<GeneralResponseModel?>? deleteMediaRepoFunction(
+      List<int> mediaId) async {
     try {
-      dynamic resultData = await super.post("deleteMedia", super.getApiUrls()[deleteMedia]!,
-          super.getAuthHeader(), <String, dynamic>{"media_ids": mediaId});
+      dynamic resultData = await super.post(
+          "deleteMedia",
+          super.getApiUrls()[deleteMedia]!,
+          super.getAuthHeader(),
+          <String, dynamic>{"media_ids": mediaId});
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in delete media repo function => ${e.toString()}");
@@ -478,8 +509,10 @@ class CommonRepository extends ApiHelper {
       dynamic resultData = await super.post(
           "changeCommentsStatus",
           super.getApiUrls()[changeCommentStatus]!,
-          super.getAuthHeader(),
-          <String, dynamic>{"post_id": postId, "comments_status": commentStatus});
+          super.getAuthHeader(), <String, dynamic>{
+        "post_id": postId,
+        "comments_status": commentStatus
+      });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in on/off comments repo function => ${e.toString()}");
@@ -493,7 +526,9 @@ class CommonRepository extends ApiHelper {
       int userId, int pollQuestionId, int pollAnswerId) async {
     try {
       dynamic resultData = await super.post(
-          "voteOnPoll", super.getApiUrls()[voteOnPoll]!, super.getAuthHeader(), <String, dynamic>{
+          "voteOnPoll",
+          super.getApiUrls()[voteOnPoll]!,
+          super.getAuthHeader(), <String, dynamic>{
         "user_id": userId,
         "poll_question_id": pollQuestionId,
         "poll_answer_id": pollAnswerId,
@@ -507,7 +542,8 @@ class CommonRepository extends ApiHelper {
 
   ///repo function to report a content or profile
   ///
-  Future<GeneralResponseModel?>? reportTheContentRepo(LocalReportModel reportModel) async {
+  Future<GeneralResponseModel?>? reportTheContentRepo(
+      LocalReportModel reportModel) async {
     try {
       Map<String, dynamic> body = {
         "reportable_id": reportModel.reportableId!,
@@ -520,8 +556,8 @@ class CommonRepository extends ApiHelper {
           "reason": reportModel.reason,
         });
       }
-      dynamic resultData = await super
-          .post("report", super.getApiUrls()[reportTheContent]!, super.getAuthHeader(), body);
+      dynamic resultData = await super.post("report",
+          super.getApiUrls()[reportTheContent]!, super.getAuthHeader(), body);
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in report the content or profile => ${e.toString()}");
@@ -534,7 +570,9 @@ class CommonRepository extends ApiHelper {
       LocalMemberModel localMemberModel, String pageId) async {
     try {
       dynamic resultData = await super.post(
-          "addMember", super.getApiUrls()[addMember]!, super.getAuthHeader(), <String, dynamic>{
+          "addMember",
+          super.getApiUrls()[addMember]!,
+          super.getAuthHeader(), <String, dynamic>{
         "page_id": pageId,
         "email": localMemberModel.email,
         "address": localMemberModel.address,
@@ -549,8 +587,10 @@ class CommonRepository extends ApiHelper {
 
   Future<GeneralResponseModel?> getMemberListRepo(String id) async {
     try {
-      dynamic resultData = await super.get("get member",
-          Uri.parse("${super.getApiUrls()[pageMember]!}?page_id=$id"), super.getAuthHeader());
+      dynamic resultData = await super.get(
+          "get member",
+          Uri.parse("${super.getApiUrls()[pageMember]!}?page_id=$id"),
+          super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get member repo exception => ${e.toString()}");
@@ -571,9 +611,12 @@ class CommonRepository extends ApiHelper {
     }
   }
 
-  Future<GeneralResponseModel?>? removeMemberRepo(String userId, String pageId) async {
+  Future<GeneralResponseModel?>? removeMemberRepo(
+      String userId, String pageId) async {
     try {
-      dynamic resultData = await super.post("removeMember", super.getApiUrls()[removeMember]!,
+      dynamic resultData = await super.post(
+          "removeMember",
+          super.getApiUrls()[removeMember]!,
           super.getAuthHeader(), <String, dynamic>{
         "page_id": pageId,
         "user_id": userId,

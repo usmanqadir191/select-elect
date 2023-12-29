@@ -99,7 +99,9 @@ class NewsFeedWidget extends StatelessWidget {
                                 errorText: splitFullNameToFirstAndLastName(
                                     title ?? ""),
                                 userErrorText:
-                                    globalTimelineModel?.user?.page != null
+                                    globalTimelineModel?.user?.page != null &&
+                                            globalTimelineModel?.createdBy !=
+                                                null
                                         ? splitFullNameToFirstAndLastName(
                                             globalTimelineModel!
                                                     .createdBy!.firstName! +

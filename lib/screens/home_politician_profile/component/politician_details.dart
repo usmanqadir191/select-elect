@@ -130,7 +130,7 @@ class PoliticianDetails extends StatelessWidget {
               ],
             ),
             if (politicianController.politicianDetailList.last.politicianDetailModel.page
-                    ?.positionOnIssues?.isNotEmpty ??
+                    ?.Issues?.isNotEmpty ??
                 false)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,7 +153,7 @@ class PoliticianDetails extends StatelessWidget {
                         border: Border.all(color: AppColors.generalTertiary)),
                     child: ListView.builder(
                       itemCount: politicianController.politicianDetailList.last
-                              .politicianDetailModel.page?.positionOnIssues?.length ??
+                              .politicianDetailModel.page?.Issues?.length ??
                           0,
                       shrinkWrap: true,
                       physics: const ClampingScrollPhysics(),
@@ -162,26 +162,26 @@ class PoliticianDetails extends StatelessWidget {
                           isBgRequired: false,
                           onExpand: () {
                             politicianController.politicianDetailList.last.politicianDetailModel
-                                    .page?.positionOnIssues![index].isOpened =
+                                    .page?.Issues![index].isOpened =
                                 !(politicianController
                                     .politicianDetailList
                                     .last
                                     .politicianDetailModel
                                     .page!
-                                    .positionOnIssues![index]
+                                    .Issues![index]
                                     .isOpened!);
                             homeController.update();
                           },
                           padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
                           heading: politicianController.politicianDetailList.last
-                                  .politicianDetailModel.page?.positionOnIssues?[index].title ??
+                                  .politicianDetailModel.page?.Issues?[index].title ??
                               "",
                           svgImg: politicianController
                                       .politicianDetailList
                                       .last
                                       .politicianDetailModel
                                       .page
-                                      ?.positionOnIssues![index]
+                                      ?.Issues![index]
                                       .isOpened ==
                                   true
                               ? AppAssets.angleUp
@@ -191,7 +191,7 @@ class PoliticianDetails extends StatelessWidget {
                                       .last
                                       .politicianDetailModel
                                       .page
-                                      ?.positionOnIssues![index]
+                                      ?.Issues![index]
                                       .isOpened ==
                                   true
                               ? Container(
@@ -202,7 +202,7 @@ class PoliticianDetails extends StatelessWidget {
                                             .last
                                             .politicianDetailModel
                                             .page
-                                            ?.positionOnIssues![index]
+                                            ?.Issues![index]
                                             .description
                                             ?.description ??
                                         AppTexts.noInformationAvailable,
@@ -210,7 +210,7 @@ class PoliticianDetails extends StatelessWidget {
                               : const SizedBox(),
                           showBorder: index ==
                                   politicianController.politicianDetailList.last
-                                          .politicianDetailModel.page!.positionOnIssues!.length -
+                                          .politicianDetailModel.page!.Issues!.length -
                                       1
                               ? false
                               : true,

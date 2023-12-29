@@ -23,7 +23,9 @@ import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class ViewIssueScreen extends StatelessWidget {
-  const ViewIssueScreen({super.key});
+  final int index;
+
+  const ViewIssueScreen({super.key, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -76,233 +78,264 @@ class ViewIssueScreen extends StatelessWidget {
             ),
           ],
         ),
-        floatingActionButton: Container(
-          height: 56.w,
-          width: 56.w,
-          decoration: BoxDecoration(
-              color: AppColors.primary,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary700.withOpacity(0.3),
-                  offset: const Offset(0, 12),
-                  blurRadius: 40,
-                  spreadRadius: 0,
-                )
-              ]),
-          child: SvgPicture.asset(
-            AppAssets.add,
-            height: 20.h,
-            width: 20.h,
-            fit: BoxFit.scaleDown,
+        floatingActionButton: GestureDetector(
+          onTap: () {
+            Util().createPostOrPoll(
+                issueController
+                    .issueDetailsList[index].issueDetails!.page!.user!.id!,
+                PageTypeEnums.Issue,
+                TimelineTypeEnums.IssueTimeline);
+          },
+          child: Container(
+            height: 56.w,
+            width: 56.w,
+            decoration: BoxDecoration(
+                color: AppColors.primary,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary700.withOpacity(0.3),
+                    offset: const Offset(0, 12),
+                    blurRadius: 40,
+                    spreadRadius: 0,
+                  )
+                ]),
+            child: SvgPicture.asset(
+              AppAssets.add,
+              height: 20.h,
+              width: 20.h,
+              fit: BoxFit.scaleDown,
+            ),
           ),
         ),
-        body: SingleChildScrollView(
-          child: Container(
-            color: AppColors.generalBG1,
-            child: Column(
-              children: [
-                Container(
-                  color: AppColors.background,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CommonCacheNetworkIcon(
-                        imgUrl: '',
-                        height: 48.h,
-                        width: 32.h,
-                        bgHeight: 64.w,
-                        bgWidth: 64.w,
-                        boxFit: BoxFit.contain,
-                        errorImg: "assets/images/issue.png",
-                      ),
-                      WidgetSpacer(
-                        width: 16.w,
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          WidgetSpacer(
-                            height: 10.h,
-                          ),
-                          Text(
-                            "Healthcare",
-                            style: AppTextStyle.headingsH5,
-                          ),
-                          WidgetSpacer(
-                            height: 8.h,
-                          ),
-                          Row(
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  issueController.updateStatInfoTab(0);
-                                  Get.toNamed(routeViewIssueStats);
-                                },
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "2.4M",
-                                      style: AppTextStyle.bodyNormalBold
-                                          .copyWith(
-                                              fontSize: 16.sp,
-                                              color: AppColors.generalPrimary),
-                                    ),
-                                    Text(
-                                      AppTexts.follower,
-                                      style: AppTextStyle.captionRegular
-                                          .copyWith(
-                                              fontSize: 12.sp,
-                                              color:
-                                                  AppColors.generalSecondary),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              WidgetSpacer(
-                                width: 16.w,
-                              ),
-                              GestureDetector(
-                                onTap: () {
-                                  issueController.updateStatInfoTab(1);
-                                  Get.toNamed(routeViewIssueStats);
-                                },
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "3.4k",
-                                      style: AppTextStyle.bodyNormalBold
-                                          .copyWith(
-                                              fontSize: 16.sp,
-                                              color: AppColors.generalPrimary),
-                                    ),
-                                    Text(
-                                      AppTexts.peopleAreTalkingAboutThis,
-                                      style: AppTextStyle.captionRegular
-                                          .copyWith(
-                                              fontSize: 12.sp,
-                                              color:
-                                                  AppColors.generalSecondary),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          WidgetSpacer(
-                            height: 8.h,
-                          ),
-                          // Text(
-                          //   "Federal",
-                          //   style: AppTextStyle.captionRegular
-                          //       .copyWith(color: AppColors.generalSecondary),
-                          // ),
-                        ],
-                      )
-                    ],
-                  ),
-                ),
-                Container(
-                  color: AppColors.background,
-                  padding:
-                      EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: MainButton(
-                            title: AppTexts.follow,
-                            isActive: true,
-                            titleStyle: AppTextStyle.bodySmallBold
-                                .copyWith(color: AppColors.background),
-                            onTap: () {}),
-                      ),
-                      WidgetSpacer(
-                        width: 8.w,
-                      ),
-                      CommonIconButton(svg: AppAssets.linkSvg, onTap: () {}),
-                    ],
-                  ),
-                ),
-                Container(
-                  color: AppColors.background,
-                  padding:
-                      EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
-                  child: Text(
-                    "This page may contain issues like high cost of care, lack of insurance coverage, poor amenable mortality rates, lack of transparency etc",
-                    style: AppTextStyle.bodyNormalRegular,
-                  ),
-                ),
-                WidgetSpacer(
-                  height: 8.h,
-                ),
-                Container(
-                  color: AppColors.background,
-                  child: Padding(
+        body: RefreshIndicator(
+          onRefresh: () async {
+            await issueController.getIssueTimeline(issueController
+                .issueDetailsList.last.issueDetails!.page!.user!.id!);
+          },
+          child: SingleChildScrollView(
+            controller:
+                issueController.issueDetailsList[index].issueTimelineScrollCon,
+            child: Container(
+              color: AppColors.generalPlaceHolder.withOpacity(0.3),
+              child: Column(
+                children: [
+                  Container(
+                    color: AppColors.background,
                     padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ClipOval(
-                          child: CustomCachedNetworkImage(
-                            imgUrl:
-                                'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGh1bWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60',
-                            height: 40.w,
-                            width: 40.w,
-                          ),
+                        CommonCacheNetworkIcon(
+                          imgUrl: '',
+                          height: 48.h,
+                          width: 32.h,
+                          bgHeight: 64.w,
+                          bgWidth: 64.w,
+                          boxFit: BoxFit.contain,
+                          errorImg: "assets/images/issue.png",
                         ),
                         WidgetSpacer(
-                          width: 12.w,
+                          width: 16.w,
                         ),
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () {
-                              // Get.toNamed(routeCreatePost);
-                            },
-                            child: CommonTextFieldNewWithLabel(
-                              showLabel: false,
-                              borderRadius: 80.r,
-                              enabled: false,
-                              hintText: AppTexts.writeRelatedToIssue,
-                              onSaved: (value) {
-                                ///TODO of search on saved
-                              },
-                              validator: (value) {
-                                ///TODO of write related to issue validator
-                                return null;
-                              },
-                              outerLabelText: '',
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            WidgetSpacer(
+                              height: 10.h,
                             ),
-                          ),
+                            Text(
+                              issueController.issueDetailsList.last.issueDetails
+                                      ?.title ??
+                                  "",
+                              style: AppTextStyle.headingsH5,
+                            ),
+                            WidgetSpacer(
+                              height: 8.h,
+                            ),
+                            Row(
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    issueController.updateStatInfoTab(0);
+                                    Get.toNamed(routeViewIssueStats);
+                                  },
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        issueController
+                                                .issueDetailsList
+                                                .last
+                                                .issueDetails
+                                                ?.page
+                                                ?.user
+                                                ?.followersCount
+                                                ?.toString() ??
+                                            "0",
+                                        style: AppTextStyle.bodyNormalBold
+                                            .copyWith(
+                                                fontSize: 16.sp,
+                                                color:
+                                                    AppColors.generalPrimary),
+                                      ),
+                                      Text(
+                                        AppTexts.follower,
+                                        style: AppTextStyle.captionRegular
+                                            .copyWith(
+                                                fontSize: 12.sp,
+                                                color:
+                                                    AppColors.generalSecondary),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                WidgetSpacer(
+                                  width: 16.w,
+                                ),
+                                GestureDetector(
+                                  onTap: () {
+                                    issueController.updateStatInfoTab(1);
+                                    Get.toNamed(routeViewIssueStats);
+                                  },
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "3.4k",
+                                        style: AppTextStyle.bodyNormalBold
+                                            .copyWith(
+                                                fontSize: 16.sp,
+                                                color:
+                                                    AppColors.generalPrimary),
+                                      ),
+                                      Text(
+                                        AppTexts.peopleAreTalkingAboutThis,
+                                        style: AppTextStyle.captionRegular
+                                            .copyWith(
+                                                fontSize: 12.sp,
+                                                color:
+                                                    AppColors.generalSecondary),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            WidgetSpacer(
+                              height: 8.h,
+                            ),
+                            // Text(
+                            //   "Federal",
+                            //   style: AppTextStyle.captionRegular
+                            //       .copyWith(color: AppColors.generalSecondary),
+                            // ),
+                          ],
                         )
                       ],
                     ),
                   ),
-                ),
-                ListView.builder(
-                    itemCount: 10,
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    padding: EdgeInsets.symmetric(vertical: 4.h),
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: EdgeInsets.symmetric(vertical: 4.h),
-                        child: NewsFeedWidget(
-                          index: index,
-                          isIssue: true,
-                          timelineTypeEnum: TimelineTypeEnums.IssueTimeline,
-                          isLocked: false,
-                          fromProfile: true,
-                          issueTxt: "Healthcare",
-                          title: index % 2 == 0 ? "Corry Skiner" : null,
+                  Container(
+                    color: AppColors.background,
+                    padding:
+                        EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: MainButton(
+                              title: AppTexts.follow,
+                              isActive: true,
+                              titleStyle: AppTextStyle.bodySmallBold
+                                  .copyWith(color: AppColors.background),
+                              onTap: () {}),
                         ),
-                      );
-                    }),
-              ],
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        CommonIconButton(svg: AppAssets.linkSvg, onTap: () {}),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    color: AppColors.background,
+                    padding:
+                        EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
+                    child: Text(
+                      "This page may contain issues like high cost of care, lack of insurance coverage, poor amenable mortality rates, lack of transparency etc",
+                      style: AppTextStyle.bodyNormalRegular,
+                    ),
+                  ),
+                  WidgetSpacer(
+                    height: 8.h,
+                  ),
+                  Container(
+                    color: AppColors.background,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 12.h),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          ClipOval(
+                            child: CustomCachedNetworkImage(
+                              imgUrl:
+                                  'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGh1bWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60',
+                              height: 40.w,
+                              width: 40.w,
+                            ),
+                          ),
+                          WidgetSpacer(
+                            width: 12.w,
+                          ),
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () {
+                                // Get.toNamed(routeCreatePost);
+                              },
+                              child: CommonTextFieldNewWithLabel(
+                                showLabel: false,
+                                borderRadius: 80.r,
+                                enabled: false,
+                                hintText: AppTexts.writeRelatedToIssue,
+                                onSaved: (value) {
+                                  ///TODO of search on saved
+                                },
+                                validator: (value) {
+                                  ///TODO of write related to issue validator
+                                  return null;
+                                },
+                                outerLabelText: '',
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                  ListView.builder(
+                      itemCount: 10,
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      padding: EdgeInsets.symmetric(vertical: 4.h),
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 4.h),
+                          child: NewsFeedWidget(
+                            index: index,
+                            isIssue: true,
+                            timelineTypeEnum: TimelineTypeEnums.IssueTimeline,
+                            isLocked: false,
+                            fromProfile: true,
+                            issueTxt: "Healthcare",
+                            title: index % 2 == 0 ? "Corry Skiner" : null,
+                          ),
+                        );
+                      }),
+                ],
+              ),
             ),
           ),
         ),

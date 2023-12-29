@@ -309,7 +309,7 @@ class ViewPartyDetailTab extends StatelessWidget {
               ],
             ),
           if (partyController.isParty.isTrue &&
-              (partyController.partyDetail?.page?.positionOnIssues?.isNotEmpty ?? false))
+              (partyController.partyDetail?.page?.Issues?.isNotEmpty ?? false))
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
@@ -320,7 +320,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                   ),
                   const CommonDividerLightColor(),
 
-                  if (partyController.partyDetail?.page?.positionOnIssues?.isNotEmpty ?? false)
+                  if (partyController.partyDetail?.page?.Issues?.isNotEmpty ?? false)
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -336,7 +336,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                               border: Border.all(color: AppColors.generalTertiary)),
                           child: ListView.builder(
                             itemCount:
-                                partyController.partyDetail?.page?.positionOnIssues?.length ?? 0,
+                                partyController.partyDetail?.page?.Issues?.length ?? 0,
                             shrinkWrap: true,
                             physics: const ClampingScrollPhysics(),
                             itemBuilder: (context, index) {
@@ -344,22 +344,22 @@ class ViewPartyDetailTab extends StatelessWidget {
                                 isBgRequired: false,
                                 onExpand: () {
                                   partyController
-                                          .partyDetail?.page?.positionOnIssues![index].isOpened =
+                                          .partyDetail?.page?.Issues![index].isOpened =
                                       !(partyController
-                                          .partyDetail!.page!.positionOnIssues![index].isOpened!);
+                                          .partyDetail!.page!.Issues![index].isOpened!);
                                   partyController.update();
                                 },
                                 padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
                                 heading: partyController
-                                        .partyDetail?.page?.positionOnIssues?[index].title ??
+                                        .partyDetail?.page?.Issues?[index].title ??
                                     "",
                                 svgImg: partyController
-                                            .partyDetail?.page?.positionOnIssues![index].isOpened ==
+                                            .partyDetail?.page?.Issues![index].isOpened ==
                                         true
                                     ? AppAssets.angleUp
                                     : AppAssets.angleDown,
                                 expandData: partyController
-                                            .partyDetail?.page?.positionOnIssues![index].isOpened ==
+                                            .partyDetail?.page?.Issues![index].isOpened ==
                                         true
                                     ? Container(
                                         margin: EdgeInsets.only(bottom: 16.h),
@@ -367,7 +367,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                                           text: partyController
                                                   .partyDetail
                                                   ?.page
-                                                  ?.positionOnIssues![index]
+                                                  ?.Issues![index]
                                                   .description
                                                   ?.description ??
                                               AppTexts.noInformationAvailable,
@@ -375,7 +375,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                                     : const SizedBox(),
                                 showBorder: index ==
                                         partyController
-                                                .partyDetail!.page!.positionOnIssues!.length -
+                                                .partyDetail!.page!.Issues!.length -
                                             1
                                     ? false
                                     : true,

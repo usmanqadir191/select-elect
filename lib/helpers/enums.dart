@@ -1,5 +1,13 @@
 // ignore_for_file: constant_identifier_names
-enum UserDataEnums { fName, lName, email, phone, password, confirmPassword, currentPassword }
+enum UserDataEnums {
+  fName,
+  lName,
+  email,
+  phone,
+  password,
+  confirmPassword,
+  currentPassword
+}
 
 enum PoliticianNameEnums { prefix, firstName, middleName, lastName, suffix }
 
@@ -72,9 +80,24 @@ enum ProductDetailsEnums {
 
 enum AddNewMemberEnum { status, email, address }
 
-enum AddCampaignDetailEnum { campaignName, email, phoneNo, website, bankAccount, address, about }
+enum AddCampaignDetailEnum {
+  campaignName,
+  email,
+  phoneNo,
+  website,
+  bankAccount,
+  address,
+  about
+}
 
-enum AddEventDetailEnum { name, category, partyAffiliation, location, politicalLevel, description }
+enum AddEventDetailEnum {
+  name,
+  category,
+  partyAffiliation,
+  location,
+  politicalLevel,
+  description
+}
 
 enum AddEventScheduleEnum {
   startDate,
@@ -83,7 +106,16 @@ enum AddEventScheduleEnum {
   endTime,
 }
 
-enum AddMeetingEnums { agenda, date, startTime, endTime, type, venue, meetingLink, description }
+enum AddMeetingEnums {
+  agenda,
+  date,
+  startTime,
+  endTime,
+  type,
+  venue,
+  meetingLink,
+  description
+}
 
 enum PageTypeEnums {
   Political_Party,
@@ -95,7 +127,8 @@ enum PageTypeEnums {
   Post,
   Comment,
   jobs,
-  Event
+  Event,
+  Issue
 }
 
 ///Followable type enums
@@ -179,3 +212,5 @@ enum CategoryType { product, event }
 enum ReportProblemEnum { title, description }
 
 enum ReportTypeEnums { Comment, Post, User }
+
+enum IssueTypeEnums { general, custom, report }
