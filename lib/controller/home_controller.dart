@@ -735,13 +735,13 @@ class HomeController extends GetxController
     List<TableRow> positionOnIssuesRecords = [];
     for (int i = 0;
         i <
-            ((compareResult.first.page?.positionOnIssues?.length ?? 0) >
-                    (compareResult.last.page?.positionOnIssues?.length ?? 0)
-                ? (compareResult.first.page?.positionOnIssues?.length ?? 0)
-                : (compareResult.last.page?.positionOnIssues?.length ?? 0));
+            ((compareResult.first.page?.Issues?.length ?? 0) >
+                    (compareResult.last.page?.Issues?.length ?? 0)
+                ? (compareResult.first.page?.Issues?.length ?? 0)
+                : (compareResult.last.page?.Issues?.length ?? 0));
         i++) {
       positionOnIssuesRecords.add(TableRow(children: [
-        (compareResult.first.page?.positionOnIssues?.length ?? 0) > i
+        (compareResult.first.page?.Issues?.length ?? 0) > i
             ? TableRowTile(
                 valueWidget: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -749,7 +749,7 @@ class HomeController extends GetxController
                     GeneralExpandableText(
                       max: 0.5,
                       text:
-                          compareResult.first.page?.positionOnIssues?[i].description?.description ??
+                          compareResult.first.page?.Issues?[i].description?.description ??
                               "",
                       collapseTextName: " ${AppTexts.readLess}",
                       expandTextName: " ${AppTexts.readMore}",
@@ -757,9 +757,9 @@ class HomeController extends GetxController
                   ],
                 ),
                 heading:
-                    compareResult.first.page?.positionOnIssues?[i].title ?? AppTexts.notAvailable)
+                    compareResult.first.page?.Issues?[i].title ?? AppTexts.notAvailable)
             : const TableRowTile(showBadge: false, value: "", heading: AppTexts.notAvailable),
-        (compareResult.last.page?.positionOnIssues?.length ?? 0) > i
+        (compareResult.last.page?.Issues?.length ?? 0) > i
             ? TableRowTile(
                 valueWidget: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -767,7 +767,7 @@ class HomeController extends GetxController
                     GeneralExpandableText(
                       max: 0.5,
                       text:
-                          compareResult.last.page?.positionOnIssues?[i].description?.description ??
+                          compareResult.last.page?.Issues?[i].description?.description ??
                               "",
                       collapseTextName: " ${AppTexts.readLess}",
                       expandTextName: " ${AppTexts.readMore}",
@@ -775,7 +775,7 @@ class HomeController extends GetxController
                   ],
                 ),
                 heading:
-                    compareResult.last.page?.positionOnIssues?[i].title ?? AppTexts.notAvailable)
+                    compareResult.last.page?.Issues?[i].title ?? AppTexts.notAvailable)
             : const TableRowTile(value: "", heading: AppTexts.notAvailable),
       ]));
     }

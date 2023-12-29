@@ -93,18 +93,17 @@ class Page {
     isLiked = json['is_liked'] ?? false;
     isVolunteered = json['is_voluntered'] ?? false;
     isUnderReview = json['is_official'] == 1 ? false : true;
-    if (json['position_issues'] != null &&
-        (json['position_issues'].isNotEmpty ?? false)) {
+    if (json['issues'] != null && (json['issues'].isNotEmpty ?? false)) {
       log("in position on issues section");
-      positionOnIssues ??= [];
-      positionOnIssues = List<PositionOnIssueLocal>.from(json['position_issues']
-          .map((e) => PositionOnIssueLocal.fromJson(e))).toList();
-      log("issues length:${positionOnIssues?.length}");
-      if (positionOnIssues?.isNotEmpty ?? false) {
-        positionOnIssues!.sort((issueFirst, issueSecond) => issueFirst
+      Issues ??= [];
+      Issues = List<PositionOnIssueLocal>.from(
+          json['issues'].map((e) => PositionOnIssueLocal.fromJson(e))).toList();
+      log("issues length:${Issues?.length}");
+      if (Issues?.isNotEmpty ?? false) {
+        Issues!.sort((issueFirst, issueSecond) => issueFirst
             .positionIssueOrder!.orderId!
             .compareTo(issueSecond.positionIssueOrder!.orderId!));
-        positionOnIssues?.first.isOpened = true;
+        Issues?.first.isOpened = true;
       }
     }
     if (json['volunteer'] != null && json['volunteer'] != "") {
@@ -148,7 +147,7 @@ class Page {
   dynamic volunteersCount;
   dynamic volunteeredCount;
   bool? isLiked = false, isVolunteered = false, isUnderReview = false;
-  List<PositionOnIssueLocal>? positionOnIssues;
+  List<PositionOnIssueLocal>? Issues;
   GlobalVolunteerModel? volunteerModel;
   int? createdBy;
   int? updatedBy;

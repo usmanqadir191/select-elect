@@ -155,7 +155,7 @@ class EditPoliticianProfile extends StatelessWidget {
                 onTap: () {
                   Get.find<CommonApiController>().updateIssuesFunction(
                       politicianController.politicianDetailList.last.politicianDetailModel.page
-                              ?.positionOnIssues ??
+                              ?.Issues ??
                           [],
                       PageTypeEnums.Politician,
                       politicianController

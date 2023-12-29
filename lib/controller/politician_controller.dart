@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -372,7 +371,9 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
       ]);
       dobController.text = selectDateOfBirth.value;
       update();
-      addUpPoliticianOfficialInfo(selectDateOfBirth.value, PoliticianOfficialInfoEnums.dateOfBirth);
+      addUpPoliticianOfficialInfo(
+          selectDateOfBirth.value, PoliticianOfficialInfoEnums.dateOfBirth);
+      log(selectDateOfBirth.value);
     }
   }
 

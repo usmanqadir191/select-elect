@@ -102,11 +102,17 @@ class HomeNewsFeed extends StatelessWidget {
               // ),
               Expanded(
                   child: Container(
-                color: AppColors.generalBG1,
+                color: AppColors.generalPlaceHolder.withOpacity(0.3),
                 child: Column(
                   children: [
                     Container(
-                      color: AppColors.background,
+                      decoration: const BoxDecoration(
+                        color: AppColors.background,
+                        boxShadow: [BoxShadow(offset: Offset(0, 1),color: AppColors.generalBG,
+                          blurRadius: 0.5,
+                          spreadRadius: 0.4
+                        )],
+                      ),
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                         child: Row(

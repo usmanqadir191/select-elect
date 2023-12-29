@@ -4,11 +4,11 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
 
 ///base urls
-const baseUrlForStaging = "https://dev.selectnelect.com/api/v1";
+const baseUrlForStaging = "https://app.selectnelect.com/api/v1";
 const baseUrlForStateCity = "https://dev.selectnelect.com";
-const baseUrlForDevelopment = "http://selectnelect.themeheap.com/api/v1";
-const imagesBaseUrlDev = "https://selectnelect.themeheap.com/storage/";
-const imagesBaseUrlTestingStaging = "https://dev.selectnelect.com/storage/";
+const baseUrlForDevelopment = "http://dev.selectnelect.com/api/v1";
+const imagesBaseUrlDev = "https://dev.selectnelect.com/storage/";
+const imagesBaseUrlTestingStaging = "https://app.selectnelect.com/storage/";
 FollowUnFollowDataController followUnFollowDataController =
     Get.find<FollowUnFollowDataController>();
 
