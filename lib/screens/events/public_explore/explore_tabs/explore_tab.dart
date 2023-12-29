@@ -29,7 +29,6 @@ class ExploreTab extends StatelessWidget {
         child: SingleChildScrollView(
           controller: eventsController.exploreEventsScrollController,
           child: Column(
-            // padding: EdgeInsets.symmetric(horizontal: 16.w),
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (eventsController.goingEventsListing == null ||
@@ -54,16 +53,14 @@ class ExploreTab extends StatelessWidget {
                       child: SizedBox(
                         height: 25.h,
                         child: TextButton(
-                          style: ButtonStyle(
-                              padding:
-                                  MaterialStateProperty.all(EdgeInsets.zero)),
+                          style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.zero)),
                           onPressed: () {
                             Get.toNamed(routeGoingEventsListing);
                           },
                           child: Text(
                             AppTexts.seeAll,
-                            style: AppTextStyle.bodySmallBold
-                                .copyWith(color: AppColors.secondary500),
+                            style:
+                                AppTextStyle.bodySmallBold.copyWith(color: AppColors.secondary500),
                             textAlign: TextAlign.end,
                           ),
                         ),
@@ -93,10 +90,7 @@ class ExploreTab extends StatelessWidget {
                                   subTitle: AppTexts.noMeetingsDescription),
                             )
                           : ListView.builder(
-                              itemCount: (eventsController
-                                              .goingEventsListing?.length ??
-                                          0) >
-                                      10
+                              itemCount: (eventsController.goingEventsListing?.length ?? 0) > 10
                                   ? 10
                                   : eventsController.goingEventsListing?.length,
                               shrinkWrap: false,
@@ -106,24 +100,14 @@ class ExploreTab extends StatelessWidget {
                               itemBuilder: (context, index) {
                                 GlobalEventModel event =
                                     eventsController.goingEventsListing![index];
-                                List<String> dateSplit =
-                                    event.startDate!.split("-");
-                                List<String> timeSplit =
-                                    event.startTime!.split(":");
-                                DateTime date = DateTime(
-                                    int.parse(dateSplit[0]),
-                                    int.parse(dateSplit[1]),
-                                    int.parse(dateSplit[2]));
-                                DateTime time = DateTime(
-                                    1,
-                                    1,
-                                    1,
-                                    int.parse(timeSplit[0]),
-                                    int.parse(timeSplit[1]),
-                                    int.parse(timeSplit[2]));
+                                List<String> dateSplit = event.startDate!.split("-");
+                                List<String> timeSplit = event.startTime!.split(":");
+                                DateTime date = DateTime(int.parse(dateSplit[0]),
+                                    int.parse(dateSplit[1]), int.parse(dateSplit[2]));
+                                DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
+                                    int.parse(timeSplit[1]), int.parse(timeSplit[2]));
                                 return Padding(
-                                  padding: Directionality.of(context) ==
-                                          TextDirection.ltr
+                                  padding: Directionality.of(context) == TextDirection.ltr
                                       ? EdgeInsets.only(right: 16.w)
                                       : EdgeInsets.only(left: 16.w),
                                   child: GestureDetector(
@@ -140,8 +124,7 @@ class ExploreTab extends StatelessWidget {
                                       eventTitle: event.title!,
                                       pageTitle: event.partyDetail?.name ?? "",
                                       location: event.eventVenue?.address ?? "",
-                                      dateTime:
-                                          "Starts ${functionToFormatTheDate(date.toString(), [
+                                      dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
                                             dd,
                                             " ",
                                             M
@@ -149,34 +132,25 @@ class ExploreTab extends StatelessWidget {
                                       hostName:
                                           "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                                       buttonWidth: double.infinity,
-                                      hostImageUrl:
-                                          event.eventHost?.profileImage ?? "",
+                                      hostImageUrl: event.eventHost?.profileImage ?? "",
                                       isPrivate: event.eventHost?.id ==
-                                          Get.find<UserController>()
-                                              .userModel
-                                              .value
-                                              .id,
+                                          Get.find<UserController>().userModel.value.id,
                                       onEventEdit: () {
                                         ///TODO of event edit
                                       },
                                       isGoing: event.isGoing == true ? 1 : 0,
                                       onGoingTap: () async {
-                                        bool? response = await eventsController
-                                            .sendEventGoingRequest(event.id!,
-                                                event.isGoing == true ? 0 : 1);
+                                        bool? response =
+                                            await eventsController.sendEventGoingRequest(
+                                                event.id!, event.isGoing == true ? 0 : 1);
                                         if (response == true) {
-                                          eventsController
-                                                  .exploreEventsListing![index]
-                                                  .isGoing =
-                                              event.isGoing == true
-                                                  ? false
-                                                  : true;
+                                          eventsController.exploreEventsListing![index].isGoing =
+                                              event.isGoing == true ? false : true;
                                           eventsController.update();
                                         }
                                       },
                                       onTap: () {
-                                        eventsController
-                                            .goToEventDetail(event.id!);
+                                        eventsController.goToEventDetail(event.id!);
                                       },
                                     ),
                                   ),
@@ -211,25 +185,18 @@ class ExploreTab extends StatelessWidget {
                       )
                     else
                       ListView.builder(
-                        itemCount:
-                            eventsController.exploreEventsListing?.length ?? 0,
+                        itemCount: eventsController.exploreEventsListing?.length ?? 0,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         padding: EdgeInsets.zero,
                         itemBuilder: (context, index) {
-                          GlobalEventModel event =
-                              eventsController.exploreEventsListing![index];
+                          GlobalEventModel event = eventsController.exploreEventsListing![index];
                           List<String> dateSplit = event.startDate!.split("-");
                           List<String> timeSplit = event.startTime!.split(":");
-                          DateTime date = DateTime(int.parse(dateSplit[0]),
-                              int.parse(dateSplit[1]), int.parse(dateSplit[2]));
-                          DateTime time = DateTime(
-                              1,
-                              1,
-                              1,
-                              int.parse(timeSplit[0]),
-                              int.parse(timeSplit[1]),
-                              int.parse(timeSplit[2]));
+                          DateTime date = DateTime(int.parse(dateSplit[0]), int.parse(dateSplit[1]),
+                              int.parse(dateSplit[2]));
+                          DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
+                              int.parse(timeSplit[1]), int.parse(timeSplit[2]));
                           return CommonEventWidget(
                             eventImageHeight: 180.h,
                             margin: EdgeInsets.only(bottom: 12.h),
@@ -238,8 +205,7 @@ class ExploreTab extends StatelessWidget {
                             eventTitle: event.title!,
                             pageTitle: event.partyDetail?.name ?? "",
                             location: event.eventVenue?.address ?? "",
-                            dateTime:
-                                "Starts ${functionToFormatTheDate(date.toString(), [
+                            dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
                                   dd,
                                   " ",
                                   M
@@ -255,12 +221,10 @@ class ExploreTab extends StatelessWidget {
                             },
                             isGoing: event.isGoing == true ? 1 : 0,
                             onGoingTap: () async {
-                              bool? response =
-                                  await eventsController.sendEventGoingRequest(
-                                      event.id!, event.isGoing == true ? 0 : 1);
+                              bool? response = await eventsController.sendEventGoingRequest(
+                                  event.id!, event.isGoing == true ? 0 : 1);
                               if (response == true) {
-                                eventsController
-                                        .exploreEventsListing![index].isGoing =
+                                eventsController.exploreEventsListing![index].isGoing =
                                     event.isGoing == true ? false : true;
                                 eventsController.update();
                               }

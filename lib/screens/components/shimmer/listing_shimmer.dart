@@ -22,8 +22,7 @@ class ListingShimmer extends StatelessWidget {
                   Container(
                     height: 50.w,
                     width: 50.w,
-                    decoration: const BoxDecoration(
-                        color: AppColors.white, shape: BoxShape.circle),
+                    decoration: const BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
                   ),
                   WidgetSpacer(
                     width: 16.w,
@@ -32,26 +31,27 @@ class ListingShimmer extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(4.r),
+                        ),
                         height: 26.h,
                         width: 230.w,
-                        color: AppColors.white,
                       ),
                       WidgetSpacer(
                         height: 5.h,
                       ),
                       Container(
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(4.r),
+                        ),
                         height: 22.h,
                         width: 180.w,
-                        color: AppColors.white,
                       ),
                     ],
                   ),
                 ],
-              ),
-              Container(
-                height: 24.w,
-                width: 24.w,
-                color: AppColors.white,
               ),
             ],
           )),

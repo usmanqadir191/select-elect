@@ -46,16 +46,16 @@ class PartyDrawer extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          CommonDrawerWidget(
-                              heading: AppTexts.jobBoard,
-                              iconSvg: AppAssets.jobBoardSvg,
-                              onTap: () {
-                                Get.toNamed(routeMangeJobBoard)!
-                                    .then((value) => Navigator.pop(context));
-                              }),
-                          SizedBox(
-                            width: 30.w,
-                          ),
+                          // CommonDrawerWidget(
+                          //     heading: AppTexts.jobBoard,
+                          //     iconSvg: AppAssets.jobBoardSvg,
+                          //     onTap: () {
+                          //       Get.toNamed(routeMangeJobBoard)!
+                          //           .then((value) => Navigator.pop(context));
+                          //     }),
+                          // SizedBox(
+                          //   width: 30.w,
+                          // ),
                           CommonDrawerWidget(
                               heading: AppTexts.event,
                               iconSvg: AppAssets.eventSvg,
@@ -93,6 +93,17 @@ class PartyDrawer extends StatelessWidget {
                                   isFromDrawer: true,
                                 );
                               }),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          CommonDrawerWidget(
+                              heading: AppTexts.members,
+                              iconSvg: AppAssets.memberSvg,
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                Get.toNamed(routeMemberListing);
+                              }),
+
                           // CommonDrawerWidget(
                           //     heading: AppTexts.ads, iconSvg: AppAssets.adSvg, onTap: () {}),
                         ],
@@ -121,16 +132,7 @@ class PartyDrawer extends StatelessWidget {
                           // SizedBox(
                           //   width: 30.w,
                           // ),
-                          CommonDrawerWidget(
-                              heading: AppTexts.members,
-                              iconSvg: AppAssets.memberSvg,
-                              onTap: () {
-                                Navigator.of(context).pop();
-                                Get.toNamed(routeMemberListing);
-                              }),
-                          SizedBox(
-                            width: 30.w,
-                          ),
+
                           CommonDrawerWidget(
                               heading: AppTexts.meetings,
                               iconSvg: AppAssets.meetingSvg,
@@ -156,6 +158,10 @@ class PartyDrawer extends StatelessWidget {
                                   });
                                 }
                               }),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          Expanded(child: SizedBox())
                         ],
                       ),
                     ),

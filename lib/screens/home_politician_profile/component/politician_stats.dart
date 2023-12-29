@@ -38,7 +38,7 @@ class PoliticianStats extends StatelessWidget {
     this.state,
     this.county,
     required this.politicianName,
-    required this.position,
+    this.position,
     required this.positionDate,
     required this.followers,
     required this.endorsements,
@@ -77,7 +77,7 @@ class PoliticianStats extends StatelessWidget {
             children: [
               if (partyName != null && partyName != "")
                 Text(
-                  partyName ?? "",
+                  partyName!.toUpperCase(),
                   style:
                       AppTextStyle.captionBold.copyWith(color: AppColors.primary, fontSize: 12.sp),
                   maxLines: 1,

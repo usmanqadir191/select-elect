@@ -51,10 +51,8 @@ class CommonUserCard extends StatelessWidget {
                 borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(6), topRight: Radius.circular(6)),
                 child: CustomCachedNetworkImage(
-                  imgUrl: imageUrl.contains("http")
-                      ? imageUrl
-                      : addBaseUrlToImagePath(imageUrl),
-                  height: 200.h,
+                  imgUrl: imageUrl.contains("http") ? imageUrl : addBaseUrlToImagePath(imageUrl),
+                  height: 180.h,
                   width: 240.w,
                   errorImg: splitFullNameToFirstAndLastName(name),
                   boxFit: BoxFit.cover,
@@ -64,11 +62,10 @@ class CommonUserCard extends StatelessWidget {
                     topRight: Radius.circular(kBorderRadius8),
                   ),
                   errorImage: Container(
-                    width: 200.w,
-                    height: 240.w,
+                    width: 240.w,
+                    height: 180.w,
                     alignment: Alignment.center,
-                    decoration:
-                        const BoxDecoration(color: AppColors.secondary100),
+                    decoration: const BoxDecoration(color: AppColors.secondary100),
                     child: Text(
                       splitFullNameToFirstAndLastName(name),
                       textAlign: TextAlign.center,
@@ -95,14 +92,13 @@ class CommonUserCard extends StatelessWidget {
                         if (isPolitician && partyName != null)
                           Text(
                             partyName ?? "",
-                            style: AppTextStyle.captionBold
-                                .copyWith(color: AppColors.primary),
+                            style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
                             maxLines: 1,
                           ),
                         Text(
                           name,
-                          style: AppTextStyle.bodyNormalBold
-                              .copyWith(color: AppColors.generalPrimary),
+                          style:
+                              AppTextStyle.bodyNormalBold.copyWith(color: AppColors.generalPrimary),
                           maxLines: 1,
                         ),
                         WidgetSpacer(
@@ -129,8 +125,7 @@ class CommonUserCard extends StatelessWidget {
                 child: MainButton(
                   title: isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
                   isActive: true,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 80.w, vertical: 6.h),
+                  padding: EdgeInsets.symmetric(horizontal: 80.w, vertical: 6.h),
                   titleStyle: AppTextStyle.bodyNormalBold
                       .copyWith(fontSize: 16.sp, color: AppColors.background),
                   onTap: followOnTap,

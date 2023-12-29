@@ -4,6 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -42,17 +46,21 @@ class BusinessDrawer extends StatelessWidget {
                           CommonDrawerWidget(
                               heading: AppTexts.products,
                               iconSvg: AppAssets.productSvg,
-                              onTap: () {}),
+                              onTap: () {
+                                Get.toNamed(routerProductList)?.then((value) {
+                                  Navigator.pop(context);
+                                });
+                              }),
                           SizedBox(
                             width: 30.w,
                           ),
-                          CommonDrawerWidget(
-                              heading: AppTexts.customers,
-                              iconSvg: AppAssets.customerSvg,
-                              onTap: () {}),
-                          SizedBox(
-                            width: 30.w,
-                          ),
+                          // CommonDrawerWidget(
+                          //     heading: AppTexts.customers,
+                          //     iconSvg: AppAssets.customerSvg,
+                          //     onTap: () {}),
+                          // SizedBox(
+                          //   width: 30.w,
+                          // ),
                           CommonDrawerWidget(
                               heading: AppTexts.orders,
                               iconSvg: AppAssets.orderSvg,
@@ -60,6 +68,36 @@ class BusinessDrawer extends StatelessWidget {
                                 Get.toNamed(routeOrderListing, arguments: true)!.then((value) {
                                   Navigator.of(context).pop();
                                 });
+                              }),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          CommonDrawerWidget(
+                              heading: AppTexts.event,
+                              iconSvg: AppAssets.eventSvg,
+                              onTap: () {
+                                Get.back();
+                                Get.find<AppConfigController>().getAllCategoryApi();
+                                Get.put(EventController());
+                                Get.find<EventController>().userId = Get.find<VendorController>()
+                                    .vendorOrBusinessDetail!
+                                    .page!
+                                    .user!
+                                    .id!;
+                                Get.find<EventController>().getEventsListingRequest(
+                                    Get.find<EventController>().userId!,
+                                    updatePage: false,
+                                    isPublic: 0);
+                                Get.find<EventController>().goToEvents(
+                                    Get.find<EventController>().userId!,
+                                    isPage: true,
+                                    isPublic: Get.find<VendorController>()
+                                                .vendorOrBusinessDetail!
+                                                .page
+                                                ?.createdBy !=
+                                            Get.find<UserController>().userModel.value.id
+                                        ? 1
+                                        : 0);
                               }),
                         ],
                       ),
@@ -72,21 +110,16 @@ class BusinessDrawer extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          CommonDrawerWidget(
-                              heading: AppTexts.invoice,
-                              iconSvg: AppAssets.invoiceSvg,
-                              onTap: () {}),
-                          SizedBox(
-                            width: 30.w,
-                          ),
+                          // CommonDrawerWidget(
+                          //     heading: AppTexts.invoice,
+                          //     iconSvg: AppAssets.invoiceSvg,
+                          //     onTap: () {}),
+                          // SizedBox(
+                          //   width: 30.w,
+                          // ),
                           // CommonDrawerWidget(
                           //     heading: AppTexts.ads, iconSvg: AppAssets.adSvg, onTap: () {}),
 
-                          CommonDrawerWidget(
-                              heading: AppTexts.event, iconSvg: AppAssets.eventSvg, onTap: () {}),
-                          SizedBox(
-                            width: 30.w,
-                          ),
                           CommonDrawerWidget(
                               heading: AppTexts.editProfile,
                               iconSvg: AppAssets.editProfileSvg,
@@ -95,6 +128,15 @@ class BusinessDrawer extends StatelessWidget {
                                   Navigator.of(context).pop();
                                 });
                               }),
+
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          const Expanded(child: SizedBox()),
+                          SizedBox(
+                            width: 30.w,
+                          ),
+                          const Expanded(child: SizedBox()),
                         ],
                       ),
                     ),

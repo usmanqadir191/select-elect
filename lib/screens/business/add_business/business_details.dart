@@ -111,8 +111,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                   CommonDropdownFormField(
                     dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
                     label: AppTexts.state,
-                    value: vendorController.localAddVendor.value.vendorDetailModel?.state ??
-                        Get.find<AppConfigController>().states.first,
+                    value: vendorController.localAddVendor.value.vendorDetailModel?.state ?? null,
                     hintText: Text(
                       AppTexts.egArizona,
                       style: AppTextStyle.bodyNormalRegular
