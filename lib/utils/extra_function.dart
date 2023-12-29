@@ -479,8 +479,6 @@ formatMeetingTime(String time) {
   int hours = int.parse(timeComponents[0]);
   int minutes = int.parse(timeComponents[1]);
   int seconds = int.parse(timeComponents[2]);
-  log("minutes => ${minutes}");
-  log("time => ${time}");
   //DateTime Conversion
   DateTime dateTimeObject = DateTime(currentDate.year, currentDate.month,
       currentDate.day, hours, minutes, seconds);
