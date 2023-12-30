@@ -34,11 +34,27 @@ class OrderListing extends StatelessWidget {
         body: Column(
           children: [
             orderController.globalOrderList == null
-                ? const JobListViewShimmer()
+                ? Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: const JobListViewShimmer(),
+                  )
                 : orderController.globalOrderList!.isEmpty
-                    ? const Expanded(
-                        child:
-                            Center(child: NoDataFound(title: "No Order Available", subTitle: "")),
+                    ? Expanded(
+                        child: Center(
+                            child: NoDataFound(
+                          title: "No Order Available",
+                          subTitle: "",
+                          showRefreshButton: true,
+                          refreshOnTap: () {
+                            orderController.globalOrderList = null;
+                            orderController.update();
+                            Future.delayed(const Duration(seconds: 1), () {
+                              orderController.getOrderListing(
+                                  updatePage: false,
+                                  userId: Get.find<UserController>().userModel.value.id.toString());
+                            });
+                          },
+                        )),
                       )
                     : Expanded(
                         child: RefreshIndicator(

@@ -838,4 +838,8 @@ class AppTexts {
   static const deleteMyAccount = "Delete my Account";
   static const deleteMyAccountAlertMessage =
       "Others will not be able to search and open your profile for next 7 days, once your account is deleted. If you will not login within 7 days then your account & data will be permanently deleted";
+
+  static const county = "county";
+  static const partisan = "Partisan";
+  static const nonPartisan = "Non-Partisan";
 }

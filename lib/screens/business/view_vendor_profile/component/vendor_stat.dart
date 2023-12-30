@@ -9,9 +9,9 @@ import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class VendorStats extends StatelessWidget {
-  final String vendorName, position;
+  final String vendorName;
   final String followers, likes;
-  final String? stateCity;
+  final String? stateCity, position;
   final bool? isPrivateView, isFollowed, isLiked;
   final Function() followOnTap, likeOnTap;
   final Function()? followerOnTap, likesOnTap;
@@ -19,7 +19,7 @@ class VendorStats extends StatelessWidget {
   const VendorStats({
     super.key,
     required this.vendorName,
-    required this.position,
+    this.position,
     required this.followers,
     required this.likes,
     required this.followOnTap,
@@ -46,9 +46,9 @@ class VendorStats extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              if (position.isNotEmpty)
+              if (position != null && position != "")
                 Text(
-                  position,
+                  position ?? "",
                   style: AppTextStyle.bodyNormalMedium.copyWith(color: AppColors.generalPrimary),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

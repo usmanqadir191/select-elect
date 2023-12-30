@@ -21,6 +21,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
@@ -55,14 +56,13 @@ class ViewPartyScreen extends StatelessWidget {
               PartyDrawer(
                 isPrivate: isPrivateView,
               ),
-            WidgetSpacer(
-              width: 4.w,
-            ),
-            SvgPicture.asset(
-              AppAssets.search,
-            ),
-            WidgetSpacer(
-              width: 4.w,
+            CommonIconButton(
+              svg: AppAssets.search,
+              onTap: () {
+                Get.toNamed(routeSearch);
+              },
+              showBorder: false,
+              padding: EdgeInsets.symmetric(horizontal: 6.w),
             ),
             CommonPopUpMenuButton(
               items: isPrivateView!
@@ -174,7 +174,7 @@ class ViewPartyScreen extends StatelessWidget {
                                         partyController.partyDetail?.page?.partyAffiliationId ?? 0),
                                     politicianName:
                                         partyController.partyDetail?.page?.displayName ?? "",
-                                    position: "${partyController.partyDetail?.level?.name}",
+                                    // position: "${partyController.partyDetail?.level?.name}",
                                     positionDate: "",
                                     followers:
                                         "${partyController.partyDetail?.page?.user?.followersCount}",
@@ -191,8 +191,8 @@ class ViewPartyScreen extends StatelessWidget {
                                     volunteers:
                                         "${partyController.partyDetail?.page?.volunteersCount}",
                                     isPrivateView: isPrivateView,
-                                    state: partyController.partyDetail?.state?.state,
-                                    county: partyController.partyDetail?.county?.countyName,
+                                    // state: partyController.partyDetail?.state?.state,
+                                    // county: partyController.partyDetail?.county?.countyName,
                                     followerOnTap: () {
                                       Get.find<FollowUnFollowDataController>()
                                           .partyOrganizationFollowersCountOnTap(
@@ -257,8 +257,9 @@ class ViewPartyScreen extends StatelessWidget {
                                     // },
                                   )
                                 : OrganizationStats(
+                                    partyName: Get.find<AppConfigController>().getPartyNameFromId(
+                                        partyController.partyDetail?.page?.partyAffiliationId ?? 0),
                                     politicianName: partyController.partyDetail?.name ?? "",
-                                    position: partyController.partyDetail?.level?.name ?? "",
                                     followers:
                                         "${partyController.partyDetail?.page?.user?.followersCount}",
                                     endorsements:
@@ -266,12 +267,7 @@ class ViewPartyScreen extends StatelessWidget {
                                     likes: "${partyController.partyDetail?.page?.likesCount}",
                                     volunteers:
                                         "${partyController.partyDetail?.page?.volunteersCount}",
-                                    state: partyController.partyDetail?.ideology != null
-                                        ? partyController.partyDetail?.ideology?.name ?? ""
-                                        : "",
-                                    county: partyController.partyDetail?.ideology != null
-                                        ? partyController.partyDetail?.type?.name ?? ""
-                                        : "",
+
                                     isPrivateView: isPrivateView,
                                     isLiked: partyController.partyDetail?.page?.isLiked,
                                     isFollowed: partyController.partyDetail?.page?.user?.isFollowed,

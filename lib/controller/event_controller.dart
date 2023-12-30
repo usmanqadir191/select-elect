@@ -351,6 +351,8 @@ class EventController extends GetxController {
         clearAddNewLocalData();
         Util.dismiss();
         update();
+        eventsDataListing.last.events!.last.eventHost = Get.find<UserController>().userModel.value;
+        update();
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

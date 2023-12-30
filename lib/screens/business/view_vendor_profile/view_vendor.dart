@@ -8,7 +8,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/like_unlike_data_controller.dart';
@@ -84,9 +83,7 @@ class ViewVendorScreen extends StatelessWidget {
                     Util.showToast("Copied");
                   });
                 } else if (value == 2 && isPrivateView!) {
-                  if (kDebugMode) {
-                    //Get.toNamed(routeEditPoliticianProfile);
-                  }
+                  Get.toNamed(routeEditVendorProfile);
                 } else {
                   Get.back();
                   Get.find<CommonApiController>().localReportModel?.reportableId =
@@ -157,12 +154,7 @@ class ViewVendorScreen extends StatelessWidget {
                           ),
                           SliverToBoxAdapter(
                               child: VendorStats(
-                            stateCity:
-                                "${Get.find<AppConfigController>().getStateNameFromId(vendorController.vendorOrBusinessDetail?.stateId ?? 0)} · ${Get.find<AppConfigController>().getCityNameFromStateId(vendorController.vendorOrBusinessDetail?.stateId ?? 0, vendorController.vendorOrBusinessDetail?.cityId ?? 0)}",
                             vendorName: vendorController.vendorOrBusinessDetail?.name ?? "",
-                            position: vendorController.vendorOrBusinessDetail?.isUnionShop == 1
-                                ? "Union shop"
-                                : "",
                             followers: vendorController
                                     .vendorOrBusinessDetail?.page?.user?.followersCount
                                     .toString() ??

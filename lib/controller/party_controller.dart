@@ -1567,8 +1567,33 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
       detailList.add([AppTexts.about, partyDetail!.page!.about!]);
     }
     if (partyDetailModel?.level != null) {
-      detailList.add([AppTexts.partyLevel, partyDetail?.level?.name ?? ""]);
+      detailList.add([
+        isParty.isTrue ? AppTexts.partyLevel : AppTexts.geographicLevel,
+        partyDetail?.level?.name ?? ""
+      ]);
     }
+
+    if (isParty.isFalse) {
+      ///org
+      if (partyDetailModel?.partisanship != null) {
+        detailList.add([
+          AppTexts.partisanship,
+          partyDetailModel!.partisanship == 1 ? AppTexts.partisan : AppTexts.nonPartisan
+        ]);
+      }
+
+      if (partyDetailModel?.ideology != null) {
+        detailList.add([AppTexts.organizationIdeology, partyDetailModel?.ideology?.name ?? ""]);
+      }
+      if (partyDetailModel?.type != null) {
+        detailList.add([AppTexts.typeOfOrganization, partyDetailModel?.type?.name ?? ""]);
+      }
+      if (partyDetailModel?.page != null) {
+        detailList.add([AppTexts.address, partyDetailModel?.page?.address ?? ""]);
+      }
+    }
+
+//party
     if (partyDetailModel?.ideologyId != null &&
         partyDetailModel?.ideologyId.runtimeType == String) {
       detailList.add([
@@ -1581,6 +1606,9 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
 
     if (partyDetailModel?.state != null) {
       detailList.add([AppTexts.state, partyDetail?.state?.state ?? ""]);
+    }
+    if (partyDetailModel?.county != null) {
+      detailList.add([AppTexts.county, partyDetail?.county?.countyName ?? ""]);
     }
 
     if (partyDetailModel?.missionStatement != null) {

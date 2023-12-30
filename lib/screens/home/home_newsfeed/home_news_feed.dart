@@ -21,7 +21,7 @@ import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/not_logged_in/not_logged_in_widget.dart';
-import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
+import 'package:select_elect/screens/components/shimmer/post_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
@@ -109,13 +109,10 @@ class HomeNewsFeed extends StatelessWidget {
                     Container(
                       decoration: const BoxDecoration(
                         color: AppColors.background,
-                        boxShadow: [
-                          BoxShadow(
-                              offset: Offset(0, 1),
-                              color: AppColors.generalBG,
-                              blurRadius: 0.5,
-                              spreadRadius: 0.4)
-                        ],
+                        boxShadow: [BoxShadow(offset: Offset(0, 1),color: AppColors.generalBG,
+                          blurRadius: 0.5,
+                          spreadRadius: 0.4
+                        )],
                       ),
                       child: Padding(
                         padding: EdgeInsets.symmetric(
@@ -168,8 +165,8 @@ class HomeNewsFeed extends StatelessWidget {
                     ),
                     if (homeController.newsFeedListing == null)
                       const Expanded(
-                        child: ListViewShimmer(
-                          totalItems: 8,
+                        child: NewsFeedListingShimmer(
+                          totalCount: 8,
                         ),
                       )
                     else if (homeController.newsFeedListing!.isEmpty)
@@ -181,9 +178,15 @@ class HomeNewsFeed extends StatelessWidget {
                             alignment: Alignment.center,
                             child: Padding(
                               padding: EdgeInsets.symmetric(horizontal: 16.w),
-                              child: const NoDataFound(
+                              child: NoDataFound(
                                 title: "No posts found",
                                 subTitle: "No posts found yet",
+                                showRefreshButton: true,
+                                refreshOnTap: () async {
+                                  homeController.newsFeedListing = null;
+                                  homeController.update();
+                                  await homeController.getNewsFeedListingRequest(updatePage: false);
+                                },
                               ),
                             )),
                       )
@@ -299,27 +302,19 @@ class HomeNewsFeed extends StatelessWidget {
                                       } else {
                                         log("in else");
                                         PoleAnswers votedAnswer = homeController
-                                            .newsFeedListing![index]
-                                            .pollModel!
-                                            .poleAnswers!
-                                            .where(
-                                                (element) => element.id == id)
+                                            .newsFeedListing![index].pollModel!.poleAnswers!
+                                            .where((element) => element.id == id)
                                             .toList()
                                             .first;
-                                        votedAnswer.votesCount =
-                                            votedAnswer.votesCount! - 1;
+                                        votedAnswer.votesCount = votedAnswer.votesCount! - 1;
                                         votedAnswer.isVoted = 0;
                                         PoleAnswers poleAnswer = homeController
-                                            .newsFeedListing![index]
-                                            .pollModel!
-                                            .poleAnswers!
-                                            .where((element) =>
-                                                element.id.toString() ==
-                                                pollOption.id)
+                                            .newsFeedListing![index].pollModel!.poleAnswers!
+                                            .where(
+                                                (element) => element.id.toString() == pollOption.id)
                                             .toList()
                                             .first;
-                                        poleAnswer.votesCount =
-                                            poleAnswer.votesCount! + 1;
+                                        poleAnswer.votesCount = poleAnswer.votesCount! + 1;
                                         poleAnswer.isVoted = 1;
                                       }
                                       homeController.update();

@@ -18,6 +18,7 @@ import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
+import 'package:select_elect/screens/components/shimmer/post_shimmer.dart';
 import 'package:select_elect/screens/home/polls/sampl_poll.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -36,8 +37,8 @@ class PoliticianTimeLine extends StatelessWidget {
             const Column(
               children: [
                 Expanded(
-                  child: ListViewShimmer(
-                    totalItems: 8,
+                  child: NewsFeedListingShimmer(
+                    totalCount: 8,
                   ),
                 ),
               ],
@@ -83,9 +84,8 @@ class PoliticianTimeLine extends StatelessWidget {
                             index: index,
                             fromProfile: true,
                             timelineTypeEnum: TimelineTypeEnums.PoliticianTimeline,
-                            title: returnNameForPost(
-                                politicianController
-                                    .politicianDetailList.last.timelineListing?[index].user),
+                            title: returnNameForPost(politicianController
+                                .politicianDetailList.last.timelineListing?[index].user),
                             globalTimelineModel: politicianController
                                 .politicianDetailList.last.timelineListing?[index],
                             captionReadMoreOnTap: () {

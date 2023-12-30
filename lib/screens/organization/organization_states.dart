@@ -9,7 +9,8 @@ import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class OrganizationStats extends StatelessWidget {
-  final String politicianName, position;
+  final String politicianName;
+  final String? position, partyName;
   final String followers, endorsements, likes, volunteers;
   final bool? isPrivateView,
       showRunningNote,
@@ -25,7 +26,8 @@ class OrganizationStats extends StatelessWidget {
   const OrganizationStats({
     super.key,
     required this.politicianName,
-    required this.position,
+    this.position,
+    this.partyName,
     required this.followers,
     required this.endorsements,
     required this.likes,
@@ -57,25 +59,27 @@ class OrganizationStats extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Column(
             children: [
-              // Text(
-              //   partyName ?? "",
-              //   style: AppTextStyle.captionBold
-              //       .copyWith(color: AppColors.primary, fontSize: 12.sp),
-              //   maxLines: 1,
-              //   overflow: TextOverflow.ellipsis,
-              // ),
+              if (partyName != null && partyName != "")
+                Text(
+                  partyName!.toUpperCase(),
+                  style:
+                      AppTextStyle.captionBold.copyWith(color: AppColors.primary, fontSize: 12.sp),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               Text(
                 politicianName,
                 style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              Text(
-                position,
-                style: AppTextStyle.bodyNormalMedium.copyWith(color: AppColors.generalPrimary),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              if (position != null)
+                Text(
+                  position ?? "",
+                  style: AppTextStyle.bodyNormalMedium.copyWith(color: AppColors.generalPrimary),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               if (state != null || county != null)
                 RichText(
                   textAlign: TextAlign.center,

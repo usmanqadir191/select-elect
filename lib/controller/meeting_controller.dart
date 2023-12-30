@@ -306,10 +306,12 @@ class MeetingController extends GetxController {
       Util.showToast(generalResponseModel!.status!.message!);
       globalMeetingList ??= [];
       globalMeetingList?.add(GlobalMeetingModel.fromJson(generalResponseModel.data));
+
       clearCreatingMeetingLocal();
       Util.dismiss();
       Get.toNamed(routeInvitationSentSuccess);
-      // Navigator.of(Get.context!).pop();
+      update();
+      globalMeetingList?.last.meetingHost = Get.find<UserController>().userModel.value;
       update();
     } else if (generalResponseModel?.status?.success == false &&
         generalResponseModel?.status?.message != null) {

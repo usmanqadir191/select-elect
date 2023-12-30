@@ -32,9 +32,16 @@ class UpcomingMeeting extends StatelessWidget {
             else if (meetingController.upComingMeetings!.isEmpty)
               Expanded(
                 child: NoDataFound(
-                    title: AppTexts.noUpComingMeetingsTitle,
-                    titleSize: 14.sp,
-                    subTitle: AppTexts.noMeetingsDescription),
+                  title: AppTexts.noUpComingMeetingsTitle,
+                  titleSize: 14.sp,
+                  subTitle: AppTexts.noMeetingsDescription,
+                  showRefreshButton: true,
+                  refreshOnTap: () async {
+                    meetingController.upComingMeetings = null;
+                    meetingController.update();
+                    await meetingController.getUserInvitedMeetingsListing();
+                  },
+                ),
               )
             else
               Expanded(
@@ -48,24 +55,20 @@ class UpcomingMeeting extends StatelessWidget {
                         if (meetingController.meetingDetails?.id !=
                             meetingController.upComingMeetings![index].id) {
                           meetingController.meetingDetails = null;
-                          meetingController.getMeetingDetails(
-                              meetingController.upComingMeetings![index].id!);
+                          meetingController
+                              .getMeetingDetails(meetingController.upComingMeetings![index].id!);
                         }
                         Get.toNamed(routeMeetingDetail);
                       },
                       child: CommonMeetingTile(
-                          isOnline: meetingController
-                                      .upComingMeetings?[index].meetingLink !=
-                                  null
+                          isOnline: meetingController.upComingMeetings?[index].meetingLink != null
                               ? true
                               : false,
                           meetingTitle:
                               "${meetingController.upComingMeetings?[index].meetingAgenda}",
-                          venue: meetingController.upComingMeetings?[index]
-                                  .meetingVenue?.address ??
+                          venue: meetingController.upComingMeetings?[index].meetingVenue?.address ??
                               "",
-                          meetingLink: meetingController
-                              .upComingMeetings?[index].meetingLink,
+                          meetingLink: meetingController.upComingMeetings?[index].meetingLink,
                           dateOrTime:
                               "${functionToFormatTheDate(meetingController.upComingMeetings?[index].createdAt ?? "", [
                                 "dd",
@@ -75,9 +78,9 @@ class UpcomingMeeting extends StatelessWidget {
                                 "yyyy",
                                 " – ",
                               ])}${formatMeetingTime(meetingController.pastMeetings![index].startTime!)}",
-                          imageUrl: meetingController.pastMeetings?[index]
-                                  .meetingHost?.profileImage ??
-                              "",
+                          imageUrl:
+                              meetingController.pastMeetings?[index].meetingHost?.profileImage ??
+                                  "",
                           hostName:
                               "${meetingController.pastMeetings?[index].meetingHost?.firstName ?? ""} ${meetingController.pastMeetings?[index].meetingHost?.lastName ?? ""}"),
                     );

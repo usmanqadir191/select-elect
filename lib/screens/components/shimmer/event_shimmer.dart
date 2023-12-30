@@ -5,13 +5,14 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:shimmer/shimmer.dart';
 
 class EventShimmer extends StatelessWidget {
-  const EventShimmer({super.key});
+  final EdgeInsetsGeometry? padding;
+  const EventShimmer({super.key, this.padding});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 300.w,
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: padding ?? EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Shimmer.fromColors(
           baseColor: Colors.grey.shade300,
           highlightColor: Colors.grey.shade100,
@@ -23,13 +24,18 @@ class EventShimmer extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8.r),
-                    color: AppColors.white,
+                WidgetSpacer(
+                  height: 6.h,
+                ),
+                Center(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8.r),
+                      color: AppColors.white,
+                    ),
+                    height: 180.h,
+                    width: 340.w,
                   ),
-                  height: 180.h,
-                  width: 340.w,
                 ),
                 WidgetSpacer(
                   height: 24.h,
@@ -41,7 +47,7 @@ class EventShimmer extends StatelessWidget {
                     children: [
                       Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(2.r),
+                          borderRadius: BorderRadius.circular(4.r),
                           color: AppColors.white,
                         ),
                         height: 20.h,
@@ -52,7 +58,7 @@ class EventShimmer extends StatelessWidget {
                       ),
                       Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(2.r),
+                          borderRadius: BorderRadius.circular(4.r),
                           color: AppColors.white,
                         ),
                         height: 20.h,
@@ -63,7 +69,7 @@ class EventShimmer extends StatelessWidget {
                       ),
                       Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(2.r),
+                          borderRadius: BorderRadius.circular(4.r),
                           color: AppColors.white,
                         ),
                         height: 20.h,
@@ -87,7 +93,7 @@ class EventShimmer extends StatelessWidget {
                           ),
                           Container(
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(2.r),
+                              borderRadius: BorderRadius.circular(4.r),
                               color: AppColors.white,
                             ),
                             height: 20.h,
@@ -120,7 +126,8 @@ class EventShimmer extends StatelessWidget {
 }
 
 class EventListingShimmer extends StatelessWidget {
-  const EventListingShimmer({super.key});
+  final EdgeInsetsGeometry? padding;
+  const EventListingShimmer({super.key, this.padding});
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +135,9 @@ class EventListingShimmer extends StatelessWidget {
       itemCount: 3,
       shrinkWrap: true,
       itemBuilder: (context, index) {
-        return const EventShimmer();
+        return EventShimmer(
+          padding: padding,
+        );
       },
     );
   }
