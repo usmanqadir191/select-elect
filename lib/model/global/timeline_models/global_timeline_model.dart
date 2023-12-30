@@ -52,10 +52,9 @@ class GlobalTimelineModel {
       json['post_media'] = null;
     }
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
-    createdBy =
-        json['created_by'] != null && json['created_by'].runtimeType == Map
-            ? UserGlobal.fromJson(json['created_by'])
-            : null;
+    createdBy = json['created_by'] != null
+        ? UserGlobal.fromJson(json['created_by'])
+        : null;
     pollModel = json['pole_question'] != null
         ? GlobalPollModel.fromJson(json['pole_question'])
         : null;

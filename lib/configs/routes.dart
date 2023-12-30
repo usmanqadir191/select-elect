@@ -720,11 +720,9 @@ class Routes {
       )),
     ),
     GetPage(
-        name: routeIssuesScreen,
-        page: () => const TKDismiss(IssueScreen()),
-        binding: BindingsBuilder(() {
-          Get.lazyPut<IssuesController>(() => IssuesController());
-        })),
+      name: routeIssuesScreen,
+      page: () => const TKDismiss(IssueScreen()),
+    ),
     GetPage(
       name: routeViewIssue,
       page: () => TKDismiss(ViewIssueScreen(

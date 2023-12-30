@@ -488,7 +488,8 @@ class ApiHelper {
       int? perPage,
       bool? isGeneral,
       int? isPublic = 0,
-      int? isPrivate = 0}) {
+      int? isPrivate = 0,
+      int? issueId}) {
     Map<String, String> params = {};
     params.addAll(newsFeedParams);
     if (page != null) {
@@ -503,11 +504,14 @@ class ApiHelper {
     if (id != null) {
       params.addAll({"user_id": "$id"});
     }
-    if (isPublic == 1) {
+    if (isPublic == 1 && issueId == null) {
       params.addAll({"is_public": "1"});
     }
-    if (isPrivate == 1) {
+    if (isPrivate == 1 && issueId == null) {
       params.addAll({"is_private": "1"});
+    }
+    if (issueId != null) {
+      params.addAll({"issue_id": issueId.toString()});
     }
     return params;
   }

@@ -50,6 +50,12 @@ class HomeRepository extends ApiHelper {
         "status": createPostModel.postPrivacy?.name ?? "",
         "user_id": createPostModel.typeId.toString(),
       };
+      if (createPostModel.globalIssueModel != null) {
+        fields.addAll({
+          "issue_id":
+              createPostModel.globalIssueModel!.page!.user!.id!.toString()
+        });
+      }
 
       if (createPostModel.isPoll == false) {
         fields.addAll({

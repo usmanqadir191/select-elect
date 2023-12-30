@@ -62,13 +62,9 @@ class CommonApiController extends GetxController implements GetxService {
     if (oldIndex < newIndex) {
       newIndex = newIndex - 1;
     }
-    log("old index: $oldIndex");
-    log("new index: $newIndex");
     if (isGeneral!) {
       final PositionOnIssueLocal item = positionOnIssues.removeAt(oldIndex);
-      log("general issues length before adding${positionOnIssues.length}");
       positionOnIssues.insert(newIndex, item);
-      log("general issues length before adding${positionOnIssues.length}");
     }
     List<PositionOnIssueLocal> issues = [];
     positionOnIssues.first.isOpened = true;
@@ -87,6 +83,32 @@ class CommonApiController extends GetxController implements GetxService {
     }
     reorderTheIssues(issues);
     update();
+  }
+
+  ///updateIssuesToMainProfileDetails
+  ///
+  updateMainProfileDetailIssues(List<PositionOnIssueLocal> issues) {
+    ///updating politician issues
+    if (Get.isRegistered<PoliticianController>()) {
+      PoliticianController politicianController =
+          Get.find<PoliticianController>();
+      politicianController.politicianDetailList.every((element) {
+        if (element.pageId == pageId) {
+          element.politicianDetailModel.page?.Issues = issues;
+          politicianController.update();
+        }
+        return true;
+      });
+    }
+
+    ///updating party issues
+    if (Get.isRegistered<PartyController>()) {
+      PartyController partyController = Get.find<PartyController>();
+      if (partyController.partyDetail?.page?.id == pageId) {
+        partyController.partyDetail?.page?.Issues = issues;
+        partyController.update();
+      }
+    }
   }
 
   ///updateIssuesListing function
@@ -363,6 +385,7 @@ class CommonApiController extends GetxController implements GetxService {
         positionOnIssues
             .add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
         positionOnIssues.first.isOpened = true;
+        updateMainProfileDetailIssues(positionOnIssues);
         positionOnIssueLocal =
             PositionOnIssueLocal(description: IssueDescription()).obs;
         positionOnIssueLocal?.value.description?.description = null;
@@ -410,7 +433,7 @@ class CommonApiController extends GetxController implements GetxService {
         positionOnIssueLocal =
             PositionOnIssueLocal(description: IssueDescription()).obs;
         positionOnIssueLocal?.value.description?.description = null;
-        updatePositionOnIssuesLocally(positionOnIssue.id, generalResponseModel);
+        updateMainProfileDetailIssues(positionOnIssues);
         positionOnIssueLocal =
             PositionOnIssueLocal(description: IssueDescription()).obs;
         Util.dismiss();
@@ -450,6 +473,7 @@ class CommonApiController extends GetxController implements GetxService {
         if (positionOnIssues.isNotEmpty) {
           positionOnIssues.first.isOpened = true;
         }
+        updateMainProfileDetailIssues(positionOnIssues);
         update();
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
@@ -510,6 +534,13 @@ class CommonApiController extends GetxController implements GetxService {
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
+        update();
+        positionOnIssues.every((element) {
+          element.isOpened = false;
+          return true;
+        });
+        positionOnIssues.first.isOpened = true;
+        updateMainProfileDetailIssues(positionOnIssues);
         update();
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
@@ -595,11 +626,15 @@ class CommonApiController extends GetxController implements GetxService {
       {bool? updatePage = false,
       pageNumber = 1,
       bool? isGeneral = false,
-      int? isPublic = 0}) async {
+      int? isPublic = 0,
+      int? issueId}) async {
     try {
       GeneralResponseModel? generalResponseModel = await UserRepository()
           .getMyTimeLineListing(id,
-              page: pageNumber, isGeneral: isGeneral, isPublic: isPublic);
+              page: pageNumber,
+              isGeneral: isGeneral,
+              isPublic: isPublic,
+              issueId: issueId);
       if (generalResponseModel?.status?.success == true) {
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
@@ -821,80 +856,6 @@ class CommonApiController extends GetxController implements GetxService {
       Util.dismiss();
     }
     return null;
-  }
-
-  void updatePositionOnIssuesLocally(
-      int? positionOnIssueId, GeneralResponseModel generalResponseModel) {
-    if (Get.isRegistered<PoliticianController>()) {
-      Get.find<PoliticianController>()
-          .politicianDetailList
-          .last
-          .politicianDetailModel
-          .page
-          ?.Issues ??= [];
-      int? index = Get.find<PoliticianController>()
-          .politicianDetailList
-          .last
-          .politicianDetailModel
-          .page
-          ?.Issues
-          ?.indexWhere((element) => element.id == positionOnIssueId);
-      if (index != null && index != -1) {
-        Get.find<PoliticianController>()
-            .politicianDetailList
-            .last
-            .politicianDetailModel
-            .page
-            ?.Issues
-            ?.removeAt(index);
-        Get.find<PoliticianController>()
-            .politicianDetailList
-            .last
-            .politicianDetailModel
-            .page
-            ?.Issues
-            ?.insert(index,
-                PositionOnIssueLocal.fromJson(generalResponseModel.data));
-      } else {
-        Get.find<PoliticianController>()
-            .politicianDetailList
-            .last
-            .politicianDetailModel
-            .page
-            ?.Issues
-            ?.add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
-      }
-      Get.find<PoliticianController>().update();
-    } else if (pageType == PageTypeEnums.Political_Party) {
-      if (Get.isRegistered<PartyController>()) {
-        Get.find<PartyController>().partyDetail?.page?.Issues ??= [];
-        int? index = Get.find<PartyController>()
-            .partyDetail
-            ?.page
-            ?.Issues
-            ?.indexWhere((element) => element.id == positionOnIssueId);
-        if (index != null && index != -1) {
-          Get.find<PartyController>()
-              .partyDetail
-              ?.page
-              ?.Issues
-              ?.removeAt(index);
-          Get.find<PartyController>()
-              .partyDetail
-              ?.page
-              ?.Issues
-              ?.insert(index,
-                  PositionOnIssueLocal.fromJson(generalResponseModel.data));
-        } else {
-          Get.find<PartyController>()
-              .partyDetail
-              ?.page
-              ?.Issues
-              ?.add(PositionOnIssueLocal.fromJson(generalResponseModel.data));
-        }
-        Get.find<PartyController>().update();
-      }
-    }
   }
 
   ///delete media request function

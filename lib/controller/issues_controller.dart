@@ -13,7 +13,8 @@ import 'package:select_elect/repositories/issues_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
 class IssuesController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+    with GetSingleTickerProviderStateMixin
+    implements GetxService {
   RxInt selectIssueFilter = 0.obs;
   RxInt currentStep = 1.obs;
   TabController? tabController;
@@ -85,7 +86,8 @@ class IssuesController extends GetxController
         .getTimelineRequestForAllTypeOfPages(userId,
             pageNumber: updatePage!
                 ? issueDetailsList.last.issueTimelinePagination.currentPage! + 1
-                : issueDetailsList.last.issueTimelinePagination.currentPage!);
+                : issueDetailsList.last.issueTimelinePagination.currentPage!,
+            issueId: userId);
     if (generalResponseModel?.status?.success == true) {
       if (updatePage) {
         issueDetailsList.last.issueTimeline ??= [];

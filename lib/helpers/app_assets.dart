@@ -63,7 +63,7 @@ class AppAssets {
 
   ///bottomNav
   static const homeFilled = "${assetsIcon}homeFilled.svg";
-  static const homeBorder = "${assetsIcon}home_Border.svg";
+  static const homeBorder = "${assetsIcon}home_border.svg";
   static const exploreFilled = "${assetsIcon}explore_filled.svg";
   static const exploreBorder = "${assetsIcon}explore_border.svg";
   static const bellFilled = "${assetsIcon}bell_filled.svg";

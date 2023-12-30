@@ -98,7 +98,6 @@ class Page {
       Issues ??= [];
       Issues = List<PositionOnIssueLocal>.from(
           json['issues'].map((e) => PositionOnIssueLocal.fromJson(e))).toList();
-      log("issues length:${Issues?.length}");
       if (Issues?.isNotEmpty ?? false) {
         Issues!.sort((issueFirst, issueSecond) => issueFirst
             .positionIssueOrder!.orderId!

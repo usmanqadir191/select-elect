@@ -4,7 +4,7 @@ class GlobalPaginationModel {
   GlobalPaginationModel({
     this.currentPage = 1,
     this.from,
-    this.lastPage,
+    this.lastPage=1,
     this.links,
     this.path,
     this.perPage = 10,

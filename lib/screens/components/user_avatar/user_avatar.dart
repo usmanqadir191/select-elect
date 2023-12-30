@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -69,7 +71,7 @@ class _UserAvatarState extends State<UserAvatar> {
                 : null,
           ),
         ),
-        if (widget.userImagePath != null && widget.userErrorText != null)
+        if (widget.userImagePath != null || widget.userErrorText != null)
           Container(
             decoration: const BoxDecoration(
                 color: AppColors.white, shape: BoxShape.circle),
@@ -77,8 +79,8 @@ class _UserAvatarState extends State<UserAvatar> {
               padding: const EdgeInsets.all(1.0),
               child: CircleAvatar(
                 radius: 10.h,
-                backgroundColor: AppColors.secondary100,
-                foregroundColor: AppColors.statesError100,
+                backgroundColor: AppColors.statesSuccess100,
+                foregroundColor: AppColors.secondary100,
                 onForegroundImageError: (object, trace) {
                   setState(() {
                     showUserText = true;

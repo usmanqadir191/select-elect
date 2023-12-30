@@ -128,6 +128,7 @@ String? getFirstLetterOfNames(String firstName, String lastName) {
   if (lastName.isNotEmpty) {
     shortName = shortName + lastName[0].toUpperCase();
   }
+  log("short name => ${shortName}");
   return shortName;
 }
 
@@ -650,7 +651,8 @@ final calenderThemeData = ThemeData().copyWith(
         primary: AppColors.primary,
         onPrimary: AppColors.white,
         onSurface: AppColors.generalPrimary,
-        background: AppColors.white, //correct
+        background: AppColors.white,
+        //correct
         onBackground: AppColors.white));
 
 closeKeyBoard(BuildContext context) {

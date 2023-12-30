@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/states_models/_endorsement.dart';
@@ -16,13 +17,20 @@ class ProfileStatisticsModel {
   int? volunteeredCount = 0;
   int? volunteersCount = 0;
   int? likesCount = 0;
+  int index;
   List<UserGlobal>? followers;
   List<UserGlobal>? followings;
   List<Follower>? likings;
   List<Follower>? likers;
   List<EndorsementModel>? endorsements;
-
-  // List<Endorsement>? endorsementList;
+  ScrollController followersScrollController = ScrollController();
+  ScrollController followingsScrollController = ScrollController();
+  ScrollController endorsementsScrollController = ScrollController();
+  ScrollController endorsedScrollController = ScrollController();
+  ScrollController volunteeredScrollController = ScrollController();
+  ScrollController volunteersScrollController = ScrollController();
+  ScrollController likersScrollController = ScrollController();
+  ScrollController likingsScrollController = ScrollController();
   List<EndorsedModel>? endorsedListing;
   List<EndorsementModel>? endorsedList;
   List<GlobalVolunteers>? volunteersListing;
@@ -30,14 +38,14 @@ class ProfileStatisticsModel {
   int? userId;
   int? pageId;
   PageTypeEnums pageType;
-  GlobalPaginationModel? followersPagination = GlobalPaginationModel();
-  GlobalPaginationModel? likersPagination = GlobalPaginationModel();
-  GlobalPaginationModel? likingsPagination = GlobalPaginationModel();
-  GlobalPaginationModel? followingsPagination = GlobalPaginationModel();
-  GlobalPaginationModel? endorsementsPagination = GlobalPaginationModel();
-  GlobalPaginationModel? endorsedPagination = GlobalPaginationModel();
-  GlobalPaginationModel? volunteersPagination = GlobalPaginationModel();
-  GlobalPaginationModel? volunteeredPagination = GlobalPaginationModel();
+  GlobalPaginationModel? followersPagination;
+  GlobalPaginationModel? likersPagination;
+  GlobalPaginationModel? likingsPagination;
+  GlobalPaginationModel? followingsPagination;
+  GlobalPaginationModel? endorsementsPagination;
+  GlobalPaginationModel? endorsedPagination;
+  GlobalPaginationModel? volunteersPagination;
+  GlobalPaginationModel? volunteeredPagination;
 
   ProfileStatisticsModel({
     this.followersCount = 0,
@@ -51,6 +59,9 @@ class ProfileStatisticsModel {
     this.followings,
     this.likings,
     this.likers,
+    required this.index,
+    this.pageId,
+    required this.userId,
     this.endorsements,
     this.endorsedListing,
     this.endorsedList,
@@ -65,5 +76,11 @@ class ProfileStatisticsModel {
     this.endorsedPagination,
     this.volunteersPagination,
     this.volunteeredPagination,
+    required this.followersScrollController,
+    required this.followingsScrollController,
+    required this.endorsementsScrollController,
+    required this.endorsedScrollController,
+    required this.likersScrollController,
+    required this.likingsScrollController,
   });
 }

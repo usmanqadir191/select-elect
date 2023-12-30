@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -175,6 +177,21 @@ class NewsFeedWidget extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
+                                    if (globalTimelineModel?.createdBy != null)
+                                      Text(
+                                        globalTimelineModel!
+                                                .createdBy!.firstName! +
+                                            (globalTimelineModel!
+                                                        .createdBy!.lastName !=
+                                                    null
+                                                ? " ${globalTimelineModel!.createdBy!.lastName ?? ""} • "
+                                                : ""),
+                                        style: AppTextStyle.captionRegular
+                                            .copyWith(
+                                                fontSize: 12.sp,
+                                                color:
+                                                    AppColors.generalSecondary),
+                                      ),
                                     Text(
                                       postTimeFormat(globalTimelineModel
                                               ?.updatedAt ??

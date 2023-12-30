@@ -1,4 +1,5 @@
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 
@@ -15,6 +16,7 @@ class CreatePostModel {
   List<LocalPostMediaModel>? postMedia;
   List<Medias>? previousMedia;
   String? pollQuestion;
+  GlobalIssueModel? globalIssueModel;
   String? pollExpirationDate;
   String? pollExpirationTime;
   List<String>? pollAnswers;
@@ -32,6 +34,7 @@ class CreatePostModel {
       this.postMedia,
       this.previousMedia,
       this.pollQuestion,
+      this.globalIssueModel,
       this.pollAnswers,
       this.pollExpirationDate,
       this.pollExpirationTime});

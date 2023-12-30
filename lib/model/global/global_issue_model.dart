@@ -1,4 +1,6 @@
 import 'package:select_elect/model/global/page.dart';
+import 'package:select_elect/model/local/issue_description.dart';
+import 'package:select_elect/model/local/position_issue_order.dart';
 
 class GlobalIssueModel {
   GlobalIssueModel({
@@ -10,6 +12,8 @@ class GlobalIssueModel {
     this.page,
     this.createdBy,
     this.updatedBy,
+    this.positionIssueOrder,
+    this.issueDescription,
   });
 
   GlobalIssueModel.fromJson(dynamic json) {
@@ -21,6 +25,21 @@ class GlobalIssueModel {
     page = json['page'] != null ? Page.fromJson(json['page']) : null;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
+    if (json['position_description'] != null &&
+        json['position_description'].runtimeType == List) {
+      issueDescription =
+          IssueDescription.fromJson(json['position_description']);
+    } else if (json['position_issue_description'] != null &&
+        json['position_issue_description'].runtimeType == List) {
+      if (json['position_issue_description'].isNotEmpty) {
+        issueDescription =
+            IssueDescription.fromJson(json['position_issue_description'][0]);
+      }
+    }
+    if (json['position_issue_order'] != null) {
+      positionIssueOrder =
+          PositionIssueOrder.fromJson(json['position_issue_order']);
+    }
   }
 
   num? id;
@@ -31,6 +50,8 @@ class GlobalIssueModel {
   Page? page;
   num? createdBy;
   num? updatedBy;
+  PositionIssueOrder? positionIssueOrder;
+  IssueDescription? issueDescription;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

@@ -5,6 +5,7 @@ import 'package:select_elect/model/global/timeline_models/global_timeline_model.
 
 class IssueDetailHistoryModel {
   int index;
+  bool? isDescriptionExpended;
   GlobalIssueModel? issueDetails;
   List<GlobalTimelineModel>? issueTimeline;
   ScrollController issueTimelineScrollCon = ScrollController();
@@ -12,6 +13,7 @@ class IssueDetailHistoryModel {
 
   IssueDetailHistoryModel({
     required this.index,
+    this.isDescriptionExpended = false,
     this.issueDetails,
     this.issueTimeline,
     required this.issueTimelineScrollCon,

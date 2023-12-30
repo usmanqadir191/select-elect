@@ -50,26 +50,33 @@ class StatesController extends GetxController {
   ///on in it
   @override
   onInit() {
-    addListenerToFollowersListing();
-    addListenerToFollowingsListing();
-    addListenerToEndorsedListing();
-    addListenerToEndorsementsListing();
-    addListenerToLikersListing();
-    addListenerToLikingsListing();
     super.onInit();
   }
 
   ///update states total count of a user/voter
   ///
   updateUserStatesTotalCount(UserGlobal userGlobal, PageTypeEnums pageType) {
-    ProfileStatisticsModel profileStatisticsModel =
-        ProfileStatisticsModel(pageType: pageType);
+    ProfileStatisticsModel profileStatisticsModel = ProfileStatisticsModel(
+      pageType: pageType,
+      userId: userGlobal.id,
+      index: statisticsData.length,
+      pageId: null,
+      followersScrollController: ScrollController(),
+      followingsScrollController: ScrollController(),
+      endorsementsScrollController: ScrollController(),
+      endorsedScrollController: ScrollController(),
+      likersScrollController: ScrollController(),
+      likingsScrollController: ScrollController(),
+    );
     profileStatisticsModel.followersCount = userGlobal.followersCount ?? 0;
-
     profileStatisticsModel.followingsCount = userGlobal.followingsCount ?? 0;
     profileStatisticsModel.endorsedCount = userGlobal.endorsedCount ?? 0;
     profileStatisticsModel.volunteeredCount = userGlobal.volunteeredCount ?? 0;
     statisticsData.add(profileStatisticsModel);
+    addListenerToFollowersListing(statisticsData.length - 1);
+    addListenerToFollowingsListing(statisticsData.length - 1);
+    addListenerToEndorsedListing(statisticsData.length - 1);
+    addListenerToVolunteeredListing(statisticsData.length - 1);
     update();
   }
 
@@ -89,8 +96,17 @@ class StatesController extends GetxController {
   ///
   updatePageStatesTotalCount(page.Page page, PageTypeEnums pageType) {
     log("count--->${page.volunteersCount}");
-    ProfileStatisticsModel profileStatisticsModel =
-        ProfileStatisticsModel(pageType: pageType);
+    ProfileStatisticsModel profileStatisticsModel = ProfileStatisticsModel(
+      pageType: pageType,
+      index: statisticsData.length,
+      userId: page.user!.id!,
+      followersScrollController: ScrollController(),
+      followingsScrollController: ScrollController(),
+      endorsementsScrollController: ScrollController(),
+      endorsedScrollController: ScrollController(),
+      likersScrollController: ScrollController(),
+      likingsScrollController: ScrollController(),
+    );
     profileStatisticsModel.followersCount = page.user?.followersCount ?? 0;
     profileStatisticsModel.followingsCount = page.user?.followingsCount ?? 0;
     profileStatisticsModel.endorsedCount = page.likesCount ?? 0;
@@ -99,6 +115,11 @@ class StatesController extends GetxController {
     profileStatisticsModel.endorsedCount = page.user?.endorsedCount ?? 0;
     profileStatisticsModel.volunteersCount = page.volunteersCount ?? 0;
     statisticsData.add(profileStatisticsModel);
+    addListenerToFollowersListing(statisticsData.length - 1);
+    addListenerToEndorsementsListing(statisticsData.length);
+    addListenerToEndorsedListing(statisticsData.length);
+    addListenerToLikersListing(statisticsData.length);
+    addListenerToVolunteersListing(statisticsData.length);
     update();
   }
 
@@ -160,7 +181,7 @@ class StatesController extends GetxController {
   ///
   ///function to add listener to followers listing
   ///
-  addListenerToFollowersListing() {
+  addListenerToFollowersListing(int index) {
     followersScrollController.addListener(() {
       if (followersScrollController.position.maxScrollExtent ==
           followersScrollController.position.pixels) {
@@ -177,7 +198,7 @@ class StatesController extends GetxController {
 
   ///function to add listener to followings listing
   ///
-  addListenerToFollowingsListing() {
+  addListenerToFollowingsListing(int index) {
     followingsScrollController.addListener(() {
       if (followingsScrollController.position.maxScrollExtent ==
           followingsScrollController.position.pixels) {
@@ -194,7 +215,7 @@ class StatesController extends GetxController {
 
   ///function to add listener to followings listing
   ///
-  addListenerToEndorsedListing() {
+  addListenerToEndorsedListing(int index) {
     endorsedScrollController.addListener(() {
       if (endorsedScrollController.position.maxScrollExtent ==
           endorsedScrollController.position.pixels) {
@@ -211,7 +232,7 @@ class StatesController extends GetxController {
 
   ///function to add listener to followings listing
   ///
-  addListenerToLikingsListing() {
+  addListenerToLikingsListing(int index) {
     likingsScrollController.addListener(() {
       if (likingsScrollController.position.maxScrollExtent ==
           likingsScrollController.position.pixels) {
@@ -228,7 +249,7 @@ class StatesController extends GetxController {
 
   ///function to add listener to volunteers listing
   ///
-  addListenerToVolunteersListing() {
+  addListenerToVolunteersListing(int index) {
     volunteersScrollController.addListener(() {
       if (volunteersScrollController.position.maxScrollExtent ==
           volunteersScrollController.position.pixels) {
@@ -245,7 +266,7 @@ class StatesController extends GetxController {
 
   ///function to add listener to volunteers listing
   ///
-  addListenerToVolunteeredListing() {
+  addListenerToVolunteeredListing(int index) {
     volunteeredScrollController.addListener(() {
       if (volunteeredScrollController.position.maxScrollExtent ==
           volunteeredScrollController.position.pixels) {
@@ -262,7 +283,7 @@ class StatesController extends GetxController {
 
   ///function to add listener to followings listing
   ///
-  addListenerToLikersListing() {
+  addListenerToLikersListing(int index) {
     likersScrollController.addListener(() {
       if (likersScrollController.position.maxScrollExtent ==
           likersScrollController.position.pixels) {
@@ -279,7 +300,7 @@ class StatesController extends GetxController {
 
   ///function to add listener to followings listing
   ///
-  addListenerToEndorsementsListing() {
+  addListenerToEndorsementsListing(int index) {
     endorsementsScrollController.addListener(() {
       if (endorsementsScrollController.position.maxScrollExtent ==
           endorsementsScrollController.position.pixels) {

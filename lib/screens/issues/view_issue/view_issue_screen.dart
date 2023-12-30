@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -15,6 +16,7 @@ import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_icon.dart';
+import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -80,6 +82,8 @@ class ViewIssueScreen extends StatelessWidget {
         ),
         floatingActionButton: GestureDetector(
           onTap: () {
+            Get.find<HomeController>().createPostModel.value.globalIssueModel =
+                issueController.issueDetailsList[index].issueDetails;
             Util().createPostOrPoll(
                 issueController
                     .issueDetailsList[index].issueDetails!.page!.user!.id!,
@@ -259,15 +263,49 @@ class ViewIssueScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Container(
-                    color: AppColors.background,
-                    padding:
-                        EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
-                    child: Text(
-                      "This page may contain issues like high cost of care, lack of insurance coverage, poor amenable mortality rates, lack of transparency etc",
-                      style: AppTextStyle.bodyNormalRegular,
+                  if (issueController.issueDetailsList[index].issueDetails
+                          ?.issueDescription?.description !=
+                      null)
+                    Container(
+                      width: Get.width,
+                      color: AppColors.background,
+                      padding:
+                          EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
+                      child: GeneralExpandableText(
+                        max: (issueController
+                                        .issueDetailsList[index]
+                                        .issueDetails!
+                                        .issueDescription
+                                        ?.description
+                                        ?.length ??
+                                    0) >
+                                150
+                            ? 0.4
+                            : 1,
+                        lessOnTap: () {
+                          issueController.issueDetailsList[index]
+                                  .isDescriptionExpended =
+                              !issueController.issueDetailsList[index]
+                                  .isDescriptionExpended!;
+                          issueController.update();
+                        },
+                        onTap: () {
+                          issueController.issueDetailsList[index]
+                                  .isDescriptionExpended =
+                              !issueController.issueDetailsList[index]
+                                  .isDescriptionExpended!;
+                          issueController.update();
+                        },
+                        isExpanded: issueController
+                            .issueDetailsList[index].isDescriptionExpended,
+                        text: issueController.issueDetailsList[index]
+                                .issueDetails?.issueDescription?.description ??
+                            "",
+                        lineHeight: 1.5,
+                        mainTextStyle: AppTextStyle.bodyNormalRegular,
+                        // seeTextStyle: AppTextStyle.bodyNormalRegular,
+                      ),
                     ),
-                  ),
                   WidgetSpacer(
                     height: 8.h,
                   ),
@@ -316,7 +354,9 @@ class ViewIssueScreen extends StatelessWidget {
                     ),
                   ),
                   ListView.builder(
-                      itemCount: 10,
+                      itemCount: issueController
+                              .issueDetailsList[index].issueTimeline?.length ??
+                          0,
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
                       padding: EdgeInsets.symmetric(vertical: 4.h),
@@ -325,12 +365,17 @@ class ViewIssueScreen extends StatelessWidget {
                           padding: EdgeInsets.symmetric(vertical: 4.h),
                           child: NewsFeedWidget(
                             index: index,
-                            isIssue: true,
+                            isIssue: false,
                             timelineTypeEnum: TimelineTypeEnums.IssueTimeline,
                             isLocked: false,
                             fromProfile: true,
-                            issueTxt: "Healthcare",
-                            title: index % 2 == 0 ? "Corry Skiner" : null,
+                            pageTypeEnums: PageTypeEnums.Issue,
+                            globalTimelineModel: issueController
+                                .issueDetailsList.last.issueTimeline![index],
+                            issueTxt: issueController
+                                .issueDetailsList.last.issueDetails?.title,
+                            title: issueController
+                                .issueDetailsList.last.issueDetails?.title,
                           ),
                         );
                       }),
