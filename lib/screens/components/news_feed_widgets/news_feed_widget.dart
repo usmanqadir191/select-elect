@@ -12,6 +12,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/post_statistics_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -329,6 +330,17 @@ class NewsFeedWidget extends StatelessWidget {
                                   PageTypeEnums.Business) {
                                 // Get.find<VendorController>()
                                 //     .onPageViewChange(page, globalTimelineModel);
+                                ///TODO of vendor timeline media page view
+                              } else if (pageTypeEnums ==
+                                  PageTypeEnums.Business) {
+                                Get.find<VendorController>().onPageViewChange(
+                                    page, globalTimelineModel);
+
+                                ///TODO of vendor timeline media page view
+                              } else if (pageTypeEnums == PageTypeEnums.Issue) {
+                                Get.find<IssuesController>().onPageViewChange(
+                                    page, globalTimelineModel);
+
                                 ///TODO of vendor timeline media page view
                               } else {
                                 Get.find<ProfileViewController>()

@@ -112,7 +112,8 @@ class UserFollowUnfollowReflectionFunctions {
   ///
   static reflectUnfollowFromPostCommentsLikesListing(
       UserGlobal user, UserGlobal response) {
-    if (Get.isRegistered<PostStatisticsController>()) {
+    if (Get.isRegistered<PostStatisticsController>() &&
+        Get.find<PostStatisticsController>().postStatisticsData.isNotEmpty) {
       PostStatisticsController postStatisticsController =
           Get.find<PostStatisticsController>();
       postStatisticsController.postStatisticsData.every((postStatisticsData) {
@@ -133,7 +134,8 @@ class UserFollowUnfollowReflectionFunctions {
   ///
   static reflectUnfollowFromPostSharersListing(
       UserGlobal user, UserGlobal response) {
-    if (Get.isRegistered<PostStatisticsController>()) {
+    if (Get.isRegistered<PostStatisticsController>() &&
+        Get.find<PostStatisticsController>().postStatisticsData.isNotEmpty) {
       PostStatisticsController postStatisticsController =
           Get.find<PostStatisticsController>();
       postStatisticsController.postStatisticsData.every((postStatisticsData) {
@@ -156,7 +158,8 @@ class UserFollowUnfollowReflectionFunctions {
       UserGlobal user, UserGlobal response,
       {isUnfollow = false}) {
     log("in followings listing");
-    if (Get.isRegistered<StatesController>()) {
+    if (Get.isRegistered<StatesController>() &&
+        Get.find<StatesController>().statisticsData.isNotEmpty) {
       StatesController statesController = Get.find<StatesController>();
       if (isUnfollow) {
         statesController.statisticsData.last.followings
@@ -173,7 +176,8 @@ class UserFollowUnfollowReflectionFunctions {
       UserGlobal user, UserGlobal response,
       {isUnfollow = false}) {
     log("in followings count");
-    if (Get.isRegistered<ProfileViewController>()) {
+    if (Get.isRegistered<ProfileViewController>() &&
+        Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
       ProfileViewController profileViewController =
           Get.find<ProfileViewController>();
       profileViewController.userProfileDetailsList.every((userProfile) {
@@ -191,7 +195,8 @@ class UserFollowUnfollowReflectionFunctions {
       });
       profileViewController.update();
     }
-    if (Get.isRegistered<StatesController>()) {
+    if (Get.isRegistered<StatesController>() &&
+        Get.find<StatesController>().statisticsData.isNotEmpty) {
       StatesController statesController = Get.find<StatesController>();
       statesController.statisticsData.every((statistics) {
         if (statistics.userId ==
@@ -213,7 +218,8 @@ class UserFollowUnfollowReflectionFunctions {
   static followUnFollowEffectOnFollowersList(
       UserGlobal user, UserGlobal response,
       {bool? isUnfollow = false}) {
-    if (Get.isRegistered<StatesController>()) {
+    if (Get.isRegistered<StatesController>() &&
+        Get.find<StatesController>().statisticsData.isNotEmpty) {
       StatesController statesController = Get.find<StatesController>();
       statesController.statisticsData.every((statistics) {
         statistics.followers?.every((element) {

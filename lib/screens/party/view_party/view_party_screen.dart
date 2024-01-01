@@ -56,14 +56,14 @@ class ViewPartyScreen extends StatelessWidget {
               PartyDrawer(
                 isPrivate: isPrivateView,
               ),
-            CommonIconButton(
-              svg: AppAssets.search,
-              onTap: () {
-                Get.toNamed(routeSearch);
-              },
-              showBorder: false,
-              padding: EdgeInsets.symmetric(horizontal: 6.w),
-            ),
+            // CommonIconButton(
+            //   svg: AppAssets.search,
+            //   onTap: () {
+            //     Get.toNamed(routeSearch);
+            //   },
+            //   showBorder: false,
+            //   padding: EdgeInsets.symmetric(horizontal: 6.w),
+            // ),
             CommonPopUpMenuButton(
               items: isPrivateView!
                   ? [

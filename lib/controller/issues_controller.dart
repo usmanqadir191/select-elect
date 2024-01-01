@@ -6,6 +6,7 @@ import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
@@ -79,14 +80,24 @@ class IssuesController extends GetxController
   ///function to decide either has to show created by or not
   ///
   bool isShowCreatedBy(int index, int issueId) {
-    log("id => ${issueId}");
     if (issueDetailsList.last.issueTimeline![index].user?.page != null &&
-        issueDetailsList.last.issueTimeline![index].issueId !=
-            issueId) {
+        issueDetailsList.last.issueTimeline![index].issueId != issueId) {
       return true;
     } else {
       return false;
     }
+  }
+
+  ///on page view change function
+  ///
+  onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel) {
+    int? index = issueDetailsList.last.issueTimeline!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
+    if (index != -1) {
+      issueDetailsList.last.issueTimeline?[index].currentVisibleMedia =
+          page + 1;
+    }
+    update();
   }
 
   ///function to go to issue detail screen
@@ -145,6 +156,38 @@ class IssuesController extends GetxController
         issueDetailsList.last.issueTimeline![index].likesCount =
             issueDetailsList.last.issueTimeline![index].likesCount! + 1;
       }
+      update();
+    }
+  }
+
+  ///like button On tap
+  ///
+  likeButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().likeRequest(
+            PageTypeEnums.Page.name,
+            issueDetailsList.last.issueDetails!.page!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      issueDetailsList.last.issueDetails?.page?.isLiked = true;
+      issueDetailsList.last.issueDetails?.page?.likesCount =
+          issueDetailsList.last.issueDetails?.page?.likesCount + 1;
+      update();
+    }
+  }
+
+  ///unlike button On tap
+  ///
+  unlikeButtonOnTap() async {
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().unlikeRequest(
+            PageTypeEnums.Page.name,
+            issueDetailsList.last.issueDetails!.page!.id!,
+            Get.find<UserController>().userModel.value.id!);
+    if (generalResponse?.status?.success == true) {
+      issueDetailsList.last.issueDetails?.page?.isLiked = false;
+      issueDetailsList.last.issueDetails?.page?.likesCount =
+          issueDetailsList.last.issueDetails?.page?.likesCount - 1;
       update();
     }
   }

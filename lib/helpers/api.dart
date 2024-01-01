@@ -258,7 +258,8 @@ class ApiHelper {
       changePassword: Uri.parse("$baseURL/$changePassword"),
       resetPassword: Uri.parse("$baseURL/$resetPassword"),
       isPhoneSignedUp: Uri.parse("$baseURL/$isPhoneSignedUp"),
-      uploadProfileBannerImages: Uri.parse("$baseURL/$uploadProfileBannerImages"),
+      uploadProfileBannerImages:
+          Uri.parse("$baseURL/$uploadProfileBannerImages"),
       deleteUserImages: Uri.parse("$baseURL/$deleteUserImages"),
       updateUserProfile: Uri.parse("$baseURL/$updateUserProfile"),
       addUserDevice: Uri.parse("$baseURL/$addUserDevice"),
@@ -270,14 +271,17 @@ class ApiHelper {
       getPoliticiansListing: Uri.parse("$baseURL/$getPoliticiansListing"),
       getPoliticianDetail: Uri.parse("$baseURL/$getPoliticianDetail"),
       updatePoliticianDetail: Uri.parse("$baseURL/$updatePoliticianDetail"),
-      addProfessionalExperience: Uri.parse("$baseURL/$addProfessionalExperience"),
-      updateProfessionalExperience: Uri.parse("$baseURL/$updateProfessionalExperience"),
+      addProfessionalExperience:
+          Uri.parse("$baseURL/$addProfessionalExperience"),
+      updateProfessionalExperience:
+          Uri.parse("$baseURL/$updateProfessionalExperience"),
       addEducation: Uri.parse("$baseURL/$addEducation"),
       updateEducationDetail: Uri.parse("$baseURL/$updateEducationDetail"),
       addVolunteerExperience: Uri.parse("$baseURL/$addVolunteerExperience"),
       updateVolunteer: Uri.parse("$baseURL/$updateVolunteer"),
       addPoliticalExperience: Uri.parse("$baseURL/$addPoliticalExperience"),
-      updatePoliticalExperience: Uri.parse("$baseURL/$updatePoliticalExperience"),
+      updatePoliticalExperience:
+          Uri.parse("$baseURL/$updatePoliticalExperience"),
       announceCandidacy: Uri.parse("$baseURL/$announceCandidacy"),
       deleteCandidacy: Uri.parse("$baseURL/$deleteCandidacy"),
       candidacyRelatedData: Uri.parse("$baseURL/$candidacyRelatedData"),
@@ -307,9 +311,12 @@ class ApiHelper {
 
       ///common end point uris
       ///
-      uploadProfileOrBannerImage: Uri.parse("$baseURL/$uploadProfileOrBannerImage"),
-      uploadVerificationDocument: Uri.parse("$baseURL/$uploadVerificationDocument"),
-      updateVerificationDocument: Uri.parse("$baseURL/$updateVerificationDocument"),
+      uploadProfileOrBannerImage:
+          Uri.parse("$baseURL/$uploadProfileOrBannerImage"),
+      uploadVerificationDocument:
+          Uri.parse("$baseURL/$uploadVerificationDocument"),
+      updateVerificationDocument:
+          Uri.parse("$baseURL/$updateVerificationDocument"),
       deletePage: Uri.parse("$baseURL/$deletePage"),
       removePageImages: Uri.parse("$baseURL/$removePageImages"),
       follow: Uri.parse("$baseURL/$follow"),
@@ -334,7 +341,8 @@ class ApiHelper {
       ///notification section api uris
       ///
       notificationsListing: Uri.parse("$baseURL/$notificationsListing"),
-      markAsReadUnReadNotification: Uri.parse("$baseURL/$markAsReadUnReadNotification"),
+      markAsReadUnReadNotification:
+          Uri.parse("$baseURL/$markAsReadUnReadNotification"),
       saveUserDevice: Uri.parse("$baseURL/$saveUserDevice"),
 
       ///position on issues repo
@@ -511,7 +519,12 @@ class ApiHelper {
   /// get custom states listing params
   ///
   getCustomStatesListingParams(
-      {int? page, int? perPage, String? action, String? type, int? id, String? actionType}) {
+      {int? page,
+      int? perPage,
+      String? action,
+      String? type,
+      int? id,
+      String? actionType}) {
     Map<String, String> params = {};
     params.addAll(followersListingDefaultParams);
     if (page != null) {
@@ -538,7 +551,8 @@ class ApiHelper {
   Map<String, String> getImageHeaders() {
     String token = Get.find<UserController>().token.value;
     return <String, String>{
-      "Content-Type": "multipart/form-data; boundary=<calculated when request is sent>",
+      "Content-Type":
+          "multipart/form-data; boundary=<calculated when request is sent>",
       "Accept": "*/*",
       // "Accept-Language": "en-US",
       "charset": "UTF-8",
@@ -709,7 +723,8 @@ class ApiHelper {
     return params;
   }
 
-  static getTopProductParam({String? businessId, bool? isPublic, String? inActiveProduct}) {
+  static getTopProductParam(
+      {String? businessId, bool? isPublic, String? inActiveProduct}) {
     Map<String, dynamic> params = {};
     if (businessId != null && businessId.isNotEmpty) {
       params.addAll({"business_id": businessId});
@@ -801,7 +816,11 @@ class ApiHelper {
   };
 
   static getDiscoverQueryParams(
-      {int? page, int? perPage, String? searchKeyword, String? pageType, bool? isGeneralSearch}) {
+      {int? page,
+      int? perPage,
+      String? searchKeyword,
+      String? pageType,
+      bool? isGeneralSearch}) {
     Map<String, dynamic> params = {};
     if (page != null) {
       params.addAll({"page": page.toString()});
@@ -960,7 +979,8 @@ class ApiHelper {
 
   ///get type request
   ///
-  Future<dynamic> get(String apiName, Uri uri, Map<String, String>? header) async {
+  Future<dynamic> get(
+      String apiName, Uri uri, Map<String, String>? header) async {
     log("Header = ${header ?? defaultHeader}");
     log("uri = ${header ?? uri}");
     bool internetAvailable = await internetAvailabilityCheck(false);
@@ -976,7 +996,10 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {"success": false, "message": jsonDecode(response.body)['message']}
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
           };
         } else {
           return null;
@@ -997,15 +1020,15 @@ class ApiHelper {
 
   ///put type request
   ///
-  Future<dynamic> put(
-      String apiName, Uri uri, Map<String, String>? header, Map<String, dynamic>? body) async {
+  Future<dynamic> put(String apiName, Uri uri, Map<String, String>? header,
+      Map<String, dynamic>? body) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
 
     if (internetAvailable) {
       try {
         log("body data => ${body.toString()}");
-        http.Response response =
-            await http.put(uri, headers: header ?? defaultHeader, body: jsonEncode(body));
+        http.Response response = await http.put(uri,
+            headers: header ?? defaultHeader, body: jsonEncode(body));
         log("API => Put => Link => ${uri.toString()}");
         log("API => Put => data => ${response.body}");
         bool responseGood = await responseIsGoodCheck(apiName, response);
@@ -1013,7 +1036,10 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {"success": false, "message": jsonDecode(response.body)['message']}
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
           };
         } else {
           return null;
@@ -1035,15 +1061,15 @@ class ApiHelper {
 
   ///path type request
   ///
-  Future<dynamic> patch(
-      String apiName, Uri uri, Map<String, String>? header, Map<String, dynamic>? body) async {
+  Future<dynamic> patch(String apiName, Uri uri, Map<String, String>? header,
+      Map<String, dynamic>? body) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
 
     if (internetAvailable) {
       try {
         log("body data => ${body.toString()}");
-        http.Response response =
-            await http.patch(uri, headers: header ?? defaultHeader, body: jsonEncode(body));
+        http.Response response = await http.patch(uri,
+            headers: header ?? defaultHeader, body: jsonEncode(body));
         log("API => Put => Link => ${uri.toString()}");
         log("API => Put => data => ${response.body}");
         bool responseGood = await responseIsGoodCheck(apiName, response);
@@ -1051,7 +1077,10 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {"success": false, "message": jsonDecode(response.body)['message']}
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
           };
         } else {
           return null;
@@ -1097,7 +1126,10 @@ class ApiHelper {
           return jsonDecode(responseData.body);
         } else if (jsonDecode(responseData.body)['message'] != null) {
           return {
-            "status": {"success": false, "message": jsonDecode(responseData.body)['message']}
+            "status": {
+              "success": false,
+              "message": jsonDecode(responseData.body)['message']
+            }
           };
         } else {
           return null;
@@ -1145,7 +1177,10 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {"success": false, "message": jsonDecode(response.body)['message']}
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+            }
           };
         } else {
           return null;
@@ -1165,8 +1200,12 @@ class ApiHelper {
     }
   }
 
-  Future<dynamic> profileBannerImageUpload(Uri uri, Map<String, String>? header, File? profileImage,
-      File? bannerImage, Map<String, String>? fieldsData) async {
+  Future<dynamic> profileBannerImageUpload(
+      Uri uri,
+      Map<String, String>? header,
+      File? profileImage,
+      File? bannerImage,
+      Map<String, String>? fieldsData) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
     if (internetAvailable) {
       try {
@@ -1222,7 +1261,10 @@ class ApiHelper {
     }
   }
 
-  Future<dynamic> createPostMultiPartRequest(Uri uri, Map<String, String>? header, List<File> files,
+  Future<dynamic> createPostMultiPartRequest(
+      Uri uri,
+      Map<String, String>? header,
+      List<File> files,
       Map<String, String>? fieldsData) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
     if (internetAvailable) {
@@ -1276,7 +1318,8 @@ class ApiHelper {
 
   ///function to check the response validation
   ///
-  Future<bool> responseIsGoodCheck(String apiName, http.Response response) async {
+  Future<bool> responseIsGoodCheck(
+      String apiName, http.Response response) async {
     if (response.statusCode == 404) {
       log("********* Response 404 *********");
       log(apiName);
@@ -1304,11 +1347,15 @@ class ApiHelper {
       return true;
     } else if (response.statusCode == 401 ||
         (jsonDecode(response.body) != null &&
-            GeneralResponseModel.fromJson(jsonDecode(response.body)).status?.code == "401")) {
+            GeneralResponseModel.fromJson(jsonDecode(response.body))
+                    .status
+                    ?.code ==
+                "401")) {
       log("********* Response 401 *********");
       log(apiName);
       log("${response.body}.");
-      if (Get.routing.current != routeSplash && Get.routing.current != routeOnBoarding) {
+      if (Get.routing.current != routeSplash &&
+          Get.routing.current != routeOnBoarding) {
         await Get.find<UserController>().logoutLocally();
         Get.offAllNamed(routeSplash);
         return false;
