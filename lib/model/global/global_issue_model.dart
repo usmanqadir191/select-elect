@@ -25,6 +25,7 @@ class GlobalIssueModel {
     page = json['page'] != null ? Page.fromJson(json['page']) : null;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
+    peopleCount = json['users_count'] ?? 0;
     if (json['position_description'] != null &&
         json['position_description'].runtimeType == List) {
       issueDescription =
@@ -50,6 +51,7 @@ class GlobalIssueModel {
   Page? page;
   num? createdBy;
   num? updatedBy;
+  int? peopleCount;
   PositionIssueOrder? positionIssueOrder;
   IssueDescription? issueDescription;
 
@@ -65,6 +67,7 @@ class GlobalIssueModel {
     }
     map['created_by'] = createdBy;
     map['updated_by'] = updatedBy;
+    map['users_count'] = peopleCount;
     return map;
   }
 }

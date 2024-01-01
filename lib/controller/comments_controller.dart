@@ -6,6 +6,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -388,6 +389,8 @@ class CommentsController extends GetxController {
     commentEffectOnNewsFeedTimeline(postId, isDeleted: true);
     commentEffectOnBusinessTimeline(postId, isDeleted: true);
     deleteCommentEffectOnEventTimeline(postId, isDeleted: true);
+    deleteCommentEffectOnEventTimeline(postId, isDeleted: true);
+    deleteCommentEffectOnIssueTimeline(postId, isDeleted: true);
   }
 
   ///add comment effect on politician timeline's post
@@ -432,6 +435,33 @@ class CommentsController extends GetxController {
         }
       }
       eventController.update();
+    }
+  }
+
+  ///delete comment effect on issue's timeline's post
+  ///
+  deleteCommentEffectOnIssueTimeline(postId, {bool? isDeleted = false}) {
+    if (Get.isRegistered<IssuesController>() &&
+        Get.find<IssuesController>().issueDetailsList.isNotEmpty) {
+      IssuesController issueController = Get.find<IssuesController>();
+      int? index = issueController.issueDetailsList.last.issueTimeline
+          ?.indexWhere((element) => element.id == postId);
+      if (index != null && index != -1) {
+        if (isDeleted == true) {
+          issueController.issueDetailsList.last.issueTimeline?[index]
+              .commentsCount = (issueController.issueDetailsList.last
+                      .issueTimeline?[index].commentsCount ??
+                  0) -
+              1;
+        } else {
+          issueController.issueDetailsList.last.issueTimeline?[index]
+              .commentsCount = (issueController.issueDetailsList.last
+                      .issueTimeline?[index].commentsCount ??
+                  0) +
+              1;
+        }
+      }
+      issueController.update();
     }
   }
 
@@ -541,27 +571,27 @@ class CommentsController extends GetxController {
   ///add comment effect on event's timeline's post
   ///
   commentEffectOnEventTimeline(postId, {bool? isDeleted = false}) {
-    if (Get.isRegistered<EventController>() &&
-        Get.find<EventController>().eventsDetails.isNotEmpty) {
-      EventController eventController = Get.find<EventController>();
-      int? index = eventController.eventsDetails.last.eventTimeline
+    if (Get.isRegistered<IssuesController>() &&
+        Get.find<IssuesController>().issueDetailsList.isNotEmpty) {
+      IssuesController issuesController = Get.find<IssuesController>();
+      int? index = issuesController.issueDetailsList.last.issueTimeline
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
         if (isDeleted == true) {
-          eventController.eventsDetails.last.eventTimeline![index]
-              .commentsCount = (eventController
-                      .eventsDetails.last.eventTimeline?[index].commentsCount ??
+          issuesController.issueDetailsList.last.issueTimeline![index]
+              .commentsCount = (issuesController.issueDetailsList.last
+                      .issueTimeline![index].commentsCount ??
                   0) -
               1;
         } else {
-          eventController.eventsDetails.last.eventTimeline?[index]
-              .commentsCount = (eventController
-                      .eventsDetails.last.eventTimeline?[index].commentsCount ??
+          issuesController.issueDetailsList.last.issueTimeline![index]
+              .commentsCount = (issuesController.issueDetailsList.last
+                      .issueTimeline![index].commentsCount ??
                   0) +
               1;
         }
       }
-      eventController.update();
+      issuesController.update();
     }
   }
 }

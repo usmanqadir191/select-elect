@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -14,13 +15,14 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_icon.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
+import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
+import 'package:select_elect/screens/home/polls/sampl_poll.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -88,7 +90,8 @@ class ViewIssueScreen extends StatelessWidget {
                 issueController
                     .issueDetailsList[index].issueDetails!.page!.user!.id!,
                 PageTypeEnums.Issue,
-                TimelineTypeEnums.IssueTimeline);
+                TimelineTypeEnums.IssueTimeline,
+                isIssue: true);
           },
           child: Container(
             height: 56.w,
@@ -209,7 +212,9 @@ class ViewIssueScreen extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        "3.4k",
+                                        issueController.issueDetailsList.last
+                                            .issueDetails!.peopleCount!
+                                            .toString(),
                                         style: AppTextStyle.bodyNormalBold
                                             .copyWith(
                                                 fontSize: 16.sp,
@@ -318,35 +323,50 @@ class ViewIssueScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           ClipOval(
-                            child: CustomCachedNetworkImage(
-                              imgUrl:
-                                  'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGh1bWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60',
-                              height: 40.w,
-                              width: 40.w,
+                            child: UserAvatar(
+                              imagePath: Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .profileImage ??
+                                  "",
+                              imageType: "network",
+                              errorText: getFirstLetterOfNames(
+                                  Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .firstName!,
+                                  Get.find<UserController>()
+                                      .userModel
+                                      .value
+                                      .lastName!),
+                              radius: 20.h,
                             ),
                           ),
                           WidgetSpacer(
                             width: 12.w,
                           ),
                           Expanded(
-                            child: GestureDetector(
+                            child: CommonTextFieldNewWithLabel(
+                              showLabel: false,
+                              borderRadius: 80.r,
+                              enabled: true,
+                              readOnly: true,
+                              hintText: AppTexts.writeRelatedToIssue,
                               onTap: () {
-                                // Get.toNamed(routeCreatePost);
+                                Get.find<HomeController>()
+                                        .createPostModel
+                                        .value
+                                        .globalIssueModel =
+                                    issueController
+                                        .issueDetailsList[index].issueDetails;
+                                Util().createPostOrPoll(
+                                    issueController.issueDetailsList[index]
+                                        .issueDetails!.page!.user!.id!,
+                                    PageTypeEnums.Issue,
+                                    TimelineTypeEnums.IssueTimeline,
+                                    isIssue: true);
                               },
-                              child: CommonTextFieldNewWithLabel(
-                                showLabel: false,
-                                borderRadius: 80.r,
-                                enabled: false,
-                                hintText: AppTexts.writeRelatedToIssue,
-                                onSaved: (value) {
-                                  ///TODO of search on saved
-                                },
-                                validator: (value) {
-                                  ///TODO of write related to issue validator
-                                  return null;
-                                },
-                                outerLabelText: '',
-                              ),
+                              outerLabelText: '',
                             ),
                           )
                         ],
@@ -369,13 +389,36 @@ class ViewIssueScreen extends StatelessWidget {
                             timelineTypeEnum: TimelineTypeEnums.IssueTimeline,
                             isLocked: false,
                             fromProfile: true,
+                            showCreatedBy: issueController.isShowCreatedBy(
+                                index,
+                                issueController.issueDetailsList.last
+                                    .issueTimeline![index].user!.id!),
                             pageTypeEnums: PageTypeEnums.Issue,
                             globalTimelineModel: issueController
                                 .issueDetailsList.last.issueTimeline![index],
-                            issueTxt: issueController
-                                .issueDetailsList.last.issueDetails?.title,
-                            title: issueController
-                                .issueDetailsList.last.issueDetails?.title,
+                            title: issueController.getTitleForIssuePost(index),
+                            captionReadLessOnTap: () {
+                              issueController.issueDetailsList.last
+                                  .issueTimeline![index].isExpanded = false;
+                              issueController.update();
+                            },
+                            isLiked: issueController.issueDetailsList.last
+                                .issueTimeline![index].isLiked,
+                            likeOnTap: () {
+                              issueController.likeUnlikeAPost(
+                                  issueController.issueDetailsList.last
+                                      .issueTimeline![index].id!,
+                                  index);
+                            },
+                            captionReadMoreOnTap: () {
+                              issueController.issueDetailsList.last
+                                  .issueTimeline![index].isExpanded = true;
+                              issueController.update();
+                            },
+                            onVote: (PollOption option) {
+                              issueController.voteOnAnIssueTimelinePost(
+                                  index, option);
+                            },
                           ),
                         );
                       }),

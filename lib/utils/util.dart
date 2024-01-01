@@ -3351,7 +3351,8 @@ class Util {
   }
 
   void createPostOrPoll(
-      int typeId, PageTypeEnums type, TimelineTypeEnums timelineTypeEnum) {
+      int typeId, PageTypeEnums type, TimelineTypeEnums timelineTypeEnum,
+      {bool? isIssue = false}) {
     Get.bottomSheet(
       ignoreSafeArea: false,
       isDismissible: true,
@@ -3420,38 +3421,39 @@ class Util {
                   ),
                 ),
               ),
-              GestureDetector(
-                onTap: () {
-                  Get.back();
-                  HomeController homeController = Get.find<HomeController>();
-                  // homeController.createPostModel.value.typeId =
-                  //     Get.find<UserController>().userModel.value.id!;
-                  homeController.createPostModel.value.typeId = typeId;
-                  homeController.createPostModel.value.type =
-                      PageTypeEnums.User;
-                  homeController.createPostModel.value.pageType = type;
-                  homeController.createPostModel.value.isPoll = true;
-                  homeController.update();
-                  Get.toNamed(routeCreatePolls);
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16.h),
-                  child: Row(
-                    children: [
-                      SvgPicture.asset(
-                        AppAssets.pollsSvg,
-                      ),
-                      WidgetSpacer(
-                        width: 16.w,
-                      ),
-                      Text(
-                        AppTexts.poll,
-                        style: AppTextStyle.bodyNormalRegular,
-                      )
-                    ],
+              if (!isIssue!)
+                GestureDetector(
+                  onTap: () {
+                    Get.back();
+                    HomeController homeController = Get.find<HomeController>();
+                    // homeController.createPostModel.value.typeId =
+                    //     Get.find<UserController>().userModel.value.id!;
+                    homeController.createPostModel.value.typeId = typeId;
+                    homeController.createPostModel.value.type =
+                        PageTypeEnums.User;
+                    homeController.createPostModel.value.pageType = type;
+                    homeController.createPostModel.value.isPoll = true;
+                    homeController.update();
+                    Get.toNamed(routeCreatePolls);
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16.h),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          AppAssets.pollsSvg,
+                        ),
+                        WidgetSpacer(
+                          width: 16.w,
+                        ),
+                        Text(
+                          AppTexts.poll,
+                          style: AppTextStyle.bodyNormalRegular,
+                        )
+                      ],
+                    ),
                   ),
                 ),
-              ),
               WidgetSpacer(
                 height: Platform.isIOS ? 28.h : 15.h,
               )

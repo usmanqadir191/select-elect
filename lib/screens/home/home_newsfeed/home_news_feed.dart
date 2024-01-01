@@ -109,10 +109,13 @@ class HomeNewsFeed extends StatelessWidget {
                     Container(
                       decoration: const BoxDecoration(
                         color: AppColors.background,
-                        boxShadow: [BoxShadow(offset: Offset(0, 1),color: AppColors.generalBG,
-                          blurRadius: 0.5,
-                          spreadRadius: 0.4
-                        )],
+                        boxShadow: [
+                          BoxShadow(
+                              offset: Offset(0, 1),
+                              color: AppColors.generalBG,
+                              blurRadius: 0.5,
+                              spreadRadius: 0.4)
+                        ],
                       ),
                       child: Padding(
                         padding: EdgeInsets.symmetric(
@@ -185,7 +188,9 @@ class HomeNewsFeed extends StatelessWidget {
                                 refreshOnTap: () async {
                                   homeController.newsFeedListing = null;
                                   homeController.update();
-                                  await homeController.getNewsFeedListingRequest(updatePage: false);
+                                  await homeController
+                                      .getNewsFeedListingRequest(
+                                          updatePage: false);
                                 },
                               ),
                             )),
@@ -211,6 +216,7 @@ class HomeNewsFeed extends StatelessWidget {
                                   child: NewsFeedWidget(
                                     index: index,
                                     fromProfile: false,
+                                    showCreatedBy: true,
                                     timelineTypeEnum:
                                         TimelineTypeEnums.Newsfeed,
                                     globalTimelineModel:
@@ -302,19 +308,27 @@ class HomeNewsFeed extends StatelessWidget {
                                       } else {
                                         log("in else");
                                         PoleAnswers votedAnswer = homeController
-                                            .newsFeedListing![index].pollModel!.poleAnswers!
-                                            .where((element) => element.id == id)
+                                            .newsFeedListing![index]
+                                            .pollModel!
+                                            .poleAnswers!
+                                            .where(
+                                                (element) => element.id == id)
                                             .toList()
                                             .first;
-                                        votedAnswer.votesCount = votedAnswer.votesCount! - 1;
+                                        votedAnswer.votesCount =
+                                            votedAnswer.votesCount! - 1;
                                         votedAnswer.isVoted = 0;
                                         PoleAnswers poleAnswer = homeController
-                                            .newsFeedListing![index].pollModel!.poleAnswers!
-                                            .where(
-                                                (element) => element.id.toString() == pollOption.id)
+                                            .newsFeedListing![index]
+                                            .pollModel!
+                                            .poleAnswers!
+                                            .where((element) =>
+                                                element.id.toString() ==
+                                                pollOption.id)
                                             .toList()
                                             .first;
-                                        poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                                        poleAnswer.votesCount =
+                                            poleAnswer.votesCount! + 1;
                                         poleAnswer.isVoted = 1;
                                       }
                                       homeController.update();

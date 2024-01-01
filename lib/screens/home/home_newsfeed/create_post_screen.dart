@@ -197,116 +197,134 @@ class CreatePostScreen extends StatelessWidget {
                           WidgetSpacer(
                             height: 16.h,
                           ),
+                          if (homeController
+                                  .createPostModel.value.postPrivacy ==
+                              PostPrivacyEnum.public)
+                            Column(
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          AppTexts.associateWithIssue,
+                                          style: AppTextStyle.bodySmallMedium
+                                              .copyWith(fontSize: 14.sp),
+                                        ),
+                                        GestureDetector(
+                                            onTap: () async {
+                                              await homeController
+                                                  .toolTipController
+                                                  .showTooltip();
+                                            },
+                                            child: SuperTooltip(
+                                              popupDirection:
+                                                  TooltipDirection.up,
+                                              backgroundColor:
+                                                  AppColors.generalPrimary,
+                                              controller: homeController
+                                                  .toolTipController,
+                                              sigmaX: 0.0,
+                                              sigmaY: 0.0,
+                                              barrierColor: Colors.transparent,
+                                              shadowColor: Colors.transparent,
+                                              borderRadius: 8.r,
+                                              arrowLength: 10.h,
+                                              arrowTipDistance: 16.h,
+                                              arrowBaseWidth: 18.w,
+                                              left: 16.w,
+                                              right: 56.w,
+                                              content: Text(
+                                                  AppTexts
+                                                      .anIssueIsLikeATagToKeepPost,
+                                                  softWrap: true,
+                                                  style: AppTextStyle
+                                                      .bodySmallRegular
+                                                      .copyWith(
+                                                          color:
+                                                              AppColors.white)),
+                                              child: Container(
+                                                  margin: EdgeInsets.symmetric(
+                                                      horizontal: 4.w),
+                                                  child: SvgPicture.asset(
+                                                      AppAssets
+                                                          .interrogationSvg)),
+                                            )),
+                                      ],
+                                    ),
+                                    if (homeController.createPostModel.value
+                                            .globalIssueModel !=
+                                        null)
+                                      SizedBox(
+                                        height: 22.h,
+                                        width: 22.w,
+                                        child: IconButton(
+                                          icon:
+                                              SvgPicture.asset(AppAssets.cross),
+                                          onPressed: () {
+                                            homeController.createPostModel.value
+                                                .globalIssueModel = null;
+                                            homeController.update();
+                                          },
+                                          padding: EdgeInsets.zero,
+                                        ),
+                                      )
+                                  ],
+                                ),
 
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    AppTexts.associateWithIssue,
-                                    style: AppTextStyle.bodySmallMedium
-                                        .copyWith(fontSize: 14.sp),
+                                ///Todo:- Change List here with Issue Listing
+                                CommonDropdownFormField(
+                                  dropdownIcon:
+                                      SvgPicture.asset(AppAssets.caretDown),
+                                  label: null,
+                                  value: homeController
+                                      .createPostModel.value.globalIssueModel,
+                                  isRequired: false,
+                                  validator: (value) {
+                                    return simpleValidator(value, null);
+                                  },
+                                  hintText: Text(
+                                    AppTexts.select,
+                                    style: AppTextStyle.bodyNormalRegular
+                                        .copyWith(
+                                            fontSize: 14.sp,
+                                            color:
+                                                AppColors.generalPlaceHolder),
                                   ),
-                                  GestureDetector(
-                                      onTap: () async {
-                                        await homeController.toolTipController
-                                            .showTooltip();
-                                      },
-                                      child: SuperTooltip(
-                                        popupDirection: TooltipDirection.up,
-                                        backgroundColor:
-                                            AppColors.generalPrimary,
-                                        controller:
-                                            homeController.toolTipController,
-                                        sigmaX: 0.0,
-                                        sigmaY: 0.0,
-                                        barrierColor: Colors.transparent,
-                                        shadowColor: Colors.transparent,
-                                        borderRadius: 8.r,
-                                        arrowLength: 10.h,
-                                        arrowTipDistance: 16.h,
-                                        arrowBaseWidth: 18.w,
-                                        left: 16.w,
-                                        right: 56.w,
-                                        content: Text(
-                                            AppTexts
-                                                .anIssueIsLikeATagToKeepPost,
-                                            softWrap: true,
-                                            style: AppTextStyle.bodySmallRegular
-                                                .copyWith(
-                                                    color: AppColors.white)),
-                                        child: Container(
-                                            margin: EdgeInsets.symmetric(
-                                                horizontal: 4.w),
-                                            child: SvgPicture.asset(
-                                                AppAssets.interrogationSvg)),
-                                      )),
-                                ],
-                              ),
-                              if (homeController
-                                      .createPostModel.value.globalIssueModel !=
-                                  null)
-                                SizedBox(
-                                  height: 22.h,
-                                  width: 22.w,
-                                  child: IconButton(
-                                    icon: SvgPicture.asset(AppAssets.cross),
-                                    onPressed: () {
-                                      homeController.createPostModel.value
-                                          .globalIssueModel = null;
-                                      homeController.update();
-                                    },
-                                    padding: EdgeInsets.zero,
-                                  ),
-                                )
-                            ],
-                          ),
+                                  items: Get.find<IssuesController>()
+                                      .issuesDropDownListing
+                                      .map((issue) {
+                                    return DropdownMenuItem<GlobalIssueModel>(
+                                      value: issue,
+                                      child: Text(
+                                        issue.title!,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppTextStyle.bodyNormalRegular,
+                                      ),
+                                    );
+                                  }).toList(),
+                                  onChanged: (dynamic value) {
+                                    homeController.createPostModel.value
+                                        .globalIssueModel = value;
+                                    homeController.update();
+                                    return;
+                                  },
+                                ),
+
+                                WidgetSpacer(
+                                  height: 16.h,
+                                ),
+                              ],
+                            ),
                           WidgetSpacer(
                             height: 8.h,
                           ),
 
-                          ///Todo:- Change List here with Issue Listing
-                          CommonDropdownFormField(
-                            dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
-                            label: null,
-                            value: homeController
-                                .createPostModel.value.globalIssueModel,
-                            isRequired: false,
-                            validator: (value) {
-                              return simpleValidator(value, null);
-                            },
-                            hintText: Text(
-                              AppTexts.select,
-                              style: AppTextStyle.bodyNormalRegular.copyWith(
-                                  fontSize: 14.sp,
-                                  color: AppColors.generalPlaceHolder),
-                            ),
-                            items: Get.find<IssuesController>()
-                                .issuesListing!
-                                .map((issue) {
-                              return DropdownMenuItem<GlobalIssueModel>(
-                                value: issue,
-                                child: Text(
-                                  issue.title!,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTextStyle.bodyNormalRegular,
-                                ),
-                              );
-                            }).toList(),
-                            onChanged: (dynamic value) {
-                              homeController.createPostModel.value
-                                  .globalIssueModel = value;
-                              homeController.update();
-                              return;
-                            },
-                          ),
-
-                          WidgetSpacer(
-                            height: 16.h,
-                          ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [

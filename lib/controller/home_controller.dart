@@ -14,6 +14,7 @@ import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/local_data_controllers/post_synchronization_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
@@ -126,11 +127,13 @@ class HomeController extends GetxController
     addListenerToNewsFeedScrolling();
     addListenerToComparePoliticiansScrolling();
     scrollController!.addListener(() {
-      if (scrollController!.position.userScrollDirection == ScrollDirection.forward) {
+      if (scrollController!.position.userScrollDirection ==
+          ScrollDirection.forward) {
         isProfileScroll.value = false;
         update();
       }
-      if (scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
+      if (scrollController!.position.userScrollDirection ==
+          ScrollDirection.reverse) {
         isProfileScroll.value = true;
         update();
       }
@@ -180,12 +183,13 @@ class HomeController extends GetxController
 
   updateCompareListFromPoliticians(Candidates candidate) {
     if (compareList
-        .where((politician) => politician.politicianDetail?.id == candidate.politicianDetail?.id)
+        .where((politician) =>
+            politician.politicianDetail?.id == candidate.politicianDetail?.id)
         .toList()
         .isNotEmpty) {
       log("in if");
-      compareList
-          .removeWhere((element) => element.politicianDetail?.id == candidate.politicianDetail?.id);
+      compareList.removeWhere((element) =>
+          element.politicianDetail?.id == candidate.politicianDetail?.id);
       update();
     } else {
       if (compareList.length < 2) {
@@ -216,7 +220,8 @@ class HomeController extends GetxController
   ///on page view change function
   ///
   onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel) {
-    int? index = newsFeedListing!.indexWhere((element) => element.id == globalTimelineModel?.id);
+    int? index = newsFeedListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
       newsFeedListing?[index].currentVisibleMedia = page + 1;
     }
@@ -244,7 +249,8 @@ class HomeController extends GetxController
     comparePoliticiansScrollController.addListener(() {
       if (comparePoliticiansScrollController.position.maxScrollExtent ==
           comparePoliticiansScrollController.position.pixels) {
-        if (comparePoliticiansPagination.currentPage! < comparePoliticiansPagination.lastPage!) {
+        if (comparePoliticiansPagination.currentPage! <
+            comparePoliticiansPagination.lastPage!) {
           getPoliticiansToCompare(updatePage: true);
         }
       }
@@ -254,7 +260,8 @@ class HomeController extends GetxController
   ///post caption read more on tap to read the complete caption of post
   ///
   readMorePostCaption(GlobalTimelineModel? globalTimelineModel) {
-    int? index = newsFeedListing!.indexWhere((element) => element.id == globalTimelineModel?.id);
+    int? index = newsFeedListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
       newsFeedListing?[index].isExpanded = true;
     }
@@ -264,7 +271,8 @@ class HomeController extends GetxController
   ///post caption read less on tap to hide the most part of caption
   ///
   readLessPostCaption(GlobalTimelineModel? globalTimelineModel) {
-    int? index = newsFeedListing!.indexWhere((element) => element.id == globalTimelineModel?.id);
+    int? index = newsFeedListing!
+        .indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
       newsFeedListing?[index].isExpanded = false;
     }
@@ -297,8 +305,8 @@ class HomeController extends GetxController
   ) {
     createPostModel.value.postMedia ??= [];
     files.map((e) {
-      createPostModel.value.postMedia!
-          .add(LocalPostMediaModel(mediaType: MediaTypeEnum.image, mediaFile: File(e.path)));
+      createPostModel.value.postMedia!.add(LocalPostMediaModel(
+          mediaType: MediaTypeEnum.image, mediaFile: File(e.path)));
     }).toList();
     update();
   }
@@ -351,14 +359,16 @@ class HomeController extends GetxController
 
   /// Map data to update the post
   ///
-  dataAssignmentToUpdatePost(GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum) {
+  dataAssignmentToUpdatePost(
+      GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum) {
     createPostModel.value.id = post.id;
     createPostModel.value.previousMedia = post.postMedia;
-    createPostModel.value.postPrivacy = post.status == PostPrivacyEnum.public.name
-        ? PostPrivacyEnum.public
-        : post.status == PostPrivacyEnum.followers.name
-            ? PostPrivacyEnum.followers
-            : PostPrivacyEnum.private;
+    createPostModel.value.postPrivacy =
+        post.status == PostPrivacyEnum.public.name
+            ? PostPrivacyEnum.public
+            : post.status == PostPrivacyEnum.followers.name
+                ? PostPrivacyEnum.followers
+                : PostPrivacyEnum.private;
     log("post --> ${post.description}");
     createPostModel.value.postText = post.description;
     createPostModel.value.typeId = post.userId;
@@ -398,13 +408,18 @@ class HomeController extends GetxController
   ///like button On tap
   ///
   Future<GeneralResponseModel?> likeAPost(int postId) async {
-    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>().likeRequest(
-        PageTypeEnums.Post.name, postId, Get.find<UserController>().userModel.value.id!);
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().likeRequest(
+            PageTypeEnums.Post.name,
+            postId,
+            Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      int? index = newsFeedListing?.indexWhere((element) => element.id == postId);
+      int? index =
+          newsFeedListing?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        newsFeedListing?[index].likesCount = (newsFeedListing?[index].likesCount ?? 0) + 1;
-        newsFeedListing?[index].isLiked = true;
+        // newsFeedListing?[index].likesCount =
+        //     (newsFeedListing?[index].likesCount ?? 0) + 1;
+        // newsFeedListing?[index].isLiked = true;
       }
       update();
       likePostReflectionForAllTypeOfTimelines(postId);
@@ -416,12 +431,17 @@ class HomeController extends GetxController
   ///un like button On tap
   ///
   Future<GeneralResponseModel?> unlikeAPost(int postId) async {
-    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>().unlikeRequest(
-        PageTypeEnums.Post.name, postId, Get.find<UserController>().userModel.value.id!);
+    GeneralResponseModel? generalResponse =
+        await Get.find<CommonApiController>().unlikeRequest(
+            PageTypeEnums.Post.name,
+            postId,
+            Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
-      int? index = newsFeedListing?.indexWhere((element) => element.id == postId);
+      int? index =
+          newsFeedListing?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        newsFeedListing?[index].likesCount = (newsFeedListing?[index].likesCount ?? 0) - 1;
+        newsFeedListing?[index].likesCount =
+            (newsFeedListing?[index].likesCount ?? 0) - 1;
         newsFeedListing?[index].isLiked = false;
       }
       update();
@@ -435,7 +455,6 @@ class HomeController extends GetxController
   ///
   likePostReflectionForAllTypeOfTimelines(int postId) {
     likePostEffectForPoliticianTimeline(postId);
-    likePostEffectForPartyOrgaTimeline(postId);
     likePostEffectForPartyOrgaTimeline(postId);
     likePostEffectForBusinessTimeline(postId);
     likePostEffectForUserTimeline(postId);
@@ -457,7 +476,8 @@ class HomeController extends GetxController
   likePostEffectForPartyOrgaTimeline(int postId) {
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
-      int? index = partyController.timelineListing?.indexWhere((element) => element.id == postId);
+      int? index = partyController.timelineListing
+          ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
         partyController.timelineListing?[index].likesCount =
             (partyController.timelineListing?[index].likesCount ?? 0) + 1;
@@ -473,8 +493,8 @@ class HomeController extends GetxController
     if (Get.isRegistered<VendorController>()) {
       VendorController businessController = Get.find<VendorController>();
       try {
-        int? index =
-            businessController.timelinePosts?.indexWhere((element) => element.id == postId);
+        int? index = businessController.timelinePosts
+            ?.indexWhere((element) => element.id == postId);
         if (index != null && index != -1) {
           businessController.timelinePosts?[index].likesCount =
               (businessController.timelinePosts?[index].likesCount ?? 0) + 1;
@@ -492,7 +512,8 @@ class HomeController extends GetxController
   unlikePostEffectForPartyOrgaTimeline(int postId) {
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
-      int? index = partyController.timelineListing?.indexWhere((element) => element.id == postId);
+      int? index = partyController.timelineListing
+          ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
         partyController.timelineListing?[index].likesCount =
             (partyController.timelineListing?[index].likesCount ?? 0) - 1;
@@ -508,8 +529,8 @@ class HomeController extends GetxController
     if (Get.isRegistered<VendorController>()) {
       try {
         VendorController businessController = Get.find<VendorController>();
-        int? index =
-            businessController.timelinePosts?.indexWhere((element) => element.id == postId);
+        int? index = businessController.timelinePosts
+            ?.indexWhere((element) => element.id == postId);
         if (index != null && index != -1) {
           businessController.timelinePosts?[index].likesCount =
               (businessController.timelinePosts?[index].likesCount ?? 0) - 1;
@@ -527,15 +548,22 @@ class HomeController extends GetxController
   likePostEffectForUserTimeline(int postId) {
     if (Get.isRegistered<ProfileViewController>() &&
         Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
-      ProfileViewController profileViewController = Get.find<ProfileViewController>();
-      int? index = profileViewController.userProfileDetailsList.last.timelineListing
+      ProfileViewController profileViewController =
+          Get.find<ProfileViewController>();
+      int? index = profileViewController
+          .userProfileDetailsList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        profileViewController.userProfileDetailsList.last.timelineListing?[index].likesCount =
-            (profileViewController.userProfileDetailsList.last.timelineListing?[index].likesCount ??
-                    0) +
-                1;
-        profileViewController.userProfileDetailsList.last.timelineListing?[index].isLiked = true;
+        profileViewController.userProfileDetailsList.last
+            .timelineListing?[index].likesCount = (profileViewController
+                    .userProfileDetailsList
+                    .last
+                    .timelineListing?[index]
+                    .likesCount ??
+                0) +
+            1;
+        profileViewController
+            .userProfileDetailsList.last.timelineListing?[index].isLiked = true;
       }
       profileViewController.update();
     }
@@ -545,13 +573,18 @@ class HomeController extends GetxController
   ///
   likePostEffectForSearch(int postId) {
     if (Get.isRegistered<DiscoverSearchController>()) {
-      DiscoverSearchController discoverController = Get.find<DiscoverSearchController>();
+      DiscoverSearchController discoverController =
+          Get.find<DiscoverSearchController>();
       int? index = discoverController.discoverSearchModel?.searchedPosts
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        discoverController.discoverSearchModel?.searchedPosts?[index].likesCount =
-            (discoverController.discoverSearchModel?.searchedPosts?[index].likesCount ?? 0) + 1;
-        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked = true;
+        discoverController.discoverSearchModel?.searchedPosts?[index]
+            .likesCount = (discoverController
+                    .discoverSearchModel?.searchedPosts?[index].likesCount ??
+                0) +
+            1;
+        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked =
+            true;
       }
       discoverController.update();
     }
@@ -561,13 +594,18 @@ class HomeController extends GetxController
   ///
   unlikePostEffectForSearch(int postId) {
     if (Get.isRegistered<DiscoverSearchController>()) {
-      DiscoverSearchController discoverController = Get.find<DiscoverSearchController>();
+      DiscoverSearchController discoverController =
+          Get.find<DiscoverSearchController>();
       int? index = discoverController.discoverSearchModel?.searchedPosts
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        discoverController.discoverSearchModel?.searchedPosts?[index].likesCount =
-            (discoverController.discoverSearchModel?.searchedPosts?[index].likesCount ?? 0) - 1;
-        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked = false;
+        discoverController.discoverSearchModel?.searchedPosts?[index]
+            .likesCount = (discoverController
+                    .discoverSearchModel?.searchedPosts?[index].likesCount ??
+                0) -
+            1;
+        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked =
+            false;
       }
       discoverController.update();
     }
@@ -578,15 +616,22 @@ class HomeController extends GetxController
   unlikePostEffectForUserTimeline(int postId) {
     if (Get.isRegistered<ProfileViewController>() &&
         Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
-      ProfileViewController profileViewController = Get.find<ProfileViewController>();
-      int? index = profileViewController.userProfileDetailsList.last.timelineListing
+      ProfileViewController profileViewController =
+          Get.find<ProfileViewController>();
+      int? index = profileViewController
+          .userProfileDetailsList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        profileViewController.userProfileDetailsList.last.timelineListing?[index].likesCount =
-            (profileViewController.userProfileDetailsList.last.timelineListing?[index].likesCount ??
-                    0) -
-                1;
-        profileViewController.userProfileDetailsList.last.timelineListing?[index].isLiked = false;
+        profileViewController.userProfileDetailsList.last
+            .timelineListing?[index].likesCount = (profileViewController
+                    .userProfileDetailsList
+                    .last
+                    .timelineListing?[index]
+                    .likesCount ??
+                0) -
+            1;
+        profileViewController.userProfileDetailsList.last
+            .timelineListing?[index].isLiked = false;
       }
       profileViewController.update();
     }
@@ -595,16 +640,21 @@ class HomeController extends GetxController
   ///like post effect for politician's tmeline
   ///
   likePostEffectForPoliticianTimeline(int postId) {
+    log("here");
     if (Get.isRegistered<PoliticianController>()) {
-      PoliticianController politicianController = Get.find<PoliticianController>();
-      int? index = politicianController.politicianDetailList.last.timelineListing
+      PoliticianController politicianController =
+          Get.find<PoliticianController>();
+      int? index = politicianController
+          .politicianDetailList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        politicianController.politicianDetailList.last.timelineListing?[index].likesCount =
-            (politicianController.politicianDetailList.last.timelineListing?[index].likesCount ??
-                    0) +
-                1;
-        politicianController.politicianDetailList.last.timelineListing?[index].isLiked = true;
+        politicianController.politicianDetailList.last.timelineListing?[index]
+            .likesCount = (politicianController.politicianDetailList.last
+                    .timelineListing?[index].likesCount ??
+                0) +
+            1;
+        politicianController
+            .politicianDetailList.last.timelineListing?[index].isLiked = true;
       }
       politicianController.update();
     }
@@ -614,15 +664,19 @@ class HomeController extends GetxController
   ///
   unlikePostEffectForPoliticianTimeline(int postId) {
     if (Get.isRegistered<PoliticianController>()) {
-      PoliticianController politicianController = Get.find<PoliticianController>();
-      int? index = politicianController.politicianDetailList.last.timelineListing
+      PoliticianController politicianController =
+          Get.find<PoliticianController>();
+      int? index = politicianController
+          .politicianDetailList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        politicianController.politicianDetailList.last.timelineListing?[index].likesCount =
-            (politicianController.politicianDetailList.last.timelineListing?[index].likesCount ??
-                    0) -
-                1;
-        politicianController.politicianDetailList.last.timelineListing?[index].isLiked = false;
+        politicianController.politicianDetailList.last.timelineListing?[index]
+            .likesCount = (politicianController.politicianDetailList.last
+                    .timelineListing?[index].likesCount ??
+                0) -
+            1;
+        politicianController
+            .politicianDetailList.last.timelineListing?[index].isLiked = false;
       }
       politicianController.update();
     }
@@ -635,9 +689,11 @@ class HomeController extends GetxController
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().addCommentRequest(commentModel);
     if (generalResponse?.status?.success == true) {
-      int? index = newsFeedListing?.indexWhere((element) => element.id == commentModel.postId);
+      int? index = newsFeedListing
+          ?.indexWhere((element) => element.id == commentModel.postId);
       if (index != null && index != -1) {
-        newsFeedListing?[index].commentsCount = (newsFeedListing?[index].commentsCount ?? 0) + 1;
+        newsFeedListing?[index].commentsCount =
+            (newsFeedListing?[index].commentsCount ?? 0) + 1;
       }
       resetLocalCommentModel();
       update();
@@ -651,30 +707,42 @@ class HomeController extends GetxController
   ///
   resetLocalCommentModel() {
     CommentsController comController = Get.find<CommentsController>();
-    comController.commentsHistoryListing.last.commentLocaleModel.value.parentId = null;
-    comController.commentsHistoryListing.last.commentLocaleModel.value.id = null;
-    comController.commentsHistoryListing.last.commentLocaleModel.value.text = null;
-    comController.commentsHistoryListing.last.commentLocaleModel.value.commentImage = null;
-    comController.commentsHistoryListing.last.commentLocaleModel.value.isLongPress = null;
-    comController.commentsHistoryListing.last.commentLocaleModel.value.isReply = null;
-    comController.commentsHistoryListing.last.commentLocaleModel.value.replyingTo = null;
+    comController
+        .commentsHistoryListing.last.commentLocaleModel.value.parentId = null;
+    comController.commentsHistoryListing.last.commentLocaleModel.value.id =
+        null;
+    comController.commentsHistoryListing.last.commentLocaleModel.value.text =
+        null;
+    comController.commentsHistoryListing.last.commentLocaleModel.value
+        .commentImage = null;
+    comController.commentsHistoryListing.last.commentLocaleModel.value
+        .isLongPress = null;
+    comController.commentsHistoryListing.last.commentLocaleModel.value.isReply =
+        null;
+    comController
+        .commentsHistoryListing.last.commentLocaleModel.value.replyingTo = null;
     comController.update();
   }
 
   ///get current position if any
   ///
-  PoliticalExperienceModel? getCurrentPosition(List<PoliticalExperienceModel> experiences) {
-    PoliticalExperienceModel politicalExperienceModel = PoliticalExperienceModel();
+  PoliticalExperienceModel? getCurrentPosition(
+      List<PoliticalExperienceModel> experiences) {
+    PoliticalExperienceModel politicalExperienceModel =
+        PoliticalExperienceModel();
     if (experiences.isNotEmpty) {
       politicalExperienceModel = experiences.first;
       for (PoliticalExperienceModel experienceModel in experiences) {
-        if (int.parse(experienceModel.endYear ?? DateTime.now().year.toString()) >
-            (int.parse(politicalExperienceModel.endYear ?? DateTime.now().year.toString()))) {
+        if (int.parse(
+                experienceModel.endYear ?? DateTime.now().year.toString()) >
+            (int.parse(politicalExperienceModel.endYear ??
+                DateTime.now().year.toString()))) {
           politicalExperienceModel = experienceModel;
         }
       }
     }
-    if (int.parse(politicalExperienceModel.endYear ?? (DateTime.now().year - 1).toString()) >=
+    if (int.parse(politicalExperienceModel.endYear ??
+                (DateTime.now().year - 1).toString()) >=
             DateTime.now().year &&
         politicalExperienceModel.wasElected == true) {
       return politicalExperienceModel;
@@ -697,32 +765,47 @@ class HomeController extends GetxController
       politicalExperienceRows.add(TableRow(children: [
         (compareResult.first.politicalExperiences?.length ?? 0) > i
             ? TableRowTile(
-                showBadge: compareResult.first.politicalExperiences![i].wasElected ?? false,
-                badgeText: compareResult.first.politicalExperiences![i].wasElected == true
-                    ? 'Success'
-                    : null,
-                value: compareResult.first.politicalExperiences?[i].position != null
-                    ? (compareResult.first.politicalExperiences?[i].position?.positionName ??
+                showBadge:
+                    compareResult.first.politicalExperiences![i].wasElected ??
+                        false,
+                badgeText:
+                    compareResult.first.politicalExperiences![i].wasElected ==
+                            true
+                        ? 'Success'
+                        : null,
+                value: compareResult.first.politicalExperiences?[i].position !=
+                        null
+                    ? (compareResult.first.politicalExperiences?[i].position
+                            ?.positionName ??
                         AppTexts.notAvailable)
                     : AppTexts.notAvailable,
-                heading:
-                    compareResult.first.politicalExperiences?[i].endYear ?? AppTexts.notAvailable)
-            : const TableRowTile(showBadge: false, value: "", heading: AppTexts.notAvailable),
+                heading: compareResult.first.politicalExperiences?[i].endYear ??
+                    AppTexts.notAvailable)
+            : const TableRowTile(
+                showBadge: false, value: "", heading: AppTexts.notAvailable),
         (compareResult.last.politicalExperiences?.length ?? 0) > i
             ? TableRowTile(
-                showBadge: compareResult.last.politicalExperiences![i].wasElected ?? false,
-                badgeColor: compareResult.last.politicalExperiences![i].wasElected == false
-                    ? AppColors.stateWarning500
-                    : null,
-                badgeText: compareResult.last.politicalExperiences![i].wasElected == true
-                    ? "Success"
-                    : null,
-                value: compareResult.last.politicalExperiences?[i].position != null
-                    ? (compareResult.last.politicalExperiences?[i].position?.positionName ??
+                showBadge:
+                    compareResult.last.politicalExperiences![i].wasElected ??
+                        false,
+                badgeColor:
+                    compareResult.last.politicalExperiences![i].wasElected ==
+                            false
+                        ? AppColors.stateWarning500
+                        : null,
+                badgeText:
+                    compareResult.last.politicalExperiences![i].wasElected ==
+                            true
+                        ? "Success"
+                        : null,
+                value: compareResult.last.politicalExperiences?[i].position !=
+                        null
+                    ? (compareResult.last.politicalExperiences?[i].position
+                            ?.positionName ??
                         AppTexts.notAvailable)
                     : AppTexts.notAvailable,
-                heading:
-                    compareResult.last.politicalExperiences?[i].endYear ?? AppTexts.notAvailable)
+                heading: compareResult.last.politicalExperiences?[i].endYear ??
+                    AppTexts.notAvailable)
             : const TableRowTile(value: "", heading: AppTexts.notAvailable),
       ]));
     }
@@ -748,17 +831,18 @@ class HomeController extends GetxController
                   children: [
                     GeneralExpandableText(
                       max: 0.5,
-                      text:
-                          compareResult.first.page?.Issues?[i].description?.description ??
-                              "",
+                      text: compareResult.first.page?.Issues?[i].description
+                              ?.description ??
+                          "",
                       collapseTextName: " ${AppTexts.readLess}",
                       expandTextName: " ${AppTexts.readMore}",
                     ),
                   ],
                 ),
-                heading:
-                    compareResult.first.page?.Issues?[i].title ?? AppTexts.notAvailable)
-            : const TableRowTile(showBadge: false, value: "", heading: AppTexts.notAvailable),
+                heading: compareResult.first.page?.Issues?[i].title ??
+                    AppTexts.notAvailable)
+            : const TableRowTile(
+                showBadge: false, value: "", heading: AppTexts.notAvailable),
         (compareResult.last.page?.Issues?.length ?? 0) > i
             ? TableRowTile(
                 valueWidget: Column(
@@ -766,16 +850,16 @@ class HomeController extends GetxController
                   children: [
                     GeneralExpandableText(
                       max: 0.5,
-                      text:
-                          compareResult.last.page?.Issues?[i].description?.description ??
-                              "",
+                      text: compareResult
+                              .last.page?.Issues?[i].description?.description ??
+                          "",
                       collapseTextName: " ${AppTexts.readLess}",
                       expandTextName: " ${AppTexts.readMore}",
                     ),
                   ],
                 ),
-                heading:
-                    compareResult.last.page?.Issues?[i].title ?? AppTexts.notAvailable)
+                heading: compareResult.last.page?.Issues?[i].title ??
+                    AppTexts.notAvailable)
             : const TableRowTile(value: "", heading: AppTexts.notAvailable),
       ]));
     }
@@ -806,7 +890,9 @@ class HomeController extends GetxController
                       ),
                       GeneralExpandableText(
                         max: 0.5,
-                        text: compareResult.first.professionalExperiences?[i].roleDescription ?? "",
+                        text: compareResult.first.professionalExperiences?[i]
+                                .roleDescription ??
+                            "",
                         collapseTextName: " ${AppTexts.readLess}",
                         expandTextName: " ${AppTexts.readMore}",
                       ),
@@ -841,7 +927,9 @@ class HomeController extends GetxController
                       ),
                       GeneralExpandableText(
                         max: 0.5,
-                        text: compareResult.last.professionalExperiences?[i].roleDescription ?? "",
+                        text: compareResult.last.professionalExperiences?[i]
+                                .roleDescription ??
+                            "",
                         collapseTextName: " ${AppTexts.readLess}",
                         expandTextName: " ${AppTexts.readMore}",
                       ),
@@ -896,7 +984,9 @@ class HomeController extends GetxController
                       ),
                       GeneralExpandableText(
                         max: 0.5,
-                        text: compareResult.first.volunteerWorks?[i].roleDescription ?? "",
+                        text: compareResult
+                                .first.volunteerWorks?[i].roleDescription ??
+                            "",
                         collapseTextName: " ${AppTexts.readLess}",
                         expandTextName: " ${AppTexts.readMore}",
                       ),
@@ -931,7 +1021,9 @@ class HomeController extends GetxController
                       ),
                       GeneralExpandableText(
                         max: 0.5,
-                        text: compareResult.last.volunteerWorks?[i].roleDescription ?? "",
+                        text: compareResult
+                                .last.volunteerWorks?[i].roleDescription ??
+                            "",
                         collapseTextName: " ${AppTexts.readLess}",
                         expandTextName: " ${AppTexts.readMore}",
                       ),
@@ -986,7 +1078,8 @@ class HomeController extends GetxController
         yyyy,
       ]);
       createPostModel.value.pollExpirationDate = pollExpireDate.text;
-      createPostModel.value.pollExpirationDate = functionToFormatTheDate(parse.toString(), [
+      createPostModel.value.pollExpirationDate =
+          functionToFormatTheDate(parse.toString(), [
         yyyy,
         '-',
         mm,
@@ -1033,7 +1126,8 @@ class HomeController extends GetxController
     );
     if (time != null) {
       pollExpireTime.text = time.format(context);
-      createPostModel.value.pollExpirationTime = functionToFormatTheTime(time, context, null);
+      createPostModel.value.pollExpirationTime =
+          functionToFormatTheTime(time, context, null);
       log(createPostModel.value.pollExpirationTime!);
       update();
     }
@@ -1091,14 +1185,16 @@ class HomeController extends GetxController
 
   ///get parties listing added by me
   ///
-  getFindYourBallotRequest(String address, String year, {bool? updatePage = false}) async {
+  getFindYourBallotRequest(String address, String year,
+      {bool? updatePage = false}) async {
     try {
       Util.showLoading(AppTexts.searchingForCandidates);
       GeneralResponseModel? generalResponseModel =
           await HomeRepository().findYourBallotGetRepo(address, year);
       if (generalResponseModel?.status?.success == true) {
-        findYourBallotListing = List<FindYourBallot>.from(
-            generalResponseModel?.data.map((e) => FindYourBallot.fromJson(e))).toList();
+        findYourBallotListing = List<FindYourBallot>.from(generalResponseModel
+            ?.data
+            .map((e) => FindYourBallot.fromJson(e))).toList();
         if (findYourBallotListing?.isNotEmpty ?? false) {
           findYourBallotListing?.first.isOpened = true;
           update();
@@ -1127,10 +1223,12 @@ class HomeController extends GetxController
   compareTwoCandidates(List<int> ids) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
-      GeneralResponseModel? generalResponseModel = await HomeRepository().compareRepoFunction(ids);
+      GeneralResponseModel? generalResponseModel =
+          await HomeRepository().compareRepoFunction(ids);
       if (generalResponseModel?.status?.success == true) {
         compareResult.value = List<GlobalPoliticianModel>.from(
-            generalResponseModel?.data.map((e) => GlobalPoliticianModel.fromJson(e))).toList();
+            generalResponseModel?.data
+                .map((e) => GlobalPoliticianModel.fromJson(e))).toList();
         Util.dismiss();
         if (compareResult.isNotEmpty) {
           Get.toNamed(routeHomeBallotCompareResult);
@@ -1170,15 +1268,21 @@ class HomeController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         newsFeedListing ??= [];
-        newsFeedListing!.insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+        GlobalTimelineModel timelineModel =
+            GlobalTimelineModel.fromJson(generalResponseModel.data);
+        timelineModel.createdBy = Get.find<UserController>().userModel.value;
+        newsFeedListing!.insert(0, timelineModel);
         pollList = [];
         pollExpireDate.clear();
         pollExpireTime.clear();
-        pollList.add(
-            LocalPollOption(hintText: "Option 1", textEditingController: TextEditingController()));
-        pollList.add(
-            LocalPollOption(hintText: "Option 2", textEditingController: TextEditingController()));
-        addPostToPagesOrUserTimeline(postModel, generalResponseModel);
+        pollList.add(LocalPollOption(
+            hintText: "Option 1",
+            textEditingController: TextEditingController()));
+        pollList.add(LocalPollOption(
+            hintText: "Option 2",
+            textEditingController: TextEditingController()));
+        addPostToPagesOrUserTimeline(
+            postModel, GlobalTimelineModel.fromJson(generalResponseModel.data));
         pollExpireDate.clear();
         pollExpireTime.clear();
         Util.dismiss();
@@ -1205,19 +1309,18 @@ class HomeController extends GetxController
   ///add created post to news feed and creator's timeline
   ///
   addPostToPagesOrUserTimeline(
-      CreatePostModel postModel, GeneralResponseModel generalResponseModel) {
+      CreatePostModel postModel, GlobalTimelineModel globalTimelineModel) {
+    globalTimelineModel.createdBy = Get.find<UserController>().userModel.value;
     if (postModel.pageType == PageTypeEnums.Politician) {
-      Get.find<PoliticianController>().politicianDetailList.last.timelineListing ??= [];
+      Get.find<PoliticianController>()
+          .politicianDetailList
+          .last
+          .timelineListing ??= [];
       Get.find<PoliticianController>()
           .politicianDetailList
           .last
           .timelineListing
-          ?.insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
-      Get.find<PoliticianController>()
-          .politicianDetailList
-          .last
-          .timelineListing
-          ?.insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+          ?.insert(0, globalTimelineModel);
       Get.find<PoliticianController>().update();
 
       ///adding post to politician details
@@ -1226,10 +1329,10 @@ class HomeController extends GetxController
       Get.find<PartyController>().timelineListing ??= [];
       Get.find<PartyController>()
           .timelineListing
-          ?.insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+          ?.insert(0, globalTimelineModel);
       Get.find<PartyController>()
           .myTimelineListing
-          ?.insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+          ?.insert(0, globalTimelineModel);
       Get.find<PartyController>().update();
 
       ///adding post to politician details
@@ -1237,10 +1340,10 @@ class HomeController extends GetxController
       Get.find<VendorController>().timelinePosts ??= [];
       Get.find<VendorController>()
           .timelinePosts
-          ?.insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+          ?.insert(0, globalTimelineModel);
       Get.find<VendorController>()
           .myTimelineListing
-          ?.insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+          ?.insert(0, globalTimelineModel);
       Get.find<VendorController>().update();
 
       ///adding post to politician details
@@ -1248,17 +1351,25 @@ class HomeController extends GetxController
       ///adding post to user details
       if (Get.isRegistered<ProfileViewController>() &&
           Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
-        Get.find<ProfileViewController>().userProfileDetailsList.last.timelineListing ??= [];
+        Get.find<ProfileViewController>()
+            .userProfileDetailsList
+            .last
+            .timelineListing ??= [];
         Get.find<ProfileViewController>()
             .userProfileDetailsList
             .last
             .timelineListing!
-            .insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
-        Get.find<ProfileViewController>().userProfileDetailsList.last.mediaListing ??= [];
-        if (GlobalTimelineModel.fromJson(generalResponseModel.data).postMedia != null) {
-          Get.find<ProfileViewController>().userProfileDetailsList.last.mediaListing!.addAll(
-              GlobalTimelineModel.fromJson(generalResponseModel.data).postMedia
-                  as Iterable<Medias>);
+            .insert(0, globalTimelineModel);
+        Get.find<ProfileViewController>()
+            .userProfileDetailsList
+            .last
+            .mediaListing ??= [];
+        if (globalTimelineModel.postMedia != null) {
+          Get.find<ProfileViewController>()
+              .userProfileDetailsList
+              .last
+              .mediaListing!
+              .addAll(globalTimelineModel.postMedia as Iterable<Medias>);
         }
 
         Get.find<ProfileViewController>().update();
@@ -1270,8 +1381,17 @@ class HomeController extends GetxController
         EventController eventController = Get.find<EventController>();
         eventController.eventsDetails.last.eventTimeline ??= [];
         eventController.eventsDetails.last.eventTimeline!
-            .insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+            .insert(0, globalTimelineModel);
         eventController.update();
+      }
+    } else if (postModel.pageType == PageTypeEnums.Issue) {
+      ///adding post to event timeline
+      if (Get.find<IssuesController>().issueDetailsList.isNotEmpty) {
+        IssuesController issuesController = Get.find<IssuesController>();
+        issuesController.issueDetailsList.last.issueTimeline ??= [];
+        issuesController.issueDetailsList.last.issueTimeline!
+            .insert(0, globalTimelineModel);
+        issuesController.update();
       }
     }
   }
@@ -1281,17 +1401,21 @@ class HomeController extends GetxController
   getNewsFeedListingRequest({bool? updatePage = false}) async {
     try {
       GeneralResponseModel? generalResponseModel = await HomeRepository()
-          .getNewsFeedListing(page: updatePage! ? newsFeedPagination.currentPage! + 1 : 1);
+          .getNewsFeedListing(
+              page: updatePage! ? newsFeedPagination.currentPage! + 1 : 1);
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           newsFeedListing ??= [];
           newsFeedListing!.addAll(List<GlobalTimelineModel>.from(
-              generalResponseModel?.data.map((e) => GlobalTimelineModel.fromJson(e))).toList());
+              generalResponseModel?.data
+                  .map((e) => GlobalTimelineModel.fromJson(e))).toList());
         } else {
-          newsFeedListing = List<GlobalTimelineModel>.from(
-              generalResponseModel?.data.map((e) => GlobalTimelineModel.fromJson(e))).toList();
+          newsFeedListing = List<GlobalTimelineModel>.from(generalResponseModel
+              ?.data
+              .map((e) => GlobalTimelineModel.fromJson(e))).toList();
         }
-        newsFeedPagination = generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
+        newsFeedPagination = generalResponseModel?.globalPaginationModel ??
+            GlobalPaginationModel();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);
@@ -1310,12 +1434,13 @@ class HomeController extends GetxController
   ///function to update the post
   ///
 
-  updatePostFunction(CreatePostModel postModel, TimelineTypeEnums timelineTypeEnum,
-      String? newPrivacyLevel) async {
+  updatePostFunction(CreatePostModel postModel,
+      TimelineTypeEnums timelineTypeEnum, String? newPrivacyLevel) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       if (postModel.deletedMedia?.isNotEmpty ?? false) {
-        await Get.find<CommonApiController>().deleteMediaRequestFunction(postModel.deletedMedia!);
+        await Get.find<CommonApiController>()
+            .deleteMediaRequestFunction(postModel.deletedMedia!);
       }
       GeneralResponseModel? generalResponseModel =
           await HomeRepository().updatePostRepoFunction(postModel);
@@ -1353,7 +1478,8 @@ class HomeController extends GetxController
       for (int i = 0; i < pollList.length; i++) {
         if (pollList[i].textEditingController != null &&
             pollList[i].textEditingController!.text.isEmpty) {
-          Util.showToast("Please add poll option value or delete the option without value");
+          Util.showToast(
+              "Please add poll option value or delete the option without value");
           return false;
         }
       }
@@ -1368,10 +1494,10 @@ class HomeController extends GetxController
     pollCalenderPicker = DateTime.now();
     createPostModel.value = CreatePostModel();
     pollList = [];
-    pollList
-        .add(LocalPollOption(hintText: "Option 1", textEditingController: TextEditingController()));
-    pollList
-        .add(LocalPollOption(hintText: "Option 2", textEditingController: TextEditingController()));
+    pollList.add(LocalPollOption(
+        hintText: "Option 1", textEditingController: TextEditingController()));
+    pollList.add(LocalPollOption(
+        hintText: "Option 2", textEditingController: TextEditingController()));
     update();
   }
 
@@ -1380,11 +1506,14 @@ class HomeController extends GetxController
   getPoliticiansToCompare({bool updatePage = false}) async {
     try {
       if (updatePage == true &&
-          comparePoliticiansPagination.currentPage! < comparePoliticiansPagination.lastPage!) {
-        comparePoliticiansPagination.currentPage = comparePoliticiansPagination.currentPage! + 1;
+          comparePoliticiansPagination.currentPage! <
+              comparePoliticiansPagination.lastPage!) {
+        comparePoliticiansPagination.currentPage =
+            comparePoliticiansPagination.currentPage! + 1;
       }
-      GeneralResponseModel? generalResponseModel = await PoliticianRepository().getPoliticiansRepo(
-          queryParams: ApiHelper.getQueryParamsWithCustomPage(
+      GeneralResponseModel? generalResponseModel =
+          await PoliticianRepository().getPoliticiansRepo(
+              queryParams: ApiHelper.getQueryParamsWithCustomPage(
         comparePoliticiansPagination.currentPage!,
         perPage: 10,
       ));
@@ -1393,13 +1522,16 @@ class HomeController extends GetxController
         if (updatePage) {
           comparePoliticiansListing ??= [];
           comparePoliticiansListing!.addAll(List<GlobalPoliticianModel>.from(
-              generalResponseModel?.data.map((e) => GlobalPoliticianModel.fromJson(e))).toList());
+              generalResponseModel?.data
+                  .map((e) => GlobalPoliticianModel.fromJson(e))).toList());
         } else {
           comparePoliticiansListing = List<GlobalPoliticianModel>.from(
-              generalResponseModel?.data.map((e) => GlobalPoliticianModel.fromJson(e))).toList();
+              generalResponseModel?.data
+                  .map((e) => GlobalPoliticianModel.fromJson(e))).toList();
         }
         if (generalResponseModel?.globalPaginationModel != null) {
-          comparePoliticiansPagination = generalResponseModel!.globalPaginationModel!;
+          comparePoliticiansPagination =
+              generalResponseModel!.globalPaginationModel!;
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&

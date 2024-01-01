@@ -18,6 +18,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/states_models/volunteer_work_types.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/position_badges/elected.dart';
 import 'package:select_elect/screens/components/position_badges/running.dart';
@@ -128,7 +129,6 @@ String? getFirstLetterOfNames(String firstName, String lastName) {
   if (lastName.isNotEmpty) {
     shortName = shortName + lastName[0].toUpperCase();
   }
-  log("short name => ${shortName}");
   return shortName;
 }
 
@@ -249,10 +249,20 @@ String? returnImageForPost(UserGlobal? user) {
 
 ///return image for post
 ///
-bool isShowFollowOnTimeLine(UserGlobal? user) {
-  if (user != null &&
-      user.id != Get.find<UserController>().userModel.value.id) {
-    return !(user.isFollowed!);
+bool isShowFollowOnTimeLine(GlobalTimelineModel timeline) {
+  if (timeline.user != null &&
+      timeline.user?.id != Get.find<UserController>().userModel.value.id) {
+    if (timeline.issueId == null &&
+        timeline.user?.page?.createdBy !=
+            Get.find<UserController>().userModel.value.id) {
+      return !(timeline.user!.isFollowed!);
+    } else if (timeline.user?.page != null &&
+        timeline.user?.page?.createdBy !=
+            Get.find<UserController>().userModel.value.id) {
+      return !(timeline.createdBy!.isFollowed!);
+    } else {
+      return false;
+    }
   } else {
     return false;
   }

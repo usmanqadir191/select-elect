@@ -19,6 +19,7 @@ class GlobalTimelineModel {
     this.user,
     this.createdBy,
     this.isLiked = false,
+    this.issueId,
   });
 
   GlobalTimelineModel.fromJson(dynamic json) {
@@ -61,6 +62,9 @@ class GlobalTimelineModel {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     isLiked = json['is_liked'] ?? false;
+    issueId = json['issue_id'] != null && json['issue_id'] != 0
+        ? json['issue_id']
+        : null;
   }
 
   int? id;
@@ -86,6 +90,7 @@ class GlobalTimelineModel {
   String? createdAt;
   String? updatedAt;
   bool? isLiked;
+  int? issueId;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -107,6 +112,7 @@ class GlobalTimelineModel {
     map['votes_count'] = votesCount;
     map['allow_multiselect'] = allowMultiSelect;
     map['pole_question'] = pollModel?.toJson();
+    map['issue_id'] = issueId;
 
     if (user != null) {
       map['userable_object'] = user?.toJson();

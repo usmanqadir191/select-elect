@@ -13,6 +13,7 @@ class UserAvatar extends StatefulWidget {
   final String? errorText;
   final String? userImagePath;
   final String? userErrorText;
+  final bool? showCreatedBy;
 
   const UserAvatar(
       {Key? key,
@@ -21,7 +22,8 @@ class UserAvatar extends StatefulWidget {
       this.imageType,
       this.errorText,
       this.userImagePath,
-      this.userErrorText})
+      this.userErrorText,
+      this.showCreatedBy = false})
       : super(key: key);
 
   @override
@@ -71,7 +73,8 @@ class _UserAvatarState extends State<UserAvatar> {
                 : null,
           ),
         ),
-        if (widget.userImagePath != null || widget.userErrorText != null)
+        if ((widget.userImagePath != null || widget.userErrorText != null) &&
+            widget.showCreatedBy!)
           Container(
             decoration: const BoxDecoration(
                 color: AppColors.white, shape: BoxShape.circle),

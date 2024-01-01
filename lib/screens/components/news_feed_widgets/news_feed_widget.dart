@@ -7,6 +7,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
@@ -45,6 +46,7 @@ class NewsFeedWidget extends StatelessWidget {
   final Function(PollOption)? onVote;
   final bool? showPostUserData, showPostStates;
   final Color? postBgColor;
+  final bool? showCreatedBy;
 
   const NewsFeedWidget(
       {super.key,
@@ -52,7 +54,7 @@ class NewsFeedWidget extends StatelessWidget {
       this.title,
       this.isLocked = true,
       this.issueTxt,
-      this.isIssue,
+      this.isIssue = true,
       this.globalTimelineModel,
       this.captionReadLessOnTap,
       this.captionReadMoreOnTap,
@@ -65,7 +67,8 @@ class NewsFeedWidget extends StatelessWidget {
       this.followOnTap,
       this.showPostUserData = true,
       this.showPostStates = true,
-      this.postBgColor});
+      this.postBgColor,
+      this.showCreatedBy = false});
 
   @override
   Widget build(BuildContext context) {
@@ -96,6 +99,7 @@ class NewsFeedWidget extends StatelessWidget {
                                   : null,
                               child: UserAvatar(
                                 radius: 20.h,
+                                showCreatedBy: showCreatedBy,
                                 imagePath: returnImageForPost(
                                     globalTimelineModel?.user),
                                 errorText: splitFullNameToFirstAndLastName(
@@ -137,7 +141,7 @@ class NewsFeedWidget extends StatelessWidget {
                                     ),
                                     if (fromProfile != true &&
                                         isShowFollowOnTimeLine(
-                                            globalTimelineModel?.user))
+                                            globalTimelineModel!))
                                       Row(
                                         children: [
                                           WidgetSpacer(
@@ -177,7 +181,9 @@ class NewsFeedWidget extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    if (globalTimelineModel?.createdBy != null)
+                                    if (globalTimelineModel?.createdBy !=
+                                            null &&
+                                        showCreatedBy!)
                                       Text(
                                         globalTimelineModel!
                                                 .createdBy!.firstName! +
@@ -273,10 +279,14 @@ class NewsFeedWidget extends StatelessWidget {
                                 : 9.h,
                           ),
                         PostCaptionWidget(
-                          isIssue: isIssue,
-                          issueText: globalTimelineModel?.description ??
-                              issueTxt ??
-                              "",
+                          isIssue:
+                              globalTimelineModel?.issueId != null && isIssue!,
+                          issue: globalTimelineModel?.issueId != null
+                              ? Get.find<IssuesController>()
+                                  .getIssueObjectFromIssueId(
+                                      globalTimelineModel!.issueId!)
+                              : null,
+                          description: globalTimelineModel?.description,
                           readLessOnTap: captionReadLessOnTap,
                           isExpanded: globalTimelineModel?.isExpanded,
                           readMoreOnTap: captionReadMoreOnTap,

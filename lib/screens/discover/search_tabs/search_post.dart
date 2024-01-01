@@ -65,7 +65,7 @@ class SearchPost extends StatelessWidget {
                           padding: EdgeInsets.only(bottom: 8.h),
                           child: NewsFeedWidget(
                             index: index,
-                            fromProfile: false,
+                            fromProfile: true,
                             timelineTypeEnum: TimelineTypeEnums.Search,
                             globalTimelineModel: discoverSearchController
                                 .discoverSearchModel?.searchedPosts?[index],

@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PostCaptionWidget extends StatelessWidget {
   final bool? isIssue;
-  final String? issueText;
+  final GlobalIssueModel? issue;
+  final String? description;
   final bool? isExpanded;
   final Function()? readLessOnTap;
   final Function()? readMoreOnTap;
@@ -15,7 +19,8 @@ class PostCaptionWidget extends StatelessWidget {
   const PostCaptionWidget(
       {Key? key,
       this.isIssue = false,
-      this.issueText,
+      this.issue,
+      this.description,
       this.isExpanded = false,
       this.readLessOnTap,
       this.readMoreOnTap})
@@ -30,19 +35,26 @@ class PostCaptionWidget extends StatelessWidget {
           WidgetSpacer(
             height: 4.h,
           ),
-        if (isIssue == true)
-          Container(
-            padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
-            decoration: BoxDecoration(
-              color: AppColors.stateWarning500,
-              borderRadius: BorderRadius.circular(100.r),
-            ),
-            child: Text(
-              issueText ?? "",
-              style: AppTextStyle.captionMedium,
+        if (isIssue == true && (issue?.title?.isNotEmpty ?? false))
+          GestureDetector(
+            onTap: issue != null
+                ? () {
+                    Get.find<IssuesController>().goToIssueDetailScreen(issue!);
+                  }
+                : null,
+            child: Container(
+              padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
+              decoration: BoxDecoration(
+                color: AppColors.stateWarning500,
+                borderRadius: BorderRadius.circular(100.r),
+              ),
+              child: Text(
+                issue?.title ?? "",
+                style: AppTextStyle.captionMedium,
+              ),
             ),
           ),
-        if (isIssue == true)
+        if (isIssue == true && (issue?.title?.isNotEmpty ?? false))
           WidgetSpacer(
             height: 8.h,
           ),
@@ -52,10 +64,10 @@ class PostCaptionWidget extends StatelessWidget {
             Expanded(
               child: GeneralExpandableText(
                 onTap: readMoreOnTap,
-                max: (issueText?.length ?? 0) > 150 ? 0.4 : 1,
+                max: (description?.length ?? 0) > 150 ? 0.4 : 1,
                 lessOnTap: readLessOnTap,
                 isExpanded: isExpanded,
-                text: issueText ?? "",
+                text: description ?? "",
                 lineHeight: 1.5,
               ),
             ),
