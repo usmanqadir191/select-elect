@@ -50,7 +50,7 @@ class EventDetailTab extends StatelessWidget {
             title: eventController
                     .eventsDetails.last.eventDetails?.eventVenue?.address ??
                 "",
-            showArrow: true,
+            showArrow: false,
             onTap: () {},
           ),
           CommonEventDetailTile(

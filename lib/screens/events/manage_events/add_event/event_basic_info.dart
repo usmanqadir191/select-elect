@@ -155,6 +155,13 @@ class EventBasicInfo extends StatelessWidget {
                 WidgetSpacer(
                   height: 16.h,
                 ),
+                Text(
+                  AppTexts.location,
+                  style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+                ),
+                WidgetSpacer(
+                  height: 8.h,
+                ),
                 SizedBox(
                   height: 50.h,
                   child: GooglePlaceAutoCompleteTextField(

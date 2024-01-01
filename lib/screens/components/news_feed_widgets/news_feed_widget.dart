@@ -139,7 +139,7 @@ class NewsFeedWidget extends StatelessWidget {
                                           style: AppTextStyle.bodySmallBold),
                                     ),
                                     if (fromProfile != true &&
-                                        isShowFollowOnTimeLine(
+                                        isShowFollowOnTimeLineCopy(
                                             globalTimelineModel!))
                                       Row(
                                         children: [

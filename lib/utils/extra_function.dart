@@ -268,6 +268,28 @@ bool isShowFollowOnTimeLine(GlobalTimelineModel timeline) {
   }
 }
 
+///return image for post
+///
+bool isShowFollowOnTimeLineCopy(GlobalTimelineModel timeline) {
+  if (timeline.user != null || timeline.user?.page != null) {
+    if (timeline.user?.page != null) {
+      if (timeline.user?.page?.createdBy !=
+          Get.find<UserController>().userModel.value.id) {
+        return !(timeline.user!.isFollowed!);
+      } else {
+        return false;
+      }
+    } else if (timeline.user?.id !=
+        Get.find<UserController>().userModel.value.id) {
+      return !(timeline.user!.isFollowed!);
+    } else {
+      return false;
+    }
+  } else {
+    return false;
+  }
+}
+
 ///generate dynamic link for reset password
 ///
 Future<Uri?> generateDynamicLinkForPageProfile(

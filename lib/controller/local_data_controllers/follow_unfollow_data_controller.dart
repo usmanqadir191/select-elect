@@ -346,9 +346,10 @@ class FollowUnFollowDataController extends GetxController
         element.user?.followersCount = response.followersCount;
         element.user?.isFollowed = response.isFollowed;
       }
+      homeController.update();
       return true;
     });
-    homeController.update();
+
   }
 
   ///
