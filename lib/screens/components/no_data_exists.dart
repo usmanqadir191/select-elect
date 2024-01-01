@@ -7,7 +7,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class NoDataFound extends StatelessWidget {
   final String title;
-  final String subTitle;
+  final String? subTitle;
   final double? titleSize;
   final bool? showRefreshButton;
   final Function()? refreshOnTap;
@@ -15,7 +15,7 @@ class NoDataFound extends StatelessWidget {
   const NoDataFound({
     Key? key,
     required this.title,
-    required this.subTitle,
+    this.subTitle,
     this.titleSize,
     this.showRefreshButton,
     this.refreshOnTap,
@@ -32,12 +32,13 @@ class NoDataFound extends StatelessWidget {
           style: AppTextStyle.headingsH5.copyWith(fontSize: titleSize ?? 16.sp, height: 1.6),
           textAlign: TextAlign.center,
         ),
-        Text(
-          subTitle,
-          style: AppTextStyle.bodySmallRegular
-              .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
-          textAlign: TextAlign.center,
-        ),
+        if (subTitle != null)
+          Text(
+            subTitle ?? "",
+            style: AppTextStyle.bodySmallRegular
+                .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
+            textAlign: TextAlign.center,
+          ),
         if (showRefreshButton == true)
           const WidgetSpacer(
             height: 16,

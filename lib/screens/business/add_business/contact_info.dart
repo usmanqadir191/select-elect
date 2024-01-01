@@ -411,6 +411,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                         width: double.infinity,
                         child: MainButton(
                             onTap: () {
+                              closeKeyBoard(context);
                               if (vendorController.validateVendorContactInfoForm()) {
                                 if (showAppBar ?? false) {
                                   if (vendorController.vendorContactInfoFormKey.currentState!

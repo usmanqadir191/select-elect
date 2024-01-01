@@ -31,7 +31,7 @@ class ProblemSubmittedSuccess extends StatelessWidget {
               height: 24.h,
             ),
             Text(
-              AppTexts.jobPosted,
+              AppTexts.problemSubmitted,
               style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.9),
               textAlign: TextAlign.center,
             ),

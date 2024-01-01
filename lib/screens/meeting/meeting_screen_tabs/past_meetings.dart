@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -30,10 +32,17 @@ class PastMeetings extends StatelessWidget {
                 ),
               )
             else if (meetingController.pastMeetings!.isEmpty)
-              const Expanded(
+              Expanded(
                   child: NoDataFound(
-                      title: AppTexts.noPastMeetingsTitle,
-                      subTitle: AppTexts.noMeetingsDescription))
+                title: AppTexts.noPastMeetingsTitle,
+                subTitle: AppTexts.noMeetingsDescription,
+                showRefreshButton: true,
+                refreshOnTap: () async {
+                  meetingController.pastMeetings = null;
+                  meetingController.update();
+                  await meetingController.getUserInvitedMeetingsListing();
+                },
+              ))
             else
               Expanded(
                 child: ListView.builder(
@@ -45,24 +54,18 @@ class PastMeetings extends StatelessWidget {
                         if (meetingController.meetingDetails?.id !=
                             meetingController.pastMeetings![index].id) {
                           meetingController.meetingDetails = null;
-                          meetingController.getMeetingDetails(
-                              meetingController.pastMeetings![index].id!);
+                          meetingController
+                              .getMeetingDetails(meetingController.pastMeetings![index].id!);
                         }
                         Get.toNamed(routeMeetingDetail);
                       },
                       child: CommonMeetingTile(
-                          isOnline: meetingController
-                                      .pastMeetings?[index].meetingLink !=
-                                  null
+                          isOnline: meetingController.pastMeetings?[index].meetingLink != null
                               ? true
                               : false,
-                          meetingTitle:
-                              "${meetingController.pastMeetings?[index].meetingAgenda}",
-                          venue: meetingController
-                                  .pastMeetings?[index].meetingVenue?.address ??
-                              "",
-                          meetingLink: meetingController
-                              .pastMeetings?[index].meetingLink,
+                          meetingTitle: "${meetingController.pastMeetings?[index].meetingAgenda}",
+                          venue: meetingController.pastMeetings?[index].meetingVenue?.address ?? "",
+                          meetingLink: meetingController.pastMeetings?[index].meetingLink,
                           dateOrTime:
                               "${functionToFormatTheDate(meetingController.pastMeetings?[index].date ?? "", [
                                 "dd",
@@ -72,9 +75,9 @@ class PastMeetings extends StatelessWidget {
                                 "yyyy",
                                 " – ",
                               ])}${formatMeetingTime(meetingController.pastMeetings![index].startTime!)}",
-                          imageUrl: meetingController.pastMeetings?[index]
-                                  .meetingHost?.profileImage ??
-                              "",
+                          imageUrl:
+                              meetingController.pastMeetings?[index].meetingHost?.profileImage ??
+                                  "",
                           hostName:
                               "${meetingController.pastMeetings?[index].meetingHost?.firstName ?? ""} ${meetingController.pastMeetings?[index].meetingHost?.lastName ?? ""}"),
                     );

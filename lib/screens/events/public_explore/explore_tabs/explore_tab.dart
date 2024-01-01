@@ -12,7 +12,6 @@ import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/screens/components/event_widgets/common_event_widget.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/event_shimmer.dart';
-import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -25,18 +24,42 @@ class ExploreTab extends StatelessWidget {
       return RefreshIndicator(
         onRefresh: () async {
           await eventsController.getEventsListingRequest(null, isPublic: 1);
+          eventsController.getEventsListingRequest(null, isGoing: 1);
         },
         child: SingleChildScrollView(
           controller: eventsController.exploreEventsScrollController,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (eventsController.goingEventsListing == null ||
+              if (eventsController.goingEventsListing == null &&
+                  eventsController.exploreEventsListing == null)
+                const EventListingShimmer(),
+              if ((eventsController.goingEventsListing != null &&
+                      eventsController.goingEventsListing!.isEmpty) &&
+                  (eventsController.exploreEventsListing != null &&
+                      eventsController.exploreEventsListing!.isEmpty))
+                Center(
+                    child: SizedBox(
+                  height: 500.h,
+                  child: NoDataFound(
+                    title: AppTexts.noDataFound,
+                    subTitle: AppTexts.noDataAvailableToExplore,
+                    showRefreshButton: true,
+                    refreshOnTap: () async {
+                      eventsController.goingEventsListing = null;
+                      eventsController.exploreEventsListing = null;
+                      eventsController.update();
+                      await eventsController.getEventsListingRequest(null, isPublic: 1);
+                      await eventsController.getEventsListingRequest(null, isGoing: 1);
+                    },
+                  ),
+                )),
+              if (eventsController.goingEventsListing != null &&
                   eventsController.goingEventsListing!.isNotEmpty)
                 WidgetSpacer(
                   height: 12.h,
                 ),
-              if (eventsController.goingEventsListing == null ||
+              if (eventsController.goingEventsListing != null &&
                   eventsController.goingEventsListing!.isNotEmpty)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -68,122 +91,103 @@ class ExploreTab extends StatelessWidget {
                     ),
                   ],
                 ),
-              if (eventsController.goingEventsListing == null ||
+              if (eventsController.goingEventsListing != null &&
                   eventsController.goingEventsListing!.isNotEmpty)
                 WidgetSpacer(
                   height: 8.h,
                 ),
-              if (eventsController.goingEventsListing == null ||
+              if (eventsController.goingEventsListing != null &&
                   eventsController.goingEventsListing!.isNotEmpty)
                 SizedBox(
-                  height: eventsController.goingEventsListing == null ||
+                  height: eventsController.goingEventsListing != null &&
                           eventsController.goingEventsListing!.isEmpty
                       ? 100.h
                       : 425.h,
                   width: Get.width,
-                  child: eventsController.goingEventsListing == null
-                      ? const EventListingShimmer()
-                      : eventsController.goingEventsListing!.isEmpty
-                          ? const Center(
-                              child: NoDataFound(
-                                  title: AppTexts.noEventsFound,
-                                  subTitle: AppTexts.noMeetingsDescription),
-                            )
-                          : ListView.builder(
-                              itemCount: (eventsController.goingEventsListing?.length ?? 0) > 10
-                                  ? 10
-                                  : eventsController.goingEventsListing?.length,
-                              shrinkWrap: false,
-                              scrollDirection: Axis.horizontal,
-                              padding: EdgeInsets.only(left: 16.w, right: 16.w),
-                              physics: const BouncingScrollPhysics(),
-                              itemBuilder: (context, index) {
-                                GlobalEventModel event =
-                                    eventsController.goingEventsListing![index];
-                                List<String> dateSplit = event.startDate!.split("-");
-                                List<String> timeSplit = event.startTime!.split(":");
-                                DateTime date = DateTime(int.parse(dateSplit[0]),
-                                    int.parse(dateSplit[1]), int.parse(dateSplit[2]));
-                                DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
-                                    int.parse(timeSplit[1]), int.parse(timeSplit[2]));
-                                return Padding(
-                                  padding: Directionality.of(context) == TextDirection.ltr
-                                      ? EdgeInsets.only(right: 16.w)
-                                      : EdgeInsets.only(left: 16.w),
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      // Get.toNamed(routeExploreEventDetail);
-                                      ///TODO of going events on tap
-                                    },
-                                    child: CommonEventWidget(
-                                      minusWidth: Get.width - 140.w,
-                                      eventImageHeight: 180.h,
-                                      margin: EdgeInsets.only(bottom: 12.h),
-                                      eventImageWidth: double.infinity,
-                                      imageUrl: event.page?.bannerImage ?? "",
-                                      eventTitle: event.title!,
-                                      pageTitle: event.partyDetail?.name ?? "",
-                                      location: event.eventVenue?.address ?? "",
-                                      dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
-                                            dd,
-                                            " ",
-                                            M
-                                          ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
-                                      hostName:
-                                          "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
-                                      buttonWidth: double.infinity,
-                                      hostImageUrl: event.eventHost?.profileImage ?? "",
-                                      isPrivate: event.eventHost?.id ==
-                                          Get.find<UserController>().userModel.value.id,
-                                      onEventEdit: () {
-                                        ///TODO of event edit
-                                      },
-                                      isGoing: event.isGoing == true ? 1 : 0,
-                                      onGoingTap: () async {
-                                        bool? response =
-                                            await eventsController.sendEventGoingRequest(
-                                                event.id!, event.isGoing == true ? 0 : 1);
-                                        if (response == true) {
-                                          eventsController.exploreEventsListing![index].isGoing =
-                                              event.isGoing == true ? false : true;
-                                          eventsController.update();
-                                        }
-                                      },
-                                      onTap: () {
-                                        eventsController.goToEventDetail(event.id!);
-                                      },
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
+                  child: ListView.builder(
+                    itemCount: (eventsController.goingEventsListing?.length ?? 0) > 10
+                        ? 10
+                        : eventsController.goingEventsListing?.length,
+                    shrinkWrap: false,
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.only(left: 16.w, right: 16.w),
+                    physics: const BouncingScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      GlobalEventModel event = eventsController.goingEventsListing![index];
+                      List<String> dateSplit = event.startDate!.split("-");
+                      List<String> timeSplit = event.startTime!.split(":");
+                      DateTime date = DateTime(int.parse(dateSplit[0]), int.parse(dateSplit[1]),
+                          int.parse(dateSplit[2]));
+                      DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
+                          int.parse(timeSplit[1]), int.parse(timeSplit[2]));
+                      return Padding(
+                        padding: Directionality.of(context) == TextDirection.ltr
+                            ? EdgeInsets.only(right: 16.w)
+                            : EdgeInsets.only(left: 16.w),
+                        child: GestureDetector(
+                          onTap: () {
+                            // Get.toNamed(routeExploreEventDetail);
+                            ///TODO of going events on tap
+                          },
+                          child: CommonEventWidget(
+                            minusWidth: Get.width - 140.w,
+                            eventImageHeight: 180.h,
+                            margin: EdgeInsets.only(bottom: 12.h),
+                            eventImageWidth: double.infinity,
+                            imageUrl: event.page?.bannerImage ?? "",
+                            eventTitle: event.title!,
+                            pageTitle: event.partyDetail?.name ?? "",
+                            location: event.eventVenue?.address ?? "",
+                            dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
+                                  dd,
+                                  " ",
+                                  M
+                                ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
+                            hostName:
+                                "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
+                            buttonWidth: double.infinity,
+                            hostImageUrl: event.eventHost?.profileImage ?? "",
+                            isPrivate: event.eventHost?.id ==
+                                Get.find<UserController>().userModel.value.id,
+                            onEventEdit: () {
+                              ///TODO of event edit
+                            },
+                            isGoing: event.isGoing == true ? 1 : 0,
+                            onGoingTap: () async {
+                              bool? response = await eventsController.sendEventGoingRequest(
+                                  event.id!, event.isGoing == true ? 0 : 1);
+                              if (response == true) {
+                                eventsController.exploreEventsListing![index].isGoing =
+                                    event.isGoing == true ? false : true;
+                                eventsController.update();
+                              }
+                            },
+                            onTap: () {
+                              eventsController.goToEventDetail(event.id!);
+                            },
+                          ),
+                        ),
+                      );
+                    },
+                  ),
                 ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    WidgetSpacer(
-                      height: 4.h,
-                    ),
-                    Text(
-                      AppTexts.exploreEvents,
-                      style: AppTextStyle.headingH6,
-                    ),
-                    WidgetSpacer(
-                      height: 8.h,
-                    ),
-                    if (eventsController.exploreEventsListing == null)
-                      const ListViewShimmer(
-                        totalItems: 4,
-                      )
-                    else if (eventsController.exploreEventsListing!.isEmpty)
-                      const Center(
-                        child: NoDataFound(
-                            title: AppTexts.noEventsFound,
-                            subTitle: AppTexts.noMeetingsDescription),
-                      )
-                    else
+              if (eventsController.exploreEventsListing != null &&
+                  eventsController.exploreEventsListing!.isNotEmpty)
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      WidgetSpacer(
+                        height: 4.h,
+                      ),
+                      Text(
+                        AppTexts.exploreEvents,
+                        style: AppTextStyle.headingH6,
+                      ),
+                      WidgetSpacer(
+                        height: 8.h,
+                      ),
                       ListView.builder(
                         itemCount: eventsController.exploreEventsListing?.length ?? 0,
                         shrinkWrap: true,
@@ -235,9 +239,9 @@ class ExploreTab extends StatelessWidget {
                           );
                         },
                       ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
               WidgetSpacer(
                 height: 42.h,
               ),

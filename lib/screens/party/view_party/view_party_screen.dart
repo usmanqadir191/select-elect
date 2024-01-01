@@ -123,27 +123,27 @@ class ViewPartyScreen extends StatelessWidget {
                       floatHeaderSlivers: false,
                       headerSliverBuilder: (context, innerBoxIsScrolled) {
                         return [
-                          if (partyController.partyDetail?.page?.status == "non_verified" &&
-                              isPrivateView!)
-                            SliverToBoxAdapter(
-                              child: Container(
-                                color: AppColors.primary100,
-                                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                                child: Row(
-                                  children: [
-                                    SvgPicture.asset(AppAssets.info),
-                                    WidgetSpacer(
-                                      width: 12.w,
-                                    ),
-                                    Text(
-                                      AppTexts.thisProfileUnderReview,
-                                      style: AppTextStyle.bodyNormalBold
-                                          .copyWith(color: AppColors.primary),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
+                          // if (partyController.partyDetail?.page?.status == "non_verified" &&
+                          //     isPrivateView!)
+                          //   SliverToBoxAdapter(
+                          //     child: Container(
+                          //       color: AppColors.primary100,
+                          //       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                          //       child: Row(
+                          //         children: [
+                          //           SvgPicture.asset(AppAssets.info),
+                          //           WidgetSpacer(
+                          //             width: 12.w,
+                          //           ),
+                          //           Text(
+                          //             AppTexts.thisProfileUnderReview,
+                          //             style: AppTextStyle.bodyNormalBold
+                          //                 .copyWith(color: AppColors.primary),
+                          //           ),
+                          //         ],
+                          //       ),
+                          //     ),
+                          //   ),
                           SliverToBoxAdapter(
                             child: PoliticianProfileImage(
                                 coverImage: partyController.partyDetail?.page?.bannerImage,

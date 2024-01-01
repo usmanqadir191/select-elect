@@ -34,9 +34,11 @@ class OrderListing extends StatelessWidget {
         body: Column(
           children: [
             orderController.globalOrderList == null
-                ? Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: const JobListViewShimmer(),
+                ? Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: const JobListViewShimmer(),
+                    ),
                   )
                 : orderController.globalOrderList!.isEmpty
                     ? Expanded(

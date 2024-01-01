@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:clipboard/clipboard.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -113,28 +112,28 @@ class ViewVendorScreen extends StatelessWidget {
                       floatHeaderSlivers: false,
                       headerSliverBuilder: (context, innerBoxIsScrolled) {
                         return [
-                          if (vendorController.vendorOrBusinessDetail?.page?.status ==
-                                  "non_verified" &&
-                              isPrivateView!)
-                            SliverToBoxAdapter(
-                              child: Container(
-                                color: AppColors.primary100,
-                                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                                child: Row(
-                                  children: [
-                                    SvgPicture.asset(AppAssets.info),
-                                    WidgetSpacer(
-                                      width: 12.w,
-                                    ),
-                                    Text(
-                                      AppTexts.thisProfileUnderReview,
-                                      style: AppTextStyle.bodyNormalBold
-                                          .copyWith(color: AppColors.primary),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
+                          // if (vendorController.vendorOrBusinessDetail?.page?.status ==
+                          //         "non_verified" &&
+                          //     isPrivateView!)
+                          //   SliverToBoxAdapter(
+                          //     child: Container(
+                          //       color: AppColors.primary100,
+                          //       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                          //       child: Row(
+                          //         children: [
+                          //           SvgPicture.asset(AppAssets.info),
+                          //           WidgetSpacer(
+                          //             width: 12.w,
+                          //           ),
+                          //           Text(
+                          //             AppTexts.thisProfileUnderReview,
+                          //             style: AppTextStyle.bodyNormalBold
+                          //                 .copyWith(color: AppColors.primary),
+                          //           ),
+                          //         ],
+                          //       ),
+                          //     ),
+                          //   ),
                           SliverToBoxAdapter(
                             child: PoliticianProfileImage(
                               coverImage:
@@ -216,6 +215,7 @@ class ViewVendorScreen extends StatelessWidget {
                                   ),
                                   ProductsListing(
                                     fromProfile: isPrivateView,
+                                    fromRoute: false,
                                   )
                                 ],
                               ),

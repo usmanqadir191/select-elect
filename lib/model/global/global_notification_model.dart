@@ -17,6 +17,8 @@ class GlobalNotificationModel {
     id = json['id'];
     userId = json['user_id'];
     modelId = json['model_id'];
+    entityId = json['entity_id'];
+    entityName = json['entity_name'];
     modelName = json['model_name'];
     resourceName = json['resource_name'];
     title = json['title'];
@@ -30,6 +32,8 @@ class GlobalNotificationModel {
   int? id;
   int? userId;
   int? modelId;
+  int? entityId;
+  String? entityName;
   String? modelName;
   String? resourceName;
   String? title;
@@ -44,6 +48,8 @@ class GlobalNotificationModel {
     map['id'] = id;
     map['user_id'] = userId;
     map['model_id'] = modelId;
+    map['entity_id'] = entityId;
+    map['entity_name'] = entityName;
     map['model_name'] = modelName;
     map['resource_name'] = resourceName;
     map['title'] = title;
