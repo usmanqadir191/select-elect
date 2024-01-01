@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -50,16 +48,14 @@ class _UserAvatarState extends State<UserAvatar> {
                 showText = true;
               });
             },
-            foregroundImage: NetworkImage(
-                (widget.imagePath?.contains("http") ?? false)
-                    ? widget.imagePath!
-                    : addBaseUrlToImagePath(widget.imagePath)),
+            foregroundImage: NetworkImage((widget.imagePath?.contains("http") ?? false)
+                ? widget.imagePath!
+                : addBaseUrlToImagePath(widget.imagePath)),
             child: showText == true
                 ? Center(
                     child: Padding(
-                      padding: EdgeInsets.only(
-                          bottom:
-                              (widget.errorText?.length ?? 0) <= 1 ? 5.h : 3.h),
+                      padding:
+                          EdgeInsets.only(bottom: (widget.errorText?.length ?? 0) <= 1 ? 5.h : 3.h),
                       child: Text(
                         widget.errorText ?? "",
                         style: AppTextStyle.bodySmallBold.copyWith(
@@ -76,8 +72,7 @@ class _UserAvatarState extends State<UserAvatar> {
         if ((widget.userImagePath != null || widget.userErrorText != null) &&
             widget.showCreatedBy!)
           Container(
-            decoration: const BoxDecoration(
-                color: AppColors.white, shape: BoxShape.circle),
+            decoration: const BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
             child: Padding(
               padding: const EdgeInsets.all(1.0),
               child: CircleAvatar(
@@ -89,17 +84,14 @@ class _UserAvatarState extends State<UserAvatar> {
                     showUserText = true;
                   });
                 },
-                foregroundImage: NetworkImage(
-                    (widget.userImagePath?.contains("http") ?? false)
-                        ? widget.userImagePath!
-                        : addBaseUrlToImagePath(widget.userImagePath)),
+                foregroundImage: NetworkImage((widget.userImagePath?.contains("http") ?? false)
+                    ? widget.userImagePath!
+                    : addBaseUrlToImagePath(widget.userImagePath)),
                 child: showUserText == true
                     ? Center(
                         child: Padding(
                           padding: EdgeInsets.only(
-                              bottom: (widget.userErrorText?.length ?? 0) <= 1
-                                  ? 3.h
-                                  : 1.h),
+                              bottom: (widget.userErrorText?.length ?? 0) <= 1 ? 3.h : 1.h),
                           child: Text(
                             widget.userErrorText ?? "",
                             style: AppTextStyle.bodySmallBold.copyWith(

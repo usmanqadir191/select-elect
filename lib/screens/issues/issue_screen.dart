@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -105,15 +104,12 @@ class IssueScreen extends StatelessWidget {
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
                             itemBuilder: (context, index) {
                               return PoliticiansListingItem(
-                                imagePath: issueController
-                                    .issuesListing?[index].page?.profileImage,
-                                title:
-                                    issueController.issuesListing?[index].title,
+                                imagePath: issueController.issuesListing?[index].page?.profileImage,
+                                title: issueController.issuesListing?[index].title,
                                 isImage: false,
                                 onPressed: () {
                                   Get.find<IssuesController>()
-                                      .goToIssueDetailScreen(issueController
-                                          .issuesListing![index]);
+                                      .goToIssueDetailScreen(issueController.issuesListing![index]);
                                 },
                                 subTitle: "City, County, State",
                                 isVerified: false,

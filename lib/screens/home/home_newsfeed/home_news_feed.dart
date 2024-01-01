@@ -9,6 +9,7 @@ import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
+import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -81,6 +82,7 @@ class HomeNewsFeed extends StatelessWidget {
               CommonIconButton(
                 onTap: () {
                   Get.toNamed(routeNotificationScreen);
+                  Get.find<NotificationController>().getNotificationsListingRequest();
                 },
                 svg: AppAssets.bellDarker,
                 showBorder: false,
@@ -109,13 +111,10 @@ class HomeNewsFeed extends StatelessWidget {
                     Container(
                       decoration: const BoxDecoration(
                         color: AppColors.background,
-                        boxShadow: [
-                          BoxShadow(
-                              offset: Offset(0, 1),
-                              color: AppColors.generalBG,
-                              blurRadius: 0.5,
-                              spreadRadius: 0.4)
-                        ],
+                        boxShadow: [BoxShadow(offset: Offset(0, 1),color: AppColors.generalBG,
+                          blurRadius: 0.5,
+                          spreadRadius: 0.4
+                        )],
                       ),
                       child: Padding(
                         padding: EdgeInsets.symmetric(
@@ -188,9 +187,7 @@ class HomeNewsFeed extends StatelessWidget {
                                 refreshOnTap: () async {
                                   homeController.newsFeedListing = null;
                                   homeController.update();
-                                  await homeController
-                                      .getNewsFeedListingRequest(
-                                          updatePage: false);
+                                  await homeController.getNewsFeedListingRequest(updatePage: false);
                                 },
                               ),
                             )),
@@ -308,27 +305,19 @@ class HomeNewsFeed extends StatelessWidget {
                                       } else {
                                         log("in else");
                                         PoleAnswers votedAnswer = homeController
-                                            .newsFeedListing![index]
-                                            .pollModel!
-                                            .poleAnswers!
-                                            .where(
-                                                (element) => element.id == id)
+                                            .newsFeedListing![index].pollModel!.poleAnswers!
+                                            .where((element) => element.id == id)
                                             .toList()
                                             .first;
-                                        votedAnswer.votesCount =
-                                            votedAnswer.votesCount! - 1;
+                                        votedAnswer.votesCount = votedAnswer.votesCount! - 1;
                                         votedAnswer.isVoted = 0;
                                         PoleAnswers poleAnswer = homeController
-                                            .newsFeedListing![index]
-                                            .pollModel!
-                                            .poleAnswers!
-                                            .where((element) =>
-                                                element.id.toString() ==
-                                                pollOption.id)
+                                            .newsFeedListing![index].pollModel!.poleAnswers!
+                                            .where(
+                                                (element) => element.id.toString() == pollOption.id)
                                             .toList()
                                             .first;
-                                        poleAnswer.votesCount =
-                                            poleAnswer.votesCount! + 1;
+                                        poleAnswer.votesCount = poleAnswer.votesCount! + 1;
                                         poleAnswer.isVoted = 1;
                                       }
                                       homeController.update();

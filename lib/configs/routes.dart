@@ -7,7 +7,6 @@ import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
-import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/jobboard_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/meeting_controller.dart';
@@ -1028,6 +1027,7 @@ class Routes {
       name: routerProductList,
       page: () => const TKDismiss(ProductsListing(
         fromProfile: true,
+        fromRoute: true,
       )),
     ),
   ];

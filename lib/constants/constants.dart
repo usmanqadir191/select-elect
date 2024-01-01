@@ -5,8 +5,9 @@ import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_d
 
 ///base urls
 const baseUrlForStaging = "https://app.selectnelect.com/api/v1";
-const baseUrlForStateCity = "https://dev.selectnelect.com";
+const baseUrlForStateCity = "https://app.selectnelect.com";
 const baseUrlForDevelopment = "http://dev.selectnelect.com/api/v1";
+const baseUrlForStateCityDev = "http://dev.selectnelect.com";
 const imagesBaseUrlDev = "https://dev.selectnelect.com/storage/";
 const imagesBaseUrlTestingStaging = "https://app.selectnelect.com/storage/";
 FollowUnFollowDataController followUnFollowDataController =

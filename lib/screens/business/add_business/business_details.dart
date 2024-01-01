@@ -374,6 +374,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                           child: MainButton(
                               onTap: () {
                                 if (vendorController.validateVendorDetailsForm()) {
+                                  closeKeyBoard(context);
                                   if (widget.showAppBar ?? false) {
                                     if (vendorController.vendorDetailsFormKey.currentState!
                                         .validate()) {

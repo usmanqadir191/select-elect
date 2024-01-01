@@ -36,28 +36,25 @@ class ExploreEventDetails extends StatelessWidget {
           if (eventController.eventsDetails.last.eventDetails != null &&
               eventController.eventsDetails.last.eventDetails?.id != null)
             CommonPopUpMenuButton(
-                items:
-                    eventController.eventsDetails.last.eventDetails!.user!.id ==
-                            Get.find<UserController>().userModel.value.id
-                        ? [
-                            [AppTexts.inviteFollowers, AppAssets.addUserSvg],
-                            [AppTexts.share, AppAssets.share1],
-                            [AppTexts.copyLink, AppAssets.copy],
-                            [AppTexts.editEvent, AppAssets.editPencilWhite],
-                          ]
-                        : [
-                            [AppTexts.share, AppAssets.share1],
-                            [AppTexts.copyLink, AppAssets.copy],
-                            [AppTexts.report, AppAssets.reportWhiteSvg],
-                          ],
+                items: eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
+                        Get.find<UserController>().userModel.value.id
+                    ? [
+                        [AppTexts.inviteFollowers, AppAssets.addUserSvg],
+                        [AppTexts.share, AppAssets.share1],
+                        [AppTexts.copyLink, AppAssets.copy],
+                        [AppTexts.editEvent, AppAssets.editPencilWhite],
+                      ]
+                    : [
+                        [AppTexts.share, AppAssets.share1],
+                        [AppTexts.copyLink, AppAssets.copy],
+                        [AppTexts.report, AppAssets.reportWhiteSvg],
+                      ],
                 onSelected: (value) async {
                   if (value == 0) {
                     eventController.getFollowersListingRequest(
                         eventController.eventsDataListing.last.userId,
                         updatePage: false,
-                        type: eventController.eventsDetails.last.eventDetails
-                                    ?.user?.pageId !=
-                                null
+                        type: eventController.eventsDetails.last.eventDetails?.user?.pageId != null
                             ? PageTypeEnums.Page.name
                             : PageTypeEnums.User.name);
                     Get.toNamed(routeInviteFollowers);
@@ -91,27 +88,24 @@ class ExploreEventDetails extends StatelessWidget {
                         return [
                           SliverToBoxAdapter(
                               child: CommonEventDetailHeader(
-                            eventImage: eventController.eventsDetails.last
-                                    .eventDetails?.page?.bannerImage ??
+                            eventImage: eventController
+                                    .eventsDetails.last.eventDetails?.page?.bannerImage ??
                                 "",
-                            pageTitle: eventController.eventsDetails.last
-                                    .eventDetails?.partyDetail?.name ??
+                            pageTitle: eventController
+                                    .eventsDetails.last.eventDetails?.partyDetail?.name ??
                                 "",
-                            eventTitle: eventController
-                                .eventsDetails.last.eventDetails!.title!,
-                            level: eventController
-                                .eventsDetails.last.eventDetails!.level!.name!,
-                            tags: eventController.eventsDetails.last
-                                .eventDetails!.category!.title!,
+                            eventTitle: eventController.eventsDetails.last.eventDetails!.title!,
+                            level: eventController.eventsDetails.last.eventDetails!.level!.name!,
+                            tags: eventController.eventsDetails.last.eventDetails!.category!.title!,
                             goingOnTap: () {
                               ///Todo :-- Going Tap
                             },
                             onGoingTap: () {
                               ///Todo :-- ON Going Tap
                             },
-                            isPrivate: eventController.eventsDetails.last
-                                    .eventDetails!.eventHost?.id ==
-                                Get.find<UserController>().userModel.value.id,
+                            isPrivate:
+                                eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
+                                    Get.find<UserController>().userModel.value.id,
                           )),
                           SliverToBoxAdapter(
                             child: WidgetSpacer(
@@ -172,8 +166,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

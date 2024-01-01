@@ -327,6 +327,7 @@ class OrganizationDetailPage extends StatelessWidget {
                         width: double.infinity,
                         child: MainButton(
                             onTap: () {
+                              closeKeyBoard(context);
                               if (partyController.validatePartyDetailsForm()) {
                                 if (showAppBar ?? false) {
                                   if (partyController.partyDetailsFormKey.currentState!

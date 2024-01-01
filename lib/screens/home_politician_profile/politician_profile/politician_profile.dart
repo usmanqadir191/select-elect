@@ -9,7 +9,6 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
-import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/endorsements_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
@@ -128,45 +127,45 @@ class PoliticianProfile extends StatelessWidget {
               floatHeaderSlivers: false,
               headerSliverBuilder: (context, innerBoxIsScrolled) {
                 return [
-                  if (politicianController.politicianDetailList.last.politicianDetailModel.page
-                              ?.isUnderReview ==
-                          true &&
-                      politicianController.politicianDetailList[index].isPublicView == false)
-                    SliverToBoxAdapter(
-                      child: Container(
-                        color: AppColors.primary100,
-                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Row(
-                                children: [
-                                  SvgPicture.asset(AppAssets.info),
-                                  WidgetSpacer(
-                                    width: 12.w,
-                                  ),
-                                  Text(
-                                    AppTexts.thisProfileUnderReview,
-                                    style: AppTextStyle.bodyNormalBold
-                                        .copyWith(color: AppColors.primary),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () {
-                                politicianController.closeUnderReviewMessage();
-                              },
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 8.w),
-                                child: SvgPicture.asset(AppAssets.cross),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                  // if (politicianController.politicianDetailList.last.politicianDetailModel.page
+                  //             ?.isUnderReview ==
+                  //         true &&
+                  //     politicianController.politicianDetailList[index].isPublicView == false)
+                  //   SliverToBoxAdapter(
+                  //     child: Container(
+                  //       color: AppColors.primary100,
+                  //       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  //       child: Row(
+                  //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //         children: [
+                  //           Expanded(
+                  //             child: Row(
+                  //               children: [
+                  //                 SvgPicture.asset(AppAssets.info),
+                  //                 WidgetSpacer(
+                  //                   width: 12.w,
+                  //                 ),
+                  //                 Text(
+                  //                   AppTexts.thisProfileUnderReview,
+                  //                   style: AppTextStyle.bodyNormalBold
+                  //                       .copyWith(color: AppColors.primary),
+                  //                 ),
+                  //               ],
+                  //             ),
+                  //           ),
+                  //           GestureDetector(
+                  //             onTap: () {
+                  //               politicianController.closeUnderReviewMessage();
+                  //             },
+                  //             child: Padding(
+                  //               padding: EdgeInsets.symmetric(horizontal: 8.w),
+                  //               child: SvgPicture.asset(AppAssets.cross),
+                  //             ),
+                  //           ),
+                  //         ],
+                  //       ),
+                  //     ),
+                  //   ),
                   SliverToBoxAdapter(
                     child: PoliticianProfileImage(
                       coverImage: politicianController

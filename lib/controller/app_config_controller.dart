@@ -302,19 +302,18 @@ class AppConfigController extends GetxController implements GetxService {
       dynamic configData = await getAppConfigs();
       final configTimeBox = Boxes.getConfigTime();
       final DateTime? lastHitTime = await configTimeBox.get(AppTexts.configGetTime);
-      // if (configData != null &&
-      //     configData != [] &&
-      //     getFromServer == false &&
-      //     (lastHitTime != null &&
-      //         (DateTime.now().toUtc().toLocal().difference(lastHitTime.toLocal()).inHours <= 12))) {
-      //   generalResponseModel =
-      //       GeneralResponseModel(status: Status(success: true), data: configData);
-      // } else {
-      //   generalResponseModel = await AppConfigRepository().getConfigDataRepo();
-      //   final appConfigTimeBox = Boxes.getConfigTime();
-      //   appConfigTimeBox.put(AppTexts.configGetTime, DateTime.now().toUtc());
-      // }
-      generalResponseModel = await AppConfigRepository().getConfigDataRepo();
+      if (configData != null &&
+          configData != [] &&
+          getFromServer == false &&
+          (lastHitTime != null &&
+              (DateTime.now().toUtc().toLocal().difference(lastHitTime.toLocal()).inHours <= 12))) {
+        generalResponseModel =
+            GeneralResponseModel(status: Status(success: true), data: configData);
+      } else {
+        generalResponseModel = await AppConfigRepository().getConfigDataRepo();
+        final appConfigTimeBox = Boxes.getConfigTime();
+        appConfigTimeBox.put(AppTexts.configGetTime, DateTime.now().toUtc());
+      }
       if (generalResponseModel?.status?.success == true) {
         final appConfigBox = Boxes.getConfig();
         appConfigBox.put(AppTexts.appConfig, generalResponseModel?.data);

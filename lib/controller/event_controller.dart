@@ -93,7 +93,7 @@ class EventController extends GetxController {
         getEventsListingRequest(null, updatePage: false, isPublic: 1);
       }
       if (goingEventsListing == null || goingEventsListing!.isEmpty) {
-        getEventsListingRequest(null, updatePage: false, isPublic: 1, isGoing: 1);
+        getEventsListingRequest(null, updatePage: false, isGoing: 1);
       }
     }
     addListenerToGoingEventsListing();
@@ -150,7 +150,11 @@ class EventController extends GetxController {
           goingEventsScrollController.position.pixels) {
         log("listening to timeline scrolling");
         if (goingEventsListingPagination.currentPage! < goingEventsListingPagination.lastPage!) {
-          getEventsListingRequest(null, updatePage: true, isGoing: 1, isPublic: 1);
+          getEventsListingRequest(
+            null,
+            updatePage: true,
+            isGoing: 1,
+          );
         }
       }
     });
@@ -622,7 +626,7 @@ class EventController extends GetxController {
         userId = eventsDataListing.last.events?.last.id;
       }
     }
-    log("image-->${localAddEvent.coverPhoto!.path}");
+
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
           .uploadProfileOrBannerImagesRepo(

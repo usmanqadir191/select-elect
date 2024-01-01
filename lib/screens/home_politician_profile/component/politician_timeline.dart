@@ -17,7 +17,6 @@ import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
-import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/shimmer/post_shimmer.dart';
 import 'package:select_elect/screens/home/polls/sampl_poll.dart';
 import 'package:select_elect/utils/extra_function.dart';

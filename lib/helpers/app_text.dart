@@ -842,4 +842,6 @@ class AppTexts {
   static const county = "county";
   static const partisan = "Partisan";
   static const nonPartisan = "Non-Partisan";
+
+  static const noDataAvailableToExplore = "No events are available to explore";
 }

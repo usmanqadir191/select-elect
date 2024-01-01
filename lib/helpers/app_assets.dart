@@ -187,4 +187,6 @@ class AppAssets {
   static const termConditionSvg = "${assetsIcon}termCondition.svg";
   static const emailDarkSvg = "${assetsIcon}email_primary.svg";
   static const bugSvg = "${assetsIcon}bug.svg";
+  static const followIconSvg = "${assetsIcon}follow_icon.svg";
+  static const likeIconSvg = "${assetsIcon}like_icon.svg";
 }

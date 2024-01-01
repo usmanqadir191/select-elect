@@ -230,6 +230,16 @@ class NotificationScreen extends StatelessWidget {
                               ? false
                               : true,
                           name: notificationCon.notifications?[index].resourceName,
+                          iconUrl: notificationCon.notifications![index].description!
+                                  .contains("Follow Request")
+                              ? AppAssets.followIconSvg
+                              : notificationCon.notifications![index].description!
+                                      .contains("Comment Added")
+                                  ? AppAssets.commentSvg
+                                  : notificationCon.notifications![index].description!
+                                          .contains("Post Like")
+                                      ? AppAssets.likeIconSvg
+                                      : null,
                         ),
                       );
                     },

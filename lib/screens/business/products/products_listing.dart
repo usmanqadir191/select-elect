@@ -19,16 +19,17 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class ProductsListing extends StatelessWidget {
   final bool? fromProfile;
+  final bool? fromRoute;
 
-  const ProductsListing({super.key, this.fromProfile = false});
+  const ProductsListing({super.key, this.fromProfile = false, this.fromRoute = false});
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CartController>(builder: (cartController) {
       return GetBuilder<VendorController>(builder: (businessController) {
         return Scaffold(
-            backgroundColor: fromProfile == true ? AppColors.background : null,
-            appBar: fromProfile == true
+            backgroundColor: fromRoute == true ? AppColors.background : null,
+            appBar: fromRoute == true
                 ? customAppBar(title: AppTexts.products, centerTitle: false)
                 : null,
             body: Stack(

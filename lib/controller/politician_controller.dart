@@ -371,8 +371,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
       ]);
       dobController.text = selectDateOfBirth.value;
       update();
-      addUpPoliticianOfficialInfo(
-          selectDateOfBirth.value, PoliticianOfficialInfoEnums.dateOfBirth);
+      addUpPoliticianOfficialInfo(selectDateOfBirth.value, PoliticianOfficialInfoEnums.dateOfBirth);
       log(selectDateOfBirth.value);
     }
   }
@@ -676,7 +675,9 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
       if (int.parse(currentPositionStatus.value.endYear!) <
           int.parse(politicalExperience.endYear!)) {
         currentPositionStatus.value = politicalExperience;
+
         update();
+
         return currentPositionStatus.value;
       }
     }
@@ -1123,14 +1124,17 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
           await politicianRepository.getPoliticianDetailRepo(id);
       if (generalResponseModel?.status?.success == true) {
         politicianDetail = GlobalPoliticianModel.fromJson(generalResponseModel?.data ?? {});
-        update();
-        getPoliticalExperienceFromList();
+
         currentPageId.value = politicianDetail!.page!.id!;
         currentPoliticianId.value = politicianDetail!.id!;
+        update();
 
         if (isToUpdateLastIndex == true && politicianDetail != null) {
           politicianDetailList.last.politicianDetailModel = politicianDetail!;
           update();
+        }
+        if (politicianDetailList.isNotEmpty) {
+          getPoliticalExperienceFromList();
         }
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -1356,6 +1360,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   ///
   Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(AddPoliticianMD addPoliticianMD,
       {String type = "Politician", bool? fromProfile = false}) async {
+    log("current-id--> ${currentPoliticianId.value}");
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()

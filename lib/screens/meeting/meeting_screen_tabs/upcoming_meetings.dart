@@ -77,12 +77,12 @@ class UpcomingMeeting extends StatelessWidget {
                                 ", ",
                                 "yyyy",
                                 " – ",
-                              ])}${formatMeetingTime(meetingController.pastMeetings![index].startTime!)}",
-                          imageUrl:
-                              meetingController.pastMeetings?[index].meetingHost?.profileImage ??
-                                  "",
+                              ])}${formatMeetingTime(meetingController.upComingMeetings![index].startTime!)}",
+                          imageUrl: meetingController
+                                  .upComingMeetings?[index].meetingHost?.profileImage ??
+                              "",
                           hostName:
-                              "${meetingController.pastMeetings?[index].meetingHost?.firstName ?? ""} ${meetingController.pastMeetings?[index].meetingHost?.lastName ?? ""}"),
+                              "${meetingController.upComingMeetings?[index].meetingHost?.firstName ?? ""} ${meetingController.upComingMeetings?[index].meetingHost?.lastName ?? ""}"),
                     );
                   },
                 ),
