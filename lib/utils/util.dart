@@ -2196,7 +2196,6 @@ class Util {
           content: StatefulBuilder(builder: (context, StateSetter setState) {
             return Container(
               width: 335.w,
-// height: 40.h,
               color: AppColors.white,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -2265,6 +2264,9 @@ class Util {
       barrierColor: AppColors.generalPrimary.withOpacity(0.6),
       backgroundColor: AppColors.white,
       enableDrag: false,
+      shape: RoundedRectangleBorder(
+          borderRadius:
+              BorderRadius.only(topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
       StatefulBuilder(builder: (context, StateSetter setState) {
         return Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
@@ -2279,17 +2281,17 @@ class Util {
               WidgetSpacer(
                 height: 16.h,
               ),
-              NotificationSheetTile(
-                iconUrl: AppAssets.profileBorder,
-                heading: AppTexts.myProfile,
-                onTap: () {},
-              ),
+              // NotificationSheetTile(
+              //   iconUrl: AppAssets.profileBorder,
+              //   heading: AppTexts.myProfile,
+              //   onTap: () {},
+              // ),
               NotificationSheetTile(
                 iconUrl: AppAssets.politicianIcon,
-                heading: AppTexts.politicians,
+                heading: AppTexts.politician,
                 onTap: () {
                   Get.back();
-                  notificationSortFilter(AppTexts.politicians);
+                  notificationSortFilter(AppTexts.politicians, PageTypeEnums.Politician.name);
                 },
               ),
               NotificationSheetTile(
@@ -2297,7 +2299,7 @@ class Util {
                 heading: AppTexts.party,
                 onTap: () {
                   Get.back();
-                  notificationSortFilter(AppTexts.party);
+                  notificationSortFilter(AppTexts.party, PageTypeEnums.Political_Party.name);
                 },
               ),
               NotificationSheetTile(
@@ -2305,7 +2307,7 @@ class Util {
                 heading: AppTexts.organization,
                 onTap: () {
                   Get.back();
-                  notificationSortFilter(AppTexts.organization);
+                  notificationSortFilter(AppTexts.organization, PageTypeEnums.Organization.name);
                 },
               ),
               NotificationSheetTile(
@@ -2313,7 +2315,15 @@ class Util {
                 heading: AppTexts.vendor,
                 onTap: () {
                   Get.back();
-                  notificationSortFilter(AppTexts.vendor);
+                  notificationSortFilter(AppTexts.vendor, PageTypeEnums.Business.name);
+                },
+              ),
+              NotificationSheetTile(
+                iconUrl: AppAssets.calenderIconSvg,
+                heading: AppTexts.events,
+                onTap: () {
+                  Get.back();
+                  notificationSortFilter(AppTexts.events, PageTypeEnums.Event.name);
                 },
               ),
               WidgetSpacer(
@@ -2328,6 +2338,7 @@ class Util {
 
   static void notificationSortFilter(
     String filterHeading,
+    String pageName,
   ) {
     Get.bottomSheet(
       ignoreSafeArea: false,
@@ -2338,53 +2349,167 @@ class Util {
       barrierColor: AppColors.generalPrimary.withOpacity(0.6),
       backgroundColor: AppColors.white,
       enableDrag: false,
+      shape: RoundedRectangleBorder(
+          borderRadius:
+              BorderRadius.only(topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
       StatefulBuilder(builder: (context, StateSetter setState) {
-        return GetBuilder<NotificationController>(
-            builder: (notificationController) {
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  filterHeading,
-                  style: AppTextStyle.headingH6,
-                ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                ListView.builder(
-                  itemCount: notificationPageFilter.length,
-                  shrinkWrap: true,
-                  padding: EdgeInsets.zero,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
-                      child: CommonRadioTile(
-                        isImageRequired: false,
-                        selectedValue: notificationController
-                                .selectedSortFilter.value.isNotEmpty
-                            ? notificationController.selectedSortFilter.value
-                            : "",
-                        radioButtonValue: notificationPageFilter[index],
-                        onPressed: () {
-                          notificationController.updateSelectSortFilter(
-                              notificationPageFilter[index]);
-// homeController.updateEndorseSelectedIndex(index);
+        return GetBuilder<NotificationController>(builder: (notificationController) {
+          return GetBuilder<UserController>(builder: (userController) {
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    filterHeading,
+                    style: AppTextStyle.headingH6,
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  if (pageName == PageTypeEnums.Politician.name)
+                    ListView.builder(
+                      itemCount: userController.politicianList?.length ?? 0,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue:
+                                notificationController.selectedSortFilter.value.isNotEmpty
+                                    ? notificationController.selectedSortFilter.value
+                                    : "",
+                            radioButtonValue: userController.politicianList?[index].name ?? "",
+                            onPressed: () {
+                              notificationController.updateSelectSortFilter(
+                                  userController.politicianList?[index].name ?? "");
+                              log("${notificationController.selectedSortFilter.value}");
+                              // homeController.updateEndorseSelectedIndex(index);
 
-//log(homeController.selectedEndorseIndex.toString());
-                        },
-                      ),
-                    );
-                  },
-                ),
-                WidgetSpacer(
-                  height: Platform.isIOS ? 28.h : 15.h,
-                )
-              ],
-            ),
-          );
+                              //log(homeController.selectedEndorseIndex.toString());
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  if (pageName == PageTypeEnums.Political_Party.name)
+                    ListView.builder(
+                      itemCount: userController.partyList?.length ?? 0,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue:
+                                notificationController.selectedSortFilter.value.isNotEmpty
+                                    ? notificationController.selectedSortFilter.value
+                                    : "",
+                            radioButtonValue: userController.partyList?[index].name ?? "",
+                            onPressed: () {
+                              notificationController.updateSelectSortFilter(
+                                  userController.partyList?[index].name ?? "");
+
+                              // homeController.updateEndorseSelectedIndex(index);
+
+                              //log(homeController.selectedEndorseIndex.toString());
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  if (pageName == PageTypeEnums.Organization.name)
+                    ListView.builder(
+                      itemCount: userController.organizationList?.length ?? 0,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue:
+                                notificationController.selectedSortFilter.value.isNotEmpty
+                                    ? notificationController.selectedSortFilter.value
+                                    : "",
+                            radioButtonValue: userController.organizationList?[index].name ?? "",
+                            onPressed: () {
+                              notificationController.updateSelectSortFilter(
+                                  userController.organizationList?[index].name ?? "");
+
+                              // homeController.updateEndorseSelectedIndex(index);
+
+                              //log(homeController.selectedEndorseIndex.toString());
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  if (pageName == PageTypeEnums.Business.name)
+                    ListView.builder(
+                      itemCount: userController.businessList?.length ?? 0,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue:
+                                notificationController.selectedSortFilter.value.isNotEmpty
+                                    ? notificationController.selectedSortFilter.value
+                                    : "",
+                            radioButtonValue: userController.businessList?[index].name ?? "",
+                            onPressed: () {
+                              notificationController.updateSelectSortFilter(
+                                  userController.businessList?[index].name ?? "");
+
+                              // homeController.updateEndorseSelectedIndex(index);
+
+                              //log(homeController.selectedEndorseIndex.toString());
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  if (pageName == PageTypeEnums.Event.name)
+                    ListView.builder(
+                      itemCount: userController.eventList?.length ?? 0,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue:
+                                notificationController.selectedSortFilter.value.isNotEmpty
+                                    ? notificationController.selectedSortFilter.value
+                                    : "",
+                            radioButtonValue: userController.eventList?[index].name ?? "",
+                            onPressed: () {
+                              notificationController.updateSelectSortFilter(
+                                  userController.eventList?[index].name ?? "");
+
+                              // homeController.updateEndorseSelectedIndex(index);
+
+                              //log(homeController.selectedEndorseIndex.toString());
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  WidgetSpacer(
+                    height: Platform.isIOS ? 28.h : 15.h,
+                  )
+                ],
+              ),
+            );
+          });
         });
       }),
     );
@@ -3229,9 +3354,7 @@ class Util {
                   height: 16.h,
                 ),
                 ListView.builder(
-                  itemCount: Get.find<AppConfigController>()
-                      .covertMapIntoList()
-                      .length,
+                  itemCount: Get.find<AppConfigController>().covertMapIntoList().length,
                   shrinkWrap: true,
                   padding: EdgeInsets.zero,
                   itemBuilder: (context, index) {
@@ -3250,8 +3373,7 @@ class Util {
                           transferOnTap: () {
                             setState(() {
                               jobController.jobSearchModel.value.jobType =
-                                  Get.find<AppConfigController>()
-                                      .covertMapIntoList()[index];
+                                  Get.find<AppConfigController>().covertMapIntoList()[index];
                               jobController.update();
                               choosenIndex = index;
                             });
@@ -3259,25 +3381,13 @@ class Util {
                             Get.back();
                           },
                         ),
-                        if (index !=
-                            Get.find<AppConfigController>()
-                                    .covertMapIntoList()
-                                    .length -
-                                1)
+                        if (index != Get.find<AppConfigController>().covertMapIntoList().length - 1)
                           WidgetSpacer(
                             height: 5.h,
                           ),
-                        if (index !=
-                            Get.find<AppConfigController>()
-                                    .covertMapIntoList()
-                                    .length -
-                                1)
+                        if (index != Get.find<AppConfigController>().covertMapIntoList().length - 1)
                           const CommonDivider(),
-                        if (index !=
-                            Get.find<AppConfigController>()
-                                    .covertMapIntoList()
-                                    .length -
-                                1)
+                        if (index != Get.find<AppConfigController>().covertMapIntoList().length - 1)
                           WidgetSpacer(
                             height: 10.h,
                           ),
@@ -3433,12 +3543,10 @@ class Util {
                 onTap: () {
                   HomeController homeController = Get.find<HomeController>();
                   homeController.createPostModel.value.typeId = typeId;
-                  homeController.createPostModel.value.type =
-                      PageTypeEnums.User;
+                  homeController.createPostModel.value.type = PageTypeEnums.User;
                   homeController.createPostModel.value.pageType = type;
                   homeController.createPostModel.value.isPoll = false;
-                  homeController.createPostModel.value.timelineTypeEnum =
-                      timelineTypeEnum;
+                  homeController.createPostModel.value.timelineTypeEnum = timelineTypeEnum;
                   homeController.update();
                   Get.back();
                   Get.toNamed(routeCreatePost);
@@ -3469,8 +3577,7 @@ class Util {
                     // homeController.createPostModel.value.typeId =
                     //     Get.find<UserController>().userModel.value.id!;
                     homeController.createPostModel.value.typeId = typeId;
-                    homeController.createPostModel.value.type =
-                        PageTypeEnums.User;
+                    homeController.createPostModel.value.type = PageTypeEnums.User;
                     homeController.createPostModel.value.pageType = type;
                     homeController.createPostModel.value.isPoll = true;
                     homeController.update();
@@ -3568,19 +3675,16 @@ class Util {
                             isRequired: false,
                             hintText: AppTexts.min,
                             showLabel: false,
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 12.w, vertical: 12.h),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                             onSaved: (value) {
-                              vendorController
-                                  .localProductSearch.value.minPrice = value;
+                              vendorController.localProductSearch.value.minPrice = value;
                             },
                             inputType: TextInputType.number,
                             validator: (value) {
                               return simpleValidator(value, null);
                             },
                             onChanged: (value) {
-                              vendorController
-                                  .localProductSearch.value.minPrice = value;
+                              vendorController.localProductSearch.value.minPrice = value;
                               vendorController.update();
                             },
                             filled: false),
@@ -3594,22 +3698,17 @@ class Util {
                             isRequired: false,
                             hintText: AppTexts.max,
                             showLabel: false,
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 12.w, vertical: 12.h),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                             onSaved: (value) {
-                              vendorController
-                                  .localProductSearch.value.maxPrice = value;
-                              log(vendorController
-                                  .localProductSearch.value.maxPrice
-                                  .toString());
+                              vendorController.localProductSearch.value.maxPrice = value;
+                              log(vendorController.localProductSearch.value.maxPrice.toString());
                             },
                             inputType: TextInputType.number,
                             validator: (value) {
                               return simpleValidator(value, null);
                             },
                             onChanged: (value) {
-                              vendorController
-                                  .localProductSearch.value.maxPrice = value;
+                              vendorController.localProductSearch.value.maxPrice = value;
                               vendorController.update();
                             },
                             filled: false),
@@ -3672,8 +3771,7 @@ class Util {
                 ),
                 Text(
                   AppTexts.areYouSureYouWantToLogout,
-                  style: AppTextStyle.bodySmallRegular
-                      .copyWith(color: AppColors.generalSecondary),
+                  style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                 ),
               ],
             ),
@@ -3689,8 +3787,7 @@ class Util {
                   Util.showLoading(AppTexts.pleaseWait);
                   Get.find<UserController>().logoutFromServerRequest();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.statesError500),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
               ),
               WidgetSpacer(
                 width: 10.w,
@@ -3700,8 +3797,7 @@ class Util {
                 onTap: () {
                   Get.back();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.primary),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
               ),
             ],
           ),
@@ -3742,8 +3838,7 @@ class Util {
                 ),
                 Text(
                   AppTexts.deleteMyAccountAlertMessage,
-                  style: AppTextStyle.bodySmallRegular
-                      .copyWith(color: AppColors.generalSecondary),
+                  style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                 ),
               ],
             ),
@@ -3758,8 +3853,7 @@ class Util {
                 onTap: () {
                   Get.find<UserController>().deactivateMyAccountRequest();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.statesError500),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
               ),
               WidgetSpacer(
                 width: 10.w,
@@ -3769,8 +3863,7 @@ class Util {
                 onTap: () {
                   Get.back();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.primary),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
               ),
             ],
           ),
@@ -3816,8 +3909,7 @@ class Util {
                     children: <TextSpan>[
                       TextSpan(
                         text: supportEmail,
-                        style: AppTextStyle.bodySmallMedium
-                            .copyWith(color: AppColors.miscBlue),
+                        style: AppTextStyle.bodySmallMedium.copyWith(color: AppColors.miscBlue),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {
                             await sendEmail(supportEmail, "subject", "body");
@@ -3839,8 +3931,7 @@ class Util {
                 onTap: () {
                   Get.back();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.primary),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
               ),
             ],
           ),

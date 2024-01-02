@@ -25,6 +25,9 @@ class NotificationSheetTile extends StatelessWidget {
               SvgPicture.asset(
                 iconUrl,
                 color: AppColors.generalPrimary,
+                height: 24.h,
+                width: 24.h,
+                fit: BoxFit.scaleDown,
               ),
               WidgetSpacer(
                 width: 16.w,

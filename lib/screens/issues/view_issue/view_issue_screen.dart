@@ -136,7 +136,7 @@ class ViewIssueScreen extends StatelessWidget {
                     padding:
                         EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CommonCacheNetworkIcon(
                           imgUrl: '',
@@ -156,14 +156,14 @@ class ViewIssueScreen extends StatelessWidget {
                             WidgetSpacer(
                               height: 10.h,
                             ),
-                            Text(
-                              issueController.issueDetailsList.last.issueDetails
-                                      ?.title ??
-                                  "",
-                              style: AppTextStyle.headingsH5,
-                              maxLines: 2,
-                              textAlign: TextAlign.start,
-                              overflow: TextOverflow.ellipsis,
+                            SizedBox(
+                              width: 260.w,
+                              child: Text(
+                                issueController.issueDetailsList.last.issueDetails?.title ?? "",
+                                style: AppTextStyle.headingsH5,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                             WidgetSpacer(
                               height: 8.h,

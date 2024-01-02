@@ -142,6 +142,7 @@ class AppAssets {
   static const gallerySvg = "${assetsIcon}gallery.svg";
   static const orderNow = "${assetsIcon}order_now.svg";
   static const compareSvg = "${assetsIcon}compare_Icon.svg";
+  static const calenderIconSvg = "${assetsIcon}calenderIcon.svg";
   static const blockSvgBlack = "${assetsIcon}block_svg_black.svg";
 
   ///Discover

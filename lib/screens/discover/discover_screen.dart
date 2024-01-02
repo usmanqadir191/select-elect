@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -745,7 +747,7 @@ class DiscoverScreen extends StatelessWidget {
                                       child: CommonEventWidget(
                                           minusWidth: Get.width - 130.w,
                                           imageUrl:
-                                              "${discoverSearchController.discoverMainModel?.suggestedEvent?[index].page?.profileImage}",
+                                              "${addBaseUrlToImagePath(discoverSearchController.discoverMainModel?.suggestedEvent?[index].page?.bannerImage)}",
                                           eventTitle:
                                               "${discoverSearchController.discoverMainModel?.suggestedEvent?[index].eventModel?.title}",
                                           pageTitle: Get.find<AppConfigController>()
@@ -777,7 +779,7 @@ class DiscoverScreen extends StatelessWidget {
                                                     ?.suggestedEvent![index]
                                                     .eventModel!
                                                     .isGoing = event.isGoing == true ? false : true;
-                                                Get.find<EventController>().update();
+                                                discoverSearchController.update();
                                               }
                                             }
                                           }),

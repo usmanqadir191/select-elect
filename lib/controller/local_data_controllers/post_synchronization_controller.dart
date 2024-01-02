@@ -165,8 +165,7 @@ class PostSynchronizationController extends GetxController
 
   ///comments turned on/off reflection for news and timelines
   ///
-  postCommentsOnOffChangeEffect(
-      int postId, TimelineTypeEnums timelineTypeEnum, int commentStatus) {
+  postCommentsOnOffChangeEffect(int postId, TimelineTypeEnums timelineTypeEnum, int commentStatus) {
     if (timelineTypeEnum == TimelineTypeEnums.PoliticianTimeline) {
       postCommentsOnOffEffectOnPoliticianTimeline(postId, commentStatus);
     } else if (timelineTypeEnum == TimelineTypeEnums.PartyTimeline) {

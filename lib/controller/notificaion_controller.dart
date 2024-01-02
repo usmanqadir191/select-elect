@@ -83,15 +83,18 @@ class NotificationController extends GetxController implements GetxService {
 
   ///get notifications listing api function
   ///
-  getNotificationsListingRequest({bool updatePage = false}) async {
+  getNotificationsListingRequest({bool updatePage = false, int? unread, int? currentPage}) async {
     try {
       if (updatePage == true) {
         notificationsPagination.currentPage = notificationsPagination.currentPage! + 1;
       }
-      GeneralResponseModel? generalResponseModel = await NotificationsRepository()
-          .getNotificationsListingRepo(
-              params: ApiHelper.getQueryParamsWithCustomPage(notificationsPagination.currentPage!,
-                  perPage: 15));
+      GeneralResponseModel? generalResponseModel =
+          await NotificationsRepository().getNotificationsListingRepo(
+              params: ApiHelper.getQueryParamsWithCustomPage(
+        currentPage ?? notificationsPagination.currentPage!,
+        perPage: 15,
+        unread: unread,
+      ));
       if (generalResponseModel?.status?.success == true) {
         if (notificationsPagination.currentPage != 1) {
           notifications?.addAll(List<GlobalNotificationModel>.from(
@@ -276,7 +279,7 @@ class NotificationController extends GetxController implements GetxService {
     Get.find<PoliticianController>().goToMyPoliticianDetailScreen(false, politicianId);
   }
 
-  ///route to Org
+  ///route to Org - follow
   routeToOrganizationProfile(int orgId) {
     Get.put(PartyController(isParty: false.obs));
     Get.find<PartyController>().isPublic.value = false;
@@ -286,7 +289,7 @@ class NotificationController extends GetxController implements GetxService {
     Get.find<PartyController>().updateIsParty(false);
   }
 
-  ///route to Party
+  ///route to Party-follow
   routeToPartyProfile(int partyId) {
     Get.put(PartyController(isParty: true.obs));
     Get.find<PartyController>().isPublic.value = false;
@@ -296,7 +299,7 @@ class NotificationController extends GetxController implements GetxService {
     Get.find<PartyController>().updateIsParty(true);
   }
 
-  ///route to business
+  ///route to business- follow
   routeToBusinessProfile(int businessId) {
     Get.put(VendorController());
     Get.find<VendorController>().getVendorOrBusinessDetailRequest(businessId);

@@ -223,6 +223,19 @@ class UserRepository extends ApiHelper {
     }
   }
 
+  ///Get User Page
+  Future<GeneralResponseModel?> getUserPagesRepo() async {
+    try {
+      dynamic resultData = await super
+          .get("userPages", super.getApiUrls()[getUserPages]!, ApiHelper().getAuthHeader());
+
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in get user pages repo => ${e.toString()}");
+    }
+    return null;
+  }
+
   ///block user/page
   ///
   ///function to block a user or page

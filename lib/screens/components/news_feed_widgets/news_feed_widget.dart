@@ -246,9 +246,8 @@ class NewsFeedWidget extends StatelessWidget {
                             Util.feedPostActionButtonSheet(
                                 context, globalTimelineModel!, timelineTypeEnum,
                                 fromProfile: fromProfile,
-                                isPoll: globalTimelineModel?.pollModel != null
-                                    ? true
-                                    : false);
+                                isPoll: globalTimelineModel?.pollModel != null ? true : false,
+                                isFromIssue: isFromIssue);
                           },
                           svg: AppAssets.menu,
                           showBorder: false,

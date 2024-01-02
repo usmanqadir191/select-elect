@@ -82,6 +82,8 @@ class NotificationScreen extends StatelessWidget {
                     InkWell(
                       onTap: () {
                         notificationCon.clearAllFilter();
+                        notificationCon.getNotificationsListingRequest(
+                            updatePage: false, currentPage: 1);
                       },
                       child: Padding(
                         padding: EdgeInsets.only(right: 8.w),
@@ -101,6 +103,8 @@ class NotificationScreen extends StatelessWidget {
                       ),
                       onTap: () {
                         notificationCon.updateSelectedNotificationFilter(AppTexts.unReadAll);
+                        notificationCon.getNotificationsListingRequest(
+                            unread: 1, updatePage: false, currentPage: 1);
                       },
                       child: Container(
                         margin: EdgeInsets.only(right: 8.h),

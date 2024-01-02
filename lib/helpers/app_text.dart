@@ -595,6 +595,7 @@ class AppTexts {
   static const max = "Max";
   static const salary = "Salary";
   static const event = "Events";
+  static const events = "Event";
   static const ads = "Ads";
   static const manageJob = "Manage Jobs";
   static const active = "Active";
