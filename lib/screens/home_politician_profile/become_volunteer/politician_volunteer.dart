@@ -214,7 +214,7 @@ class PoliticianVolunteer extends StatelessWidget {
                                         statesController.updateSelectedVolunteerTypes(e.id!);
                                       },
                                       child: VolunteerTypes(
-                                        type: e.name! ?? "",
+                                        type: e.name ?? "",
                                         bgColor: (statesController
                                                     .localVolunteerModel?.volunteerType
                                                     ?.contains(e.id) ??

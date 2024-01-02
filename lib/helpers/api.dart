@@ -18,11 +18,11 @@ import 'package:select_elect/utils/util.dart';
 class ApiHelper {
   ///base url for APIs request
   ///
-  String baseURL = baseUrlForDevelopment;
+  String baseURL = baseUrlForStaging;
   String baseURLState = baseUrlForStateCity;
   String devBaseURL = baseUrlForDevelopment;
   String stagingTestingBaseURL = baseUrlForStaging;
-  String imagesBaseUrl = imagesBaseUrlDev;
+  String imagesBaseUrl = imagesBaseUrlTestingStaging;
   String imagesDevBaseURL = imagesBaseUrlDev;
 
   ///Authentication API's end points

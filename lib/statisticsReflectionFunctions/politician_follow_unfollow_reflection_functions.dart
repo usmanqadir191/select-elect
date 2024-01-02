@@ -4,8 +4,6 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
-import 'package:select_elect/controller/profile_view_controller.dart';
-import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';

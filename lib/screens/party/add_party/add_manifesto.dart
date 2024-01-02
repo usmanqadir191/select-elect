@@ -49,7 +49,8 @@ class AddPartyManifesto extends StatelessWidget {
                   ),
                   Text(
                     "*",
-                    style: AppTextStyle.headingsH5.copyWith(color: AppColors.secondary500),
+                    style: AppTextStyle.headingsH5
+                        .copyWith(color: AppColors.secondary500),
                   ),
                 ],
               ),
@@ -70,20 +71,26 @@ class AddPartyManifesto extends StatelessWidget {
                     alignment: Alignment.bottomCenter,
                     children: [
                       Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 2.w, vertical: 2.h),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(kBorderRadius8),
-                            child: partyController.localAddParty.value.manifesto == null
+                            child: partyController
+                                        .localAddParty.value.manifesto ==
+                                    null
                                 ? const PDF(
                                         enableSwipe: false,
                                         fitEachPage: false,
                                         pageFling: false,
                                         pageSnap: false)
                                     .fromUrl(
-                                    addBaseUrlToImagePath(partyController.partyDetail!.manifesto!),
-                                    placeholder: (progress) =>
-                                        Center(child: Text('${AppTexts.loading} $progress %')),
-                                    errorWidget: (error) => Center(child: Text(error.toString())),
+                                    addBaseUrlToImagePath(partyController
+                                        .partyDetail!.manifesto!),
+                                    placeholder: (progress) => Center(
+                                        child: Text(
+                                            '${AppTexts.loading} $progress %')),
+                                    errorWidget: (error) =>
+                                        Center(child: Text(error.toString())),
                                   )
                                 : const PDF(
                                         enableSwipe: false,
@@ -91,7 +98,8 @@ class AddPartyManifesto extends StatelessWidget {
                                         pageFling: false,
                                         pageSnap: false)
                                     .fromPath(
-                                    partyController.localAddParty.value.manifesto!.path,
+                                    partyController
+                                        .localAddParty.value.manifesto!.path,
                                   ),
                           )),
                       Padding(
@@ -102,17 +110,21 @@ class AddPartyManifesto extends StatelessWidget {
                               color: AppColors.primary100,
                               borderRadius: BorderRadius.only(
                                   bottomLeft: Radius.circular(kBorderRadius8),
-                                  bottomRight: Radius.circular(kBorderRadius8))),
+                                  bottomRight:
+                                      Radius.circular(kBorderRadius8))),
                           child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                            padding: EdgeInsets.symmetric(
+                                vertical: 12.h, horizontal: 16.w),
                             child: Text(
-                              partyController.localAddParty.value.manifesto == null
+                              partyController.localAddParty.value.manifesto ==
+                                      null
                                   ? partyController.partyDetail!.manifesto
                                       .toString()
                                       .split("/")
                                       .toList()
                                       .last
-                                  : partyController.localAddParty.value.manifesto!.path
+                                  : partyController
+                                      .localAddParty.value.manifesto!.path
                                       .toString()
                                       .split("/")
                                       .toList()
@@ -133,17 +145,23 @@ class AddPartyManifesto extends StatelessWidget {
                             fillColor: AppColors.statesError100,
                             svg: AppAssets.delete,
                             onTap: () async {
-                              if (partyController.partyDetail?.manifesto != null &&
-                                  partyController.partyDetail?.manifesto != "") {
+                              if (partyController.partyDetail?.manifesto !=
+                                      null &&
+                                  partyController.partyDetail?.manifesto !=
+                                      "") {
                                 GeneralResponseModel? response =
-                                    await partyController.uploadUpdateManifestoRequest(
-                                        partyController.selectedPartyId.value, null);
+                                    await partyController
+                                        .uploadUpdateManifestoRequest(
+                                            partyController
+                                                .selectedPartyId.value,
+                                            null);
                                 if (response?.status?.success == true) {
                                   Get.back();
                                   partyController.partyDetail?.manifesto = null;
                                 }
                               } else {
-                                partyController.localAddParty.value.manifesto = null;
+                                partyController.localAddParty.value.manifesto =
+                                    null;
                               }
                               partyController.update();
                             },
@@ -160,8 +178,8 @@ class AddPartyManifesto extends StatelessWidget {
                   width: 358.w,
                   isAddMore: false,
                   iconPath: AppAssets.add,
-                  textStyle:
-                      AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
+                  textStyle: AppTextStyle.bodySmallRegular
+                      .copyWith(color: AppColors.generalSecondary),
                   iconColor: AppColors.primary700,
                   title: AppTexts.manifestoTitle,
                 ),
@@ -176,11 +194,13 @@ class AddPartyManifesto extends StatelessWidget {
                       width: double.infinity,
                       child: MainButton(
                           onTap: () async {
-                            if (partyController.localAddParty.value.manifesto != null) {
-                              GeneralResponseModel? response =
-                                  await partyController.uploadUpdateManifestoRequest(
+                            if (partyController.localAddParty.value.manifesto !=
+                                null) {
+                              await partyController
+                                  .uploadUpdateManifestoRequest(
                                       partyController.partyDetail!.id!,
-                                      partyController.localAddParty.value.manifesto!);
+                                      partyController
+                                          .localAddParty.value.manifesto!);
                             }
                           },
                           isActive: true,

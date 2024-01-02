@@ -244,10 +244,14 @@ class NewsFeedWidget extends StatelessWidget {
                         CommonIconButton(
                           onTap: () {
                             Util.feedPostActionButtonSheet(
-                                context, globalTimelineModel!, timelineTypeEnum,
-                                fromProfile: fromProfile,
-                                isPoll: globalTimelineModel?.pollModel != null ? true : false,
-                                isFromIssue: isFromIssue);
+                              context,
+                              globalTimelineModel!,
+                              timelineTypeEnum,
+                              fromProfile: fromProfile,
+                              isPoll: globalTimelineModel?.pollModel != null
+                                  ? true
+                                  : false,
+                            );
                           },
                           svg: AppAssets.menu,
                           showBorder: false,
