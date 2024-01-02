@@ -84,6 +84,13 @@ class ReportScreen extends StatelessWidget {
                     commonApiController.update();
                     return null;
                   },
+                  onSaved: (dynamic value) {
+                    commonApiController.localReportModel ??= LocalReportModel();
+                    commonApiController
+                        .localReportModel?.globalReportTypeModel = value;
+                    commonApiController.update();
+                    return null;
+                  },
                   validator: (value) {
                     return simpleValidator(value?.title, null);
                   },
@@ -140,7 +147,7 @@ class ReportScreen extends StatelessWidget {
                       if (commonApiController.issueFormKey.currentState
                               ?.validate() ??
                           false) {
-                        commonApiController.issueFormKey.currentState!.save();
+                        commonApiController.issueFormKey.currentState?.save();
                         GeneralResponseModel? response =
                             await commonApiController.reportRequest(
                                 commonApiController.localReportModel!);

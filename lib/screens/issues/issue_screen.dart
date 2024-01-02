@@ -104,14 +104,18 @@ class IssueScreen extends StatelessWidget {
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
                             itemBuilder: (context, index) {
                               return PoliticiansListingItem(
-                                imagePath: issueController.issuesListing?[index].page?.profileImage,
-                                title: issueController.issuesListing?[index].title,
+                                imagePath: issueController
+                                    .issuesListing?[index].page?.profileImage,
+                                title:
+                                    issueController.issuesListing?[index].title,
                                 isImage: false,
                                 onPressed: () {
                                   Get.find<IssuesController>()
-                                      .goToIssueDetailScreen(issueController.issuesListing![index]);
+                                      .goToIssueDetailScreen(issueController
+                                          .issuesListing![index]);
                                 },
-                                subTitle: "City, County, State",
+                                subTitle:
+                                    "${issueController.issuesListing?[index].peopleCount.toString() ?? "0"} ${AppTexts.peopleAreTalkingAboutThis}",
                                 isVerified: false,
                                 isPending: false,
                               );

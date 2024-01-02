@@ -49,36 +49,51 @@ class MyPoliticiansListing extends StatelessWidget {
                             ),
                           ))
                       : ListView.builder(
-                          controller: politicianController.myPoliticiansScrollController,
-                          itemCount: politicianController.globalPoliticians?.length ?? 0,
+                          controller: politicianController
+                              .myPoliticiansScrollController,
+                          itemCount:
+                              politicianController.globalPoliticians?.length ??
+                                  0,
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           itemBuilder: (context, index) {
                             return PoliticiansListingItem(
                               onPressed: () {
-                                politicianController.goToMyPoliticianDetailScreen(
+                                politicianController
+                                    .goToMyPoliticianDetailScreen(
                                   false,
-                                  politicianController.globalPoliticians![index].id!,
+                                  politicianController
+                                      .globalPoliticians![index].id!,
                                 );
                               },
                               imagePath: politicianController
-                                      .globalPoliticians?[index].page?.profileImage ??
+                                      .globalPoliticians?[index]
+                                      .page
+                                      ?.profileImage ??
                                   "",
                               title:
                                   "${politicianController.globalPoliticians![index].firstName} ${politicianController.globalPoliticians![index].lastName}",
                               isImage: true,
                               errorImage: getFirstLetterOfNames(
-                                  politicianController.globalPoliticians![index].firstName ?? "",
-                                  politicianController.globalPoliticians![index].lastName ?? ""),
-                              isPending:
-                                  politicianController.globalPoliticians?[index].page?.status ==
-                                          "non_verified"
-                                      ? true
-                                      : false,
-                              isVerified:
-                                  politicianController.globalPoliticians?[index].page?.isOfficial ==
-                                          1
-                                      ? true
-                                      : false,
+                                  politicianController.globalPoliticians![index]
+                                          .firstName ??
+                                      "",
+                                  politicianController
+                                          .globalPoliticians![index].lastName ??
+                                      ""),
+                              isPending: politicianController
+                                          .globalPoliticians?[index]
+                                          .page
+                                          ?.status ==
+                                      "non_verified"
+                                  ? true
+                                  : false,
+                              isVerified: politicianController
+                                          .globalPoliticians?[index]
+                                          .page
+                                          ?.isOfficial ==
+                                      1
+                                  ? true
+                                  : false,
                             );
                           }),
             ),

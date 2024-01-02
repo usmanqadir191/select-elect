@@ -222,4 +222,22 @@ class UserRepository extends ApiHelper {
       return null;
     }
   }
+
+  ///block user/page
+  ///
+  ///function to block a user or page
+  Future<GeneralResponseModel?>? blockRequest(
+      int blockedId, int blockerId) async {
+    try {
+      dynamic resultData = await super.post(
+          "block",
+          super.getApiUrls()[block]!,
+          super.getAuthHeader(),
+          <String, dynamic>{"blocked_id": blockedId, "blocker_id": blockerId});
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("Exception in block repo => ${e.toString()}");
+      return null;
+    }
+  }
 }

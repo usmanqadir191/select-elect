@@ -1,22 +1,21 @@
 import 'dart:math' as math;
-
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/like_unlike_data_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/user_global.dart';
+import 'package:select_elect/model/local/local_report_model.dart';
 import 'package:select_elect/screens/business/business_drawer.dart';
 import 'package:select_elect/screens/business/products/products_listing.dart';
 import 'package:select_elect/screens/business/timeline.dart';
@@ -71,6 +70,7 @@ class ViewVendorScreen extends StatelessWidget {
                   : [
                       [AppTexts.share, AppAssets.share1],
                       [AppTexts.copyLink, AppAssets.copyLinkWhite],
+                      [AppTexts.block, AppAssets.blockSvgBlack],
                       [AppTexts.report, AppAssets.reportWhiteSvg]
                     ],
               onSelected: (value) async {
@@ -84,10 +84,18 @@ class ViewVendorScreen extends StatelessWidget {
                       .then((value) {
                     Util.showToast("Copied");
                   });
-                } else if (value == 2 && isPrivateView!) {
-                  Get.toNamed(routeEditVendorProfile);
+                } else if (value == 2) {
+                  if (isPrivateView!) {
+                    Get.toNamed(routeEditVendorProfile);
+                  } else {
+                    Util().blockUserPageDialog(
+                        vendorController.vendorOrBusinessDetail!.page!.user!,
+                        Get.find<UserController>().userModel.value.id!);
+                  }
                 } else {
                   Get.back();
+                  Get.find<CommonApiController>().localReportModel =
+                      LocalReportModel();
                   Get.find<CommonApiController>()
                           .localReportModel
                           ?.reportableId =

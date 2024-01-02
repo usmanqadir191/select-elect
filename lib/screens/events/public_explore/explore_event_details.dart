@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/local/local_report_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/event_widgets/common_event_detail_header.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
@@ -36,7 +38,8 @@ class ExploreEventDetails extends StatelessWidget {
           if (eventController.eventsDetails.last.eventDetails != null &&
               eventController.eventsDetails.last.eventDetails?.id != null)
             CommonPopUpMenuButton(
-                items: eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
+                items: eventController
+                            .eventsDetails.last.eventDetails!.eventHost?.id ==
                         Get.find<UserController>().userModel.value.id
                     ? [
                         [AppTexts.inviteFollowers, AppAssets.addUserSvg],
@@ -54,7 +57,9 @@ class ExploreEventDetails extends StatelessWidget {
                     eventController.getFollowersListingRequest(
                         eventController.eventsDataListing.last.userId,
                         updatePage: false,
-                        type: eventController.eventsDetails.last.eventDetails?.user?.pageId != null
+                        type: eventController.eventsDetails.last.eventDetails
+                                    ?.user?.pageId !=
+                                null
                             ? PageTypeEnums.Page.name
                             : PageTypeEnums.User.name);
                     Get.toNamed(routeInviteFollowers);
@@ -62,8 +67,24 @@ class ExploreEventDetails extends StatelessWidget {
                   if (value == 1) {
                     ///TODO of share event
                   }
-                  if (value == 2) {
-                    //TODO of copy event text
+                  if (value == 2 &&
+                      eventController
+                              .eventsDetails.last.eventDetails!.eventHost?.id !=
+                          Get.find<UserController>().userModel.value.id) {
+                    Get.back();
+                    Get.find<CommonApiController>().localReportModel =
+                        LocalReportModel();
+                    Get.find<CommonApiController>()
+                            .localReportModel
+                            ?.reportableId =
+                        eventController
+                            .eventsDetails.last.eventDetails!.page!.user!.id!;
+                    Get.find<CommonApiController>()
+                        .localReportModel
+                        ?.reportableType = ReportTypeEnums.User.name;
+                    Get.toNamed(routeReport);
+                    Get.toNamed(routeReport,
+                        arguments: {"reportFrom": AppTexts.event});
                   }
                   if (value == 3) {
                     //TODO of edit event
@@ -88,24 +109,27 @@ class ExploreEventDetails extends StatelessWidget {
                         return [
                           SliverToBoxAdapter(
                               child: CommonEventDetailHeader(
-                            eventImage: eventController
-                                    .eventsDetails.last.eventDetails?.page?.bannerImage ??
+                            eventImage: eventController.eventsDetails.last
+                                    .eventDetails?.page?.bannerImage ??
                                 "",
-                            pageTitle: eventController
-                                    .eventsDetails.last.eventDetails?.partyDetail?.name ??
+                            pageTitle: eventController.eventsDetails.last
+                                    .eventDetails?.partyDetail?.name ??
                                 "",
-                            eventTitle: eventController.eventsDetails.last.eventDetails!.title!,
-                            level: eventController.eventsDetails.last.eventDetails!.level!.name!,
-                            tags: eventController.eventsDetails.last.eventDetails!.category!.title!,
+                            eventTitle: eventController
+                                .eventsDetails.last.eventDetails!.title!,
+                            level: eventController
+                                .eventsDetails.last.eventDetails!.level!.name!,
+                            tags: eventController.eventsDetails.last
+                                .eventDetails!.category!.title!,
                             goingOnTap: () {
                               ///Todo :-- Going Tap
                             },
                             onGoingTap: () {
                               ///Todo :-- ON Going Tap
                             },
-                            isPrivate:
-                                eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
-                                    Get.find<UserController>().userModel.value.id,
+                            isPrivate: eventController.eventsDetails.last
+                                    .eventDetails!.eventHost?.id ==
+                                Get.find<UserController>().userModel.value.id,
                           )),
                           SliverToBoxAdapter(
                             child: WidgetSpacer(
@@ -166,7 +190,8 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

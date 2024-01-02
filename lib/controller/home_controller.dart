@@ -417,9 +417,9 @@ class HomeController extends GetxController
       int? index =
           newsFeedListing?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        // newsFeedListing?[index].likesCount =
-        //     (newsFeedListing?[index].likesCount ?? 0) + 1;
-        // newsFeedListing?[index].isLiked = true;
+        newsFeedListing?[index].likesCount =
+            (newsFeedListing?[index].likesCount ?? 0) + 1;
+        newsFeedListing?[index].isLiked = true;
       }
       update();
       likePostReflectionForAllTypeOfTimelines(postId);
@@ -1465,7 +1465,7 @@ class HomeController extends GetxController
       }
     } catch (e) {
       Util.dismiss();
-      log("Exception in create post request => ${e.toString()}");
+      log("Exception in update post request => ${e.toString()}");
     }
     Util.dismiss();
     update();

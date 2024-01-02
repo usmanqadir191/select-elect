@@ -256,23 +256,28 @@ class CreatePostScreen extends StatelessWidget {
                                             )),
                                       ],
                                     ),
-                                    if (homeController.createPostModel.value
-                                            .globalIssueModel !=
-                                        null)
-                                      SizedBox(
-                                        height: 22.h,
-                                        width: 22.w,
-                                        child: IconButton(
-                                          icon:
-                                              SvgPicture.asset(AppAssets.cross),
-                                          onPressed: () {
-                                            homeController.createPostModel.value
-                                                .globalIssueModel = null;
-                                            homeController.update();
-                                          },
-                                          padding: EdgeInsets.zero,
-                                        ),
-                                      )
+                                    if (homeController
+                                            .createPostModel.value.pageType !=
+                                        PageTypeEnums.Issue)
+                                      if (homeController.createPostModel.value
+                                              .globalIssueModel !=
+                                          null)
+                                        SizedBox(
+                                          height: 22.h,
+                                          width: 22.w,
+                                          child: IconButton(
+                                            icon: SvgPicture.asset(
+                                                AppAssets.cross),
+                                            onPressed: () {
+                                              homeController
+                                                  .createPostModel
+                                                  .value
+                                                  .globalIssueModel = null;
+                                              homeController.update();
+                                            },
+                                            padding: EdgeInsets.zero,
+                                          ),
+                                        )
                                   ],
                                 ),
 
@@ -295,13 +300,20 @@ class CreatePostScreen extends StatelessWidget {
                                             color:
                                                 AppColors.generalPlaceHolder),
                                   ),
-                                  items: Get.find<IssuesController>()
-                                      .issuesDropDownListing
+                                  items: (homeController.createPostModel.value
+                                                  .pageType ==
+                                              PageTypeEnums.Issue
+                                          ? [
+                                              homeController.createPostModel
+                                                  .value.globalIssueModel
+                                            ]
+                                          : Get.find<IssuesController>()
+                                              .issuesDropDownListing)
                                       .map((issue) {
                                     return DropdownMenuItem<GlobalIssueModel>(
                                       value: issue,
                                       child: Text(
-                                        issue.title!,
+                                        issue!.title!,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: AppTextStyle.bodyNormalRegular,
@@ -315,7 +327,6 @@ class CreatePostScreen extends StatelessWidget {
                                     return;
                                   },
                                 ),
-
                                 WidgetSpacer(
                                   height: 16.h,
                                 ),

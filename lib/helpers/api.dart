@@ -18,11 +18,11 @@ import 'package:select_elect/utils/util.dart';
 class ApiHelper {
   ///base url for APIs request
   ///
-  String baseURL = baseUrlForStaging;
+  String baseURL = baseUrlForDevelopment;
   String baseURLState = baseUrlForStateCity;
   String devBaseURL = baseUrlForDevelopment;
   String stagingTestingBaseURL = baseUrlForStaging;
-  String imagesBaseUrl = imagesBaseUrlTestingStaging;
+  String imagesBaseUrl = imagesBaseUrlDev;
   String imagesDevBaseURL = imagesBaseUrlDev;
 
   ///Authentication API's end points
@@ -45,6 +45,7 @@ class ApiHelper {
   String logout = "auth/logout";
   String deactivateAccount = "deactivate-account";
   String reportApplicationProblem = "app-reports";
+  String block = "block-account";
 
   ///politician related end points
   ///
@@ -265,6 +266,7 @@ class ApiHelper {
       addUserDevice: Uri.parse("$baseURL/$addUserDevice"),
       userDetails: Uri.parse("$baseURL/$userDetails"),
       logout: Uri.parse("$baseURL/$logout"),
+      block: Uri.parse("$baseURL/$block"),
 
       ///politician URIs
       createPolitician: Uri.parse("$baseURL/$createPolitician"),

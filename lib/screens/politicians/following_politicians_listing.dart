@@ -47,42 +47,57 @@ class FollowingPoliticiansListing extends StatelessWidget {
                           alignment: Alignment.center,
                           child: NoDataFound(
                               title: AppTexts.noDataFound,
-                              subTitle: AppTexts.youAreNotFollowingAnyPolitician))
+                              subTitle:
+                                  AppTexts.youAreNotFollowingAnyPolitician))
                       : ListView.builder(
-                          controller: politicianController.followingPoliticiansScrollController,
-                          itemCount: politicianController.followingPoliticians?.length ?? 0,
+                          controller: politicianController
+                              .followingPoliticiansScrollController,
+                          itemCount: politicianController
+                                  .followingPoliticians?.length ??
+                              0,
                           padding: EdgeInsets.symmetric(horizontal: 12.w),
                           itemBuilder: (context, index) {
                             return Container(
                               margin: EdgeInsets.only(bottom: 12.h),
                               child: CommonDiscoverCard(
                                   isPolitician: true,
-                                  partyName: politicianController.followingPoliticians?[index].page
+                                  partyName: politicianController
+                                                  .followingPoliticians?[index]
+                                                  .page
                                                   ?.partyAffiliationId !=
                                               null &&
-                                          politicianController.followingPoliticians?[index].page
+                                          politicianController
+                                                  .followingPoliticians?[index]
+                                                  .page
                                                   ?.partyAffiliationId
                                                   ?.toString() !=
                                               "0"
-                                      ? Get.find<AppConfigController>().getPartyNameFromId(
-                                          politicianController.followingPoliticians?[index].page
-                                              ?.partyAffiliationId)
+                                      ? Get.find<AppConfigController>()
+                                          .getPartyNameFromId(
+                                              politicianController
+                                                  .followingPoliticians?[index]
+                                                  .page
+                                                  ?.partyAffiliationId)
                                       : null,
-                                  name: politicianController.followingPoliticians?[index].page?.displayName ??
+                                  name: politicianController
+                                          .followingPoliticians?[index]
+                                          .page
+                                          ?.displayName ??
                                       "",
-                                  isFollowed: 1,
-                                  followers: politicianController
-                                          .followingPoliticians?[index].page?.user?.followersCount
-                                          .toString() ??
-                                      "0",
-                                  imageUrl: politicianController.followingPoliticians?[index].profileImage ?? "",
+                                  isFollowed:
+                                      politicianController.followingPoliticians?[index].isFollowed == true ? 1 : 0,
+                                  followers: politicianController.followingPoliticians?[index].followersCount.toString() ?? "0",
+                                  imageUrl: politicianController.followingPoliticians?[index].page?.profileImage ?? "",
                                   errorImage: splitFullNameToFirstAndLastName(politicianController.followingPoliticians![index].page!.displayName!),
                                   about: politicianController.followingPoliticians?[index].page?.about,
                                   onTap: () {
-                                    politicianController.goToMyPoliticianDetailScreen(
-                                        true,
-                                        politicianController
-                                            .followingPoliticians![index].page!.pageableId!);
+                                    politicianController
+                                        .goToMyPoliticianDetailScreen(
+                                            true,
+                                            politicianController
+                                                .followingPoliticians![index]
+                                                .page!
+                                                .pageableId!);
 
                                     // politicianController.politicianDetail = null;
                                     // politicianController.clearLocaleExperiencesFormsAndListing();
@@ -93,13 +108,15 @@ class FollowingPoliticiansListing extends StatelessWidget {
                                     // Get.toNamed(routeHomePoliticianProfile, arguments: index);
                                   },
                                   followOnTap: () {
-                                    UserGlobal user =
-                                        politicianController.followingPoliticians![index];
-                                    user.page =
-                                        politicianController.followingPoliticians![index].page!;
-                                    followUnFollowDataController.followUnFollowOnTap(
-                                        user, FollowablePlaces.politicianDetail,
-                                        pageType: PageTypeEnums.Politician, isGeneralSearch: false);
+                                    UserGlobal user = politicianController
+                                        .followingPoliticians![index];
+                                    user.page = politicianController
+                                        .followingPoliticians![index].page!;
+                                    followUnFollowDataController
+                                        .followUnFollowOnTap(user,
+                                            FollowablePlaces.politicianDetail,
+                                            pageType: PageTypeEnums.Politician,
+                                            isGeneralSearch: false);
                                   }),
                             );
                           }),

@@ -349,7 +349,6 @@ class FollowUnFollowDataController extends GetxController
       homeController.update();
       return true;
     });
-
   }
 
   ///

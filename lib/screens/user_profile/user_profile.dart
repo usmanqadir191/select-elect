@@ -22,7 +22,6 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
-import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_info_note.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
@@ -75,6 +74,7 @@ class UserProfile extends StatelessWidget {
                       ? [
                           [AppTexts.share, AppAssets.share1],
                           [AppTexts.copyText, AppAssets.copy],
+                          [AppTexts.block, AppAssets.blockSvgBlack],
                           [AppTexts.report, AppAssets.reportWhiteSvg]
                         ]
                       : [
@@ -103,7 +103,18 @@ class UserProfile extends StatelessWidget {
                           .then((value) {
                         Util.showToast("Copied");
                       });
-                    } else if (value == 2 &&
+                    } else if (value == 2) {
+                      if (profileViewCon
+                              .userProfileDetailsList[index].isPublicView ==
+                          false) {
+                        Get.toNamed(routeEditVendorProfile);
+                      } else {
+                        Util().blockUserPageDialog(
+                            profileViewCon
+                                .userProfileDetailsList[index].userGlobal!,
+                            Get.find<UserController>().userModel.value.id!);
+                      }
+                    } else if (value == 3 &&
                         profileViewCon
                                 .userProfileDetailsList[index].isPublicView ==
                             true) {
@@ -119,8 +130,6 @@ class UserProfile extends StatelessWidget {
                       Get.toNamed(routeReport);
                       Get.toNamed(routeReport,
                           arguments: {"reportFrom": "User"});
-                    } else {
-                      Get.toNamed(routeEditUserProfile, arguments: index);
                     }
                   },
                 ),

@@ -50,8 +50,10 @@ class FollowingVendorsListing extends StatelessWidget {
                             subTitle: AppTexts.goToDiscoverToFollowVendor,
                           ))
                       : ListView.builder(
-                          controller: vendorController.followingVendorsScrollController,
-                          itemCount: vendorController.followingVendors?.length ?? 0,
+                          controller:
+                              vendorController.followingVendorsScrollController,
+                          itemCount:
+                              vendorController.followingVendors?.length ?? 0,
                           padding: EdgeInsets.symmetric(horizontal: 12.w),
                           itemBuilder: (context, index) {
                             return Container(
@@ -59,33 +61,47 @@ class FollowingVendorsListing extends StatelessWidget {
                               child: CommonDiscoverCard(
                                   isPolitician: true,
                                   partyName: vendorController.checkForPartyAffiliationName(
-                                      vendorController.followingVendors![index]),
-                                  name:
-                                      vendorController.followingVendors?[index].page?.displayName ??
-                                          "",
-                                  isFollowed: 1,
+                                      vendorController
+                                          .followingVendors![index]),
+                                  name: vendorController
+                                          .followingVendors?[index]
+                                          .page
+                                          ?.displayName ??
+                                      "",
+                                  isFollowed: vendorController.followingVendors?[index].isFollowed == true
+                                      ? 1
+                                      : 0,
                                   followers: vendorController
-                                          .followingVendors?[index].page?.user?.followersCount
+                                          .followingVendors?[index]
+                                          .followersCount
                                           ?.toString() ??
                                       "0",
-                                  imageUrl: vendorController
-                                          .followingVendors?[index].page?.profileImage ??
+                                  imageUrl: vendorController.followingVendors?[index].profileImage ??
                                       "",
                                   errorImage: splitFullNameToFirstAndLastName(
                                       vendorController.followingVendors![index].page!.displayName!),
                                   about: vendorController.followingVendors?[index].page?.about,
                                   onTap: () {
-                                    vendorController.getVendorOrBusinessDetailRequest(
-                                        vendorController.followingVendors![index].page!.pageableId!,
-                                        isPrivate: false);
-                                    Get.toNamed(routeViewVendor, arguments: false);
+                                    vendorController
+                                        .getVendorOrBusinessDetailRequest(
+                                            vendorController
+                                                .followingVendors![index]
+                                                .page!
+                                                .pageableId!,
+                                            isPrivate: false);
+                                    Get.toNamed(routeViewVendor,
+                                        arguments: false);
                                   },
                                   followOnTap: () {
-                                    UserGlobal user = vendorController.followingVendors![index];
-                                    user.page = vendorController.followingVendors![index].page;
-                                    followUnFollowDataController.followUnFollowOnTap(
-                                        user, FollowablePlaces.businessDetails,
-                                        pageType: PageTypeEnums.Business, isGeneralSearch: false);
+                                    UserGlobal user = vendorController
+                                        .followingVendors![index];
+                                    user.page = vendorController
+                                        .followingVendors![index].page;
+                                    followUnFollowDataController
+                                        .followUnFollowOnTap(user,
+                                            FollowablePlaces.businessDetails,
+                                            pageType: PageTypeEnums.Business,
+                                            isGeneralSearch: false);
                                   }),
                             );
                           }),

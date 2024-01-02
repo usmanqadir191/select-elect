@@ -237,6 +237,19 @@ String returnNameForPost(UserGlobal? user) {
   }
 }
 
+///checkForTimelineImage
+///
+String? returnImageForTimelinePosts(UserGlobal user, UserGlobal createdBy,
+    {TimelineTypeEnums timelineTypeEnums = TimelineTypeEnums.Newsfeed}) {
+  if (timelineTypeEnums == TimelineTypeEnums.Newsfeed) {
+    return returnImageForPost(user);
+  } else if (timelineTypeEnums == TimelineTypeEnums.IssueTimeline) {
+    return returnImageForPost(user);
+  } else {
+    return returnImageForPost(createdBy);
+  }
+}
+
 ///return image for post
 ///
 String? returnImageForPost(UserGlobal? user) {

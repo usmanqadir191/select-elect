@@ -33,8 +33,10 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/helpers/fcm_config.dart';
 import 'package:select_elect/model/global/timeline_models/global_comment_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/issue_description.dart';
+import 'package:select_elect/model/local/local_report_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
@@ -1267,11 +1269,12 @@ class Util {
                 padding: EdgeInsets.symmetric(vertical: 4.h),
                 child: const CommonDivider(),
               ),
-            if (fromProfile == true ||
-                (post.userId == Get.find<UserController>().userModel.value.id))
+            if ((fromProfile == true ||
+                (post.createdBy?.id ==
+                    Get.find<UserController>().userModel.value.id)))
               Column(
                 children: [
-                  if (isPoll == false)
+                  if (isPoll == false && post.issueId == null)
                     listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy,
                         onTap: () {
                       Get.back();
@@ -1341,10 +1344,13 @@ class Util {
                 ],
               ),
             if (fromProfile == false &&
-                (post.userId != Get.find<UserController>().userModel.value.id))
+                (post.createdBy?.id !=
+                    Get.find<UserController>().userModel.value.id))
               listTileItemWidget(AppAssets.warning, AppTexts.reportPost,
                   onTap: () {
                 Get.back();
+                Get.find<CommonApiController>().localReportModel =
+                    LocalReportModel();
                 Get.find<CommonApiController>().localReportModel?.reportableId =
                     post.id;
                 Get.find<CommonApiController>()
@@ -1352,6 +1358,15 @@ class Util {
                     ?.reportableType = ReportTypeEnums.Post.name;
                 Get.toNamed(routeReport,
                     arguments: {"reportFrom": AppTexts.post});
+              }),
+            if (fromProfile == false &&
+                (post.createdBy?.id !=
+                    Get.find<UserController>().userModel.value.id))
+              listTileItemWidget(AppAssets.blockSvgBlack, AppTexts.block,
+                  onTap: () {
+                Get.back();
+                Util().blockUserPageDialog(
+                    post.user!, Get.find<UserController>().userModel.value.id!);
               }),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 32.h,
@@ -1519,7 +1534,8 @@ class Util {
                         .commentsHistoryListing
                         .last
                         .globalTimelineModel
-                        ?.userId ==
+                        ?.createdBy
+                        ?.id ==
                     Get.find<UserController>().userModel.value.id)
                   listTileItemWidget(
                       commentModel.status == 1
@@ -1534,19 +1550,43 @@ class Util {
                   }),
               ],
             ),
-            WidgetSpacer(
-              height: 4.h,
-            ),
-            listTileItemWidget(AppAssets.warning, AppTexts.reportComment,
-                onTap: () {
-              Get.back();
-              Get.find<CommonApiController>().localReportModel?.reportableId =
-                  commentModel.id;
-              Get.find<CommonApiController>().localReportModel?.reportableType =
-                  ReportTypeEnums.Comment.name;
-              Get.toNamed(routeReport,
-                  arguments: {"reportFrom": AppTexts.comment});
-            }),
+            if (Get.find<CommentsController>()
+                    .commentsHistoryListing
+                    .last
+                    .globalTimelineModel
+                    ?.createdBy
+                    ?.id !=
+                Get.find<UserController>().userModel.value.id)
+              Column(
+                children: [
+                  WidgetSpacer(
+                    height: 4.h,
+                  ),
+                  listTileItemWidget(AppAssets.blockSvgBlack, AppTexts.block,
+                      onTap: () {
+                    Get.back();
+                    Util().blockUserPageDialog(commentModel.user!,
+                        Get.find<UserController>().userModel.value.id!);
+                  }),
+                  WidgetSpacer(
+                    height: 4.h,
+                  ),
+                  listTileItemWidget(AppAssets.warning, AppTexts.reportComment,
+                      onTap: () {
+                    Get.back();
+                    Get.find<CommonApiController>().localReportModel =
+                        LocalReportModel();
+                    Get.find<CommonApiController>()
+                        .localReportModel
+                        ?.reportableId = commentModel.id;
+                    Get.find<CommonApiController>()
+                        .localReportModel
+                        ?.reportableType = ReportTypeEnums.Comment.name;
+                    Get.toNamed(routeReport,
+                        arguments: {"reportFrom": AppTexts.comment});
+                  }),
+                ],
+              ),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,
             )
@@ -3796,6 +3836,76 @@ class Util {
             children: [
               TextButtonWidget(
                 label: AppTexts.okay,
+                onTap: () {
+                  Get.back();
+                },
+                textStyle: AppTextStyle.bodySmallBold
+                    .copyWith(color: AppColors.primary),
+              ),
+            ],
+          ),
+          WidgetSpacer(
+            height: 10.h,
+          ),
+        ],
+      ),
+      barrierColor: AppColors.generalPrimary.withOpacity(0.6),
+      barrierDismissible: true,
+    );
+  }
+
+  void blockUserPageDialog(UserGlobal blockedUser, int blockerId) {
+    Get.dialog(
+      AlertDialog(
+        alignment: Alignment.center,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(8.r),
+          ),
+        ),
+        insetPadding: EdgeInsets.symmetric(horizontal: 35.w),
+        content: StatefulBuilder(builder: (context, StateSetter setState) {
+          return Container(
+            width: 350.w,
+            color: AppColors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  "${AppTexts.block} ${blockedUser.firstName}${blockedUser.lastName != null ? " ${blockedUser.lastName ?? ""}" : ""}",
+                  style: AppTextStyle.headingsH5.copyWith(fontSize: 22.sp),
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                Text(
+                  AppTexts.blockUserPageDetails,
+                  style: AppTextStyle.bodySmallRegular
+                      .copyWith(color: AppColors.generalSecondary),
+                ),
+              ],
+            ),
+          );
+        }),
+        actions: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButtonWidget(
+                label: AppTexts.block,
+                onTap: () {
+                  Get.find<UserController>()
+                      .blockUserPageRequest(blockedUser.id!, blockerId);
+                },
+                textStyle: AppTextStyle.bodySmallBold
+                    .copyWith(color: AppColors.statesError500),
+              ),
+              WidgetSpacer(
+                width: 10.w,
+              ),
+              TextButtonWidget(
+                label: AppTexts.close,
                 onTap: () {
                   Get.back();
                 },

@@ -546,7 +546,7 @@ class CommonRepository extends ApiHelper {
       LocalReportModel reportModel) async {
     try {
       Map<String, dynamic> body = {
-        "reportable_id": reportModel.reportableId!,
+        "reportable_id": reportModel.reportableId,
         "reportable_type": reportModel.reportableType,
       };
       if (reportModel.globalReportTypeModel?.id != null) {

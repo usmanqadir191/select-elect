@@ -136,7 +136,7 @@ class ViewIssueScreen extends StatelessWidget {
                     padding:
                         EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         CommonCacheNetworkIcon(
                           imgUrl: '',
@@ -161,6 +161,9 @@ class ViewIssueScreen extends StatelessWidget {
                                       ?.title ??
                                   "",
                               style: AppTextStyle.headingsH5,
+                              maxLines: 2,
+                              textAlign: TextAlign.start,
+                              overflow: TextOverflow.ellipsis,
                             ),
                             WidgetSpacer(
                               height: 8.h,

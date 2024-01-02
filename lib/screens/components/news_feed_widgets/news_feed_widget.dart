@@ -99,8 +99,11 @@ class NewsFeedWidget extends StatelessWidget {
                               child: UserAvatar(
                                 radius: 20.h,
                                 showCreatedBy: showCreatedBy,
-                                imagePath: returnImageForPost(
-                                    globalTimelineModel?.user),
+                                imagePath: returnImageForTimelinePosts(
+                                        globalTimelineModel!.user!,
+                                        globalTimelineModel!.createdBy!,
+                                        timelineTypeEnums: timelineTypeEnum) ??
+                                    "",
                                 errorText: splitFullNameToFirstAndLastName(
                                     title ?? ""),
                                 userErrorText:
