@@ -3735,7 +3735,7 @@ class Util {
                         style: AppTextStyle.bodySmallMedium.copyWith(color: AppColors.miscBlue),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {
-                            await sendEmail(supportEmail, "subject", "body");
+                            await sendEmail(supportEmail, "", "");
                           },
                       ),
                     ],
